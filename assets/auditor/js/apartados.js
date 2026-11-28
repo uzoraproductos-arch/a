@@ -371,6 +371,9 @@
   }
 
   function abrirPresentacion() {
+    /* Ronda 45: en celular el Auditor ya no enseña «¿Quiénes somos?» en su portada; su texto (de acceso.QUIENES_ENTRADA,
+       que la página trae) abre aquí la presentación. */
+    var qsP = document.querySelector('#avbQuienes p'), qsM = window.matchMedia && window.matchMedia('(max-width: 980px)').matches;
     var palabras = [
       ['Audita', 'de <i>auditar</i>: revisar con método que lo que se gastó corresponda a lo que se autorizó y a lo que se comprobó.'],
       ['visión', 'mirar el conjunto, de la Federación a los estados y municipios, y hacerlo visible para quien no lee informes técnicos.'],
@@ -398,6 +401,7 @@
         '<span class="glos-drawer-cat">Presentación</span>' +
         '<h3 id="presTitulo" class="glos-drawer-tit">Auditavisión, Sistema Cívico de Fiscalización</h3>' +
         '<p class="pres-lema">Una plataforma ciudadana que explica, con los documentos oficiales en la mano, de dónde sale el dinero público, en qué se gasta y qué encontró quien lo revisó.</p>' +
+        (qsP && qsM ? '<p class="pres-lema">' + esc(qsP.textContent) + '</p>' : '') +
         sec('El nombre, palabra por palabra', '<dl class="pres-palabras">' + palabras.map(function (w) { return '<dt>' + w[0] + '</dt><dd>' + w[1] + '</dd>'; }).join('') + '</dl>') +
         sec('Propósito', '<p>Que cualquier persona pueda seguir el rastro de un peso público, desde que se cobra hasta que se gasta y se audita, y convertir una duda en una pregunta bien hecha: una solicitud de información, una denuncia o un voto informado.</p>') +
         sec('Principios', '<ol class="pres-lista">' + principios.map(function (x) { return '<li><b>' + x[0] + ':</b> ' + x[1] + '</li>'; }).join('') + '</ol>') +

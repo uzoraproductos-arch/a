@@ -118,7 +118,7 @@
       hilo = document.getElementById('paHilo');
     /* Ronda 29: con una pregunta, la página cambia de estado (`avb-hay`): el encabezado se guarda, la plática sube arriba
        de la caja y su barra fija dice la última pregunta. Con «Limpiar» vuelve la portada. */
-    var cajaT = document.getElementById('avbCajaT'), rpq = document.getElementById('avbRQ'), rtk = document.getElementById('avbRTk');
+    var cajaT = document.getElementById('avbCajaTx'), rpq = document.getElementById('avbRQ'), rtk = document.getElementById('avbRTk');
     var CAJA_T = cajaT ? cajaT.textContent : '';
     var hq = document.getElementById('avbQ'), PISTA_Q = hq ? hq.placeholder : '';
     function verChat() {
@@ -126,6 +126,7 @@
       var yo = hilo.querySelectorAll('.pa-yo'), hay = !!yo.length;
       chat.hidden = !hay;
       avb.classList.toggle('avb-hay', hay);
+      if (hay) pliega(false);
       if (cajaT) cajaT.textContent = hay ? 'Sigue la investigación' : CAJA_T;
       if (hq) hq.placeholder = hay ? 'Sigue preguntando: escribe aquí tu siguiente pregunta' : PISTA_Q;
       if (rpq) rpq.textContent = hay ? '«' + (yo[yo.length - 1].textContent || '').replace(/\s+/g, ' ').trim() + '»' : '';
@@ -357,6 +358,7 @@
     function pregunta(q) {
       q = (q || '').trim();
       if (!q || !campo || !forma) return;
+      pliega(false);
       campo.value = q.slice(0, 600);
       if (forma.requestSubmit) forma.requestSubmit(); else forma.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
       verChat();
@@ -366,6 +368,7 @@
     var hf = document.getElementById('avbForm');
     function aLaCaja(arriba) {
       if (!hf || !hq) return;
+      pliega(false);
       if (arriba) window.scrollTo({ top: 0, behavior: quieto() ? 'auto' : 'smooth' });
       else hf.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: 'center' });
       hq.focus({ preventScroll: true });
@@ -388,6 +391,7 @@
     /* Ronda 27A: sin saldo para la pregunta, vuelve a la caja tal como se escribió (asistente.js la deja en su campo). */
     document.addEventListener('av-tokens-falta', function (ev) {
       if (campo) campo.value = '';
+      pliega(false);
       /* Después de que el envío vacía la caja. */
       if (hq && ev.detail && ev.detail.q) { var vq = ev.detail.q; setTimeout(function () { hq.value = vq; }, 0); }
       verChat();
@@ -419,9 +423,28 @@
       setTimeout(function () { marca(app.getAttribute('data-modo')); }, 0);
     }
 
-    /* Ronda 28B: en celular «¿Quiénes somos?» abre plegado, para que la caja quede en la primera pantalla. */
-    var qs = document.getElementById('avbQuienes');
-    if (qs && window.matchMedia && window.matchMedia('(max-width: 700px)').matches) qs.removeAttribute('open');
+    /* Ronda 45: en celular (hasta 980 px) la caja abre plegada: solo su título y la flecha. Se despliega al tocarlos, con
+       una pregunta (sugerida, por la dirección o de la plática guardada), con un archivo y con el recorrido; desde 981 px
+       va siempre abierta y sin flecha. */
+    var cajaBtn = document.getElementById('avbCajaBtn'), cajaCab = document.getElementById('avbCajaT'),
+      cajaMq = window.matchMedia ? window.matchMedia('(max-width: 980px)') : null;
+    function pliega(si) {
+      var box = document.getElementById('avbForm'), btn = document.getElementById('avbCajaBtn');
+      if (!box || !btn) return;
+      box.classList.toggle('avb-plegada', !!si);
+      btn.setAttribute('aria-expanded', si ? 'false' : 'true');
+    }
+    if (cajaBtn && cajaCab && cajaMq) {
+      if (cajaMq.matches && !/[?&](q|p|tour)=/.test(location.search) && !(hilo && hilo.querySelector('.pa-yo'))) pliega(true);
+      cajaCab.addEventListener('click', function () {
+        if (!cajaMq.matches || avb.classList.contains('avb-hay')) return;
+        var abre = hf.classList.contains('avb-plegada');
+        pliega(!abre);
+        if (abre && hq) hq.focus();
+      });
+      var cajaPon = function () { if (!cajaMq.matches) pliega(false); };
+      if (cajaMq.addEventListener) cajaMq.addEventListener('change', cajaPon); else if (cajaMq.addListener) cajaMq.addListener(cajaPon);
+    }
 
     /* Ronda 37: en celular (hasta 980 px) el pie abre plegado; en escritorio, siempre abierto. */
     var pieDet = document.getElementById('avbPieDet');
@@ -565,7 +588,7 @@
       caja.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: 'start' });
     }
     if (marco) marco.addEventListener('load', pasa);
-    if (arch) arch.addEventListener('change', function () { recibe(arch.files); });
+    if (arch) arch.addEventListener('change', function () { pliega(false); recibe(arch.files); });
     if (hf) {
       ['dragenter', 'dragover'].forEach(function (t) { hf.addEventListener(t, function (ev) { ev.preventDefault(); hf.classList.add('avb-sobre'); }); });
       ['dragleave', 'drop'].forEach(function (t) { hf.addEventListener(t, function (ev) { if (t === 'dragleave' && hf.contains(ev.relatedTarget)) return; hf.classList.remove('avb-sobre'); }); });
@@ -636,6 +659,7 @@
     if (tour && tBtn && pasos.length) {
       tBtn.addEventListener('click', function () {
         antes = document.activeElement;
+        pliega(false);
         tour.hidden = false;
         window.addEventListener('resize', coloca);
         window.addEventListener('scroll', coloca, true);

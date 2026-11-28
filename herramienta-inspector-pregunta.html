@@ -21,17 +21,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261128i">
-  <script src="assets/auditor/js/iconos.js?v=20261128i"></script>
-  <script src="assets/auditor/js/acceso.js?v=20261128i"></script>
-  <script src="assets/auditor/js/tokens.js?v=20261128i"></script>
-  <script src="assets/auditor/js/volver-auditor.js?v=20261128i" defer></script>
-  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261128i">
-  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261128i">
-  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261128i">
-  <link rel="stylesheet" href="assets/auditor/css/asistente.css?v=20261128i">
-  <link rel="stylesheet" href="assets/auditor/css/auditor-bento.css?v=20261128i">
-  <link rel="stylesheet" href="assets/auditor/css/fiscal-calculo.css?v=20261128i">
+  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261128j">
+  <script src="assets/auditor/js/iconos.js?v=20261128j"></script>
+  <script src="assets/auditor/js/acceso.js?v=20261128j"></script>
+  <script src="assets/auditor/js/tokens.js?v=20261128j"></script>
+  <script src="assets/auditor/js/volver-auditor.js?v=20261128j" defer></script>
+  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261128j">
+  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261128j">
+  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261128j">
+  <link rel="stylesheet" href="assets/auditor/css/asistente.css?v=20261128j">
+  <link rel="stylesheet" href="assets/auditor/css/auditor-bento.css?v=20261128j">
+  <link rel="stylesheet" href="assets/auditor/css/fiscal-calculo.css?v=20261128j">
 </head>
 <body data-pagina="apartado" class="avb-pagina">
   <div class="pt-velo" id="ptVelo" hidden></div>
@@ -222,7 +222,8 @@
         </div>
       </header>
       <form class="avb-box" id="avbForm" autocomplete="off" aria-labelledby="avbCajaT">
-        <p class="avb-caja-t" id="avbCajaT">¿Qué quieres auditar hoy?</p>
+        <p class="avb-caja-t" id="avbCajaT"><span id="avbCajaTx">¿Qué quieres auditar hoy?</span><button type="button" class="avb-caja-flecha" id="avbCajaBtn" aria-controls="avbCajaCuerpo" aria-expanded="true" aria-label="Mostrar u ocultar la caja de pregunta"><svg class="avb-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></p>
+        <div class="avb-box-cuerpo" id="avbCajaCuerpo">
         <div class="avb-box-arriba">
           <div class="avb-seg" role="group" aria-label="Modo del Auditor">
               <button type="button" data-avb-modo="inspector" data-pista="Investigación completa, con dictamen sellado" title="Investigación completa, con dictamen sellado" aria-pressed="false"><svg class="avb-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Inspector</span> <i class="avb-pro" aria-label="Pro">Pro</i></button>
@@ -245,6 +246,7 @@
           <button type="submit" id="avbEnvia"><span>Dictaminar</span><svg class="avb-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
         <p class="avb-costo" id="avbCosto" aria-live="polite"></p>
+        </div>
       </form>
       <section class="avb-chatcard" id="avbChat" aria-labelledby="avbChatT" hidden>
         <div class="avb-rbar" id="avbRbar">
@@ -620,27 +622,27 @@
         <a href="indice.html">Índice general</a>
         <a href="aviso-de-privacidad.html">Aviso de privacidad</a>
         <a href="derecho-de-replica.html">Derecho de réplica</a>
-        <span>Auditavisión · Toda cifra lleva su fuente oficial · Versión publicada: <b>20261128i</b></span>
+        <span>Auditavisión · Toda cifra lleva su fuente oficial · Versión publicada: <b>20261128j</b></span>
       </nav>
       </div>
       </details>
     </div>
   </footer>
 
-  <script src="assets/auditor/js/apartados.js?v=20261128i"></script>
-  <script src="assets/auditor/js/comunidad.js?v=20261128i"></script>
-  <script src="assets/auditor/js/auditor-bento.js?v=20261128i"></script>
-  <script src="assets/auditor/js/municipios-efipem.js?v=20261128i"></script>
-  <script src="assets/auditor/js/municipios-inversion.js?v=20261128i"></script>
-  <script src="assets/auditor/js/municipios-deuda.js?v=20261128i"></script>
-  <script src="assets/auditor/js/municipios-poblacion.js?v=20261128i"></script>
-  <script src="assets/auditor/js/municipios-fraude.js?v=20261128i"></script>
-  <script src="assets/auditor/js/asistente-base.js?v=20261128i"></script>
-  <script src="assets/auditor/js/verificador.js?v=20261128i"></script>
-  <script src="assets/auditor/js/fiscal-simulador.js?v=20261128i"></script>
-  <script src="assets/auditor/js/fiscal-calculo.js?v=20261128i"></script>
-  <script src="assets/auditor/js/asistente-charla.js?v=20261128i"></script>
-  <script src="assets/auditor/js/insp-visual.js?v=20261128i"></script>
-  <script src="assets/auditor/js/asistente.js?v=20261128i"></script>
+  <script src="assets/auditor/js/apartados.js?v=20261128j"></script>
+  <script src="assets/auditor/js/comunidad.js?v=20261128j"></script>
+  <script src="assets/auditor/js/auditor-bento.js?v=20261128j"></script>
+  <script src="assets/auditor/js/municipios-efipem.js?v=20261128j"></script>
+  <script src="assets/auditor/js/municipios-inversion.js?v=20261128j"></script>
+  <script src="assets/auditor/js/municipios-deuda.js?v=20261128j"></script>
+  <script src="assets/auditor/js/municipios-poblacion.js?v=20261128j"></script>
+  <script src="assets/auditor/js/municipios-fraude.js?v=20261128j"></script>
+  <script src="assets/auditor/js/asistente-base.js?v=20261128j"></script>
+  <script src="assets/auditor/js/verificador.js?v=20261128j"></script>
+  <script src="assets/auditor/js/fiscal-simulador.js?v=20261128j"></script>
+  <script src="assets/auditor/js/fiscal-calculo.js?v=20261128j"></script>
+  <script src="assets/auditor/js/asistente-charla.js?v=20261128j"></script>
+  <script src="assets/auditor/js/insp-visual.js?v=20261128j"></script>
+  <script src="assets/auditor/js/asistente.js?v=20261128j"></script>
 </body>
 </html>
