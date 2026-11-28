@@ -119,6 +119,22 @@ def _txt(t):
     return _h.unescape(re.sub(r'<[^>]+>', '', t or '')).strip()
 
 
+def _corta(t, tope=110):
+    """La descripción de una tarjeta, en una línea: la primera oración si cabe; si no, hasta la última palabra entera."""
+    t = re.sub(r'\s+', ' ', t or '').strip()
+    t = re.sub(r'\s*…$', '', t)  # la descripción de la página ya puede venir cortada
+    if len(t) <= tope:
+        return t
+    for m in re.finditer(r'\.(?=\s)', t[:tope]):
+        o = t[:m.end()]
+        if len(o) >= 30 and not re.search(r'\b(arts?|núm|fr|p|pp|vs|etc|Lic|Dr|Sr|Sra|[A-Z])\.$|\d\.$', o):
+            return o
+    c = t[:tope + 1]
+    c = c[:c.rfind(' ')] if ' ' in c else c[:tope]
+    c = re.sub(r'(?:[\s,;:(«—-]+(?:de|del|a|al|y|o|la|el|los|las|en|que|lo|su|sus|con|por|para|un|una|se))+$', '', c.rstrip(' ,;:(«—-'), flags=re.I)
+    return c.rstrip(' ,;:(«—-') + '…'
+
+
 def paginas_dim():
     """Las diez páginas del Planisferio con todo lo que trae cada dimensión (planisferio-dim-<id>.html). Se arman con las
     páginas ya generadas: su título, su entrada y su sección (la miga que va antes de ella). No traen cifras."""
@@ -140,7 +156,7 @@ def paginas_dim():
         grupo = cr[-1][1] if cr and cr[-1][0] not in (DIM_PAG % d, 'planisferio.html', 'index.html') else ''
         tit = _txt(h1.group(1)) if h1 else b
         desc = _txt(_h.unescape(de.group(1))) if de else ''
-        por.setdefault(d, {}).setdefault(grupo, []).append((tit, desc[:170] + ('…' if len(desc) > 170 else ''), b))
+        por.setdefault(d, {}).setdefault(grupo, []).append((tit, _corta(desc), b))
     out = []
     for d, ico, nom, que, *_ in planisferio.DIMENSIONES:
         G = por.get(d, {})
@@ -149,13 +165,12 @@ def paginas_dim():
         for g in sorted(G, key=lambda g: (g != '', -len(G[g]), g)):
             secs.append({'id': 'g-' + (re.sub(r'[^a-z0-9]+', '-', g.lower()).strip('-') or 'principal'),
                          'titulo': g or 'Lo principal', 'texto': '%d %s' % (len(G[g]), 'página' if len(G[g]) == 1 else 'páginas'),
-                         'tarjetas': [(ico, _h.escape(t), _h.escape(x), f, '', '') for t, x, f in G[g]]})
+                         'tarjetas': [('', _h.escape(t), _h.escape(x), f, '', '') for t, x, f in G[g]]})
         out.append({
             'archivo': DIM_PAG % d, 'menu': '%s · todo lo de esta dimensión' % nom, 'menu_archivo': 'planisferio.html',
-            'padre': ('planisferio.html', 'Planisferio'), 'icono': ico, 'lema': 'Planisferio · dimensión %s' % nom.lower(),
+            'padre': ('planisferio.html', 'Planisferio'), 'icono': ico, 'sin_icono_lema': True, 'lema': 'Planisferio · dimensión %s' % nom.lower(),
             'titulo': 'Dimensión %s: todo lo que trae' % nom.lower(),
-            'entrada': ('%s Aquí está todo lo de esta dimensión: %d páginas, cada una autónoma y con sus fuentes. Antes vivían en la '
-                        'Enciclopedia; desde la Ronda 7 viven en el Planisferio. Las cifras son las mismas: solo cambió por dónde se llega.') % (_h.escape(que), n),
+            'entrada': '%s %d %s, cada una con sus fuentes.' % (_h.escape(que), n, 'página' if n == 1 else 'páginas'),
             'secciones': secs or [{'id': 'g-vacia', 'titulo': 'Por ahora, solo el mapa', 'texto': 'Esta dimensión aún no tiene páginas propias fuera del mapa y los portales.', 'tarjetas': []}],
             'sin_saltos': True})
     return out

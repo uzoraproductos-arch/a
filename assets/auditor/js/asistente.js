@@ -418,9 +418,9 @@
   function iaHtml(q) {
     if (!funcionBase || !window.fetch) return '';
     return '<div class="pa-rec pa-ia"><p class="pa-mas-t">Búscalo con el Auditor IA</p>' +
-      '<p class="pa-chico">Una inteligencia artificial puede <b>buscar en las fichas y en la base fiscal de la plataforma</b> y redactarte una respuesta solo con lo que encuentre. ' +
-      'Cada cifra que escriba se coteja contra esos documentos; si escribe una que no está, la descartamos y no te mostramos nada. ' +
-      'Tu pregunta viaja a la IA sin RFC, CURP, correo ni teléfono: lo explica el <a href="aviso-de-privacidad.html#ia">aviso de privacidad</a>.</p>' +
+      '<p class="pa-chico">Una inteligencia artificial <b>busca en las fichas y en la base fiscal</b> y redacta solo con lo que encuentra. ' +
+      'Si escribe una cifra que no está en esos documentos, se descarta la respuesta. ' +
+      'Tu pregunta viaja sin RFC, CURP, correo ni teléfono (<a href="aviso-de-privacidad.html#ia">aviso de privacidad</a>).</p>' +
       '<p><button type="button" class="pa-boton pa-ia-btn" data-pa-ia="' + esc(q) + '">' + ICO_IA + '<span>Buscar y redactar con el Auditor IA</span></button></p>' +
       '<div class="pa-ia-sal" aria-live="polite"></div></div>';
   }
@@ -452,14 +452,14 @@
     var q = bt.getAttribute('data-pa-ia'), sal = bt.closest('.pa-ia').querySelector('.pa-ia-sal');
     if (!window.fetch) return;
     bt.disabled = true;
-    sal.innerHTML = '<p class="pa-chico pa-ia-espera">Buscando en las fichas y en la base fiscal de la plataforma… puede tardar hasta un minuto.</p>';
+    sal.innerHTML = '<p class="pa-chico pa-ia-espera">Buscando en las fichas y en la base fiscal… hasta un minuto.</p>';
     /* Las fichas más cercanas del buscador de la página van de adelanto (cuatro como mucho); la función las lee de lo publicado. */
     postea('auditor-ia', { pregunta: preguntaIa(q), modo: 'agente', fichas: idsIa(q).slice(0, 4), version: selloSitio() }).then(function (j) {
       if (j && j.ok) {
         var fu = iaFuentes(j.fuentes);
         sal.innerHTML = '<div class="pa-resp">' + parrafos(j.respuesta) + '</div>' +
           (fu ? '<p class="pa-mas-t">De dónde sale</p><ul class="pa-ia-fu">' + fu + '</ul>' : '') +
-          '<p class="pa-chico pa-ia-aviso">' + ICO_IA + '<span>' + esc(j.aviso || 'Redactado por inteligencia artificial solo con lo que encontró en la plataforma. Verifica en los documentos.') + '</span></p>' +
+          '<p class="pa-chico pa-ia-aviso">' + ICO_IA + '<span>' + esc(j.aviso || 'Redactado por IA solo con lo que encontró en la plataforma. Verifica en los documentos.') + '</span></p>' +
           (j.sin_respuesta ? iaBuzon(sal, q) : '');
         bt.hidden = true;
       } else {

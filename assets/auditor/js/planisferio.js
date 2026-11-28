@@ -54,7 +54,7 @@
     var f = document.getElementById('plUbica');
     if (!f) return;
     var selE = document.getElementById('plUbEnt'), selM = document.getElementById('plUbMun'), ir = document.getElementById('plUbIr'), padron = null;
-    var TODOS = '<option value="">Todos sus municipios (portal estatal)</option>';
+    var TODOS = '<option value="">Todo el estado</option>';
     function trae() {
       if (window.AUDIT_MUNICIPIOS) return Promise.resolve(window.AUDIT_MUNICIPIOS);
       if (!padron) padron = new Promise(function (ok, mal) {

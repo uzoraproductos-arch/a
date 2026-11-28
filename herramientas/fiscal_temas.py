@@ -39,6 +39,7 @@ SIM_TITULO = 'Simulador y Blindaje Fiscal 2027'
 PRE = 'fiscal-'          # el id de cada pendiente en el Registro: fiscal-<id>
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 RIGE = 'rige desde el 1 de enero de 2027'
+RIGEN = RIGE.replace('rige', 'rigen', 1)   # con sujeto en plural (Ronda 43)
 NO_ASESORIA = 'Es lo que dice el texto oficial, no una asesoría fiscal: tu caso puede tener particularidades que aquí no se ven.'
 
 # Cómo se nombra en corto cada fuente (su nombre completo y su fecha salen de fuentes.json).
@@ -198,8 +199,55 @@ def _valor_txt(i):
             tx = N(i, k)
         else:
             tx = P(i, k)
-        partes.append(tx if len(v) == 1 else '%s: %s' % (k.replace('_', ' '), tx))
-    return '; '.join(partes)
+        if len(v) == 1:
+            return tx
+        if k not in FORMA:
+            raise SystemExit('fiscal_temas.py: el valor «%s» de %s no tiene cómo decirse (FORMA)' % (k, i))
+        if k in ('veces_uma', 'veces_uma_anual'):
+            tx = veces_uma(x, 'anual' if k.endswith('anual') else 'diaria')
+        elif k == 'adeudos_hasta_ejercicio':
+            tx = _e(str(int(x)))  # un año, sin separador de miles
+        pega, molde = FORMA[k]
+        partes.append([k, pega, molde % tx])
+    for j, p in enumerate(partes):   # los pesos van junto a las veces de la UMA que les dan origen
+        if p[0] == 'pesos' and j and not partes[j - 1][0].startswith('veces'):
+            q = next((m for m, o in enumerate(partes) if o[0].startswith('veces')), None)
+            if q is not None:
+                partes.insert(q + 1, partes.pop(j))
+            break
+    return ''.join((p[1] if j else '') + p[2] for j, p in enumerate(partes))
+
+
+def veces(n, de):
+    """«1 vez la UMA anual», «5 veces la UMA anual»."""
+    return '%s %s %s' % (_e(_num(n)), 'vez' if n == 1 else 'veces', de)
+
+
+def veces_uma(n, cual):
+    return '%s UMA %s' % (_e(_num(n)), cual if n == 1 else cual + ('es' if cual.endswith('l') else 's'))
+
+
+# Ronda 43: cómo se dice cada parte de un valor con varias claves (antes salía «veces uma anual: 5; pesos: …»). Cada clave
+# lleva con qué se pega a la anterior y su molde; solo ordena y rotula lo que ya está en la base, no agrega cifras.
+FORMA = {
+    'diaria': ('; ', '%s diaria'), 'mensual': ('; ', '%s mensual'), 'anual': ('; ', '%s anual'),
+    'porcentaje_uma_mensual': ('; ', '%s de la UMA mensual'), 'limite_ingreso_mensual': ('; ', 'ingreso mensual de hasta %s'),
+    'veces_uma': ('; ', '%s'), 'veces_uma_anual': (' o ', '%s'), 'pesos': (' ', '(%s)'), 'porcentaje_ingresos': (' o ', '%s de los ingresos'),
+    'porcentaje_general': ('; ', '%s en general'), 'porcentaje_gobierno': ('; ', '%s a gobiernos'),
+    'preescolar': ('; ', 'preescolar %s'), 'primaria': ('; ', 'primaria %s'), 'secundaria': ('; ', 'secundaria %s'),
+    'profesional_tecnico': ('; ', 'profesional técnico %s'), 'bachillerato': ('; ', 'bachillerato %s'),
+    'transporte_y_entrega': ('; ', 'transporte y entrega %s'), 'hospedaje': ('; ', 'hospedaje %s'), 'enajenacion_y_servicios': ('; ', 'enajenación y servicios %s'),
+    'porcentaje': ('; ', '%s'), 'adeudos_hasta_ejercicio': ('; ', 'adeudos de %s o anteriores'), 'pago_a_mas_tardar': ('; ', 'pago a más tardar el %s'),
+    'umbral': ('; ', 'umbral %s'), 'factor': ('; ', 'factor %s'), 'factor_menor_o_igual': ('; ', 'factor %s si es menor o igual'), 'factor_mayor': ('; ', 'factor %s si es mayor'),
+    'adquiridos_desde': ('; ', 'adquiridos del %s'), 'adquiridos_hasta': (' ', 'al %s'),
+    'tasa': ('; ', '%s'), 'retorno_a_mas_tardar': ('; ', 'retorno a más tardar el %s'),
+    'minima': ('; ', 'de %s'), 'maxima': (' ', 'a %s'),
+    'hasta_12_meses': ('; ', 'hasta 12 meses, %s'), 'de_12_a_24_meses': ('; ', 'de 12 a 24 meses, %s'), 'mas_de_24_meses_o_diferido': ('; ', 'más de 24 meses o diferido, %s'),
+    'antes_del_acta_final_paga': ('; ', 'antes del acta final paga %s'), 'despues_paga': ('; ', 'después paga %s'),
+    'anios': ('; ', '%s años'), 'anios_ampliado': ('; ', '%s años en el plazo ampliado'),
+    'fecha_de_ley': ('; ', 'fecha de ley, %s'), 'vence': ('; ', 'vence el %s'),
+    'solicitud_creditos_firmes': ('; ', 'solicitud de créditos firmes, %s'), 'pago_adeudos_2025_o_anteriores': ('; ', 'pago de adeudos de 2025 o anteriores, %s'),
+}
 
 
 # ---------------------------------------------------------------- los temas del chat
@@ -800,7 +848,7 @@ def pagina():
     ]
     return {
         'archivo': ARCHIVO, 'menu': TITULO, 'menu_archivo': 'aprende.html', 'padre': ('aprende.html', 'Aprende'),
-        'icono': '🧾', 'titulo': TITULO, 'lema': 'Lo que cambia y lo que no el 1 de enero de 2027, las cifras vigentes y las fechas, con su cita',
+        'icono': '', 'sin_icono_lema': True, 'titulo': TITULO, 'lema': 'Lo que cambia y lo que no el 1 de enero de 2027, las cifras vigentes y las fechas, con su cita',
         'estilos': ['asistente.css'],
         'entrada': ('La reforma a la Ley del ISR y la Ley de Ingresos de 2027 ya se publicaron en el DOF y rigen desde el 1 de enero de 2027. Aquí está qué cambia, qué no, '
                     'las tarifas y los topes vigentes, el calendario de 2027 y, con su nombre, lo que todavía falta por publicarse. Ninguna cifra está escrita a mano: '

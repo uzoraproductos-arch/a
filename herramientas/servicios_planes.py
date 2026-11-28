@@ -90,11 +90,10 @@ def hero(contadores, operan=True):
     tira = ''.join('<li><b>%s</b> <span>%s</span></li>' % (format(v, ','), html.escape(et))
                    for k, v, et, *_ in contadores if k in ('69b', 'contratos', 'municipios', 'predial'))
     return '''<div class="svp-hero">
-          <p class="svp-pre">%s Servicios y Planes</p>
+          <p class="svp-pre" aria-hidden="true">%s Servicios y Planes</p>
           <p class="svp-hero-tit">Lo que dicen los documentos, antes de que decidas.</p>
-          <p class="svp-hero-tx">Antes de pagarle a un proveedor, de comprar una casa, de votar o de recibir un gobierno: cruzamos la lista 69-B del SAT,
-          los contratos públicos, la ASF y la ley.</p>
-          <p class="svp-hero-acc"><a class="svp-btn svp-btn-of" href="#precio-fundador">Ver qué es gratis y los planes %s</a>
+          <p class="svp-hero-tx">Cruzamos la lista 69-B del SAT, los contratos públicos, la ASF y la ley.</p>
+          <p class="svp-hero-acc"><a class="svp-btn svp-btn-of" href="#precio-fundador">Ver los planes %s</a>
           <a class="svp-btn" href="#necesitas">Ver los servicios</a></p>
           %s
           <a class="svp-tira" href="base-al-dia.html"><ul>%s</ul><span>La base, al día: conteos de sus archivos <span class="est-chip est-derivado">auditada</span></span></a>
@@ -104,11 +103,11 @@ def hero(contadores, operan=True):
 def regla(operan=True):
     """La regla del cobro, una sola en toda la sección (Ronda 30): revisarlo tú, con plan o por encargo."""
     import monetizacion as mo
-    enc = ('Lo hacemos nosotros y se cotiza por escrito antes de empezar. Hoy, con un código de acceso vigente.' if operan
-           else 'Lo hacemos nosotros y se cotiza por escrito. Se abre con el lanzamiento de la plataforma.')
+    enc = ('Se cotiza por escrito. Hoy, con código vigente.' if operan
+           else 'Se cotiza por escrito. Abre con el lanzamiento.')
     return ('<ul class="svp-regla" aria-label="Cómo se cobra">'
-            '<li>%s<span><b>Revísalo tú</b> Gratis o con tokens, aquí mismo: %d gratis cada mes.</span></li>'
-            '<li>%s<span><b>Con un plan</b> Más tokens cada mes, con Precio Fundador.</span></li>'
+            '<li>%s<span><b>Revísalo tú</b> Gratis o con tokens: %d gratis al mes.</span></li>'
+            '<li>%s<span><b>Con un plan</b> Más tokens, con Precio Fundador.</span></li>'
             '<li>%s<span><b>Por encargo</b> %s</span></li></ul>') % (
         ico('lupa', 18), mo.PRECIO_FUNDADOR['libre']['bienvenida'], ico('boleto', 18), ico('documento', 18), enc)
 
@@ -137,11 +136,11 @@ def precios():
     pide = lambda que, txt, of=False: ('<a class="svp-btn svp-plan-btn%s" href="%s?pedir=1&amp;interes=%s" data-directa="seo">%s</a>'
                                        % (' svp-btn-of' if of else '', CANJE, quote(que), html.escape(txt)))
     libre = ('<article class="svp-plan"><h3>%s</h3><p class="svp-precio">%s <small>%s</small></p>'
-             '<ul>%s<li>%s<span>%d tokens gratis cada mes, en tu navegador, sin cuenta ni tarjeta</span></li></ul>'
+             '<ul>%s<li>%s<span>%d tokens gratis cada mes, sin cuenta ni tarjeta</span></li></ul>'
              '<a class="svp-btn svp-plan-btn svp-btn-mar" href="%s">Empezar gratis</a></article>') % (
         L['nombre'], mo.pesos(0), html.escape(L['nota'].lower()), lis(L['incluye']), ico('check', 16), L['bienvenida'], AUDITOR)
     paq = ('<article class="svp-plan"><h3>Paquetes de tokens</h3><p class="svp-precio">Pago único <small>sin mensualidad</small></p><ul>%s</ul>'
-           '<p class="svp-plan-n">Para cuando se te acaban los tokens gratis del mes. Lo que gasta cada acción está en la tabla de abajo.</p>%s</article>') % (
+           '<p class="svp-plan-n">Para cuando se acaban los gratis del mes.</p>%s</article>') % (
         ''.join('<li>%s<span><b>%s</b> · %d tokens</span></li>' % (ico('check', 16), mo.pesos(p['precio']), p['tokens']) for p in F['paquetes']),
         pide('Paquete de tokens', 'Solicitar código de recarga'))
     planes = ''.join(
@@ -153,7 +152,7 @@ def precios():
         for j, p in enumerate(F['planes']))
     med = F['medida']
     medida = ('<article class="svp-plan"><h3>%s</h3><p class="svp-precio">A medida <small>desde %s al mes</small></p><ul>%s</ul>'
-              '<p class="svp-plan-n">Para dependencias, ayuntamientos y corporativos: se arma contigo y se cotiza por escrito.</p>'
+              '<p class="svp-plan-n">Se arma contigo y se cotiza por escrito.</p>'
               '<a class="svp-btn svp-plan-btn" href="%s">Solicitar cotización</a></article>') % (
         html.escape(med['nombre']), mo.pesos(med['desde']), lis(med['incluye']), COTIZA)
     consumo = ''.join('<tr><th scope="row">%s</th><td>%d token%s</td></tr>' % (html.escape(q), t, '' if t == 1 else 's')
@@ -168,17 +167,15 @@ def precios():
           %s
           %s
         </div>
-        <p class="svp-nota svp-hoy">%s <span><b>Hoy se opera con códigos piloto y promocionales: nada se cobra en esta página.</b> Los botones de los paquetes y
-        de los planes abren la solicitud de tu código, con lo que elegiste ya anotado; los pagos en línea se activan después.
-        ¿Ya tienes código? <a href="%s" data-directa="seo">Canjéalo</a>.</span></p>
+        <p class="svp-nota svp-hoy">%s <span><b>Nada se cobra en esta página: hoy se opera con códigos piloto.</b> Cada botón abre la solicitud de tu código.
+        ¿Ya tienes uno? <a href="%s" data-directa="seo">Canjéalo</a>.</span></p>
         <details class="svp-consumo">
           <summary>%s Lo que gasta cada acción y lo que siempre es gratis</summary>
           <div class="svp-consumo-dos">
             %s
             %s
           </div>
-          <p class="svp-nota">Precios en pesos mexicanos, publicados por decisión del autor el %s. Tu saldo vive en tu navegador; un código de recarga
-          le suma tokens.</p>
+          <p class="svp-nota">Precios en pesos mexicanos, publicados el %s. Tu saldo vive en tu navegador; un código de recarga le suma tokens.</p>
         </details>%s''' % (
         M[0], libre, paq, planes, medida, ico('llave', 18), CANJE, ico('boleto', 18),
         tabla('Lo que gasta tokens', 'Tokens', consumo), tabla('Lo que siempre es gratis', 'Costo', gratis), F['decision'], M[1])
@@ -187,10 +184,30 @@ def precios():
 def codigo():
     return '''<div class="svp-codigo">
           <span class="svp-ico svp-ico-oro">%s</span>
-          <p><b>¿Tienes un código promocional o de cortesía?</b> Si eres cliente frecuente, invitado o participaste en un piloto, tu código
-          suma tokens o abre los encargos. Se canjea en la entrada, en un paso.</p>
+          <p><b>¿Tienes un código promocional o de cortesía?</b> Suma tokens o abre los encargos. Se canjea en un paso.</p>
           <a class="svp-btn svp-btn-of" href="%s" data-directa="seo">%s Canjear mi código</a>
         </div>''' % (ico('boleto', 22), CANJE, ico('llave', 16))
+
+
+# Ronda 43 (28-11-2026): la línea de cada tarjeta del mostrador, en corto. La descripción completa sigue en la ficha del
+# servicio (SERVICIOS de apartados.py): aquí no va ninguna cifra ni se dice que un servicio mide lo que no mide.
+CORTA = {
+    'diligencia': 'Lo que los documentos públicos dicen de una empresa: contratos, lista 69-B, sancionados y ASF.',
+    'contrapartes': 'Tus clientes y proveedores, todos a la vez, contra las listas del SAT, Sancionados, la OFAC y la ONU.',
+    'seguimiento': 'Tu cartera contra la lista 69-B cada semana, o un tema que cambia, vigilado por ti.',
+    'facturas': 'Cientos de facturas (XML) de una vez: resumen por proveedor, cruce con la 69-B y señales para revisar.',
+    'nomina': 'Una segunda mirada a la nómina que ya calculó tu sistema: los recibos (XML) contra la ley.',
+    'gobernanza': 'Qué papeles guarda tu empresa, hasta cuándo y con qué ley.',
+    'radiografia': 'Un gobierno en un solo documento: lo que le entra, lo que gasta, su deuda y lo que dejó por aclarar.',
+    'temporada': 'El verificador de notas y la memoria de promesas para tu redacción durante la campaña.',
+    'entrega': 'Para el gobierno que entra: lo que dicen los documentos de lo que recibe, antes de firmar.',
+    'revision': 'Una pregunta delimitada, revisada contra los documentos públicos que la responden.',
+    'expediente': 'Un caso completo: quién, cuánto, cuándo y qué documento lo acredita.',
+    'capacitacion': 'Talleres con casos mexicanos reales: la ASF, las facturas y la 69-B, y cómo leer el presupuesto.',
+    'licencia': 'Las herramientas y los datos de la plataforma, dentro de tu institución.',
+    'simulacion': 'Tu caso pasado por los simuladores de la plataforma, con tus números.',
+    'escenarios': 'Qué pasa si…: el presupuesto repartido de otra forma y las megaobras en el tiempo.',
+}
 
 
 def catalogo(servicios, lineas, cobro, perfiles, sf):
@@ -203,6 +220,9 @@ def catalogo(servicios, lineas, cobro, perfiles, sf):
     nom_l = {l[0]: l[2] for l in lineas}
     orden = [l[0] for l in lineas]
     tok = mo.consumo('servicio')
+    falta = [s[0] for s in servicios if s[0] not in CORTA]
+    if falta:
+        raise SystemExit('servicios_planes.py: falta la línea corta (CORTA) de %s' % ', '.join(falta))
     chips = lambda grupo, ops: ''.join(
         '<button type="button" class="svp-chip" data-svp-f="%s" data-v="%s" aria-pressed="%s">%s</button>' % (
             grupo, v, 'true' if v == '' else 'false', html.escape(t)) for v, t in ops)
@@ -223,12 +243,12 @@ def catalogo(servicios, lineas, cobro, perfiles, sf):
             '<p class="svp-srv-pie"><em class="svp-et%s">%s</em><span>Por encargo: %s</span></p>'
             '<p class="svp-srv-acc"><a class="svp-srv-ir" href="%s" aria-label="Revisar: %s">Revisar %s</a>'
             '<a class="svp-srv-ficha" href="servicio-%s.html" aria-label="Ficha de %s">Ver su ficha</a></p></li>' % (
-                gs, s[6], ico(ICO_LINEA[s[6]], 16), html.escape(nom_l[s[6]]), _e(sf.revisa_liga(sid)), html.escape(s[2]), html.escape(s[3]),
+                gs, s[6], ico(ICO_LINEA[s[6]], 16), html.escape(nom_l[s[6]]), _e(sf.revisa_liga(sid)), html.escape(s[2]), html.escape(CORTA[sid]),
                 ' svp-et-libre' if libre else '', 'Gratis' if libre else '%d tokens' % tok,
                 html.escape(cobro[sid][0].lower() + cobro[sid][1:]), _e(sf.revisa_liga(sid)), _e(s[2]), ico('flecha', 14), sid, _e(s[2])))
     return ('%s\n        <ul class="svp-mostrador" id="svpMostrador">\n%s\n        </ul>\n'
             '        <p class="svp-vacio" id="svpVacio" hidden>Ningún servicio con esos dos filtros. <button type="button" class="svp-chip" id="svpTodos">Ver todos</button></p>\n'
-            '        <p class="svp-nota"><b>Gratis</b> o <b>%d tokens</b> es lo que gasta revisarlo tú, aquí mismo, en su Inspector. <b>Por encargo</b> lo hacemos '
-            'nosotros y se cotiza por escrito antes de empezar. Revisar no te libra de nada ni cumple por ti ante una autoridad: te da las señales, con su '
-            'documento, para que decidas. Cada perfil, con su fundamento, en <a href="servicios-tu-perfil.html">Tu perfil</a>.</p>') % (
+            '        <p class="svp-nota"><b>Gratis</b> o <b>%d tokens</b> es lo que gasta revisarlo tú en su Inspector; <b>por encargo</b> se cotiza por escrito. '
+            'Revisar no te libra de nada ni cumple por ti ante una autoridad: te da las señales, con su documento. '
+            'Cada perfil, en <a href="servicios-tu-perfil.html">Tu perfil</a>.</p>') % (
         filtros, '\n'.join(tarjetas), tok)

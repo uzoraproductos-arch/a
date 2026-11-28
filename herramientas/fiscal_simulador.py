@@ -43,8 +43,7 @@ NIVELES = [('preescolar', 'Preescolar'), ('primaria', 'Primaria'), ('secundaria'
            ('bachillerato', 'Bachillerato o equivalente')]
 PLATAFORMAS = [('transporte_y_entrega', 'Transporte de pasajeros o entrega de bienes'), ('hospedaje', 'Hospedaje'),
                ('enajenacion_y_servicios', 'Venta de bienes o prestación de servicios')]
-NO_ASESORIA = ('Es una cuenta aproximada con el texto oficial: no es tu declaración ni una asesoría fiscal, y no sustituye a tu contador. '
-               'Nada de lo que escribes sale de tu navegador.')
+NO_ASESORIA = 'No es tu declaración ni una asesoría fiscal, y no sustituye a tu contador. Nada de lo que escribes sale de tu navegador.'
 D, P, T, N, F = ft.D, ft.P, ft.T, ft.N, ft.F
 e = html.escape
 
@@ -169,7 +168,7 @@ def casilla(i, tx, grupo):
 
 def botones(ej):
     return ('<p class="fsim-botones"><button type="submit" class="fsim-pri">Calcular</button> '
-            '<button type="button" class="fsim-sec" data-fs-ej="%s">Probar con un ejemplo ficticio</button> '
+            '<button type="button" class="fsim-sec" data-fs-ej="%s">Cargar ejemplo</button> '
             '<button type="reset" class="fsim-sec">Limpiar</button></p>') % e(json.dumps(ej), quote=True)
 
 
@@ -184,30 +183,37 @@ def fundamento(ids, pend=()):
     h = ''.join(ft.textual(i) for i in ids)
     if pend:
         h += '<p><b>Lo que todavía no se publica o no se cotejó:</b></p><ul class="pa-lista">%s</ul>' % ''.join(ft.pend(i) for i in pend)
-    return '<details class="fis-notas fsim-fund"><summary>El fundamento de esta cuenta, con su cita</summary><div class="fsim-fund-c">%s</div></details>' % h
+    return '<div class="fsim-fund"><h4 class="fsim-h4">El fundamento, con su cita</h4>%s</div>' % h
+
+
+def reglas(*partes):
+    """Ronda 43: las reglas, las tablas y las citas de un módulo, en un solo desplegable; arriba queda la cuenta."""
+    return ('<details class="fis-notas fsim-reglas"><summary>Reglas, tablas y fundamento legal</summary><div class="fsim-fund-c">%s</div></details>'
+            % ''.join(partes))
 
 
 def oficial_auditada():
-    return ('<p class="pa-chico fsim-leyenda"><span class="est-chip est-oficial">oficial</span> son las tasas, las tarifas y los topes, tal como están en su documento. '
-            '<span class="est-chip est-derivado">auditada</span> es la cuenta que el simulador hace con ellos y con lo que tú escribes. %s</p>' % NO_ASESORIA)
+    """La leyenda, una sola vez, al pie de la página (Ronda 43)."""
+    return ('<p class="pa-chico fsim-leyenda"><span class="est-chip est-oficial">oficial</span> tasas, tarifas y topes, como están en su documento. '
+            '<span class="est-chip est-derivado">auditada</span> la cuenta que el simulador hace con ellos. %s</p>' % NO_ASESORIA)
 
 
 def _m_resico():
-    rige = '<p class="fis-rige"><b>Ojo con la fecha:</b> el IVA opcional y el tope nuevo %s. Hasta el 31 de diciembre de 2026 valen las cifras de 2026.</p>' % ft.RIGE
+    rige = '<p class="fis-rige"><b>Ojo con la fecha:</b> el IVA opcional y el tope nuevo %s. Hasta el 31 de diciembre de 2026 valen las cifras de 2026.</p>' % ft.RIGEN
     eq = D('iva-opcional-resico-equilibrio')
     form = '<form class="fsim-form" id="fsF1" novalidate><div class="fsim-campos">%s%s%s</div>%s</form>' % (
-        campo('fs1c', 'Lo que cobras al mes, sin IVA', 'Tus ingresos efectivamente cobrados en un mes típico.'),
-        campo('fs1g', 'Tus compras y gastos del mes con IVA de %s, sin el IVA' % T('sin-cambio-iva-general'), 'Solo los que te trasladan IVA y podrías acreditar.'),
-        campo('fs1p', '¿Qué parte de lo que cobras te la pagan personas morales? (%)', 'De 0 a 100. A esa parte le retienen ISR.', '%'),
+        campo('fs1c', 'Cobros al mes (sin IVA)'),
+        campo('fs1g', 'Gastos con IVA %s (sin IVA)' % T('sin-cambio-iva-general'), 'Solo los que podrías acreditar.'),
+        campo('fs1p', 'Cobros a personas morales (%)', 'A esa parte le retienen ISR.', '%'),
         botones({'fs1c': '60000', 'fs1g': '20000', 'fs1p': '50'}))
-    return (rige + form + '<div class="fsim-res" id="fsR1" aria-live="polite"></div>' +
+    return (rige + form + '<div class="fsim-res" id="fsR1" aria-live="polite"></div>' + reglas(
             '<p class="fis-op"><b>El punto de equilibrio</b> %s: <b>%s</b> del IVA que trasladas. %s. %s</p>'
             % (ft.chip('iva-opcional-resico-equilibrio'), T('iva-opcional-resico-equilibrio'), e(ft._e(eq['operacion'])), e(eq['nota'])) +
             '<ul class="fis-lista">%s%s%s%s</ul>' % (
-                li('iva-opcional-resico-aviso'), li('iva-opcional-resico-sin-acreditamiento'), li('retencion-resico-pm'), li('resico-pf-sin-deducciones')) +
+                li('iva-opcional-resico-aviso'), li('iva-opcional-resico-sin-acreditamiento'), li('retencion-resico-pm'), li('resico-pf-sin-deducciones')),
             fundamento(['iva-opcional-resico-7', 'iva-opcional-resico-sin-acreditamiento', 'iva-opcional-resico-aviso', 'iva-opcional-resico-equilibrio', 'retencion-iva-dos-terceras',
-                        'resico-pf-tope-2027', 'resico-pf-salida-2027', 'retencion-resico-pm'], ['rmf-2027', 'isr-tarifas-2027']) +
-            ft._tarifa('resico-pf-mensual-2026', False) + ft._tarifa('resico-pf-mensual-2027', False) + oficial_auditada())
+                        'resico-pf-tope-2027', 'resico-pf-salida-2027', 'retencion-resico-pm'], ['rmf-2027', 'isr-tarifas-2027']),
+            ft._tarifa('resico-pf-mensual-2026', False) + ft._tarifa('resico-pf-mensual-2027', False)))
 
 
 def _m_anual():
@@ -216,27 +222,27 @@ def _m_anual():
              ('fs2o5', 'Avisé por escrito a mi patrón que presentaría la declaración')]
     niveles = ''.join('<option value="%s">%s (hasta %s)</option>' % (k, n, P('colegiaturas', k)) for k, n in NIVELES)
     form = ('<form class="fsim-form" id="fsF2" novalidate><div class="fsim-campos">%s%s</div>'
-            '<fieldset class="fsim-grupo"><legend>¿Estoy obligado a presentarla? Marca lo que te pasó en 2026</legend>%s</fieldset>'
+            '<fieldset class="fsim-grupo"><legend>¿Estoy obligado? Marca lo que te pasó en 2026</legend>%s</fieldset>'
             '<fieldset class="fsim-grupo"><legend>Tus deducciones del año</legend><div class="fsim-campos">%s%s%s</div>'
             '<div id="fs2cols" data-niveles="%s"></div><p><button type="button" class="fsim-sec" id="fs2mas">Agregar una colegiatura</button></p></fieldset>%s</form>') % (
-        campo('fs2i', 'Tu ingreso gravable del año por sueldos', 'El de tu constancia o tus recibos de nómina, ya sin la parte exenta.'),
-        campo('fs2r', 'El ISR que te retuvieron en el año', 'La suma de todos tus patrones.'),
+        campo('fs2i', 'Ingreso gravable del año por sueldos', 'El de tu constancia, sin la parte exenta.'),
+        campo('fs2r', 'ISR retenido en el año', 'La suma de todos tus patrones.'),
         ''.join(casilla(i, tx, 'caso') for i, tx in casos),
-        campo('fs2g', 'Deducciones que entran al tope global', 'Honorarios médicos, dentales y hospitalarios, primas de gastos médicos, intereses reales de tu crédito hipotecario.'),
-        campo('fs2f', 'Gastos funerarios', 'Hasta %s veces la UMA anual: %s.' % (N('tope-gastos-funerales', 'veces_uma_anual'), P('tope-gastos-funerales', 'pesos'))),
-        campo('fs2a', 'Aportaciones complementarias de retiro', 'Van aparte del tope global, con su propio límite.'),
+        campo('fs2g', 'Deducciones del tope global', 'Gastos médicos y hospitalarios, primas de gastos médicos, intereses reales de tu hipoteca.'),
+        campo('fs2f', 'Gastos funerarios', 'Hasta %s: %s.' % (ft.veces(ft._v('tope-gastos-funerales', 'veces_uma_anual'), 'la UMA anual'), P('tope-gastos-funerales', 'pesos'))),
+        campo('fs2a', 'Aportaciones de retiro', 'Aparte del tope global, con su propio límite.'),
         e('<option value="">Nivel educativo</option>' + niveles, quote=True),
         botones({'fs2i': '480000', 'fs2r': '82000', 'fs2g': '45000', 'fs2f': '0', 'fs2a': '20000'}))
     return ('<p>Es la declaración anual de 2026, que se presenta en 2027: vence el <b>%s</b> %s (%s).</p>'
             % (F('calendario-anual-pf-2026', 'vence'), ft.chip('calendario-anual-pf-2026'), ft.liga('calendario-anual-pf-2026')) +
-            form + '<div class="fsim-res" id="fsR2" aria-live="polite"></div>' +
+            form + '<div class="fsim-res" id="fsR2" aria-live="polite"></div>' + reglas(
             '<ul class="fis-lista">%s%s%s%s%s</ul>' % (li('anual-asalariados-obligados'), li('tope-deducciones-personales'), li('tope-aportaciones-retiro'),
-                                                     li('colegiaturas-fuera-del-tope'), li('tope-gastos-funerales')) +
+                                                     li('colegiaturas-fuera-del-tope'), li('tope-gastos-funerales')),
             '<p class="pa-chico">%s Lo que el simulador no considera: el subsidio para el empleo, los donativos y el %s de «todos tus ingresos» cuando además tienes ingresos exentos '
-            '(aquí se toma sobre el ingreso que escribes).</p>' % (e(D('anual-asalariados-obligados')['nota']), T('tope-deducciones-personales', 'porcentaje_ingresos')) +
+            '(aquí se toma sobre el ingreso que escribes).</p>' % (e(D('anual-asalariados-obligados')['nota']), T('tope-deducciones-personales', 'porcentaje_ingresos')),
             fundamento(['anual-asalariados-obligados', 'tope-deducciones-personales', 'tope-aportaciones-retiro', 'colegiaturas', 'colegiaturas-fuera-del-tope', 'isr-tarifa-anual-2026'],
-                       ['isr-tarifas-2027', 'uma-2027']) +
-            ft._tarifa('isr-tarifa-anual-2026', True) + oficial_auditada())
+                       ['isr-tarifas-2027', 'uma-2027']),
+            ft._tarifa('isr-tarifa-anual-2026', True)))
 
 
 def _m_regimenes():
@@ -248,18 +254,18 @@ def _m_regimenes():
             '<label class="fsim-campo" for="fs3p"><span class="fsim-etq">¿De qué son tus ingresos?</span><select class="fsim-inp" id="fs3p">%s</select></label>'
             '<label class="fsim-campo" for="fs3s" id="fs3sCaja" hidden><span class="fsim-etq">¿Qué haces en la plataforma?</span><select class="fsim-inp" id="fs3s">%s</select></label>'
             '%s%s</div><fieldset class="fsim-grupo"><legend>Los candados del RESICO</legend>%s</fieldset>%s</form>') % (
-        perf, sub, campo('fs3m', 'Lo que cobras al mes, sin IVA'), campo('fs3g', 'Tus gastos deducibles del mes', 'Los que tienes con factura y son de tu actividad.'),
-        casilla('fs3x', 'Estoy en alguno de estos casos: soy socio, accionista o integrante de una persona moral, resido en el extranjero con establecimiento permanente en el país, '
-                        'tengo ingresos en regímenes fiscales preferentes o cobro ingresos asimilados a salarios', 'excl'),
+        perf, sub, campo('fs3m', 'Cobros al mes (sin IVA)'), campo('fs3g', 'Gastos deducibles del mes', 'Con factura y de tu actividad.'),
+        casilla('fs3x', 'Tengo una exclusión del RESICO: socio de una persona moral, residente en el extranjero con establecimiento permanente, '
+                        'regímenes fiscales preferentes o ingresos asimilados a salarios', 'excl'),
         botones({'fs3m': '45000', 'fs3g': '15000'}))
-    return (form + '<div class="fsim-res" id="fsR3" aria-live="polite"></div>' +
+    return (form + '<div class="fsim-res" id="fsR3" aria-live="polite"></div>' + reglas(
             '<ul class="fis-lista">%s%s%s%s%s%s</ul>' % (li('resico-pf-exclusiones'), li('resico-pf-sin-deducciones'), li('isr-utilidad-actividades'),
-                                                       li('deduccion-ciega-arrendamiento'), li('plataformas-pago-definitivo'), li('sin-cambio-plataformas')) +
+                                                       li('deduccion-ciega-arrendamiento'), li('plataformas-pago-definitivo'), li('sin-cambio-plataformas')),
             '<p class="pa-chico">%s %s La comparación es solo del ISR del año: no incluye el IVA, las cuotas de seguridad social ni los impuestos locales.</p>'
-            % (e(D('resico-pf-exclusiones')['nota']), e(D('plataformas-pago-definitivo')['nota'])) +
+            % (e(D('resico-pf-exclusiones')['nota']), e(D('plataformas-pago-definitivo')['nota'])),
             fundamento(['resico-pf-exclusiones', 'resico-pf-sin-deducciones', 'isr-utilidad-actividades', 'deduccion-ciega-arrendamiento', 'retencion-plataformas-ley',
-                        'retencion-plataformas-lif', 'plataformas-pago-definitivo'], ['resico-plataformas', 'isr-tarifas-2027']) +
-            ft._tarifa('resico-pf-anual-2026', False) + ft._tarifa('resico-pf-anual-2027', False) + oficial_auditada())
+                        'retencion-plataformas-lif', 'plataformas-pago-definitivo'], ['resico-plataformas', 'isr-tarifas-2027']),
+            ft._tarifa('resico-pf-anual-2026', False) + ft._tarifa('resico-pf-anual-2027', False)))
 
 
 def _punto(i, titulo, cuerpo, ids, pend=()):
@@ -302,12 +308,12 @@ def _m_blindaje():
                'La de personas físicas vence el <b>%s</b> y la de personas morales, el <b>%s</b>.' % (F('calendario-anual-pf-2026', 'vence'), F('calendario-anual-pm-2026', 'vence')),
                ['calendario-anual-pf-2026', 'calendario-anual-pm-2026']),
     ]
-    return ('<p>Marca lo que ya tienes resuelto. La lista se guarda solo en este navegador, si tú quieres: nunca guarda montos ni datos tuyos, y la borras con su botón.</p>'
+    return ('<p>Marca lo que ya tienes resuelto. La lista se guarda solo en este navegador, sin montos ni datos tuyos.</p>'
             '<p class="fsim-avance" id="fsAvance" aria-live="polite"></p><ul class="fsim-lista">%s</ul>'
             '<p class="fsim-botones"><button type="button" class="fsim-sec" id="fsBorra">Borrar mi lista de este navegador</button></p>'
             '<h3 class="fsim-h3">Calendario fiscal 2027</h3><p class="fsim-prox" id="fsProx" aria-live="polite"></p>%s'
-            '<h3 class="fsim-h3">Lo que falta por publicar (pendiente)</h3><p>Nada de esto se da por cerrado: cada renglón dice quién lo debe y dónde debe aparecer.</p>%s%s') % (
-        ''.join(puntos), cal[0]['bloque'], cal[1]['bloque'], oficial_auditada())
+            '<h3 class="fsim-h3">Lo que falta por publicar (pendiente)</h3><p>Cada renglón dice quién lo debe y dónde debe aparecer.</p>%s') % (
+        ''.join(puntos), cal[0]['bloque'], cal[1]['bloque'])
 
 
 def pagina():
@@ -315,30 +321,29 @@ def pagina():
     secc = [
         {'id': 'resico', 'pestana': (ico('factura'), 'Decisor RESICO 2027', 'IVA opcional o régimen general, tu ISR y el tope'),
          'titulo': 'Decisor RESICO 2027: IVA opcional o régimen general',
-         'texto': 'Escribe lo que cobras y lo que gastas en un mes típico. El simulador compara el IVA del régimen general con la opción de %s, calcula tu ISR del RESICO y te dice si cabes en el tope.'
+         'texto': 'Con lo que cobras y gastas en un mes: el IVA general contra la opción de %s, tu ISR del RESICO y si cabes en el tope.'
                   % T('iva-opcional-resico-7'), 'tarjetas': [], 'bloque': _m_resico()},
         {'id': 'anual', 'pestana': (ico('documento'), 'Declaración anual 2026', 'Sueldos: ¿estoy obligado? y saldo a favor o a cargo'),
          'titulo': 'Declaración anual 2026 de quien tiene sueldo',
-         'texto': 'Dos cuentas: si estás obligado a presentarla, y cuánto ISR resulta con tus deducciones personales, para saber si queda saldo a favor o a cargo.',
+         'texto': 'Si estás obligado a presentarla y si te queda saldo a favor o a cargo con tus deducciones.',
          'tarjetas': [], 'bloque': _m_anual()},
         {'id': 'regimenes', 'pestana': (ico('panel'), 'Comparador de regímenes', 'El ISR del año en cada régimen, lado a lado'),
          'titulo': 'Comparador de regímenes',
-         'texto': 'El ISR de un año con los mismos ingresos y gastos en cada régimen que la ley te deja elegir, lado a lado.', 'tarjetas': [], 'bloque': _m_regimenes()},
+         'texto': 'El ISR de un año con los mismos ingresos y gastos, régimen por régimen.', 'tarjetas': [], 'bloque': _m_regimenes()},
         {'id': 'blindaje', 'pestana': (ico('escudo'), 'Blindaje SAT 2027', 'Lista de pendientes tuyos y calendario'),
          'titulo': 'Lista de blindaje ante el SAT 2027 y calendario',
-         'texto': 'Lo que conviene tener en orden antes y durante 2027, cada punto con su artículo, y las fechas del año.', 'tarjetas': [], 'bloque': _m_blindaje()},
+         'texto': 'Lo que conviene tener en orden en 2027, con su artículo, y las fechas del año.', 'tarjetas': [], 'bloque': _m_blindaje()},
     ]
-    cero = ('<div class="fsim-cero">%s<p><b>Cero CIEC.</b> Todo se calcula en tu navegador: no pedimos tu Contraseña del SAT ni tu e.firma, y tus ingresos, tus gastos y tus montos '
-            'no se envían ni se guardan en ningún servidor.</p></div>') % ico('escudo', 30)
+    cero = ('<div class="fsim-cero">%s<p><b>Cero CIEC.</b> Todo se calcula en tu navegador: no pedimos tu Contraseña del SAT ni tu e.firma, y tus montos no se envían ni se guardan.</p></div>') % ico('escudo', 30)
     return {
         'archivo': ARCHIVO, 'menu': TITULO, 'menu_archivo': 'aprende.html', 'padre': ('aprende.html', 'Aprende'), 'padre2': (ft.ARCHIVO, 'Reforma fiscal 2026 → 2027'),
         'icono': '', 'sin_icono_lema': True, 'titulo': TITULO + ' · Cero CIEC', 'lema': 'Cuatro cuentas con las cifras oficiales de 2026 y de 2027, hechas en tu navegador',
         'estilos': ['asistente.css', 'fiscal-simulador.css'], 'scripts': ['fiscal-simulador.js'], 'pestanas': True, 'primera': True,
         'pista': 'Elige un módulo.',
-        'entrada': ('Un simulador para decidir con números: el IVA opcional del RESICO, tu declaración anual, qué régimen te cuesta menos ISR y lo que conviene tener en orden ante el SAT. '
-                    'Ninguna tasa, tarifa ni fecha está escrita a mano: todas se leen de la base fiscal, con su artículo y su cita, y lo que aún no se publica se dice como pendiente.'),
+        'entrada': ('El IVA opcional del RESICO, tu declaración anual, qué régimen te cuesta menos ISR y lo que conviene tener en orden ante el SAT. '
+                    'Cada tasa, tarifa y fecha sale de la base fiscal, con su artículo y su cita; lo que aún no se publica va como pendiente.'),
         'cab_bloque': cero + '<script type="application/json" id="fsDatos">%s</script>' % json.dumps(datos(), ensure_ascii=False).replace('</', '<\\/'),
-        'pie_extra': ('<p class="fsim-pie"><a class="fsim-sec" href="%s">Ver la reforma fiscal 2026 → 2027 completa</a> '
+        'pie_extra': (oficial_auditada() + '<p class="fsim-pie"><a class="fsim-sec" href="%s">Ver la reforma fiscal 2026 → 2027 completa</a> '
                       '<a class="fsim-sec" href="%s">Pregúntale al Auditor por tu caso</a></p>') % (ft.ARCHIVO, e(aud % 'Qu%C3%A9%20cambia%20en%202027', quote=True)),
         'secciones': secc}
 
@@ -411,8 +416,8 @@ def prueba():
             errores.append('%s: el número %s está escrito a mano; todo dato fiscal se lee de docs/fiscal-2027/' % (os.path.basename(ruta), n))
     # 3. Lo de 2027 se dice sin mover lo de 2026, y lo pendiente se enseña como pendiente.
     m1 = pg['secciones'][0]['bloque']
-    if ft.RIGE not in m1 or 'valen las cifras de 2026' not in m1:
-        errores.append('módulo resico: lo de 2027 se dice «%s», sin mover las cifras de 2026' % ft.RIGE)
+    if ft.RIGEN not in m1 or 'valen las cifras de 2026' not in m1:
+        errores.append('módulo resico: lo de 2027 se dice «%s», sin mover las cifras de 2026' % ft.RIGEN)
     for i in ('rmf-2027', 'isr-tarifas-2027', 'resico-plataformas', 'buzon-excepcion-resico', 'visita-cfdi-falsos-pruebas'):
         if 'data-pend="%s%s"' % (ft.PRE, i) not in ''.join(s['bloque'] for s in pg['secciones']):
             errores.append('el pendiente %s no se enseña como pendiente' % i)

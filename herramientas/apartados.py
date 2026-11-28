@@ -751,8 +751,7 @@ APARTADOS = [
         'sin_icono_lema': True,
         'titulo': 'Ágora Cívica · Comunidad',
         'lema': 'Comunidad',
-        'entrada': ('El debate público con documentos oficiales: pon a debate lo que viste en los números, sostenlo con su fuente '
-                    'y replica a quien piense distinto. Sin correo obligatorio, sin teléfono y sin rastreo.'),
+        'entrada': 'Debate lo que viste en los números, con su fuente oficial: sin correo obligatorio, sin teléfono y sin rastreo.',
         'hash_a_pagina': {'garantias': 'garantias.html', 'servicios': 'servicios.html',
                           'pase': 'donaciones.html', 'comunidad': 'comunidad.html', 'donaciones': 'donaciones.html',
                           'enciclopedia': 'planisferio.html', 'biblioteca': 'diccionario.html'},
@@ -3753,8 +3752,9 @@ def servicios():
         'archivo': 'servicios.html', 'titulo': 'Servicios y Planes',
         # Ronda 30 (27-11-2026): un solo encabezado. La cabecera de la plantilla queda solo con las migas y el título
         # para lectores de pantalla (cab_extra 'svp-cab'); lo que se ve es el encabezado de sp.hero(), con la regla del cobro.
-        'lema': 'Investigación por encargo',
-        'entrada': 'Lo que dicen los documentos, antes de que decidas: qué es gratis, los planes con Precio Fundador y los servicios, cada uno con su Inspector.',
+        # Ronda 43: la cabecera de la plantilla ya no repite el lema ni la entrada del encabezado (iban ocultos); quedan las migas y el <h1>.
+        'lema': '', 'sin_icono_lema': True, 'entrada': '',
+        'descripcion': 'Lo que dicen los documentos, antes de que decidas: qué es gratis, los planes con Precio Fundador y los servicios, cada uno con su Inspector.',
         'cab_extra': 'svp-cab',
         'sin_saltos': True, 'redirige': redir,
         'scripts': ['servicios.js', 'sv-catalogo.js'],  # las pestañas por familia y el filtro del mostrador; el Inspector vive en servicios-revisa.html
@@ -3765,14 +3765,14 @@ def servicios():
         'secciones': [
             bloque_sec('propuesta', 'Servicios y Planes', '', sp.hero(monetizacion.contadores(), SERVICIOS_OPERAN) + '\n        ' + sp.nav(), sin_cab=True),
             bloque_sec('precio-fundador', 'Qué es gratis y los planes',
-                       'La consulta es libre y lo seguirá siendo. Para ir más a fondo: tokens de pago único o un plan mensual con Precio Fundador.',
+                       'La consulta es libre. Para ir más a fondo: tokens de pago único o un plan mensual.',
                        sp.precios() + '\n        <span id="codigo-promocional"></span>' + sp.codigo()),
             bloque_sec('necesitas', 'Los %d servicios: elige el tuyo' % len(SERVICIOS),
-                       'Dinos quién eres o qué buscas y te quedan los que te sirven. Toca uno y se abre su Inspector.',
+                       'Filtra por quién eres o qué buscas. Toca uno y se abre su Inspector.',
                        '<span id="nuevo"></span><span id="para-quien"></span>' + sp.catalogo(SERVICIOS, LINEAS, COBRO, PERFILES, sf)),
             bloque_sec('que-haces', 'Cuatro revisiones para empezar', 'Lo que más se pide, a un toque.', sp.que_haces()),
             bloque_sec('arriesgas', 'Lo que arriesgas si no revisas',
-                       'Lo que dice la ley cuando un proveedor o un cliente no es lo que parece. Toca el artículo para leer su texto.', arriesga, pre='Por qué revisar'),
+                       'Lo que dice la ley cuando una contraparte no es lo que parece. Toca el artículo para leer su texto.', arriesga, pre='Por qué revisar'),
             bloque_sec('preguntas-f', 'Preguntas frecuentes', 'Lo que casi todos preguntan antes de contratar.', faq +
                        '\n        <p class="svp-nota">Los Servicios y las <a href="donaciones.html">donaciones</a> sostienen el trabajo; ninguno compra lo que publicamos.</p>'),
         ],
@@ -4356,13 +4356,12 @@ AGORA_MOLDE = '''<script type="application/json" id="agDatos">{datos}</script>
           <aside class="ag-der" aria-label="Acciones cívicas">
             <section class="ag-card ag-accion ag-accion-oro" aria-label="Cuéntanos lo que viste">
               {t_cuenta}
-              <p class="ag-card-sub">Reporta una obra o un contrato, señala un error para la fe de erratas o propón un tema para investigar.</p>
+              <p class="ag-card-sub">Reporta algo raro, señala un error o propón un tema.</p>
               <a class="ag-btn ag-btn-of ag-btn-bloque" href="comunidad.html" data-puerta>{i_pluma}Cuéntanos lo que viste</a>
             </section>
             <section class="ag-card ag-accion ag-accion-marino" aria-label="Derecho de réplica">
               {t_replica}
-              <p class="ag-card-sub">Si una publicación de la plataforma te alude, tienes derecho a que tu respuesta se publique íntegra y sin
-                comentarios, en el mismo lugar (Ley Reglamentaria del artículo 6o. constitucional en materia del Derecho de Réplica, art. 6).</p>
+              <p class="ag-card-sub">Si una publicación te alude, tu respuesta se publica íntegra y sin comentarios, en el mismo lugar (Ley del Derecho de Réplica, art. 6).</p>
               <a class="ag-btn ag-btn-bloque" href="derecho-de-replica.html">Cómo pedir tu réplica {i_flecha}</a>
             </section>
             <section class="ag-card ag-guia" aria-labelledby="agReglasTit">
@@ -4408,7 +4407,7 @@ AGORA_MOLDE = '''<script type="application/json" id="agDatos">{datos}</script>
             </section>
             <section class="ag-card" aria-labelledby="agPregTit">
               {t_preg}
-              <p class="ag-card-sub">Las propone la plataforma. Elige una y escribe tu respuesta.</p>
+              <p class="ag-card-sub">Elige una y escribe tu respuesta.</p>
               <ul class="ag-pregs">
 {preguntas}
               </ul>
@@ -4431,9 +4430,8 @@ AGORA_MOLDE = '''<script type="application/json" id="agDatos">{datos}</script>
         </div>
         <noscript><p class="sv-aviso">El Ágora necesita JavaScript para funcionar.</p></noscript>'''
 
-AGORA_AVISO = ('      <p class="sv-aviso ag-aviso"><span class="sz-et">Versión de prueba</span> Por ahora el Ágora vive '
-               '<b>solo en tu navegador</b>: lo que publiques, tus apoyos y tu perfil se guardan en este equipo y nadie más '
-               'los ve todavía. El muro público se abre cuando la plataforma tenga servidor; mientras, puedes descargar tus hilos.</p>')
+AGORA_AVISO = ('      <p class="sv-aviso ag-aviso"><span class="sz-et">Versión de prueba</span> Lo que publiques se guarda '
+               '<b>solo en tu navegador</b>: nadie más lo ve todavía. Puedes descargar tus hilos.</p>')
 
 
 def agora():
@@ -4526,9 +4524,7 @@ def comunidad():
         # Cuelga del boton de la cabecera, no de una pestana (24-10-2026).
         'archivo': 'comunidad.html', 'menu': 'Cuéntanos lo que viste', 'menu_archivo': 'comunidad.html',
         'icono': '📢', 'titulo': 'Cuéntanos lo que viste', 'lema': 'Participa: reporta, corrige y comparte',
-        'entrada': ('La plataforma mejora con quien la lee. Repórtanos algo raro con el dinero público, señala un dato que esté mal '
-                    '(con su documento) o propón un tema para investigar: son las tres rutas del botón «📢 Cuéntanos lo que viste» '
-                    'de la cabecera. Aquí están también el botón para compartir y la fe de erratas. Cada tarjeta abre su propia página.'),
+        'entrada': 'Reporta algo raro con el dinero público, señala un dato mal (con su documento) o propón un tema. También puedes compartir y ver la fe de erratas.',
         'hash_a_pagina': COMUNIDAD_ARCHIVO,
         'secciones': [{'id': 'partes', 'titulo': 'Las cinco puertas para participar', 'texto': '', 'sin_cab': True,
                        'tarjetas': [(c[2], c[3], c[4], c[1], None, None) for c in COMUNIDAD_PARTES]}],
@@ -7392,6 +7388,7 @@ def pagina(a, sello):
         texto = texto.replace('<link rel="icon" href="%s">' % FAVICON, '<link rel="icon" href="assets/auditor/img/logo-auditavision.svg" type="image/svg+xml">', 1)
         i, j = texto.find('<main'), texto.rfind('</main>')
         cuerpo = texto[i:j].replace('<span class="apartado-lema">🔎 ', '<span class="apartado-lema">').replace(' ➔', ' ' + auditor_bento.ico('flecha', 14))
+        cuerpo = re.sub(r'\s*<span class="apartado-lema"></span>|\s*<p class="apartado-entrada"></p>', '', cuerpo)  # Ronda 43
         texto = texto[:i] + cuerpo + texto[j:]
     # Ronda 24 (decisión del autor, 25-11-2026): los únicos montos de la plataforma son los de la tabla del Precio
     # Fundador (monetizacion.PRECIO_FUNDADOR), dentro de su marca. Uno fuera de ella detiene la generación.
