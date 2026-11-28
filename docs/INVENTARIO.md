@@ -173,7 +173,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `expediente-tren-toluca.html` | Expediente: Tren Interurbano México-Toluca «El Insurgente» · Auditavisión | apartados.py | 58 | 0 | 2 | 4 | 2 |
 | `expedientes-investigacion.html` | Expedientes de control interno · Auditavisión | apartados.py | 75 | 0 | 1 | 1 | 1 |
 | `expedientes.html` | Los casos por aclarar · Auditavisión | apartados.py | 45 | 0 | 1 | 1 | 1 |
-| `fiscal-reforma-2027.html` | Reforma fiscal 2026 → 2027 y calendario fiscal · Auditavisión | apartados.py | 44 | 0 | 87 | 22 | 15 |
+| `fiscal-reforma-2027.html` | Reforma fiscal 2026 → 2027 y calendario fiscal · Auditavisión | apartados.py | 44 | 0 | 93 | 26 | 22 |
 | `fiscal-simulador-2027.html` | Simulador y Blindaje Fiscal 2027 · Auditavisión | apartados.py | 48 | 0 | 40 | 16 | 24 |
 | `fuentes-del-auditor.html` | Fuentes del auditor · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
 | `fuentes-oficiales.html` | Referencias · Auditavisión | apartados.py | 48 | 0 | 1 | 1 | 1 |
