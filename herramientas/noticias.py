@@ -18,6 +18,7 @@ búsquedas de la mesa de redacción, que leen noticias.js y
 recolectar_noticias.py. Ninguna cifra se escribe en este módulo.
 """
 import json
+from urllib.parse import quote
 
 ARCHIVO = 'noticias-relevantes.html'
 
@@ -510,6 +511,27 @@ def _iso(f):
     return '%s-%s-%s' % (a, m, d)
 
 
+def claim_review(c, sitio):
+    """El marcado ClaimReview (schema.org) de una nota: uno por cada afirmación de su cotejo, armado solo con los campos
+    que la nota ya trae (lo que se dijo, quién lo dijo, nuestro resultado y su liga). El veredicto es el rótulo que se ve en
+    la página (RES_TX); no se le pone una calificación numérica, porque «sin documento oficial» y «pendiente» no quieren
+    decir «falso». Una nota sin cotejo no lleva marcado."""
+    url = sitio + AL_MOMENTO % c['id']
+    cir, nota = c.get('circula') or {}, c.get('nota') or {}
+    quien = cir.get('cuenta') or nota.get('medio')
+    if not c.get('cotejo') or not quien:
+        return []
+    item = {'@type': 'Claim', 'author': {'@type': 'Organization', 'name': quien}}
+    if nota.get('url'):
+        item['appearance'] = {'@type': 'CreativeWork', 'url': nota['url'], 'headline': nota.get('titulo', '')[:110]}
+    return [{'@context': 'https://schema.org', '@type': 'ClaimReview', 'url': '%s#cotejo-%d' % (url, k),
+             'claimReviewed': x['dice'], 'datePublished': _iso(c.get('actualizado', c['fecha'])), 'inLanguage': 'es-MX',
+             'author': {'@type': 'Organization', 'name': 'Auditavisión', 'url': sitio},
+             'itemReviewed': item,
+             'reviewRating': {'@type': 'Rating', 'alternateName': RES_TX[x['res']][1], 'ratingExplanation': x['explica']}}
+            for k, x in enumerate(c['cotejo'], 1)]
+
+
 def _nota_html(c, sitio):
     import html as h
     e = lambda t: h.escape(str(t or ''), quote=True)
@@ -525,8 +547,8 @@ def _nota_html(c, sitio):
         for k, x in enumerate(c['cotejo'], 1):
             ico, tx = RES_TX[x['res']]
             chip = (' class="est-chip est-pendiente" data-pend="red-%s-%d"' % (e(c['id']), k)) if x['res'] == 'pendiente' else ''
-            partes.append('<li><p class="col-dice">«%s»</p><p><span%s>%s %s</span> %s</p><small>%s</small></li>'
-                          % (e(x['dice']), chip, ico, tx, e(x['explica']), liga(x['url'], x['fuente']) if x.get('url') else e(x['fuente'])))
+            partes.append('<li id="cotejo-%d"><p class="col-dice">«%s»</p><p><span%s>%s %s</span> %s</p><small>%s</small></li>'
+                          % (k, e(x['dice']), chip, ico, tx, e(x['explica']), liga(x['url'], x['fuente']) if x.get('url') else e(x['fuente'])))
         partes.append('</ol>')
     if c.get('medios'):
         partes.append('<h2 class="nt-sub" id="medios">🗞️ Cómo lo contaron otros medios</h2>'
@@ -542,8 +564,8 @@ def _nota_html(c, sitio):
     partes += ['<li>%s</li>' % liga(f['url'], f['nombre']) for f in c.get('fuentes', [])]
     partes.append('</ol><p class="col-act">Verificado al %s.</p>' % e(c.get('actualizado', c.get('fecha'))))
     partes.append('<p class="nt-acciones"><a class="nt-btn" href="%s#col-%s">🧮 La nota completa, con la cuenta, nuestros datos y el glosario</a> '
-                  '<a class="nt-btn nt-btn-sec" href="herramienta-inspector-pregunta.html?modo=periodista&amp;q=%s">💬 Pregúntale al Auditor</a></p>'
-                  % (DIARIO, e(c['id']), e(c['titulo'][:120])))
+                  '<a class="nt-btn nt-btn-sec" href="herramienta-inspector-pregunta.html?modo=periodista&amp;q=%s&amp;listo=1">💬 Pregúntale al Auditor</a></p>'
+                  % (DIARIO, e(c['id']), e(quote(c['titulo'][:120]))))
     partes.append('<p class="col-replica-pie">¿Esta nota te alude con un dato inexacto o falso? <a href="derecho-de-replica.html">Ejerce tu derecho de réplica</a>: se publica gratis, íntegra y sin comentarios.</p>')
     partes.append('</article>')
     url = sitio + AL_MOMENTO % c['id']
@@ -555,6 +577,9 @@ def _nota_html(c, sitio):
           'isBasedOn': [x['url'] for x in ([c['nota']] if c.get('nota') else []) + c.get('medios', [])],
           'citation': [f['url'] for f in c.get('fuentes', []) if f['url'].startswith('http')]}
     partes.append('<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False).replace('</', '<\\/'))
+    cr = claim_review(c, sitio)
+    if cr:
+        partes.append('<script type="application/ld+json">%s</script>' % json.dumps(cr, ensure_ascii=False).replace('</', '<\\/'))
     return '\n'.join(partes)
 
 

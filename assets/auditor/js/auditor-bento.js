@@ -107,7 +107,8 @@
     });
     if (window.matchMedia) {
       var mq = window.matchMedia('(min-width: 1100px)');
-      var cambia = function () { avb.classList.remove('avb-mesa-abierta'); document.documentElement.classList.remove('avb-sin-scroll'); pintaBtn(); };
+      /* Ronda 52: la Mesa abre oculta también en escritorio; al cruzar los 1100 px vuelve a ese estado. */
+      var cambia = function () { avb.classList.remove('avb-mesa-abierta'); avb.classList.add('avb-sin-mesa'); document.documentElement.classList.remove('avb-sin-scroll'); pintaBtn(); };
       if (mq.addEventListener) mq.addEventListener('change', cambia); else if (mq.addListener) mq.addListener(cambia);
     }
     pintaBtn();

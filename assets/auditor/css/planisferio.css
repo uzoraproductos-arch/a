@@ -457,7 +457,7 @@ details.pl-sec > dl { margin-top: 8px; }
    dimensiones cerradas al entrar (5×2; con una abierta, la tira compacta de antes) y el panel único con lo de cada una. */
 .pl-i { flex: none; vertical-align: -3px; }
 #ubica.apartado-seccion { margin-bottom: 0; padding-bottom: 0; }
-.pl-ubica { position: relative; z-index: 2; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.25fr) auto; align-items: end; gap: 14px; margin: -44px 0 0; padding: 14px 18px 16px; border-radius: 16px; background: #fff; border: 1px solid #d6deea; box-shadow: 0 10px 28px rgba(11, 42, 99, .14); }
+.pl-ubica { position: relative; z-index: 2; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.25fr) auto; align-items: end; gap: 14px; margin: 18px 0 0; padding: 14px 18px 16px; border-radius: 16px; background: #fff; border: 1px solid #d6deea; box-shadow: 0 10px 28px rgba(11, 42, 99, .14); }
 .pl-ubica-t { display: flex; align-items: center; gap: 8px; margin: 0; min-height: 48px; padding-right: 6px; font-size: 17px; line-height: 1.25; color: #0b2a63; white-space: nowrap; }
 .pl-ubica-t .pl-i { color: #a8801f; }
 .pl-ubica-c { display: grid; gap: 4px; min-width: 0; font-weight: 700; font-size: 14px; line-height: 1.2; color: #0b2a63; }
@@ -508,7 +508,7 @@ section.pl-todo[hidden], .pl-mas > [hidden] { display: none; }
   .pl-dims.pl-abierta { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 @media (max-width: 700px) {
-  .pl-ubica { grid-template-columns: 1fr; gap: 10px; margin-top: -16px; padding: 12px 14px 14px; }
+  .pl-ubica { grid-template-columns: 1fr; gap: 10px; margin-top: 12px; padding: 12px 14px 14px; }
   .pl-ubica-t { font-size: 16px; }
   .pl-dims { display: grid; grid-template-columns: 1fr; overflow: visible; gap: 8px; padding: 0; }
   .pl-dim { flex: none; display: grid; grid-template-columns: 42px minmax(0, 1fr); column-gap: 12px; row-gap: 2px; align-items: start; min-height: 76px; padding: 12px 14px; }

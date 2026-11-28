@@ -2104,10 +2104,9 @@ DICCIONARIO = {
     'sin_icono_lema': True, 'cab_extra': 'bib-cab',
     'titulo_doc': '%s · Auditavisión' % BIB_NOMBRE,
     'titulo': 'Diccionario, leyes, fuentes y expedientes',
-    'lema': BIB_NOMBRE,
-    'entrada': ('La obra de consulta de la plataforma, en cuatro puertas: <b>las colecciones</b> (Diccionario, Referencias, Marco Legal, '
-                'Expedientes y Preguntas Frecuentes), <b>la base en números</b>, <b>los términos del Diccionario</b> y <b>los servicios</b> '
-                'que se apoyan en ella. Cada tarjeta abre su propia página.'),
+    # Ronda 52 (decisión del autor): sin la pastilla del lema (su nombre ya va en las migas) y con la entrada en dos frases.
+    'lema': '',
+    'entrada': 'La obra de consulta de la plataforma, en cuatro puertas. Cada tarjeta abre su propia página.',
     'descripcion': ('La obra de consulta de Auditavisión: el Diccionario con los términos hacendarios, las Referencias oficiales, el Marco '
                     'Legal Hacendario, las Preguntas Frecuentes y los Expedientes de control interno.'),
     'estilos': ['biblioteca-portada.css'],
@@ -2427,7 +2426,7 @@ def bib_paginas():
             'padre2': ('diccionario.html', BIB_NOMBRE), 'icono': '📚',
             'sin_icono_lema': True, 'cab_extra': 'bib-cab',
             'titulo_doc': '%s · %s · Auditavisión' % (b[2], BIB_NOMBRE),
-            'titulo': titulo, 'lema': BIB_NOMBRE, 'entrada': entrada,
+            'titulo': titulo, 'lema': '', 'entrada': entrada,
             'descripcion': re.sub(r'<[^>]+>', '', entrada),
             'estilos': ['biblioteca-portada.css'], 'scripts': [],
             'pie_extra': bib_partes_nav(b[0]),
@@ -7819,7 +7818,7 @@ def _pagina(a, sello):
            padre=padre, cab_clase=cab_clase, cab_estilo=cab_estilo, pie_extra=pie_extra, redirige=redirige, icono='' if a.get('sin_icono_lema') else a['icono'] + ' ', lema=a['lema'],
            titulo=(('<span class="herr-cab-ico" aria-hidden="true">%s</span><span class="herr-cab-tit">%s</span>' % (a['icono_cab'], a['titulo']))
                    if a.get('icono_cab') else a['titulo']), entrada=entrada, nota=nota, en_pagina=en_pagina, guia=guia, guia_abajo=guia_abajo, scripts=scripts, estilos=estilos, antes=(a['antes'] + '\n\n') if a.get('antes') else '',
-           secciones='\n\n'.join(secciones))
+           secciones='\n\n'.join(secciones)).replace('\n        <span class="apartado-lema"></span>', '')   # Ronda 52: una página sin lema no deja su pastilla vacía
 
 
 # Indice general (entrega 2 de la propuesta de Astra, 10-10-2026): todo lo

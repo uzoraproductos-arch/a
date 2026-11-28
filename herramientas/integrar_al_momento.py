@@ -177,6 +177,7 @@ contaron otros medios. Es la hemeroteca: la página «Verifica una noticia» las
 lista por medio y el chat reconoce sus ligas cuando el lector las pega.
 """
 import json
+import re
 import pathlib
 import sys
 
@@ -2116,8 +2117,55 @@ NDAA_2019 = 'https://www.govinfo.gov/content/pkg/PLAW-115publ232/html/PLAW-115pu
 CMX_DA = 'https://comprasmx.buengobierno.gob.mx/datos-abiertos'
 COMPRANET_CM = 'https://upcp-compranet.buengobierno.gob.mx/cnetassets/Publicaciones_Gob_CM/CM_Servicios_Nube_Publica/CM_SERVICIOS_DE_NUBE_2024.pdf'
 CONTRATOS_PAG = 'contratos-publicos.html'
-FALTA_CMX = ('Falta de la plataforma: tenemos los contratos de ComprasMX de 2025 y 2026 y el Contrato Marco de Servicios de Nube Pública '
-             'del 18-04-2024, pero no el histórico de CompraNet de 2019 a 2024 ni los convenios de adhesión posteriores.')
+FALTA_CMX = ('Falta de la plataforma: tenemos los contratos de CompraNet y ComprasMX de 2018 a 2026 y el Contrato Marco de Servicios de '
+             'Nube Pública del 18-04-2024, pero la búsqueda por marca solo alcanza los cinco contratos más grandes de cada proveedor, los '
+             'renglones sin RFC de CompraNet no se publican, y no tenemos los contratos de 2002 a 2017 ni los convenios de adhesión posteriores.')
+CMX_DIR = RAIZ / 'assets' / 'auditor' / 'data' / 'comprasmx'
+TIPO_CMX = {'LP': 'licitación pública', 'I3': 'invitación a cuando menos tres personas', 'AD': 'adjudicación directa'}
+
+
+def _cmx_js(nombre):
+    """Un archivo del catálogo de contratos (assets/auditor/data/comprasmx/), ya como diccionario."""
+    t = (CMX_DIR / nombre).read_text(encoding='utf-8')
+    return json.loads(t[t.index(' = {') + 3:].rstrip().rstrip(';'))
+
+
+def _cmx_meta():
+    return _cmx_js('indice.js')['meta']
+
+
+def _cmx_prov(rfc):
+    """La ficha de un proveedor (persona moral) tal como la guarda el catálogo."""
+    p = _cmx_js('p-%s.js' % re.sub(r'[^A-Z0-9]', '_', rfc[:2])).get(rfc)
+    if p is None:
+        raise SystemExit('integrar_al_momento: el RFC %s ya no está en el catálogo de contratos' % rfc)
+    return p
+
+
+def _fecha_mx(f):
+    a, m, d = f.split('-')
+    return '%s-%s-%s' % (d, m, a)
+
+
+def _huawei_hist():
+    """Los contratos anteriores a 2025 cuyo título nombra la marca, leídos del catálogo de 2018 a 2026 (Ronda 51). El cotejo
+    se hizo con dos contratos del IMSS, de 2022 y 2024: si el catálogo ya no da esos dos, la nota se vuelve a cotejar."""
+    from actualizar_comprasmx import liga
+    out = []
+    for f in sorted(CMX_DIR.glob('p-*.js')):
+        if 'HUAWEI' not in f.read_text(encoding='utf-8').upper():
+            continue
+        for rfc, p in sorted(_cmx_js(f.name).items()):
+            ins = {i[0]: i[2] for i in p['i']}
+            for cod, ci, tit, imp, mon, tp, fec, uid in p['k']:
+                if 'HUAWEI' in tit.upper() and fec < '2025':
+                    out.append({'prov': p['n'], 'cod': cod, 'ci': ci, 'inst': ins.get(ci, ''), 'tit': tit, 'imp': imp, 'mon': mon,
+                                'tipo': tp, 'fecha': fec, 'url': liga(uid)})
+    out.sort(key=lambda c: c['fecha'])
+    if ([c['fecha'][:4] for c in out] != ['2022', '2024'] or any(c['ci'] != '050GYR' or c['mon'] != 'MXN' or not c['url'] or not c['inst']
+                                                                  for c in out)):
+        raise SystemExit('integrar_al_momento: el catálogo ya no da los dos contratos del IMSS (2022 y 2024) con la marca Huawei; revisa la nota')
+    return out
 
 
 def _huawei_cmx():
@@ -2137,12 +2185,17 @@ def huawei_gobierno():
     from apartados import glosario_ancla
     g = lambda t: {'t': t.split(' (')[0], 'url': 'glosario.html#' + glosario_ancla(t)}
     idx, n, cs = _huawei_cmx()
+    hist, meta = _huawei_hist(), _cmx_meta()
     p2 = lambda v: '$%s' % format(v, ',.2f')
-    TIPO = {'LP': 'licitación pública', 'I3': 'invitación a cuando menos tres personas', 'AD': 'adjudicación directa'}
+    TIPO = TIPO_CMX
     suma = sum(c['imp'] for c in cs)
+    suma_h = sum(c['imp'] for c in hist)
+    rango = '%s a %s' % (meta['anios'][0], meta['anios'][-1])
+    al = _fecha_mx(meta['descarga'])
     tt = lambda t: t.title().replace(' De ', ' de ').replace(' Del ', ' del ').replace(' La ', ' la ')
     cap = lambda t: t.capitalize().replace('huawei', 'Huawei')
     hj = tt(cs[0]['inst'])
+    hi = tt(hist[0]['inst'])
     return {
         'id': 'huawei-gobierno-codigo-magenta',
         'seccion': 'Al momento',
@@ -2154,8 +2207,10 @@ def huawei_gobierno():
         'balazo': ('Circula que Morena «recurre a Huawei» y que sus ejecutivos «tendrían total acceso» a los sistemas más sensibles del '
                    'gobierno, según audios que publicó Código Magenta. Los audios son de un ejecutivo comercial que presume clientes: no '
                    'son un contrato. En los %s contratos federales de ComprasMX de 2025 y 2026, ningún proveedor se llama Huawei; lo que sí '
-                   'hay son dos compras de equipo de esa marca a otras empresas, las dos del %s. Lo de años anteriores está pendiente.'
-                   % (format(n, ','), hj)),
+                   'hay son dos compras de equipo de esa marca a otras empresas, las dos del %s. Entre los proveedores con RFC del catálogo de %s '
+                   'tampoco hay uno con ese nombre, pero sí dos contratos del %s, de %s y %s, por licencias y soporte de la marca con otra empresa. Lo de '
+                   'antes de %s sigue pendiente.'
+                   % (format(n, ','), hj, rango, hi, hist[0]['fecha'][:4], hist[1]['fecha'][:4], meta['anios'][0])),
         'nota': {'medio': 'Código Magenta', 'titulo': 'Operación Huawei: Grabaciones secretas', 'fecha': '', 'url': CM_GRAB},
         'circula': {'red': 'Instagram', 'cuenta': '@derechadiariomx', 'fecha': '30 de octubre de 2026 (dos días antes del 1 de noviembre)',
                     'texto': ('MORENA RECURRE A HUAWEI PARA DIGITALIZAR AL GOBIERNO: Según grabaciones obtenidas por el medio Código Magenta, '
@@ -2186,25 +2241,40 @@ def huawei_gobierno():
              'de Estrategia Digital Nacional (pág. 36, sha256 ad5a29d1044e…), los 11 posibles proveedores firmantes son Amazon Web Services, '
              'Axtel, B-Drive IT, Bufete de Soluciones Integrales, E-Ngenium Infraestructura, Google LLC, Insaite, Intellilabs, Hola Innovación, '
              'Sitinformación y Triara.com: Huawei no figura con su razón social entre los 11 firmantes iniciales. Sin embargo, nuestra búsqueda '
-             'de la marca en los títulos solo cubre los cinco contratos más grandes de cada proveedor que guarda la plataforma, y no tenemos el '
-             'histórico de CompraNet de 2019 a 2024 ni los convenios de adhesión posteriores: ahí podría estar lo que dice el ejecutivo, o una '
-             'compra por medio de un integrador. Por eso lo de años anteriores queda pendiente, y una acusación no es una condena.'),
+             'de la marca en los títulos solo cubre los cinco contratos más grandes de cada proveedor que guarda la plataforma, y no tenemos '
+             'los convenios de adhesión posteriores: ahí podría estar lo que dice el ejecutivo, o una compra por medio de un integrador. '
+             'Una acusación no es una condena.'),
+            ('Actualización del %s: lo que dice el catálogo de %s. La plataforma ya integró los contratos de CompraNet y ComprasMX de %s '
+             '(%s contratos, descarga del %s). Entre los proveedores con RFC que publicamos sigue sin haber uno llamado Huawei. Lo que sí '
+             'aparece, con la marca en el título, son dos contratos del %s con %s, los dos por %s: %s por «%s» (%s, publicado el %s) y %s '
+             'por «%s» (%s, publicado el %s). Juntos, %s antes de impuestos (derivado). Es decir: el %s sí contrató licencias y soporte de '
+             'esa marca, por medio de otra empresa. Eso no prueba un «acceso total» ni dice quién opera los sistemas, y tener contratos no es una '
+             'irregularidad. Sigue pendiente lo que el catálogo no deja ver: los contratos de 2002 a 2017, los renglones de CompraNet que no '
+             'traen RFC (no se publican) y las compras de la marca que no la nombran en el título o que no están entre los cinco contratos '
+             'más grandes de su proveedor.'
+             % (al, rango, rango, format(meta['contratos'], ','), al, hi, hist[0]['prov'], TIPO.get(hist[0]['tipo'], hist[0]['tipo']),
+                p2(hist[0]['imp']), cap(hist[0]['tit']), hist[0]['cod'], _fecha_mx(hist[0]['fecha']),
+                p2(hist[1]['imp']), cap(hist[1]['tit']), hist[1]['cod'], _fecha_mx(hist[1]['fecha']), p2(suma_h), hi)),
         ],
         'ejemplo': {
             'tit': 'La cuenta, con los contratos que sí aparecen',
-            'txt': 'Lo que ComprasMX registra con la marca Huawei en el título (2025 y 2026):',
+            'txt': 'Lo que el catálogo de contratos registra con la marca Huawei en el título (2025 y 2026, y los dos anteriores del %s):' % hi,
             'filas': [[tt(c['inst']) + ' · ' + c['cod'], p2(c['imp']),
                        '%s, %s, %s' % (c['prov'], TIPO.get(c['tipo'], c['tipo']), c['fecha'])] for c in cs] +
-                     [['Total', p2(suma), ' + '.join(p2(c['imp']) for c in cs)]],
+                     [['Subtotal 2025 y 2026', p2(suma), ' + '.join(p2(c['imp']) for c in cs)]] +
+                     [[tt(c['inst']) + ' · ' + c['cod'], p2(c['imp']),
+                       '%s, %s, %s' % (c['prov'], TIPO.get(c['tipo'], c['tipo']), c['fecha'])] for c in hist] +
+                     [['Subtotal %s y %s' % (hist[0]['fecha'][:4], hist[1]['fecha'][:4]), p2(suma_h), ' + '.join(p2(c['imp']) for c in hist)]],
             'nota': ('Importe antes de impuestos tal como lo reportó la institución; en un contrato abierto suele ser el máximo, no lo pagado. '
-                     'La suma es derivada.'),
+                     'Los subtotales son derivados y no se suman entre sí: son contratos de años y de instituciones distintas.'),
         },
         'cotejo': [
             {'dice': 'Morena recurre a Huawei para digitalizar al gobierno', 'res': 'no consta',
              'explica': ('Ningún documento oficial muestra un contrato del gobierno, y menos de un partido, con Huawei para «digitalizar al '
-                         'gobierno». En los %s contratos federales de ComprasMX de 2025 y 2026 no hay ningún proveedor llamado Huawei.'
-                         % format(n, ',')),
-             'fuente': 'ComprasMX, Datos Abiertos 2025 y 2026 (Secretaría Anticorrupción y Buen Gobierno), en la base de la plataforma',
+                         'gobierno». En los %s contratos federales de ComprasMX de 2025 y 2026 no hay ningún proveedor llamado Huawei, '
+                         'y entre los proveedores con RFC del catálogo de %s, tampoco.'
+                         % (format(n, ','), rango)),
+             'fuente': 'CompraNet y ComprasMX, Datos Abiertos %s (Secretaría Anticorrupción y Buen Gobierno), en la base de la plataforma' % rango,
              'url': CMX_DA},
             {'dice': 'Ejecutivos chinos de alto nivel de Huawei tendrían total acceso para digitalizar los sistemas más sensibles', 'res': 'pendiente',
              'explica': ('Lo dice en condicional, y se apoya en audios que el medio atribuye a un ejecutivo comercial de Huawei: '
@@ -2212,10 +2282,13 @@ def huawei_gobierno():
                          'contratos de esos años.'),
              'fuente': 'Código Magenta, «Operación Huawei: Grabaciones secretas»', 'url': CM_GRAB, 'quien': FALTA_CMX, 'donde': CMX_DA},
             {'dice': 'Desde IMSS, SAT, ISSSTE, Aduanas y hasta aeropuertos', 'res': 'pendiente',
-             'explica': ('En 2025 y 2026 ninguna de esas dependencias le contrató directamente a Huawei. Lo que el ejecutivo dice de años '
-                         'anteriores, o de compras por medio de otras empresas, se vería en el histórico de CompraNet y en los contratos '
-                         'marco, que no integramos todavía. En 2025 y 2026 solo el %s compró equipo de la marca, a otras empresas.' % hj),
-             'fuente': 'ComprasMX, Datos Abiertos 2025 y 2026, en la base de la plataforma', 'url': CONTRATOS_PAG,
+             'explica': ('En 2025 y 2026 ninguna de esas dependencias le contrató directamente a Huawei; solo el %s compró equipo de la '
+                         'marca, a otras empresas. En el catálogo de %s consta además que el %s contrató licencias y soporte de la marca en '
+                         '%s y en %s, con otra empresa y por adjudicación directa (%s en total, derivado). Del SAT, el ISSSTE, Aduanas y los '
+                         'aeropuertos no hay un contrato con la marca en el título entre los que guarda la plataforma. Lo demás sigue '
+                         'pendiente: los años anteriores a %s, los renglones sin RFC y las compras por medio de integradores que no nombran '
+                         'la marca.' % (hj, rango, hi, hist[0]['fecha'][:4], hist[1]['fecha'][:4], p2(suma_h), meta['anios'][0])),
+             'fuente': 'CompraNet y ComprasMX, Datos Abiertos %s, en la base de la plataforma' % rango, 'url': CONTRATOS_PAG,
              'quien': FALTA_CMX, 'donde': COMPRANET_CM},
             {'dice': 'Estados Unidos ya calificó a Huawei como una amenaza para la seguridad nacional', 'res': 'consta',
              'explica': ('La Ley de Autorización de Defensa Nacional de EE. UU. para el año fiscal 2019 (Public Law 115-232, sección 889(f)(3)(A), '
@@ -2252,13 +2325,17 @@ def huawei_gobierno():
         'glosario': [g('Licitación Pública'), g('Invitación a Cuando Menos Tres Personas'), g('Adjudicación Directa')],
         'red': 'Huawei gobierno México Código Magenta audios IMSS SAT Aduanas',
         'sigue': [
-            {'que': 'Los contratos de 2019 a 2024 en el histórico de CompraNet: si Huawei, directamente o por medio de otras empresas, le vendió al IMSS, al SAT o a Aduanas', 'url': CMX_DA},
+            {'que': 'Los contratos de 2002 a 2017 y los renglones sin RFC de CompraNet: si Huawei, directamente o por medio de otras empresas, le vendió al IMSS, al SAT o a Aduanas', 'url': CMX_DA},
             {'que': 'El Anexo 4 del contrato marco de nube pública de 2024: qué proveedores quedaron acreditados', 'url': COMPRANET_CM},
             {'que': 'La respuesta de la Agencia de Transformación Digital y de las dependencias nombradas', 'url': 'https://www.gob.mx/atdt'},
         ],
         'fuentes': [
             {'nombre': 'ComprasMX, Datos Abiertos: Datos Relevantes de los Contratos 2025 y 2026 (descarga del 26-10-2026), en la base de la plataforma',
              'url': CMX_DA},
+            {'nombre': 'CompraNet y ComprasMX, Datos Abiertos: datos relevantes de los contratos de %s (descarga del %s), en la base de la plataforma' % (rango, al),
+             'url': CONTRATOS_PAG},
+        ] + [{'nombre': '%s, contrato %s (%s): «%s», %s, %s antes de impuestos' % (hi, c['cod'], c['fecha'][:4], cap(c['tit']), c['prov'], p2(c['imp'])),
+              'url': c['url']} for c in hist] + [
             {'nombre': 'Secretaría de la Función Pública y Coordinación de Estrategia Digital Nacional, Contrato Marco para la Prestación de Servicios de Nube Pública (18-04-2024, pág. 36, sha256 ad5a29d1044e…)',
              'url': COMPRANET_CM},
             {'nombre': 'Congreso de EE. UU., Public Law 115-232 (John S. McCain National Defense Authorization Act for Fiscal Year 2019), sec. 889(f)(3)(A) (13-08-2018)',
@@ -2266,10 +2343,177 @@ def huawei_gobierno():
             {'nombre': 'Punto de partida: Código Magenta, serie «Operación Huawei»', 'url': CM_GRAB},
             {'nombre': 'Lo que circula: @derechadiariomx, Instagram (30-10-2026)', 'url': POST_HUAWEI},
         ],
-        'actualizado': '02-11-2026',
+        'actualizado': '28-11-2026',
     }
 
-NOTAS = [modalidad_40, senado_lif_2027, jalisco_gasto_federal, asf_segunda_entrega_2025, portacelis_diesel, carnaval_ensenada, asf_nuevo_leon, lfd_dnr_defensa, pemex_3t_2026, servidores_exportacion, agua_guadalajara_federal, huawei_gobierno, pef27_comision_agua]
+# La publicidad oficial y tres grupos de medios (Ronda 51, 28-11-2026). Lo que se coteja es una cifra de la revista Proceso
+# que retomaron varios portales a mediados de noviembre de 2026. Todo lo que dice la plataforma se lee del catálogo de
+# contratos (assets/auditor/data/comprasmx/): ningún importe se escribe aquí. Las dos cifras de CIRCULA_PUB son las de la
+# afirmación que se coteja, tal como circularon; no son un dato de la plataforma.
+PUB_IP = 'https://indicepolitico.com/sheinbaum-reporta-5-mil-233-mdp-en-publicidad-oficial-televisa-multimedios-y-la-jornada-concentran-22-segun-proceso/'
+PUB_GRUPOS = [
+    ('Televisa', ['TEL721214GK7', 'ETE950324R23', 'TPR900801JF1']),
+    ('La Jornada (Demos)', ['DDM840626PM2']),
+    ('Multimedios y Milenio', ['MUL0711147NA', 'MDI991214A74']),
+]
+PUB_ANIOS = ['2025', '2026']
+CIRCULA_PUB = {'total': 5233.0, 'grupos': 1184.0}   # millones de pesos, según lo que circuló
+PUB_PREGUNTA = '¿Cuánto le ha contratado el gobierno federal en publicidad oficial a Televisa, Multimedios y La Jornada?'
+FALTA_PUB = ('Falta de la plataforma: tenemos los contratos de CompraNet y ComprasMX (importes contratados, antes de impuestos), pero no hemos '
+             'cruzado el padrón completo de comunicación social ni lo ejercido en la Cuenta Pública.')
+
+
+def _pub_cmx():
+    """Los contratos de 2025 y 2026 de las seis razones sociales, por grupo, tal como los da el catálogo."""
+    from actualizar_comprasmx import liga
+    grupos, inst = [], {}
+    for nombre, rfcs in PUB_GRUPOS:
+        emp = []
+        for rfc in rfcs:
+            p = _cmx_prov(rfc)
+            if set(p['tp']) != {'AD'} or p.get('o'):
+                raise SystemExit('integrar_al_momento: %s ya no tiene todos sus contratos por adjudicación directa y en pesos; revisa la nota' % rfc)
+            ins = {i[0]: i[2] for i in p['i']}
+            for i in p['i']:
+                inst.setdefault(i[0], [i[2], 0.0])[1] += i[4]
+            emp.append({'rfc': rfc, 'n': p['n'], 'c': {a: p['a'].get(a, 0) for a in PUB_ANIOS}, 'm': {a: p['ma'].get(a, 0.0) for a in PUB_ANIOS},
+                        'ct': p['c'], 'k': [{'cod': k[0], 'inst': ins.get(k[1], ''), 'tit': k[2], 'imp': k[3], 'fecha': k[6], 'url': liga(k[7])}
+                                            for k in p['k'] if k[6][:4] in PUB_ANIOS and k[4] == 'MXN' and ins.get(k[1])]})
+        grupos.append({'n': nombre, 'emp': emp, 'c': sum(sum(e['c'].values()) for e in emp), 'm': sum(sum(e['m'].values()) for e in emp)})
+    deps = [v[0] for _, v in sorted(inst.items(), key=lambda t: (-t[1][1], t[0]))[:4]]
+    return grupos, deps
+
+
+def publicidad_oficial_proceso():
+    from apartados import glosario_ancla
+    from urllib.parse import quote
+    g = lambda t: {'t': t.split(' (')[0], 'url': 'glosario.html#' + glosario_ancla(t)}
+    meta = _cmx_meta()
+    grupos, deps = _pub_cmx()
+    mdp = lambda v: '$%s millones' % format(v / 1e6, ',.1f')
+    p2 = lambda v: '$%s' % format(v, ',.2f')
+    def tt(t):
+        t = re.sub(r'\b(De|Del|La|Las|Los|El|Para|Y|En)\b', lambda m: m.group(1).lower(), t.title())
+        t = re.sub(r'\bS de Rl de Cv\b', 'S de RL de CV', re.sub(r'\bSa de Cv\b', 'SA de CV', t))
+        return t[:1].upper() + t[1:]
+    cap = lambda t: t[:1].upper() + t[1:].lower()
+    nc = lambda n: '%s contrato%s' % (format(n, ','), '' if n == 1 else 's')
+    rango = '%s a %s' % (meta['anios'][0], meta['anios'][-1])
+    al = _fecha_mx(meta['descarga'])
+    tot, ctos = sum(x['m'] for x in grupos), sum(x['c'] for x in grupos)
+    todos = sum(e['ct'] for x in grupos for e in x['emp'])
+    dif = (tot / 1e6 - CIRCULA_PUB['grupos']) / CIRCULA_PUB['grupos'] * 100
+    parte = CIRCULA_PUB['grupos'] / CIRCULA_PUB['total'] * 100
+    dep_tx = ', '.join(tt(d) for d in deps[:-1]) + (' e ' if tt(deps[-1])[:1] in 'IiHh' else ' y ') + tt(deps[-1])
+    mayores = sorted((k | {'prov': e['n']} for x in grupos for e in x['emp'] for k in e['k']), key=lambda k: (-k['imp'], k['cod']))[:3]
+    por_grupo = '; '.join('%s, %s en %s contratos' % (x['n'], mdp(x['m']), format(x['c'], ',')) for x in grupos)
+    filas = []
+    for x in grupos:
+        filas += [['%s · %s' % (tt(e['n']), e['rfc']), p2(sum(e['m'].values())),
+                   '%s; %s' % (nc(sum(e['c'].values())), ' + '.join('%s: %s' % (a, p2(e['m'][a])) for a in PUB_ANIOS))] for e in x['emp']]
+        if len(x['emp']) > 1:
+            filas.append(['Subtotal %s' % x['n'], p2(x['m']), ' + '.join(p2(sum(e['m'].values())) for e in x['emp'])])
+    filas.append(['Total de las seis razones sociales', p2(tot), ' + '.join(p2(x['m']) for x in grupos)])
+    return {
+        'id': 'publicidad-oficial-televisa-multimedios-jornada',
+        'seccion': 'Al momento',
+        'icono': '📑',
+        'temas': ['publicidad oficial', 'gasto en publicidad'],
+        'fecha': '28-11-2026',
+        'titulo': ('¿5 mil 233 millones en publicidad oficial, y 1,184 para Televisa, Multimedios y La Jornada? En los contratos de 2025 y '
+                   '2026 esos tres grupos suman %s, todo por adjudicación directa' % mdp(tot)),
+        'balazo': ('Circula, a partir de una investigación de la revista Proceso, que el gobierno federal ha destinado 5 mil 233 millones de '
+                   'pesos a publicidad oficial y que Televisa, Grupo Multimedios y La Jornada concentran 1,184 millones. En el catálogo de '
+                   'contratos de la plataforma, seis razones sociales de esos tres grupos suman %s en %s contratos de 2025 y 2026, antes de '
+                   'impuestos y todos por adjudicación directa. Son importes contratados, no pagos. El total de 5 mil 233 millones queda '
+                   'pendiente: no se puede cotejar solo con contratos.' % (mdp(tot), format(ctos, ','))),
+        'nota': {'medio': 'Índice Político (retoma a Proceso)',
+                 'titulo': 'Sheinbaum reporta 5 mil 233 mdp en publicidad oficial; Televisa, Multimedios y La Jornada concentran 22%, según Proceso',
+                 'fecha': '', 'url': PUB_IP},
+        'circula': {'red': 'Portales de noticias y redes', 'cuenta': 'Proceso, retomada por varios portales', 'fecha': 'mediados de noviembre de 2026',
+                    'texto': ('Sheinbaum reporta 5 mil 233 mdp en publicidad oficial; Televisa, Multimedios y La Jornada concentran 22%, '
+                              'según Proceso.')},
+        'cuerpo': [
+            ('De dónde sale. A mediados de noviembre de 2026 varios portales retomaron una investigación de la revista Proceso con dos '
+             'cifras: 5 mil 233 millones de pesos de publicidad oficial del gobierno federal, y 1,184 millones concentrados en Televisa, Grupo '
+             'Multimedios y La Jornada. Desde la plataforma no pudimos abrir la investigación original: citamos el titular de quien la retoma, '
+             'como punto de partida, y cotejamos las cifras contra los contratos.'),
+            ('Lo que dicen los contratos. En el catálogo de CompraNet y ComprasMX de la plataforma (%s, descarga del %s) buscamos por su RFC '
+             'a seis razones sociales de esos tres grupos. En 2025 y 2026 suman %s contratos por %s, antes de impuestos (derivado): %s. La '
+             'cifra que circula para los tres grupos son 1,184 millones: la del catálogo queda %s %% %s. No tienen por qué coincidir: depende '
+             'del corte de cada cuenta, de qué razones sociales se cuenten en cada grupo y de si el importe lleva IVA.'
+             % (rango, al, format(ctos, ','), mdp(tot), por_grupo, format(abs(dif), '.1f'), 'arriba' if dif > 0 else 'abajo')),
+            ('Cómo se contrató. Los %s contratos que esas seis empresas tienen en todo el catálogo (%s) son por adjudicación directa: el '
+             '100 %%, y por lo tanto también los de 2025 y 2026. Una adjudicación directa no es por sí sola una irregularidad. Entre las '
+             'cinco instituciones principales de cada empresa en todo el catálogo, las que más importe les contrataron son %s; el catálogo '
+             'no separa ese orden por año. Tres contratos de 2025 y 2026, de los más grandes que la plataforma guarda de cada empresa: %s.'
+             % (format(todos, ','), rango, dep_tx,
+                '; '.join('%s, %s con %s por «%s» (%s, %s)' % (p2(k['imp']), tt(k['inst']), tt(k['prov']), cap(k['tit']), k['cod'], _fecha_mx(k['fecha']))
+                          for k in mayores))),
+            ('El punto ciego: contratado no es pagado. CompraNet y ComprasMX reportan el importe de cada contrato antes de IVA, tal como lo '
+             'capturó la institución; en un contrato abierto suele ser el máximo, y ninguno de los dos sistemas publica pagos. Por eso estos '
+             'contratos no dicen cuánto se ejerció. Y el total de 5 mil 233 millones abarca a todos los medios y proveedores de comunicación '
+             'social: para cotejarlo hace falta cruzar el padrón completo de comunicación social y lo ejercido en la Cuenta Pública. Mientras '
+             'tanto, queda pendiente, y con él la proporción que se atribuye a los tres grupos.'),
+        ],
+        'ejemplo': {
+            'tit': 'La cuenta, con los contratos de 2025 y 2026',
+            'txt': 'Lo que el catálogo registra para cada razón social, por su RFC:',
+            'filas': filas,
+            'nota': ('Importe antes de impuestos tal como lo reportó cada institución; en un contrato abierto suele ser el máximo, no lo pagado. '
+                     'Las sumas son derivadas. Corte del catálogo: %s.' % al),
+        },
+        'cotejo': [
+            {'dice': 'El gobierno federal reporta 5 mil 233 millones de pesos en publicidad oficial', 'res': 'pendiente',
+             'explica': ('No se puede cotejar solo con contratos: CompraNet y ComprasMX dan importes contratados antes de IVA, no pagos, y el '
+                         'total abarca a todos los medios. Hace falta el padrón completo de comunicación social y lo ejercido en la Cuenta Pública.'),
+             'fuente': 'Cuenta Pública (Secretaría de Hacienda)', 'url': CUENTA_PUBLICA, 'quien': FALTA_PUB, 'donde': CUENTA_PUBLICA},
+            {'dice': 'Televisa, Grupo Multimedios y La Jornada concentran 1,184 millones de pesos', 'res': 'matiz',
+             'explica': ('El orden de magnitud consta en los contratos, con otra cifra: seis razones sociales de esos tres grupos suman %s en %s '
+                         'contratos de 2025 y 2026, antes de impuestos y todos por adjudicación directa (%s %% %s de lo que circula). Es lo '
+                         'contratado, no lo pagado.' % (mdp(tot), format(ctos, ','), format(abs(dif), '.1f'), 'arriba' if dif > 0 else 'abajo')),
+             'fuente': 'CompraNet y ComprasMX, Datos Abiertos %s (Secretaría Anticorrupción y Buen Gobierno), en la base de la plataforma' % rango,
+             'url': CMX_DA},
+            {'dice': 'Esos tres grupos concentran 22 % de la publicidad oficial', 'res': 'pendiente',
+             'explica': ('Es la división de las dos cifras que circulan (1,184 entre 5,233 da %s %%). Mientras el total no se pueda cotejar, '
+                         'la proporción tampoco.' % format(parte, '.1f')),
+             'fuente': 'Cuenta Pública (Secretaría de Hacienda)', 'url': CUENTA_PUBLICA, 'quien': FALTA_PUB, 'donde': CUENTA_PUBLICA},
+        ],
+        'medios': [
+            {'medio': 'Índice Político', 'titulo': 'Sheinbaum reporta 5 mil 233 mdp en publicidad oficial; Televisa, Multimedios y La Jornada concentran 22%, según Proceso',
+             'fecha': '', 'url': PUB_IP},
+            {'medio': 'Dossier Político', 'titulo': 'Sheinbaum ha gastado 5 mil 233 mdp en comunicación social; la mayor parte para medios afines',
+             'fecha': '15-11-2026', 'url': 'https://dossierpolitico.com/2026/11/15/sheinbaum-ha-gastado-5-mil-233-mdp-en-comunicacion-social-la-mayor-parte-para-medios-afines/'},
+            {'medio': 'Al Contacto', 'titulo': 'Sheinbaum ha gastado 5 mil 233 mdp en comunicación social; la mayor parte para medios afines',
+             'fecha': '16-11-2026', 'url': 'https://www.alcontacto.com.mx/2026/11/16/sheinbaum-ha-gastado-5-mil-233-mdp-en-comunicacion-social-la-mayor-parte-para-medios-afines/'},
+            {'medio': 'Maya Comunicación', 'titulo': 'Proceso: el gobierno federal concentró su publicidad en medios afines', 'fecha': '',
+             'url': 'https://mayacomunicacion.com.mx/proceso-el-gobierno-federal-concentro-su-publicidad-en-medios-afines/'},
+        ],
+        'datos': [
+            {'ico': '📑', 'tx': 'Contratos públicos (CompraNet y ComprasMX)', 'url': CONTRATOS_PAG,
+             'de': 'Busca a cualquiera de estas empresas por su nombre o su RFC: sus contratos, quién se los dio y cómo.'},
+            {'ico': '📰', 'tx': 'Contrástalo con el Auditor, modo Periodista',
+             'url': 'herramienta-inspector-pregunta.html?modo=periodista&q=%s&listo=1' % quote(PUB_PREGUNTA),
+             'de': 'La pregunta queda escrita y sin enviar: revísala y confírmala.'},
+        ],
+        'glosario': [g('Adjudicación Directa')],
+        'red': 'publicidad oficial Proceso Televisa Multimedios La Jornada 5,233 millones',
+        'sigue': [
+            {'que': 'Lo ejercido en comunicación social en la Cuenta Pública, para cotejar el total', 'url': CUENTA_PUBLICA},
+            {'que': 'Los contratos de 2026 que todavía se publiquen en ComprasMX: el año no ha cerrado', 'url': CMX_DA},
+        ],
+        'fuentes': [
+            {'nombre': 'CompraNet y ComprasMX, Datos Abiertos: datos relevantes de los contratos de %s (descarga del %s), en la base de la plataforma' % (rango, al),
+             'url': CONTRATOS_PAG},
+            {'nombre': 'ComprasMX, Datos Abiertos (Secretaría Anticorrupción y Buen Gobierno)', 'url': CMX_DA},
+        ] + [{'nombre': '%s, contrato %s (%s): «%s», %s, %s antes de impuestos' % (tt(k['inst']), k['cod'], k['fecha'][:4], cap(k['tit']), tt(k['prov']), p2(k['imp'])),
+              'url': k['url']} for k in mayores] + [
+            {'nombre': 'Punto de partida: Índice Político, que retoma la investigación de Proceso', 'url': PUB_IP},
+        ],
+        'actualizado': '28-11-2026',
+    }
+
+NOTAS = [modalidad_40, senado_lif_2027, jalisco_gasto_federal, asf_segunda_entrega_2025, portacelis_diesel, carnaval_ensenada, asf_nuevo_leon, lfd_dnr_defensa, pemex_3t_2026, servidores_exportacion, agua_guadalajara_federal, huawei_gobierno, pef27_comision_agua, publicidad_oficial_proceso]
 
 
 def main():
