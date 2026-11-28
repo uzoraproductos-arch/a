@@ -19,12 +19,14 @@ export type Medio = { id: string; nombre: string; dominio: string; feeds: string
  *  públicos, en orden: se usa el primero que conteste con notas. Si un medio
  *  cambia su dirección, se cambia aquí; el radar dice en su reporte cuál feed
  *  contestó y cuál no, y uno que falla nunca detiene a los demás. */
+// Los feeds de cada medio van por orden de preferencia: se usa el primero que conteste con notas
+// legibles (el de su sección de economía antes que el general). Un candidato que falla solo se salta.
 export const MEDIOS: Medio[] = [
   { id: "informador", nombre: "El Informador", dominio: "informador.mx", feeds: ["https://www.informador.mx/rss/economia.xml", "https://www.informador.mx/rss/mexico.xml", "https://www.informador.mx/rss/ultimas-noticias.xml"] },
   { id: "jornada", nombre: "La Jornada", dominio: "jornada.com.mx", feeds: ["https://www.jornada.com.mx/rss/economia.xml", "https://www.jornada.com.mx/rss/politica.xml", "https://www.jornada.com.mx/rss/edicion.xml"] },
   { id: "financiero", nombre: "El Financiero", dominio: "elfinanciero.com.mx", feeds: ["https://www.elfinanciero.com.mx/arc/outboundfeeds/rss/?outputType=xml"] },
-  { id: "universal", nombre: "El Universal", dominio: "eluniversal.com.mx", feeds: ["https://www.eluniversal.com.mx/arc/outboundfeeds/rss/?outputType=xml", "https://www.eluniversal.com.mx/rss.xml"] },
-  { id: "animal", nombre: "Animal Político", dominio: "animalpolitico.com", feeds: ["https://animalpolitico.com/feed", "https://www.animalpolitico.com/rss"] },
+  { id: "universal", nombre: "El Universal", dominio: "eluniversal.com.mx", feeds: ["https://www.eluniversal.com.mx/arc/outboundfeeds/rss/category/cartera/?outputType=xml", "https://www.eluniversal.com.mx/arc/outboundfeeds/rss/?outputType=xml", "https://www.eluniversal.com.mx/rss.xml"] },
+  { id: "animal", nombre: "Animal Político", dominio: "animalpolitico.com", feeds: ["https://animalpolitico.com/feed", "https://www.animalpolitico.com/feed/", "https://animalpolitico.com/rss.xml", "https://www.animalpolitico.com/rss"] },
   { id: "economista", nombre: "El Economista", dominio: "eleconomista.com.mx", feeds: ["https://www.eleconomista.com.mx/rss/economia", "https://www.eleconomista.com.mx/rss/ultimas-noticias"] },
 ];
 
