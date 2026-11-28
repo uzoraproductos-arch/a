@@ -1205,7 +1205,8 @@ html.av-en-chat .apartado-cuerpo { padding-top: 4px; padding-bottom: 8px; }
 
 @media print { .av-volver { display: none; } }
 /* En celular, encima del botón flotante «Cuéntanos lo que viste». */
-@media (max-width: 600px) { .av-volver { left: 12px; bottom: 80px; } }
+/* Ronda 43 (decisión del autor): en celular y tableta (hasta 980 px) el botón flotante no se muestra; al Auditor se vuelve por el menú. */
+@media (max-width: 980px) { .av-volver { display: none !important; } }
 
 /* ==========================================================================
    EL PIE EN TRES FRANJAS (27-10-2026, a pedido del autor)
