@@ -301,7 +301,11 @@ export function valida(sal: Salida, evidencia: string, fichas: number[], datos: 
  */
 export async function agente(
   crea: (p: Pedido) => Promise<Vuelta>,
-  o: { pregunta: string; ctx: Contexto; semillas?: Semilla[]; maxRondas?: number; ahora?: () => number; limite?: number },
+  o: {
+    pregunta: string; ctx: Contexto; semillas?: Semilla[]; maxRondas?: number; ahora?: () => number; limite?: number;
+    /** Ronda 50: otro encargo con las mismas herramientas (la mesa de redacción del Noticiero): sus instrucciones y su revisión final. */
+    instrucciones?: string; revisa?: typeof valida;
+  },
 ): Promise<Corrida> {
   const max = Math.min(MAX_RONDAS, Math.max(0, o.maxRondas ?? MAX_RONDAS));
   const semillas = o.semillas ?? [];
@@ -318,7 +322,7 @@ export async function agente(
   for (;;) {
     const sinTiempo = o.limite != null && (o.ahora ?? Date.now)() > o.limite;
     const ultima = c.rondas >= max || sinTiempo;
-    const r = await crea({ system: INSTRUCCIONES_AGENTE, tools: HERRAMIENTAS, tool_choice: { type: ultima ? "none" : "auto" }, messages });
+    const r = await crea({ system: o.instrucciones ?? INSTRUCCIONES_AGENTE, tools: HERRAMIENTAS, tool_choice: { type: ultima ? "none" : "auto" }, messages });
     c.llamadas++;
     c.tokens_in += r.usage?.input_tokens ?? 0;
     c.tokens_out += r.usage?.output_tokens ?? 0;
@@ -346,12 +350,12 @@ export async function agente(
     let sal: Salida;
     try {
       sal = JSON.parse(r.content.filter((b) => b.type === "text").map((b) => b.text ?? "").join(""));
-      if (!sal || typeof sal.respuesta !== "string") throw new Error("sin respuesta");
+      if (!sal || typeof sal !== "object" || (!o.revisa && typeof sal.respuesta !== "string")) throw new Error("sin respuesta");
     } catch {
       return cierra("formato");
     }
     const fin = cierra(null);
-    const v = valida(sal, fin.evidencia, fin.fichas, fin.datos);
+    const v = (o.revisa ?? valida)(sal, fin.evidencia, fin.fichas, fin.datos);
     return { ...fin, sal, rechazo: v.rechazo, sueltas: v.sueltas, usadas: v.usadas, datosUsados: v.datosUsados };
   }
 }

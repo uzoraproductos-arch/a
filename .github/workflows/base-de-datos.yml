@@ -112,6 +112,29 @@ jobs:
           if echo "$r" | grep -q '"pendiente":true'; then echo "::warning::La IA no tiene su llave en Supabase (ANTHROPIC_API_KEY)"; exit 0; fi
           echo "$r" | grep -q '"agente":true' || { echo "::error::auditor-ia no respondió en modo agente"; exit 1; }
           echo "$r" | grep -q '"ok":true' || echo "::warning::El agente lector respondió, pero su respuesta no pasó la revisión (ver arriba el rechazo)"
+      # Ronda 50: la mesa de redacción del Noticiero. Tras subirla solo se leen los feeds
+      # (modo «feeds»: sin IA y sin guardar nada), para saber si algún medio cambió la
+      # dirección de su RSS. Un feed caído avisa; no detiene el flujo.
+      - name: Sube la mesa de redacción del Noticiero
+        if: steps.hay.outputs.si == 'si'
+        run: supabase functions deploy noticiero-agente --project-ref "$PROYECTO" --no-verify-jwt --yes
+      - name: Prueba los feeds de los seis medios
+        if: steps.hay.outputs.si == 'si'
+        run: |
+          llave=$(openssl rand -hex 32)
+          echo "::add-mask::$llave"
+          supabase secrets set --project-ref "$PROYECTO" RADAR_TOKEN="$llave" --yes
+          for intento in 1 2 3 4 5 6; do
+            sleep 10
+            r=$(curl -s -m 60 -X POST "https://$PROYECTO.supabase.co/functions/v1/noticiero-agente" \
+              -H 'Content-Type: application/json' -H 'Origin: https://auditavision.com.mx' \
+              -d "{\"modo\":\"feeds\",\"llave\":\"$llave\"}")
+            echo "$r" | grep -q '"ok":true' && break
+          done
+          echo "$r" | head -c 1500; echo
+          echo "$r" | grep -q '"ok":true' || { echo "::warning::La mesa de redacción no contestó la lectura de feeds"; exit 0; }
+          caidos=$(echo "$r" | grep -o '"ok":false' | wc -l)
+          [ "$caidos" = "0" ] || echo "::warning::$caidos de los seis feeds no contestaron: revisa MEDIOS en supabase/functions/_comun/noticiero.ts"
       # Banxico salió el 01-11-2026 por decisión del autor: ya no se usa su llave
       # y este flujo no la vuelve a poner en Supabase.
       - name: Sube la llave del INEGI

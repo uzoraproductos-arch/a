@@ -27,7 +27,8 @@ probada. Falta solo lo que toca al autor: crear la cuenta y poner las llaves.
    ├─ aprendizaje ─────────▶ preguntas_aprendizaje   (el buzón de aprendizaje, Ronda 41: dudas anonimizadas en el navegador)
    ├─ portales ────────────▶ portales_cache  (Banxico SIE; INEGI por verificar)
    ├─ auditor-ia ──────────▶ consultas_ia    (Claude, con cuatro candados; desde la Ronda 42, agente lector con tres herramientas)
-   └─ buscar-web ──────────▶ busquedas_web   (internet: solo enlaces)
+   ├─ buscar-web ──────────▶ busquedas_web   (internet: solo enlaces)
+   └─ noticiero-agente ────▶ noticiero_notas (la mesa de redacción del Noticiero, Ronda 50: borradores verificados; solo la administración publica)
 
    herramientas/boveda.py --subir (llave de servicio, desde la computadora del autor)
    └────────────────────────▶ evidencias + almacenamiento «boveda»
@@ -119,6 +120,46 @@ en lo publicado. Los cuatro candados no cambian; cambia quién busca.
   agente sigue con las fichas; no afirma nada fiscal de memoria.
 - La lógica vive en `_comun/agente.ts`, sin red: `deno test --allow-read supabase/pruebas/`
   y `python3 herramientas/prueba_agente.py` (con Node, en `revision.py`) corren los mismos casos.
+
+## La Mesa de Redacción Verificada del Noticiero (Ronda 50, 28-11-2026)
+
+La función `noticiero-agente` arma **borradores** de notas de verificación y la
+tabla `noticiero_notas` (migración `20261128000003_noticiero.sql`) los guarda.
+Nada se publica solo.
+
+| Modo | Quién lo llama | Qué hace |
+|---|---|---|
+| `radar` | El flujo «Radar del Noticiero» (cada día, 13:00 UTC) o el botón del panel | Lee los feeds RSS públicos de seis medios, se queda con lo que toca al dinero público, quita lo ya visto y deja hasta 5 borradores |
+| `feeds` | El flujo «Sube la base de datos» o el botón del panel | Solo lee los feeds y dice cuáles contestaron: sin IA, sin guardar |
+| `manual` | La administración, en la hoja «Redacción» | Con un medio, una liga y una afirmación pegada, deja su borrador |
+| `guardar` | La administración, al editar | Vuelve a pasar el candado de cifras y guarda |
+
+- **Legal.** Del medio solo se lee su feed RSS: titular, liga, fecha y un extracto
+  de 280 caracteres como mucho. Nunca se abre la página de la nota, nunca se copia el
+  artículo y nunca se salta un muro de pago. El medio y su liga van siempre con la nota.
+  Los seis medios y sus feeds viven en `MEDIOS` de `_comun/noticiero.ts`; si un medio
+  cambia la dirección de su RSS, se cambia ahí (el radar reporta cuál no contestó).
+- **Visto bueno humano.** Toda nota nace `borrador`. Solo `noticiero_estado()`, con
+  `es_admin()` (dos factores), la pasa a `publicada`; la función nunca escribe ese
+  estado, y cada cambio queda en la Bitácora con quién lo hizo.
+- **Cero cifras sin documento.** El borrador lo redacta el agente lector de
+  `_comun/agente.ts`, con sus tres herramientas de solo lectura. `candado()` exige que
+  «Qué dicen los documentos» solo traiga cifras que devolvieron esas herramientas, y
+  los demás campos, esas o las del titular y el extracto del medio. Las cifras permitidas
+  se guardan con la nota (`evidencia_cifras`, `origen_cifras`): al editar, el candado
+  se vuelve a pasar, y la tabla rechaza una nota `publicada` con `cifras_ok` en falso.
+  `verificada` dice además si la nota cita alguna ficha de la base; si no, sale como
+  «Pendiente: sin documento en la base».
+- **Quién llama.** No es una función pública: entra la administración con su sesión de
+  dos factores, o el flujo diario con `RADAR_TOKEN`, una llave al azar que el propio
+  flujo pone en los secretos de Supabase en cada corrida (no hay secreto nuevo que
+  configurar). Tope de costo: seis corridas del radar y sesenta notas a mano por día.
+- **El público** solo lee las notas publicadas y solo sus columnas de nota (ni el
+  extracto, ni las cifras del candado, ni el modelo): `noticiero-vivo.js` las pone
+  arriba de «Lo último, verificado»; sin red quedan las notas escritas en la página.
+- Lo descartado se borra a los 6 meses. Las pruebas, sin red:
+  `python3 herramientas/prueba_noticiero.py` (en `revision.py`) y
+  `deno test --allow-read supabase/pruebas/`; los permisos, en `permisos.sql`.
 
 ## La búsqueda en internet (`buscar-web`, 24-10-2026)
 

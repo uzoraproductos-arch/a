@@ -22,15 +22,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261128o">
-  <script src="assets/auditor/js/iconos.js?v=20261128o"></script>
-  <script src="assets/auditor/js/acceso.js?v=20261128o"></script>
-  <script src="assets/auditor/js/tokens.js?v=20261128o"></script>
-  <script src="assets/auditor/js/volver-auditor.js?v=20261128o" defer></script>
-  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261128o">
-  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261128o">
-  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261128o">
-  <link rel="stylesheet" href="assets/auditor/css/acceso.css?v=20261128o">
+  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261128p">
+  <script src="assets/auditor/js/iconos.js?v=20261128p"></script>
+  <script src="assets/auditor/js/acceso.js?v=20261128p"></script>
+  <script src="assets/auditor/js/tokens.js?v=20261128p"></script>
+  <script src="assets/auditor/js/volver-auditor.js?v=20261128p" defer></script>
+  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261128p">
+  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261128p">
+  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261128p">
+  <link rel="stylesheet" href="assets/auditor/css/acceso.css?v=20261128p">
 </head>
 <body data-pagina="apartado">
   <!--carcasa-->
@@ -227,6 +227,7 @@
       <button class="ac-pestana" type="button" role="tab" id="ac-tab-codigos" aria-controls="ac-hoja-codigos" aria-selected="false" data-hoja="codigos"><svg class="ac-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 9.2-9.2"/><path d="m17 6 3 3"/><path d="m14.5 8.5 2 2"/></svg> <span>Códigos</span></button>
       <button class="ac-pestana" type="button" role="tab" id="ac-tab-solicitudes" aria-controls="ac-hoja-solicitudes" aria-selected="false" data-hoja="solicitudes"><svg class="ac-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg> <span>Solicitudes</span> <b class="ac-pestana-n" id="acSolN" hidden></b></button>
       <button class="ac-pestana" type="button" role="tab" id="ac-tab-aprendizaje" aria-controls="ac-hoja-aprendizaje" aria-selected="false" data-hoja="aprendizaje"><svg class="ac-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg> <span>Aprendizaje</span></button>
+      <button class="ac-pestana" type="button" role="tab" id="ac-tab-redaccion" aria-controls="ac-hoja-redaccion" aria-selected="false" data-hoja="redaccion"><svg class="ac-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h12v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M16 9h4v10a2 2 0 0 1-2 2"/><path d="M8 9h4M8 13h4M8 17h2"/></svg> <span>Redacción</span></button>
       <button class="ac-pestana" type="button" role="tab" id="ac-tab-bitacora" aria-controls="ac-hoja-bitacora" aria-selected="false" data-hoja="bitacora"><svg class="ac-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg> <span>Bitácora</span></button>
       <button class="ac-pestana" type="button" role="tab" id="ac-tab-acceso" aria-controls="ac-hoja-acceso" aria-selected="false" data-hoja="acceso"><svg class="ac-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg> <span>Mi acceso</span></button>
       <button class="ac-pestana" type="button" role="tab" id="ac-tab-enciclopedia" aria-controls="ac-hoja-enciclopedia" aria-selected="false" data-hoja="enciclopedia"><svg class="ac-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 7h6"/></svg> <span>Enciclopedia</span></button>
@@ -286,6 +287,39 @@
       <div class="ac-tabla-caja"><table class="ac-tabla" id="acAp">
         <thead><tr><th>Duda</th><th>Veces</th><th>Llegó</th><th>Estado</th><th>Nota de investigación</th><th></th></tr></thead>
         <tbody></tbody></table></div>
+    </section>
+    <section class="ac-hoja" id="ac-hoja-redaccion" role="tabpanel" aria-labelledby="ac-tab-redaccion" hidden>
+      <h3>Mesa de redacción <span class="ac-chip ac-sin_usar" id="acNtCuenta"></span></h3>
+      <details class="ac-nota"><summary>Cómo trabaja la mesa y qué cuida</summary>
+      <p class="ac-ayuda">El radar lee cada día los feeds RSS públicos de El Informador, La Jornada, El Financiero, El Universal, Animal Político y El Economista: de cada nota solo el titular, la liga, la fecha y un extracto corto. Nunca abre la página de la nota, nunca copia el artículo y nunca salta un muro de pago. Con lo que toca al dinero público arma hasta cinco borradores.</p>
+      <p class="ac-ayuda">Cada borrador lo redacta el agente lector solo con lo que encuentra en la base publicada de Auditavisión. El candado de cifras revisa que «Qué dicen los documentos» no traiga una cifra que no esté en esa base, y que los demás campos solo traigan cifras de la base o del titular del medio. Si editas un texto y le pones una cifra nueva, la nota deja de pasar el candado y no se puede publicar: primero entra el dato a la base, con su documento.</p>
+      <p class="ac-ayuda">Nada se publica solo. Una nota llega a «Lo último, verificado» del Noticiero únicamente cuando pulsas «Publicar»; «Archivar» la retira. Antes de publicar, revisa que no nombre a personas privadas y que una acusación no se lea como condena. Cada cambio queda en la Bitácora; lo descartado se borra a los 6 meses.</p></details>
+      <div class="ac-nt-dos">
+        <form class="ac-nt-caja" id="acNtForm" novalidate>
+          <h4>Verificar una nota mía</h4>
+          <label class="ac-busca">Medio <input class="ac-campo" id="acNtMedio" list="acNtMedios" maxlength="60" autocomplete="off" placeholder="El medio que la publicó" required></label>
+          <datalist id="acNtMedios"><option value="El Informador"></option><option value="La Jornada"></option><option value="El Financiero"></option><option value="El Universal"></option><option value="Animal Político"></option><option value="El Economista"></option></datalist>
+          <label class="ac-busca">Liga de la nota (opcional) <input class="ac-campo" id="acNtUrl" type="url" inputmode="url" maxlength="500" autocomplete="off" placeholder="https://"></label>
+          <label class="ac-busca">Lo que afirma la nota <textarea class="ac-campo ac-nt-area" id="acNtTexto" rows="4" maxlength="3000" placeholder="Pega el titular y la afirmación que quieres cotejar, con tus palabras o con una cita corta. No pegues el artículo completo." required></textarea></label>
+          <button class="sz-btn sz-btn-of" type="submit" id="acNtVerificar">Verificar y dejar en borrador</button>
+          <p class="ac-estado" id="acNtFormEstado" role="status" aria-live="polite"></p>
+        </form>
+        <section class="ac-nt-caja" aria-labelledby="acNtRadarTit">
+          <h4 id="acNtRadarTit">Radar de los seis medios</h4>
+          <p class="ac-ayuda">Corre solo cada mañana. Aquí puedes correrlo ahora (hasta seis veces al día) o probar si los feeds contestan, sin gastar en la IA.</p>
+          <p class="ac-acciones"><button class="sz-btn sz-btn-of" type="button" id="acNtRadar">Correr radar de los 6 medios ahora</button> <button class="sz-btn ac-chico ac-claro" type="button" id="acNtFeeds">Solo probar los feeds</button></p>
+          <p class="ac-estado" id="acNtRadarEstado" role="status" aria-live="polite"></p>
+          <ul class="ac-nt-medios" id="acNtRadarMedios"></ul>
+        </section>
+      </div>
+      <div class="ac-orden">
+        <label class="ac-busca">Estado <select class="ac-campo" id="acNtEstado"><option value="">Todos</option><option value="borrador" selected>Borrador</option><option value="publicada">Publicada</option><option value="archivada">Archivada</option><option value="descartada">Descartada</option></select></label>
+        <label class="ac-busca">Buscar <input class="ac-campo" id="acNtBusca" type="search" placeholder="Una palabra del título, del medio o del texto" autocomplete="off"></label>
+        <button class="sz-btn ac-chico ac-claro" type="button" id="acNtRecargar">Actualizar</button>
+      </div>
+      <select id="acNtTemas" hidden aria-hidden="true" tabindex="-1"><option value="finanzas">Finanzas públicas</option><option value="contratos">Contratos públicos</option><option value="deuda">Deuda pública</option><option value="inversion">Inversión pública</option><option value="sat">SAT e impuestos</option><option value="corrupcion">Presunta corrupción</option></select>
+      <p class="ac-estado" id="acNtAviso" role="status" aria-live="polite"></p>
+      <div class="ac-nt-lista" id="acNtLista"></div>
     </section>
     <section class="ac-hoja" id="ac-hoja-bitacora" role="tabpanel" aria-labelledby="ac-tab-bitacora" hidden>
       <h3>Bitácora de la administración</h3>
@@ -386,12 +420,12 @@
       <a class="apartado-volver apartado-indice" href="indice.html">🗂️ Índice general</a>
       <a class="apartado-volver" href="aviso-de-privacidad.html">🔒 Aviso de privacidad</a>
       <a class="apartado-volver" href="derecho-de-replica.html">✉️ Derecho de réplica</a>
-      <span class="apartado-pie-txt">Auditavisión · Toda cifra lleva su fuente oficial. Versión publicada: <b>20261128o</b></span>
+      <span class="apartado-pie-txt">Auditavisión · Toda cifra lleva su fuente oficial. Versión publicada: <b>20261128p</b></span>
     </div>
   </footer>
 
-  <script src="assets/auditor/js/apartados.js?v=20261128o"></script>
-  <script src="assets/auditor/js/comunidad.js?v=20261128o"></script>
-  <script src="assets/auditor/js/acceso-paginas.js?v=20261128o"></script>
+  <script src="assets/auditor/js/apartados.js?v=20261128p"></script>
+  <script src="assets/auditor/js/comunidad.js?v=20261128p"></script>
+  <script src="assets/auditor/js/acceso-paginas.js?v=20261128p"></script>
 </body>
 </html>

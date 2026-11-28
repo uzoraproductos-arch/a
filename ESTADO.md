@@ -5,7 +5,7 @@ historia completa de cada decisión en [CONTEXT.md](CONTEXT.md), que pasa de
 7,000 renglones: aquí va solo lo que necesitas para no repetir trabajo ni
 pisar el de otro. **Se actualiza en el mismo commit que cambia lo que dice.**
 
-Última actualización: 28-11-2026 · sello `20261128o` · rama `claude/funny-turing-imtm54`.
+Última actualización: 28-11-2026 · sello `20261128p` · rama `claude/funny-turing-imtm54`.
 
 ## Antes de empezar y antes de empujar
 
@@ -41,6 +41,7 @@ que necesita navegador.
 
 ## Lo último que entró
 
+- **28-11-2026, sello 20261128p.** **Ronda 50: la Mesa de Redacción Verificada del Noticiero** (encargo del autor; llegó rotulada «Ronda 49», número que ya era de la Biblioteca). Un radar diario lee los feeds RSS públicos de seis medios (El Informador, La Jornada, El Financiero, El Universal, Animal Político y El Economista: solo titular, liga, fecha y extracto corto), se queda con lo que toca al dinero público y deja hasta cinco **borradores** que redacta el agente lector con el candado de cifras. La hoja «Redacción» del panel los lista, los edita y los publica; también verifica una nota pegada a mano. Lo publicado sale arriba de «Lo último, verificado» del Noticiero, con la liga al medio y «Contrastar en el Auditor». Nada se publica solo y una cifra sin documento impide publicar. **Pendiente de comprobar en producción:** las direcciones de los seis feeds no se pudieron probar desde la nube de trabajo; el flujo «Sube la base de datos» las prueba al subir y el panel tiene «Solo probar los feeds».
 - **28-11-2026, sello 20261128o.** **Ronda 49: la portada de la Biblioteca en cuatro tarjetas autónomas** (decisión del autor). `diccionario.html` queda con su encabezado y cuatro tarjetas, y cada una abre su página: `biblioteca-colecciones.html`, `biblioteca-base.html`, `biblioteca-terminos.html` y `biblioteca-encargo.html`. El contenido es el mismo que vivía en la portada; las anclas viejas se mandan solas; el buscador y la barra A–Z de la portada llevan a la página de los términos con la búsqueda o la letra puesta. Las cuatro abren el Auditor en modo Ciudadano. Sin cifras nuevas.
 - **28-11-2026, sello 20261128n.** **La Biblioteca estrena imagen de encabezado** (decisión del autor): el foróptero de la auditoría va de fondo de la tarjeta del encabezado de `diccionario.html`, bajo un velo azul marino; el texto pasa a blanco y el buscador y la barra A–Z siguen igual. La imagen lleva su huella (`BIB_FOTO` de `apartados.py`). Sin cifras, ligas ni textos nuevos.
 - **28-11-2026, sello 20261128m.** **Ronda 48: ideas para preguntar dentro de la caja, pregunta lista para confirmar y datos estructurados fiscales.** La caja del Auditor trae «Ideas para preguntar» (12 por modo en Ciudadano, Periodista y Ambientalista; 4 a la vez, con «Refrescar»; ocultas en Inspector), que siguen compactas durante la plática; cada una está en el banco de pruebas. `?q=…&listo=1` deja la pregunta escrita sin enviarla ni gastar tokens, y el botón «Pregúntale al Auditor · Modo X» de cada página ya lo usa. `fiscal-reforma-2027.html` suma «Preguntas frecuentes» con su `FAQPage` (las respuestas son los temas del chat, iguales en la página y en los datos estructurados) y `fiscal-simulador-2027.html`, su `SoftwareApplication`. El lienzo del Auditor pasa a 1180 px. Sin cifras nuevas.

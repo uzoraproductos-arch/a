@@ -380,6 +380,8 @@ HOJAS = [
     ('solicitudes', 'campana', 'Solicitudes'),
     # Ronda 41: el buzón de aprendizaje (las dudas que mandan los lectores, ya anonimizadas en su navegador).
     ('aprendizaje', 'matraz', 'Aprendizaje'),
+    # Ronda 50: la mesa de redacción verificada del Noticiero (borradores del radar y de la administración).
+    ('redaccion', 'periodico', 'Redacción'),
     ('bitacora', 'documento', 'Bitácora'),
     ('acceso', 'escudo', 'Mi acceso'),
     # Ronda 7 (22-11-2026): la antigua Enciclopedia, solo para la administración (traslado.py).
@@ -477,6 +479,59 @@ def _aprendizaje():
             '        <tbody></tbody></table></div>\n') % ops
 
 
+# Ronda 50: la Mesa de Redacción Verificada del Noticiero. Los estados son los de la tabla noticiero_notas, los temas
+# los del filtro (TEMAS de supabase/functions/_comun/noticiero.ts) y los medios los seis del radar (MEDIOS, ahí mismo):
+# herramientas/prueba_noticiero.py revisa que el panel y la función digan lo mismo.
+ESTADOS_NT = [('borrador', 'Borrador'), ('publicada', 'Publicada'), ('archivada', 'Archivada'), ('descartada', 'Descartada')]
+TEMAS_NT = [('finanzas', 'Finanzas públicas'), ('contratos', 'Contratos públicos'), ('deuda', 'Deuda pública'), ('inversion', 'Inversión pública'),
+            ('sat', 'SAT e impuestos'), ('corrupcion', 'Presunta corrupción')]
+MEDIOS_NT = ['El Informador', 'La Jornada', 'El Financiero', 'El Universal', 'Animal Político', 'El Economista']
+
+
+def _redaccion():
+    ops = ''.join('<option value="%s"%s>%s</option>' % (v, ' selected' if v == 'borrador' else '', t) for v, t in ESTADOS_NT)
+    temas = ''.join('<option value="%s">%s</option>' % e for e in TEMAS_NT)
+    medios = ''.join('<option value="%s"></option>' % m for m in MEDIOS_NT)
+    return ('      <h3>Mesa de redacción <span class="ac-chip ac-sin_usar" id="acNtCuenta"></span></h3>\n'
+            '      <details class="ac-nota"><summary>Cómo trabaja la mesa y qué cuida</summary>\n'
+            '      <p class="ac-ayuda">El radar lee cada día los feeds RSS públicos de %s: de cada nota solo el titular, la liga, la fecha y un extracto corto. '
+            'Nunca abre la página de la nota, nunca copia el artículo y nunca salta un muro de pago. Con lo que toca al dinero público arma hasta cinco borradores.</p>\n'
+            '      <p class="ac-ayuda">Cada borrador lo redacta el agente lector solo con lo que encuentra en la base publicada de Auditavisión. '
+            'El candado de cifras revisa que «Qué dicen los documentos» no traiga una cifra que no esté en esa base, y que los demás campos solo traigan cifras de la base o del titular del medio. '
+            'Si editas un texto y le pones una cifra nueva, la nota deja de pasar el candado y no se puede publicar: primero entra el dato a la base, con su documento.</p>\n'
+            '      <p class="ac-ayuda">Nada se publica solo. Una nota llega a «Lo último, verificado» del Noticiero únicamente cuando pulsas «Publicar»; «Archivar» la retira. '
+            'Antes de publicar, revisa que no nombre a personas privadas y que una acusación no se lea como condena. Cada cambio queda en la Bitácora; lo descartado se borra a los 6 meses.</p></details>\n'
+            '      <div class="ac-nt-dos">\n'
+            '        <form class="ac-nt-caja" id="acNtForm" novalidate>\n'
+            '          <h4>Verificar una nota mía</h4>\n'
+            '          <label class="ac-busca">Medio <input class="ac-campo" id="acNtMedio" list="acNtMedios" maxlength="60" autocomplete="off" placeholder="El medio que la publicó" required></label>\n'
+            '          <datalist id="acNtMedios">%s</datalist>\n'
+            '          <label class="ac-busca">Liga de la nota (opcional) <input class="ac-campo" id="acNtUrl" type="url" inputmode="url" maxlength="500" autocomplete="off" placeholder="https://"></label>\n'
+            '          <label class="ac-busca">Lo que afirma la nota <textarea class="ac-campo ac-nt-area" id="acNtTexto" rows="4" maxlength="3000" '
+            'placeholder="Pega el titular y la afirmación que quieres cotejar, con tus palabras o con una cita corta. No pegues el artículo completo." required></textarea></label>\n'
+            '          <button class="sz-btn sz-btn-of" type="submit" id="acNtVerificar">Verificar y dejar en borrador</button>\n'
+            '          <p class="ac-estado" id="acNtFormEstado" role="status" aria-live="polite"></p>\n'
+            '        </form>\n'
+            '        <section class="ac-nt-caja" aria-labelledby="acNtRadarTit">\n'
+            '          <h4 id="acNtRadarTit">Radar de los seis medios</h4>\n'
+            '          <p class="ac-ayuda">Corre solo cada mañana. Aquí puedes correrlo ahora (hasta seis veces al día) o probar si los feeds contestan, sin gastar en la IA.</p>\n'
+            '          <p class="ac-acciones"><button class="sz-btn sz-btn-of" type="button" id="acNtRadar">Correr radar de los 6 medios ahora</button> '
+            '<button class="sz-btn ac-chico ac-claro" type="button" id="acNtFeeds">Solo probar los feeds</button></p>\n'
+            '          <p class="ac-estado" id="acNtRadarEstado" role="status" aria-live="polite"></p>\n'
+            '          <ul class="ac-nt-medios" id="acNtRadarMedios"></ul>\n'
+            '        </section>\n'
+            '      </div>\n'
+            '      <div class="ac-orden">\n'
+            '        <label class="ac-busca">Estado <select class="ac-campo" id="acNtEstado"><option value="">Todos</option>%s</select></label>\n'
+            '        <label class="ac-busca">Buscar <input class="ac-campo" id="acNtBusca" type="search" placeholder="Una palabra del título, del medio o del texto" autocomplete="off"></label>\n'
+            '        <button class="sz-btn ac-chico ac-claro" type="button" id="acNtRecargar">Actualizar</button>\n'
+            '      </div>\n'
+            '      <select id="acNtTemas" hidden aria-hidden="true" tabindex="-1">%s</select>\n'
+            '      <p class="ac-estado" id="acNtAviso" role="status" aria-live="polite"></p>\n'
+            '      <div class="ac-nt-lista" id="acNtLista"></div>\n') % (
+        ', '.join(MEDIOS_NT[:-1]) + ' y ' + MEDIOS_NT[-1], medios, ops, temas)
+
+
 def pagina_panel():
     import auditor_bento
     opciones = ''.join('<option value="%s"%s>%s</option>' % (v, ' selected' if v == '7 days' else '', t) for v, t in DURACIONES)
@@ -528,6 +583,9 @@ def pagina_panel():
               '    </section>\n'
               '    <section class="ac-hoja" id="ac-hoja-aprendizaje" role="tabpanel" aria-labelledby="ac-tab-aprendizaje" hidden>\n'
               + _aprendizaje() +
+              '    </section>\n'
+              '    <section class="ac-hoja" id="ac-hoja-redaccion" role="tabpanel" aria-labelledby="ac-tab-redaccion" hidden>\n'
+              + _redaccion() +
               '    </section>\n'
               '    <section class="ac-hoja" id="ac-hoja-bitacora" role="tabpanel" aria-labelledby="ac-tab-bitacora" hidden>\n'
               + _bitacora() +
