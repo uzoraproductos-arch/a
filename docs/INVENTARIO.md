@@ -7,7 +7,7 @@ La Enciclopedia queda fuera porque está congelada.
 
 | Concepto | Cantidad |
 |---|---|
-| Páginas revisadas | 836 |
+| Páginas revisadas | 840 |
 | Páginas que solo redirigen | 30 |
 | Enlaces internos a archivos que no existen | 0 |
 | Módulos del motor que se abren desde páginas (`?ir=`) | 1 destinos |
@@ -47,7 +47,11 @@ La Enciclopedia queda fuera porque está congelada.
 | `auditoria-tren-toluca.html` | Tren Interurbano México-Toluca «El Insurgente» · Auditoría en imágenes · Auditavisión | auditorias.py | 89 | 0 | 3 | 5 | 2 |
 | `aviso-de-privacidad.html` | Aviso de privacidad · Auditavisión | apartados.py | 39 | 0 | 2 | 1 | 1 |
 | `base-al-dia.html` | La base al día · Auditavisión | apartados.py | 40 | 0 | 1 | 1 | 1 |
+| `biblioteca-base.html` | La base en números · Biblioteca del Erario Público · Auditavisión | apartados.py | 61 | 0 | 2 | 2 | 1 |
+| `biblioteca-colecciones.html` | Las colecciones · Biblioteca del Erario Público · Auditavisión | apartados.py | 52 | 0 | 1 | 1 | 1 |
+| `biblioteca-encargo.html` | De la consulta al encargo · Biblioteca del Erario Público · Auditavisión | apartados.py | 62 | 0 | 1 | 1 | 1 |
 | `biblioteca-hacendaria.html` | Biblioteca hacendaria · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
+| `biblioteca-terminos.html` | Los términos del Diccionario · Biblioteca del Erario Público · Auditavisión | apartados.py | 48 | 0 | 1 | 1 | 1 |
 | `busca-y-verifica.html` | Busca y verifica · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
 | `canjea-tu-codigo.html` | Auditavisión · Fraudes, prevención de lavado, desvío de recursos y deuda pública de México, con documentos oficiales | acceso.py | 7 | 0 | 0 | 0 | 0 |
 | `comunidad-compartir.html` | Comparte el Estado de Cuenta · Auditavisión | apartados.py | 48 | 0 | 1 | 1 | 1 |
@@ -143,7 +147,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `datos-salud-sistema.html` | Seguro Popular, INSABI, IMSS-Bienestar e ISSSTE · Auditavisión | apartados.py | 50 | 0 | 27 | 12 | 3 |
 | `derecho-de-replica.html` | Derecho de réplica · Auditavisión | apartados.py | 43 | 0 | 2 | 1 | 1 |
 | `descarga-los-datos.html` | Datos · Auditavisión | apartados.py | 50 | 0 | 1 | 1 | 1 |
-| `diccionario.html` | Biblioteca del Erario Público · Auditavisión | apartados.py | 76 | 0 | 2 | 2 | 1 |
+| `diccionario.html` | Biblioteca del Erario Público · Auditavisión | apartados.py | 72 | 0 | 1 | 1 | 1 |
 | `donaciones.html` | Donaciones · Auditavisión | apartados.py | 43 | 0 | 1 | 1 | 1 |
 | `enciclopedia-auditavision.html` | Enciclopedia · Auditavisión | apartados.py | 44 | 0 | 1 | 1 | 1 |
 | `enciclopedia.html` | La Enciclopedia antigua · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
