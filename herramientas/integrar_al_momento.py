@@ -2123,29 +2123,14 @@ FALTA_CMX = ('Falta de la plataforma: tenemos los contratos de ComprasMX de 2025
 def _huawei_cmx():
     """Lo que dice ComprasMX de Huawei: proveedores con ese nombre (búsqueda completa) y contratos cuyo título nombra la marca
     (solo entre los contratos más grandes de cada proveedor que guarda la plataforma). Se lee de assets/auditor/data/comprasmx/."""
-    import glob
-    d = RAIZ / 'assets' / 'auditor' / 'data' / 'comprasmx'
-    def carga(f):
-        s = f.read_text(encoding='utf-8')
-        a = s.index('= {', s.index('window.CMX_')) + 2
-        return json.loads(s[a:s.rindex('}') + 1])
-    idx = carga(d / 'indice.js')['meta']
-    inst = carga(d / 'inst.js')['i']
-    prov, contr = [], []
-    for f in sorted(glob.glob(str(d / 'p-*.js'))):
-        for rfc, x in carga(pathlib.Path(f)).items():
-            if 'HUAWEI' in x['n'].upper():
-                prov.append(x['n'])
-            for k in x.get('k', []):
-                if 'HUAWEI' in k[2].upper():
-                    contr.append({'prov': x['n'], 'cod': k[0], 'inst': inst.get(k[1], {}).get('n', k[1]), 'tit': k[2], 'imp': k[3],
-                                  'mon': k[4], 'tipo': k[5], 'fecha': k[6]})
-    if prov:
-        raise SystemExit('integrar_al_momento: ya hay un proveedor con «Huawei» en el nombre en ComprasMX; revisa la nota de Huawei')
+    # Ronda 47 (28-11-2026): el catálogo ya trae 2018 a 2026, y esta nota es un cotejo fechado de los expedientes de 2025 y 2026.
+    # Su evidencia quedó guardada tal como la daba el catálogo de entonces (docs/noticias/huawei-comprasmx-2025-2026.json, copiada
+    # de ese catálogo, no escrita a mano). Lo que el catálogo nuevo diga de años anteriores entra a la nota solo con un cotejo nuevo.
+    S = json.loads((RAIZ / 'docs' / 'noticias' / 'huawei-comprasmx-2025-2026.json').read_text(encoding='utf-8'))
+    contr = S['con_marca']
     if len(contr) != 2 or any(c['mon'] != 'MXN' for c in contr):
-        raise SystemExit('integrar_al_momento: cambiaron los contratos con la marca Huawei en ComprasMX; revisa la nota de Huawei')
-    n = sum(a['contratos'] for a in idx['archivos'])
-    return idx, n, sorted(contr, key=lambda c: -c['imp'])
+        raise SystemExit('integrar_al_momento: cambió la evidencia guardada de la nota de Huawei; revisa la nota')
+    return S['meta'], S['contratos'], sorted(contr, key=lambda c: -c['imp'])
 
 
 def huawei_gobierno():
