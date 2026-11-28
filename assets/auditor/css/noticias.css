@@ -571,3 +571,4 @@ body.nt-papel-int .nt-nota-propia .nt-btn-sec:hover { color: var(--ntp-papel); }
   body.nt-papel-int .nt-cotejo .col-dice { font-size: 18px; }
 }
 body.nt-papel-int main .est-chip.est-pendiente { color: var(--ntp-gris); }
+body.nt-papel-int .nt-cotejo li > p > span:first-child { font-weight: 700; margin-right: 6px; }
