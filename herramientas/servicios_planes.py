@@ -4,14 +4,17 @@ un solo encabezado con la regla del cobro, los planes con su botón, la banda de
 con filtro por perfil y por objetivo, que reúne «¿A quién va dirigido?» y «Los servicios»). Lo que sigue describe
 las piezas; el orden lo pone apartados.py.
 
-1. ¿Qué puedes hacer y para qué te sirve? (cuatro tarjetas, `QUE_HACES`).
-2. ¿A quién va dirigido? (cuatro perfiles, `GRUPOS`, que reúnen los diez de `PERFILES` de apartados.py: **un perfil
-   nuevo de PERFILES necesita aquí su grupo**, o la generación se detiene).
-3. Qué es gratis y los planes, con el Precio Fundador: **los montos salen solo de monetizacion.PRECIO_FUNDADOR** y van
-   dentro de su marca (<!--precio-fundador-->); apartados.pagina() detiene la generación si aparece uno fuera.
-4. ¿Tienes un código promocional o de cortesía? (lleva a canjea-tu-codigo.html).
-5. El catálogo de los servicios por objetivo (las familias de `LINEAS`), cada uno con «Gratis» o «Con tokens / Plan»
-   (`ACCESO`: **un servicio nuevo necesita ahí su renglón**).
+Ronda 46 (28-11-2026, encargo del autor): la página va en **cuatro pestañas autónomas** (`PESTANAS`: Planes, abierta
+al entrar, Servicios, Lo que arriesgas y Preguntas), bajo un encabezado de dos renglones (`cabeza()`). Se quitaron el
+encabezado grande con sus dos botones, la regla del cobro en tres tarjetas y «Cuatro revisiones para empezar».
+
+1. Planes: las tarjetas (`precios()`), la tabla comparativa (`comparativa()`), el aviso del piloto con el canje y la
+   tabla de consumo, plegada. **Los montos salen solo de monetizacion.PRECIO_FUNDADOR** y van dentro de su marca
+   (<!--precio-fundador-->); apartados.pagina() detiene la generación si aparece uno fuera.
+2. Servicios: el mostrador (`catalogo()`), con los filtros «Soy» (`GRUPOS`, que reúnen los diez de `PERFILES` de
+   apartados.py: **un perfil nuevo necesita aquí su grupo**) y «Busco» (las familias de `LINEAS`, con su nombre corto
+   en `LINEAS_CORTO`), cada servicio con «Gratis» o sus tokens (`ACCESO`: **un servicio nuevo necesita ahí su renglón**).
+3. Lo que arriesgas y 4. Preguntas: los arma apartados.py.
 
 Sin emojis: íconos SVG de trazo (auditor_bento.ico). Los pagos en línea siguen apagados: hoy se opera con códigos
 piloto y promocionales; la página lo dice junto a los botones.
@@ -24,21 +27,6 @@ CANJE = 'canjea-tu-codigo.html'
 COTIZA = 'servicios-cotiza.html'
 AUDITOR = 'herramienta-inspector-pregunta.html'
 
-# (ícono, título, para qué te sirve, liga dentro de Servicios, texto de la liga)
-QUE_HACES = [
-    ('mapa', 'El dinero público, con sus documentos oficiales',
-     'Lo que le entra y lo que gasta tu estado o tu municipio, su deuda, sus contratos y lo que la ASF dejó por aclarar, cada cifra con su fuente.',
-     'servicios-revisa.html?s=radiografia', 'Revisa un gobierno'),
-    ('escudo', 'Blindaje 69-B, Cero CIEC',
-     'Tus proveedores y tus facturas XML contra la lista 69-B del SAT, el Directorio de Sancionados, la OFAC y la ONU, leídos en tu navegador. '
-     'Nunca te pedimos la Contraseña del SAT.', 'servicios-revisa.html?s=contrapartes', 'Revisa tu cartera'),
-    ('casa', 'Revisión patrimonial inmobiliaria',
-     'Antes de comprar o rentar: el predial según la ley de su municipio, el Índice SHF de la vivienda y con quién firmas.',
-     'servicios-revisa.html?s=simulacion', 'Simula tu caso'),
-    ('documento', 'Dictámenes verificables con huella SHA-256',
-     'Cada revisión cierra con un dictamen con folio y huella SHA-256: se repite la consulta y se comprueba que nada cambió. '
-     'No es un documento oficial ni un peritaje.', 'servicios-revisa.html?s=revision', 'Genera un dictamen'),
-]
 # (ícono, nombre, para qué, [nombres de PERFILES de apartados.py])
 GRUPOS = [
     ('usuario', 'Ciudadanos y familias', 'Saber en qué se va tu dinero, revisar el predial antes de comprar y entender a tu municipio.',
@@ -59,6 +47,16 @@ ACCESO = {
 }
 # Ronda 30: el nombre corto de cada grupo de GRUPOS, para el filtro «Soy» del catálogo (mismo orden).
 GRUPOS_CORTO = ['Ciudadanos', 'Empresas y contadores', 'Periodistas e investigadores', 'Gobiernos y despachos']
+# Ronda 46: el nombre corto de cada familia de LINEAS, para el filtro «Busco» y la etiqueta de cada tarjeta.
+LINEAS_CORTO = {'prevencion': 'Prevención 69-B / PLD', 'electoral': 'Electoral', 'formacion': 'Formación',
+                'investigacion': 'Investigación', 'simuladores': 'Simuladores'}
+# Ronda 46: las cuatro pestañas de servicios.html: (id de su sección, rótulo, ícono). La primera abre al entrar. **El id
+# de cada una es su ancla de siempre**: una liga a servicios.html#necesitas abre esa pestaña.
+PESTANAS = [('precio-fundador', 'Planes', 'boleto'), ('necesitas', 'Servicios', 'maletin'),
+            ('arriesgas', 'Lo que arriesgas', 'escudo'), ('preguntas-f', 'Preguntas', 'ayuda')]
+# Las anclas que viven dentro de una pestaña (o que vivieron en un bloque que ya no está): a cuál llevan.
+ANCLAS = {'codigo-promocional': 'precio-fundador', 'comparativa': 'precio-fundador', 'nuevo': 'necesitas',
+          'para-quien': 'necesitas', 'que-haces': 'necesitas', 'propuesta': 'precio-fundador'}
 ICO_LINEA = {'prevencion': 'escudo', 'electoral': 'edificio', 'formacion': 'pluma', 'investigacion': 'lupa', 'simuladores': 'casa'}
 
 
@@ -79,50 +77,102 @@ def revisa(servicios, perfiles, lineas):
         raise SystemExit('servicios_planes.py: cada línea de LINEAS necesita su ícono en ICO_LINEA')
     if len(GRUPOS_CORTO) != len(GRUPOS):
         raise SystemExit('servicios_planes.py: cada grupo de GRUPOS necesita su nombre corto en GRUPOS_CORTO')
-    for q in QUE_HACES:
-        sid = q[3].split('s=')[1]
-        if sid not in ids:
-            raise SystemExit('servicios_planes.py: %s no es un servicio' % q[3])
+    if set(LINEAS_CORTO) != {l[0] for l in lineas}:
+        raise SystemExit('servicios_planes.py: cada línea de LINEAS necesita su nombre corto en LINEAS_CORTO')
 
 
-def hero(contadores, operan=True):
-    """El único encabezado de la página (Ronda 30): la promesa, los dos botones, la regla del cobro y la tira de la base."""
-    tira = ''.join('<li><b>%s</b> <span>%s</span></li>' % (format(v, ','), html.escape(et))
-                   for k, v, et, *_ in contadores if k in ('69b', 'contratos', 'municipios', 'predial'))
-    return '''<div class="svp-hero">
-          <p class="svp-pre" aria-hidden="true">%s Servicios y Planes</p>
-          <p class="svp-hero-tit">Lo que dicen los documentos, antes de que decidas.</p>
-          <p class="svp-hero-tx">Cruzamos la lista 69-B del SAT, los contratos públicos, la ASF y la ley.</p>
-          <p class="svp-hero-acc"><a class="svp-btn svp-btn-of" href="#precio-fundador">Ver los planes %s</a>
-          <a class="svp-btn" href="#necesitas">Ver los servicios</a></p>
-          %s
-          <a class="svp-tira" href="base-al-dia.html"><ul>%s</ul><span>La base, al día: conteos de sus archivos <span class="est-chip est-derivado">auditada</span></span></a>
-        </div>''' % (ico('maletin', 16), ico('flecha', 16), regla(operan), tira)
+def cabeza():
+    """El encabezado de la página (Ronda 46): el título, una frase y las cuatro pestañas. Sin JavaScript las pestañas
+    son ligas a su sección y se ven todas."""
+    tabs = ''.join(
+        '<a class="svp-tab" role="tab" id="svpTab-%s" href="#%s" aria-controls="%s" aria-selected="%s">%s<span>%s</span></a>' % (
+            pid, pid, pid, 'true' if j == 0 else 'false', ico(i, 18), html.escape(t))
+        for j, (pid, t, i) in enumerate(PESTANAS))
+    return ('<div class="svp-cabeza"><p class="svp-cabeza-tit" aria-hidden="true">Servicios y Planes</p>'
+            '<p class="svp-cabeza-tx">Lo que dicen los documentos, antes de que decidas.</p></div>\n'
+            '        <div class="svp-nav" id="svpTabs" role="tablist" aria-label="Secciones de Servicios y Planes">%s</div>') % tabs
 
 
-def regla(operan=True):
-    """La regla del cobro, una sola en toda la sección (Ronda 30): revisarlo tú, con plan o por encargo."""
+def atr():
+    """Los atributos de la sección que es panel de una pestaña (apartados.pagina() los pone en su <section>)."""
+    return ' role="tabpanel" data-svp-panel tabindex="-1"'
+
+
+def temprano():
+    """El guion del <head>: deja elegida la pestaña (la de la dirección o la primera) antes de pintar, para que la
+    página no brinque. Lo demás lo hace sv-pestanas.js."""
+    import json
+    m = dict({p[0]: p[0] for p in PESTANAS}, **ANCLAS)
+    return ('<script>(function () { var m = %s, h = \'\'; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {} '
+            'document.documentElement.setAttribute(\'data-svp\', m[h] || %s); })();</script>') % (
+        json.dumps(m, sort_keys=True), json.dumps(PESTANAS[0][0]))
+
+
+def tira(contadores):
+    """La base en cuatro conteos (de monetizacion.contadores(): ninguno se escribe aquí), al pie de la pestaña Servicios."""
+    lis = ''.join('<li><b>%s</b> <span>%s</span></li>' % (format(v, ','), html.escape(et))
+                  for k, v, et, *_ in contadores if k in ('69b', 'contratos', 'municipios', 'predial'))
+    return ('<a class="svp-tira" href="base-al-dia.html"><ul>%s</ul><span>La base, al día: conteos de sus archivos '
+            '<span class="est-chip est-derivado">auditada</span></span></a>') % lis
+
+
+# Ronda 46: cada viñeta de las tarjetas de los planes, en corto. Solo recorta el texto de PRECIO_FUNDADOR['incluye']
+# (el detalle va en la tabla comparativa); **nunca quita «(próximamente)» ni cambia una cantidad**.
+ABREVIA = [(r'^Avisos del Vigía por correo, hasta [\d,]+ RFC', 'Vigía por correo'), (r'^Portafolio ampliado en la nube', 'Portafolio en la nube'),
+           (r' con tus [\d,]+ tokens$', ''), (r'^La consulta de un RFC en la lista 69-B$', 'Un RFC en la lista 69-B'),
+           (r'^El Noticiero y las Auditorías en imágenes$', 'Noticiero y Auditorías en imágenes')]
+
+
+def _corta(x):
+    import re
+    for pat, rep in ABREVIA:
+        x = re.sub(pat, rep, x)
+    return x
+
+
+def comparativa():
+    """La tabla comparativa (Ronda 46): qué trae cada plan, de un vistazo. **Ninguna cantidad se escribe aquí**: los
+    tokens salen de PRECIO_FUNDADOR, los dictámenes son tokens ÷ lo que gasta un dictamen (derivado) y los RFC del Vigía
+    se leen de 'incluye'. Lo que el servidor todavía no hace lleva «(próximamente)». Gobierno / Corporativo se arma a medida."""
+    import re
     import monetizacion as mo
-    enc = ('Se cotiza por escrito. Hoy, con código vigente.' if operan
-           else 'Se cotiza por escrito. Abre con el lanzamiento.')
-    return ('<ul class="svp-regla" aria-label="Cómo se cobra">'
-            '<li>%s<span><b>Revísalo tú</b> Gratis o con tokens: %d gratis al mes.</span></li>'
-            '<li>%s<span><b>Con un plan</b> Más tokens, con Precio Fundador.</span></li>'
-            '<li>%s<span><b>Por encargo</b> %s</span></li></ul>') % (
-        ico('lupa', 18), mo.PRECIO_FUNDADOR['libre']['bienvenida'], ico('boleto', 18), ico('documento', 18), enc)
+    F = mo.PRECIO_FUNDADOR
+    L, (pro, pyme), med = F['libre'], F['planes'], F['medida']
+    si = '<span class="svp-si">%s<span class="sr-only">Incluido</span></span>' % ico('check', 18)
+    no = '<span class="svp-no" aria-hidden="true">—</span><span class="sr-only">No incluido</span>'
+    am = 'A medida'
+    dic, lote = mo.consumo('dictamen'), mo.consumo('lote')
+    n = lambda x: format(x, ',')
 
-
-def nav():
-    """La tira de secciones, fija arriba al bajar (Ronda 30)."""
-    return ('<nav class="svp-nav" aria-label="En esta página"><a href="#precio-fundador">Planes</a><a href="#necesitas">Servicios</a>'
-            '<a href="#arriesgas">Lo que arriesgas</a><a href="#preguntas-f">Preguntas</a></nav>')
-
-
-def que_haces():
-    return '<div class="svp-cuatro svp-cuatro-c">\n%s\n        </div>' % '\n'.join(
-        '          <a class="svp-card" href="%s"><span class="svp-ico">%s</span><b>%s</b><span>%s</span>'
-        '<span class="svp-ir">%s %s</span></a>' % (_e(liga), ico(i, 22), html.escape(t), html.escape(tx), html.escape(ir), ico('flecha', 14))
-        for i, t, tx, liga, ir in QUE_HACES)
+    def vigia(p):
+        for x in p['incluye']:
+            m = re.search(r'Vigía por correo, hasta ([\d,]+) RFC( \(próximamente\))?', x)
+            if m:
+                return 'Hasta %s RFC%s' % (m.group(1), m.group(2) or '')
+        return no
+    masivo = si if any('Cero CIEC masivo' in x for x in pyme['incluye']) else None
+    if masivo is None or vigia(pro) == no or vigia(pyme) == no or not any('Soporte dedicado' in x for x in med['incluye']):
+        raise SystemExit('servicios_planes.py: la tabla comparativa ya no coincide con lo que incluye cada plan en PRECIO_FUNDADOR')
+    con = 'Con tus tokens'
+    filas = [
+        ('El Auditor, en sus cuatro modos', si, si, si, si),
+        ('Planisferio, Noticiero y simuladores', si, si, si, si),
+        ('Tokens al mes', n(L['bienvenida']), n(pro['tokens_mes']), n(pyme['tokens_mes']), am),
+        ('Lotes XML / CSV · Cero CIEC', con, con, 'Masivo', am),
+        ('Avisos del Vigía por correo', no, vigia(pro), vigia(pyme), am),
+        ('Dictámenes con huella SHA-256', 'Hasta %s al mes' % n(L['bienvenida'] // dic), 'Hasta %s al mes' % n(pro['tokens_mes'] // dic),
+         'Hasta %s al mes' % n(pyme['tokens_mes'] // dic), am),
+        ('Soporte dedicado', no, no, no, si),
+    ]
+    cols = [L['nombre'], pro['nombre'], pyme['nombre'], med['nombre']]
+    return ('<div class="svp-comp" id="comparativa"><h3 class="svp-comp-tit">Compara los planes</h3>'
+            '<div class="svp-comp-env" tabindex="0" role="region" aria-label="Tabla comparativa de los planes"><table class="svp-comp-t">'
+            '<thead><tr><th scope="col">Qué incluye</th>%s</tr></thead><tbody>%s</tbody></table></div>'
+            '<p class="svp-nota">Un lote gasta %d tokens y un dictamen, %d: «hasta» es si los usas solo en eso (auditada). '
+            'Los paquetes de tokens suman saldo a cualquier plan.</p></div>') % (
+        ''.join('<th scope="col">%s</th>' % html.escape(c) for c in cols),
+        ''.join('<tr><th scope="row">%s</th>%s</tr>' % (html.escape(f[0]), ''.join('<td>%s</td>' % c for c in f[1:])) for f in filas),
+        lote, dic)
 
 
 def precios():
@@ -132,11 +182,11 @@ def precios():
     from urllib.parse import quote
     F, M = mo.PRECIO_FUNDADOR, mo.MARCA_PRECIO
     L = F['libre']
-    lis = lambda xs: ''.join('<li>%s<span>%s</span></li>' % (ico('check', 16), html.escape(x)) for x in xs)
+    lis = lambda xs: ''.join('<li>%s<span>%s</span></li>' % (ico('check', 16), html.escape(_corta(x))) for x in xs)
     pide = lambda que, txt, of=False: ('<a class="svp-btn svp-plan-btn%s" href="%s?pedir=1&amp;interes=%s" data-directa="seo">%s</a>'
                                        % (' svp-btn-of' if of else '', CANJE, quote(que), html.escape(txt)))
     libre = ('<article class="svp-plan"><h3>%s</h3><p class="svp-precio">%s <small>%s</small></p>'
-             '<ul>%s<li>%s<span>%d tokens gratis cada mes, sin cuenta ni tarjeta</span></li></ul>'
+             '<ul>%s<li>%s<span>%d tokens gratis cada mes</span></li></ul>'
              '<a class="svp-btn svp-plan-btn svp-btn-mar" href="%s">Empezar gratis</a></article>') % (
         L['nombre'], mo.pesos(0), html.escape(L['nota'].lower()), lis(L['incluye']), ico('check', 16), L['bienvenida'], AUDITOR)
     paq = ('<article class="svp-plan"><h3>Paquetes de tokens</h3><p class="svp-precio">Pago único <small>sin mensualidad</small></p><ul>%s</ul>'
@@ -167,26 +217,22 @@ def precios():
           %s
           %s
         </div>
-        <p class="svp-nota svp-hoy">%s <span><b>Nada se cobra en esta página: hoy se opera con códigos piloto.</b> Cada botón abre la solicitud de tu código.
-        ¿Ya tienes uno? <a href="%s" data-directa="seo">Canjéalo</a>.</span></p>
+        %s
+        <div class="svp-codigo" id="codigo-promocional">
+          <span class="svp-ico svp-ico-oro">%s</span>
+          <p><b>Nada se cobra en esta página: hoy se opera con códigos piloto.</b> Cada botón abre la solicitud de tu código.</p>
+          <a class="svp-btn svp-btn-of" href="%s" data-directa="seo">%s Canjear mi código</a>
+        </div>
         <details class="svp-consumo">
-          <summary>%s Lo que gasta cada acción y lo que siempre es gratis</summary>
+          <summary>%s Qué gasta tokens y qué es gratis</summary>
           <div class="svp-consumo-dos">
             %s
             %s
           </div>
           <p class="svp-nota">Precios en pesos mexicanos, publicados el %s. Tu saldo vive en tu navegador; un código de recarga le suma tokens.</p>
         </details>%s''' % (
-        M[0], libre, paq, planes, medida, ico('llave', 18), CANJE, ico('boleto', 18),
+        M[0], libre, planes, paq, medida, comparativa(), ico('boleto', 22), CANJE, ico('llave', 16), ico('boleto', 18),
         tabla('Lo que gasta tokens', 'Tokens', consumo), tabla('Lo que siempre es gratis', 'Costo', gratis), F['decision'], M[1])
-
-
-def codigo():
-    return '''<div class="svp-codigo">
-          <span class="svp-ico svp-ico-oro">%s</span>
-          <p><b>¿Tienes un código promocional o de cortesía?</b> Suma tokens o abre los encargos. Se canjea en un paso.</p>
-          <a class="svp-btn svp-btn-of" href="%s" data-directa="seo">%s Canjear mi código</a>
-        </div>''' % (ico('boleto', 22), CANJE, ico('llave', 16))
 
 
 # Ronda 43 (28-11-2026): la línea de cada tarjeta del mostrador, en corto. La descripción completa sigue en la ficha del
@@ -210,14 +256,14 @@ CORTA = {
 }
 
 
-def catalogo(servicios, lineas, cobro, perfiles, sf):
+def catalogo(servicios, lineas, cobro, perfiles, sf, operan=True):
     """El mostrador (Ronda 30): los servicios en tarjetas, con dos filtros que se combinan, «Soy» (los grupos de GRUPOS)
     y «Busco» (las familias de LINEAS). Sin JavaScript se ven todos. La etiqueta de cada uno sale de ACCESO y de la
     tabla del Precio Fundador: nunca se escribe un número aquí."""
     import monetizacion as mo
     por = {p[1]: p for p in perfiles}
     de_grupo = [{sid for n in g[3] for sid in por[n][4]} for g in GRUPOS]
-    nom_l = {l[0]: l[2] for l in lineas}
+    nom_l = LINEAS_CORTO
     orden = [l[0] for l in lineas]
     tok = mo.consumo('servicio')
     falta = [s[0] for s in servicios if s[0] not in CORTA]
@@ -248,7 +294,6 @@ def catalogo(servicios, lineas, cobro, perfiles, sf):
                 html.escape(cobro[sid][0].lower() + cobro[sid][1:]), _e(sf.revisa_liga(sid)), _e(s[2]), ico('flecha', 14), sid, _e(s[2])))
     return ('%s\n        <ul class="svp-mostrador" id="svpMostrador">\n%s\n        </ul>\n'
             '        <p class="svp-vacio" id="svpVacio" hidden>Ningún servicio con esos dos filtros. <button type="button" class="svp-chip" id="svpTodos">Ver todos</button></p>\n'
-            '        <p class="svp-nota"><b>Gratis</b> o <b>%d tokens</b> es lo que gasta revisarlo tú en su Inspector; <b>por encargo</b> se cotiza por escrito. '
-            'Revisar no te libra de nada ni cumple por ti ante una autoridad: te da las señales, con su documento. '
-            'Cada perfil, en <a href="servicios-tu-perfil.html">Tu perfil</a>.</p>') % (
-        filtros, '\n'.join(tarjetas), tok)
+            '        <p class="svp-nota"><b>Gratis</b> o <b>%d tokens</b>: lo que gasta revisarlo tú. <b>Por encargo</b> se cotiza por escrito%s. '
+            'Revisar no te libra de nada ni cumple por ti ante una autoridad. Cada perfil, en <a href="servicios-tu-perfil.html">Tu perfil</a>.</p>') % (
+        filtros, '\n'.join(tarjetas), tok, ' (hoy, con código vigente)' if operan else ' (abre con el lanzamiento)')
