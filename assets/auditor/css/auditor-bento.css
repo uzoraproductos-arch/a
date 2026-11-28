@@ -43,7 +43,7 @@
 .avb-mesa-btn:hover, .avb-mesa-btn:focus-visible { border-color: var(--avb-azul); }
 .avb-aviso { position: absolute; top: 6px; right: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--avb-oro); }
 .avb-aviso[hidden] { display: none; }
-.avb-lienzo { display: grid; gap: 28px; max-width: 1140px; margin: 0 auto; padding: 28px 24px 64px; box-sizing: border-box; min-width: 0; }
+.avb-lienzo { display: grid; gap: 28px; max-width: 1180px; margin: 0 auto; padding: 28px 24px 64px; box-sizing: border-box; min-width: 0; }
 .avb-cab { display: grid; gap: 18px; color: #ffffff; }
 .avb-cab-tit { display: flex; align-items: center; justify-content: center; gap: 14px; text-align: left; }
 /* Ronda 26D: con el fondo más vívido, un velo suave solo detrás del título mantiene el blanco por encima de 4.5:1 sin apagar la imagen. */
@@ -79,7 +79,7 @@
 
 /* La única caja. */
 .avb-box {
-  display: grid; gap: 12px; padding: 18px 20px; border: 1px solid var(--avb-borde); border-radius: 18px; background: #ffffff;
+  display: grid; gap: 12px; padding: 20px 24px; border: 1px solid var(--avb-borde); border-radius: 18px; background: #ffffff;
   box-shadow: 0 10px 34px rgba(5, 16, 40, .28); transition: border-color .15s, box-shadow .15s;
 }
 .avb-box:focus-within { border-color: #9db6e6; box-shadow: 0 10px 34px rgba(5, 16, 40, .28), 0 0 0 3px rgba(157, 182, 230, .55); }
@@ -435,3 +435,40 @@
   .avb-chatcard .pa-clave-i { padding: 10px; }
   .avb-chatcard .pa-pie { padding: 8px 12px 14px; }
 }
+
+/* Ronda 48: las «Ideas para preguntar», dentro de la caja (bajo el costo, tras una línea): cuatro a la vez, en 2 × 2;
+   una columna hasta 640 px. Con una plática siguen ahí, compactas: una tira de pastillas que se desliza. */
+.avb-ideas { display: grid; gap: 10px; margin: 2px 6px 0; padding-top: 14px; border-top: 1px solid var(--avb-borde); min-width: 0; }
+.avb-ideas-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.avb-ideas-cab p { margin: 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--avb-gris); }
+.avb-ideas-ref {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px; border: 0; border-radius: 10px;
+  background: transparent; color: var(--avb-azul); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+.avb-ideas-ref:hover, .avb-ideas-ref:focus-visible { background: var(--avb-suave); }
+.avb-ideas-l { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; }
+.avb-ideas-l li { min-width: 0; }
+.avb-ideas-l button {
+  display: block; width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--avb-borde); border-radius: 12px;
+  background: var(--avb-suave); color: var(--avb-tinta); font: inherit; font-size: 15px; line-height: 1.35; text-align: left; cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.avb-ideas-l button:hover, .avb-ideas-l button:focus-visible { border-color: var(--avb-azul); background: #ffffff; }
+.avb-hay .avb-ideas { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; margin-top: 0; padding-top: 8px; }
+.avb-hay .avb-ideas-cab p, .avb-hay .avb-ideas-ref span { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.avb-hay .avb-ideas-ref { min-width: 44px; justify-content: center; padding: 6px; }
+.avb-hay .avb-ideas-l { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
+.avb-hay .avb-ideas-l li { flex: none; }
+.avb-hay .avb-ideas-l button { min-height: 44px; padding: 6px 14px; border-radius: 999px; font-size: 14px; white-space: nowrap; }
+/* «Pregunta lista» (?p= o ?q=…&listo=1): la pregunta queda escrita y el aviso dice que aún no se envía. */
+.avb-lista { display: flex; align-items: flex-start; gap: 8px; margin: 0 6px; padding: 8px 12px; border: 1px solid #f0d58a; border-radius: 10px; background: #fff8e1; color: #5c4400; font-size: 14px; }
+.avb-lista .avb-i { flex: none; margin-top: 2px; }
+.avb-box textarea.avb-q-lista { box-shadow: 0 0 0 3px #f5b301; border-radius: 10px; }
+@media (max-width: 980px) {
+  .avb-ideas-ref, .avb-ideas-l button, .avb-hay .avb-ideas-l button, .avb-lista { font-size: 16px; }
+}
+@media (max-width: 640px) {
+  .avb:not(.avb-hay) .avb-ideas-l { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .avb-ideas-l button { transition: none; } }
+.avb-ideas[hidden], .avb-ideas-ref[hidden], .avb-lista[hidden] { display: none; }

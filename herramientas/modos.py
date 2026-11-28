@@ -72,9 +72,10 @@ PREGUNTA = {'descarga-los-datos.html': 'Descarga los datos',
 
 def enlace(archivo, migas, titulo):
     """«Pregúntale al Auditor · Modo X» para la cabecera de una pagina de la
-    Enciclopedia: abre el chat en su modo con la pregunta ya hecha."""
+    Enciclopedia: abre el chat en su modo con la pregunta escrita y lista para confirmar (Ronda 48, `&listo=1`: no se
+    envía ni gasta tokens hasta que el lector la confirma)."""
     from urllib.parse import quote
     m = modo_pagina(archivo, migas)
     titulo = PREGUNTA.get(archivo, titulo)
-    return ('<a class="apartado-auditor" href="herramienta-inspector-pregunta.html?modo=%s&amp;q=%s" data-modo="%s">'
+    return ('<a class="apartado-auditor" href="herramienta-inspector-pregunta.html?modo=%s&amp;q=%s&amp;listo=1" data-modo="%s">'
             '<span aria-hidden="true">%s</span><span>Pregúntale al Auditor · <b>Modo %s</b></span></a>' % (m, quote(titulo), m, MODOS_ICONO[m], MODOS_NOMBRE[m]))

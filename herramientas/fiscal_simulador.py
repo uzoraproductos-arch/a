@@ -335,17 +335,29 @@ def pagina():
          'texto': 'Lo que conviene tener en orden en 2027, con su artículo, y las fechas del año.', 'tarjetas': [], 'bloque': _m_blindaje()},
     ]
     cero = ('<div class="fsim-cero">%s<p><b>Cero CIEC.</b> Todo se calcula en tu navegador: no pedimos tu Contraseña del SAT ni tu e.firma, y tus montos no se envían ni se guardan.</p></div>') % ico('escudo', 30)
+    entrada = ('El IVA opcional del RESICO, tu declaración anual, qué régimen te cuesta menos ISR y lo que conviene tener en orden ante el SAT. '
+               'Cada tasa, tarifa y fecha sale de la base fiscal, con su artículo y su cita; lo que aún no se publica va como pendiente.')
     return {
         'archivo': ARCHIVO, 'menu': TITULO, 'menu_archivo': 'aprende.html', 'padre': ('aprende.html', 'Aprende'), 'padre2': (ft.ARCHIVO, 'Reforma fiscal 2026 → 2027'),
         'icono': '', 'sin_icono_lema': True, 'titulo': TITULO + ' · Cero CIEC', 'lema': 'Cuatro cuentas con las cifras oficiales de 2026 y de 2027, hechas en tu navegador',
         'estilos': ['asistente.css', 'fiscal-simulador.css'], 'scripts': ['fiscal-simulador.js'], 'pestanas': True, 'primera': True,
         'pista': 'Elige un módulo.',
-        'entrada': ('El IVA opcional del RESICO, tu declaración anual, qué régimen te cuesta menos ISR y lo que conviene tener en orden ante el SAT. '
-                    'Cada tasa, tarifa y fecha sale de la base fiscal, con su artículo y su cita; lo que aún no se publica va como pendiente.'),
-        'cab_bloque': cero + '<script type="application/json" id="fsDatos">%s</script>' % json.dumps(datos(), ensure_ascii=False).replace('</', '<\\/'),
+        'entrada': entrada,
+        'cab_bloque': jsonld(secc, entrada) + cero + '<script type="application/json" id="fsDatos">%s</script>' % json.dumps(datos(), ensure_ascii=False).replace('</', '<\\/'),
         'pie_extra': (oficial_auditada() + '<p class="fsim-pie"><a class="fsim-sec" href="%s">Ver la reforma fiscal 2026 → 2027 completa</a> '
                       '<a class="fsim-sec" href="%s">Pregúntale al Auditor por tu caso</a></p>') % (ft.ARCHIVO, e(aud % 'Qu%C3%A9%20cambia%20en%202027', quote=True)),
         'secciones': secc}
+
+
+def jsonld(secc, entrada):
+    """Ronda 48: los datos estructurados de la página (SoftwareApplication), armados con sus propios textos: el título,
+    la entrada y el nombre de cada módulo. Ninguna cifra fiscal; es de lectura abierta y corre en el navegador."""
+    ld = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': TITULO, 'inLanguage': 'es-MX',
+          'applicationCategory': 'FinanceApplication', 'operatingSystem': 'Web', 'isAccessibleForFree': True,
+          'description': entrada, 'featureList': [s['titulo'] for s in secc],
+          'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'MXN'},
+          'publisher': {'@type': 'Organization', 'name': 'Auditavisión'}}
+    return '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')
 
 
 # ---------------------------------------------------------------- la prueba
@@ -410,6 +422,8 @@ def prueba():
             errores.append('módulo %s: sin su fundamento' % s['id'])
     for x in ft._sueltos(pg['entrada'] + ' ' + pg['lema'] + ' ' + re.sub(r'<script.*?</script>', ' ', pg['cab_bloque'], flags=re.S)):
         errores.append('entrada: un número que no sale de la base: «…%s…»' % x)
+    for x in ft._sueltos(json.dumps(json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', pg['cab_bloque'], re.S).group(1)), ensure_ascii=False)):
+        errores.append('datos estructurados: un número que no sale de la base: «…%s…»' % x)
     # 2. Ni este módulo ni el JavaScript escriben un número: solo aritmética.
     for ruta, lee in ((os.path.abspath(__file__), _literales_py), (JS, _literales_js)):
         for n in sorted(set(lee(ruta)) - PERMITIDOS):

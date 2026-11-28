@@ -837,6 +837,9 @@ def pagina():
          'texto': html.escape(fb.carga('fiscalizacion-y-plazos.json')['nota']),
          'tarjetas': [], 'bloque': _tabla('Plazos y cifras de fiscalización', ['Concepto', 'Qué dice', 'Estado', 'Fundamento'], [_fila(i) for i in fisc]) +
          _tabla('Recargos', ['Concepto', 'Valor', 'Estado', 'Fundamento'], [_fila(i) for i in ('recargos-prorroga-2026', 'recargos-mora-2026', 'recargos-prorroga-2027', 'recargos-mora-2027')])},
+        {'id': 'preguntas', 'salto': 'Preguntas', 'titulo': 'Preguntas frecuentes',
+         'texto': 'Las dudas que más llegan al Auditor, con la respuesta que da su chat: la misma base, con su artículo y su cita.',
+         'tarjetas': [], 'bloque': faq_html()},
         {'id': 'pendientes', 'salto': 'Lo que falta', 'titulo': 'Lo que falta por publicar (pendiente)',
          'texto': 'Nada de esto se da por cerrado. Cada renglón dice por qué falta, quién lo debe y dónde debe aparecer; cuando se publique, entra con su cita.',
          'tarjetas': [], 'bloque': t_pend},
@@ -853,7 +856,44 @@ def pagina():
         'entrada': ('La reforma a la Ley del ISR y la Ley de Ingresos de 2027 ya se publicaron en el DOF y rigen desde el 1 de enero de 2027. Aquí está qué cambia, qué no, '
                     'las tarifas y los topes vigentes, el calendario de 2027 y, con su nombre, lo que todavía falta por publicarse. Ninguna cifra está escrita a mano: '
                     'cada una se lee de la base fiscal, con su artículo y su cita.'),
+        'cab_bloque': jsonld(),
         'secciones': secc}
+
+
+# ---------------------------------------------------------------- las preguntas frecuentes y sus datos estructurados
+# Ronda 48 (28-11-2026): la página suma «Preguntas frecuentes» y su FAQPage (JSON-LD) para los buscadores. Cada pregunta
+# es una del banco de pruebas del Auditor y su respuesta es el tema del chat que la contesta, tal cual: ni una palabra ni
+# una cifra se escriben aquí, y lo que se ve en la página es lo mismo que va en los datos estructurados.
+FAQ = [('¿Cuál es el tope del RESICO en 2027?', 'resico_pf'), ('¿Qué es el IVA opcional del 7 % para RESICO?', 'iva7'),
+       ('¿Qué perdona el estímulo de regularización 2027?', 'estimulo'), ('¿El SAT cobra impuesto por depósitos de 15 mil pesos?', 'depositos'),
+       ('¿Qué es la visita del artículo 49 Bis?', 'visita49'), ('¿Quién está obligado a presentar declaración anual?', 'anual'),
+       ('¿Qué puedo deducir en mi declaración anual?', 'deducciones')]
+
+
+def _plano(h):
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h)).replace('↗', ' ')).replace(' .', '.').replace(' ,', ',').replace('( ', '(').replace(' )', ')').strip()
+
+
+def _norma(q):
+    import unicodedata
+    t = ''.join(c for c in unicodedata.normalize('NFD', q.lower()) if unicodedata.category(c) != 'Mn')
+    return re.sub(r'\s+', ' ', re.sub(r'[^a-z0-9% ]', ' ', t)).strip()
+
+
+def faq():
+    """[(pregunta, respuesta en HTML, respuesta en texto)]: la respuesta es la del tema del chat."""
+    t = temas()
+    return [(q, t[k]['h'], _plano(t[k]['h'])) for q, k in FAQ]
+
+
+def faq_html():
+    return ''.join('<details class="fis-notas fis-faq"><summary>%s</summary>%s</details>' % (html.escape(q), h) for q, h, _x in faq())
+
+
+def jsonld():
+    ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'es-MX', 'name': TITULO,
+          'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': x}} for q, _h, x in faq()]}
+    return '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')
 
 
 # ---------------------------------------------------------------- el Noticiero: cuatro verificaciones
@@ -1133,6 +1173,22 @@ def prueba():
     for s in pg['secciones']:
         for x in _sueltos(s['titulo'] + ' ' + s['texto'] + ' ' + s['bloque']):
             errores.append('página, sección %s: un número que no sale de la base: «…%s…»' % (s['id'], x))
+    # Ronda 48: las preguntas frecuentes son del banco del Auditor, las contesta su tema y el FAQPage dice lo mismo que la página.
+    with open(os.path.join(RAIZ, 'herramientas', 'preguntas_auditor.json'), encoding='utf-8') as f:
+        banco = {x['q'] for x in json.load(f)['preguntas']}
+    for q, k in FAQ:
+        if q not in banco:
+            errores.append('preguntas frecuentes: «%s» no está en preguntas_auditor.json' % q)
+        toca = next((o for o in C['orden'] if re.search(C['t'][o]['rx'], _norma(q))), None)
+        if toca != k:
+            errores.append('preguntas frecuentes: «%s» la contesta el tema %s, no %s' % (q, toca, k))
+    ld = json.loads(re.sub(r'^<script[^>]*>|</script>$', '', jsonld()).replace('<\\/', '</'))
+    visto = [s for s in pg['secciones'] if s['id'] == 'preguntas'][0]['bloque']
+    for e in ld['mainEntity']:
+        if html.escape(e['name']) not in visto or e['acceptedAnswer']['text'] != _plano(dict((q, h) for q, h, _x in faq())[e['name']]):
+            errores.append('FAQPage: «%s» no dice lo mismo que la página' % e['name'])
+        for x in _sueltos(e['acceptedAnswer']['text']):
+            errores.append('FAQPage «%s»: un número que no sale de la base: «…%s…»' % (e['name'], x))
     pend = [i for i, d in _base()['D'].items() if d['estado'] == 'pendiente']
     sec = [s for s in pg['secciones'] if s['id'] == 'pendientes'][0]['bloque']
     for i in pend:
