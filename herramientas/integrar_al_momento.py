@@ -2473,7 +2473,7 @@ def publicidad_oficial_proceso():
                          'contratos de 2025 y 2026, antes de impuestos y todos por adjudicación directa (%s %% %s de lo que circula). Es lo '
                          'contratado, no lo pagado.' % (mdp(tot), format(ctos, ','), format(abs(dif), '.1f'), 'arriba' if dif > 0 else 'abajo')),
              'fuente': 'CompraNet y ComprasMX, Datos Abiertos %s (Secretaría Anticorrupción y Buen Gobierno), en la base de la plataforma' % rango,
-             'url': CONTRATOS_PAG},
+             'url': CMX_DA},
             {'dice': 'Esos tres grupos concentran 22 % de la publicidad oficial', 'res': 'pendiente',
              'explica': ('Es la división de las dos cifras que circulan (1,184 entre 5,233 da %s %%). Mientras el total no se pueda cotejar, '
                          'la proporción tampoco.' % format(parte, '.1f')),

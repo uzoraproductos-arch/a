@@ -290,7 +290,7 @@ def _barra():
     return '''<div class="avb-barra">
         <p class="avb-barra-tk" id="avbBarraTk"><b class="avb-barra-saldo" id="avbBarraSaldo"></b><a href="%s">Canjear / Solicitar código</a></p>
         <p class="avb-insignia">%s Plataforma abierta · Cero CIEC · Datos oficiales</p>
-        <button type="button" class="avb-mesa-btn" id="avbMesaBtn" aria-controls="avbMesa" aria-expanded="true">%s<span>Ocultar mesa derecha</span><i class="avb-aviso" id="avbAviso" hidden></i></button>
+        <button type="button" class="avb-mesa-btn" id="avbMesaBtn" aria-controls="avbMesa" aria-expanded="false">%s<span>Mostrar mesa derecha</span><i class="avb-aviso" id="avbAviso" hidden></i></button>
       </div>''' % (CANJE, ico('check', 16), ico('panel'))
 
 
@@ -517,7 +517,7 @@ def pie(sello):
 def bloque(chat, servicios):
     """La Estación completa alrededor del chat del Auditor. `servicios`: los id de SERVICIOS de apartados.py."""
     revisa(servicios)
-    return '''<div class="avb" id="avb">
+    return '''<div class="avb avb-sin-mesa" id="avb">
     %s
     <div class="avb-centro">
       %s

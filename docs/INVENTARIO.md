@@ -276,7 +276,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `noticias-al-momento-pef-2027-comision-agua-jalisco-6500.html` | Los 6,500 millones para el agua de Jalisco: es menos de la mitad de lo prometido, va en un dictamen de comisión y todavía no es el Presupuesto aprobado · Auditavisión | apartados.py | 45 | 0 | 1 | 1 | 3 |
 | `noticias-al-momento-pemex-3t-2026-perdida-neta.html` | Pemex vuelve a perder en el tercer trimestre: lo que dice su Boletín 86, el punto ciego de la pérdida neta y su deuda de 77.6 mil mdd · Auditavisión | apartados.py | 45 | 0 | 1 | 1 | 1 |
 | `noticias-al-momento-portacelis-permiso-diesel-sener.html` | Portacelis y el permiso para importar 52 millones de litros de diésel: lo que dice MCCI, lo que consta y lo que es puro adjetivo · Auditavisión | apartados.py | 44 | 0 | 1 | 1 | 3 |
-| `noticias-al-momento-publicidad-oficial-televisa-multimedios-jornada.html` | ¿5 mil 233 millones en publicidad oficial, y 1,184 para Televisa, Multimedios y La Jornada? En los contratos de 2025 y 2026 esos tres grupos suman $1,314.0 millones, todo por adjudicación directa · Auditavisión | apartados.py | 46 | 0 | 1 | 1 | 3 |
+| `noticias-al-momento-publicidad-oficial-televisa-multimedios-jornada.html` | ¿5 mil 233 millones en publicidad oficial, y 1,184 para Televisa, Multimedios y La Jornada? En los contratos de 2025 y 2026 esos tres grupos suman $1,314.0 millones, todo por adjudicación directa · Auditavisión | apartados.py | 45 | 0 | 1 | 1 | 3 |
 | `noticias-al-momento-senado-ley-de-ingresos-2027.html` | El Senado aprueba la Ley de Ingresos 2027: de sus 10.6 billones, casi 1.5 son dinero prestado · Auditavisión | apartados.py | 45 | 0 | 1 | 1 | 1 |
 | `noticias-al-momento-servidores-ia-exportaciones-contenido-nacional.html` | ¿México ya exporta más servidores que autos? Lo dice una consultora privada, no el INEGI, y el «3 a 7 % mexicano» no tiene documento · Auditavisión | apartados.py | 45 | 0 | 1 | 1 | 5 |
 | `noticias-auditavision.html` | Auditavisión Noticias · Auditavisión | apartados.py | 54 | 0 | 1 | 1 | 1 |
@@ -915,4 +915,4 @@ Se abren con `index.html?ir=…`. Cada uno es candidato a mudarse a su propia p�
 
 Documentos en `docs/boveda/evidencias.json`: 334 copiado, 8 no abrió, 8 sin copia, 1 sustituida.
 
-- FALTA: cotejo 1 de `publicidad-oficial-televisa-multimedios-jornada` → contratos-publicos.html
+Todos los cotejos «consta» y «matiz» tienen su evidencia.

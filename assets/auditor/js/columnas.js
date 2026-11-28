@@ -142,7 +142,7 @@
     "res": "matiz",
     "explica": "El orden de magnitud consta en los contratos, con otra cifra: seis razones sociales de esos tres grupos suman $1,314.0 millones en 348 contratos de 2025 y 2026, antes de impuestos y todos por adjudicación directa (11.0 % arriba de lo que circula). Es lo contratado, no lo pagado.",
     "fuente": "CompraNet y ComprasMX, Datos Abiertos 2018 a 2026 (Secretaría Anticorrupción y Buen Gobierno), en la base de la plataforma",
-    "url": "contratos-publicos.html"
+    "url": "https://comprasmx.buengobierno.gob.mx/datos-abiertos"
    },
    {
     "dice": "Esos tres grupos concentran 22 % de la publicidad oficial",
