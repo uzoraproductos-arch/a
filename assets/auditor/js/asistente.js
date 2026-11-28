@@ -4248,6 +4248,9 @@
   pintaLista();
   if (canal) document.getElementById('paSinRespNota').innerHTML = 'La lista se guarda solo en tu navegador y no se envía sola: con «Enviarlas a Auditavisión» nos la haces llegar tú.';
   var ps = new URLSearchParams(location.search), pre = ps.get('q'), lista = ps.get('p');
+  /* Ronda 48: ?q=…&listo=1 (las llegadas desde un buscador o desde «Pregúntale al Auditor» de una página): la pregunta
+     queda escrita, como con ?p=, y no se envía ni gasta tokens hasta que el lector la confirma. */
+  if (pre && ps.get('listo') === '1') { lista = pre; pre = null; }
   var muda = (function () {
     /* «Reportero» se llamó así hasta el 29-10-2026 (ahora es «Periodista»): las ligas
        viejas (?modo=reportero) y lo que guardó el navegador siguen sirviendo. */

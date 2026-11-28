@@ -38,7 +38,27 @@
       });
       var t = envia && envia.querySelector('span');
       if (t) t.textContent = m === 'inspector' ? 'Dictaminar' : 'Investigar';
+      ideas(m);
+      var al = document.getElementById('avbLista');
+      if (al && !al.hidden && t) al.querySelector('span').textContent = 'Pregunta lista: revísala y pulsa «' + t.textContent + '». No se envía ni gasta tokens hasta entonces.';
     }
+    /* Ronda 48: las «Ideas para preguntar», dentro de la caja. Cada modo (menos el Inspector) trae doce en el HTML; se
+       ven cuatro, y «Refrescar» pasa al lote que sigue (con tres lotes, nunca repite el inmediato anterior). */
+    var idCaja = document.getElementById('avbIdeas'), idRef = document.getElementById('avbIdeasRef'), idLote = {}, idModo = '';
+    function ideas(m, avanza) {
+      if (!idCaja) return;
+      var n = parseInt(idCaja.getAttribute('data-lote'), 10) || 4, mias = idCaja.querySelectorAll('li[data-avb-idea="' + m + '"]');
+      idModo = m;
+      idCaja.hidden = !mias.length;
+      if (!mias.length) return;
+      var lotes = Math.ceil(mias.length / n);
+      if (avanza) idLote[m] = ((idLote[m] || 0) + 1) % lotes;
+      var k = idLote[m] || 0;
+      Array.prototype.forEach.call(idCaja.querySelectorAll('li[data-avb-idea]'), function (li) { li.hidden = true; });
+      Array.prototype.forEach.call(mias, function (li, j) { li.hidden = Math.floor(j / n) !== k; });
+      if (idRef) idRef.hidden = lotes < 2;
+    }
+    if (idRef) idRef.addEventListener('click', function () { if (idModo) ideas(idModo, true); });
 
     /* La Mesa de Trabajo: a la derecha en escritorio; cajón en pantallas angostas. */
     var mesa = document.getElementById('avbMesa'), mBtn = document.getElementById('avbMesaBtn'), mX = document.getElementById('avbMesaX'),
@@ -381,13 +401,27 @@
     }
     var reg = document.getElementById('paRegresa');
     if (reg) reg.addEventListener('click', function () { setTimeout(alaCajaTexto, 0); });
-    if (/[?&]p=/.test(location.search)) setTimeout(alaCajaTexto, 0);
+    /* Ronda 48: «Pregunta lista» (?p= o ?q=…&listo=1): queda escrita en la caja, con su aviso, y no se envía sola. */
+    var avisoL = document.getElementById('avbLista');
+    function listaAviso(si) {
+      if (!avisoL) return;
+      avisoL.hidden = !si;
+      if (si) avisoL.querySelector('span').textContent = 'Pregunta lista: revísala y pulsa «' + ((envia && envia.querySelector('span')) || {}).textContent + '». No se envía ni gasta tokens hasta entonces.';
+    }
+    var esLista = /[?&]p=/.test(location.search) || (/[?&]listo=1(&|$)/.test(location.search) && /[?&]q=/.test(location.search));
+    if (esLista) setTimeout(function () {
+      if (!campo || !campo.value) return;
+      alaCajaTexto();
+      if (hq) hq.classList.add('avb-q-lista');
+      listaAviso(true);
+    }, 0);
+    if (hq) hq.addEventListener('input', function () { if (!hq.value.trim()) { hq.classList.remove('avb-q-lista'); listaAviso(false); } });
     var otra = document.getElementById('avbOtra');
     if (otra) otra.addEventListener('click', function () { aLaCaja(false); });
     /* «Nueva revisión»: regresa arriba, a la caja vacía y a «Herramientas» (la plática queda guardada hasta «Limpiar»). */
     var nueva = document.getElementById('avbNueva');
     if (nueva) nueva.addEventListener('click', function () { if (hq) hq.value = ''; pestana(0); aLaCaja(true); });
-    if (hf) hf.addEventListener('submit', function (ev) { ev.preventDefault(); pregunta(hq.value); hq.value = ''; });
+    if (hf) hf.addEventListener('submit', function (ev) { ev.preventDefault(); pregunta(hq.value); hq.value = ''; hq.classList.remove('avb-q-lista'); listaAviso(false); });
     /* Ronda 27A: sin saldo para la pregunta, vuelve a la caja tal como se escribió (asistente.js la deja en su campo). */
     document.addEventListener('av-tokens-falta', function (ev) {
       if (campo) campo.value = '';

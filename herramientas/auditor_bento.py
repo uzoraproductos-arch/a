@@ -21,7 +21,9 @@ Los únicos montos van dentro de <!--precio-fundador--> y salen de monetizacion.
 entra a la huella del dictamen. Sin emojis: íconos SVG de trazo, sin librerías.
 """
 import html
+import json
 import os
+import re
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CANJE = 'canjea-tu-codigo.html'
@@ -55,6 +57,7 @@ TRAZOS = {
     'matraz': '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>',
     'cerrar': '<path d="M6 6l12 12M18 6 6 18"/>',
     'abajo': '<path d="m6 9 6 6 6-6"/>',
+    'refresca': '<path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.3L20 15.5"/><path d="M20 20v-4.5h-4.5"/>',
     'carpeta': '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
     'marcador': '<path d="M6 3h12v18l-6-4-6 4z"/>',
     'liga': '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
@@ -94,6 +97,34 @@ CHIPS = ['Dame mi estado de cuenta cívico', 'Mi estado de cuenta ambiental', 'E
          '¿Mi proveedor está en la lista negra del SAT?', '¿Cuánto debe Jalisco?',
          '¿Cuánto costó el Tren Maya?', 'Diagnóstico de Pemex', 'Semáforo Patrimonial de Zapopan, Jalisco']
 TITULO = 'Las cuentas del gobierno, con sus documentos'
+# Ronda 48 (28-11-2026, encargo del autor): las «Ideas para preguntar» viven DENTRO de la caja, bajo el costo. Doce por
+# modo en Ciudadano, Periodista y Ambientalista (el Inspector no las lleva): se ven cuatro a la vez y «Refrescar» pasa
+# al siguiente lote. Cada una está en el banco de pruebas (preguntas_auditor.json): si falta, la generación se detiene.
+IDEAS_LOTE = 4
+EMOJI = re.compile('[\u2190-\u21ff\u2300-\u27bf\u2b00-\u2bff\ufe0f\U0001f000-\U0001faff]')
+IDEAS = {
+    'ciudadano': [
+        'Dame mi estado de cuenta cívico', '¿Cuánto debe Jalisco?',
+        '¿Qué es el IVA opcional del 7 % para RESICO?', '¿El SAT cobra impuesto por depósitos de 15 mil pesos?',
+        'Gano 15 mil al mes, ¿cuánto me retienen?', '¿Quién está obligado a presentar declaración anual?',
+        '¿Qué es la visita del artículo 49 Bis?', 'Contratos de Pemex',
+        '¿Qué perdona el estímulo de regularización 2027?', '¿Mi proveedor está en la lista negra del SAT?',
+        '¿Cuánta lana le llega a Zapopan?', '¿Cuánto gana un diputado?'],
+    'periodista': [
+        'Noticias de hoy', '¿Qué pasó con Dos Bocas?',
+        'Cruce de contratos con la lista 69-B y la ASF', '¿Qué cambia para el RESICO de personas morales en 2027?',
+        '¿Qué es el huachicol fiscal?', '¿Es cierto que Jalisco debe 50 mil millones?',
+        'Contratos de Grupo Carso', '¿Sigue el IVA del 8 % en la frontera en 2027?',
+        '¿Qué dejó por aclarar la ASF en el Tren Maya?', '¿Qué pasó con lo que prometieron para el agua de Guadalajara?',
+        '¿Es cierto que Huawei tiene total acceso al IMSS y al SAT?', '¿Qué estado da más contratos por adjudicación directa?'],
+    'ambientalista': [
+        'Mi estado de cuenta ambiental', 'Mapa ambiental de megaobras por estado',
+        '¿Es cierto que el Tren Maya contamina?', '¿Cuánto multa la PROFEPA?',
+        '¿Cuánto cuesta el daño ambiental?', 'Contratos de la CONAGUA',
+        '¿Qué estado tuvo más incendios forestales?', '¿Cómo está el agua subterránea de Aguascalientes?',
+        'El reloj del daño ambiental', '¿Dónde están las refinerías de Pemex en el mapa?',
+        '¿Qué megaobras hay en Sonora?', '¿Cuántas denuncias atiende la PROFEPA?'],
+}
 # Los accesos de la Mesa de Trabajo: (ícono, etiqueta, título, una línea, servicio o liga, precio). El precio es
 # ('gratis',), ('consumo', clave de PRECIO_FUNDADOR['consumo']) o ('plan', id de PRECIO_FUNDADOR['planes']): la
 # etiqueta se arma de la tabla, nunca se escribe aquí.
@@ -161,6 +192,20 @@ def revisa(servicios):
         etiqueta(a[5])
     if not open(os.path.join(RAIZ, 'servicio-seguimiento.html'), encoding='utf-8').read().count('id="vigia"'):
         raise SystemExit('auditor_bento.py: servicio-seguimiento.html ya no tiene #vigia')
+    import asistente
+    with open(os.path.join(RAIZ, 'herramientas', 'preguntas_auditor.json'), encoding='utf-8') as f:
+        banco = {x['q'] for x in json.load(f)['preguntas']}
+    modos = [m for m, _i, _n, _p in SEGMENTOS if m != 'inspector']
+    if sorted(IDEAS) != sorted(modos) or asistente.MODO_INICIAL not in IDEAS:
+        raise SystemExit('auditor_bento.py: IDEAS lleva un banco por cada modo menos el Inspector (%s)' % ', '.join(modos))
+    for m, qs in IDEAS.items():
+        if len(qs) != 12 or len(set(qs)) != 12:
+            raise SystemExit('auditor_bento.py: el modo %s lleva 12 ideas distintas (trae %d)' % (m, len(set(qs))))
+        for q in qs:
+            if q not in banco:
+                raise SystemExit('auditor_bento.py: la idea «%s» (%s) no está en preguntas_auditor.json' % (q, m))
+            if EMOJI.search(q):
+                raise SystemExit('auditor_bento.py: la idea «%s» lleva un emoji' % q)
     if not acceso.PREGUNTAS_ENTRADA or not acceso.QUIENES_ENTRADA:
         raise SystemExit('auditor_bento.py: faltan las preguntas o el «¿Quiénes somos?» de la entrada (acceso.py)')
 
@@ -271,6 +316,23 @@ def _cab():
       </header>''' % (html.escape(TITULO), html.escape(acceso.QUIENES_ENTRADA), pre)
 
 
+def _ideas(ini):
+    """Ronda 48: las «Ideas para preguntar», dentro de la caja. Van todas en el HTML, con su modo; se ven las cuatro
+    primeras del modo con el que abre y auditor-bento.js enseña las del modo elegido y las rota con «Refrescar»."""
+    lis = '\n'.join('            <li data-avb-idea="%s"%s><button type="button" data-avb-q="%s">%s</button></li>' % (
+        m, '' if m == ini and k < IDEAS_LOTE else ' hidden', _e(q), html.escape(q))
+        for m in [x[0] for x in SEGMENTOS if x[0] in IDEAS] for k, q in enumerate(IDEAS[m]))
+    return '''        <div class="avb-ideas" id="avbIdeas" data-lote="%d"%s>
+          <div class="avb-ideas-cab">
+            <p id="avbIdeasT">Ideas para preguntar</p>
+            <button type="button" class="avb-ideas-ref" id="avbIdeasRef" title="Ver otras cuatro preguntas de este modo">%s<span>Refrescar</span></button>
+          </div>
+          <ul class="avb-ideas-l" id="avbIdeasL" aria-labelledby="avbIdeasT">
+%s
+          </ul>
+        </div>''' % (IDEAS_LOTE, '' if ini in IDEAS else ' hidden', ico('refresca', 16), lis)
+
+
 def _caja():
     # Ronda 27A: el Modo Inspector lleva su insignia «Pro» (gasta lo de 'inspector' en monetizacion.PRECIO_FUNDADOR).
     import asistente
@@ -299,9 +361,12 @@ def _caja():
           </div>
           <button type="submit" id="avbEnvia"><span>Dictaminar</span>%s</button>
         </div>
+        <p class="avb-lista" id="avbLista" role="status" hidden>%s<span></span></p>
         <p class="avb-costo" id="avbCosto" aria-live="polite"></p>
+%s
         </div>
-      </form>''' % (ico('abajo'), seg, html.escape(next(p for m, _i, _n, p in SEGMENTOS if m == ini)), ico('clip'), ACEPTA, ico('matraz'), ico('flecha'))
+      </form>''' % (ico('abajo'), seg, html.escape(next(p for m, _i, _n, p in SEGMENTOS if m == ini)), ico('clip'), ACEPTA, ico('matraz'), ico('flecha'),
+                   ico('check', 16), _ideas(ini))
 
 
 def _chat(chat):

@@ -4100,6 +4100,25 @@
     "Para hacerte la cuenta me falta un dato",
     "tope global"
    ]
+  },
+  {
+   "q": "Noticias de hoy",
+   "ir": "noticias-auditavision.html#al-momento"
+  },
+  {
+   "q": "¿Qué dejó por aclarar la ASF en el Tren Maya?",
+   "ir": "herramienta-megaobras-sector.html#obra-tren-maya",
+   "dice": [
+    "Lo que dijo la ASF"
+   ]
+  },
+  {
+   "q": "Contratos de la CONAGUA",
+   "ir": "contratos-publicos.html?i=016B00",
+   "dice": [
+    "COMISION NACIONAL DEL AGUA",
+    "de 2018 a 2026"
+   ]
   }
  ]
 }
