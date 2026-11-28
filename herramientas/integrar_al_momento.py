@@ -2513,7 +2513,13 @@ def publicidad_oficial_proceso():
         'actualizado': '28-11-2026',
     }
 
-NOTAS = [modalidad_40, senado_lif_2027, jalisco_gasto_federal, asf_segunda_entrega_2025, portacelis_diesel, carnaval_ensenada, asf_nuevo_leon, lfd_dnr_defensa, pemex_3t_2026, servidores_exportacion, agua_guadalajara_federal, huawei_gobierno, pef27_comision_agua, publicidad_oficial_proceso]
+def antilavado_inmobiliario():
+    # Ronda 54: la nota sale entera de la base antilavado (docs/pld-2027/, antilavado.py): ninguna cifra se escribe aquí.
+    import antilavado
+    return antilavado.nota()
+
+
+NOTAS = [modalidad_40, senado_lif_2027, jalisco_gasto_federal, asf_segunda_entrega_2025, portacelis_diesel, carnaval_ensenada, asf_nuevo_leon, lfd_dnr_defensa, pemex_3t_2026, servidores_exportacion, agua_guadalajara_federal, huawei_gobierno, pef27_comision_agua, publicidad_oficial_proceso, antilavado_inmobiliario]
 
 
 def main():

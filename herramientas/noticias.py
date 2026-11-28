@@ -18,6 +18,7 @@ búsquedas de la mesa de redacción, que leen noticias.js y
 recolectar_noticias.py. Ninguna cifra se escribe en este módulo.
 """
 import json
+import re
 from urllib.parse import quote
 
 ARCHIVO = 'noticias-relevantes.html'
@@ -669,6 +670,12 @@ def _nota_html(c, sitio):
     if c.get('sigue'):
         partes.append('<h2 class="nt-sub" id="sigue">🗓️ Lo que sigue</h2><ul>')
         partes += ['<li>%s</li>' % liga(x['url'], x['que']) for x in c['sigue']]
+        partes.append('</ul>')
+    # Ronda 54: lo que la plataforma ya tiene para revisarlo (el campo «datos» de la nota), también en su página propia.
+    internos = [x for x in c.get('datos', []) if re.match(r'^[a-z0-9-]+\.html', x['url'])]
+    if internos:
+        partes.append('<h2 class="nt-sub" id="revisalo">Revísalo con la plataforma</h2><ul class="nt-revisa">')
+        partes += ['<li><a href="%s"><b>%s</b></a>%s</li>' % (e(x['url']), e(x['tx']), (': ' + e(x['de'])) if x.get('de') else '') for x in internos]
         partes.append('</ul>')
     partes.append('<h2 class="nt-sub" id="fuentes">📎 Documentos que la sostienen</h2><ol>')
     partes += ['<li>%s</li>' % liga(f['url'], f['nombre']) for f in c.get('fuentes', [])]

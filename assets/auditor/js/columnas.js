@@ -47,6 +47,215 @@
   var RES = { 'consta': ['✅', 'Consta'], 'matiz': ['⚠️', 'Consta, con matices'], 'no consta': ['❌', 'Sin documento oficial'], 'pendiente': ['⏳', 'Pendiente'] };
   var COLUMNAS = [
  {
+  "id": "antilavado-inmobiliario-umbrales-calendario",
+  "seccion": "Al momento",
+  "icono": "🏠",
+  "temas": [
+   "ley antilavado",
+   "reforma antilavado",
+   "antilavado inmobiliarias",
+   "antilavado arrendadores",
+   "aviso antilavado",
+   "reglas de caracter general"
+  ],
+  "fecha": "28-11-2026",
+  "titulo": "¿Rentas en $15,000 al mes y ya debes dar aviso por la ley antilavado? No: el umbral es mensual y empieza en $188,282.55",
+  "balazo": "Circula en videos y publicaciones que el 30 de noviembre de 2026 «entra la reforma antilavado» para inmobiliarias, desarrolladores y arrendadores. La fecha consta: ese día entra en vigor el Acuerdo que modifica las Reglas de la ley. Pero una renta de $15,000 no se multiplica por 12 meses: el umbral del arrendamiento es mensual, de 1,605 veces el valor diario de la UMA ($188,282.55) para identificar al cliente y de 3,210 veces ($376,565.10) para dar aviso. Aquí están los umbrales y el calendario, cada uno con su cita.",
+  "circula": {
+   "red": "Videos y publicaciones en redes sociales",
+   "cuenta": "Videos y publicaciones en redes sociales",
+   "fecha": "noviembre de 2026",
+   "texto": "Desde el 30 de noviembre de 2026, quien renta, vende o desarrolla inmuebles queda bajo la «nueva ley antilavado»; el ejemplo que más se repite multiplica una renta de $15,000 por 12 meses para decir que rebasa el umbral. No cotejamos un video en particular: cotejamos las afirmaciones que más se repiten."
+  },
+  "cuerpo": [
+   "De dónde sale. En noviembre de 2026 circulan videos y publicaciones que anuncian para el 30 de noviembre de 2026 una «nueva ley antilavado» para inmobiliarias, desarrolladores y arrendadores, con umbrales en UMA y un calendario de obligaciones hasta 2028. No tomamos ninguna cifra de esas publicaciones: fuimos a la ley vigente y al Diario Oficial de la Federación, y guardamos cada documento con su huella.",
+   "Qué es real. Son tres piezas distintas. La ley (LFPIORPI) se reformó por última vez con el decreto publicado en el DOF el 16 de julio de 2025: ahí están los umbrales, que no cambian el 30 de noviembre de 2026. Lo que entra en vigor ese día es el Acuerdo 115/2026 de la SHCP (DOF 07-08-2026), que modifica las Reglas de carácter general de la ley. Y dos Resoluciones de la Unidad de Inteligencia Financiera (DOF 24-09-2026) cambian los formatos: el de alta y registro y los de avisos e informes.",
+   "Los umbrales, en pesos de hoy. La ley los fija en veces el valor diario de la UMA, que en la base de la plataforma es de $117.31 (rige del 1 de febrero de 2026 al 31 de enero de 2027). Rentar un inmueble es Actividad Vulnerable cuando la renta mensual es superior a 1,605 veces: $188,282.55. Se presenta Aviso cuando la renta mensual es igual o superior a 3,210 veces: $376,565.10. En la construcción, el desarrollo y la intermediación en la compraventa de inmuebles, y al recibir recursos para un desarrollo inmobiliario, el Aviso va desde 8,025 veces: $941,412.75 por acto u operación. Los pesos son una cuenta nuestra (veces por UMA diaria) y cambian cuando cambia la UMA.",
+   "El error de multiplicar por 12. El ejemplo que circula toma una renta de $15,000 y la multiplica por 12 meses: $180,000. La ley no mide la renta del año: dice «valor mensual» y «monto del acto u operación mensual». Una renta de $15,000 queda muy por debajo de los $188,282.55 mensuales; de hecho, ni la suma de sus 12 meses alcanza ese umbral de un solo mes.",
+   "La acumulación de 6 meses, tal como está escrita. La ley dice que lo que queda por debajo de los umbrales «no dará lugar a obligación alguna», pero que una suma acumulada en 6 meses que supere el monto de Aviso «podrá ser considerada» sujeta a presentarlo. Las Reglas mandan acumular, en periodos de hasta 6 meses, las operaciones «por montos iguales o superiores a los señalados en los supuestos de identificación». En el ejemplo, 6 meses de una renta de $15,000 suman $90,000, lejos de los $376,565.10 del Aviso. No interpretamos más allá de las citas: si tu caso está cerca de un umbral, revísalo con el texto en la mano.",
+   "El calendario, con su transitorio. 30 de noviembre de 2026: entra en vigor el Acuerdo. 1 de febrero de 2027: nuevo formato de alta y registro. 1 de marzo de 2027: la evaluación con enfoque basado en riesgo y el Manual de Políticas Internas deben estar a disposición de la autoridad, y las nuevas reglas de identificación aplican a las operaciones desde ese día. Del 1 de enero de 2027 al 31 de diciembre de 2027: primer periodo anual de capacitación. 1 de junio de 2027: fecha límite para contar con los mecanismos automatizados, y entrada en vigor de los nuevos formatos de avisos e informes. Del 1 de enero de 2028 al 31 de diciembre de 2028: primer periodo de revisión de auditoría.",
+   "Lo que esta nota no hace. No es una asesoría ni dice si tú cumples: dice lo que está escrito en la ley y en el DOF. Dos matices que suelen perderse: en un inmueble en copropiedad cuenta «el monto total de la renta mensual pactada», y los umbrales en pesos cambian cada año con la UMA."
+  ],
+  "ejemplo": {
+   "tit": "La cuenta, con la UMA de la base",
+   "txt": "Cada umbral son las veces que fija la ley por el valor diario de la UMA ($117.31):",
+   "filas": [
+    [
+     "Renta mensual: desde aquí es Actividad Vulnerable (identificar)",
+     "$188,282.55",
+     "1,605 × $117.31; superior a"
+    ],
+    [
+     "Renta mensual: desde aquí se presenta Aviso",
+     "$376,565.10",
+     "3,210 × $117.31; igual o superior a"
+    ],
+    [
+     "Compraventa, construcción, desarrollo e intermediación: Aviso",
+     "$941,412.75",
+     "8,025 × $117.31; por acto u operación"
+    ],
+    [
+     "El ejemplo que circula: renta de $15,000 por 12 meses",
+     "$180,000",
+     "No es la medida de la ley, que es mensual"
+    ],
+    [
+     "El mismo ejemplo, acumulado en 6 meses",
+     "$90,000",
+     "Por debajo del monto de Aviso"
+    ]
+   ],
+   "nota": "Las veces de la UMA son de la ley (oficial); los pesos, veces por UMA diaria (derivado). Rige del 1 de febrero de 2026 al 31 de enero de 2027."
+  },
+  "cotejo": [
+   {
+    "dice": "La reforma antilavado para inmobiliarias entra en vigor el 30 de noviembre de 2026",
+    "res": "matiz",
+    "explica": "La fecha consta, pero no es una ley nueva: ese día entra en vigor el Acuerdo que modifica las Reglas de carácter general. Los umbrales están en la ley desde su reforma publicada el 16 de julio de 2025.",
+    "fuente": "Acuerdo 115/2026 por el que se modifican las Reglas de carácter general a que se refiere la LFPIORPI (Secretaría de Hacienda y Crédito Público) (DOF 07-08-2026), transitorio Primero",
+    "url": "https://dof.gob.mx/nota_detalle.php?codigo=5795797&fecha=07/08/2026"
+   },
+   {
+    "dice": "Una renta de $15,000 al mes rebasa el umbral porque en 12 meses suma $180,000",
+    "res": "no consta",
+    "explica": "La ley mide la renta de cada mes, no la del año: es Actividad Vulnerable cuando el valor mensual es superior a 1,605 veces el valor diario de la UMA ($188,282.55). Una renta de $15,000 no llega.",
+    "fuente": "Ley Federal para la Prevención e Identificación de Operaciones con Recursos de Procedencia Ilícita (última reforma DOF 16-07-2025), art. 17, fracción XV, primer párrafo",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPIORPI.pdf"
+   },
+   {
+    "dice": "En arrendamiento se identifica al cliente desde 1,605 UMA y se da aviso desde 3,210 UMA",
+    "res": "consta",
+    "explica": "Así está en la ley, con dos precisiones: son veces el valor diario de la UMA y se miden sobre la renta mensual. Hoy son $188,282.55 y $376,565.10.",
+    "fuente": "Ley Federal para la Prevención e Identificación de Operaciones con Recursos de Procedencia Ilícita (última reforma DOF 16-07-2025), art. 17, fracción XV, segundo párrafo",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPIORPI.pdf"
+   },
+   {
+    "dice": "En la compraventa y la intermediación inmobiliaria el aviso va desde 8,025 UMA",
+    "res": "consta",
+    "explica": "Son 8,025 veces el valor diario de la UMA por acto u operación ($941,412.75), y el mismo monto vale para quien recibe recursos para un desarrollo inmobiliario (fracción V Bis).",
+    "fuente": "Ley Federal para la Prevención e Identificación de Operaciones con Recursos de Procedencia Ilícita (última reforma DOF 16-07-2025), art. 17, fracción V",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPIORPI.pdf"
+   },
+   {
+    "dice": "Los montos se acumulan en 6 meses",
+    "res": "matiz",
+    "explica": "La ley dice que una suma acumulada en 6 meses que supere el monto de Aviso «podrá ser considerada» sujeta a presentarlo; las Reglas mandan acumular las operaciones que alcanzan el supuesto de identificación. Ninguna de las dos dice que toda renta se sume por año.",
+    "fuente": "Ley Federal para la Prevención e Identificación de Operaciones con Recursos de Procedencia Ilícita (última reforma DOF 16-07-2025), art. 17, penúltimo párrafo",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPIORPI.pdf"
+   },
+   {
+    "dice": "Los nuevos formatos aplican desde el 1 de febrero de 2027",
+    "res": "matiz",
+    "explica": "Esa fecha es la del formato de alta y registro. Los formatos de avisos e informes entran en vigor el 1 de junio de 2027, según su propia Resolución.",
+    "fuente": "Resolución que modifica la diversa por la que se expide el formato oficial para el alta y registro de quienes realicen actividades vulnerables (Unidad de Inteligencia Financiera) (DOF 24-09-2026), transitorio Primero",
+    "url": "https://dof.gob.mx/nota_detalle.php?codigo=5799444&fecha=24/09/2026"
+   },
+   {
+    "dice": "El manual y la evaluación de riesgos deben estar listos el 1 de marzo de 2027",
+    "res": "consta",
+    "explica": "Desde esa fecha deben estar a disposición de la autoridad, previo requerimiento: la evaluación con enfoque basado en riesgo (transitorio Segundo) y el Manual de Políticas Internas con su metodología (transitorio Tercero).",
+    "fuente": "Acuerdo 115/2026 por el que se modifican las Reglas de carácter general a que se refiere la LFPIORPI (Secretaría de Hacienda y Crédito Público) (DOF 07-08-2026), transitorio Tercero",
+    "url": "https://dof.gob.mx/nota_detalle.php?codigo=5795797&fecha=07/08/2026"
+   },
+   {
+    "dice": "La capacitación es obligatoria en 2027",
+    "res": "consta",
+    "explica": "El primer periodo anual de capacitación comprende del 1 de enero de 2027 al 31 de diciembre de 2027.",
+    "fuente": "Acuerdo 115/2026 por el que se modifican las Reglas de carácter general a que se refiere la LFPIORPI (Secretaría de Hacienda y Crédito Público) (DOF 07-08-2026), transitorio Séptimo",
+    "url": "https://dof.gob.mx/nota_detalle.php?codigo=5795797&fecha=07/08/2026"
+   },
+   {
+    "dice": "El sistema automatizado debe estar en junio de 2027",
+    "res": "consta",
+    "explica": "A más tardar el 1 de junio de 2027, con la información de las operaciones realizadas a partir de esa fecha.",
+    "fuente": "Acuerdo 115/2026 por el que se modifican las Reglas de carácter general a que se refiere la LFPIORPI (Secretaría de Hacienda y Crédito Público) (DOF 07-08-2026), transitorio Noveno",
+    "url": "https://dof.gob.mx/nota_detalle.php?codigo=5795797&fecha=07/08/2026"
+   },
+   {
+    "dice": "Las auditorías empiezan en 2028",
+    "res": "consta",
+    "explica": "El primer periodo de revisión de auditoría va del 1 de enero de 2028 al 31 de diciembre de 2028.",
+    "fuente": "Acuerdo 115/2026 por el que se modifican las Reglas de carácter general a que se refiere la LFPIORPI (Secretaría de Hacienda y Crédito Público) (DOF 07-08-2026), transitorio Octavo",
+    "url": "https://dof.gob.mx/nota_detalle.php?codigo=5795797&fecha=07/08/2026"
+   }
+  ],
+  "datos": [
+   {
+    "ico": "🛡️",
+    "tx": "Revisa a tu contraparte (69-B, OFAC y ONU)",
+    "url": "herramienta-inspector-padron.html",
+    "de": "Antes de firmar: busca el RFC de la empresa con la que rentas, vendes o construyes en las listas del SAT, la OFAC y la ONU."
+   },
+   {
+    "ico": "📋",
+    "tx": "¿Cumples con tus papeles?",
+    "url": "herramienta-inspector-cumplimiento.html",
+    "de": "El autodiagnóstico de cumplimiento: una pregunta por obligación, con su artículo. Cuenta tus respuestas; no certifica."
+   },
+   {
+    "ico": "🧰",
+    "tx": "Plan Pro y Plan PyME / Despacho",
+    "url": "servicios.html#precio-fundador",
+    "de": "Para quien revisa muchas contrapartes o expedientes: lo que incluye cada plan."
+   },
+   {
+    "ico": "📰",
+    "tx": "Pregúntaselo al Auditor",
+    "url": "herramienta-inspector-pregunta.html?modo=periodista&q=%C2%BFDesde%20qu%C3%A9%20renta%20mensual%20aplica%20la%20ley%20antilavado%20a%20quien%20arrienda%20un%20inmueble%3F&listo=1",
+    "de": "La pregunta queda escrita y sin enviar: revísala y confírmala."
+   }
+  ],
+  "glosario": [
+   {
+    "t": "Actividad Vulnerable",
+    "url": "glosario.html#Actividad-Vulnerable"
+   },
+   {
+    "t": "UMA",
+    "url": "glosario.html#UMA"
+   },
+   {
+    "t": "Beneficiario Controlador",
+    "url": "glosario.html#Beneficiario-Controlador"
+   }
+  ],
+  "red": "reforma ley antilavado inmobiliarias arrendadores 30 de noviembre 2026 UMA",
+  "sigue": [
+   {
+    "que": "El valor de la UMA para 2027, que el INEGI publica en enero: con él cambian los umbrales en pesos",
+    "url": "https://www.inegi.org.mx/temas/uma/"
+   },
+   {
+    "que": "Los nuevos formatos de avisos e informes, que entran en vigor el 1 de junio de 2027",
+    "url": "https://dof.gob.mx/nota_detalle.php?codigo=5799445&fecha=24/09/2026"
+   }
+  ],
+  "fuentes": [
+   {
+    "nombre": "Ley Federal para la Prevención e Identificación de Operaciones con Recursos de Procedencia Ilícita (última reforma DOF 16-07-2025)",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPIORPI.pdf"
+   },
+   {
+    "nombre": "Acuerdo 115/2026 por el que se modifican las Reglas de carácter general a que se refiere la LFPIORPI (Secretaría de Hacienda y Crédito Público) (DOF 07-08-2026)",
+    "url": "https://dof.gob.mx/nota_detalle.php?codigo=5795797&fecha=07/08/2026"
+   },
+   {
+    "nombre": "Resolución que modifica la diversa por la que se expide el formato oficial para el alta y registro de quienes realicen actividades vulnerables (Unidad de Inteligencia Financiera) (DOF 24-09-2026)",
+    "url": "https://dof.gob.mx/nota_detalle.php?codigo=5799444&fecha=24/09/2026"
+   },
+   {
+    "nombre": "Resolución que modifica la diversa por la que se expiden los formatos oficiales de los avisos e informes que deben presentar quienes realicen actividades vulnerables (Unidad de Inteligencia Financiera) (DOF 24-09-2026)",
+    "url": "https://dof.gob.mx/nota_detalle.php?codigo=5799445&fecha=24/09/2026"
+   },
+   {
+    "nombre": "INEGI, Unidad de Medida y Actualización (el valor diario con que se calculan los pesos)",
+    "url": "https://www.inegi.org.mx/temas/uma/"
+   }
+  ],
+  "actualizado": "28-11-2026"
+ },
+ {
   "id": "publicidad-oficial-televisa-multimedios-jornada",
   "seccion": "Al momento",
   "icono": "📑",

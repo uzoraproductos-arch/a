@@ -1,0 +1,300 @@
+{
+ "documento": "Base antilavado para el sector inmobiliario: umbrales de la LFPIORPI y calendario de sus Reglas de carácter general (2026-2028)",
+ "corte": "2026-11-28",
+ "nota": "Cada dato lleva la cita textual de su documento; herramientas/antilavado.py --prueba la busca en el archivo guardado con su huella y revisa que el valor sea el que la cita escribe con letra. Los umbrales están en veces el valor diario de la UMA: su equivalente en pesos se calcula con la UMA de docs/fiscal-2027/ y no se escribe aquí.",
+ "fuentes": {
+  "LFPIORPI": {
+   "nombre": "Ley Federal para la Prevención e Identificación de Operaciones con Recursos de Procedencia Ilícita",
+   "corto": "LFPIORPI",
+   "publicacion": "última reforma DOF 16-07-2025",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPIORPI.pdf",
+   "archivo": "investigaciones/leyes/LFPIORPI.pdf",
+   "sha256": "2e35228bd3100a3a137f313359833c4836f2b4b6d4e52e1ce4fe58a970cd768f"
+  },
+  "reglas26": {
+   "nombre": "Acuerdo 115/2026 por el que se modifican las Reglas de carácter general a que se refiere la LFPIORPI (Secretaría de Hacienda y Crédito Público)",
+   "corto": "Acuerdo 115/2026 de la SHCP",
+   "publicacion": "DOF 07-08-2026",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5795797&fecha=07/08/2026",
+   "archivo": "investigaciones/pld-2027/dof-acuerdo-reglas-lfpiorpi-2026.txt",
+   "sha256": "94e754958360bc497dcacd81ed5b1a8b144159b3f294e6349ec6d15f7c673be3",
+   "nota": "Texto de la nota del DOF convertido de su HTML; la referencia es la imagen o el PDF de la edición."
+  },
+  "alta26": {
+   "nombre": "Resolución que modifica la diversa por la que se expide el formato oficial para el alta y registro de quienes realicen actividades vulnerables (Unidad de Inteligencia Financiera)",
+   "corto": "Resolución del formato de alta y registro",
+   "publicacion": "DOF 24-09-2026",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5799444&fecha=24/09/2026",
+   "archivo": "investigaciones/pld-2027/dof-resolucion-formato-alta-2026.txt",
+   "sha256": "87ffa90881ec777c4b523155e8fec9e24e88e1874297fad656b7ba31f5b8060a",
+   "nota": "Texto de la nota del DOF convertido de su HTML; la referencia es la imagen o el PDF de la edición."
+  },
+  "avisos26": {
+   "nombre": "Resolución que modifica la diversa por la que se expiden los formatos oficiales de los avisos e informes que deben presentar quienes realicen actividades vulnerables (Unidad de Inteligencia Financiera)",
+   "corto": "Resolución de los formatos de avisos e informes",
+   "publicacion": "DOF 24-09-2026",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5799445&fecha=24/09/2026",
+   "archivo": "investigaciones/pld-2027/dof-resolucion-formatos-avisos-2026.txt",
+   "sha256": "745e895cff24ee70594960d2b9464df32f9239568bba52580deda69baf5d63c4",
+   "nota": "Texto de la nota del DOF convertido de su HTML; la referencia es la imagen o el PDF de la edición."
+  }
+ },
+ "umbrales": [
+  {
+   "id": "renta-identificacion",
+   "concepto": "Arrendamiento de inmuebles: desde qué renta mensual es Actividad Vulnerable (identificar al cliente)",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 1605
+   },
+   "periodo": "mensual",
+   "criterio": "superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XV, primer párrafo",
+     "cita": "La constitución de derechos personales de uso o goce de bienes inmuebles por un valor mensual superior al equivalente a mil seiscientas cinco veces el valor diario de la UMA, al día en que se realice el pago o se cumpla la obligación."
+    }
+   ]
+  },
+  {
+   "id": "renta-aviso",
+   "concepto": "Arrendamiento de inmuebles: desde qué renta mensual se presenta Aviso",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 3210
+   },
+   "periodo": "mensual",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XV, segundo párrafo",
+     "cita": "Serán objeto de Aviso ante la Secretaría las actividades anteriores, cuando el monto del acto u operación mensual sea igual o superior al equivalente a tres mil doscientas diez veces el valor diario de la UMA;"
+    }
+   ]
+  },
+  {
+   "id": "inmueble-aviso",
+   "concepto": "Construcción, desarrollo e intermediación en la compraventa de inmuebles: desde qué monto se presenta Aviso",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 8025
+   },
+   "periodo": "por acto u operación",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción V",
+     "cita": "La realización habitual o profesional de actividades de construcción o desarrollo de bienes inmuebles, así como de intermediación en la transmisión de la propiedad o constitución de derechos sobre dichos bienes, en los que se involucren operaciones de compra o venta de los propios bienes. Serán objeto de Aviso ante la Secretaría cuando el acto u operación sea por una cantidad igual o superior al equivalente a ocho mil veinticinco veces el valor diario de la UMA;"
+    }
+   ]
+  },
+  {
+   "id": "desarrollo-aviso",
+   "concepto": "Recibir recursos para un desarrollo inmobiliario que se venderá o rentará: desde qué monto se presenta Aviso",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 8025
+   },
+   "periodo": "por acto u operación",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción V Bis",
+     "cita": "La recepción de recursos que se destinen para llevar a cabo un Desarrollo Inmobiliario cuya finalidad sea su venta o renta. Serán objeto de Aviso ante la Secretaría cuando el acto u operación sea por una cantidad igual o superior al equivalente a ocho mil veinticinco veces el valor diario de la UMA;"
+    }
+   ]
+  }
+ ],
+ "reglas": [
+  {
+   "id": "acumulacion-ley",
+   "concepto": "Operaciones por debajo del umbral y acumulación en seis meses, según la ley",
+   "estado": "oficial",
+   "valor": {
+    "meses": 6
+   },
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, penúltimo párrafo",
+     "cita": "Los actos u operaciones que se realicen por montos inferiores a los señalados en las fracciones anteriores no darán lugar a obligación alguna. No obstante, si una persona realiza actos u operaciones por una suma acumulada en un periodo de seis meses que supere los montos establecidos en cada supuesto para la formulación de Avisos, podrá ser considerada como operación sujeta a la obligación de presentar los mismos para los efectos de esta Ley."
+    }
+   ]
+  },
+  {
+   "id": "acumulacion-reglas",
+   "concepto": "Qué operaciones se acumulan y por cuánto tiempo, según las Reglas",
+   "estado": "oficial",
+   "valor": {
+    "meses": 6
+   },
+   "citas": [
+    {
+     "fuente": "reglas26",
+     "articulo": "Art. 19 de las Reglas, primer párrafo",
+     "cita": "Quienes realicen Actividades Vulnerables establecerán mecanismos para dar seguimiento y acumular los actos u operaciones que, en lo individual, realicen sus Clientes o Usuarias, por montos iguales o superiores a los señalados en los supuestos de identificación"
+    },
+    {
+     "fuente": "reglas26",
+     "articulo": "Art. 19 de las Reglas, segundo párrafo",
+     "cita": "quienes realicen Actividades Vulnerables acumularán los montos de los actos y operaciones a que se refiere dicho párrafo, en periodos de hasta seis meses. Este periodo iniciará a partir de que se realice el primer acto u operación."
+    }
+   ]
+  },
+  {
+   "id": "copropietarios",
+   "concepto": "Renta de un inmueble en copropiedad: qué monto cuenta",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "reglas26",
+     "articulo": "Art. 24 Bis 6 de las Reglas",
+     "cita": "cada uno de ellos está sujeto a cumplir con sus obligaciones previstas en la Ley, tomando en consideración como monto del acto u operación, el monto total de la renta mensual pactada"
+    }
+   ]
+  }
+ ],
+ "calendario": [
+  {
+   "id": "vigor",
+   "concepto": "Entrada en vigor del Acuerdo que modifica las Reglas",
+   "estado": "oficial",
+   "valor": {
+    "fecha": "2026-11-30"
+   },
+   "citas": [
+    {
+     "fuente": "reglas26",
+     "articulo": "Transitorio Primero",
+     "cita": "El presente Acuerdo entrará en vigor el treinta de noviembre de dos mil veintiséis, salvo las excepciones previstas en los siguientes artículos transitorios."
+    }
+   ]
+  },
+  {
+   "id": "formato-alta",
+   "concepto": "Nuevo formato de alta y registro en el padrón de Actividades Vulnerables",
+   "estado": "oficial",
+   "valor": {
+    "fecha": "2027-02-01"
+   },
+   "citas": [
+    {
+     "fuente": "alta26",
+     "articulo": "Transitorio Primero",
+     "cita": "La presente Resolución entrará en vigor a partir del primero de febrero del dos mil veintisiete, salvo la excepción prevista en el siguiente artículo."
+    }
+   ]
+  },
+  {
+   "id": "evaluacion-riesgo",
+   "concepto": "Evaluación con enfoque basado en riesgo, a disposición de la autoridad",
+   "estado": "oficial",
+   "valor": {
+    "fecha": "2027-03-01"
+   },
+   "citas": [
+    {
+     "fuente": "reglas26",
+     "articulo": "Transitorio Segundo",
+     "cita": "La evaluación con un enfoque basado en Riesgo a que se refiere el Capítulo II Quáter de estas reglas, deberá estar a disposición de las autoridades competentes previo requerimiento, a partir del primero de marzo de dos mil veintisiete"
+    }
+   ]
+  },
+  {
+   "id": "manual",
+   "concepto": "Manual de Políticas Internas con la metodología de riesgo",
+   "estado": "oficial",
+   "valor": {
+    "fecha": "2027-03-01"
+   },
+   "citas": [
+    {
+     "fuente": "reglas26",
+     "articulo": "Transitorio Tercero",
+     "cita": "deberán contar con su Manual de Políticas Internas en el que incluyan la metodología a que se refiere el Capítulo II Quáter de estas reglas, a partir del primero de marzo de dos mil veintisiete y ponerlo a disposición de las autoridades competentes previo requerimiento."
+    }
+   ]
+  },
+  {
+   "id": "capitulos-cliente",
+   "concepto": "Nuevas reglas de los Capítulos III Bis, III Ter y III Quinquies, para las operaciones desde esa fecha",
+   "estado": "oficial",
+   "valor": {
+    "fecha": "2027-03-01"
+   },
+   "citas": [
+    {
+     "fuente": "reglas26",
+     "articulo": "Transitorio Cuarto",
+     "cita": "A partir de los actos u operaciones realizados el primero de marzo de dos mil veintisiete, quienes realicen las Actividades Vulnerables deberán observar lo previsto en los Capítulos III Bis; III Ter y III Quinquies de estas reglas."
+    }
+   ]
+  },
+  {
+   "id": "capacitacion",
+   "concepto": "Primer periodo anual de capacitación",
+   "estado": "oficial",
+   "valor": {
+    "desde": "2027-01-01",
+    "hasta": "2027-12-31"
+   },
+   "citas": [
+    {
+     "fuente": "reglas26",
+     "articulo": "Transitorio Séptimo",
+     "cita": "El primer periodo anual de capacitación a que se refiere el artículo 39 Bis de estas reglas, comprenderá del primero de enero al treinta y uno de diciembre de dos mil veintisiete."
+    }
+   ]
+  },
+  {
+   "id": "automatizados",
+   "concepto": "Mecanismos automatizados para dar seguimiento y acumular operaciones",
+   "estado": "oficial",
+   "valor": {
+    "fecha": "2027-06-01"
+   },
+   "citas": [
+    {
+     "fuente": "reglas26",
+     "articulo": "Transitorio Noveno",
+     "cita": "Quienes realicen Actividades Vulnerables deberán contar con los mecanismos automatizados a que se refiere el Capítulo XIII de estas reglas a más tardar el primero de junio de dos mil veintisiete y deberá contener la información de los actos u operaciones realizados a partir de esa fecha."
+    }
+   ]
+  },
+  {
+   "id": "formatos-avisos",
+   "concepto": "Nuevos formatos electrónicos de avisos e informes",
+   "estado": "oficial",
+   "valor": {
+    "fecha": "2027-06-01"
+   },
+   "citas": [
+    {
+     "fuente": "avisos26",
+     "articulo": "Transitorio Primero",
+     "cita": "La presente Resolución entrará en vigor el primero de junio de dos mil veintisiete, salvo lo previsto en el quinto transitorio de esta Resolución."
+    }
+   ]
+  },
+  {
+   "id": "auditoria",
+   "concepto": "Primer periodo de revisión de auditoría",
+   "estado": "oficial",
+   "valor": {
+    "desde": "2028-01-01",
+    "hasta": "2028-12-31"
+   },
+   "citas": [
+    {
+     "fuente": "reglas26",
+     "articulo": "Transitorio Octavo",
+     "cita": "el primer periodo de revisión de auditoría iniciará el primero de enero de dos mil veintiocho y concluirá el treinta y uno de diciembre del mismo año."
+    }
+   ]
+  }
+ ]
+}
