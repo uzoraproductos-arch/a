@@ -61,10 +61,18 @@
     }
     function abreMesa(si, foco) {
       if (ancho()) avb.classList.toggle('avb-sin-mesa', !si);
-      else { avb.classList.remove('avb-sin-mesa'); avb.classList.toggle('avb-mesa-abierta', si); }
+      else {
+        avb.classList.remove('avb-sin-mesa'); avb.classList.toggle('avb-mesa-abierta', si);
+        /* Ronda 44: en celular la Mesa es un panel a pantalla completa; la página de atrás se queda donde estaba. */
+        document.documentElement.classList.toggle('avb-sin-scroll', si);
+        if (si && mesa) mesa.scrollTop = 0;
+      }
       pintaBtn();
-      if (si && foco && mesa) { var t = mesa.querySelector('[aria-selected="true"]'); if (t) t.focus(); }
-      if (!si && foco && mBtn) mBtn.focus();
+      if (si && foco && mesa) { var t = mesa.querySelector('[aria-selected="true"]'); if (t) t.focus({ preventScroll: true }); }
+      if (!si && foco) {
+        var vuelve = mBtn && mBtn.offsetParent ? mBtn : menu;
+        if (vuelve) { try { vuelve.focus({ preventScroll: true }); } catch (e) { /* nada */ } }
+      }
     }
     if (mBtn) mBtn.addEventListener('click', function () { abreMesa(!mesaVista(), true); });
     if (mBtnM) mBtnM.addEventListener('click', function () {
@@ -79,7 +87,7 @@
     });
     if (window.matchMedia) {
       var mq = window.matchMedia('(min-width: 1100px)');
-      var cambia = function () { avb.classList.remove('avb-mesa-abierta'); pintaBtn(); };
+      var cambia = function () { avb.classList.remove('avb-mesa-abierta'); document.documentElement.classList.remove('avb-sin-scroll'); pintaBtn(); };
       if (mq.addEventListener) mq.addEventListener('change', cambia); else if (mq.addListener) mq.addListener(cambia);
     }
     pintaBtn();

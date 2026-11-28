@@ -1528,6 +1528,14 @@ table.sa-rangos tbody th { font-weight: 600; }
   .avb-lado-menu { display: inline-flex; }
   .avb-lado-cuerpo { display: none; gap: 10px; padding-bottom: 6px; }
   .avb-lado.avb-lado-abierto .avb-lado-cuerpo { display: flex; }
+  /* Ronda 44: el menú abierto ocupa el resto de la pantalla, con fondo sólido, y la página de atrás no se desplaza
+     (volver-auditor.js mide dónde acaba la barra, --avb-lado-top, y pone avb-sin-scroll). */
+  .avb-lado.avb-lado-abierto .avb-lado-cuerpo {
+    position: fixed; top: var(--avb-lado-top, 64px); left: 0; right: 0; bottom: 0; z-index: 50; overflow-y: auto; overscroll-behavior: contain;
+    box-sizing: border-box; padding: 10px 16px calc(24px + env(safe-area-inset-bottom, 0px)); background: #0b2457;
+  }
+  .avb-lado.avb-lado-abierto .avb-lado-cuerpo > * { flex: none; }
+  html.avb-sin-scroll, html.avb-sin-scroll body { overflow: hidden; }
   /* Ronda 34: el menú del celular baja en lista, un destino por renglón. */
   .avb-nav { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .avb-nav a { min-height: 44px; box-sizing: border-box; padding: 8px 12px; background: rgba(255, 255, 255, .06); }

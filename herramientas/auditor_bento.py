@@ -363,7 +363,7 @@ def _mesa():
     return '''<aside class="avb-mesa" id="avbMesa" aria-labelledby="avbMesaT">
       <div class="avb-mesa-cab">
         <h2 id="avbMesaT">Mesa de Trabajo</h2>
-        <button type="button" class="avb-mesa-x" id="avbMesaX" aria-label="Cerrar la mesa">%s</button>
+        <button type="button" class="avb-mesa-x" id="avbMesaX" aria-label="Cerrar la mesa">%s<span class="avb-mesa-x-tx">Cerrar</span></button>
       </div>
       <div class="avb-tabs" role="tablist" aria-label="Mesa de Trabajo">
         <button type="button" role="tab" id="avbTabH" aria-controls="avbPanH" aria-selected="true">%s Herramientas</button>

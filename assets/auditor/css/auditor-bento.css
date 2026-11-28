@@ -301,6 +301,7 @@
   .avb.avb-mesa-abierta .avb-mesa { transform: none; visibility: visible; transition: transform .2s ease-out; }
   .avb-mesa-x { display: inline-flex; }
 }
+.avb-mesa-x-tx { display: none; }
 @media (max-width: 980px) {
   .avb-lienzo { padding: 24px 16px 48px; gap: 22px; }
   .avb-quienes { padding: 16px 18px; }
@@ -316,6 +317,15 @@
   .avb-barra-tk a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; box-sizing: border-box; border: 1px solid rgba(255, 255, 255, .45);
     border-radius: 10px; background: rgba(9, 28, 66, .45); color: #ffffff; font-size: 16px; font-weight: 600; text-decoration: none; }
   .avb-barra-tk a:hover, .avb-barra-tk a:focus-visible { background: rgba(9, 28, 66, .7); }
+  /* Ronda 44: en celular queda un solo logo, el de la barra de arriba; el título sube sin hueco. */
+  .avb-cab-tit img { display: none; }
+  .avb-cab-tit { text-align: center; }
+  /* Ronda 44: la Mesa de Trabajo es un panel propio a pantalla completa, con su barra fija y «Cerrar» a la vista. */
+  .avb-mesa { left: 0; width: 100%; z-index: 55; padding-top: 0; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); border-left: 0; box-shadow: none; overscroll-behavior: contain; }
+  .avb-mesa-cab { position: sticky; top: 0; z-index: 2; flex: none; margin: 0 -14px; padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px; background: #ffffff; border-bottom: 1px solid var(--avb-borde); }
+  .avb-mesa-x { width: auto; gap: 6px; padding: 0 14px; font: inherit; font-size: 16px; font-weight: 600; }
+  .avb-mesa-x-tx { display: inline; }
+  .avb-velo { display: none; }
 }
 @media (min-width: 981px) { .avb-barra-tk { display: none; } }
 /* Ronda 28B: en celular «¿Quiénes somos?» se pliega (auditor-bento.js lo cierra al abrir) para que la caja quede en la
