@@ -1,0 +1,3 @@
+/* Generado por herramientas/actualizar_comprasmx.py. No editar a mano. */
+window.CMX_P = window.CMX_P || {};
+window.CMX_P["XF"] = {"XFM991125QN9":{"n":"XHSS FM SA DE CV","c":2,"m":220688.0,"e":"MEDIANA","tp":{"AD":2},"mtp":{"AD":220688.0},"a":{"2024":2},"ma":{"2024":220688.0},"g":{"GE":[2,220688.0]},"ni":1,"i":[["083W22","SSASLP","SECRETARÍA DE SALUD (SLP)",2,220688.0]],"k":[["C-2024-00106085","083W22","SERVICIO DE DIFUSIÓN DE SPOTS PARA CAMPAÑA DE CÁNCER DEL CUELLO DEL ÚTERO",110344.0,"MXN","AD","2024-08-01","684982f41a4a4b9a9f695640c2f278b2"],["C-2024-00113022","083W22","SERVICIO DE DIFUSIÓN DE SPOTS PARA CAMPAÑA DE CÁNCER DE MAMA",110344.0,"MXN","AD","2024-08-20","76add503bff14a389d7b178c21cf2ffb"]]}};

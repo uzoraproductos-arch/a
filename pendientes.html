@@ -21,14 +21,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261128k">
-  <script src="assets/auditor/js/iconos.js?v=20261128k"></script>
-  <script src="assets/auditor/js/acceso.js?v=20261128k"></script>
-  <script src="assets/auditor/js/tokens.js?v=20261128k"></script>
-  <script src="assets/auditor/js/volver-auditor.js?v=20261128k" defer></script>
-  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261128k">
-  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261128k">
-  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261128k">
+  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261128l">
+  <script src="assets/auditor/js/iconos.js?v=20261128l"></script>
+  <script src="assets/auditor/js/acceso.js?v=20261128l"></script>
+  <script src="assets/auditor/js/tokens.js?v=20261128l"></script>
+  <script src="assets/auditor/js/volver-auditor.js?v=20261128l" defer></script>
+  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261128l">
+  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261128l">
+  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261128l">
 </head>
 <body data-pagina="apartado">
   <!--carcasa-->
@@ -214,8 +214,8 @@
         <h2 class="sr-only" id="resumen-tit">Lo que falta, en números</h2>
         <div class="apartado-bloque">
         <div class="pe-resumen">
-          <div><b>141</b><span>pendientes registrados</span></div>
-          <div class="pe-r-d"><b>116</b><span>🏛️ los debe publicar una dependencia</span></div>
+          <div><b>142</b><span>pendientes registrados</span></div>
+          <div class="pe-r-d"><b>117</b><span>🏛️ los debe publicar una dependencia</span></div>
           <div class="pe-r-p"><b>22</b><span>🧰 los debemos integrar nosotros</span></div>
           <div class="pe-r-h"><b>3</b><span>📜 son históricos, sin quien responda hoy</span></div>
         </div>
@@ -746,16 +746,23 @@
             <p class="pe-aparece">Aparece en: <a href="contratos-publicos.html#fraccionamiento">Contratos públicos · Señales de fraccionamiento</a> · <a class="pe-ancla" href="#fracc-escalon" aria-label="Enlace a este pendiente">#</a></p>
           </article>
           <article class="pe-item pe-plataforma" id="cnet-historico">
-            <h3 class="pe-que"><span class="est-chip est-pendiente">pendiente</span> Los contratos de CompraNet, de 2002 a 2024, para cruzarlos con la lista 69-B</h3>
-            <p class="pe-porque"><b>Por qué:</b> CompraNet fue la plataforma de compras del gobierno federal hasta abril de 2025, y sus Datos Abiertos traen un archivo de contratos por año. Su portal (upcp-compranet.hacienda.gob.mx) no respondió desde el servidor de la plataforma el 04-11-2026 (error 502 de Hacienda). El importador ya está listo: basta bajar los archivos y correr herramientas/actualizar_compranet.py. Mientras tanto, los años anteriores a 2025 no tienen contratos en el cruce.</p>
+            <h3 class="pe-que"><span class="est-chip est-pendiente">pendiente</span> Los contratos de CompraNet, de 2002 a 2017, para cruzarlos con la lista 69-B</h3>
+            <p class="pe-porque"><b>Por qué:</b> La plataforma ya integró los contratos de 2018 a 2026 de los Datos Abiertos de CompraNet y ComprasMX (28-11-2026). Los archivos de 2010 a 2017 («Contratos de Compranet 5») y los de 2002 a 2011 («Contratos de Compranet 3.0») están publicados en la misma página, pero todavía no los integramos: los más viejos vienen en otro formato y muchos no traen RFC. Mientras tanto, esos años no tienen contratos en el cruce.</p>
             <p class="pe-quien"><b>🧰 Responsable:</b> Falta de la plataforma: el documento existe y aún no lo integramos</p>
-            <p class="pe-donde"><a href="https://upcp-compranet.hacienda.gob.mx/" target="_blank" rel="noopener">🔗 Dónde debería estar: CompraNet (Secretaría de Hacienda) ↗</a></p>
+            <p class="pe-donde"><a href="https://comprasmx.buengobierno.gob.mx/datos-abiertos" target="_blank" rel="noopener">🔗 Dónde debería estar: Datos Abiertos de ComprasMX y CompraNet (Secretaría Anticorrupción y Buen Gobierno) ↗</a></p>
             <p class="pe-aparece">Aparece en: <a href="herramienta-inspector-cruce.html#por-anio">Modo Inspector · Contratos, lista 69-B y ASF</a> · <a class="pe-ancla" href="#cnet-historico" aria-label="Enlace a este pendiente">#</a></p>
           </article>
-          <article class="pe-item pe-plataforma" id="cruce-fecha-firma">
-            <h3 class="pe-que"><span class="est-chip est-pendiente">pendiente</span> La fecha de firma de los contratos de ComprasMX con empresas de la lista 69-B</h3>
-            <p class="pe-porque"><b>Por qué:</b> ComprasMX publica la fecha de firma de cada contrato, pero el catálogo de la plataforma solo guardaba la de publicación. Ya se corrigió el programa (actualizar_comprasmx.py guarda «cruce69b» con la fecha de firma); falta volver a correrlo con los archivos de Datos Abiertos. Mientras tanto, el cruce compara la fecha de publicación contra la del DOF y lo dice.</p>
+          <article class="pe-item pe-plataforma" id="cmx-recursos-propios">
+            <h3 class="pe-que"><span class="est-chip est-pendiente">pendiente</span> Los contratos que estados y municipios pagan con recursos propios</h3>
+            <p class="pe-porque"><b>Por qué:</b> CompraNet y ComprasMX reúnen las compras federales y las de estados y municipios que llevan recursos federales. Lo que un gobierno local compra solo con sus ingresos propios se publica en su portal y en las obligaciones de transparencia de cada estado (Plataforma Nacional de Transparencia), en 32 formatos distintos. La plataforma no los ha integrado: por eso un estado o un municipio puede tener muchos más contratos de los que aquí se ven.</p>
             <p class="pe-quien"><b>🧰 Responsable:</b> Falta de la plataforma: el documento existe y aún no lo integramos</p>
+            <p class="pe-donde"><a href="https://consultapublicamx.plataformadetransparencia.org.mx/vut-web/faces/view/consultaPublica.xhtml" target="_blank" rel="noopener">🔗 Dónde debería estar: Plataforma Nacional de Transparencia, consulta pública (contratos de cada estado y municipio) ↗</a></p>
+            <p class="pe-aparece">Aparece en: <a href="contratos-publicos.html#cubre">Contratos públicos · Qué cubre</a> · <a class="pe-ancla" href="#cmx-recursos-propios" aria-label="Enlace a este pendiente">#</a></p>
+          </article>
+          <article class="pe-item pe-dependencia" id="cruce-fecha-firma">
+            <h3 class="pe-que"><span class="est-chip est-pendiente">pendiente</span> La fecha de firma de los contratos que su institución reportó sin ella</h3>
+            <p class="pe-porque"><b>Por qué:</b> El cruce ya usa la fecha de firma de cada contrato (28-11-2026). Pero en parte de los renglones de los Datos Abiertos la institución dejó vacía esa columna: en esos contratos el cruce compara la fecha de publicación contra la del DOF, y lo marca. La fecha de firma está en el contrato mismo, que la institución debe publicar.</p>
+            <p class="pe-quien"><b>🏛️ Debe publicarlo:</b> La institución que reportó el contrato sin su fecha de firma (cada renglón dice cuál)</p>
             <p class="pe-donde"><a href="https://comprasmx.buengobierno.gob.mx/datos-abiertos" target="_blank" rel="noopener">🔗 Dónde debería estar: Datos Abiertos de ComprasMX ↗</a></p>
             <p class="pe-aparece">Aparece en: <a href="herramienta-inspector-cruce.html#hallazgos">Modo Inspector · Contratos, lista 69-B y ASF</a> · <a class="pe-ancla" href="#cruce-fecha-firma" aria-label="Enlace a este pendiente">#</a></p>
           </article>
@@ -1471,11 +1478,11 @@
       <a class="apartado-volver apartado-indice" href="indice.html">🗂️ Índice general</a>
       <a class="apartado-volver" href="aviso-de-privacidad.html">🔒 Aviso de privacidad</a>
       <a class="apartado-volver" href="derecho-de-replica.html">✉️ Derecho de réplica</a>
-      <span class="apartado-pie-txt">Auditavisión · Toda cifra lleva su fuente oficial. Versión publicada: <b>20261128k</b></span>
+      <span class="apartado-pie-txt">Auditavisión · Toda cifra lleva su fuente oficial. Versión publicada: <b>20261128l</b></span>
     </div>
   </footer>
 
-  <script src="assets/auditor/js/apartados.js?v=20261128k"></script>
-  <script src="assets/auditor/js/comunidad.js?v=20261128k"></script>
+  <script src="assets/auditor/js/apartados.js?v=20261128l"></script>
+  <script src="assets/auditor/js/comunidad.js?v=20261128l"></script>
 </body>
 </html>

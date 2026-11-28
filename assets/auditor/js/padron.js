@@ -203,10 +203,10 @@
             ' <span class="' + CH + '">' + esc(s.fund) + ' · <a href="' + esc(s.url) + '" target="_blank" rel="noopener">fuente ↗</a></span></li>';
         }).join('') + '</ul>';
     }
-    if (f.cmx) h += '<p>🏛️ <b>Contratos públicos:</b> ' + n(f.cmx.c) + ' contrato' + (f.cmx.c === 1 ? '' : 's') + ' en ComprasMX por ' + pesos(f.cmx.m) + ' (importe reportado por cada institución, antes de impuestos). <a href="contratos-publicos.html?q=' + encodeURIComponent(f.rfc) + '">Verlos ➔</a></p>';
+    if (f.cmx) h += '<p>🏛️ <b>Contratos públicos:</b> ' + n(f.cmx.c) + ' contrato' + (f.cmx.c === 1 ? '' : 's') + ' en CompraNet y ComprasMX por ' + pesos(f.cmx.m) + ' (importe reportado por cada institución, antes de impuestos). <a href="contratos-publicos.html?q=' + encodeURIComponent(f.rfc) + '">Verlos ➔</a></p>';
     /* Sin contratos en lo integrado (27-11-2026, pedido del autor: «tiene tratos con el gobierno y no salió»): se dice, con lo
        que la base no cubre, para que el silencio no se lea como «no tiene contratos». La cobertura vive en Contratos públicos. */
-    else if (f.sinCmx) h += '<p>🏛️ <b>Contratos públicos:</b> no encontramos contratos de este RFC en los expedientes federales de ComprasMX que tenemos integrados (<a href="contratos-publicos.html?q=' + encodeURIComponent(f.rfc) + '">ve qué años cubren ➔</a>). Eso no quiere decir que no tenga tratos con el gobierno: puede tenerlos en años anteriores, con gobiernos estatales o municipales que no usan ComprasMX, o bajo otra figura (una concesión o un permiso no son un contrato). Lo que no está integrado, no lo afirmamos ni lo negamos.</p>';
+    else if (f.sinCmx) h += '<p>🏛️ <b>Contratos públicos:</b> no encontramos contratos de este RFC en los expedientes de CompraNet y ComprasMX que tenemos integrados (<a href="contratos-publicos.html?q=' + encodeURIComponent(f.rfc) + '">ve qué años cubren ➔</a>). Eso no quiere decir que no tenga tratos con el gobierno: puede tenerlos en años anteriores, en un renglón que el archivo trae sin RFC, con gobiernos estatales o municipales que compraron con recursos propios, o bajo otra figura (una concesión o un permiso no son un contrato). Lo que no está integrado, no lo afirmamos ni lo negamos.</p>';
     if (opc.grupo) h += '<p>🏢 <b>Grupo:</b> ' + esc(opc.grupo) + '.</p>';
     if (f.faltan.length) h += '<p class="' + CH + '">⚠️ No pude cargar ' + esc(f.faltan.join(', ')) + ': revisa tu conexión y vuelve a buscar.</p>';
     h += '<p class="' + CH + '">⚖️ Una coincidencia es una <b>señal para revisar</b>, no una acusación: la lista 69-B y las del artículo 69 son determinaciones administrativas del SAT, no condenas (salvo la sentencia por delito fiscal, que la dicta un juez), y la OFAC y la ONU sancionan, no juzgan.</p>';
@@ -218,8 +218,8 @@
       R.slice(nSat).map(function (x) { return '<li>' + esc(x.charAt(0).toUpperCase() + x.slice(1)) + '.</li>'; }).join('') + '</ul></div>';
     var no = [['La Lista de Personas Bloqueadas de la UIF', 'No es pública. Si tu actividad es vulnerable, consúltala en tu acceso del SAT.']];
     if (f.moral && f.cmx) no.push(
-      ['Sus contratos de años anteriores', 'Solo traemos los expedientes federales de ComprasMX que están integrados (<a href="' + cq + '">ve qué años cubren ➔</a>).'],
-      ['Contratos con gobiernos estatales o municipales', 'Los que no usan ComprasMX los publican en su propio portal.'],
+      ['Sus contratos de años anteriores', 'Solo traemos los expedientes de CompraNet y ComprasMX que están integrados (<a href="' + cq + '">ve qué años cubren ➔</a>).'],
+      ['Contratos con gobiernos estatales o municipales', 'Solo traemos los que reportaron en CompraNet o ComprasMX; lo que compran con recursos propios lo publican en su propio portal.'],
       ['Concesiones y permisos', 'No son contratos: se acreditan con su título.']);
     if (f.moral) no.push(['Quiénes son sus socios o su beneficiario controlador', 'No está en estas listas: consta en su acta y en el Registro Público de Comercio.']);
     else no.push(['Su nombre', 'De una persona física solo decimos si su RFC coincide; no publicamos quién es.']);

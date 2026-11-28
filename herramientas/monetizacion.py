@@ -224,8 +224,7 @@ def contadores():
     with open(os.path.join(RAIZ, 'docs', 'boveda', 'evidencias.json'), encoding='utf-8') as f:
         b = json.load(f)
     copiados = sum(1 for e in b['evidencias'].values() if e.get('estado') == 'copiado')
-    contratos = sum(a['contratos'] for a in c['archivos'])
-    anios = sorted(a['anio'] for a in c['archivos'])
+    contratos, anios = c['contratos'], c['anios']   # ya sin repetidos, y los años de los archivos (Ronda 47)
     # El padrón de contrapartes y el Registro Público Único (18-11-2026): lo
     # nuevo que ya se revisa, contado de sus archivos como lo demás.
     pm = _js('assets/auditor/data/padron/meta.js')
@@ -234,11 +233,11 @@ def contadores():
         ('69b', len(s['r']), 'RFC de la lista 69-B del SAT, con su situación',
          'renglones de la copia del %s (corte del SAT: %s)' % (s['meta']['descarga'], s['meta']['corte']),
          'SAT, listado del art. 69-B', s['meta']['url'], 'herramienta-inspector-efos.html'),
-        ('contratos', contratos, 'contratos públicos de ComprasMX, %s' % ' y '.join(anios),
-         'suma de los contratos de %d archivos de Datos Abiertos' % len(c['archivos']),
-         'ComprasMX, Datos Abiertos', c['url'], 'contratos-publicos.html'),
+        ('contratos', contratos, 'contratos públicos de CompraNet y ComprasMX, %s a %s' % (anios[0], anios[-1]),
+         'contratos distintos en %d archivos de Datos Abiertos, de los tres niveles de gobierno' % len(c['archivos']),
+         'ComprasMX y CompraNet, Datos Abiertos', c['url'], 'contratos-publicos.html'),
         ('proveedores', c['proveedores'], 'proveedores del gobierno que puedes revisar',
-         'proveedores distintos en esos contratos', 'ComprasMX, Datos Abiertos', c['url'], 'contratos-publicos.html'),
+         'personas morales distintas en esos contratos, por RFC', 'ComprasMX y CompraNet, Datos Abiertos', c['url'], 'contratos-publicos.html'),
         ('boveda', copiados, 'documentos oficiales guardados con su huella SHA-256',
          'documentos de la bóveda con copia', 'Bóveda de evidencias de Auditavisión', 'pilares.html#base', 'pilares.html#base'),
         ('padron', pm['rfc'], 'RFC en las listas del SAT de los arts. 69, 17-H Bis y 69-B Bis',

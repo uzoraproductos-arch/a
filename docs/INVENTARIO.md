@@ -63,7 +63,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `contexto-dimensional-presupuestaria.html` | Dimensión presupuestaria · Auditavisión | apartados.py | 50 | 0 | 4 | 2 | 1 |
 | `contexto-dimensional-renglones.html` | Renglones que no se suman · Auditavisión | apartados.py | 48 | 0 | 5 | 1 | 1 |
 | `contexto-dimensional-social.html` | Dimensión social · Auditavisión | apartados.py | 48 | 0 | 7 | 1 | 2 |
-| `contratos-publicos.html` | Contratos públicos · Auditavisión | apartados.py | 65 | 0 | 12 | 7 | 10 |
+| `contratos-publicos.html` | Contratos públicos · Auditavisión | apartados.py | 65 | 0 | 12 | 8 | 12 |
 | `datos-abiertos.html` | Datos abiertos · Auditavisión | apartados.py | 43 | 0 | 1 | 1 | 1 |
 | `datos-administracion-publica-auditorias.html` | Quién la audita y cómo contrata · Auditavisión | apartados.py | 48 | 0 | 8 | 5 | 1 |
 | `datos-administracion-publica-niveles.html` | Los tres niveles y lo que hacen · Auditavisión | apartados.py | 49 | 0 | 25 | 3 | 1 |
@@ -216,7 +216,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `herramienta-inspector-asf-serie.html` | Seis años de revisiones · Auditavisión | apartados.py | 46 | 0 | 11 | 5 | 2 |
 | `herramienta-inspector-asf.html` | Expedientes de casos de la ASF · Auditavisión | apartados.py | 61 | 0 | 4 | 4 | 1 |
 | `herramienta-inspector-conservacion.html` | ¿Hasta cuándo guardas tus papeles? · Auditavisión | apartados.py | 50 | 0 | 3 | 2 | 1 |
-| `herramienta-inspector-cruce.html` | Contratos, lista 69-B y ASF · Auditavisión | apartados.py | 53 | 0 | 71 | 48 | 74 |
+| `herramienta-inspector-cruce.html` | Contratos, lista 69-B y ASF · Auditavisión | apartados.py | 53 | 0 | 954 | 678 | 363 |
 | `herramienta-inspector-cumplimiento.html` | ¿Cumples con tus papeles? · Auditavisión | apartados.py | 65 | 0 | 3 | 2 | 1 |
 | `herramienta-inspector-dictamen.html` | Dictamen cívico independiente · Auditavisión | apartados.py | 39 | 0 | 0 | 0 | 0 |
 | `herramienta-inspector-efos.html` | Lista negra del SAT · Auditavisión | apartados.py | 54 | 0 | 3 | 8 | 1 |
@@ -346,7 +346,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `numeros-trivia-presidentes.html` | El examen de los presidentes · Auditavisión | apartados.py | 41 | 0 | 1 | 1 | 1 |
 | `participa.html` | Comunidad · Auditavisión | apartados.py | 48 | 0 | 1 | 1 | 1 |
 | `pase-del-auditor.html` | Pase del Auditor Cívico · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
-| `pendientes.html` | Registro de pendientes · Auditavisión | apartados.py | 284 | 0 | 1 | 1 | 143 |
+| `pendientes.html` | Registro de pendientes · Auditavisión | apartados.py | 285 | 0 | 1 | 1 | 144 |
 | `periodismo-en-riesgo.html` | Periodismo en riesgo · Auditavisión | apartados.py | 41 | 0 | 12 | 6 | 1 |
 | `pilares.html` | Nuestros pilares · Auditavisión | apartados.py | 54 | 0 | 2 | 1 | 1 |
 | `planisferio-ags-administracion.html` | Su administración pública · Auditavisión | apartados.py | 62 | 0 | 15 | 6 | 1 |
@@ -904,7 +904,7 @@ Se abren con `index.html?ir=…`. Cada uno es candidato a mudarse a su propia p�
 
 ## Registro de pendientes
 
-141 fichas, cada una con su porqué, su responsable y su enlace oficial.
+142 fichas, cada una con su porqué, su responsable y su enlace oficial.
 
 ## Bóveda de evidencias
 

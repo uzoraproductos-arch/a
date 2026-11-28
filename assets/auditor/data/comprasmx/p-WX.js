@@ -1,0 +1,3 @@
+/* Generado por herramientas/actualizar_comprasmx.py. No editar a mano. */
+window.CMX_P = window.CMX_P || {};
+window.CMX_P["WX"] = {"WXX161202AM0":{"n":"W 1.618 SA DE CV","c":2,"m":1569213.47,"e":"PEQUEÑA","tp":{"I3":2},"mtp":{"I3":1569213.47},"a":{"2019":1,"2020":1},"ma":{"2019":685342.74,"2020":883870.73},"g":{"GE":[2,1569213.47]},"ni":2,"i":[["927045","","TAB-Instituto Tabasqueño de la Infraestructura Física Educativa",1,883870.73],["086X69","UTTAB","UNIVERSIDAD TECNOLÓGICA DE TABASCO",1,685342.74]],"k":[["2595135","927045","IN-F20-077",883870.73,"MXN","I3","2020-07-20","h2136543"],["2234538","086X69","Requisición 4127",685342.74,"MXN","I3","2019-12-31","h2044435"]]}};

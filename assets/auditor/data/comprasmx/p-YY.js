@@ -1,0 +1,3 @@
+/* Generado por herramientas/actualizar_comprasmx.py. No editar a mano. */
+window.CMX_P = window.CMX_P || {};
+window.CMX_P["YY"] = {"YYA010809AR9":{"n":"YAR YAS SC","c":3,"m":137759315.0,"e":"PEQUEÑA","tp":{"LP":2,"AD":1},"mtp":{"LP":114196987.0,"AD":23562328.0},"a":{"2022":3},"ma":{"2022":137759315.0},"g":{"APF":[3,137759315.0]},"ni":1,"i":[["050GYR","IMSS","INSTITUTO MEXICANO DEL SEGURO SOCIAL",3,137759315.0]],"k":[["2734792","050GYR","CCGN22312105-0047",71586172.0,"MXN","LP","2022-02-01","h2395537"],["2734902","050GYR","CCGN22312105-0044",42610815.0,"MXN","LP","2022-02-01","h2395537"],["2894610","050GYR","CCGA22312105-0300",23562328.0,"MXN","AD","2022-08-29","h2495581"]]}};

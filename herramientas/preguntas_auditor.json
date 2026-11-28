@@ -650,7 +650,29 @@
   },
   {
    "q": "Contratos de Pemex",
-   "ir": "contratos-publicos.html?q=PTI151101TE5"
+   "ir": "contratos-publicos.html?q=pemex",
+   "dice": [
+    "¿Cuál buscas?"
+   ]
+  },
+  {
+   "q": "Contratos de ACA1208271R9",
+   "ir": "contratos-publicos.html?q=ACA1208271R9",
+   "dice": [
+    "de 2018 a 2026",
+    "Por año del expediente",
+    "Por nivel de gobierno que le compró",
+    "Federal (APF)"
+   ]
+  },
+  {
+   "q": "GID970310I81",
+   "ir": "herramienta-inspector-padron.html?q=GID970310I81",
+   "dice": [
+    "Sin coincidencias",
+    "Contratos públicos",
+    "en CompraNet y ComprasMX"
+   ]
   },
   {
    "q": "¿Cuánto debe Pemex?",
@@ -922,8 +944,8 @@
    ]
   },
   {
-   "q": "GID970310I81",
-   "ir": "herramienta-inspector-padron.html?q=GID970310I81",
+   "q": "EKU9003173C9",
+   "ir": "herramienta-inspector-padron.html?q=EKU9003173C9",
    "dice": [
     "Sin coincidencias",
     "no encontramos contratos de este RFC",
@@ -3220,7 +3242,7 @@
    "dice": [
     "Hallazgo",
     "señal para revisar",
-    "24 de octubre de 2025"
+    "8 de octubre de 2018"
    ]
   },
   {

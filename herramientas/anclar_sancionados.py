@@ -29,7 +29,7 @@ import sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 SALIDA = RAIZ / 'assets' / 'auditor' / 'data' / 'sancionados.js'
-CMX_INDICE = RAIZ / 'assets' / 'auditor' / 'data' / 'comprasmx' / 'indice.js'
+CMX_DIR = RAIZ / 'assets' / 'auditor' / 'data' / 'comprasmx'
 SAT_69B = RAIZ / 'assets' / 'auditor' / 'data' / 'sat-69b.js'
 
 URL_PORTAL = 'https://directoriosancionados.buengobierno.gob.mx/'
@@ -73,7 +73,43 @@ def _ley_corta(s):
     return (s[:24] + '…') if len(s) > 24 else (s or '—')
 
 
+def _idx_cmx():
+    """RFC -> nombre de cada persona moral con contratos: el índice del catálogo, que va partido por letra (i-X.js, Ronda 47)."""
+    idx = {}
+    for f in sorted(CMX_DIR.glob('i-*.js')):
+        t = f.read_text(encoding='utf-8')
+        for r in json.loads(t[t.index('] = ') + 4:t.rindex(']') + 1]):
+            idx[r[0]] = r[1]
+    if not idx:
+        sys.exit('anclar_sancionados: no encuentro el índice de contratos (i-*.js); corre antes actualizar_comprasmx.py')
+    return idx
+
+
+def _cruce_cmx(por_rfc, idx_cmx):
+    out = []
+    for rfc in sorted(por_rfc):
+        if rfc in idx_cmx:
+            exps = por_rfc[rfc]
+            e0 = exps[0]
+            out.append([rfc, idx_cmx[rfc], len(exps), e0[2], e0[1], e0[3], e0[4], round(sum(x[6] for x in exps), 2), e0[0]])
+    return out
+
+
+def recruza():
+    """Vuelve a cruzar el Directorio ya guardado contra el catálogo de contratos, sin pedirlo otra vez (cuando cambia el catálogo)."""
+    t = SALIDA.read_text(encoding='utf-8')
+    d = json.loads(t[t.index('{'):t.rindex('}') + 1])
+    d['cruceComprasMx'] = _cruce_cmx(d['r'], _idx_cmx())
+    d['resumen']['enComprasMx'] = len(d['cruceComprasMx'])
+    SALIDA.write_text('/* Generado por herramientas/anclar_sancionados.py. No editar a mano. */\n'
+                      'window.AUDIT_SANCIONADOS = ' + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + ';\n',
+                      encoding='utf-8', newline='\n')
+    print('sancionados.js: vuelto a cruzar; %d empresas sancionadas con contratos en el catálogo' % len(d['cruceComprasMx']))
+
+
 def main():
+    if sys.argv[1:] == ['--recruza']:
+        return recruza()
     if len(sys.argv) >= 2:
         raw = pathlib.Path(sys.argv[1]).read_bytes()
     else:
@@ -92,9 +128,7 @@ def main():
     if not res:
         sys.exit('anclar_sancionados: el API no devolvió registros')
 
-    t_cmx = CMX_INDICE.read_text(encoding='utf-8')
-    d_cmx = json.loads(t_cmx[t_cmx.index('{'):t_cmx.rindex('}') + 1])
-    idx_cmx = {r[0]: r[1] for r in d_cmx['r']}
+    idx_cmx = _idx_cmx()
 
     t_sat = SAT_69B.read_text(encoding='utf-8')
     sat_rows = json.loads(t_sat[t_sat.index('"r": [') + 5:].rstrip().rstrip(';').rstrip('}').rstrip())
@@ -135,22 +169,7 @@ def main():
         else:
             sin_rfc += 1
 
-    cruce_cmx = []
-    for rfc in sorted(por_rfc):
-        if rfc in idx_cmx:
-            exps = por_rfc[rfc]
-            e0 = exps[0]
-            cruce_cmx.append([
-                rfc,
-                idx_cmx[rfc],
-                len(exps),
-                e0[2],
-                e0[1],
-                e0[3],
-                e0[4],
-                round(sum(x[6] for x in exps), 2),
-                e0[0],
-            ])
+    cruce_cmx = _cruce_cmx(por_rfc, idx_cmx)
     cruce_69b = [[rfc, nombres[rfc], sat_rfcs[rfc], len(por_rfc[rfc])]
                  for rfc in sorted(por_rfc) if rfc in sat_rfcs]
 

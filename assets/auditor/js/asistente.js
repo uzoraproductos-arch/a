@@ -1324,10 +1324,45 @@
   /* Cuando no hay contratos en lo integrado se dice igual en todas las respuestas (27-11-2026, pedido del autor: «me gustaría
      que así respondiera el chat»): qué no se encontró, qué no quiere decir y que lo no integrado no se afirma ni se niega.
      Los años salen de los archivos integrados (meta de ComprasMX), nunca escritos a mano. */
-  var CMX_NO = '<p>Eso no quiere decir que no tenga tratos con el gobierno: puede tenerlos en años anteriores, con gobiernos estatales o municipales que no usan ComprasMX, o bajo otra figura (una <b>concesión</b> o un permiso no son un contrato). Lo que no está integrado, no lo afirmamos ni lo negamos.</p>';
-  function cmxAnios(M) {
-    var a = ((M && M.archivos) || []).map(function (x) { return x.anio; }).filter(Boolean).sort();
-    return !a.length ? 'los expedientes federales de ComprasMX que tenemos integrados' : 'los expedientes federales de ComprasMX de ' + (a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : a[0]);
+  var CMX_NO = '<p>Eso no quiere decir que no tenga tratos con el gobierno: puede tenerlos en años anteriores, en un renglón que el archivo trae sin RFC, con gobiernos estatales o municipales que compraron con recursos propios y no lo reportan ahí, o bajo otra figura (una <b>concesión</b> o un permiso no son un contrato). Lo que no está integrado, no lo afirmamos ni lo negamos.</p>';
+  function cmxRango(M) {
+    var a = (M && M.anios) || [];
+    return a.length > 1 ? 'de ' + a[0] + ' a ' + a[a.length - 1] : a.length ? 'de ' + a[0] : 'que tenemos integrados';
+  }
+  function cmxAnios(M) { return 'los expedientes de CompraNet y ComprasMX ' + cmxRango(M); }
+  /* Ronda 47 (28-11-2026): la serie va de 2018 en adelante, por año y por nivel de gobierno. El índice de nombres va partido
+     por la inicial de cada palabra (meta.idx; gemela de palabras_indice() de actualizar_comprasmx.py): se baja solo la letra
+     de la palabra más larga de la búsqueda; si todas son cortas o muy comunes, todas las letras. */
+  var NIV_CMX = { APF: 'Federal (APF)', GE: 'Estatal (GE)', GM: 'Municipal (GM)', OT: 'Otros organismos' };
+  function cmxParte(l) { return cargaJs(CMX_DIR + 'i-' + l + '.js', function () { return window.CMX_I && window.CMX_I[l]; }); }
+  function cmxNombres(ws, M) {
+    var X = M.idx, util = ws.filter(function (w) { return w.length >= 3 && X.comunes.indexOf(w) < 0; }).sort(function (a, b) { return b.length - a.length; });
+    var c0 = util.length ? util[0].charAt(0) : '';
+    var ls = (util.length ? [c0 >= 'A' && c0 <= 'Z' ? c0 : '0'] : X.letras).filter(function (l) { return X.letras.indexOf(l) >= 0; });
+    return Promise.all(ls.map(cmxParte)).then(function (P) {
+      var vistos = {}, out = [];
+      P.forEach(function (filas) {
+        filas.forEach(function (r) {
+          if (vistos[r[0]]) return;
+          var n = ' ' + satNorm(r[1]) + ' ';
+          if (ws.every(function (w) { return n.indexOf(' ' + w + ' ') >= 0; })) { vistos[r[0]] = 1; out.push(r); }
+        });
+      });
+      return out.sort(function (a, b) { return a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0; });
+    });
+  }
+  function cmxLiga(M, id) {
+    if (!id) return '';
+    var h = /^h\d+$/.test(id);
+    return ' <a href="' + esc((h ? M.detalleH : M.detalle).replace('%s', h ? id.slice(1) : id)) + '" target="_blank" rel="noopener">' + (h ? 'Ver en el histórico de CompraNet' : 'Ver en ComprasMX') + ' ↗</a>';
+  }
+  function cmxPorAnio(cuenta, monto) {
+    var as = Object.keys(cuenta || {}).sort();
+    return as.length < 2 ? '' : '<p>Por año del expediente ' + chip({ e: 'derivado' }) + ': ' + as.map(function (a) { return '<b>' + esc(a) + '</b>, ' + Number(cuenta[a]).toLocaleString('es-MX') + ' (' + pesosCmx(monto[a] || 0) + ')'; }).join('; ') + '.</p>';
+  }
+  function cmxPorNivel(g) {
+    var ks = ['APF', 'GE', 'GM', 'OT'].filter(function (k) { return g && g[k]; });
+    return !ks.length ? '' : '<p>Por nivel de gobierno que le compró ' + chip({ e: 'derivado' }) + ': ' + ks.map(function (k) { return '<b>' + NIV_CMX[k] + '</b>, ' + g[k][0].toLocaleString('es-MX') + ' contrato' + (g[k][0] === 1 ? '' : 's') + ' (' + pesosCmx(g[k][1]) + ')'; }).join('; ') + '.</p>';
   }
   function cmxIdx() { return cargaJs(CMX_DIR + 'indice.js', function () { return window.CMX_IDX; }); }
   function cmxInst() { return cargaJs(CMX_DIR + 'inst.js', function () { return window.CMX_INST; }); }
@@ -1363,19 +1398,22 @@
         '<p>Si necesitas revisarlo, la fuente oficial es el sitio público de ComprasMX.</p>', ir: [CMX_PAG, 'Contratos públicos'], sug: [], rec: [] };
     }
     if (!rfcs.length && satNorm(nombre).length < 2) {
-      return { html: '<p>🧾 Tengo los <b>contratos públicos de ComprasMX</b>: los que reportaron las dependencias federales y los gobiernos que usan la plataforma, en los expedientes de 2025 y 2026. Dime una <b>empresa</b> («contratos de Laboratorios Pisa»), su <b>RFC</b> o una <b>institución</b> («¿a quién le compra el IMSS?») y te digo cuántos contratos, por cuánto, por qué procedimiento y la liga de cada uno.</p>',
+      return { html: '<p>🧾 Tengo los <b>contratos públicos de CompraNet y ComprasMX</b>, de 2018 en adelante: los que reportaron las dependencias federales y, de los estados y municipios, los que reportaron ahí. Dime una <b>empresa</b> («contratos de Laboratorios Pisa»), su <b>RFC</b> o una <b>institución</b> («¿a quién le compra el IMSS?») y te digo cuántos contratos, por cuánto, por qué procedimiento y la liga de cada uno.</p>',
         ir: [CMX_PAG, 'Contratos públicos'], sug: ['¿A quién le compra el IMSS?', 'Contratos del Tren Maya', '¿Qué contratistas están en la lista negra del SAT?'], rec: [] };
     }
     var termino = rfcs.length ? rfcs[0] : nombre;
     var prom = Promise.all([cmxIdx(), cmxInst(), cmxSanc()]).then(function (D) {
+      if (rfcs.length) return D.concat([[]]);
+      return cmxNombres(satNorm(nombre).split(' '), D[0].meta).then(function (ps) { return D.concat([ps]); });
+    }).then(function (D) {
       var I = D[0], T = D[1], S = D[2];
       if (rfcs.length) return cmxProv(rfcs[0]).then(function (d) { return respProv(rfcs[0], d, I.meta, S); });
       var ws = satNorm(nombre).split(' ');
       /* Una institución por sus siglas («IMSS», «CFE») o por su nombre. */
       var claves = Object.keys(T.i), sig = null;
-      if (ws.length <= 3) claves.forEach(function (k) { var s = satNorm(T.i[k].s).replace(/ /g, ''); if (!sig && s.length > 1 && ws.join('') === s) sig = k; });
+      if (ws.length <= 3) claves.forEach(function (k) { var s = satNorm(T.i[k].s).replace(/ /g, ''); if (s.length > 1 && ws.join('') === s && (!sig || T.i[k].m > T.i[sig].m)) sig = k; });
       var porNom = claves.filter(function (k) { var n = satNorm(T.i[k].n); return ws.every(function (w) { return (' ' + n + ' ').indexOf(' ' + w + ' ') >= 0; }); });
-      var provs = I.r.filter(function (r) { var n = ' ' + satNorm(r[1]) + ' '; return ws.every(function (w) { return n.indexOf(' ' + w + ' ') >= 0; }); });
+      var provs = D[3];
       var pideInst = /\b(a quien(es)? le compra|proveedores (de|del)|contratistas (de|del)|le compra)\b/.test(p);
       if (sig || (porNom.length && (pideInst || !provs.length))) {
         var k = sig || porNom.sort(function (a, b) { return T.i[b].m - T.i[a].m; })[0];
@@ -1388,7 +1426,7 @@
         }).map(function (rfc) { return [rfc, S.n[rfc]]; });
       }
       if (!provs.length) return { html: '<p>◻️ No encontré «' + esc(nombre) + '» entre los <b>' + I.meta.proveedores.toLocaleString('es-MX') + '</b> proveedores (personas morales) ni entre las <b>' + I.meta.instituciones.toLocaleString('es-MX') + '</b> instituciones con contratos en ' + cmxAnios(I.meta) + '.</p>' + CMX_NO +
-        '<p>Además, el nombre puede estar escrito distinto, o la institución puede no reportar en ComprasMX: varios órganos autónomos, como el INE, y los gobiernos que no usan la plataforma publican sus contratos en sus propios portales y en la Plataforma Nacional de Transparencia. Con el <b>RFC</b> la búsqueda es exacta.</p>',
+        '<p>Además, el nombre puede estar escrito distinto, o la institución puede no reportar ahí: varios órganos autónomos, como el INE, y los gobiernos que compran con recursos propios publican sus contratos en sus propios portales y en la Plataforma Nacional de Transparencia. Con el <b>RFC</b> la búsqueda es exacta.</p>',
         ir: [CMX_PAG + '?q=' + encodeURIComponent(nombre), 'Contratos públicos'], sug: [], rec: [], web: nombre };
       var exacto = provs.filter(function (r) { return satNorm(r[1]).replace(/\b(S ?A|DE|C ?V|S ?A ?P ?I|R ?L|S ?C)\b/g, '').replace(/ +/g, ' ').trim() === ws.join(' '); });
       if (provs.length === 1 || exacto.length === 1) { var r1 = provs.length === 1 ? provs[0] : exacto[0]; return cmxProv(r1[0]).then(function (d) { return respProv(r1[0], d, I.meta, S); }); }
@@ -1402,7 +1440,7 @@
     return { espera: prom, tit: 'Contratos en ComprasMX: ' + termino };
   }
   function cmxFuente(M) {
-    return { tx: M.fuente + ' (archivos ' + M.archivos.map(function (a) { return a.anio; }).join(' y ') + ', descargados el ' + M.descarga + ')', url: M.url };
+    return { tx: M.fuente + ' (' + M.archivos.length + ' archivos, ' + cmxRango(M) + ', descargados el ' + M.descarga + ')', url: M.url };
   }
   function cmxCaveat() {
     return '<p class="pa-chico">⚖️ Tener contratos con el gobierno no es una irregularidad. El importe es el que reportó cada institución, antes de impuestos; en un contrato abierto suele ser el máximo, no lo pagado. ComprasMX no publica pagos: lo pagado se rinde en la Cuenta Pública.</p>';
@@ -1443,15 +1481,16 @@
       return '<b>' + tp[k].toLocaleString('es-MX') + '</b> por ' + TIPO_CMX[k] + (mtp[k] ? ' (' + pesosCmx(mtp[k]) + ')' : '');
     });
     var pctAd = d.m ? Math.round((mtp.AD || 0) / d.m * 1000) / 10 : 0;
-    var h = '<p>🏢 <b>' + esc(d.n) + '</b> (<code>' + esc(rfc) + '</code>) tiene <b>' + d.c.toLocaleString('es-MX') + ' contrato' + (d.c === 1 ? '' : 's') + '</b> en ComprasMX, en los expedientes de 2025 y 2026, por <b>' + pesosCmx(d.m) + '</b> antes de impuestos ' + chip({ e: 'derivado' }) + '.</p>' +
+    var h = '<p>🏢 <b>' + esc(d.n) + '</b> (<code>' + esc(rfc) + '</code>) tiene <b>' + d.c.toLocaleString('es-MX') + ' contrato' + (d.c === 1 ? '' : 's') + '</b> en ' + cmxAnios(M) + ', por <b>' + pesosCmx(d.m) + '</b> antes de impuestos ' + chip({ e: 'derivado' }) + '.</p>' +
       '<p>Por procedimiento: ' + partes.join('; ') + '.' + (d.m && mtp.AD ? ' La adjudicación directa es el ' + pctAd.toLocaleString('es-MX') + ' % de su importe ' + chip({ e: 'derivado' }) + '.' : '') + '</p>' +
+      cmxPorAnio(d.a, d.ma) + cmxPorNivel(d.g) +
       (d.o ? '<p class="pa-chico">Además, en otras monedas (no se convierten): ' + Object.keys(d.o).map(function (k) { return d.o[k].toLocaleString('es-MX', { maximumFractionDigits: 0 }) + ' ' + esc(k); }).join(', ') + '.</p>' : '') +
       '<p>Le vende a <b>' + d.ni + '</b> institucion' + (d.ni === 1 ? '' : 'es') + (d.ni > 1 ? '; las principales:' : ':') + '</p><ul class="pa-lista">' + d.i.map(function (x) {
-        return '<li><b>' + esc(x[1]) + '</b>: ' + x[3].toLocaleString('es-MX') + ' contrato' + (x[3] === 1 ? '' : 's') + ', ' + pesosCmx(x[4]) + '</li>';
+        return '<li><b>' + esc(x[1] || x[2]) + '</b>: ' + x[3].toLocaleString('es-MX') + ' contrato' + (x[3] === 1 ? '' : 's') + ', ' + pesosCmx(x[4]) + '</li>';
       }).join('') + '</ul>' +
       '<p>Sus contratos mayores ' + chip({ e: 'oficial' }) + ':</p><ul class="pa-lista">' + d.k.map(function (k) {
         return '<li>' + pesosCmx(k[3]) + (k[4] !== 'MXN' ? ' ' + esc(k[4]) : '') + ' · <b>' + esc(k[1]) + '</b> · ' + esc(TIPO_CMX[k[5]] || '') + (k[6] ? ' · ' + esc(k[6]) : '') + '<br><span class="pa-chico">' + esc(k[2]) + '</span>' +
-          (k[7] ? ' <a href="' + esc(M.detalle.replace('%s', k[7])) + '" target="_blank" rel="noopener">Ver en ComprasMX ↗</a>' : '') + '</li>';
+          cmxLiga(M, k[7]) + '</li>';
       }).join('') + '</ul>';
     if (d.sat) {
       var s = (IN.sat || {})[d.sat[0]] || { t: d.sat[0], txt: '' };
@@ -1462,25 +1501,29 @@
     var emp = PE.per.filter(function (x) { return x.emp; }).filter(function (x) { return x.al.some(function (a) { return plano(d.n).indexOf(' ' + a + ' ') >= 0; }); })[0];
     if (emp) h += '<p>📰 La plataforma también tiene a <b>' + esc(corta(emp.n)) + '</b> en Noticias relevantes: <button type="button" class="pa-ej" data-pa-pregunta="' + esc(corta(emp.n)) + '">Ver lo que sabemos</button></p>';
     h += cmxCaveat();
-    ci.push({ v: d.c.toLocaleString('es-MX') + ' contratos', etq: d.n + ' · RFC ' + rfc + ' · expedientes 2025 y 2026', e: 'oficial' });
+    ci.push({ v: d.c.toLocaleString('es-MX') + ' contratos', etq: d.n + ' · RFC ' + rfc + ' · expedientes ' + cmxRango(M), e: 'oficial' });
     ci.push({ v: pesosCmx(d.m), etq: 'Importe antes de impuestos, suma de sus contratos en pesos', e: 'derivado' });
     d.k.forEach(function (k) { ci.push({ v: pesosCmx(k[3]) + (k[4] !== 'MXN' ? ' ' + k[4] : ''), etq: k[0] + ' · ' + k[1] + ' · ' + k[2], e: 'oficial' }); });
     var tit = 'Contratos en ComprasMX: ' + d.n;
     h += charla && charla.deDonde ? charla.deDonde(deDondeList) : '';
     return { html: h, ir: [CMX_PAG + '?q=' + rfc, 'Contratos públicos'], rec: [],
       ficha: { t: 'calculo', tit: tit, txt: texto(h), ci: ci, fu: fuentes, ir: [CMX_PAG + '?q=' + rfc, 'Contratos públicos'] },
-      sug: ['¿Está en la lista negra del SAT el RFC ' + rfc + '?'].concat(d.i.slice(0, 2).map(function (x) { return '¿A quién le compra ' + x[1] + '?'; })) };
+      sug: ['¿Está en la lista negra del SAT el RFC ' + rfc + '?'].concat(d.i.filter(function (x) { return x[1]; }).slice(0, 2).map(function (x) { return '¿A quién le compra ' + x[1] + '?'; })) };
   }
   function respInst(k, d, M, otras) {
     var fuente = cmxFuente(M), ci = [];
     var pc = d.c ? Math.round(d.ad / d.c * 1000) / 10 : 0, pm = d.m ? Math.round(d.mad / d.m * 1000) / 10 : 0;
-    var h = '<p>🏛️ <b>' + esc(d.n) + '</b>' + (d.s && d.s !== d.n ? ' (' + esc(d.s) + ')' : '') + ' reportó <b>' + d.c.toLocaleString('es-MX') + ' contratos</b> en ComprasMX, en los expedientes de 2025 y 2026, por <b>' + pesosCmx(d.m) + '</b> antes de impuestos ' + chip({ e: 'derivado' }) + '.</p>' +
+    var ca = {}, ma = {};
+    Object.keys(d.a || {}).forEach(function (a) { ca[a] = d.a[a][0]; ma[a] = d.a[a][1]; });
+    var h = '<p>🏛️ <b>' + esc(d.n) + '</b>' + (d.s && d.s !== d.n ? ' (' + esc(d.s) + ')' : '') + ', del nivel <b>' + (NIV_CMX[d.o] || esc(d.o)) + '</b>, reportó <b>' + d.c.toLocaleString('es-MX') + ' contratos</b> en ' + cmxAnios(M) + ', por <b>' + pesosCmx(d.m) + '</b> antes de impuestos ' + chip({ e: 'derivado' }) + '.</p>' +
+      (d.o === 'GE' || d.o === 'GM' ? '<p class="pa-chico">De un gobierno estatal o municipal solo está lo que reportó en CompraNet o ComprasMX: sus compras con recursos propios no están integradas, y eso no lo afirmamos ni lo negamos.</p>' : '') +
+      cmxPorAnio(ca, ma) +
       '<p>Por <b>adjudicación directa</b>: ' + d.ad.toLocaleString('es-MX') + ' contratos (' + pc.toLocaleString('es-MX') + ' % del total) y ' + pesosCmx(d.mad) + ' (' + pm.toLocaleString('es-MX') + ' % del importe) ' + chip({ e: 'derivado' }) + '.</p>' +
       (d.ot ? '<p class="pa-chico">Además, en otras monedas (no se convierten): ' + Object.keys(d.ot).map(function (x) { return d.ot[x].toLocaleString('es-MX', { maximumFractionDigits: 0 }) + ' ' + esc(x); }).join(', ') + '.</p>' : '') +
-      '<p>Le compró a <b>' + d.np.toLocaleString('es-MX') + '</b> empresas' + (d.pf ? ' y a personas físicas (' + d.pf.toLocaleString('es-MX') + ' contratos, ' + pesosCmx(d.mpf) + '; no se publican sus nombres)' : '') + '. Sus 10 proveedores mayores:</p><ol class="pa-lista">' +
+      '<p>Le compró a <b>' + d.np.toLocaleString('es-MX') + '</b> empresas' + (d.pf ? ' y a personas físicas (' + d.pf.toLocaleString('es-MX') + ' contratos, ' + pesosCmx(d.mpf) + '; no se publican sus nombres)' : '') + (d.sr ? '; otros ' + d.sr.toLocaleString('es-MX') + ' contratos (' + pesosCmx(d.msr) + ') vienen sin RFC en el archivo y no entran a la ficha de ningún proveedor' : '') + '. Sus 10 proveedores mayores:</p><ol class="pa-lista">' +
       d.p.map(function (x) { return '<li><button type="button" class="pa-ej" data-pa-pregunta="' + esc('Contratos de ' + x[0]) + '">' + esc(x[1]) + '</button> ' + pesosCmx(x[3]) + ' · ' + x[2].toLocaleString('es-MX') + ' contrato' + (x[2] === 1 ? '' : 's') + '</li>'; }).join('') + '</ol>' +
       (otras ? '<p class="pa-chico">Hay ' + otras + ' instituciones con ese nombre; te muestro la de mayor importe. Escribe sus siglas para elegir otra.</p>' : '') + cmxCaveat();
-    ci.push({ v: d.c.toLocaleString('es-MX') + ' contratos', etq: d.n + ' · expedientes 2025 y 2026', e: 'oficial' });
+    ci.push({ v: d.c.toLocaleString('es-MX') + ' contratos', etq: d.n + ' · expedientes ' + cmxRango(M), e: 'oficial' });
     ci.push({ v: pesosCmx(d.m), etq: 'Importe antes de impuestos, suma de sus contratos en pesos', e: 'derivado' });
     ci.push({ v: pm.toLocaleString('es-MX') + ' %', etq: 'Del importe, por adjudicación directa (' + pesosCmx(d.mad) + ' ÷ ' + pesosCmx(d.m) + ')', e: 'derivado' });
     d.p.forEach(function (x) { ci.push({ v: pesosCmx(x[3]), etq: x[1] + ' · ' + x[2] + ' contratos', e: 'derivado' }); });
@@ -1521,19 +1564,19 @@
       var partes = ['AD', 'LP', 'I3', 'OT'].filter(function (k) { return tp[k]; }).map(function (k) {
         return '<b>' + tp[k].toLocaleString('es-MX') + '</b> por ' + TIPO_CMX[k] + (mtp[k] ? ' (' + pesosCmx(mtp[k]) + ')' : '');
       });
-      h += '<p>🧾 <b>' + esc(d.n) + '</b> (<code>' + esc(rfc) + '</code>) tiene <b>' + d.c.toLocaleString('es-MX') + ' contrato' + (d.c === 1 ? '' : 's') + '</b> en ComprasMX, en los expedientes de 2025 y 2026, por <b>' + pesosCmx(d.m) + '</b> antes de impuestos ' + chip({ e: 'derivado' }) + '. Por procedimiento: ' + partes.join('; ') + '.</p>' +
+      h += '<p>🧾 <b>' + esc(d.n) + '</b> (<code>' + esc(rfc) + '</code>) tiene <b>' + d.c.toLocaleString('es-MX') + ' contrato' + (d.c === 1 ? '' : 's') + '</b> en ' + cmxAnios(M) + ', por <b>' + pesosCmx(d.m) + '</b> antes de impuestos ' + chip({ e: 'derivado' }) + '. Por procedimiento: ' + partes.join('; ') + '.</p>' +
         '<p>Sus contratos mayores ' + chip({ e: 'oficial' }) + ':</p><ul class="pa-lista">' + d.k.slice(0, 5).map(function (k) {
           return '<li>' + pesosCmx(k[3]) + (k[4] !== 'MXN' ? ' ' + esc(k[4]) : '') + ' · <b>' + esc(k[1]) + '</b> · ' + esc(TIPO_CMX[k[5]] || '') + (k[6] ? ' · ' + esc(k[6]) : '') + '<br><span class="pa-chico">' + esc(k[2]) + '</span>' +
-            (k[7] ? ' <a href="' + esc(M.detalle.replace('%s', k[7])) + '" target="_blank" rel="noopener">Ver en ComprasMX ↗</a>' : '') + '</li>';
+            cmxLiga(M, k[7]) + '</li>';
         }).join('') + '</ul>' +
         '<p><button type="button" class="pa-ej" data-pa-pregunta="' + esc('Contratos de ' + rfc) + '">Ver todos sus contratos</button></p>';
-      ci.push({ v: d.c.toLocaleString('es-MX') + ' contratos', etq: d.n + ' · RFC ' + rfc + ' · expedientes 2025 y 2026', e: 'oficial' });
+      ci.push({ v: d.c.toLocaleString('es-MX') + ' contratos', etq: d.n + ' · RFC ' + rfc + ' · expedientes ' + cmxRango(M), e: 'oficial' });
       ci.push({ v: pesosCmx(d.m), etq: 'Importe antes de impuestos, suma de sus contratos en pesos', e: 'derivado' });
       d.k.slice(0, 5).forEach(function (k) { ci.push({ v: pesosCmx(k[3]) + (k[4] !== 'MXN' ? ' ' + k[4] : ''), etq: k[0] + ' · ' + k[1] + ' · ' + k[2], e: 'oficial' }); });
     });
     if (!M) h += '<p class="pa-chico">No pude descargar ahora el catálogo de ComprasMX para decirte sus contratos. Revisa tu conexión y vuelve a preguntarme.</p>';
     if (g.asf && g.asf.length) {
-      h += '<p>🔎 <b>Lo que auditó la ASF (contratos anteriores a ComprasMX 2025-2026):</b></p><ul class="pa-lista">' + g.asf.map(function (a) {
+      h += '<p>🔎 <b>Lo que auditó la ASF:</b></p><ul class="pa-lista">' + g.asf.map(function (a) {
         var fuA = { tx: 'ASF, Cuenta Pública ' + a.cp + ', Auditoría ' + a.num + ' (' + a.clave + ', sha256 ' + a.sha + '…)', url: a.url };
         fu.push(fuA);
         ci.push({ v: '$' + a.tot_mdp.toLocaleString('es-MX', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' mdp', etq: a.etq + ' · contrato ' + a.contrato + ' (original $' + a.orig_mdp.toLocaleString('es-MX', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' mdp + convenios $' + a.conv_mdp.toLocaleString('es-MX', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' mdp)', e: 'oficial' });
@@ -1567,8 +1610,7 @@
     sinEmp = true;
     try { var r = respuesta0(q, previas); return r && r.espera ? r.espera : r; } finally { sinEmp = false; }
   }
-  function cmxPorNombre(I, ws) {
-    var provs = I.r.filter(function (r) { var n = ' ' + satNorm(r[1]) + ' '; return ws.every(function (w) { return n.indexOf(' ' + w + ' ') >= 0; }); });
+  function cmxPorNombre(provs, ws) {
     var exacto = provs.filter(function (r) { return satNorm(r[1]).replace(/\b(S ?A|DE|C ?V|S ?A ?P ?I|R ?L|S ?C|S ?A ?B)\b/g, '').replace(/ +/g, ' ').trim() === ws.join(' '); });
     return { todos: provs, uno: provs.length === 1 ? provs[0] : exacto.length === 1 ? exacto[0] : null };
   }
@@ -1586,8 +1628,8 @@
     var nombre = p.trim().split(' ').filter(function (w) { return w.length > 1 && CMX_FUERA.indexOf(w) < 0 && EMP_FUERA.indexOf(w) < 0; }).join(' ');
     var ws = satNorm(nombre).split(' ').filter(function (w) { return w; });
     if (!ws.length || ws.length > 6) return null;
-    var prom = cmxIdx().then(function (I) {
-      var m = cmxPorNombre(I, ws);
+    var prom = cmxIdx().then(function (I) { return cmxNombres(ws, I.meta).then(function (ps) { return [I, ps]; }); }).then(function (X) {
+      var I = X[0], m = cmxPorNombre(X[1], ws);
       if (!m.todos.length || (!m.uno && m.todos.length > 60)) return Promise.resolve(sigueSinEmp(q, previas)).then(function (r) {
         /* Si lo demás de la plataforma tampoco la tiene, se dice: no se contesta con lo que se le parece. */
         if (r && !r.sin && !r.tambien && !/^<p>Eso lo encuentras en/.test(r.html || '')) return r;
@@ -1607,8 +1649,8 @@
     if (sinEmp || !r || r.espera || !(r.sin || (r.tambien && r.web))) return r;
     var ws = satNorm(q).split(' ').filter(function (w) { return w.length > 1; });
     if (!ws.length || ws.length > 5 || /[?¿]/.test(q) || /\b(QUE|CUANTO|CUANTOS|CUANTA|CUANTAS|COMO|QUIEN|QUIENES|CUAL|CUALES|DONDE|CUANDO|POR|ES|SON|HAY)\b/.test(' ' + ws.join(' ') + ' ')) return r;
-    var prom = cmxIdx().then(function (I) {
-      var m = cmxPorNombre(I, ws);
+    var prom = cmxIdx().then(function (I) { return cmxNombres(ws, I.meta).then(function (ps) { return [I, ps]; }); }).then(function (X) {
+      var I = X[0], m = cmxPorNombre(X[1], ws);
       if (m.uno) return Promise.all([cmxProv(m.uno[0]), cmxSanc()]).then(function (P) { return respProv(m.uno[0], P[0], I.meta, P[1]); });
       return ws.length > 1 && m.todos.length > 1 && m.todos.length <= 8 ? cualEmp(m.todos, ws.join(' ').toLowerCase()) : r;
     }, function () { return r; });
@@ -1620,12 +1662,12 @@
     if (!CRUCE_RE.test(plano(q)) || (q.match(RFC_RE) || []).length) return null;
     return { espera: cmxInst().then(function (T) {
       var sit = IN.sat || {}, L = T.sat;
-      var h = '<p>Crucé los <b>' + T.meta.proveedores.toLocaleString('es-MX') + '</b> proveedores con contratos en ComprasMX (expedientes 2025 y 2026) contra la lista 69-B del SAT, por RFC: <b>' + L.length + '</b> aparecen ' + chip({ e: 'derivado' }) + '.</p>' +
-        '<ul class="pa-lista">' + L.map(function (r) { var s = sit[r[2]] || { t: r[2], i: '' }; return '<li>' + (s.i || '') + ' <button type="button" class="pa-ej" data-pa-pregunta="' + esc('Contratos de ' + r[0]) + '">' + esc(r[1]) + '</button> · <b>' + esc(s.t) + '</b> · ' + r[3] + ' contrato' + (r[3] === 1 ? '' : 's') + ', ' + pesosCmx(r[4]) + '</li>'; }).join('') + '</ul>' +
+      var h = '<p>Crucé los <b>' + T.meta.proveedores.toLocaleString('es-MX') + '</b> proveedores con contratos en ' + cmxAnios(T.meta) + ' contra la lista 69-B del SAT, por RFC: <b>' + L.length + '</b> aparecen ' + chip({ e: 'derivado' }) + '.' + (L.length > 15 ? ' Te muestro las 15 de mayor importe; todas están en la página.' : '') + '</p>' +
+        '<ul class="pa-lista">' + L.slice(0, 15).map(function (r) { var s = sit[r[2]] || { t: r[2], i: '' }; return '<li>' + (s.i || '') + ' <button type="button" class="pa-ej" data-pa-pregunta="' + esc('Contratos de ' + r[0]) + '">' + esc(r[1]) + '</button> · <b>' + esc(s.t) + '</b> · ' + r[3] + ' contrato' + (r[3] === 1 ? '' : 's') + ', ' + pesosCmx(r[4]) + '</li>'; }).join('') + '</ul>' +
         '<p>«Desvirtuado» y «sentencia favorable» quieren decir que salió de la presunción; solo «definitivo» es una determinación firme del SAT, y «presunto» es un proceso abierto.</p>' + cmxCaveat();
       var fuentes = [cmxFuente(T.meta)];
       return { html: h, ir: [CMX_PAG + '#cruce', 'Contratos públicos'], rec: [], sug: [],
-        ficha: { t: 'calculo', tit: 'Contratistas de ComprasMX en la lista 69-B del SAT', txt: texto(h), ci: L.map(function (r) { return { v: (sit[r[2]] || { t: r[2] }).t, etq: r[1] + ' · RFC ' + r[0], e: 'oficial' }; }), fu: fuentes, ir: [CMX_PAG + '#cruce', 'Contratos públicos'] } };
+        ficha: { t: 'calculo', tit: 'Contratistas del gobierno en la lista 69-B del SAT', txt: texto(h), ci: L.slice(0, 15).map(function (r) { return { v: (sit[r[2]] || { t: r[2] }).t, etq: r[1] + ' · RFC ' + r[0], e: 'oficial' }; }), fu: fuentes, ir: [CMX_PAG + '#cruce', 'Contratos públicos'] } };
     }, function () { return { html: '<p>No pude descargar ahora el catálogo de contratos.</p>', ir: [CMX_PAG, 'Contratos públicos'], sug: [], rec: [] }; }), tit: 'Contratistas en la lista 69-B' };
   }
   /* Directorio de Proveedores y Contratistas Sancionados (Buen Gobierno). */
@@ -1633,11 +1675,12 @@
   function sancionesCmx(q) {
     var p = plano(q);
     if (!SANC_RE.test(p) || /\b(asf|funcionarios?|servidor(es)?|nepotismo)\b/.test(p) || (q.match(RFC_RE) || []).length) return null;
-    return { espera: cmxSanc().then(function (S) {
+    return { espera: Promise.all([cmxSanc(), cmxIdx().then(null, function () { return null; })]).then(function (SX) {
+      var S = SX[0], MX = SX[1] && SX[1].meta;
       if (!S) return { html: '<p>No pude descargar ahora el directorio de proveedores sancionados.</p>', ir: [CMX_PAG + '#sancionados', 'Contratos públicos'], sug: [], rec: [] };
       var R = S.resumen, fu = { tx: S.fuente + ' (corte al ' + S.corte + ')', url: S.url };
       var h = '<p>⛔ El <b>Directorio de Proveedores y Contratistas Sancionados</b> de la Secretaría Anticorrupción y Buen Gobierno reúne <b>' + R.expedientes.toLocaleString('es-MX') + ' expedientes de sanción</b> (' + R.expedientesMorales.toLocaleString('es-MX') + ' de <b>' + R.empresasUnicas.toLocaleString('es-MX') + ' personas morales</b> y ' + R.personasFisicasOcultas.toLocaleString('es-MX') + ' de personas físicas que no se publican por dato personal) por <b>$' + R.multasMdp.toLocaleString('es-MX', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' mdp</b> en multas, al corte del ' + esc(S.corte) + ' ' + chip({ e: 'oficial' }) + '.</p>' +
-        '<p>Al cruzarlo por RFC contra los contratos públicos de ComprasMX (expedientes de 2025 y 2026) y la lista 69-B del SAT: <b>' + R.enComprasMx + ' empresas sancionadas tienen contratos en 2025-2026</b> y <b>' + R.enSat69b + ' aparecen también en la lista 69-B</b> ' + chip({ e: 'derivado' }) + '. Algunas de las que tienen contratos:</p>' +
+        '<p>Al cruzarlo por RFC contra ' + cmxAnios(MX) + ' y la lista 69-B del SAT: <b>' + R.enComprasMx + ' empresas sancionadas tienen contratos en esos años</b> y <b>' + R.enSat69b + ' aparecen también en la lista 69-B</b> ' + chip({ e: 'derivado' }) + '. Algunas de las que tienen contratos:</p>' +
         '<ul class="pa-lista">' + S.cruceComprasMx.slice(0, 10).map(function (r) {
           return '<li>⛔ <button type="button" class="pa-ej" data-pa-pregunta="' + esc('Contratos de ' + r[0]) + '">' + esc(r[1]) + '</button> (<code>' + esc(r[0]) + '</code>) · ' + r[2] + ' sanción' + (r[2] === 1 ? '' : 'es') + ' (' + esc(r[3]) + ', ' + esc(r[4]) + ')' + (r[5] || r[6] ? ' · ' + esc(r[5]) + ' a ' + esc(r[6]) : '') + (r[7] ? ' · multa ' + pesosCmx(r[7]) : '') + '</li>';
         }).join('') + '</ul>' +
@@ -1646,7 +1689,7 @@
       var ci = [
         { v: R.expedientes.toLocaleString('es-MX') + ' expedientes', etq: R.empresasUnicas.toLocaleString('es-MX') + ' personas morales sancionadas (corte ' + S.corte + ')', e: 'oficial' },
         { v: '$' + R.multasMdp.toLocaleString('es-MX', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' mdp', etq: 'Suma de multas impuestas en el Directorio', e: 'derivado' },
-        { v: R.enComprasMx + ' empresas', etq: 'Sancionadas en el Directorio y con contratos en ComprasMX 2025-2026', e: 'derivado' }
+        { v: R.enComprasMx + ' empresas', etq: 'Sancionadas en el Directorio y con contratos en CompraNet o ComprasMX, ' + cmxRango(MX), e: 'derivado' }
       ];
       return { html: h, ir: [CMX_PAG + '#sancionados', 'Proveedores sancionados'], rec: [],
         ficha: { t: 'calculo', tit: 'Proveedores y contratistas sancionados (Buen Gobierno)', txt: texto(h), ci: ci, fu: [fu], ir: [CMX_PAG + '#sancionados', 'Proveedores sancionados'] },
@@ -2310,7 +2353,7 @@
       var fuR = moFuentes(o).filter(function (x) { return x.que.indexOf(' en pesos de ') < 0; })
         .map(function (x) { return { que: x.que.split(': ')[0], e: x.e, fu: x.fu || o.fu[0] }; });
       var noR = [
-        ['Sus contratos, uno por uno', 'De contratos solo traemos los expedientes federales de ComprasMX que están integrados (<a href="contratos-publicos.html">ve qué años cubren ➔</a>): no son todo lo que se contrató para la obra.'],
+        ['Sus contratos, uno por uno', 'De contratos solo traemos los expedientes de CompraNet y ComprasMX que están integrados (<a href="contratos-publicos.html">ve qué años cubren ➔</a>): no son todo lo que se contrató para la obra.'],
         ['Lo que pasó después del año de cada renglón', 'Cada cifra trae su año; lo ejercido después entra cuando su documento se publica.'],
         ['Otras auditorías de la ASF', 'Decimos las que cita su ficha; la ASF pudo practicar otras.']];
       if (o.amb && o.amb.miaEst === 'pendiente') noR.push(['Su permiso ambiental (MIA)', 'No tenemos su resolutivo: sigue pendiente, con quién lo debe y dónde debería estar, en el <a href="pendientes.html' + (o.amb.miaPend ? '#' + esc(o.amb.miaPend) : '') + '">Registro de pendientes ➔</a>.']);
@@ -2769,7 +2812,7 @@
         Object.keys(CRU.ant).length + ' empresas que estuvieron en la lista y tienen contratos, fuera del orden que levanta una señal.</p>';
       ir = [CRU.pag + '#antecedentes', 'los antecedentes del cruce'];
     }
-    h += '<p class="pa-chico">' + (CRU.cnet ? '' : 'Por ahora con ComprasMX (2025 y 2026); CompraNet, de años anteriores, está pendiente. ') + 'La ASF va año por año desde la Cuenta Pública ' + CRU.asf.desde + '.</p>';
+    h += '<p class="pa-chico">' + 'Con los contratos de ' + CRU.desde + ' a ' + CRU.hasta + '; los de años anteriores siguen pendientes. ' + 'La ASF va año por año desde la Cuenta Pública ' + CRU.asf.desde + '.</p>';
     return { html: h, ir: ir, rec: [], fu: fu, tit: 'Contratos, lista 69-B y ASF',
       ficha: { t: 'calculo', tit: 'Contratos, lista 69-B y ASF', txt: texto(h), ci: [], fu: fu, ir: ir },
       sug: ['¿Qué contratistas están en la lista negra del SAT?', '¿Qué es la lista 69-B?'] };
