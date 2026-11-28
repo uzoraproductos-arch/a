@@ -3756,25 +3756,25 @@ def servicios():
         'lema': '', 'sin_icono_lema': True, 'entrada': '',
         'descripcion': 'Lo que dicen los documentos, antes de que decidas: qué es gratis, los planes con Precio Fundador y los servicios, cada uno con su Inspector.',
         'cab_extra': 'svp-cab',
-        'sin_saltos': True, 'redirige': redir,
-        'scripts': ['servicios.js', 'sv-catalogo.js'],  # las pestañas por familia y el filtro del mostrador; el Inspector vive en servicios-revisa.html
+        'sin_saltos': True, 'redirige': redir + '\n  ' + sp.temprano(),
+        'scripts': ['servicios.js', 'sv-catalogo.js', 'sv-pestanas.js'],  # las pestañas por familia, el filtro del mostrador y las cuatro pestañas de la página
         'estilos': ['servicios.css', 'servicios-planes.css'],
-        # Ronda 30 (27-11-2026, orden decidido por el autor): encabezado con la regla del cobro, planes con su botón, la banda
-        # del código y el catálogo como mostrador con filtro por perfil y por objetivo (reúne «¿A quién va dirigido?»).
-        # «La base al día» va en la tira del encabezado y «Cómo funciona», en el recorrido del Auditor.
+        # Ronda 46 (28-11-2026, encargo del autor): un encabezado de dos renglones y cuatro pestañas autónomas (sp.PESTANAS):
+        # Planes (abierta al entrar), Servicios, Lo que arriesgas y Preguntas. Cada sección conserva su id de siempre, que es
+        # el ancla de su pestaña. Se quitaron el encabezado grande, la regla del cobro en tarjetas y «Cuatro revisiones para empezar».
         'secciones': [
-            bloque_sec('propuesta', 'Servicios y Planes', '', sp.hero(monetizacion.contadores(), SERVICIOS_OPERAN) + '\n        ' + sp.nav(), sin_cab=True),
+            bloque_sec('propuesta', 'Servicios y Planes', '', sp.cabeza(), sin_cab=True),
             bloque_sec('precio-fundador', 'Qué es gratis y los planes',
-                       'La consulta es libre. Para ir más a fondo: tokens de pago único o un plan mensual.',
-                       sp.precios() + '\n        <span id="codigo-promocional"></span>' + sp.codigo()),
-            bloque_sec('necesitas', 'Los %d servicios: elige el tuyo' % len(SERVICIOS),
-                       'Filtra por quién eres o qué buscas. Toca uno y se abre su Inspector.',
-                       '<span id="nuevo"></span><span id="para-quien"></span>' + sp.catalogo(SERVICIOS, LINEAS, COBRO, PERFILES, sf)),
-            bloque_sec('que-haces', 'Cuatro revisiones para empezar', 'Lo que más se pide, a un toque.', sp.que_haces()),
+                       'Consultar es gratis. Para ir más a fondo: tokens o un plan mensual.', sp.precios(), atr=sp.atr()),
+            bloque_sec('necesitas', 'Los %d servicios' % len(SERVICIOS),
+                       'Filtra por quién eres o qué buscas. Cada uno abre su Inspector.',
+                       '<span id="nuevo"></span><span id="para-quien"></span>' + sp.catalogo(SERVICIOS, LINEAS, COBRO, PERFILES, sf, SERVICIOS_OPERAN) +
+                       '\n        ' + sp.tira(monetizacion.contadores()), atr=sp.atr()),
             bloque_sec('arriesgas', 'Lo que arriesgas si no revisas',
-                       'Lo que dice la ley cuando una contraparte no es lo que parece. Toca el artículo para leer su texto.', arriesga, pre='Por qué revisar'),
+                       'Lo que dice la ley, con su artículo. Tócalo para leer su texto.', arriesga, atr=sp.atr()),
             bloque_sec('preguntas-f', 'Preguntas frecuentes', 'Lo que casi todos preguntan antes de contratar.', faq +
-                       '\n        <p class="svp-nota">Los Servicios y las <a href="donaciones.html">donaciones</a> sostienen el trabajo; ninguno compra lo que publicamos.</p>'),
+                       '\n        <p class="svp-nota">Los Servicios y las <a href="donaciones.html">donaciones</a> sostienen el trabajo; ninguno compra lo que publicamos.</p>',
+                       atr=sp.atr()),
         ],
         # «Cómo operan» y «Compara los servicios» se quitaron el 22-11-2026 (pedido del autor: «ya quedó
         # superado»); sus páginas siguen vivas y el catálogo, en SV_CATALOGO.
@@ -7500,7 +7500,7 @@ def _pagina(a, sello):
         secciones.append('''      <section class="apartado-seccion%s" id="%s"%s%s>%s%s%s%s
       </section>''' % (' apartado-seccion-modulos' if s.get('modulos') else (' apartado-panel' if a.get('pestanas') else ''),
                        s['id'], (' aria-labelledby="%s-tit"' % s['id']) if cab else ' aria-label="Herramientas"',
-                       ' role="tabpanel"' if a.get('pestanas') else '', cab, ayer, bloque,
+                       ' role="tabpanel"' if a.get('pestanas') else s.get('atr', ''), cab, ayer, bloque,
                        ('\n        <div class="apartado-rejilla%s">\n%s\n        </div>' % (
                            ' apartado-rejilla-modulos' if s.get('modulos') else (' herr-rejilla' if s.get('sin_cab') else ''),
                            '\n'.join(tarjeta(t, s.get('modulos'), s.get('auto')) for t in s['tarjetas'])))
