@@ -303,7 +303,9 @@ def ultimas(n=3):
                    (' · a partir de ' + h.escape(c['nota']['medio'])) if c.get('nota') else ''))
     return ('<section class="nt-ix" aria-labelledby="ntUltTit">\n'
             '  <h2 class="nt-ix-tit" id="ntUltTit"><span aria-hidden="true">⏱️</span> Lo último, verificado</h2>\n'
-            '  <ol class="nt-ix-ult">\n%s\n  </ol>\n'
+            # Ronda 50: noticiero-vivo.js pone aquí arriba las notas que la administración publicó desde la mesa de
+            # redacción (tabla noticiero_notas). Sin red, la lista queda con estas, escritas en la página.
+            '  <ol class="nt-ix-ult" data-nt-vivo>\n%s\n  </ol>\n'
             '  <p class="nt-acciones"><a class="nt-btn nt-btn-sec" href="%s#al-momento">Todas las noticias ➔</a></p>\n'
             '</section>') % ('\n'.join(li(c) for c in cols[:n]), DIARIO)
 

@@ -604,4 +604,72 @@ set role service_role;
 select pg_temp.igual(public.anotar_aprendizaje('¿Me conviene el RESICO si cobro [MONTO] al mes?')::int, 1, 'una duda que ya está en revisión entra otra vez como nueva');
 reset role;
 
+-- 21. La Mesa de Redacción Verificada del Noticiero (20261128000003_noticiero.sql, Ronda 50).
+set role service_role;
+select public.noticiero_anota('{"slug":"baja-el-ramo-33-a1","titulo":"¿Baja el Ramo 33?","resumen":"Circula un recorte.","que_circulo":"Según el medio, baja.","que_dicen_docs":"La base trae el Ramo 33.","que_falta":"El decreto.","medio_origen":"La Jornada","url_origen":"https://www.jornada.com.mx/n/1","tema":"finanzas","pregunta_auditor":"¿Para qué sirve el Ramo 33?","fuentes":[{"tit":"Ramo 33","ir":"numeros.html"}],"verificada":true,"cifras_ok":true,"evidencia_cifras":["33"],"origen_cifras":["12"],"extracto_origen":"Un extracto corto.","modelo":"modelo-de-prueba"}'::jsonb) as nt1 \gset
+select pg_temp.igual((:nt1 is not null)::int, 1, 'el radar guarda un borrador');
+select pg_temp.igual((select count(*) from public.noticiero_notas where id = :nt1 and estado = 'borrador' and origen = 'radar'), 1, 'toda nota nace en borrador');
+select pg_temp.igual((public.noticiero_anota('{"slug":"otra-a2","titulo":"La misma liga","medio_origen":"La Jornada","url_origen":"https://www.jornada.com.mx/n/1"}'::jsonb) is null)::int, 1, 'la misma liga no entra dos veces');
+select public.noticiero_anota('{"slug":"con-cifra-suelta-a3","estado":"publicada","titulo":"Una nota con una cifra suelta","medio_origen":"El Universal","url_origen":"https://www.eluniversal.com.mx/n/2","verificada":true,"cifras_ok":false,"cifras_sueltas":["resumen: 999"],"origen":"manual"}'::jsonb, 'admin@auditavision.test') as nt2 \gset
+select pg_temp.igual((select count(*) from public.noticiero_notas where id = :nt2 and estado = 'borrador' and not verificada and origen = 'manual'), 1, 'la función no puede guardar una nota ya publicada, ni verificada sin candado');
+select pg_temp.igual((select count(*) from public.bitacora_admin where accion = 'noticiero: verificó una nota' and quien = 'admin@auditavision.test'), 1, 'la nota pedida a mano queda en la bitácora con quién la pidió');
+select pg_temp.debe_fallar($$select public.noticiero_anota('{"slug":"Con Mayúsculas","titulo":"Un slug mal hecho","medio_origen":"La Jornada"}'::jsonb)$$, 'un slug con mayúsculas y espacios');
+select pg_temp.debe_fallar($$select public.noticiero_anota('{"slug":"liga-http-a4","titulo":"Una liga sin https","medio_origen":"La Jornada","url_origen":"http://ejemplo.mx/n"}'::jsonb)$$, 'una liga que no es https');
+select pg_temp.debe_fallar($$select public.noticiero_anota('{"slug":"tema-raro-a5","titulo":"Un tema que no existe","medio_origen":"La Jornada","tema":"deportes"}'::jsonb)$$, 'un tema que no existe');
+select pg_temp.debe_fallar(format($$update public.noticiero_notas set estado = 'publicada', publicada_en = now() where id = %s$$, :nt2), 'publicar a mano una nota que no pasó el candado de cifras');
+insert into public.noticiero_notas (slug, estado, titulo, medio_origen, actualizada_en) values ('descartada-vieja-a6', 'descartada', 'Una nota descartada hace mucho', 'El Economista', now() - interval '7 months');
+select public.noticiero_anota('{"slug":"no-es-del-tema-a7","estado":"descartada","titulo":"Una nota que no es de dinero público","medio_origen":"El Financiero","url_origen":"https://www.elfinanciero.com.mx/n/3"}'::jsonb) as nt3 \gset
+select pg_temp.igual((select count(*) from public.noticiero_notas where slug = 'descartada-vieja-a6'), 0, 'una nota descartada hace más de 6 meses se borra');
+reset role;
+set role anon;
+select pg_temp.igual((select count(*) from public.noticiero_notas), 0, 'borradores que ve el público');
+select pg_temp.debe_fallar($$select * from public.noticiero_notas$$, 'que el público lea las columnas internas de una nota');
+select pg_temp.debe_fallar($$select extracto_origen, evidencia_cifras, modelo from public.noticiero_notas$$, 'que el público lea el extracto, la evidencia o el modelo');
+select pg_temp.debe_fallar($$insert into public.noticiero_notas (slug, titulo, medio_origen) values ('colada-a8', 'Una nota colada', 'Nadie')$$, 'que el público escriba una nota');
+select pg_temp.debe_fallar($$update public.noticiero_notas set estado = 'publicada'$$, 'que el público publique una nota');
+select pg_temp.debe_fallar($$delete from public.noticiero_notas$$, 'que el público borre una nota');
+select pg_temp.debe_fallar($$select * from public.noticiero_lista()$$, 'que el público liste la mesa de redacción');
+select pg_temp.debe_fallar($$select public.noticiero_estado(1, 'publicada')$$, 'que el público publique con noticiero_estado');
+select pg_temp.debe_fallar($$select public.noticiero_anota('{"slug":"directa-a9","titulo":"Sin pasar por la función","medio_origen":"Nadie"}'::jsonb)$$, 'que el público llame a noticiero_anota');
+select pg_temp.debe_fallar($$select public.noticiero_guarda(1, '{"titulo":"Otro título"}'::jsonb, true, '[]'::jsonb, 'nadie')$$, 'que el público llame a noticiero_guarda');
+reset role;
+set role authenticated;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000a';
+select pg_temp.igual((select count(*) from public.noticiero_notas), 0, 'borradores que ve una cuenta común');
+select pg_temp.debe_fallar($$select * from public.noticiero_lista()$$, 'que una cuenta común liste la mesa de redacción');
+select pg_temp.debe_fallar(format($$select public.noticiero_estado(%s, 'publicada')$$, :nt1), 'que una cuenta común publique una nota');
+select pg_temp.debe_fallar($$select public.noticiero_guarda(1, '{"titulo":"Otro título"}'::jsonb, true, '[]'::jsonb, 'nadie')$$, 'que una cuenta común edite sin pasar por el candado');
+set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000ad';
+set request.jwt.claims = '{"aal":"aal1"}';
+select pg_temp.debe_fallar($$select * from public.noticiero_lista()$$, 'que la administración con un solo factor liste la mesa de redacción');
+select pg_temp.debe_fallar(format($$select public.noticiero_estado(%s, 'publicada')$$, :nt1), 'que la administración con un solo factor publique');
+set request.jwt.claims = '{"aal":"aal2"}';
+select pg_temp.igual((select count(*) from public.noticiero_lista()), 3, 'notas que ve la administración');
+select pg_temp.igual((select (estado = 'borrador')::int from public.noticiero_lista() limit 1), 1, 'los borradores van primero');
+select pg_temp.debe_fallar(format($$select public.noticiero_estado(%s, 'publicada')$$, :nt2), 'que la administración publique una nota con cifras sin documento');
+select pg_temp.debe_fallar(format($$select public.noticiero_estado(%s, 'lista')$$, :nt1), 'un estado que no existe');
+select pg_temp.debe_fallar($$select public.noticiero_estado(-1, 'archivada')$$, 'cambiar una nota que no existe');
+select pg_temp.debe_fallar($$select public.noticiero_guarda(1, '{"titulo":"Otro título"}'::jsonb, true, '[]'::jsonb, 'yo')$$, 'que la administración edite sin pasar por el candado de la función');
+select pg_temp.debe_fallar($$delete from public.noticiero_notas$$, 'que la administración borre una nota a mano');
+select pg_temp.debe_fallar($$update public.noticiero_notas set cifras_ok = true$$, 'que la administración se salte el candado a mano');
+select pg_temp.igual((select count(*) from public.noticiero_estado(:nt1, 'publicada') where estado = 'publicada' and publicada_en is not null), 1, 'la administración publica una nota que pasó el candado');
+select pg_temp.igual((select count(*) from public.bitacora_lista() where accion = 'noticiero: publicada' and detalle ->> 'antes' = 'borrador'), 1, 'la bitácora anota quién publicó');
+reset role;
+reset request.jwt.claim.sub;
+reset request.jwt.claims;
+set role anon;
+select pg_temp.igual((select count(*) from public.noticiero_notas), 1, 'el público ve solo la nota publicada');
+select pg_temp.igual((select count(*) from public.noticiero_notas where estado = 'publicada' and titulo = '¿Baja el Ramo 33?'), 1, 'y la lee con su título');
+select pg_temp.igual((select count(*) from public.noticiero_notas where medio_origen = 'La Jornada' and url_origen = 'https://www.jornada.com.mx/n/1'), 1, 'con su medio y su liga de origen');
+reset role;
+set role service_role;
+select pg_temp.igual((select count(*) from public.noticiero_guarda(:nt1, '{"resumen":"Son 999 millones."}'::jsonb, false, '["resumen: 999"]'::jsonb, 'admin@auditavision.test') where estado = 'borrador' and not cifras_ok and not verificada), 1, 'una nota publicada que se edita con una cifra suelta vuelve a borrador');
+select pg_temp.igual((select count(*) from public.bitacora_admin where accion = 'noticiero: editó' and quien = 'admin@auditavision.test'), 1, 'la edición queda en la bitácora');
+select pg_temp.igual((select count(*) from public.noticiero_guarda(:nt2, '{"titulo":"Una nota ya sin cifra suelta","que_falta":""}'::jsonb, true, '[]'::jsonb, 'admin@auditavision.test') where cifras_ok and que_falta is null and titulo like '%ya sin%'), 1, 'una nota corregida pasa el candado');
+select pg_temp.debe_fallar($$select public.noticiero_guarda(-1, '{}'::jsonb, true, '[]'::jsonb, 'x')$$, 'editar una nota que no existe');
+reset role;
+set role anon;
+select pg_temp.igual((select count(*) from public.noticiero_notas), 0, 'la nota que volvió a borrador ya no es pública');
+reset role;
+
 \echo 'Todas las pruebas de permisos pasaron.'

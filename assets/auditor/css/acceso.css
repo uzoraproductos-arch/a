@@ -409,3 +409,34 @@ main.apartado:has(.ac-cab) .apartado-cuerpo { padding-top: 16px; }
   #acAp td:nth-child(5):not([colspan])::before { content: "Nota de investigación"; }
   #acAp td .sz-btn { width: 100%; }
 }
+
+/* Ronda 50: la hoja «Redacción» (la Mesa de Redacción Verificada del Noticiero). Cada nota es una tarjeta, no un
+   renglón de tabla, así que en celular no necesita etiquetas por columna. */
+.ac-nt-dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; margin: 10px 0 18px; }
+.ac-nt-caja { display: grid; gap: 10px; padding: 18px 20px; border: 1px solid #dfe5f0; border-radius: 14px; background: #fff; min-width: 0; }
+.ac-nt-caja h4, .ac-nt h4 { margin: 0; font-size: 18px; color: #0b2a63; }
+.ac-nt-caja .ac-busca { flex: none; max-width: none; font-weight: 600; color: #24324d; font-size: 16px; }
+.ac-nt-caja .ac-ayuda { max-width: none; margin: 0; }
+.ac-nt-area, .ac-nt textarea.ac-nt-campo { min-height: 96px; resize: vertical; font: inherit; font-size: 16px; line-height: 1.45; }
+.ac-nt-medios { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 16px; color: #24324d; }
+.ac-nt-lista { display: grid; gap: 16px; }
+.ac-nt { display: grid; gap: 10px; padding: 18px 20px; border: 1px solid #dfe5f0; border-left: 4px solid #8a97ad; border-radius: 14px; background: #fff; min-width: 0; }
+.ac-nt-publicada { border-left-color: #1a7f4b; }
+.ac-nt-borrador { border-left-color: #b7791f; }
+.ac-nt-descartada, .ac-nt-archivada { background: #f7f9fc; }
+.ac-nt-chips { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ac-nt-ok { background: #e3f5ea; color: #145c37; }
+.ac-nt-mal { background: #fdeaea; color: #8f1d1d; }
+.ac-nt-e { background: #0b2a63; color: #fff; }
+.ac-nt-origen { margin: 0; font-size: 16px; color: #24324d; overflow-wrap: anywhere; }
+.ac-nt-origen a, .ac-nt-fu a { color: #0b2a63; font-weight: 600; }
+.ac-nt-et { display: grid; gap: 4px; font-weight: 600; font-size: 16px; color: #24324d; }
+.ac-nt .ac-nota { margin: 0; }
+.ac-nt-fu { margin: 0; padding-left: 20px; font-size: 16px; display: grid; gap: 4px; }
+.ac-nt .ac-acciones { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ac-nt .ac-estado, .ac-nt .ac-ojo { margin: 0; }
+@media (max-width: 760px) {
+  .ac-nt-dos { grid-template-columns: minmax(0, 1fr); }
+  .ac-nt, .ac-nt-caja { padding: 14px; }
+  .ac-nt .ac-acciones .sz-btn { flex: 1 1 140px; }
+}

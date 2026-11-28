@@ -472,3 +472,23 @@ body.nt-papel .nt-colofon .nt-pu-serv em { padding: 0; border-radius: 0; backgro
   body.nt-papel .nt-secs-col, body.nt-papel .nt-secs-col:nth-child(even) { border-left: 0; padding-left: 0; padding-right: 0; }
   body.nt-papel .nt-secs-tit, body.nt-papel .nt-galeria .nt-ix-tit { font-size: 24px; }
 }
+/* Ronda 50: las notas publicadas desde la mesa de redacción (noticiero-vivo.js). Van arriba de las notas escritas
+   en la página, con el mismo papel: filetes, sin cajas. La liga al medio y «Contrastar en el Auditor» son botones. */
+.nt-ix-ult li.nt-vivo { min-width: 0; }
+.nt-vivo-art { display: block; padding: 14px 0; border-bottom: 1px solid var(--ntp-filete, #dfe6f1); color: var(--ntp-tinta, #0f2a55); }
+.nt-vivo-cab { margin: 0 0 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.nt-ix-ult .nt-vivo-cab time { display: inline; }
+.nt-vivo-chip { display: inline-block; padding: 2px 8px; border: 1px solid currentColor; font: 700 14px 'JetBrains Mono', monospace; letter-spacing: 0.02em; color: var(--ntp-gris, #4f5d75); }
+.nt-vivo-chip.nt-vivo-ok { color: #1a6b3f; }
+.nt-ix-ult b.nt-vivo-tit { margin: 4px 0 6px; }
+.nt-vivo-origen { margin: 8px 0 0; font-size: 16px; line-height: 1.45; color: var(--ntp-gris, #4f5d75); }
+.nt-vivo-det { margin: 8px 0 0; }
+.nt-vivo-det > summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 700; font-size: 16px; color: var(--ntp-rojo, #a3231b); }
+.nt-vivo-det p { margin: 0 0 10px; font-size: 17px; line-height: 1.55; max-width: 68ch; overflow-wrap: anywhere; }
+.nt-vivo-h { margin: 12px 0 4px; font: 700 14px 'JetBrains Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ntp-gris, #4f5d75); }
+.nt-vivo-fu { margin: 0 0 8px; padding-left: 20px; font-size: 16px; display: grid; gap: 4px; }
+.nt-ix-ult .nt-vivo a, body.nt-papel .nt-ix-ult .nt-vivo a { display: inline; height: auto; padding: 0; border: 0; border-radius: 0; background: none; color: var(--ntp-rojo, #a3231b); text-decoration: underline; }
+.nt-vivo-acc { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.nt-ix-ult .nt-vivo-acc a.nt-btn, body.nt-papel .nt-ix-ult .nt-vivo-acc a.nt-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--ntp-tinta, #0f2a55); background: var(--ntp-tinta, #0f2a55); color: #fff; font-weight: 700; font-size: 16px; text-decoration: none; }
+.nt-ix-ult .nt-vivo-acc a.nt-btn.nt-btn-sec, body.nt-papel .nt-ix-ult .nt-vivo-acc a.nt-btn.nt-btn-sec { background: none; color: var(--ntp-tinta, #0f2a55); }
+@media (max-width: 640px) { .nt-vivo-acc a.nt-btn { flex: 1 1 100%; justify-content: center; } }

@@ -1,0 +1,77 @@
+# El radar diario de la Mesa de Redacción Verificada del Noticiero (Ronda 50).
+# Cada día a las 13:00 UTC (7:00 de la Ciudad de México) le pide a la función
+# «noticiero-agente» que lea los feeds RSS públicos de los seis medios y deje de
+# 3 a 5 BORRADORES verificados en la hoja «Redacción» del panel. Aquí no se
+# publica nada: publicar es de la administración, en el panel.
+#
+# No hace falta un secreto nuevo: con SUPABASE_ACCESS_TOKEN (el mismo del flujo
+# «Sube la base de datos») se pone en Supabase una llave al azar, RADAR_TOKEN,
+# que solo sirve para esta corrida y la siguiente la cambia. La función tiene
+# además su tope: seis corridas del radar por día, las pida quien las pida.
+# Sin el secreto, el flujo avisa y no hace nada.
+name: Radar del Noticiero
+
+on:
+  schedule:
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: radar-noticiero
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PROYECTO: nuqiyzcilbrrlezmesnf
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+    steps:
+      - name: ¿Está el secreto?
+        id: hay
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then
+            echo "::warning::Falta SUPABASE_ACCESS_TOKEN en los secretos del repositorio: el radar no corre."
+            echo "si=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "si=si" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: supabase/setup-cli@v1
+        if: steps.hay.outputs.si == 'si'
+        with:
+          version: latest
+      - name: Corre el radar de los seis medios
+        if: steps.hay.outputs.si == 'si'
+        run: |
+          llave=$(openssl rand -hex 32)
+          echo "::add-mask::$llave"
+          supabase secrets set --project-ref "$PROYECTO" RADAR_TOKEN="$llave" --yes
+          # La llave nueva tarda unos segundos en llegar a la función: mientras conteste
+          # «solo la administración» (401), se espera y se vuelve a pedir.
+          for intento in 1 2 3 4 5 6 7 8; do
+            sleep 10
+            estado=$(curl -s -m 170 -o radar.json -w '%{http_code}' -X POST "https://$PROYECTO.supabase.co/functions/v1/noticiero-agente" \
+              -H 'Content-Type: application/json' -H 'Origin: https://auditavision.com.mx' \
+              -d "{\"modo\":\"radar\",\"llave\":\"$llave\"}")
+            [ "$estado" = "401" ] || break
+          done
+          head -c 4000 radar.json; echo
+          if grep -q '"pendiente":true' radar.json; then echo "::warning::La IA no tiene su llave en Supabase (ANTHROPIC_API_KEY)"; exit 0; fi
+          if [ "$estado" = "429" ]; then echo "::warning::El radar ya corrió seis veces hoy"; exit 0; fi
+          grep -q '"ok":true' radar.json || { echo "::error::El radar del Noticiero no terminó (respuesta $estado)"; exit 1; }
+          caidos=$(grep -o '"ok":false' radar.json | wc -l)
+          [ "$caidos" = "0" ] || echo "::warning::$caidos de los seis feeds no contestaron: revisa MEDIOS en supabase/functions/_comun/noticiero.ts"
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          j = json.load(open('radar.json', encoding='utf-8'))
+          print('## Radar del Noticiero\n')
+          print('| Medio | Feed | Notas | De dinero público |\n|---|---|---|---|')
+          for m in j.get('medios', []):
+              print('| %s | %s | %d | %d |' % (m['medio'], 'contestó' if m['ok'] else 'no contestó: ' + m.get('error', ''), m['notas'], m['del_tema']))
+          print('\n**%d borradores nuevos** en la hoja «Redacción» del panel (%d sin tema, %d fallidas). Nada se publica solo.'
+                % (j.get('borradores', 0), j.get('descartadas', 0), j.get('fallidas', 0)))
+          PY

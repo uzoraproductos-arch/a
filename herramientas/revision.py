@@ -125,6 +125,8 @@ def main():
     revisiones.append(('calculador y anonimizador', lambda: corre('fiscal_calculo.py', '--prueba')))
     # Ronda 42: el agente lector de auditor-ia (sus tres herramientas, el tope de rondas y el candado de cifras), sin red.
     revisiones.append(('agente lector', lambda: corre('prueba_agente.py')))
+    # Ronda 50: la mesa de redacción del Noticiero (lector de RSS, filtro de temas, repetidos y candado de cifras), sin red.
+    revisiones.append(('mesa de redacción del Noticiero', lambda: corre('prueba_noticiero.py')))
     if not a.rapida:
         revisiones.append(('preguntas del Auditor', lambda: corre('prueba_auditor.py')))
         revisiones.append(('la Enciclopedia en el Auditor', lambda: corre('cobertura_auditor.py')))

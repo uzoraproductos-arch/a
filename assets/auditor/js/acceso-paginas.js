@@ -610,7 +610,7 @@
       });
       try { sessionStorage.setItem('av-admin-hoja', id); } catch (e) {}
       if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
-      if (s && !admin.hidden) { if (id === 'tablero' && !cargado.tablero) tablero(); if (id === 'bitacora' && !cargado.bitacora) bitacora(); if (id === 'aprendizaje' && !cargado.aprendizaje) aprendizaje(); }
+      if (s && !admin.hidden) { if (id === 'tablero' && !cargado.tablero) tablero(); if (id === 'bitacora' && !cargado.bitacora) bitacora(); if (id === 'aprendizaje' && !cargado.aprendizaje) aprendizaje(); if (id === 'redaccion' && !cargado.redaccion) redaccion(); }
     }
     raiz.querySelectorAll('[data-hoja]').forEach(function (b, i, todas) {
       b.addEventListener('click', function () { hoja(b.dataset.hoja); });
@@ -834,6 +834,145 @@
         return [x.id, x.pregunta_anonima, x.modo || '', x.sin_respuesta ? 'sí' : 'no', x.veces, AP_ET[x.estado] || x.estado, x.nota_admin || '', x.creada_en, x.actualizada_en];
       })));
     });
+    // ---------------------------------------------------------------------
+    // La Mesa de Redacción Verificada del Noticiero (Ronda 50). Los borradores los arma la función «noticiero-agente»
+    // (el radar diario de los seis medios o la nota que se pega aquí) y esta hoja los lista (noticiero_lista), los
+    // edita (por la función, que vuelve a pasar el candado de cifras) y los publica, archiva o descarta
+    // (noticiero_estado). Nada se publica solo: publicar es siempre un botón de aquí.
+    var nts = [], NT_ET = {}, NT_TEMA = {};
+    [].forEach.call($('acNtEstado').options, function (o) { if (o.value) NT_ET[o.value] = o.textContent; });
+    [].forEach.call($('acNtTemas').options, function (o) { NT_TEMA[o.value] = o.textContent; });
+    var NT_CAMPOS = [['titulo', 'Título', 200, 1], ['resumen', 'Resumen', 600, 3], ['que_circulo', 'Qué circuló', 1200, 4],
+      ['que_dicen_docs', 'Qué dicen los documentos', 2000, 6], ['que_falta', 'Qué falta', 1200, 4], ['pregunta_auditor', 'Pregunta para el Auditor', 300, 1]];
+    var NT_ACCION = { publicada: 'Publicar', borrador: 'Pasar a borrador', archivada: 'Archivar', descartada: 'Descartar' };
+    function mesa(cuerpo) {
+      return token().then(function (t) { return auth('/functions/v1/noticiero-agente', cuerpo, t); });
+    }
+    function motivo(e) { return e && (e.error || e.message) ? ': ' + (e.error || e.message) : ''; }
+    function ligaSegura(u) { return typeof u === 'string' && /^https:\/\/[^\s<>"']+$/.test(u) ? u : ''; }
+    function tarjetaNt(x) {
+      var sueltas = Array.isArray(x.cifras_sueltas) ? x.cifras_sueltas : [], url = ligaSegura(x.url_origen);
+      var campos = NT_CAMPOS.map(function (c) {
+        var v = esc(x[c[0]] || ''), at = ' class="ac-campo ac-nt-campo" data-nt-campo="' + c[0] + '" maxlength="' + c[2] + '"';
+        return '<label class="ac-nt-et">' + c[1] + (c[3] === 1 ? '<input' + at + ' value="' + v + '">' : '<textarea' + at + ' rows="' + c[3] + '">' + v + '</textarea>') + '</label>';
+      }).join('');
+      var temas = '<option value="">Sin tema</option>' + Object.keys(NT_TEMA).map(function (k) { return '<option value="' + k + '"' + (k === x.tema ? ' selected' : '') + '>' + esc(NT_TEMA[k]) + '</option>'; }).join('');
+      var fu = (Array.isArray(x.fuentes) ? x.fuentes : []).map(function (f) {
+        var ir = typeof f.ir === 'string' && /^[a-z0-9-]+\.html(#[\w-]+)?$/i.test(f.ir) ? f.ir : '';
+        return '<li>' + (ir ? '<a href="' + esc(ir) + '" target="_blank" rel="noopener">' + esc(f.tit || ir) + '</a>' : esc(f.tit || '')) + '</li>';
+      }).join('');
+      var botones = Object.keys(NT_ACCION).filter(function (e) { return e !== x.estado; }).map(function (e) {
+        return '<button class="sz-btn ac-chico ' + (e === 'publicada' ? 'sz-btn-of' : 'ac-claro') + '" type="button" data-nt-estado="' + e + '">' + NT_ACCION[e] + '</button>';
+      }).join(' ');
+      return '<article class="ac-nt ac-nt-' + esc(x.estado) + '" data-nt="' + x.id + '">' +
+        '<p class="ac-nt-chips"><span class="ac-chip ac-nt-e">' + esc(NT_ET[x.estado] || x.estado) + '</span> ' +
+        '<span class="ac-chip">' + (x.origen === 'manual' ? 'Pedida a mano' : 'Del radar') + '</span> ' +
+        (x.cifras_ok ? '<span class="ac-chip ac-nt-ok">Pasa el candado de cifras</span>' : '<span class="ac-chip ac-nt-mal">Cifras sin documento</span>') + ' ' +
+        (x.verificada ? '<span class="ac-chip ac-nt-ok">Con documento de la base</span>' : '<span class="ac-chip">Pendiente: sin documento en la base</span>') + '</p>' +
+        '<p class="ac-nt-origen"><b>' + esc(x.medio_origen) + '</b>' + (x.fecha_origen ? ' · ' + esc(fecha(x.fecha_origen)) : '') +
+        (url ? ' · <a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">Abrir la nota original</a>' : ' · sin liga') +
+        ' · llegó ' + esc(fecha(x.creada_en)) + (x.publicada_en ? ' · publicada ' + esc(fecha(x.publicada_en)) : '') + '</p>' +
+        (x.extracto_origen ? '<details class="ac-nota"><summary>Lo que traía el medio (extracto)</summary><p class="ac-ayuda">' + esc(x.extracto_origen) + '</p></details>' : '') +
+        (sueltas.length ? '<p class="ac-ayuda ac-ojo" data-nt-sueltas>Cifras sin documento (campo: cifra): <b>' + esc(sueltas.join(' · ')) + '</b>. Quítalas o corrígelas y guarda.</p>' : '') +
+        campos +
+        '<label class="ac-nt-et">Tema<select class="ac-campo" data-nt-campo="tema">' + temas + '</select></label>' +
+        (fu ? '<details class="ac-nota"><summary>Fichas de la base que usó</summary><ul class="ac-nt-fu">' + fu + '</ul></details>' : '') +
+        '<p class="ac-acciones"><button class="sz-btn ac-chico ac-claro" type="button" data-nt-guardar>Guardar</button> ' + botones + '</p>' +
+        '<p class="ac-estado" data-nt-aviso role="status" aria-live="polite"></p></article>';
+    }
+    function pintaNt() {
+      var est = $('acNtEstado').value, q = limpiaBusca($('acNtBusca').value);
+      var bor = nts.filter(function (x) { return x.estado === 'borrador'; }).length;
+      $('acNtCuenta').textContent = bor ? bor + (bor === 1 ? ' borrador por revisar' : ' borradores por revisar') : 'sin borradores';
+      var ver = nts.filter(function (x) {
+        if (est && x.estado !== est) return false;
+        return !q || limpiaBusca([x.titulo, x.medio_origen, x.resumen, x.que_circulo, x.que_dicen_docs, x.que_falta].join(' ')).indexOf(q) >= 0;
+      });
+      $('acNtLista').innerHTML = ver.map(tarjetaNt).join('') ||
+        '<p class="ac-ayuda">' + (nts.length ? 'Ninguna nota coincide con el filtro.' : 'Todavía no hay notas en la mesa. Corre el radar o verifica una nota tuya.') + '</p>';
+    }
+    function redaccion() {
+      cargado.redaccion = true;
+      $('acNtAviso').textContent = 'Leyendo la mesa de redacción…';
+      return rpc('noticiero_lista').then(function (j) { nts = j || []; $('acNtAviso').textContent = ''; pintaNt(); }).catch(function (e) {
+        cargado.redaccion = false;
+        $('acNtAviso').textContent = 'No se pudo leer la mesa de redacción' + motivo(e) + '. Si la migración del Noticiero (20261128000003) todavía no llega a Supabase, se sube sola con el flujo «Sube la base de datos».';
+      });
+    }
+    function ponNt(f) {
+      f = Array.isArray(f) ? f[0] : f;
+      if (f && f.id) nts = nts.map(function (x) { return x.id === f.id ? f : x; });
+      cargado.bitacora = false;
+      return f;
+    }
+    function camposNt(art) {
+      var c = {};
+      art.querySelectorAll('[data-nt-campo]').forEach(function (i) { c[i.dataset.ntCampo] = i.value; });
+      return c;
+    }
+    function avisaNt(id, tx) {
+      var a = $('acNtLista').querySelector('[data-nt="' + id + '"] [data-nt-aviso]');
+      if (a) a.textContent = tx; else $('acNtAviso').textContent = tx;
+    }
+    function guardaNt(art) {
+      var id = +art.dataset.nt;
+      return mesa({ modo: 'guardar', id: id, campos: camposNt(art) }).then(function (r) { return ponNt(r.nota); });
+    }
+    ['acNtEstado'].forEach(function (i) { $(i).addEventListener('change', pintaNt); });
+    $('acNtBusca').addEventListener('input', pintaNt);
+    $('acNtRecargar').addEventListener('click', redaccion);
+    $('acNtLista').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-nt-guardar], button[data-nt-estado]'); if (!b) return;
+      var art = b.closest('[data-nt]'), id = +art.dataset.nt, a = art.querySelector('[data-nt-aviso]'), a2 = b.dataset.ntEstado;
+      art.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
+      a.textContent = a2 ? 'Guardando y cambiando el estado…' : 'Guardando y pasando el candado de cifras…';
+      var falla = function (e2) { art.querySelectorAll('button').forEach(function (x) { x.disabled = false; }); a.textContent = 'No se pudo' + motivo(e2) + '.'; };
+      // Antes de cambiar el estado se guarda lo editado: así lo que se publica es lo que se ve, ya con su candado.
+      var antes = a2 === 'descartada' || a2 === 'archivada' ? Promise.resolve(null) : guardaNt(art);
+      antes.then(function (f) {
+        if (!a2) { pintaNt(); avisaNt(id, f && f.cifras_ok ? 'Guardada: pasa el candado de cifras.' : 'Guardada, pero trae cifras sin documento: así no se puede publicar.'); return; }
+        if (a2 === 'publicada' && f && !f.cifras_ok) { pintaNt(); avisaNt(id, 'No se publicó: la nota trae cifras sin documento. Corrígelas y vuelve a intentar.'); return; }
+        return rpc('noticiero_estado', { p_id: id, p_estado: a2 }).then(function (g) {
+          ponNt(g); pintaNt();
+          $('acNtAviso').textContent = a2 === 'publicada' ? 'Publicada: ya sale en «Lo último, verificado» del Noticiero.' : 'Listo: la nota quedó como «' + (NT_ET[a2] || a2) + '».';
+        });
+      }).catch(falla);
+    });
+    $('acNtForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var medio = $('acNtMedio').value.trim(), url = $('acNtUrl').value.trim(), tx = $('acNtTexto').value.trim(), est = $('acNtFormEstado'), bt = $('acNtVerificar');
+      if (medio.length < 2 || tx.length < 20) { est.textContent = 'Escribe el medio y lo que afirma la nota (al menos 20 caracteres).'; return; }
+      if (url && !ligaSegura(url)) { est.textContent = 'La liga debe empezar con https://'; return; }
+      bt.disabled = true; est.textContent = 'El agente está buscando en la base y armando el borrador; puede tardar hasta un minuto…';
+      mesa({ modo: 'manual', medio: medio, url: url || null, texto: tx }).then(function (r) {
+        bt.disabled = false;
+        if (!r || !r.ok) { est.textContent = 'No salió el borrador' + motivo(r) + '.'; return; }
+        est.textContent = r.nota && r.nota.estado === 'descartada' ? 'El agente no la vio como nota de dinero público: no dejó borrador.'
+          : 'Listo: el borrador está en la bandeja' + (r.nota && r.nota.cifras_ok === false ? ', con cifras sin documento por corregir.' : '.');
+        $('acNtTexto').value = ''; $('acNtUrl').value = '';
+        $('acNtEstado').value = 'borrador';
+        return redaccion();
+      }).catch(function (e2) { bt.disabled = false; est.textContent = 'No salió el borrador' + motivo(e2) + '.'; });
+    });
+    function radarNt(modo) {
+      var est = $('acNtRadarEstado'), bs = [$('acNtRadar'), $('acNtFeeds')];
+      bs.forEach(function (b) { b.disabled = true; });
+      est.textContent = modo === 'radar' ? 'Leyendo los seis feeds y verificando; puede tardar hasta dos minutos…' : 'Leyendo los seis feeds…';
+      $('acNtRadarMedios').innerHTML = '';
+      mesa({ modo: modo }).then(function (r) {
+        bs.forEach(function (b) { b.disabled = false; });
+        $('acNtRadarMedios').innerHTML = (r.medios || []).map(function (m) {
+          return '<li><b>' + esc(m.medio) + '</b>: ' + (m.ok ? num(m.notas) + ' notas en su feed, ' + num(m.del_tema) + ' de dinero público' : 'su feed no contestó (' + esc(m.error || 'sin respuesta') + ')') + '</li>';
+        }).join('');
+        if (modo !== 'radar') { est.textContent = 'Lectura de feeds terminada. No se guardó nada.'; return; }
+        est.textContent = 'Radar terminado: ' + num(r.borradores) + (r.borradores === 1 ? ' borrador nuevo' : ' borradores nuevos') +
+          ' (' + num(r.nuevas) + ' notas nuevas del tema; ' + num(r.descartadas) + ' sin tema y ' + num(r.fallidas) + ' fallidas).';
+        $('acNtEstado').value = 'borrador';
+        return redaccion();
+      }).catch(function (e2) { bs.forEach(function (b) { b.disabled = false; }); est.textContent = 'El radar no terminó' + motivo(e2) + '.'; });
+    }
+    $('acNtRadar').addEventListener('click', function () { radarNt('radar'); });
+    $('acNtFeeds').addEventListener('click', function () { radarNt('feeds'); });
     $('acBitQue').addEventListener('change', pintaBit);
     $('acBitBusca').addEventListener('input', pintaBit);
     $('acBitCsv').addEventListener('click', function () {

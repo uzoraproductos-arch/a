@@ -1542,6 +1542,8 @@ def noticias(base, ref):
     'pista': 'Cada tarjeta abre su sección.',
     'hash_a_pagina': nt.ANCLAS,
     'estilos': nt.ESTILOS,
+    # Ronda 50: las notas publicadas desde la mesa de redacción se leen en vivo (noticiero-vivo.js).
+    'scripts': ['noticiero-vivo.js'],
     'secciones': [dict({'id': i, 'pagina': pag, 'pestana': pest}, **({'grupo': g} if g else {})) for g, i, pag, pest in nt.tablero()],
     'cierre': nt.cierre_indice(),
     }
@@ -1742,7 +1744,10 @@ AVISO = {
                     'El anonimizador no reconoce nombres de personas ni domicilios: por eso, <b>no escribas datos personales en tu pregunta</b>.</p>\n'
                     '<p>Si pulsas <b>«Buscar ahora»</b> con el nombre de una persona de la vida pública, ese nombre se manda a Anthropic '
                     'para buscarlo en sitios oficiales y de prensa. Los enlaces que encuentre quedan públicos, con su fecha (así cualquiera '
-                    'puede ver qué se encontró), y se reusan un día para no repetir la búsqueda. De quien busca no se guarda nada.</p>')},
+                    'puede ver qué se encontró), y se reusan un día para no repetir la búsqueda. De quien busca no se guarda nada.</p>\n'
+                    '<p>La <b>mesa de redacción del Noticiero</b> usa la misma IA sin ningún dato tuyo: le manda el titular, la fecha y un extracto corto '
+                    'que un medio ya publicó en su feed RSS (o la afirmación que la administración quiere cotejar), para armar el borrador de una nota de '
+                    'verificación con lo que hay en nuestra base. Ese borrador lo revisa una persona de la administración antes de publicarse.</p>')},
         {'id': 'buzon', 'titulo': 'Las cuentas del Auditor y el buzón de aprendizaje', 'texto': 'Tus montos se quedan en tu navegador; mandar una duda es voluntario (28-11-2026).', 'tarjetas': [],
          'bloque': ('<p><b>Las cuentas fiscales se hacen en tu navegador.</b> Cuando le escribes al Auditor una pregunta con montos («¿cuánto pago si cobro tanto al mes?»), '
                     'la cuenta se hace en tu propia pantalla: <b>tus ingresos, tus gastos y tus montos no se envían a ningún servidor</b>. Por eso esa respuesta no ofrece dictamen, '
