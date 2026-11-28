@@ -47,6 +47,199 @@
   var RES = { 'consta': ['✅', 'Consta'], 'matiz': ['⚠️', 'Consta, con matices'], 'no consta': ['❌', 'Sin documento oficial'], 'pendiente': ['⏳', 'Pendiente'] };
   var COLUMNAS = [
  {
+  "id": "publicidad-oficial-televisa-multimedios-jornada",
+  "seccion": "Al momento",
+  "icono": "📑",
+  "temas": [
+   "publicidad oficial",
+   "gasto en publicidad"
+  ],
+  "fecha": "28-11-2026",
+  "titulo": "¿5 mil 233 millones en publicidad oficial, y 1,184 para Televisa, Multimedios y La Jornada? En los contratos de 2025 y 2026 esos tres grupos suman $1,314.0 millones, todo por adjudicación directa",
+  "balazo": "Circula, a partir de una investigación de la revista Proceso, que el gobierno federal ha destinado 5 mil 233 millones de pesos a publicidad oficial y que Televisa, Grupo Multimedios y La Jornada concentran 1,184 millones. En el catálogo de contratos de la plataforma, seis razones sociales de esos tres grupos suman $1,314.0 millones en 348 contratos de 2025 y 2026, antes de impuestos y todos por adjudicación directa. Son importes contratados, no pagos. El total de 5 mil 233 millones queda pendiente: no se puede cotejar solo con contratos.",
+  "nota": {
+   "medio": "Índice Político (retoma a Proceso)",
+   "titulo": "Sheinbaum reporta 5 mil 233 mdp en publicidad oficial; Televisa, Multimedios y La Jornada concentran 22%, según Proceso",
+   "fecha": "",
+   "url": "https://indicepolitico.com/sheinbaum-reporta-5-mil-233-mdp-en-publicidad-oficial-televisa-multimedios-y-la-jornada-concentran-22-segun-proceso/"
+  },
+  "circula": {
+   "red": "Portales de noticias y redes",
+   "cuenta": "Proceso, retomada por varios portales",
+   "fecha": "mediados de noviembre de 2026",
+   "texto": "Sheinbaum reporta 5 mil 233 mdp en publicidad oficial; Televisa, Multimedios y La Jornada concentran 22%, según Proceso."
+  },
+  "cuerpo": [
+   "De dónde sale. A mediados de noviembre de 2026 varios portales retomaron una investigación de la revista Proceso con dos cifras: 5 mil 233 millones de pesos de publicidad oficial del gobierno federal, y 1,184 millones concentrados en Televisa, Grupo Multimedios y La Jornada. Desde la plataforma no pudimos abrir la investigación original: citamos el titular de quien la retoma, como punto de partida, y cotejamos las cifras contra los contratos.",
+   "Lo que dicen los contratos. En el catálogo de CompraNet y ComprasMX de la plataforma (2018 a 2026, descarga del 28-11-2026) buscamos por su RFC a seis razones sociales de esos tres grupos. En 2025 y 2026 suman 348 contratos por $1,314.0 millones, antes de impuestos (derivado): Televisa, $683.2 millones en 132 contratos; La Jornada (Demos), $418.6 millones en 120 contratos; Multimedios y Milenio, $212.2 millones en 96 contratos. La cifra que circula para los tres grupos son 1,184 millones: la del catálogo queda 11.0 % arriba. No tienen por qué coincidir: depende del corte de cada cuenta, de qué razones sociales se cuenten en cada grupo y de si el importe lleva IVA.",
+   "Cómo se contrató. Los 1,513 contratos que esas seis empresas tienen en todo el catálogo (2018 a 2026) son por adjudicación directa: el 100 %, y por lo tanto también los de 2025 y 2026. Una adjudicación directa no es por sí sola una irregularidad. Entre las cinco instituciones principales de cada empresa en todo el catálogo, las que más importe les contrataron son Instituto Mexicano del Seguro Social, Lotería Nacional, Secretaría de Gobernación e Instituto del Fondo Nacional para el Consumo de los Trabajadores; el catálogo no separa ese orden por año. Tres contratos de 2025 y 2026, de los más grandes que la plataforma guarda de cada empresa: $28,017,241.38, Instituto Mexicano del Seguro Social con Milenio Diario SA de CV por «125 servicio de difusión de campañas institucionales 2026» (C-2026-00051684, 10-06-2026); $17,241,379.31, Secretaria de Seguridad y Proteccion Ciudadana con Multimedios SA de CV por «Servicio de difusión de campañas publicitarias a través de medios tradicionales» (C-2026-00057352, 24-06-2026); $8,697,846.00, Tren Maya, S.A. de C.V. con Editorial Televisa SA de CV por «Servicio de difusion de la campaña el transporte de mexico y del sur» (C-2025-00111191, 09-10-2025).",
+   "El punto ciego: contratado no es pagado. CompraNet y ComprasMX reportan el importe de cada contrato antes de IVA, tal como lo capturó la institución; en un contrato abierto suele ser el máximo, y ninguno de los dos sistemas publica pagos. Por eso estos contratos no dicen cuánto se ejerció. Y el total de 5 mil 233 millones abarca a todos los medios y proveedores de comunicación social: para cotejarlo hace falta cruzar el padrón completo de comunicación social y lo ejercido en la Cuenta Pública. Mientras tanto, queda pendiente, y con él la proporción que se atribuye a los tres grupos."
+  ],
+  "ejemplo": {
+   "tit": "La cuenta, con los contratos de 2025 y 2026",
+   "txt": "Lo que el catálogo registra para cada razón social, por su RFC:",
+   "filas": [
+    [
+     "Televisa S de RL de CV · TEL721214GK7",
+     "$634,902,541.04",
+     "98 contratos; 2025: $349,770,640.11 + 2026: $285,131,900.93"
+    ],
+    [
+     "Editorial Televisa SA de CV · ETE950324R23",
+     "$46,541,921.72",
+     "33 contratos; 2025: $22,442,682.68 + 2026: $24,099,239.04"
+    ],
+    [
+     "Televisa Producciones SA de CV · TPR900801JF1",
+     "$1,798,901.72",
+     "1 contrato; 2025: $1,798,901.72 + 2026: $0.00"
+    ],
+    [
+     "Subtotal Televisa",
+     "$683,243,364.48",
+     "$634,902,541.04 + $46,541,921.72 + $1,798,901.72"
+    ],
+    [
+     "Demos Desarrollo de Medios SA de CV · DDM840626PM2",
+     "$418,589,547.16",
+     "120 contratos; 2025: $237,923,784.52 + 2026: $180,665,762.64"
+    ],
+    [
+     "Multimedios SA de CV · MUL0711147NA",
+     "$81,053,595.68",
+     "36 contratos; 2025: $44,922,614.91 + 2026: $36,130,980.77"
+    ],
+    [
+     "Milenio Diario SA de CV · MDI991214A74",
+     "$131,145,592.08",
+     "60 contratos; 2025: $69,586,146.93 + 2026: $61,559,445.15"
+    ],
+    [
+     "Subtotal Multimedios y Milenio",
+     "$212,199,187.76",
+     "$81,053,595.68 + $131,145,592.08"
+    ],
+    [
+     "Total de las seis razones sociales",
+     "$1,314,032,099.40",
+     "$683,243,364.48 + $418,589,547.16 + $212,199,187.76"
+    ]
+   ],
+   "nota": "Importe antes de impuestos tal como lo reportó cada institución; en un contrato abierto suele ser el máximo, no lo pagado. Las sumas son derivadas. Corte del catálogo: 28-11-2026."
+  },
+  "cotejo": [
+   {
+    "dice": "El gobierno federal reporta 5 mil 233 millones de pesos en publicidad oficial",
+    "res": "pendiente",
+    "explica": "No se puede cotejar solo con contratos: CompraNet y ComprasMX dan importes contratados antes de IVA, no pagos, y el total abarca a todos los medios. Hace falta el padrón completo de comunicación social y lo ejercido en la Cuenta Pública.",
+    "fuente": "Cuenta Pública (Secretaría de Hacienda)",
+    "url": "https://www.cuentapublica.hacienda.gob.mx/",
+    "quien": "Falta de la plataforma: tenemos los contratos de CompraNet y ComprasMX (importes contratados, antes de impuestos), pero no hemos cruzado el padrón completo de comunicación social ni lo ejercido en la Cuenta Pública.",
+    "donde": "https://www.cuentapublica.hacienda.gob.mx/"
+   },
+   {
+    "dice": "Televisa, Grupo Multimedios y La Jornada concentran 1,184 millones de pesos",
+    "res": "matiz",
+    "explica": "El orden de magnitud consta en los contratos, con otra cifra: seis razones sociales de esos tres grupos suman $1,314.0 millones en 348 contratos de 2025 y 2026, antes de impuestos y todos por adjudicación directa (11.0 % arriba de lo que circula). Es lo contratado, no lo pagado.",
+    "fuente": "CompraNet y ComprasMX, Datos Abiertos 2018 a 2026 (Secretaría Anticorrupción y Buen Gobierno), en la base de la plataforma",
+    "url": "contratos-publicos.html"
+   },
+   {
+    "dice": "Esos tres grupos concentran 22 % de la publicidad oficial",
+    "res": "pendiente",
+    "explica": "Es la división de las dos cifras que circulan (1,184 entre 5,233 da 22.6 %). Mientras el total no se pueda cotejar, la proporción tampoco.",
+    "fuente": "Cuenta Pública (Secretaría de Hacienda)",
+    "url": "https://www.cuentapublica.hacienda.gob.mx/",
+    "quien": "Falta de la plataforma: tenemos los contratos de CompraNet y ComprasMX (importes contratados, antes de impuestos), pero no hemos cruzado el padrón completo de comunicación social ni lo ejercido en la Cuenta Pública.",
+    "donde": "https://www.cuentapublica.hacienda.gob.mx/"
+   }
+  ],
+  "medios": [
+   {
+    "medio": "Índice Político",
+    "titulo": "Sheinbaum reporta 5 mil 233 mdp en publicidad oficial; Televisa, Multimedios y La Jornada concentran 22%, según Proceso",
+    "fecha": "",
+    "url": "https://indicepolitico.com/sheinbaum-reporta-5-mil-233-mdp-en-publicidad-oficial-televisa-multimedios-y-la-jornada-concentran-22-segun-proceso/"
+   },
+   {
+    "medio": "Dossier Político",
+    "titulo": "Sheinbaum ha gastado 5 mil 233 mdp en comunicación social; la mayor parte para medios afines",
+    "fecha": "15-11-2026",
+    "url": "https://dossierpolitico.com/2026/11/15/sheinbaum-ha-gastado-5-mil-233-mdp-en-comunicacion-social-la-mayor-parte-para-medios-afines/"
+   },
+   {
+    "medio": "Al Contacto",
+    "titulo": "Sheinbaum ha gastado 5 mil 233 mdp en comunicación social; la mayor parte para medios afines",
+    "fecha": "16-11-2026",
+    "url": "https://www.alcontacto.com.mx/2026/11/16/sheinbaum-ha-gastado-5-mil-233-mdp-en-comunicacion-social-la-mayor-parte-para-medios-afines/"
+   },
+   {
+    "medio": "Maya Comunicación",
+    "titulo": "Proceso: el gobierno federal concentró su publicidad en medios afines",
+    "fecha": "",
+    "url": "https://mayacomunicacion.com.mx/proceso-el-gobierno-federal-concentro-su-publicidad-en-medios-afines/"
+   }
+  ],
+  "datos": [
+   {
+    "ico": "📑",
+    "tx": "Contratos públicos (CompraNet y ComprasMX)",
+    "url": "contratos-publicos.html",
+    "de": "Busca a cualquiera de estas empresas por su nombre o su RFC: sus contratos, quién se los dio y cómo."
+   },
+   {
+    "ico": "📰",
+    "tx": "Contrástalo con el Auditor, modo Periodista",
+    "url": "herramienta-inspector-pregunta.html?modo=periodista&q=%C2%BFCu%C3%A1nto%20le%20ha%20contratado%20el%20gobierno%20federal%20en%20publicidad%20oficial%20a%20Televisa%2C%20Multimedios%20y%20La%20Jornada%3F&listo=1",
+    "de": "La pregunta queda escrita y sin enviar: revísala y confírmala."
+   }
+  ],
+  "glosario": [
+   {
+    "t": "Adjudicación Directa",
+    "url": "glosario.html#Adjudicacion-Directa"
+   }
+  ],
+  "red": "publicidad oficial Proceso Televisa Multimedios La Jornada 5,233 millones",
+  "sigue": [
+   {
+    "que": "Lo ejercido en comunicación social en la Cuenta Pública, para cotejar el total",
+    "url": "https://www.cuentapublica.hacienda.gob.mx/"
+   },
+   {
+    "que": "Los contratos de 2026 que todavía se publiquen en ComprasMX: el año no ha cerrado",
+    "url": "https://comprasmx.buengobierno.gob.mx/datos-abiertos"
+   }
+  ],
+  "fuentes": [
+   {
+    "nombre": "CompraNet y ComprasMX, Datos Abiertos: datos relevantes de los contratos de 2018 a 2026 (descarga del 28-11-2026), en la base de la plataforma",
+    "url": "contratos-publicos.html"
+   },
+   {
+    "nombre": "ComprasMX, Datos Abiertos (Secretaría Anticorrupción y Buen Gobierno)",
+    "url": "https://comprasmx.buengobierno.gob.mx/datos-abiertos"
+   },
+   {
+    "nombre": "Instituto Mexicano del Seguro Social, contrato C-2026-00051684 (2026): «125 servicio de difusión de campañas institucionales 2026», Milenio Diario SA de CV, $28,017,241.38 antes de impuestos",
+    "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/d620901eead348e0a574024832479c75/procedimiento"
+   },
+   {
+    "nombre": "Secretaria de Seguridad y Proteccion Ciudadana, contrato C-2026-00057352 (2026): «Servicio de difusión de campañas publicitarias a través de medios tradicionales», Multimedios SA de CV, $17,241,379.31 antes de impuestos",
+    "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/58dd4dd2fdee4190860d20380608b727/procedimiento"
+   },
+   {
+    "nombre": "Tren Maya, S.A. de C.V., contrato C-2025-00111191 (2025): «Servicio de difusion de la campaña el transporte de mexico y del sur», Editorial Televisa SA de CV, $8,697,846.00 antes de impuestos",
+    "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/5d0d7e6423eb4a28b0e5fe3171c5145f/procedimiento"
+   },
+   {
+    "nombre": "Punto de partida: Índice Político, que retoma la investigación de Proceso",
+    "url": "https://indicepolitico.com/sheinbaum-reporta-5-mil-233-mdp-en-publicidad-oficial-televisa-multimedios-y-la-jornada-concentran-22-segun-proceso/"
+   }
+  ],
+  "actualizado": "28-11-2026"
+ },
+ {
   "id": "pef-2027-comision-agua-jalisco-6500",
   "seccion": "Al momento",
   "icono": "🚰",
@@ -233,7 +426,7 @@
   ],
   "fecha": "01-11-2026",
   "titulo": "¿Huawei «digitaliza» al gobierno con acceso total al IMSS, al SAT y a Aduanas? En los contratos federales de 2025 y 2026, Huawei no aparece como proveedor",
-  "balazo": "Circula que Morena «recurre a Huawei» y que sus ejecutivos «tendrían total acceso» a los sistemas más sensibles del gobierno, según audios que publicó Código Magenta. Los audios son de un ejecutivo comercial que presume clientes: no son un contrato. En los 221,176 contratos federales de ComprasMX de 2025 y 2026, ningún proveedor se llama Huawei; lo que sí hay son dos compras de equipo de esa marca a otras empresas, las dos del Hospital Juárez de México. Lo de años anteriores está pendiente.",
+  "balazo": "Circula que Morena «recurre a Huawei» y que sus ejecutivos «tendrían total acceso» a los sistemas más sensibles del gobierno, según audios que publicó Código Magenta. Los audios son de un ejecutivo comercial que presume clientes: no son un contrato. En los 221,176 contratos federales de ComprasMX de 2025 y 2026, ningún proveedor se llama Huawei; lo que sí hay son dos compras de equipo de esa marca a otras empresas, las dos del Hospital Juárez de México. Entre los proveedores con RFC del catálogo de 2018 a 2026 tampoco hay uno con ese nombre, pero sí dos contratos del Instituto Mexicano del Seguro Social, de 2022 y 2024, por licencias y soporte de la marca con otra empresa. Lo de antes de 2018 sigue pendiente.",
   "nota": {
    "medio": "Código Magenta",
    "titulo": "Operación Huawei: Grabaciones secretas",
@@ -251,11 +444,12 @@
    "Lo que dicen los contratos. Cruzamos la base de ComprasMX que tiene la plataforma: los 221,176 contratos que las dependencias federales reportaron en 2025 y 2026 (descarga del 2026-11-21). Ningún proveedor se llama Huawei. Lo que sí aparece son dos compras de equipo de la marca a otras empresas, las dos del Hospital Juárez de México: $36,108,967.10 por «Servicio de infraestructura tecnológica de la marca Huawei 2026 - 2027» (IKUSI MEXICO SA DE CV, licitación pública) y $5,051,932.24 por «Licenciamiento, póliza de servicio y soporte técnico para equipos Huawei» (GLOBAL TELECOMUNICATION GROUP SA DE CV, invitación a cuando menos tres personas). En total, $41,160,899.34 antes de impuestos (derivado). Tener contratos no es una irregularidad.",
    "El primer punto ciego: el condicional. «Tendrían total acceso», «el control que tendría», «sería peligroso»: la publicación no afirma un hecho, lo supone. Y «total acceso» no es lo que se cita de los audios, que hablan de ser proveedor. Vender equipo o construir un centro de datos no es lo mismo que controlar un sistema: eso depende de quién lo opera y de qué dice el contrato.",
    "El segundo: «Morena recurre». Un partido no contrata servicios del gobierno; contratan las dependencias, y cada contrato queda en ComprasMX con su número. Los audios hablan de dependencias y de funcionarios, no de una decisión del partido.",
-   "El tercero: lo que dice el Contrato Marco de Nube Pública de 2024 y lo que todavía no vemos. En el Contrato Marco para la Prestación de Servicios de Nube Pública firmado el 18 de abril de 2024 por la Secretaría de la Función Pública y la Coordinación de Estrategia Digital Nacional (pág. 36, sha256 ad5a29d1044e…), los 11 posibles proveedores firmantes son Amazon Web Services, Axtel, B-Drive IT, Bufete de Soluciones Integrales, E-Ngenium Infraestructura, Google LLC, Insaite, Intellilabs, Hola Innovación, Sitinformación y Triara.com: Huawei no figura con su razón social entre los 11 firmantes iniciales. Sin embargo, nuestra búsqueda de la marca en los títulos solo cubre los cinco contratos más grandes de cada proveedor que guarda la plataforma, y no tenemos el histórico de CompraNet de 2019 a 2024 ni los convenios de adhesión posteriores: ahí podría estar lo que dice el ejecutivo, o una compra por medio de un integrador. Por eso lo de años anteriores queda pendiente, y una acusación no es una condena."
+   "El tercero: lo que dice el Contrato Marco de Nube Pública de 2024 y lo que todavía no vemos. En el Contrato Marco para la Prestación de Servicios de Nube Pública firmado el 18 de abril de 2024 por la Secretaría de la Función Pública y la Coordinación de Estrategia Digital Nacional (pág. 36, sha256 ad5a29d1044e…), los 11 posibles proveedores firmantes son Amazon Web Services, Axtel, B-Drive IT, Bufete de Soluciones Integrales, E-Ngenium Infraestructura, Google LLC, Insaite, Intellilabs, Hola Innovación, Sitinformación y Triara.com: Huawei no figura con su razón social entre los 11 firmantes iniciales. Sin embargo, nuestra búsqueda de la marca en los títulos solo cubre los cinco contratos más grandes de cada proveedor que guarda la plataforma, y no tenemos los convenios de adhesión posteriores: ahí podría estar lo que dice el ejecutivo, o una compra por medio de un integrador. Una acusación no es una condena.",
+   "Actualización del 28-11-2026: lo que dice el catálogo de 2018 a 2026. La plataforma ya integró los contratos de CompraNet y ComprasMX de 2018 a 2026 (1,491,009 contratos, descarga del 28-11-2026). Entre los proveedores con RFC que publicamos sigue sin haber uno llamado Huawei. Lo que sí aparece, con la marca en el título, son dos contratos del Instituto Mexicano del Seguro Social con ARSA ASESORIA INTEGRAL PROFESIONAL S DE RL DE CV, los dos por adjudicación directa: $79,591,206.90 por «019e26022-001 aa-050gyr019-e260-2022 licenciamiento y soporte Huawei 2022» (2917245, publicado el 29-11-2022) y $82,064,542.38 por «Uso de licenciamiento y soporte tecnico  y software (Huawei)» (C-2024-00071332, publicado el 30-05-2024). Juntos, $161,655,749.28 antes de impuestos (derivado). Es decir: el Instituto Mexicano del Seguro Social sí contrató licencias y soporte de esa marca, por medio de otra empresa. Eso no prueba un «acceso total» ni dice quién opera los sistemas, y tener contratos no es una irregularidad. Sigue pendiente lo que el catálogo no deja ver: los contratos de 2002 a 2017, los renglones de CompraNet que no traen RFC (no se publican) y las compras de la marca que no la nombran en el título o que no están entre los cinco contratos más grandes de su proveedor."
   ],
   "ejemplo": {
    "tit": "La cuenta, con los contratos que sí aparecen",
-   "txt": "Lo que ComprasMX registra con la marca Huawei en el título (2025 y 2026):",
+   "txt": "Lo que el catálogo de contratos registra con la marca Huawei en el título (2025 y 2026, y los dos anteriores del Instituto Mexicano del Seguro Social):",
    "filas": [
     [
      "Hospital Juárez de México · C-2026-00071123",
@@ -268,19 +462,34 @@
      "GLOBAL TELECOMUNICATION GROUP SA DE CV, invitación a cuando menos tres personas, 2025-04-17"
     ],
     [
-     "Total",
+     "Subtotal 2025 y 2026",
      "$41,160,899.34",
      "$36,108,967.10 + $5,051,932.24"
+    ],
+    [
+     "Instituto Mexicano del Seguro Social · 2917245",
+     "$79,591,206.90",
+     "ARSA ASESORIA INTEGRAL PROFESIONAL S DE RL DE CV, adjudicación directa, 2022-11-29"
+    ],
+    [
+     "Instituto Mexicano del Seguro Social · C-2024-00071332",
+     "$82,064,542.38",
+     "ARSA ASESORIA INTEGRAL PROFESIONAL S DE RL DE CV, adjudicación directa, 2024-05-30"
+    ],
+    [
+     "Subtotal 2022 y 2024",
+     "$161,655,749.28",
+     "$79,591,206.90 + $82,064,542.38"
     ]
    ],
-   "nota": "Importe antes de impuestos tal como lo reportó la institución; en un contrato abierto suele ser el máximo, no lo pagado. La suma es derivada."
+   "nota": "Importe antes de impuestos tal como lo reportó la institución; en un contrato abierto suele ser el máximo, no lo pagado. Los subtotales son derivados y no se suman entre sí: son contratos de años y de instituciones distintas."
   },
   "cotejo": [
    {
     "dice": "Morena recurre a Huawei para digitalizar al gobierno",
     "res": "no consta",
-    "explica": "Ningún documento oficial muestra un contrato del gobierno, y menos de un partido, con Huawei para «digitalizar al gobierno». En los 221,176 contratos federales de ComprasMX de 2025 y 2026 no hay ningún proveedor llamado Huawei.",
-    "fuente": "ComprasMX, Datos Abiertos 2025 y 2026 (Secretaría Anticorrupción y Buen Gobierno), en la base de la plataforma",
+    "explica": "Ningún documento oficial muestra un contrato del gobierno, y menos de un partido, con Huawei para «digitalizar al gobierno». En los 221,176 contratos federales de ComprasMX de 2025 y 2026 no hay ningún proveedor llamado Huawei, y entre los proveedores con RFC del catálogo de 2018 a 2026, tampoco.",
+    "fuente": "CompraNet y ComprasMX, Datos Abiertos 2018 a 2026 (Secretaría Anticorrupción y Buen Gobierno), en la base de la plataforma",
     "url": "https://comprasmx.buengobierno.gob.mx/datos-abiertos"
    },
    {
@@ -289,16 +498,16 @@
     "explica": "Lo dice en condicional, y se apoya en audios que el medio atribuye a un ejecutivo comercial de Huawei: lo que dice de sus clientes no es un documento. No conocemos una autenticación de los audios, y eso no los vuelve falsos: falta ver los contratos de esos años.",
     "fuente": "Código Magenta, «Operación Huawei: Grabaciones secretas»",
     "url": "https://codigomagenta.com.mx/operacion-huawei-grabaciones-secretas/",
-    "quien": "Falta de la plataforma: tenemos los contratos de ComprasMX de 2025 y 2026 y el Contrato Marco de Servicios de Nube Pública del 18-04-2024, pero no el histórico de CompraNet de 2019 a 2024 ni los convenios de adhesión posteriores.",
+    "quien": "Falta de la plataforma: tenemos los contratos de CompraNet y ComprasMX de 2018 a 2026 y el Contrato Marco de Servicios de Nube Pública del 18-04-2024, pero la búsqueda por marca solo alcanza los cinco contratos más grandes de cada proveedor, los renglones sin RFC de CompraNet no se publican, y no tenemos los contratos de 2002 a 2017 ni los convenios de adhesión posteriores.",
     "donde": "https://comprasmx.buengobierno.gob.mx/datos-abiertos"
    },
    {
     "dice": "Desde IMSS, SAT, ISSSTE, Aduanas y hasta aeropuertos",
     "res": "pendiente",
-    "explica": "En 2025 y 2026 ninguna de esas dependencias le contrató directamente a Huawei. Lo que el ejecutivo dice de años anteriores, o de compras por medio de otras empresas, se vería en el histórico de CompraNet y en los contratos marco, que no integramos todavía. En 2025 y 2026 solo el Hospital Juárez de México compró equipo de la marca, a otras empresas.",
-    "fuente": "ComprasMX, Datos Abiertos 2025 y 2026, en la base de la plataforma",
+    "explica": "En 2025 y 2026 ninguna de esas dependencias le contrató directamente a Huawei; solo el Hospital Juárez de México compró equipo de la marca, a otras empresas. En el catálogo de 2018 a 2026 consta además que el Instituto Mexicano del Seguro Social contrató licencias y soporte de la marca en 2022 y en 2024, con otra empresa y por adjudicación directa ($161,655,749.28 en total, derivado). Del SAT, el ISSSTE, Aduanas y los aeropuertos no hay un contrato con la marca en el título entre los que guarda la plataforma. Lo demás sigue pendiente: los años anteriores a 2018, los renglones sin RFC y las compras por medio de integradores que no nombran la marca.",
+    "fuente": "CompraNet y ComprasMX, Datos Abiertos 2018 a 2026, en la base de la plataforma",
     "url": "contratos-publicos.html",
-    "quien": "Falta de la plataforma: tenemos los contratos de ComprasMX de 2025 y 2026 y el Contrato Marco de Servicios de Nube Pública del 18-04-2024, pero no el histórico de CompraNet de 2019 a 2024 ni los convenios de adhesión posteriores.",
+    "quien": "Falta de la plataforma: tenemos los contratos de CompraNet y ComprasMX de 2018 a 2026 y el Contrato Marco de Servicios de Nube Pública del 18-04-2024, pero la búsqueda por marca solo alcanza los cinco contratos más grandes de cada proveedor, los renglones sin RFC de CompraNet no se publican, y no tenemos los contratos de 2002 a 2017 ni los convenios de adhesión posteriores.",
     "donde": "https://upcp-compranet.buengobierno.gob.mx/cnetassets/Publicaciones_Gob_CM/CM_Servicios_Nube_Publica/CM_SERVICIOS_DE_NUBE_2024.pdf"
    },
    {
@@ -397,7 +606,7 @@
   "red": "Huawei gobierno México Código Magenta audios IMSS SAT Aduanas",
   "sigue": [
    {
-    "que": "Los contratos de 2019 a 2024 en el histórico de CompraNet: si Huawei, directamente o por medio de otras empresas, le vendió al IMSS, al SAT o a Aduanas",
+    "que": "Los contratos de 2002 a 2017 y los renglones sin RFC de CompraNet: si Huawei, directamente o por medio de otras empresas, le vendió al IMSS, al SAT o a Aduanas",
     "url": "https://comprasmx.buengobierno.gob.mx/datos-abiertos"
    },
    {
@@ -413,6 +622,18 @@
    {
     "nombre": "ComprasMX, Datos Abiertos: Datos Relevantes de los Contratos 2025 y 2026 (descarga del 26-10-2026), en la base de la plataforma",
     "url": "https://comprasmx.buengobierno.gob.mx/datos-abiertos"
+   },
+   {
+    "nombre": "CompraNet y ComprasMX, Datos Abiertos: datos relevantes de los contratos de 2018 a 2026 (descarga del 28-11-2026), en la base de la plataforma",
+    "url": "contratos-publicos.html"
+   },
+   {
+    "nombre": "Instituto Mexicano del Seguro Social, contrato 2917245 (2022): «019e26022-001 aa-050gyr019-e260-2022 licenciamiento y soporte Huawei 2022», ARSA ASESORIA INTEGRAL PROFESIONAL S DE RL DE CV, $79,591,206.90 antes de impuestos",
+    "url": "https://historico-compranet.buengobierno.gob.mx/#/detalle/2545149"
+   },
+   {
+    "nombre": "Instituto Mexicano del Seguro Social, contrato C-2024-00071332 (2024): «Uso de licenciamiento y soporte tecnico  y software (Huawei)», ARSA ASESORIA INTEGRAL PROFESIONAL S DE RL DE CV, $82,064,542.38 antes de impuestos",
+    "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/0aca0fa523474926a72dbe5bf1759439/procedimiento"
    },
    {
     "nombre": "Secretaría de la Función Pública y Coordinación de Estrategia Digital Nacional, Contrato Marco para la Prestación de Servicios de Nube Pública (18-04-2024, pág. 36, sha256 ad5a29d1044e…)",
@@ -431,7 +652,7 @@
     "url": "https://www.instagram.com/p/DfGNWzKCVy9/"
    }
   ],
-  "actualizado": "02-11-2026"
+  "actualizado": "28-11-2026"
  },
  {
   "id": "agua-guadalajara-14500-federal",
