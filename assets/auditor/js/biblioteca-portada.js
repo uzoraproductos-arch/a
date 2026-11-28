@@ -1,5 +1,6 @@
 /* =========================================================================
-   biblioteca-portada.js: Biblioteca del Erario Público (diccionario.html), Ronda 26D (26-11-2026).
+   biblioteca-portada.js: Biblioteca del Erario Público, Ronda 26D (26-11-2026). Desde la Ronda 49 (28-11-2026) vive en
+   biblioteca-terminos.html: la portada (diccionario.html) manda aquí su búsqueda (?q=) y su letra (?l=).
    Centro de referencia editorial: el buscador del encabezado y la barra A–Z
    filtran los términos del Diccionario, que salen de window.AUDIT_DB.glosario
    (la misma base de glosario.html y del Auditor: aquí no se escribe ningún
@@ -63,6 +64,17 @@
     mas.hidden = ok.length <= visibles;
     mas.textContent = 'Ver ' + Math.min(PASO, ok.length - visibles) + ' términos más';
   }
+
+  // Lo que trae la dirección desde la portada de la Biblioteca: ?q=<búsqueda> y ?l=<letra>.
+  try {
+    var par = new URLSearchParams(location.search);
+    var q0 = (par.get('q') || '').slice(0, 80), l0 = (par.get('l') || '').toUpperCase();
+    if (q0) busca.value = q0;
+    if (/^[A-Z]$/.test(l0) && hay[l0]) {
+      letra = l0;
+      Array.prototype.forEach.call(az.querySelectorAll('[data-letra]'), function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-letra') === l0)); });
+    }
+  } catch (e) { /* sin URLSearchParams, la página abre con todos los términos */ }
 
   busca.addEventListener('input', function () { visibles = PASO; pintar(); });
   busca.addEventListener('keydown', function (e) {

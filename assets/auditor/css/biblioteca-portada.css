@@ -123,3 +123,13 @@
   .bib-cab > .apartado-ancho { padding: 20px 16px; background-position: 62% 30%; }
   .bib-cab > .apartado-ancho::before { background: rgba(5, 16, 40, .86); }
 }
+
+/* Ronda 49 (28-11-2026): la portada en cuatro tarjetas autónomas (cada una abre su página) y sus letras como ligas. */
+a.bib-letra { display: inline-grid; place-items: center; text-decoration: none; box-sizing: border-box; }
+.bib-partes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.bib-parte { padding-bottom: 18px; }
+.bib-parte .bib-col-desc { font-size: 15.5px; }
+.bib-nav-a > .avb-i { flex: none; color: #1a56b8; }
+.bib-nav-a[aria-current="page"] > .avb-i { color: #ffffff; }
+@media (max-width: 1100px) { .bib-partes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .bib-partes { grid-template-columns: 1fr; } }

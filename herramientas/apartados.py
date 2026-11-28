@@ -298,7 +298,7 @@ def bib_nav(actual):
                 '          <a class="bib-nav-a" href="%s"%s><span aria-hidden="true">%s</span><span>%s<small>%s</small></span></a>'
                 % (b[0], ' aria-current="page"' if b[0] == actual else '', b[1], b[2], b[3]) for b in BIBLIOTECA))
             + '\n      <p class="sv-puente-bib"><span aria-hidden="true">🔎</span> ¿Lo necesitas aplicado a tu caso? '
-              '<a href="diccionario.html#servicios">Los servicios que se apoyan en esta Biblioteca</a>.</p>')
+              '<a href="biblioteca-encargo.html">Los servicios que se apoyan en esta Biblioteca</a>.</p>')
 
 
 ENCICLOPEDIA = 'enciclopedia-auditavision.html'
@@ -397,7 +397,7 @@ APARTADOS = [
         # Del dato al encargo (18-11-2026, pedido del autor: «todo deberá estar vinculado»).
         'pie_extra': ('<p class="sv-puente-bib"><span aria-hidden="true">🔎</span> ¿Necesitas que lo revisemos por ti? '
                       'Cada <a href="servicios-catalogo.html">servicio</a> dice en qué páginas de esta Enciclopedia y de la '
-                      '<a href="diccionario.html#servicios">Biblioteca del Erario</a> se apoya.</p>'),
+                      '<a href="biblioteca-encargo.html">Biblioteca del Erario</a> se apoya.</p>'),
         'secciones': [
             {'id': 'numeros', 'pagina': 'sigue-el-dinero.html',
              'pestana': ('💰', 'Números', 'El recorrido del dinero, del impuesto a la rendición de cuentas: abre su página')},
@@ -2100,14 +2100,13 @@ DICCIONARIO = {
     'titulo_doc': '%s · Auditavisión' % BIB_NOMBRE,
     'titulo': 'Diccionario, leyes, fuentes y expedientes',
     'lema': BIB_NOMBRE,
-    'entrada': ('La obra de consulta de la plataforma, en cinco apartados: el <b>Diccionario</b> con los términos hacendarios, '
-                'las <b>Referencias</b> con cada documento oficial que sostiene una cifra, el <b>Marco Legal Hacendario</b> con su '
-                'texto vigente, las <b>Preguntas Frecuentes</b> en casillas didácticas y los <b>Expedientes de control interno</b> de las grandes '
-                'investigaciones, con su seguimiento. Cada tarjeta abre su propia página.'),
+    'entrada': ('La obra de consulta de la plataforma, en cuatro puertas: <b>las colecciones</b> (Diccionario, Referencias, Marco Legal, '
+                'Expedientes y Preguntas Frecuentes), <b>la base en números</b>, <b>los términos del Diccionario</b> y <b>los servicios</b> '
+                'que se apoyan en ella. Cada tarjeta abre su propia página.'),
     'descripcion': ('La obra de consulta de Auditavisión: el Diccionario con los términos hacendarios, las Referencias oficiales, el Marco '
                     'Legal Hacendario, las Preguntas Frecuentes y los Expedientes de control interno.'),
     'estilos': ['biblioteca-portada.css'],
-    'scripts': ['audit-database.js', 'biblioteca-portada.js'],
+    'scripts': [],
     'hash_a_pagina': {'preguntas': 'preguntas-frecuentes.html', 'glosario': 'glosario.html',
                       'marco-legal': 'marco-legal.html', 'fuentes': 'fuentes-oficiales.html',
                       'referencias': 'fuentes-oficiales.html', 'pase': 'donaciones.html'},
@@ -2123,6 +2122,16 @@ BIB_COLECCIONES = [
     ('expedientes-investigacion.html', 'Expedientes e Investigaciones', 'carpeta', '#0b2a63'),
 ]
 BIB_FAQ = 'preguntas-frecuentes.html'
+# Ronda 49 (28-11-2026, decisión del autor): la portada de la Biblioteca son cuatro tarjetas autónomas y cada una abre su
+# propia página. (archivo, id de la sección que tuvo en la portada, nombre, ícono de trazo, color de acento, lema).
+# La línea de cada tarjeta se arma en bib_paginas(), con lo que cada página trae: ninguna cantidad se escribe aquí.
+BIB_TERMINOS = 'biblioteca-terminos.html'
+BIB_PARTES = [
+    ('biblioteca-colecciones.html', 'apartados', 'Las colecciones', 'libro', '#1a56b8', 'Diccionario, fuentes, leyes y expedientes'),
+    ('biblioteca-base.html', 'base', 'La base en números', 'panel', '#9a7400', 'Lo que hoy puedes consultar'),
+    (BIB_TERMINOS, 'terminos', 'Los términos del Diccionario', 'lupa', '#0f7b4f', 'De la A a la Z, con buscador'),
+    ('biblioteca-encargo.html', 'servicios', 'De la consulta al encargo', 'maletin', '#0b2a63', 'Los servicios que se apoyan aquí'),
+]
 # La imagen del encabezado de la Biblioteca (decisión del autor, 28-11-2026): el foróptero de la auditoría, de fondo de su
 # tarjeta bajo un velo azul marino (biblioteca-portada.css). Va con su huella: si el archivo cambia, la generación se detiene.
 BIB_FOTO = ('biblioteca-foroptero.webp', 'f0b24cca326cd04b30c07bdc96ce64e20294c34ea497fa706d9a41929bef8f8c')
@@ -2135,18 +2144,26 @@ def _bib_foto_ok():
         raise SystemExit('apartados.py: la imagen de la Biblioteca no es la aprobada (%s): revisa su huella' % BIB_FOTO[0])
 
 
-def bib_buscador():
-    """El buscador y la barra A–Z del encabezado de la Biblioteca (los conecta biblioteca-portada.js)."""
+def bib_buscador(portada=False):
+    """El buscador y la barra A–Z del encabezado de la Biblioteca. En la página de los términos (BIB_TERMINOS) los conecta
+    biblioteca-portada.js y filtran ahí mismo; en la portada (Ronda 49) son un formulario y ligas que llevan a esa página con
+    la búsqueda (`?q=`) o la letra (`?l=`) ya puestas: funcionan sin JavaScript."""
     _bib_foto_ok()
     import auditor_bento
+    caja = ('<label class="bib-busca-caja">%s<span class="sr-only">Busca un término del Diccionario</span>'
+            '<input type="search" id="bibBusca" name="q" placeholder="Busca un término: deuda, Ramo 28, FONE…" autocomplete="off"></label>'
+            % auditor_bento.ico('lupa', 22))
+    if portada:
+        letras = ''.join('<a class="bib-letra" href="%s?l=%s">%s</a>' % (BIB_TERMINOS, l, l) for l in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')
+        return ('<form class="bib-busca" role="search" action="%s" method="get">%s</form>'
+                '<nav class="bib-az" aria-label="Términos por letra">'
+                '<a class="bib-letra bib-letra-todas" href="%s">Todas</a>%s</nav>' % (BIB_TERMINOS, caja, BIB_TERMINOS, letras))
     letras = ''.join('<button type="button" class="bib-letra" data-letra="%s" aria-pressed="false">%s</button>' % (l, l)
                      for l in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')
-    return ('<form class="bib-busca" role="search" action="glosario.html" onsubmit="return false">'
-            '<label class="bib-busca-caja">%s<span class="sr-only">Busca un término del Diccionario</span>'
-            '<input type="search" id="bibBusca" name="q" placeholder="Busca un término: deuda, Ramo 28, FONE…" autocomplete="off"></label></form>'
+    return ('<form class="bib-busca" role="search" action="%s" onsubmit="return false">%s</form>'
             '<nav class="bib-az" id="bibAZ" aria-label="Términos por letra">'
             '<button type="button" class="bib-letra bib-letra-todas" data-letra="" aria-pressed="true">Todas</button>%s</nav>'
-            % (auditor_bento.ico('lupa', 22), letras))
+            % (BIB_TERMINOS, caja, letras))
 
 
 def bib_cuerpo():
@@ -2193,21 +2210,6 @@ def bib_base():
             'cada uno dice de qué documento sale. <a href="base-al-dia.html">Cómo se alimenta la base</a></p>') % fichas
 
 
-DICCIONARIO['secciones'] = [
-    {'id': 'apartados', 'titulo': 'Las colecciones', 'texto': 'Elige una: cada colección abre su propia página.',
-     'tarjetas': [], 'bloque': bib_cuerpo()},
-    {'id': 'base', 'titulo': 'La base de datos, en números', 'salto': 'La base en números',
-     'texto': 'Lo que hoy puedes consultar en la plataforma, contado de sus propios archivos. Cada tarjeta lleva a donde se revisa.',
-     'tarjetas': [], 'bloque': bib_base()},
-    {'id': 'terminos', 'titulo': 'Los términos del Diccionario',
-     'texto': 'Busca arriba o elige una letra. Cada ficha abre su término en el Diccionario, con su fundamento.',
-     'tarjetas': [],
-     'bloque': ('<p class="bib-cuenta" id="bibCuenta" role="status"></p>\n'
-                '        <div class="bib-terminos" id="bibTerminos" aria-live="polite"></div>\n'
-                '        <button type="button" class="bib-mas" id="bibMas" hidden>Ver más términos</button>\n'
-                '        <noscript><p class="bib-vacio">El buscador necesita JavaScript. <a href="glosario.html">Abre el Diccionario completo</a>.</p></noscript>')},
-]
-DICCIONARIO['cab_bloque'] = bib_buscador()
 
 
 
@@ -2345,14 +2347,91 @@ SERVICIOS = [
      'Candidaturas, regidurías y congresos, medios, universidades y organizaciones.', 'simuladores'),
 ]
 
-# La Biblioteca del Erario lleva a los servicios que se apoyan en ella
-# (18-11-2026): cada tarjeta abre la página del servicio, con su fundamento.
-DICCIONARIO['secciones'].append({
-    'id': 'servicios', 'titulo': 'De la consulta al encargo',
-    'texto': ('Los servicios de Auditavisión se apoyan en esta Biblioteca: cada uno dice qué términos del Diccionario, qué Referencias y '
-              'qué leyes lo sostienen. La consulta sigue siendo gratis; el encargo es que lo hagamos por ti.'),
-    'tarjetas': [(s[1], s[2], s[3], 'servicio-%s.html' % s[0], None, None) for s in SERVICIOS],
-})
+# Ronda 49 (28-11-2026, decisión del autor: «como se hizo en Servicios y Planes… esas cuatro quedaran como tarjetas autónomas
+# independientes… ya en una nueva página dentro de la plataforma… vinculado al modo Ciudadano»). La portada de la Biblioteca
+# (diccionario.html) enseña cuatro tarjetas (BIB_PARTES) y cada una abre su página: las colecciones, la base en números, los
+# términos del Diccionario y «De la consulta al encargo» (18-11-2026: los servicios que se apoyan en la Biblioteca). El
+# contenido de cada página es el mismo bloque que vivía en la portada (bib_cuerpo(), bib_base(), la rejilla de
+# biblioteca-portada.js y las tarjetas de SERVICIOS): no se copia ni se escribe una cifra. Las anclas viejas de la portada
+# (#apartados, #base, #terminos, #servicios) se mandan solas a su página (hash_a_pagina).
+def bib_partes_nav(actual):
+    """La barra al pie de cada página de la Biblioteca nacida de la portada: las cuatro tarjetas, sin emojis."""
+    import auditor_bento
+    return ('<nav class="bib-nav" aria-label="%s">\n'
+            '        <a class="bib-nav-tit" href="diccionario.html">%s</a>\n'
+            '        <div class="bib-nav-fila">\n%s\n        </div>\n      </nav>' % (BIB_NOMBRE, BIB_NOMBRE, '\n'.join(
+                '          <a class="bib-nav-a" href="%s"%s>%s<span>%s<small>%s</small></span></a>'
+                % (b[0], ' aria-current="page"' if b[0] == actual else '', auditor_bento.ico(b[3], 20), b[2], b[5]) for b in BIB_PARTES)))
+
+
+def bib_paginas():
+    """La portada de la Biblioteca en cuatro tarjetas y las cuatro páginas que abren (Ronda 49)."""
+    import auditor_bento
+    import monetizacion
+    ico = auditor_bento.ico
+    terminos = ('<p class="bib-cuenta" id="bibCuenta" role="status"></p>\n'
+                '        <div class="bib-terminos" id="bibTerminos" aria-live="polite"></div>\n'
+                '        <button type="button" class="bib-mas" id="bibMas" hidden>Ver más términos</button>\n'
+                '        <noscript><p class="bib-vacio">El buscador necesita JavaScript. <a href="glosario.html">Abre el Diccionario completo</a>.</p></noscript>')
+    # Lo que trae cada página: (línea de su tarjeta, título, entrada, la sección con su contenido, lo que suma a la página).
+    partes = {
+        'apartados': (
+            'El Diccionario, las Referencias, el Marco Legal Hacendario, los Expedientes de control interno y las Preguntas Frecuentes: '
+            'los %d apartados de consulta, cada uno con su página.' % len(BIBLIOTECA),
+            'Las colecciones de la Biblioteca',
+            'Los apartados de consulta de la Biblioteca: el <b>Diccionario</b>, las <b>Referencias</b>, el <b>Marco Legal Hacendario</b>, '
+            'los <b>Expedientes de control interno</b> y las <b>Preguntas Frecuentes</b>. Elige una: cada colección abre su propia página.',
+            {'tarjetas': [], 'bloque': bib_cuerpo()}, {}),
+        'base': (
+            'Los %d conteos de la base de datos, cada uno con su operación, su fuente y la liga a donde se revisa.' % len(monetizacion.contadores()),
+            'La base de datos, en números',
+            'Lo que hoy puedes consultar en la plataforma, contado de sus propios archivos al generar esta página. '
+            'Cada tarjeta dice de dónde sale su cifra y lleva a donde se revisa.',
+            {'tarjetas': [], 'bloque': bib_base()}, {}),
+        'terminos': (
+            'Todos los términos hacendarios en fichas: busca una palabra o elige una letra, y cada ficha abre su término con su fundamento.',
+            'Los términos del Diccionario',
+            'Busca una palabra o elige una letra. Cada ficha abre su término en el Diccionario, con su fundamento.',
+            {'tarjetas': [], 'bloque': terminos},
+            {'cab_bloque': bib_buscador(), 'scripts': ['audit-database.js', 'biblioteca-portada.js']}),
+        'servicios': (
+            'Los %d servicios de Auditavisión que se apoyan en esta Biblioteca. La consulta sigue siendo gratis; el encargo es que lo hagamos por ti.' % len(SERVICIOS),
+            'De la consulta al encargo',
+            'Los servicios de Auditavisión se apoyan en esta Biblioteca: cada uno dice qué términos del Diccionario, qué Referencias y '
+            'qué leyes lo sostienen. La consulta sigue siendo gratis; el encargo es que lo hagamos por ti.',
+            {'tarjetas': [(x[1], x[2], x[3], 'servicio-%s.html' % x[0], None, None) for x in SERVICIOS]}, {}),
+    }
+    faltan = [b[1] for b in BIB_PARTES if b[1] not in partes]
+    if faltan or len(partes) != len(BIB_PARTES):
+        raise SystemExit('apartados.py: la Biblioteca no tiene página para %s (bib_paginas)' % ', '.join(faltan or sorted(partes)))
+    tarjetas = '\n'.join(
+        '          <a class="bib-col bib-parte" href="%s" style="--acento:%s"><span class="bib-col-ico">%s</span>'
+        '<span class="bib-col-nom">%s</span><span class="bib-col-lema">%s</span><span class="bib-col-desc">%s</span>'
+        '<span class="bib-col-ir">Abrir %s</span></a>'
+        % (b[0], b[4], ico(b[3], 26), b[2], b[5], partes[b[1]][0], ico('flecha', 16)) for b in BIB_PARTES)
+    DICCIONARIO['secciones'] = [{
+        'id': 'tarjetas', 'titulo': 'Las cuatro puertas de la Biblioteca', 'texto': 'Elige una: cada tarjeta abre su propia página.',
+        'tarjetas': [], 'bloque': '<div class="bib-cols bib-partes">\n%s\n        </div>' % tarjetas}]
+    DICCIONARIO['cab_bloque'] = bib_buscador(portada=True)
+    DICCIONARIO['hash_a_pagina'] = dict(DICCIONARIO['hash_a_pagina'], **{b[1]: b[0] for b in BIB_PARTES})
+    paginas = []
+    for b in BIB_PARTES:
+        _, titulo, entrada, seccion, mas = partes[b[1]]
+        paginas.append(dict({
+            'archivo': b[0], 'menu': b[2], 'menu_archivo': 'aprende.html', 'padre': ('aprende.html', 'Aprende'),
+            'padre2': ('diccionario.html', BIB_NOMBRE), 'icono': '📚',
+            'sin_icono_lema': True, 'cab_extra': 'bib-cab',
+            'titulo_doc': '%s · %s · Auditavisión' % (b[2], BIB_NOMBRE),
+            'titulo': titulo, 'lema': BIB_NOMBRE, 'entrada': entrada,
+            'descripcion': re.sub(r'<[^>]+>', '', entrada),
+            'estilos': ['biblioteca-portada.css'], 'scripts': [],
+            'pie_extra': bib_partes_nav(b[0]),
+            'secciones': [dict({'id': b[1], 'titulo': titulo, 'texto': '', 'sin_cab': True}, **seccion)],
+        }, **mas))
+    return paginas
+
+
+BIB_PAGINAS = bib_paginas()
 
 # Cómo se cobra cada servicio (reestructura del 11-11-2026). Aquí va la forma
 # de cobro, nunca un monto: las tarifas salen de los pilotos (monetizacion.py)
@@ -4302,7 +4381,7 @@ AGORA_COLORES = ['#1a56b8', '#0f7b4f', '#b45309', '#b3261e', '#6d28d9', '#be185d
 
 
 # Ronda 26D: páginas rediseñadas sin un solo emoji dentro de <main> (pagina() los limpia).
-SIN_EMOJI = ('participa.html', 'agora.html', 'diccionario.html', 'administracion-codigos.html', 'noticias-relevantes.html', 'fiscal-simulador-2027.html')
+SIN_EMOJI = tuple(b[0] for b in BIB_PARTES) + ('participa.html', 'agora.html', 'diccionario.html', 'administracion-codigos.html', 'noticias-relevantes.html', 'fiscal-simulador-2027.html')
 EMOJI_RE = '(?:[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u2300-\u23FF][\uFE0F\u200D]*)+'
 
 
@@ -8206,7 +8285,7 @@ def generar(sello=None):
     import leyes_niveles
     import presupuesto_modulos
     import mis_respuestas
-    for extra in [mis_respuestas.pagina(SERVICIOS, COBRO, __import__('asistente').MODOS, AUDITOR_VIRTUAL)] + planisferio.paginas(base, ref, numeros_datos(base), numeros_tres(numeros_datos(base)), presupuesto_modulos.cuanto(base, ref, '', ('', [], '')), numeros_renglones(base, numeros_datos(base), lleno=True)) + [leyes_niveles.pagina(base, planisferio._padron()), __import__('fiscal_temas').pagina(), __import__('fiscal_simulador').pagina(), DICCIONARIO, metodologia_auditoria.pagina(), fraude.pagina(), recursos_naturales.pagina(), *noticias(base, ref), PILARES, AVISO, REPLICA, periodistas.pagina(), *acceso.paginas(), contratos_publicos(), GLOSARIO, indice(base, ref), simulador(), *servicios(), agora(), donaciones()] + datos_paginas() + poderes_paginas(base) + garantias() + comunidad() + radar() + datos_ambiente.paginas(base, ref) + NUMEROS_PAGINAS + PAGINAS_BIBLIOTECA + [dict(x, pie_extra=bib_nav(expedientes_inv.INDICE)) for x in expedientes_inv.paginas()]:
+    for extra in [mis_respuestas.pagina(SERVICIOS, COBRO, __import__('asistente').MODOS, AUDITOR_VIRTUAL)] + planisferio.paginas(base, ref, numeros_datos(base), numeros_tres(numeros_datos(base)), presupuesto_modulos.cuanto(base, ref, '', ('', [], '')), numeros_renglones(base, numeros_datos(base), lleno=True)) + [leyes_niveles.pagina(base, planisferio._padron()), __import__('fiscal_temas').pagina(), __import__('fiscal_simulador').pagina(), DICCIONARIO, *BIB_PAGINAS, metodologia_auditoria.pagina(), fraude.pagina(), recursos_naturales.pagina(), *noticias(base, ref), PILARES, AVISO, REPLICA, periodistas.pagina(), *acceso.paginas(), contratos_publicos(), GLOSARIO, indice(base, ref), simulador(), *servicios(), agora(), donaciones()] + datos_paginas() + poderes_paginas(base) + garantias() + comunidad() + radar() + datos_ambiente.paginas(base, ref) + NUMEROS_PAGINAS + PAGINAS_BIBLIOTECA + [dict(x, pie_extra=bib_nav(expedientes_inv.INDICE)) for x in expedientes_inv.paginas()]:
         texto = pagina(extra, sello).replace('\r\n', '\n').replace('\n', '\r\n')
         open(os.path.join(RAIZ, extra['archivo']), 'wb').write(texto.encode('utf-8'))
     # Ronda 7 (22-11-2026): la Enciclopedia se volvió Planisferio; cada dimensión, con todo lo que trae (traslado.py).

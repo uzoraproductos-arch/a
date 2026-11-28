@@ -34,7 +34,7 @@ SUSTITUTA = {'enciclopedia-auditavision.html': 'planisferio.html', 'sigue-el-din
 # Una liga vieja con ancla o ?abrir= que ya tiene su página propia.
 ANCLAS = {'aprende.html#trivia': 'numeros-trivia-presidentes.html', 'sigue-el-dinero.html?abrir=eb-cuenta-federal': 'numeros-estado-de-resultados.html'}
 # La Biblioteca del Erario se queda en Comunidad (su portada es diccionario.html).
-BIBLIOTECA = r'^(diccionario|glosario|fuentes-oficiales|marco-legal|preguntas-frecuentes|expedientes-investigacion|expediente-[a-z0-9-]+)\.html$'
+BIBLIOTECA = r'^(diccionario|biblioteca-(?:colecciones|base|terminos|encargo)|glosario|fuentes-oficiales|marco-legal|preguntas-frecuentes|expedientes-investigacion|expediente-[a-z0-9-]+)\.html$'
 # Garantías cívicas va al Noticiero.
 NOTICIERO = r'^garantias(-[a-z0-9-]+)?\.html$'
 # Cada página de la antigua Enciclopedia, a su dimensión. La primera regla que coincide gana (van de lo particular a lo general).

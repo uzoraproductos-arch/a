@@ -37,7 +37,7 @@
   /* traslado */
   /* La Enciclopedia se volvió Planisferio (Ronda 7, 22-11-2026): la regla gemela de
      herramientas/traslado.py (la prueba con `traslado.py --prueba`). */
-  var TR_PRIV = ["enciclopedia-auditavision.html", "sigue-el-dinero.html", "descarga-los-datos.html", "aprende.html"], TR_BIB = /^(diccionario|glosario|fuentes-oficiales|marco-legal|preguntas-frecuentes|expedientes-investigacion|expediente-[a-z0-9-]+)\.html$/, TR_NOT = /^garantias(-[a-z0-9-]+)?\.html$/, TR_AUD = ["herramienta-inspector-pregunta.html", "herramienta-inspector-dictamen.html"];
+  var TR_PRIV = ["enciclopedia-auditavision.html", "sigue-el-dinero.html", "descarga-los-datos.html", "aprende.html"], TR_BIB = /^(diccionario|biblioteca-(?:colecciones|base|terminos|encargo)|glosario|fuentes-oficiales|marco-legal|preguntas-frecuentes|expedientes-investigacion|expediente-[a-z0-9-]+)\.html$/, TR_NOT = /^garantias(-[a-z0-9-]+)?\.html$/, TR_AUD = ["herramienta-inspector-pregunta.html", "herramienta-inspector-dictamen.html"];
   var TR_REGLAS = [
     [/^(numeros-egreso-(adefas|costo-financiero)|numeros-la-deuda)\.html$/, 'deuda'],
     [/^(herramienta-megaobras(-[a-z0-9-]+)?|contratos-publicos)\.html$/, 'inversion'],
