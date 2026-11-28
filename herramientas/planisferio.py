@@ -1669,7 +1669,6 @@ def pagina_mapa(base, ref, tres, padron, cuenta, cuanto='', origenes=''):
                 for h, _i, _n, c in hojas))
     bloque_mapa = '''
           <div class="pl-dims" id="plDims" role="group" aria-label="Las dimensiones del Planisferio">%s</div>
-          <p class="pl-invita" id="plInvita">Toca una dimensión para abrir su mapa, sus lentes y todo lo que trae.</p>
           <section class="pl-tablero" id="plTablero" data-dim="%s" aria-labelledby="plDimTit" hidden>
             <header class="pl-tab-cab">
               <button type="button" class="pl-cerrar" id="plCerrar">__X__ Cerrar dimensión</button>
@@ -1741,10 +1740,10 @@ def pagina_mapa(base, ref, tres, padron, cuenta, cuanto='', origenes=''):
     # La barra de ubicación (Ronda 31): entidad y, si se quiere, municipio (el padrón se carga al elegir la entidad), directo
     # a su portal. Cada entidad lleva su portal en data-p, así que no espera a las cifras del mapa.
     ubica = ('<form class="pl-ubica" id="plUbica" aria-labelledby="plUbicaT" novalidate>'
-             '<p class="pl-ubica-t" id="plUbicaT">%s <span><b>Ubícate</b> por entidad federativa o municipio</span></p>'
-             '<label class="pl-ubica-c"><span>Entidad federativa</span><select id="plUbEnt"><option value="">Elige una entidad</option>%s</select></label>'
-             '<label class="pl-ubica-c"><span>Municipio</span><select id="plUbMun" disabled><option value="">Todos sus municipios (portal estatal)</option></select></label>'
-             '<button type="submit" class="pl-ubica-b" id="plUbIr" disabled>Abrir portal territorial</button></form>') % (
+             '<p class="pl-ubica-t" id="plUbicaT">%s <b>Ir a un estado o municipio</b></p>'
+             '<label class="pl-ubica-c"><span>Entidad</span><select id="plUbEnt"><option value="">Elige una entidad</option>%s</select></label>'
+             '<label class="pl-ubica-c"><span>Municipio</span><select id="plUbMun" disabled><option value="">Todo el estado</option></select></label>'
+             '<button type="submit" class="pl-ubica-b" id="plUbIr" disabled>Abrir portal</button></form>') % (
                  ab.ico('marcador', 20, 'pl-i'),
                  ''.join('<option value="%s" data-p="%s" data-mm="%d">%s</option>' % (f['a'], f['p'], 1 if f.get('mm') else 0, html.escape(f['n']))
                          for f in sorted(filas, key=lambda x: clave(x['n']))))
@@ -1762,8 +1761,7 @@ def pagina_mapa(base, ref, tres, padron, cuenta, cuanto='', origenes=''):
     return [{
         'archivo': ARCHIVO, 'menu': 'Planisferio', 'menu_archivo': ARCHIVO,
         'icono': '🗺️', 'titulo': 'Planisferio', 'lema': 'México en un mapa: cada entidad, cada municipio, cada peso',
-        'entrada': ('El dinero público tiene domicilio. Ubícate por entidad o municipio, o elige una dimensión y toca una entidad para entrar a su portal. '
-                    'Todo sale de la base de la plataforma, con su fuente oficial y su etiqueta.'),
+        'entrada': 'El dinero público tiene domicilio: ve directo a un estado o municipio, o abre una dimensión. Cada cifra, con su fuente oficial.',
         # La imagen del encabezado (pedido del autor, 04-11-2026): el paisaje al
         # frente y la persona que lo mira, en sombra. planisferio.css la pone.
         'fondo': 'assets/auditor/img/planisferio-paisaje.webp', 'rubro': 'planisferio',
@@ -1771,11 +1769,11 @@ def pagina_mapa(base, ref, tres, padron, cuenta, cuanto='', origenes=''):
         'scripts': ['planisferio.js'],
         'sin_saltos': True,
         'secciones': [
-{'id': 'ubica', 'titulo': 'Ubícate por entidad federativa o municipio', 'sin_cab': True, 'texto': '', 'tarjetas': [], 'bloque': ubica},
+{'id': 'ubica', 'titulo': 'Ir a un estado o municipio', 'sin_cab': True, 'texto': '', 'tarjetas': [], 'bloque': ubica},
             # Ronda 31 (27-11-2026, decisión del autor): las diez dimensiones abren cerradas; cada una despliega su panel con
             # el mapa, sus lentes, lo suyo y «Todo lo de esta dimensión». Ya no hay tarjeta del dinero suelta ni sección #todo.
             {'id': 'mapa', 'titulo': 'Elige una dimensión',
-             'texto': 'Hoy se pintan %d dimensiones. Cada una trae su mapa, su «Cómo leerla» y lo que su mapa no dice.' % len(pintadas),
+             'texto': 'Toca una y se abre su mapa, con sus lentes y sus páginas.',
              'tarjetas': [], 'bloque': bloque_mapa},
         ] + ([] if not otras else [
             {'id': 'dimensiones', 'titulo': 'Las dimensiones que vienen',

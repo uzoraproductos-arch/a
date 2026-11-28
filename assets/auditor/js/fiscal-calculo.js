@@ -163,9 +163,9 @@
     var K = C.K, c = suma(L, ['ingreso'], 'mes', 'mes'), g = suma(L, ['gasto', 'deduccion'], 'mes', 'mes');
     if (!c) return { falta: 'lo que cobras al mes, sin IVA', tema: 'sim_iva' };
     var v = S.iva(K, c, g || 0, 0), a = S.resico(K, '2026', c, 0), b = S.resico(K, '2027', c, 0), ver;
-    if (v.conviene === 'opcion') ver = 'Con estos números, la opción de ' + pct(K.iva.op) + ' te haría pagar <b>' + pesos(v.dif) + ' menos de IVA al mes</b> (' + pesos(v.difA) + ' al año) que el régimen general.';
-    else if (v.conviene === 'general') ver = 'Con estos números, la opción de ' + pct(K.iva.op) + ' te haría pagar <b>' + pesos(-v.dif) + ' más de IVA al mes</b> (' + pesos(-v.difA) + ' al año): te conviene más el régimen general, que sí acredita el IVA de tus gastos.';
-    else ver = 'Con estos números, las dos formas de pagar el IVA dan lo mismo: estás justo en el punto de equilibrio.';
+    if (v.conviene === 'opcion') ver = 'Con la opción de ' + pct(K.iva.op) + ' pagarías <b>' + pesos(v.dif) + ' menos de IVA al mes</b> (' + pesos(v.difA) + ' al año) que en el régimen general.';
+    else if (v.conviene === 'general') ver = 'Con la opción de ' + pct(K.iva.op) + ' pagarías <b>' + pesos(-v.dif) + ' más de IVA al mes</b> (' + pesos(-v.difA) + ' al año): te conviene el régimen general, que sí acredita el IVA de tus gastos.';
+    else ver = 'Las dos formas de pagar el IVA dan lo mismo: estás en el punto de equilibrio.';
     var h = mosaicos([
       mos(v.general < 0 ? pesos(-v.general) + ' a favor' : pesos(v.general), 'IVA en el régimen general, al mes'),
       mos(pesos(v.opcion), 'IVA con la opción de ' + pct(K.iva.op) + ', al mes'),
@@ -176,7 +176,7 @@
     h += p(isrResico(C, a, '2026', '2026') + ' ' + (b.isr === a.isr ? 'Desde 2027, con la tabla nueva, sale igual.' : isrResico(C, b, '2027', '2027')));
     h += tope(C, a, '2026');
     h += p('Lo que tomé de tu pregunta: cobras <b>' + pesos(c) + '</b> al mes, sin IVA' + (g === null ? ', y <b>no me dijiste tus gastos con IVA</b>: hice la cuenta sin gastos. Con gastos, el IVA del régimen general baja.' :
-      ', y gastas <b>' + pesos(g) + '</b> al mes en compras con IVA de ' + pct(K.iva.gen) + ', antes del IVA.') + ' Supuse que no le cobras a personas morales; si lo haces, hay retenciones y el simulador las cuenta.', 'pa-chico');
+      ', y gastas <b>' + pesos(g) + '</b> al mes en compras con IVA de ' + pct(K.iva.gen) + ', antes del IVA.') + ' Supuse que no le cobras a personas morales; si lo haces, el simulador cuenta las retenciones.', 'pa-chico');
     return { mod: 'iva', x: { iva: v, a: a, b: b }, args: { c: c, g: g }, ver: ver + ' ' + rige(C), html: h };
   }
 
@@ -220,11 +220,11 @@
     h = mosaicos(l);
     if (ret === null) {
       ver = ('<b>Me falta un dato para decirte si te devuelven:</b> el ISR que te retuvieron en el año. Con lo que sí me diste, tu ISR del año sería de <b>' + pesos(x.isr) +
-        '</b>: si te retuvieron más que eso, la diferencia es tu saldo a favor; si te retuvieron menos, es tu saldo a cargo. El simulador hace la cuenta completa.');
-    } else if (x.saldo < 0) ver = ('Con estos números tendrías un <b>saldo a favor de ' + pesos(-x.saldo) + '</b>: tu ISR del año es de ' + pesos(x.isr) + ' y te retuvieron ' + pesos(ret) + '.');
-    else if (x.saldo > 0) ver = ('Con estos números tendrías un <b>saldo a cargo de ' + pesos(x.saldo) + '</b>: tu ISR del año es de ' + pesos(x.isr) + ' y te retuvieron ' + pesos(ret) + '.');
-    else ver = ('Con estos números no sale saldo a favor ni a cargo: tu ISR del año es igual a lo que te retuvieron (' + pesos(ret) + ').');
-    h += p('El tope global de tus deducciones es de <b>' + pesos(x.tope) + '</b>: lo menor entre ' + K.ded.veces + ' veces la UMA anual y el ' + pct(K.ded.pct) + ' de tus ingresos.' +
+        '</b>: si te retuvieron más, la diferencia es tu saldo a favor; si menos, tu saldo a cargo.');
+    } else if (x.saldo < 0) ver = ('Tendrías un <b>saldo a favor de ' + pesos(-x.saldo) + '</b>: tu ISR del año es de ' + pesos(x.isr) + ' y te retuvieron ' + pesos(ret) + '.');
+    else if (x.saldo > 0) ver = ('Tendrías un <b>saldo a cargo de ' + pesos(x.saldo) + '</b>: tu ISR del año es de ' + pesos(x.isr) + ' y te retuvieron ' + pesos(ret) + '.');
+    else ver = ('No sale saldo a favor ni a cargo: tu ISR del año es igual a lo que te retuvieron (' + pesos(ret) + ').');
+    h += p('El tope global de tus deducciones es de <b>' + pesos(x.tope) + '</b>: lo menor entre ' + K.ded.veces + (K.ded.veces === 1 ? ' vez' : ' veces') + ' la UMA anual y el ' + pct(K.ded.pct) + ' de tus ingresos.' +
       (S.r2(g + x.fun) > x.glob ? ' De tus deducciones quedan fuera <b>' + pesos(S.r2(g + x.fun - x.glob)) + '</b> por ese tope.' : '') +
       (f > x.fun ? ' De tus gastos funerarios solo cuentan ' + pesos(x.fun) + '.' : '') +
       (ap > x.ret ? ' De tus aportaciones de retiro solo se deducen ' + pesos(x.ret) + ', que van aparte del tope global.' : ''));
@@ -259,7 +259,7 @@
       var vivos = filas.filter(function (f) { return f.v !== null; }).sort(function (u, w) { return u.v - w.v; });
       h = mosaicos(filas.filter(function (f) { return f.v !== null; }).map(function (f) { return mos(pesos(f.v), f.n); }));
       h += '<ul class="pa-lista">' + filas.map(function (f) { return f.h; }).join('') + '</ul>';
-      if (vivos.length > 1) ver = ('Con estos números, el ISR del año más bajo sale en <b>' + vivos[0].n + '</b>: ' + pesos(S.r2(vivos[1].v - vivos[0].v)) + ' menos que la opción que le sigue. Es solo el ISR: el IVA, las retenciones y tus obligaciones cambian de un régimen a otro.');
+      if (vivos.length > 1) ver = ('El ISR del año más bajo sale en <b>' + vivos[0].n + '</b>: ' + pesos(S.r2(vivos[1].v - vivos[0].v)) + ' menos que la opción que le sigue. Es solo el ISR: el IVA, las retenciones y tus obligaciones cambian con el régimen.');
       if (!cabe) h += p('Con ' + pesos(x.ing) + ' al año rebasas el tope del RESICO de 2026 (' + pesos(K.resico['2026'].tope) + ').', 'fc-ojo');
     }
     h += p('Lo que tomé de tu pregunta: cobras <b>' + pesos(m) + '</b> al mes' + (g === null ? ' y <b>no me dijiste tus gastos</b>: hice la cuenta sin deducciones, así que el régimen general puede salirte más bajo.' : ' y tienes gastos deducibles por <b>' + pesos(g) + '</b> al mes.') +
@@ -279,7 +279,7 @@
     var M = C.m[r.mod];
     r.tit = M.tit; r.ir = M.ir; r.fu = M.fu; r.sug = M.sug; r.calc = true;
     /* Arriba, a la vista: el aviso de que nada sale del navegador y el veredicto; luego los mosaicos, y el detalle se pliega. */
-    r.html = '<div class="fc-cab"><p><b>Hice la cuenta con tus números</b>, aquí en tu navegador: tus montos no se envían ni se guardan en ningún servidor.</p>' +
+    r.html = '<div class="fc-cab"><p><b>Hice la cuenta con tus números</b>, en tu navegador: tus montos no se envían ni se guardan.</p>' +
       (r.ver ? '<p class="fc-ver">' + r.ver + '</p>' : '') + '</div>' + r.html + M.fund + '<p class="pa-chico">' + C.no + '</p>';
     return r;
   }

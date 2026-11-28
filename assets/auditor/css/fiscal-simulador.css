@@ -41,8 +41,12 @@ a.fsim-sec { display: inline-flex; align-items: center; text-decoration: none; b
 .fsim-pend { padding: 10px 14px; border: 1px dashed #9a7400; border-radius: 8px; background: #fff8e1; }
 .fsim-alerta { padding: 10px 14px; border: 1px solid #942020; border-radius: 8px; background: #fdf0ef; }
 .fsim-tabla td, .fsim-tabla th { font-size: 16px; }
-.fsim-fund-c { padding: 0 14px 12px; }
-.fsim-leyenda { margin: 16px 0 0; }
+.fsim-fund-c { padding: 0 14px 12px; min-width: 0; overflow-x: auto; }
+/* Ronda 43: las reglas, las tablas y las citas de cada módulo, en un solo desplegable; la leyenda, una vez, al pie. */
+.fsim-reglas { margin-top: 18px; }
+.fsim-reglas > summary { font-weight: 700; }
+.fsim-h4 { margin: 18px 0 6px; font-size: 17px; line-height: 1.3; }
+.fsim-leyenda { margin: 22px 0 12px; line-height: 1.7; }
 .fsim-lista { list-style: none; margin: 14px 0; padding: 0; }
 .fsim-punto { margin: 0 0 12px; padding: 8px 14px 12px; border: 1px solid #d5dbe6; border-radius: 10px; background: #ffffff; }
 .fsim-punto-c { padding-left: 36px; }

@@ -190,7 +190,7 @@
     var pedidas = r2(g + x.fun);
     h += tabla('Tus deducciones, paso a paso', ['Concepto', 'Lo que escribiste', 'Lo que se deduce'], [
       ['Deducciones que entran al tope global (con los gastos funerarios)', pesos(pedidas), pesos(x.glob)],
-      ['Tope global: lo menor entre ' + K.ded.veces + ' veces la UMA anual y el ' + pct(K.ded.pct) + ' de tu ingreso', '—', pesos(x.tope)],
+      ['Tope global: lo menor entre ' + K.ded.veces + (K.ded.veces === 1 ? ' vez' : ' veces') + ' la UMA anual y el ' + pct(K.ded.pct) + ' de tu ingreso', '—', pesos(x.tope)],
       ['Aportaciones complementarias de retiro (aparte del tope)', pesos(ap), pesos(x.ret)],
       ['Colegiaturas (aparte del tope, con el límite de cada nivel)', pesos(cols.reduce(function (s, c) { return s + c[1]; }, 0)), pesos(x.col)],
       ['Base gravable: tu ingreso menos lo que se deduce', pesos(i), pesos(x.base)]]);
