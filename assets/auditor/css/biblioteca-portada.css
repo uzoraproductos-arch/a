@@ -101,3 +101,25 @@
   .bib-faq .bib-col-ir { margin-left: 0; }
 }
 .apartado-tarjeta-icono:empty { display: none; }
+
+/* El encabezado con su imagen (decisión del autor, 28-11-2026): el foróptero de la auditoría de fondo de la tarjeta, bajo un
+   velo azul marino que se aclara hacia la derecha; lo que se lee va en blanco y el buscador sigue en su caja clara. */
+.bib-cab > .apartado-ancho { position: relative; overflow: hidden; isolation: isolate; border-color: #0b2a63; padding: 34px 36px 28px;
+  background: #071a3d url('../img/portada/biblioteca-foroptero.webp') center 38% / cover no-repeat; }
+.bib-cab > .apartado-ancho::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(100deg, rgba(5, 16, 40, .94) 0%, rgba(5, 16, 40, .88) 46%, rgba(5, 16, 40, .62) 74%, rgba(5, 16, 40, .38) 100%),
+              linear-gradient(0deg, rgba(5, 16, 40, .86) 0%, rgba(5, 16, 40, .0) 46%); }
+.bib-cab .apartado-lema { color: #ffe9a8; background: rgba(11, 26, 60, .72); border-color: #c9a227; }
+.bib-cab .apartado-titulo { color: #ffffff; text-shadow: 0 2px 14px rgba(0, 0, 0, .55); }
+.bib-cab .apartado-entrada { color: #eef3fc; max-width: 64ch; text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
+.bib-cab .apartado-entrada b { color: #ffffff; }
+.bib-cab .apartado-migas, .bib-cab .apartado-migas a { color: #dbe5f7; }
+.bib-cab .bib-busca input { border-color: #ffffff; background: #ffffff; }
+.bib-cab .bib-letra { color: #ffffff; }
+.bib-cab .bib-letra:hover, .bib-cab .bib-letra:focus-visible { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .5); }
+.bib-cab .bib-letra[aria-pressed="true"] { background: #f2c94c; color: #0b1a3c; }
+.bib-cab .bib-letra:disabled { color: rgba(255, 255, 255, .55); background: transparent; border-color: transparent; }
+@media (max-width: 600px) {
+  .bib-cab > .apartado-ancho { padding: 20px 16px; background-position: 62% 30%; }
+  .bib-cab > .apartado-ancho::before { background: rgba(5, 16, 40, .86); }
+}

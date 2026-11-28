@@ -2123,10 +2123,21 @@ BIB_COLECCIONES = [
     ('expedientes-investigacion.html', 'Expedientes e Investigaciones', 'carpeta', '#0b2a63'),
 ]
 BIB_FAQ = 'preguntas-frecuentes.html'
+# La imagen del encabezado de la Biblioteca (decisión del autor, 28-11-2026): el foróptero de la auditoría, de fondo de su
+# tarjeta bajo un velo azul marino (biblioteca-portada.css). Va con su huella: si el archivo cambia, la generación se detiene.
+BIB_FOTO = ('biblioteca-foroptero.webp', 'f0b24cca326cd04b30c07bdc96ce64e20294c34ea497fa706d9a41929bef8f8c')
+
+
+def _bib_foto_ok():
+    import hashlib
+    ruta = os.path.join(RAIZ, 'assets', 'auditor', 'img', 'portada', BIB_FOTO[0])
+    if hashlib.sha256(open(ruta, 'rb').read()).hexdigest() != BIB_FOTO[1]:
+        raise SystemExit('apartados.py: la imagen de la Biblioteca no es la aprobada (%s): revisa su huella' % BIB_FOTO[0])
 
 
 def bib_buscador():
     """El buscador y la barra A–Z del encabezado de la Biblioteca (los conecta biblioteca-portada.js)."""
+    _bib_foto_ok()
     import auditor_bento
     letras = ''.join('<button type="button" class="bib-letra" data-letra="%s" aria-pressed="false">%s</button>' % (l, l)
                      for l in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')
