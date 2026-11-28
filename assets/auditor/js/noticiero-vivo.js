@@ -7,6 +7,80 @@
    las columnas de la nota. Todo se pinta como texto: nada de lo que llega se
    mete como HTML, y una liga solo se usa si es https (la del medio) o una
    página de la plataforma (las fuentes). */
+/* El rotador de «Lo último, verificado» (Ronda 53). Las láminas vienen escritas en la página (herramientas/noticias.py,
+   rotador()): aquí solo se alternan. Cambia sola cada 7 segundos, se detiene al pasar el cursor o al entrar con el
+   teclado, tiene Anterior, Pausa y Siguiente, no rota sola si el lector pidió menos movimiento y se detiene cuando la
+   pestaña no se ve. Las notas publicadas desde la mesa de redacción entran al frente con NtRot.suma(). */
+(function () {
+  'use strict';
+  var caja = document.getElementById('ntRot'), pista = document.getElementById('ntRotPista');
+  if (!caja || !pista) return;
+  var ctl = caja.querySelector('.nt-rot-ctl'), cuenta = document.getElementById('ntRotN');
+  var bPausa = caja.querySelector('[data-rot="pausa"]');
+  var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var CADA = 7000, i = 0, reloj = null, pausado = quieto, encima = false;
+
+  function lams() { return Array.prototype.slice.call(pista.children); }
+  function pinta(avisa) {
+    var l = lams();
+    if (!l.length) return;
+    i = (i % l.length + l.length) % l.length;
+    l.forEach(function (li, k) {
+      var act = k === i, a = li.querySelector('a');
+      li.classList.toggle('nt-rot-act', act);
+      if (act) li.removeAttribute('aria-hidden'); else li.setAttribute('aria-hidden', 'true');
+      if (a) a.tabIndex = act ? 0 : -1;
+    });
+    pista.setAttribute('aria-live', avisa ? 'polite' : 'off');
+    if (cuenta) cuenta.textContent = (i + 1) + ' / ' + l.length;
+  }
+  function para() { if (reloj) { clearInterval(reloj); reloj = null; } }
+  function anda() {
+    para();
+    if (pausado || encima || document.hidden || lams().length < 2) return;
+    reloj = setInterval(function () { i += 1; pinta(false); }, CADA);
+  }
+  function ir(d) { i += d; pinta(true); anda(); }
+  function pausa(p) {
+    pausado = p;
+    if (bPausa) {
+      bPausa.setAttribute('aria-pressed', p ? 'true' : 'false');
+      bPausa.setAttribute('aria-label', p ? 'Reanudar la rotación' : 'Pausar la rotación');
+    }
+    caja.classList.toggle('nt-rot-pausado', p);
+    anda();
+  }
+
+  caja.classList.add('nt-rot-js');
+  if (ctl) ctl.hidden = false;
+  caja.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-rot]') : null;
+    if (!b) return;
+    var que = b.getAttribute('data-rot');
+    if (que === 'ant') ir(-1); else if (que === 'sig') ir(1); else pausa(!pausado);
+  });
+  caja.addEventListener('mouseenter', function () { encima = true; para(); });
+  caja.addEventListener('mouseleave', function () { encima = false; anda(); });
+  caja.addEventListener('focusin', function () { encima = true; para(); });
+  caja.addEventListener('focusout', function (e) { if (!caja.contains(e.relatedTarget)) { encima = false; anda(); } });
+  caja.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { ir(-1); } else if (e.key === 'ArrowRight') { ir(1); } else { return; }
+    var a = pista.children[i] && pista.children[i].querySelector('a');
+    if (a && pista.contains(document.activeElement)) a.focus();
+  });
+  document.addEventListener('visibilitychange', anda);
+
+  window.NtRot = {
+    // Pone láminas al frente (las notas publicadas en vivo) y vuelve a empezar por la primera.
+    suma: function (nuevas) {
+      for (var k = nuevas.length - 1; k >= 0; k--) pista.insertBefore(nuevas[k], pista.firstChild);
+      i = 0; pinta(false); anda();
+    }
+  };
+  pausa(pausado);
+  pinta(false);
+})();
+
 (function () {
   'use strict';
   var lista = document.querySelector('[data-nt-vivo]');
@@ -90,6 +164,27 @@
     return li;
   }
 
+  // La misma nota, como lámina del rotador: lleva a su lugar en la lista de abajo (#nota-<slug>), donde está completa.
+  function lamina(x) {
+    var li = el('li', 'nt-rot-lam'), a = el('a');
+    var ok = /^[a-z0-9-]+$/.test(x.slug || '');
+    a.href = ok ? '#nota-' + x.slug : '#ntUltTit';
+    var k = el('span', 'nt-rot-k', 'Redacción verificada · ');
+    var t = el('time', '', dia(x.publicada_en));
+    if (x.publicada_en) t.setAttribute('datetime', String(x.publicada_en).slice(0, 10));
+    k.appendChild(t);
+    a.appendChild(k);
+    a.appendChild(el('b', '', x.titulo));
+    if (x.resumen) a.appendChild(el('span', 'nt-rot-tx', x.resumen));
+    a.appendChild(el('small', '', (x.verificada ? 'Con documento' : 'Pendiente: sin documento en la base') + (x.medio_origen ? ' · a partir de ' + x.medio_origen : '')));
+    if (ok) a.addEventListener('click', function () {
+      var dest = document.getElementById('nota-' + x.slug), det = dest && dest.querySelector('details');
+      if (det) det.open = true;
+    });
+    li.appendChild(a);
+    return li;
+  }
+
   var corta = window.AbortController ? new AbortController() : null;
   var reloj = setTimeout(function () { if (corta) corta.abort(); }, 7000);
   fetch(C.supabase + '/rest/v1/noticiero_notas?select=' + COLS + '&estado=eq.publicada&order=publicada_en.desc&limit=5', {
@@ -101,6 +196,7 @@
     filas.forEach(function (x) { if (x && typeof x.titulo === 'string' && x.titulo) frag.appendChild(nota(x)); });
     if (!frag.childNodes.length) return;
     lista.insertBefore(frag, lista.firstChild);
+    if (window.NtRot) window.NtRot.suma(filas.filter(function (x) { return x && typeof x.titulo === 'string' && x.titulo; }).map(lamina));
     lista.classList.add('nt-ix-vivo');
     // Una liga a #nota-<slug> abre su nota.
     var h = location.hash.slice(1), dest = /^nota-[a-z0-9-]+$/.test(h) ? document.getElementById(h) : null;

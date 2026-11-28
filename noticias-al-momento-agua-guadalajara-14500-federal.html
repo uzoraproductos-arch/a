@@ -21,18 +21,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261128s">
-  <script src="assets/auditor/js/iconos.js?v=20261128s"></script>
-  <script src="assets/auditor/js/acceso.js?v=20261128s"></script>
-  <script src="assets/auditor/js/tokens.js?v=20261128s"></script>
-  <script src="assets/auditor/js/volver-auditor.js?v=20261128s" defer></script>
-  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261128s">
-  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261128s">
-  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261128s">
-  <link rel="stylesheet" href="assets/auditor/css/columnas.css?v=20261128s">
-  <link rel="stylesheet" href="assets/auditor/css/noticias.css?v=20261128s">
+  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261128t">
+  <script src="assets/auditor/js/iconos.js?v=20261128t"></script>
+  <script src="assets/auditor/js/acceso.js?v=20261128t"></script>
+  <script src="assets/auditor/js/tokens.js?v=20261128t"></script>
+  <script src="assets/auditor/js/volver-auditor.js?v=20261128t" defer></script>
+  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261128t">
+  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261128t">
+  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261128t">
+  <link rel="stylesheet" href="assets/auditor/css/columnas.css?v=20261128t">
+  <link rel="stylesheet" href="assets/auditor/css/noticias.css?v=20261128t">
 </head>
-<body data-pagina="apartado">
+<body data-pagina="apartado" class="nt-papel nt-papel-int">
   <!--carcasa-->
   <aside class="avb-lado" id="avbLado" data-pestana="Noticiero" aria-label="Navegación de Auditavisión">
       <div class="avb-lado-cab">
@@ -173,13 +173,13 @@
   </aside>
 
   <main class="apartado" id="contenido">
-    <header class="apartado-cab">
+    <header class="apartado-cab nt-portal-cab">
       <div class="apartado-ancho">
         <nav class="apartado-migas" aria-label="Estás en"><a href="index.html">Inicio</a> <span aria-hidden="true">›</span> <a href="noticias-auditavision.html">Auditavisión Noticias</a> <span aria-hidden="true">›</span> <span>El agua de Guadalajara: la Federación anuncia 14,500 millones «sin deuda», pero el dinero todavía no aparece en el Presupuesto 2027</span></nav>
-        <span class="apartado-lema">🚰 Al momento · 01-11-2026 · Redacción Auditavisión</span>
+        <span class="apartado-lema">Al momento · 01-11-2026 · Redacción Auditavisión</span>
         <h1 class="apartado-titulo">El agua de Guadalajara: la Federación anuncia 14,500 millones «sin deuda», pero el dinero todavía no aparece en el Presupuesto 2027</h1>
         <p class="apartado-entrada">El Gobierno de México dice que invertirá 14 mil 500 millones de pesos en obras de agua para la zona metropolitana de Guadalajara sin endeudarse. El anuncio es oficial; el dinero, todavía no: según la prensa, no vendrá etiquetado en el Presupuesto 2027. Hace una semana la cifra era de 12 a 13 mil millones, y la calidad del agua sigue sin resultados de laboratorio publicados.</p>
-        
+        <p class="nt-cab-fecha"><time id="ntHoy"></time></p><p class="nt-cab-edic">México · Edición verificada</p><nav class="nt-cab-nav" aria-label="Secciones del diario"><a href="noticias-relevantes.html">Portada</a><a href="noticias-relevantes.html#auditorias">Auditorías en imágenes</a><a href="noticias-auditavision.html" aria-current="page">El periódico</a><a href="noticias-verifica.html">Verifica</a><a href="noticias-seguimiento.html">Seguimiento</a><a href="garantias.html">Garantías</a></nav><script>(function () { var t = document.getElementById('ntHoy'); if (t) t.textContent = new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); })();</script>
       </div>
     </header>
 
@@ -229,6 +229,23 @@
 <p class="nt-acciones"><a class="nt-btn" href="noticias-auditavision.html#col-agua-guadalajara-14500-federal">🧮 La nota completa, con la cuenta, nuestros datos y el glosario</a> <a class="nt-btn nt-btn-sec" href="herramienta-inspector-pregunta.html?modo=periodista&amp;q=El%20agua%20de%20Guadalajara%3A%20la%20Federaci%C3%B3n%20anuncia%2014%2C500%20millones%20%C2%ABsin%20deuda%C2%BB%2C%20pero%20el%20dinero%20todav%C3%ADa%20no%20aparece%20en%20el%20Presu&amp;listo=1">💬 Pregúntale al Auditor</a></p>
 <p class="col-replica-pie">¿Esta nota te alude con un dato inexacto o falso? <a href="herramienta-inspector-pregunta.html?q=Ejerce%20tu%20derecho%20de%20r%C3%A9plica&amp;modo=periodista&amp;abre=derecho-de-replica.html">Ejerce tu derecho de réplica</a>: se publica gratis, íntegra y sin comentarios.</p>
 </article>
+<aside class="nt-puente nt-colofon" aria-label="El modo Periodista y los servicios">
+  <div class="nt-pu-modo">
+    <h2 class="nt-pu-tit"><span aria-hidden="true">📰</span> Pregúntaselo al Auditor en modo Periodista</h2>
+    <p>Te cuenta <b>lo que casi nadie te cuenta, con documento</b>: lo que la ASF dejó por aclarar, lo que una dependencia no ha publicado y quién lo debe, y qué consta de lo que circula. Nunca un rumor ni una filtración.</p>
+    <p class="nt-pu-chips"><a class="nt-chip" href="herramienta-inspector-pregunta.html?modo=periodista&amp;q=Noticias%20de%20hoy">Noticias de hoy</a> <a class="nt-chip" href="herramienta-inspector-pregunta.html?modo=periodista&amp;q=%C2%BFQu%C3%A9%20pas%C3%B3%20con%20Dos%20Bocas%3F">¿Qué pasó con Dos Bocas?</a> <a class="nt-chip" href="herramienta-inspector-pregunta.html?modo=periodista&amp;q=Tren%20Maya">Tren Maya</a></p>
+    <p class="nt-acciones"><a class="nt-btn" href="herramienta-inspector-pregunta.html?modo=periodista">📰 Abrir el modo Periodista</a></p>
+  </div>
+  <div class="nt-pu-servs">
+    <h2 class="nt-pu-tit"><span aria-hidden="true">🧰</span> ¿Tu redacción necesita esto en campaña?</h2>
+    <p>El verificador y la memoria de promesas, con acompañamiento, para tu equipo.</p>
+    <ul class="nt-pu-lista">
+      <li><a class="nt-pu-serv" href="herramienta-inspector-pregunta.html?q=Licencia%20de%20temporada%20para%20redacciones&amp;modo=inspector&amp;abre=servicios-catalogo.html%23sv-temporada"><span aria-hidden="true">📰</span><span><b>Licencia de temporada para redacciones</b><small>El verificador de notas y la memoria de promesas para tu redacción durante la campaña: cada promesa de gasto, con su fecha, seguida hasta el Presupuesto, la Cuenta Pública y la ASF.</small><em>Precio por temporada</em></span></a></li>
+    </ul>
+    <p class="nt-acciones"><a class="nt-btn nt-btn-sec" href="herramienta-inspector-pregunta.html?q=%F0%9F%91%A4%20Servicios%20para%20periodismo&amp;modo=inspector&amp;abre=servicios-tu-perfil.html">👤 Servicios para periodismo</a> <a class="nt-btn nt-btn-sec" href="herramienta-inspector-pregunta.html?q=%F0%9F%93%9D%20Solicita%20una%20cotizaci%C3%B3n&amp;modo=inspector&amp;abre=servicios-cotiza.html">📝 Solicita una cotización</a></p>
+    <p class="nt-pie">Leer, verificar y seguir un caso aquí es gratis. Lo de pago es el trabajo a la medida, y nunca cambia lo que publicamos.</p>
+  </div>
+</aside>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "El agua de Guadalajara: la Federación anuncia 14,500 millones «sin deuda», pero el dinero todavía no aparece e", "description": "El Gobierno de México dice que invertirá 14 mil 500 millones de pesos en obras de agua para la zona metropolitana de Guadalajara sin endeudarse. El anuncio es oficial; el dinero, todavía no: según la prensa, no vendrá etiquetado en el Presupuesto 2027. Hace una semana la cifra era de 12 a 13 mil millones, y la calidad del agua sigue sin resultados de laboratorio publicados.", "datePublished": "2026-11-01", "dateModified": "2026-11-02", "inLanguage": "es-MX", "mainEntityOfPage": "https://auditavision.com.mx/noticias-al-momento-agua-guadalajara-14500-federal.html", "url": "https://auditavision.com.mx/noticias-al-momento-agua-guadalajara-14500-federal.html", "author": {"@type": "Organization", "name": "Redacción Auditavisión", "url": "https://auditavision.com.mx/"}, "publisher": {"@type": "Organization", "name": "Auditavisión", "url": "https://auditavision.com.mx/"}, "isBasedOn": ["https://www.gob.mx/presidencia/prensa/gobierno-de-mexico-invertira-14-mil-500-mdp-para-garantizar-agua-en-guadalajara-sin-deuda-ni-privatizacion-presidenta-claudia-sheinbaum", "https://www.instagram.com/p/DfDZtTIH9Nx/", "https://politica.expansion.mx/presidencia/2026/10/28/crisis-agua-guadalajara-inversion-acueductos", "https://www.jornada.com.mx/noticia/2026/10/28/estados/gobierno-federal-invertira-14-mil-millones-y-el-de-jalisco-10-mil-200-millones-para-suministrar-agua-limpia-en-guadalajara", "https://www.excelsior.com.mx/nacional/gobierno-federal-y-jalisco-invertiran-25-mil-mdp-infraestructura-hidrica-para-guadalajara", "https://www.adiario.mx/mexico/invertira-gobierno-de-mexico-14-mil-500-mdp-en-agua-potable-para-guadalajara/", "https://www.publimetro.com.mx/nacional/2026/10/28/agua-guadalajara-cuando-mejorara-2027-2028/", "https://www.nmas.com.mx/politica/presentan-plan-para-llevar-agua-limpia-guadalajara-sin-deuda-ni-aumento-de-tarifas/", "https://www.cronica.com.mx/jalisco/guadalajara/2026/10/21/debe-quedar-en-el-presupuesto-federal-2027-la-promesa-que-hizo-sheinbaum-a-jalisco/"], "citation": ["https://www.gob.mx/presidencia/prensa/gobierno-de-mexico-invertira-14-mil-500-mdp-para-garantizar-agua-en-guadalajara-sin-deuda-ni-privatizacion-presidenta-claudia-sheinbaum", "https://www.gob.mx/presidencia/es/articulos/version-estenografica-conferencia-de-prensa-de-la-presidenta-claudia-sheinbaum-pardo-del-21-de-octubre-de-2026", "https://www.instagram.com/p/DfDZtTIH9Nx/"]}</script>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "ClaimReview", "url": "https://auditavision.com.mx/noticias-al-momento-agua-guadalajara-14500-federal.html#cotejo-1", "claimReviewed": "El gobierno federal invierte 14 mil 500 millones de pesos", "datePublished": "2026-11-02", "inLanguage": "es-MX", "author": {"@type": "Organization", "name": "Auditavisión", "url": "https://auditavision.com.mx/"}, "itemReviewed": {"@type": "Claim", "author": {"@type": "Organization", "name": "@gobmexico (Gobierno de México)"}, "appearance": {"@type": "CreativeWork", "url": "https://www.gob.mx/presidencia/prensa/gobierno-de-mexico-invertira-14-mil-500-mdp-para-garantizar-agua-en-guadalajara-sin-deuda-ni-privatizacion-presidenta-claudia-sheinbaum", "headline": "Gobierno de México invertirá 14 mil 500 mdp para garantizar agua en Guadalajara sin deuda ni privatización"}}, "reviewRating": {"@type": "Rating", "alternateName": "Consta, con matices", "ratingExplanation": "Es lo que anunció Presidencia el 28 de octubre: su comunicado dice que los invertirá «durante 2027 y 2028» a través de la Conagua. Es un compromiso oficial, no un gasto ejercido ni una partida aprobada en el Presupuesto 2027."}}, {"@context": "https://schema.org", "@type": "ClaimReview", "url": "https://auditavision.com.mx/noticias-al-momento-agua-guadalajara-14500-federal.html#cotejo-2", "claimReviewed": "9,300 millones para el acueducto Chapala–Guadalajara y 5,200 para Calderón–San Gaspar", "datePublished": "2026-11-02", "inLanguage": "es-MX", "author": {"@type": "Organization", "name": "Auditavisión", "url": "https://auditavision.com.mx/"}, "itemReviewed": {"@type": "Claim", "author": {"@type": "Organization", "name": "@gobmexico (Gobierno de México)"}, "appearance": {"@type": "CreativeWork", "url": "https://www.gob.mx/presidencia/prensa/gobierno-de-mexico-invertira-14-mil-500-mdp-para-garantizar-agua-en-guadalajara-sin-deuda-ni-privatizacion-presidenta-claudia-sheinbaum", "headline": "Gobierno de México invertirá 14 mil 500 mdp para garantizar agua en Guadalajara sin deuda ni privatización"}}, "reviewRating": {"@type": "Rating", "alternateName": "Consta", "ratingExplanation": "El comunicado íntegro de Presidencia del 28 de octubre confirma ambos montos: 9 mil 300 millones para el nuevo acueducto Chapala–Guadalajara (42 km, hasta 8,000 l/s) y 5 mil 200 millones para el acueducto Calderón–San Gaspar (31 km, 3,500 l/s) y la ampliación de la planta potabilizadora de San Gaspar. En la iniciativa que el Gobierno de Jalisco envió al Congreso local el 8 de octubre, el acueducto sustituto se estimaba en $11,922 millones."}}, {"@context": "https://schema.org", "@type": "ClaimReview", "url": "https://auditavision.com.mx/noticias-al-momento-agua-guadalajara-14500-federal.html#cotejo-3", "claimReviewed": "Para consolidar obras hidráulicas", "datePublished": "2026-11-02", "inLanguage": "es-MX", "author": {"@type": "Organization", "name": "Auditavisión", "url": "https://auditavision.com.mx/"}, "itemReviewed": {"@type": "Claim", "author": {"@type": "Organization", "name": "@gobmexico (Gobierno de México)"}, "appearance": {"@type": "CreativeWork", "url": "https://www.gob.mx/presidencia/prensa/gobierno-de-mexico-invertira-14-mil-500-mdp-para-garantizar-agua-en-guadalajara-sin-deuda-ni-privatizacion-presidenta-claudia-sheinbaum", "headline": "Gobierno de México invertirá 14 mil 500 mdp para garantizar agua en Guadalajara sin deuda ni privatización"}}, "reviewRating": {"@type": "Rating", "alternateName": "Pendiente", "ratingExplanation": "Las obras empezarían en 2027 y las grandes terminarían a finales de 2028, según la prensa. Las fechas y el expediente de cada obra los debe publicar la Conagua, que las ejecutaría."}}, {"@context": "https://schema.org", "@type": "ClaimReview", "url": "https://auditavision.com.mx/noticias-al-momento-agua-guadalajara-14500-federal.html#cotejo-4", "claimReviewed": "Sin adquirir deuda", "datePublished": "2026-11-02", "inLanguage": "es-MX", "author": {"@type": "Organization", "name": "Auditavisión", "url": "https://auditavision.com.mx/"}, "itemReviewed": {"@type": "Claim", "author": {"@type": "Organization", "name": "@gobmexico (Gobierno de México)"}, "appearance": {"@type": "CreativeWork", "url": "https://www.gob.mx/presidencia/prensa/gobierno-de-mexico-invertira-14-mil-500-mdp-para-garantizar-agua-en-guadalajara-sin-deuda-ni-privatizacion-presidenta-claudia-sheinbaum", "headline": "Gobierno de México invertirá 14 mil 500 mdp para garantizar agua en Guadalajara sin deuda ni privatización"}}, "reviewRating": {"@type": "Rating", "alternateName": "Consta, con matices", "ratingExplanation": "Jalisco no se endeudaría por estas obras. Pero el Presupuesto federal se financia en parte con deuda: $1,479,959.2 millones de los $10,636,488.1 millones de la Ley de Ingresos 2027 son financiamiento."}}, {"@context": "https://schema.org", "@type": "ClaimReview", "url": "https://auditavision.com.mx/noticias-al-momento-agua-guadalajara-14500-federal.html#cotejo-5", "claimReviewed": "Para garantizar agua potable de calidad", "datePublished": "2026-11-02", "inLanguage": "es-MX", "author": {"@type": "Organization", "name": "Auditavisión", "url": "https://auditavision.com.mx/"}, "itemReviewed": {"@type": "Claim", "author": {"@type": "Organization", "name": "@gobmexico (Gobierno de México)"}, "appearance": {"@type": "CreativeWork", "url": "https://www.gob.mx/presidencia/prensa/gobierno-de-mexico-invertira-14-mil-500-mdp-para-garantizar-agua-en-guadalajara-sin-deuda-ni-privatizacion-presidenta-claudia-sheinbaum", "headline": "Gobierno de México invertirá 14 mil 500 mdp para garantizar agua en Guadalajara sin deuda ni privatización"}}, "reviewRating": {"@type": "Rating", "alternateName": "Pendiente", "ratingExplanation": "Salud Jalisco no ha publicado los resultados de laboratorio del agua de la zona metropolitana."}}]</script>
         </div>
@@ -242,11 +259,11 @@
       <a class="apartado-volver apartado-indice" href="indice.html">🗂️ Índice general</a>
       <a class="apartado-volver" href="aviso-de-privacidad.html">🔒 Aviso de privacidad</a>
       <a class="apartado-volver" href="derecho-de-replica.html">✉️ Derecho de réplica</a>
-      <span class="apartado-pie-txt">Auditavisión · Toda cifra lleva su fuente oficial. Versión publicada: <b>20261128s</b></span>
+      <span class="apartado-pie-txt">Auditavisión · Toda cifra lleva su fuente oficial. Versión publicada: <b>20261128t</b></span>
     </div>
   </footer>
 
-  <script src="assets/auditor/js/apartados.js?v=20261128s"></script>
-  <script src="assets/auditor/js/comunidad.js?v=20261128s"></script>
+  <script src="assets/auditor/js/apartados.js?v=20261128t"></script>
+  <script src="assets/auditor/js/comunidad.js?v=20261128t"></script>
 </body>
 </html>

@@ -21,18 +21,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261128s">
-  <script src="assets/auditor/js/iconos.js?v=20261128s"></script>
-  <script src="assets/auditor/js/acceso.js?v=20261128s"></script>
-  <script src="assets/auditor/js/tokens.js?v=20261128s"></script>
-  <script src="assets/auditor/js/volver-auditor.js?v=20261128s" defer></script>
-  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261128s">
-  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261128s">
-  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261128s">
-  <link rel="stylesheet" href="assets/auditor/css/columnas.css?v=20261128s">
-  <link rel="stylesheet" href="assets/auditor/css/noticias.css?v=20261128s">
+  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261128t">
+  <script src="assets/auditor/js/iconos.js?v=20261128t"></script>
+  <script src="assets/auditor/js/acceso.js?v=20261128t"></script>
+  <script src="assets/auditor/js/tokens.js?v=20261128t"></script>
+  <script src="assets/auditor/js/volver-auditor.js?v=20261128t" defer></script>
+  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261128t">
+  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261128t">
+  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261128t">
+  <link rel="stylesheet" href="assets/auditor/css/columnas.css?v=20261128t">
+  <link rel="stylesheet" href="assets/auditor/css/noticias.css?v=20261128t">
 </head>
-<body data-pagina="apartado">
+<body data-pagina="apartado" class="nt-papel nt-papel-int">
   <!--carcasa-->
   <aside class="avb-lado" id="avbLado" data-pestana="Noticiero" aria-label="Navegación de Auditavisión">
       <div class="avb-lado-cab">
@@ -173,13 +173,13 @@
   </aside>
 
   <main class="apartado" id="contenido">
-    <header class="apartado-cab">
+    <header class="apartado-cab nt-portal-cab">
       <div class="apartado-ancho">
         <nav class="apartado-migas" aria-label="Estás en"><a href="index.html">Inicio</a> <span aria-hidden="true">›</span> <a href="noticias-auditavision.html">Auditavisión Noticias</a> <span aria-hidden="true">›</span> <span>La ASF y los 9 mil millones «por aclarar» de 2025: lo que dice la Matriz oficial, lo que falta y lo que nadie te explica</span></nav>
-        <span class="apartado-lema">🔎 Al momento · 30-10-2026 · Redacción Auditavisión</span>
+        <span class="apartado-lema">Al momento · 30-10-2026 · Redacción Auditavisión</span>
         <h1 class="apartado-titulo">La ASF y los 9 mil millones «por aclarar» de 2025: lo que dice la Matriz oficial, lo que falta y lo que nadie te explica</h1>
         <p class="apartado-entrada">La Matriz de Datos Básicos de la segunda entrega de la Cuenta Pública 2025 confirma $9,008.6 millones por aclarar en 374 auditorías, y $5,243.3 millones (el 58.2 %) corresponden a 42 municipios. Antes de compartirlo: «por aclarar» no es un robo probado, 42 municipios son el 1.7 % de los del país y las 40 denuncias no salieron todas de este informe.</p>
-        
+        <p class="nt-cab-fecha"><time id="ntHoy"></time></p><p class="nt-cab-edic">México · Edición verificada</p><nav class="nt-cab-nav" aria-label="Secciones del diario"><a href="noticias-relevantes.html">Portada</a><a href="noticias-relevantes.html#auditorias">Auditorías en imágenes</a><a href="noticias-auditavision.html" aria-current="page">El periódico</a><a href="noticias-verifica.html">Verifica</a><a href="noticias-seguimiento.html">Seguimiento</a><a href="garantias.html">Garantías</a></nav><script>(function () { var t = document.getElementById('ntHoy'); if (t) t.textContent = new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); })();</script>
       </div>
     </header>
 
@@ -236,6 +236,23 @@
 <p class="nt-acciones"><a class="nt-btn" href="noticias-auditavision.html#col-asf-segunda-entrega-cp2025">🧮 La nota completa, con la cuenta, nuestros datos y el glosario</a> <a class="nt-btn nt-btn-sec" href="herramienta-inspector-pregunta.html?modo=periodista&amp;q=La%20ASF%20y%20los%209%20mil%20millones%20%C2%ABpor%20aclarar%C2%BB%20de%202025%3A%20lo%20que%20dice%20la%20Matriz%20oficial%2C%20lo%20que%20falta%20y%20lo%20que%20nadie%20te%20explica&amp;listo=1">💬 Pregúntale al Auditor</a></p>
 <p class="col-replica-pie">¿Esta nota te alude con un dato inexacto o falso? <a href="herramienta-inspector-pregunta.html?q=Ejerce%20tu%20derecho%20de%20r%C3%A9plica&amp;modo=periodista&amp;abre=derecho-de-replica.html">Ejerce tu derecho de réplica</a>: se publica gratis, íntegra y sin comentarios.</p>
 </article>
+<aside class="nt-puente nt-colofon" aria-label="El modo Periodista y los servicios">
+  <div class="nt-pu-modo">
+    <h2 class="nt-pu-tit"><span aria-hidden="true">📰</span> Pregúntaselo al Auditor en modo Periodista</h2>
+    <p>Te cuenta <b>lo que casi nadie te cuenta, con documento</b>: lo que la ASF dejó por aclarar, lo que una dependencia no ha publicado y quién lo debe, y qué consta de lo que circula. Nunca un rumor ni una filtración.</p>
+    <p class="nt-pu-chips"><a class="nt-chip" href="herramienta-inspector-pregunta.html?modo=periodista&amp;q=Noticias%20de%20hoy">Noticias de hoy</a> <a class="nt-chip" href="herramienta-inspector-pregunta.html?modo=periodista&amp;q=%C2%BFQu%C3%A9%20pas%C3%B3%20con%20Dos%20Bocas%3F">¿Qué pasó con Dos Bocas?</a> <a class="nt-chip" href="herramienta-inspector-pregunta.html?modo=periodista&amp;q=Tren%20Maya">Tren Maya</a></p>
+    <p class="nt-acciones"><a class="nt-btn" href="herramienta-inspector-pregunta.html?modo=periodista">📰 Abrir el modo Periodista</a></p>
+  </div>
+  <div class="nt-pu-servs">
+    <h2 class="nt-pu-tit"><span aria-hidden="true">🧰</span> ¿Tu redacción necesita esto en campaña?</h2>
+    <p>El verificador y la memoria de promesas, con acompañamiento, para tu equipo.</p>
+    <ul class="nt-pu-lista">
+      <li><a class="nt-pu-serv" href="herramienta-inspector-pregunta.html?q=Licencia%20de%20temporada%20para%20redacciones&amp;modo=inspector&amp;abre=servicios-catalogo.html%23sv-temporada"><span aria-hidden="true">📰</span><span><b>Licencia de temporada para redacciones</b><small>El verificador de notas y la memoria de promesas para tu redacción durante la campaña: cada promesa de gasto, con su fecha, seguida hasta el Presupuesto, la Cuenta Pública y la ASF.</small><em>Precio por temporada</em></span></a></li>
+    </ul>
+    <p class="nt-acciones"><a class="nt-btn nt-btn-sec" href="herramienta-inspector-pregunta.html?q=%F0%9F%91%A4%20Servicios%20para%20periodismo&amp;modo=inspector&amp;abre=servicios-tu-perfil.html">👤 Servicios para periodismo</a> <a class="nt-btn nt-btn-sec" href="herramienta-inspector-pregunta.html?q=%F0%9F%93%9D%20Solicita%20una%20cotizaci%C3%B3n&amp;modo=inspector&amp;abre=servicios-cotiza.html">📝 Solicita una cotización</a></p>
+    <p class="nt-pie">Leer, verificar y seguir un caso aquí es gratis. Lo de pago es el trabajo a la medida, y nunca cambia lo que publicamos.</p>
+  </div>
+</aside>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "La ASF y los 9 mil millones «por aclarar» de 2025: lo que dice la Matriz oficial, lo que falta y lo que nadie ", "description": "La Matriz de Datos Básicos de la segunda entrega de la Cuenta Pública 2025 confirma $9,008.6 millones por aclarar en 374 auditorías, y $5,243.3 millones (el 58.2 %) corresponden a 42 municipios. Antes de compartirlo: «por aclarar» no es un robo probado, 42 municipios son el 1.7 % de los del país y las 40 denuncias no salieron todas de este informe.", "datePublished": "2026-10-30", "dateModified": "2026-11-02", "inLanguage": "es-MX", "mainEntityOfPage": "https://auditavision.com.mx/noticias-al-momento-asf-segunda-entrega-cp2025.html", "url": "https://auditavision.com.mx/noticias-al-momento-asf-segunda-entrega-cp2025.html", "author": {"@type": "Organization", "name": "Redacción Auditavisión", "url": "https://auditavision.com.mx/"}, "publisher": {"@type": "Organization", "name": "Auditavisión", "url": "https://auditavision.com.mx/"}, "isBasedOn": ["https://www.instagram.com/pajaropolitico/", "https://www.jornada.com.mx/2026/10/31/politica/006n3pol", "https://www.elfinanciero.com.mx/nacional/2026/10/30/asf-reporta-gastos-irregulares-por-9600-mmdp-en-2025-de-recursos-federales-ya-hay-40-denuncias/", "https://www.razon.com.mx/mexico/2026/10/30/municipios-concentran-seis-de-cada-10-pesos-pendientes-de-aclarar-ante-la-asf/", "https://www.razon.com.mx/mexico/2026/10/31/en-cuenta-publica-2025-9-mil-mdp-por-aclarar-municipios-con-mas-observaciones-de-asf/", "https://www.excelsior.com.mx/nacional/detectan-mas-5-mil-200-mdp-sin-comprobar-42-municipios", "https://www.eluniversal.com.mx/nacion/auditoria-superior-identifica-simulacion-de-operaciones-en-nuevo-leon-y-sinaloa-funcionarios-entregan-recursos-a-familiares/", "https://www.infobae.com/mexico/2026/10/31/aureliano-hernandez-reporta-40-denuncias-penales-en-seis-meses-al-frente-de-la-asf-destaca-el-caso-de-nuevo-leon-y-sinaloa/", "https://heraldodemexico.com.mx/nacional/2026/10/30/la-asf-ha-presentado-40-denuncias-en-combate-la-corrupcion-otras-tres-penales-en-meses-919679.html", "https://politico.mx/2026/10/30/asf-presenta-40-denuncias-penales-e-indaga-casos-de-ine-y-la-unam/", "https://mvsnoticias.com/nacional/2026/10/30/asf-detecta-mas-de-9-mil-mdp-por-aclarar-en-segunda-revision-de-la-cuenta-publica-2025-751861.html", "https://www.elimparcial.com/dinero/2026/10/30/la-auditoria-superior-de-la-federacion-asf-detecto-mas-de-9-mil-millones-de-pesos-pendientes-de-aclarar-en-el-gasto-publico-de-2025-el-hallazgo-mas-relevante-esta-en-los-municipios-ninguno-de-los-42-ayuntamientos-revisados-pudo-acreditar-documentalmente-el-destino-de-la-totalidad-de-los-recursos-federales-fiscalizados/", "https://www.unotv.com/nacional/asf-detecta-mas-de-9-mil-mdp-por-aclarar-en-2025-investiga-irregularidades-ine-y-oples/", "https://24-horas.mx/mexico/asf-detecta-mas-de-9-mil-millones-de-pesos-sin-aclarar-en-los-tres-ordenes-de-gobierno/", "https://www.capitalmexico.com.mx/politica/detectan-anomalias-en-el-gasto-publico-de-2025/"], "citation": ["https://informe.asf.gob.mx/Documentos/Matriz/IR2025_Entrega_a.pdf", "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFRCF.pdf", "https://www.asf.gob.mx/Trans/Informes/IR2025a/Documentos/Matriz/IR2025_Entrega_a.pdf", "https://informe.asf.gob.mx/", "https://www.instagram.com/pajaropolitico/"]}</script>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "ClaimReview", "url": "https://auditavision.com.mx/noticias-al-momento-asf-segunda-entrega-cp2025.html#cotejo-1", "claimReviewed": "La ASF reportó más de 9 mil mdp pendientes de aclarar", "datePublished": "2026-11-02", "inLanguage": "es-MX", "author": {"@type": "Organization", "name": "Auditavisión", "url": "https://auditavision.com.mx/"}, "itemReviewed": {"@type": "Claim", "author": {"@type": "Organization", "name": "@pajaropolitico (Animal Político)"}, "appearance": {"@type": "CreativeWork", "url": "https://www.instagram.com/pajaropolitico/", "headline": "La ASF reportó más de 9 mil mdp pendientes de aclarar: 5 mil 200 mdp corresponden a 42 municipios"}}, "reviewRating": {"@type": "Rating", "alternateName": "Consta", "ratingExplanation": "La Matriz de Datos Básicos de la segunda entrega de la Cuenta Pública 2025 (corte octubre de 2026, p. 11) registra $9,008,649,917.27 por aclarar en 374 auditorías ($1,655.8 millones en el ámbito federal y $7,352.8 millones en el gasto federalizado), además de $1,527.2 millones recuperados durante las auditorías."}}, {"@context": "https://schema.org", "@type": "ClaimReview", "url": "https://auditavision.com.mx/noticias-al-momento-asf-segunda-entrega-cp2025.html#cotejo-2", "claimReviewed": "5 mil 200 mdp corresponden a 42 municipios que no acreditaron el destino del gasto", "datePublished": "2026-11-02", "inLanguage": "es-MX", "author": {"@type": "Organization", "name": "Auditavisión", "url": "https://auditavision.com.mx/"}, "itemReviewed": {"@type": "Claim", "author": {"@type": "Organization", "name": "@pajaropolitico (Animal Político)"}, "appearance": {"@type": "CreativeWork", "url": "https://www.instagram.com/pajaropolitico/", "headline": "La ASF reportó más de 9 mil mdp pendientes de aclarar: 5 mil 200 mdp corresponden a 42 municipios"}}, "reviewRating": {"@type": "Rating", "alternateName": "Consta", "ratingExplanation": "En los 42 municipios auditados (pp. 12 y 25–27 de la Matriz), la ASF revisó $5,262.7 millones y dejó $5,243,303,554.32 por aclarar en 128 pliegos de observaciones. Dos matices: «no acreditaron» significa que al corte no presentaron documentación y todavía tienen 30 días hábiles para hacerlo; y 42 municipios son el 1.7 % de los 2,479 del país (derivado: 42 ÷ 2,479 × 100)."}}, {"@context": "https://schema.org", "@type": "ClaimReview", "url": "https://auditavision.com.mx/noticias-al-momento-asf-segunda-entrega-cp2025.html#cotejo-3", "claimReviewed": "Hay 40 denuncias por obras no hechas y equipo extraviado", "datePublished": "2026-11-02", "inLanguage": "es-MX", "author": {"@type": "Organization", "name": "Auditavisión", "url": "https://auditavision.com.mx/"}, "itemReviewed": {"@type": "Claim", "author": {"@type": "Organization", "name": "@pajaropolitico (Animal Político)"}, "appearance": {"@type": "CreativeWork", "url": "https://www.instagram.com/pajaropolitico/", "headline": "La ASF reportó más de 9 mil mdp pendientes de aclarar: 5 mil 200 mdp corresponden a 42 municipios"}}, "reviewRating": {"@type": "Rating", "alternateName": "Pendiente", "ratingExplanation": "Según la prensa, son las denuncias que la ASF presentó en seis meses ante la Fiscalía Anticorrupción, más tres penales: no todas salieron de este informe. Las obras no hechas y el equipo extraviado son ejemplos que dio el auditor. El estado oficial de las denuncias va en el informe semestral de la ASF (LFRCF, art. 38)."}}, {"@context": "https://schema.org", "@type": "ClaimReview", "url": "https://auditavision.com.mx/noticias-al-momento-asf-segunda-entrega-cp2025.html#cotejo-4", "claimReviewed": "Sumados a los 600 millones de su primer paquete de informes de junio, son 9,600 millones (El Financiero)", "datePublished": "2026-11-02", "inLanguage": "es-MX", "author": {"@type": "Organization", "name": "Auditavisión", "url": "https://auditavision.com.mx/"}, "itemReviewed": {"@type": "Claim", "author": {"@type": "Organization", "name": "@pajaropolitico (Animal Político)"}, "appearance": {"@type": "CreativeWork", "url": "https://www.instagram.com/pajaropolitico/", "headline": "La ASF reportó más de 9 mil mdp pendientes de aclarar: 5 mil 200 mdp corresponden a 42 municipios"}}, "reviewRating": {"@type": "Rating", "alternateName": "Consta, con matices", "ratingExplanation": "La Matriz de Datos Básicos de la primera entrega 2025 (p. 11) registra 1.4 millones por aclarar y 20.7 millones de recuperaciones en sus 33 auditorías: sumados a los $9,008.6 millones de la segunda entrega dan $9,010.1 millones por aclarar, no 9,600 millones. Además, el titular indexado decía «9,600 mmdp», que serían miles de millones: mil veces más de lo que dice la propia nota."}}]</script>
         </div>
@@ -249,11 +266,11 @@
       <a class="apartado-volver apartado-indice" href="indice.html">🗂️ Índice general</a>
       <a class="apartado-volver" href="aviso-de-privacidad.html">🔒 Aviso de privacidad</a>
       <a class="apartado-volver" href="derecho-de-replica.html">✉️ Derecho de réplica</a>
-      <span class="apartado-pie-txt">Auditavisión · Toda cifra lleva su fuente oficial. Versión publicada: <b>20261128s</b></span>
+      <span class="apartado-pie-txt">Auditavisión · Toda cifra lleva su fuente oficial. Versión publicada: <b>20261128t</b></span>
     </div>
   </footer>
 
-  <script src="assets/auditor/js/apartados.js?v=20261128s"></script>
-  <script src="assets/auditor/js/comunidad.js?v=20261128s"></script>
+  <script src="assets/auditor/js/apartados.js?v=20261128t"></script>
+  <script src="assets/auditor/js/comunidad.js?v=20261128t"></script>
 </body>
 </html>
