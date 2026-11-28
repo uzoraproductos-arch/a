@@ -258,6 +258,62 @@
    "http": 200,
    "copiado": "2026-10-27"
   },
+  "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/0aca0fa523474926a72dbe5bf1759439/procedimiento": {
+   "primera_vez": "2026-11-28",
+   "historial": [],
+   "usos": [
+    "fuente:huawei-gobierno-codigo-magenta"
+   ],
+   "consultado": "2026-11-28",
+   "estado": "copiado",
+   "sha256": "0407e32e60fed24975a41057fafc45e04999e86e0690d0a7576709df05b52a09",
+   "bytes": 4116,
+   "tipo": "text/html",
+   "http": 200,
+   "copiado": "2026-11-28"
+  },
+  "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/58dd4dd2fdee4190860d20380608b727/procedimiento": {
+   "primera_vez": "2026-11-28",
+   "historial": [],
+   "usos": [
+    "fuente:publicidad-oficial-televisa-multimedios-jornada"
+   ],
+   "consultado": "2026-11-28",
+   "estado": "copiado",
+   "sha256": "0407e32e60fed24975a41057fafc45e04999e86e0690d0a7576709df05b52a09",
+   "bytes": 4116,
+   "tipo": "text/html",
+   "http": 200,
+   "copiado": "2026-11-28"
+  },
+  "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/5d0d7e6423eb4a28b0e5fe3171c5145f/procedimiento": {
+   "primera_vez": "2026-11-28",
+   "historial": [],
+   "usos": [
+    "fuente:publicidad-oficial-televisa-multimedios-jornada"
+   ],
+   "consultado": "2026-11-28",
+   "estado": "copiado",
+   "sha256": "0407e32e60fed24975a41057fafc45e04999e86e0690d0a7576709df05b52a09",
+   "bytes": 4116,
+   "tipo": "text/html",
+   "http": 200,
+   "copiado": "2026-11-28"
+  },
+  "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/d620901eead348e0a574024832479c75/procedimiento": {
+   "primera_vez": "2026-11-28",
+   "historial": [],
+   "usos": [
+    "fuente:publicidad-oficial-televisa-multimedios-jornada"
+   ],
+   "consultado": "2026-11-28",
+   "estado": "copiado",
+   "sha256": "0407e32e60fed24975a41057fafc45e04999e86e0690d0a7576709df05b52a09",
+   "bytes": 4116,
+   "tipo": "text/html",
+   "http": 200,
+   "copiado": "2026-11-28"
+  },
   "https://comunicacionsocial.senado.gob.mx/informacion/comunicados/8300-avanza-en-comision-de-trabajo-reforma-para-aumentar-aguinaldo-de-15-a-30-dias-de-salario": {
    "primera_vez": "2026-10-27",
    "historial": [],
@@ -551,6 +607,25 @@
    "http": 200,
    "copiado": "2026-10-27"
   },
+  "https://dof.gob.mx/nota_detalle.php?codigo=5795797&fecha=07/08/2026": {
+   "primera_vez": "2026-11-28",
+   "historial": [],
+   "usos": [
+    "cotejo:antilavado-inmobiliario-umbrales-calendario:0",
+    "cotejo:antilavado-inmobiliario-umbrales-calendario:6",
+    "cotejo:antilavado-inmobiliario-umbrales-calendario:7",
+    "cotejo:antilavado-inmobiliario-umbrales-calendario:8",
+    "cotejo:antilavado-inmobiliario-umbrales-calendario:9",
+    "fuente:antilavado-inmobiliario-umbrales-calendario"
+   ],
+   "consultado": "2026-11-28",
+   "estado": "copiado",
+   "sha256": "186e9ef0298c06f05969f69f5d84c6c770f21f0d39bf1ac62553d08c0ecbe4ed",
+   "bytes": 2325153,
+   "tipo": "text/html",
+   "http": 200,
+   "copiado": "2026-11-28"
+  },
   "https://dof.gob.mx/nota_detalle.php?codigo=5796656&fecha=19/08/2026": {
    "primera_vez": "2026-10-27",
    "historial": [],
@@ -593,6 +668,35 @@
    "tipo": "text/html",
    "http": 200,
    "copiado": "2026-11-09"
+  },
+  "https://dof.gob.mx/nota_detalle.php?codigo=5799444&fecha=24/09/2026": {
+   "primera_vez": "2026-11-28",
+   "historial": [],
+   "usos": [
+    "cotejo:antilavado-inmobiliario-umbrales-calendario:5",
+    "fuente:antilavado-inmobiliario-umbrales-calendario"
+   ],
+   "consultado": "2026-11-28",
+   "estado": "copiado",
+   "sha256": "12f19d751d2691f2bf52d4faa342741066391a26a70adbd83b7c8f8db0ee6364",
+   "bytes": 293424,
+   "tipo": "text/html",
+   "http": 200,
+   "copiado": "2026-11-28"
+  },
+  "https://dof.gob.mx/nota_detalle.php?codigo=5799445&fecha=24/09/2026": {
+   "primera_vez": "2026-11-28",
+   "historial": [],
+   "usos": [
+    "fuente:antilavado-inmobiliario-umbrales-calendario"
+   ],
+   "consultado": "2026-11-28",
+   "estado": "copiado",
+   "sha256": "020bd0fb59e7b09e2bfb0dcda22104f4ffe121207f3faef4d0ca6d5813332a99",
+   "bytes": 13698619,
+   "tipo": "text/html",
+   "http": 200,
+   "copiado": "2026-11-28"
   },
   "https://dof.gob.mx/nota_detalle.php?codigo=5801000&fecha=13/10/2026": {
    "primera_vez": "2026-10-27",
@@ -844,6 +948,16 @@
    "http": 200,
    "copiado": "2026-10-27"
   },
+  "https://historico-compranet.buengobierno.gob.mx/#/detalle/2545149": {
+   "primera_vez": "2026-11-28",
+   "historial": [],
+   "usos": [
+    "fuente:huawei-gobierno-codigo-magenta"
+   ],
+   "consultado": "2026-11-28",
+   "estado": "no abrió",
+   "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1035)"
+  },
   "https://iecoah.org.mx/archivos/procesos-electorales-locales/2026-2027/acuerdos-ine/1.%20INE.CG480.2026%20Acuerdo%20PyCIPEL%202026-2027.pdf": {
    "primera_vez": "2026-11-09",
    "historial": [],
@@ -871,6 +985,16 @@
    "tipo": "text/html",
    "http": 200,
    "copiado": "2026-11-02"
+  },
+  "https://indicepolitico.com/sheinbaum-reporta-5-mil-233-mdp-en-publicidad-oficial-televisa-multimedios-y-la-jornada-concentran-22-segun-proceso/": {
+   "primera_vez": "2026-11-28",
+   "historial": [],
+   "usos": [
+    "fuente:publicidad-oficial-televisa-multimedios-jornada"
+   ],
+   "consultado": "2026-11-28",
+   "estado": "no abrió",
+   "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
   },
   "https://ine.mx/voto-y-elecciones/elecciones-2027/": {
    "primera_vez": "2026-11-09",
@@ -1025,7 +1149,7 @@
    "usos": [
     "biblioteca:ref-conapo-proyecciones"
    ],
-   "consultado": "2026-11-25",
+   "consultado": "2026-11-28",
    "estado": "no abrió",
    "error": "Forbidden"
   },
@@ -1035,7 +1159,7 @@
    "usos": [
     "biblioteca:ref-sat-padron-rfc"
    ],
-   "consultado": "2026-11-25",
+   "consultado": "2026-11-28",
    "estado": "no abrió",
    "error": "Forbidden"
   },
@@ -2183,9 +2307,9 @@
    "usos": [
     "biblioteca:ref-oaj-trimestre2026"
    ],
-   "consultado": "2026-11-25",
+   "consultado": "2026-11-28",
    "estado": "no abrió",
-   "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1011)"
+   "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1035)"
   },
   "https://www.comunicacionpef.hacienda.gob.mx/work/models/COMUNICACION_DEL_PEF/Documentos/2026/distribucion_gasto_UR/r03_apurog.pdf": {
    "primera_vez": "2026-10-27",
@@ -3860,7 +3984,7 @@
    "usos": [
     "auditoria:inversion-megaobras"
    ],
-   "consultado": "2026-11-25",
+   "consultado": "2026-11-28",
    "estado": "no abrió",
    "error": "Not Found"
   },
@@ -4660,9 +4784,9 @@
    "usos": [
     "fuente:imss-modalidad-40-gestores"
    ],
-   "consultado": "2026-11-25",
+   "consultado": "2026-11-28",
    "estado": "no abrió",
-   "error": "Forbidden"
+   "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
   },
   "https://www.jornada.com.mx/2026/10/31/estados/021n1est": {
    "primera_vez": "2026-11-02",
@@ -4833,7 +4957,7 @@
    "usos": [
     "biblioteca:ref-sat-denuncias"
    ],
-   "consultado": "2026-11-25",
+   "consultado": "2026-11-28",
    "estado": "no abrió",
    "error": "Forbidden"
   },
@@ -4942,7 +5066,7 @@
    "usos": [
     "biblioteca:ref-presidencia-2ig"
    ],
-   "consultado": "2026-11-25",
+   "consultado": "2026-11-28",
    "estado": "no abrió",
    "error": "Forbidden"
   },
