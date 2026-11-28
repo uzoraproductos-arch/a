@@ -6478,7 +6478,7 @@
   function datosHtml(c) {
     if (!c.datos || !c.datos.length) return '';
     return '<div class="col-datos"><b>📊 Lo que dicen nuestros datos</b><ul>' + c.datos.map(function (d) {
-      return '<li><a href="' + esc(d.url) + '"><span aria-hidden="true">' + d.ico + '</span> ' + esc(d.tx) + ' ➔</a><small>' + esc(d.de) + '</small></li>';
+      return '<li><a href="' + esc(d.url) + '"><span aria-hidden="true">' + d.ico + '</span> ' + esc(d.tx) + ' →</a><small>' + esc(d.de) + '</small></li>';
     }).join('') + '</ul></div>';
   }
   function glosarioHtml(c) {
@@ -6503,7 +6503,7 @@
       '<p class="col-red-lista">' + RED.map(function (r) {
         return '<a href="' + esc(r[2](c.red)) + '" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">' + r[0] + '</span> ' + r[1] + ' ↗</a>';
       }).join('') + '</p>' +
-      '<p class="col-red-pie">¿Encontraste una nota con cifras? <a href="' + VERIFICA + '">Contrástala con los documentos oficiales ➔</a></p></div>';
+      '<p class="col-red-pie">¿Encontraste una nota con cifras? <a href="' + VERIFICA + '">Contrástala con los documentos oficiales →</a></p></div>';
   }
   /* Cómo lo contaron otros medios: titulares, sin verificar (la hemeroteca). */
   function mediosHtml(c) {
@@ -6558,7 +6558,7 @@
         '<h4 class="col-titular">' + esc(c.titulo) + '</h4>' +
         '<p class="col-balazo">' + esc(c.balazo) + '</p>' +
         '<p class="col-firma">' + (NOTICIA[c.seccion] ? 'Redacción Auditavisión' : 'La Columna del Erario') + ' · ' + (c.fecha ? esc(c.fecha) + ' · ' : '') + 'Con documentos oficiales</p>' +
-        '<button type="button" class="col-leer" aria-expanded="false" aria-controls="col-cuerpo-' + esc(c.id) + '">Leer completa ➔</button>' +
+        '<button type="button" class="col-leer" aria-expanded="false" aria-controls="col-cuerpo-' + esc(c.id) + '">Leer completa →</button>' +
       '</div>' +
       '<div class="col-cuerpo" id="col-cuerpo-' + esc(c.id) + '" hidden>' +
         (c.cuerpo || []).map(function (p, k) { return '<p' + (k === 0 ? ' class="col-capitular"' : '') + '>' + esc(p) + '</p>'; }).join('') +
@@ -6659,10 +6659,10 @@
           '<p class="col-firma">Redacción Auditavisión · ' + (lead.fecha ? esc(lead.fecha) + ' · ' : '') + 'Con documentos oficiales</p>' + resumenCotejo(lead) +
         '</article>' : '') +
         '<div class="nt-mas"><h3 class="nt-col-tit">Más noticias</h3><ul class="nt-llamadas">' + nt.slice(1, 6).map(function (c) { return llamada(c, 'nt-llamada'); }).join('') + '</ul>' +
-          '<a class="nt-ver-todo" href="#al-momento">Todas las noticias (' + nt.length + ') ➔</a></div>' +
+          '<a class="nt-ver-todo" href="#al-momento">Todas las noticias (' + nt.length + ') →</a></div>' +
         '<aside class="nt-op" aria-label="La Columna del Erario"><h3 class="nt-col-tit">✒️ Opinión</h3><p class="nt-op-lema">La Columna del Erario</p><ul class="nt-llamadas">' +
           op.slice(0, 4).map(function (c) { return llamada(c, 'nt-llamada nt-llamada-op'); }).join('') + '</ul>' +
-          '<a class="nt-ver-todo" href="#columnas">Toda la Columna (' + op.length + ') ➔</a></aside>' +
+          '<a class="nt-ver-todo" href="#columnas">Toda la Columna (' + op.length + ') →</a></aside>' +
       '</div>';
   }
 
@@ -6680,7 +6680,7 @@
           '<small>Revisado al ' + esc(c.actualizado || c.fecha || 'sin fecha') + ' · ' + c.sigue.length + (c.sigue.length === 1 ? ' documento' : ' documentos') + ' por llegar</small></div>' +
           '<details class="nt-caso-det"><summary>Qué falta para cerrarlo</summary><ul class="nt-caso-falta">' + c.sigue.slice(0, 3).map(function (x) {
             return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.que) + ' ↗</a></li>';
-          }).join('') + (c.sigue.length > 3 ? '<li><a href="' + COL + '#col-' + esc(c.id) + '">y ' + (c.sigue.length - 3) + ' más en la nota ➔</a></li>' : '') + '</ul></details>' +
+          }).join('') + (c.sigue.length > 3 ? '<li><a href="' + COL + '#col-' + esc(c.id) + '">y ' + (c.sigue.length - 3) + ' más en la nota →</a></li>' : '') + '</ul></details>' +
           btnSeguir(c) + '</li>';
       }).join('') + '</ol>';
   }
@@ -6688,7 +6688,7 @@
   function abrir(art, abrirla, desplazar) {
     var btn = art.querySelector('.col-leer'), cuerpo = art.querySelector('.col-cuerpo');
     btn.setAttribute('aria-expanded', abrirla ? 'true' : 'false');
-    btn.textContent = abrirla ? 'Leyendo ▾' : 'Leer completa ➔';
+    btn.textContent = abrirla ? 'Leyendo ▾' : 'Leer completa →';
     cuerpo.hidden = !abrirla;
     var c = porId(art.id.slice(4));
     if (abrirla && c && novedad(c)) {

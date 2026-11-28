@@ -21,18 +21,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261128s">
-  <script src="assets/auditor/js/iconos.js?v=20261128s"></script>
-  <script src="assets/auditor/js/acceso.js?v=20261128s"></script>
-  <script src="assets/auditor/js/tokens.js?v=20261128s"></script>
-  <script src="assets/auditor/js/volver-auditor.js?v=20261128s" defer></script>
-  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261128s">
-  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261128s">
-  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261128s">
-  <link rel="stylesheet" href="assets/auditor/css/columnas.css?v=20261128s">
-  <link rel="stylesheet" href="assets/auditor/css/noticias.css?v=20261128s">
+  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261128t">
+  <script src="assets/auditor/js/iconos.js?v=20261128t"></script>
+  <script src="assets/auditor/js/acceso.js?v=20261128t"></script>
+  <script src="assets/auditor/js/tokens.js?v=20261128t"></script>
+  <script src="assets/auditor/js/volver-auditor.js?v=20261128t" defer></script>
+  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261128t">
+  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261128t">
+  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261128t">
+  <link rel="stylesheet" href="assets/auditor/css/columnas.css?v=20261128t">
+  <link rel="stylesheet" href="assets/auditor/css/noticias.css?v=20261128t">
 </head>
-<body data-pagina="apartado">
+<body data-pagina="apartado" class="nt-papel nt-papel-int">
   <!--carcasa-->
   <aside class="avb-lado" id="avbLado" data-pestana="Noticiero" aria-label="Navegación de Auditavisión">
       <div class="avb-lado-cab">
@@ -173,13 +173,13 @@
   </aside>
 
   <main class="apartado" id="contenido">
-    <header class="apartado-cab">
+    <header class="apartado-cab nt-portal-cab">
       <div class="apartado-ancho">
         <nav class="apartado-migas" aria-label="Estás en"><a href="index.html">Inicio</a> <span aria-hidden="true">›</span> <a href="noticias-auditavision.html">Auditavisión Noticias</a> <span aria-hidden="true">›</span> <span>El IMSS acota la Modalidad 40: lo que dice el Diario Oficial y lo que falta probar</span></nav>
-        <span class="apartado-lema">⏱️ Al momento · 28-10-2026 · Redacción Auditavisión</span>
+        <span class="apartado-lema">Al momento · 28-10-2026 · Redacción Auditavisión</span>
         <h1 class="apartado-titulo">El IMSS acota la Modalidad 40: lo que dice el Diario Oficial y lo que falta probar</h1>
         <p class="apartado-entrada">Desde el 22 de octubre, quien entre a la Modalidad 40 cotiza con su último salario o, cuando mucho, con una UMA más. El esquema de gestores y empresas fantasma que describió el director del IMSS todavía no tiene un documento público.</p>
-        
+        <p class="nt-cab-fecha"><time id="ntHoy"></time></p><p class="nt-cab-edic">México · Edición verificada</p><nav class="nt-cab-nav" aria-label="Secciones del diario"><a href="noticias-relevantes.html">Portada</a><a href="noticias-relevantes.html#auditorias">Auditorías en imágenes</a><a href="noticias-auditavision.html" aria-current="page">El periódico</a><a href="noticias-verifica.html">Verifica</a><a href="noticias-seguimiento.html">Seguimiento</a><a href="garantias.html">Garantías</a></nav><script>(function () { var t = document.getElementById('ntHoy'); if (t) t.textContent = new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); })();</script>
       </div>
     </header>
 
@@ -220,6 +220,23 @@
 <p class="nt-acciones"><a class="nt-btn" href="noticias-auditavision.html#col-imss-modalidad-40-gestores">🧮 La nota completa, con la cuenta, nuestros datos y el glosario</a> <a class="nt-btn nt-btn-sec" href="herramienta-inspector-pregunta.html?modo=periodista&amp;q=El%20IMSS%20acota%20la%20Modalidad%2040%3A%20lo%20que%20dice%20el%20Diario%20Oficial%20y%20lo%20que%20falta%20probar&amp;listo=1">💬 Pregúntale al Auditor</a></p>
 <p class="col-replica-pie">¿Esta nota te alude con un dato inexacto o falso? <a href="herramienta-inspector-pregunta.html?q=Ejerce%20tu%20derecho%20de%20r%C3%A9plica&amp;modo=periodista&amp;abre=derecho-de-replica.html">Ejerce tu derecho de réplica</a>: se publica gratis, íntegra y sin comentarios.</p>
 </article>
+<aside class="nt-puente nt-colofon" aria-label="El modo Periodista y los servicios">
+  <div class="nt-pu-modo">
+    <h2 class="nt-pu-tit"><span aria-hidden="true">📰</span> Pregúntaselo al Auditor en modo Periodista</h2>
+    <p>Te cuenta <b>lo que casi nadie te cuenta, con documento</b>: lo que la ASF dejó por aclarar, lo que una dependencia no ha publicado y quién lo debe, y qué consta de lo que circula. Nunca un rumor ni una filtración.</p>
+    <p class="nt-pu-chips"><a class="nt-chip" href="herramienta-inspector-pregunta.html?modo=periodista&amp;q=Noticias%20de%20hoy">Noticias de hoy</a> <a class="nt-chip" href="herramienta-inspector-pregunta.html?modo=periodista&amp;q=%C2%BFQu%C3%A9%20pas%C3%B3%20con%20Dos%20Bocas%3F">¿Qué pasó con Dos Bocas?</a> <a class="nt-chip" href="herramienta-inspector-pregunta.html?modo=periodista&amp;q=Tren%20Maya">Tren Maya</a></p>
+    <p class="nt-acciones"><a class="nt-btn" href="herramienta-inspector-pregunta.html?modo=periodista">📰 Abrir el modo Periodista</a></p>
+  </div>
+  <div class="nt-pu-servs">
+    <h2 class="nt-pu-tit"><span aria-hidden="true">🧰</span> ¿Tu redacción necesita esto en campaña?</h2>
+    <p>El verificador y la memoria de promesas, con acompañamiento, para tu equipo.</p>
+    <ul class="nt-pu-lista">
+      <li><a class="nt-pu-serv" href="herramienta-inspector-pregunta.html?q=Licencia%20de%20temporada%20para%20redacciones&amp;modo=inspector&amp;abre=servicios-catalogo.html%23sv-temporada"><span aria-hidden="true">📰</span><span><b>Licencia de temporada para redacciones</b><small>El verificador de notas y la memoria de promesas para tu redacción durante la campaña: cada promesa de gasto, con su fecha, seguida hasta el Presupuesto, la Cuenta Pública y la ASF.</small><em>Precio por temporada</em></span></a></li>
+    </ul>
+    <p class="nt-acciones"><a class="nt-btn nt-btn-sec" href="herramienta-inspector-pregunta.html?q=%F0%9F%91%A4%20Servicios%20para%20periodismo&amp;modo=inspector&amp;abre=servicios-tu-perfil.html">👤 Servicios para periodismo</a> <a class="nt-btn nt-btn-sec" href="herramienta-inspector-pregunta.html?q=%F0%9F%93%9D%20Solicita%20una%20cotizaci%C3%B3n&amp;modo=inspector&amp;abre=servicios-cotiza.html">📝 Solicita una cotización</a></p>
+    <p class="nt-pie">Leer, verificar y seguir un caso aquí es gratis. Lo de pago es el trabajo a la medida, y nunca cambia lo que publicamos.</p>
+  </div>
+</aside>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "El IMSS acota la Modalidad 40: lo que dice el Diario Oficial y lo que falta probar", "description": "Desde el 22 de octubre, quien entre a la Modalidad 40 cotiza con su último salario o, cuando mucho, con una UMA más. El esquema de gestores y empresas fantasma que describió el director del IMSS todavía no tiene un documento público.", "datePublished": "2026-10-28", "dateModified": "2026-10-28", "inLanguage": "es-MX", "mainEntityOfPage": "https://auditavision.com.mx/noticias-al-momento-imss-modalidad-40-gestores.html", "url": "https://auditavision.com.mx/noticias-al-momento-imss-modalidad-40-gestores.html", "author": {"@type": "Organization", "name": "Redacción Auditavisión", "url": "https://auditavision.com.mx/"}, "publisher": {"@type": "Organization", "name": "Auditavisión", "url": "https://auditavision.com.mx/"}, "isBasedOn": ["https://www.jornada.com.mx/2026/10/28/politica/012n2pol"], "citation": ["https://sidof.segob.gob.mx/notas/5801708", "https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf", "https://www.diputados.gob.mx/LeyesBiblio/pdf/PEF_2026.pdf", "https://www.inegi.org.mx/temas/uma/", "https://www.imss.gob.mx/sites/all/statics/pdf/estadisticas/memoria/2025/13-RecursosHumanosMaterialesFinancieros.xlsx", "https://www.jornada.com.mx/2026/10/28/politica/012n2pol"]}</script>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "ClaimReview", "url": "https://auditavision.com.mx/noticias-al-momento-imss-modalidad-40-gestores.html#cotejo-1", "claimReviewed": "La Modalidad 40 del IMSS se acotó", "datePublished": "2026-10-28", "inLanguage": "es-MX", "author": {"@type": "Organization", "name": "Auditavisión", "url": "https://auditavision.com.mx/"}, "itemReviewed": {"@type": "Claim", "author": {"@type": "Organization", "name": "Zoé Robledo, director general del IMSS, citado por La Jornada"}, "appearance": {"@type": "CreativeWork", "url": "https://www.jornada.com.mx/2026/10/28/politica/012n2pol", "headline": "Cambios a la modalidad 40, para frenar «abusos y fraudes»: Robledo"}}, "reviewRating": {"@type": "Rating", "alternateName": "Consta", "ratingExplanation": "El punto cuarto del acuerdo limita a los nuevos inscritos a su último salario registrado o hasta ese salario más una UMA, sin pagos hacia atrás. Es una medida temporal: dura hasta que el IMSS tenga su análisis financiero. Quien ya estaba inscrito conserva sus condiciones."}}, {"@context": "https://schema.org", "@type": "ClaimReview", "url": "https://auditavision.com.mx/noticias-al-momento-imss-modalidad-40-gestores.html#cotejo-2", "claimReviewed": "Se acotó tras detectarse un esquema fraudulento de gestores que financiaban a los asegurados para pagar sus cotizaciones", "datePublished": "2026-10-28", "inLanguage": "es-MX", "author": {"@type": "Organization", "name": "Auditavisión", "url": "https://auditavision.com.mx/"}, "itemReviewed": {"@type": "Claim", "author": {"@type": "Organization", "name": "Zoé Robledo, director general del IMSS, citado por La Jornada"}, "appearance": {"@type": "CreativeWork", "url": "https://www.jornada.com.mx/2026/10/28/politica/012n2pol", "headline": "Cambios a la modalidad 40, para frenar «abusos y fraudes»: Robledo"}}, "reviewRating": {"@type": "Rating", "alternateName": "Pendiente", "ratingExplanation": "El acuerdo solo dice que el Consejo tomó conocimiento de los informes de las direcciones de Incorporación y Recaudación, de Prestaciones Económicas y Sociales y Jurídica; no los publica ni menciona a gestores. La ley pide que el asegurado pague sus cuotas por mes adelantado (art. 218), pero no dice de dónde debe salir el dinero: si un préstamo así fue fraude, lo tiene que probar una investigación."}}, {"@context": "https://schema.org", "@type": "ClaimReview", "url": "https://auditavision.com.mx/noticias-al-momento-imss-modalidad-40-gestores.html#cotejo-3", "claimReviewed": "En realidad se trataba de créditos que terminaba pagando el Estado mexicano", "datePublished": "2026-10-28", "inLanguage": "es-MX", "author": {"@type": "Organization", "name": "Auditavisión", "url": "https://auditavision.com.mx/"}, "itemReviewed": {"@type": "Claim", "author": {"@type": "Organization", "name": "Zoé Robledo, director general del IMSS, citado por La Jornada"}, "appearance": {"@type": "CreativeWork", "url": "https://www.jornada.com.mx/2026/10/28/politica/012n2pol", "headline": "Cambios a la modalidad 40, para frenar «abusos y fraudes»: Robledo"}}, "reviewRating": {"@type": "Rating", "alternateName": "Consta, con matices", "ratingExplanation": "Consta que el Gobierno Federal paga las pensiones de quienes eligen el régimen de 1973: por eso una pensión más alta la paga el erario. Que esas cotizaciones se pagaran con préstamos de gestores no tiene, por ahora, documento público."}}, {"@context": "https://schema.org", "@type": "ClaimReview", "url": "https://auditavision.com.mx/noticias-al-momento-imss-modalidad-40-gestores.html#cotejo-4", "claimReviewed": "Pensiones que llegaban a incrementarse hasta mil por ciento", "datePublished": "2026-10-28", "inLanguage": "es-MX", "author": {"@type": "Organization", "name": "Auditavisión", "url": "https://auditavision.com.mx/"}, "itemReviewed": {"@type": "Claim", "author": {"@type": "Organization", "name": "Zoé Robledo, director general del IMSS, citado por La Jornada"}, "appearance": {"@type": "CreativeWork", "url": "https://www.jornada.com.mx/2026/10/28/politica/012n2pol", "headline": "Cambios a la modalidad 40, para frenar «abusos y fraudes»: Robledo"}}, "reviewRating": {"@type": "Rating", "alternateName": "Pendiente", "ratingExplanation": "Ningún documento público trae los casos ni cómo se calculó ese porcentaje. Sin los casos no se puede comprobar ni descartar. El acuerdo ordena que la Dirección de Finanzas analice el efecto de la Modalidad 40 en la situación financiera del IMSS a más tardar seis meses después de emitido: ahí debería estar."}}, {"@context": "https://schema.org", "@type": "ClaimReview", "url": "https://auditavision.com.mx/noticias-al-momento-imss-modalidad-40-gestores.html#cotejo-5", "claimReviewed": "Se les inscribía a empresas fantasma para seguir cotizando y cubrir las semanas requeridas", "datePublished": "2026-10-28", "inLanguage": "es-MX", "author": {"@type": "Organization", "name": "Auditavisión", "url": "https://auditavision.com.mx/"}, "itemReviewed": {"@type": "Claim", "author": {"@type": "Organization", "name": "Zoé Robledo, director general del IMSS, citado por La Jornada"}, "appearance": {"@type": "CreativeWork", "url": "https://www.jornada.com.mx/2026/10/28/politica/012n2pol", "headline": "Cambios a la modalidad 40, para frenar «abusos y fraudes»: Robledo"}}, "reviewRating": {"@type": "Rating", "alternateName": "Pendiente", "ratingExplanation": "El IMSS no ha dicho qué empresas ni cuántos casos. Una empresa que factura operaciones simuladas aparece en la lista 69-B del SAT, que puedes consultar en nuestra Lista negra del SAT; dar de alta trabajadores que no existen se ve en los registros del propio IMSS, que no son públicos."}}]</script>
         </div>
@@ -233,11 +250,11 @@
       <a class="apartado-volver apartado-indice" href="indice.html">🗂️ Índice general</a>
       <a class="apartado-volver" href="aviso-de-privacidad.html">🔒 Aviso de privacidad</a>
       <a class="apartado-volver" href="derecho-de-replica.html">✉️ Derecho de réplica</a>
-      <span class="apartado-pie-txt">Auditavisión · Toda cifra lleva su fuente oficial. Versión publicada: <b>20261128s</b></span>
+      <span class="apartado-pie-txt">Auditavisión · Toda cifra lleva su fuente oficial. Versión publicada: <b>20261128t</b></span>
     </div>
   </footer>
 
-  <script src="assets/auditor/js/apartados.js?v=20261128s"></script>
-  <script src="assets/auditor/js/comunidad.js?v=20261128s"></script>
+  <script src="assets/auditor/js/apartados.js?v=20261128t"></script>
+  <script src="assets/auditor/js/comunidad.js?v=20261128t"></script>
 </body>
 </html>

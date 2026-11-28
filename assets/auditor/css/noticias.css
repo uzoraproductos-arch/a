@@ -281,7 +281,7 @@
 .nt-portal-cab .apartado-titulo { font-size: 44px; }
 .nt-portal-cab .apartado-entrada { text-align: center; }
 .nt-diario .nt-fecha { margin: 10px 0 0; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #4f5d75; }
-.nt-portada { display: grid; grid-template-columns: 1.4fr 1px 0.9fr; gap: 28px; margin: 18px 0 28px; align-items: start; }
+.nt-portal .nt-portada { display: grid; grid-template-columns: 1.4fr 1px 0.9fr; gap: 28px; margin: 18px 0 28px; align-items: start; }
 .nt-filete { align-self: stretch; background: #c9d3e4; }
 .nt-destacada img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
 .nt-dest-cred { display: block; margin-top: 4px; font-size: 13px; color: #6a778e; }
@@ -305,7 +305,7 @@
 [data-theme="dark"] .nt-dest-res, [data-theme="dark"] .nt-galeria-txt, [data-theme="dark"] .nt-diario .nt-fecha { color: #c3cee0; }
 [data-theme="dark"] .nt-filete { background: #2a3b57; }
 @media (max-width: 900px) {
-  .nt-portada { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .nt-portal .nt-portada { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .nt-filete { height: 1px; }
   .nt-galeria ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -369,7 +369,7 @@ body.nt-papel .nt-galeria a:focus-visible, body.nt-papel .nt-ix-ult a:focus-visi
 
 /* La primera plana */
 body.nt-papel .nt-indice, body.nt-papel .nt-puente { font-family: 'Source Serif 4', Georgia, serif; }
-body.nt-papel .nt-portada { grid-template-columns: minmax(0, 1.5fr) 1px minmax(0, 0.9fr); gap: 28px; margin: 0 0 30px; }
+body.nt-papel .nt-portal .nt-portada { grid-template-columns: minmax(0, 1.5fr) 1px minmax(0, 0.9fr); gap: 28px; margin: 0 0 30px; }
 body.nt-papel .nt-filete { background: var(--ntp-filete); }
 body.nt-papel .nt-destacada img, body.nt-papel .nt-galeria img { border-radius: 0; border: 1px solid var(--ntp-filete); box-sizing: border-box; }
 body.nt-papel .nt-dest-cred { font: 500 14px 'JetBrains Mono', monospace; color: var(--ntp-gris); }
@@ -378,8 +378,7 @@ body.nt-papel .nt-kicker, body.nt-papel .nt-galeria small {
 }
 body.nt-papel .nt-destacada h2 { font-weight: 900; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; }
 body.nt-papel .nt-destacada h2 a { color: var(--ntp-tinta); }
-body.nt-papel .nt-dest-res { color: var(--ntp-tinta); font-size: 17px; line-height: 1.6; }
-@media (min-width: 1101px) { body.nt-papel .nt-dest-res { column-count: 2; column-gap: 26px; column-rule: 1px solid var(--ntp-filete); } }
+body.nt-papel .nt-dest-res { color: var(--ntp-tinta); font-size: 19px; line-height: 1.55; max-width: 62ch; }
 body.nt-papel .nt-btn, body.nt-papel .nt-puente .nt-btn, body.nt-papel .nt-ix .nt-btn {
   min-height: 44px; padding: 0 18px; border-radius: 0; border: 1px solid var(--ntp-tinta); background: var(--ntp-tinta); color: var(--ntp-papel);
   font: 700 15px 'Inter', system-ui, sans-serif; text-decoration: none;
@@ -462,7 +461,7 @@ body.nt-papel .nt-colofon .nt-pu-serv em { padding: 0; border-radius: 0; backgro
   body.nt-papel .nt-cab-nav { grid-column: 1; grid-row: auto; flex-wrap: nowrap; overflow-x: auto; border-bottom: 1px solid var(--ntp-filete); white-space: nowrap; }
   body.nt-papel .nt-portal-cab .apartado-auditor { grid-column: 1; grid-row: auto; border-top: 0; justify-content: center; min-height: 56px; }
   body.nt-papel .nt-portal-cab .apartado-auditor > span:last-child { min-height: 44px; }
-  body.nt-papel .nt-portada { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  body.nt-papel .nt-portal .nt-portada { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   body.nt-papel .nt-colofon { grid-template-columns: minmax(0, 1fr); }
   body.nt-papel .nt-colofon .nt-pu-servs { border-left: 0; border-top: 1px solid var(--ntp-filete); }
   body.nt-papel .nt-colofon .nt-pu-modo, body.nt-papel .nt-colofon .nt-pu-servs { padding: 20px 16px; }
@@ -492,3 +491,84 @@ body.nt-papel .nt-colofon .nt-pu-serv em { padding: 0; border-radius: 0; backgro
 .nt-ix-ult .nt-vivo-acc a.nt-btn, body.nt-papel .nt-ix-ult .nt-vivo-acc a.nt-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--ntp-tinta, #0f2a55); background: var(--ntp-tinta, #0f2a55); color: #fff; font-weight: 700; font-size: 16px; text-decoration: none; }
 .nt-ix-ult .nt-vivo-acc a.nt-btn.nt-btn-sec, body.nt-papel .nt-ix-ult .nt-vivo-acc a.nt-btn.nt-btn-sec { background: none; color: var(--ntp-tinta, #0f2a55); }
 @media (max-width: 640px) { .nt-vivo-acc a.nt-btn { flex: 1 1 100%; justify-content: center; } }
+
+/* Ronda 53 (28-11-2026, encargo del autor): el rotador de «Lo último, verificado». Las láminas se apilan en la misma
+   celda, así que la caja mide lo que la más alta y la lista de abajo no brinca al cambiar. Sin JavaScript se ve la
+   primera; con «menos movimiento» no hay transición (y el guion no rota solo). */
+.nt-rot { margin: 0 0 10px; }
+.nt-rot-pista { list-style: none; margin: 0; padding: 0; display: grid; }
+.nt-rot-lam { grid-area: 1 / 1; min-width: 0; }
+.nt-rot:not(.nt-rot-js) .nt-rot-lam:not(.nt-rot-act) { display: none; }
+.nt-rot-js .nt-rot-lam { opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s linear 0.45s; }
+.nt-rot-js .nt-rot-lam.nt-rot-act { opacity: 1; visibility: visible; transition: opacity 0.45s ease; }
+.nt-rot-lam a { display: block; padding: 14px 0 12px; color: var(--ntp-tinta, #121212); text-decoration: none; }
+.nt-rot-lam a:hover b { text-decoration: underline; }
+.nt-rot-lam a:focus-visible, .nt-rot-b:focus-visible { outline: 2px solid var(--ntp-rojo, #9e1f18); outline-offset: 2px; }
+.nt-rot-k { display: block; font: 700 14px/1.4 'JetBrains Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ntp-rojo, #9e1f18); }
+.nt-rot-lam b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; margin: 6px 0 8px; font: 900 25px/1.18 'Playfair Display', Georgia, serif; text-wrap: balance; }
+.nt-rot-tx { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; font: 400 17px/1.5 'Source Serif 4', Georgia, serif; }
+.nt-rot-lam small { display: block; margin-top: 8px; font: 400 16px/1.4 'Source Serif 4', Georgia, serif; color: var(--ntp-gris, #57534e); }
+.nt-rot-ctl { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 0; border-top: 1px solid var(--ntp-filete, #d6cfc2); border-bottom: 2px solid var(--ntp-tinta, #121212); }
+.nt-rot-ctl[hidden] { display: none; }
+.nt-rot-b { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--ntp-tinta, #121212); border-radius: 0; background: none; color: var(--ntp-tinta, #121212); cursor: pointer; }
+.nt-rot-b:hover { background: var(--ntp-tinta, #121212); color: var(--ntp-papel, #fcfaf5); }
+.nt-rot-sigue, .nt-rot-pausado .nt-rot-pausa { display: none; }
+.nt-rot-pausado .nt-rot-sigue { display: block; }
+.nt-rot-n { margin-left: auto; font: 500 14px/1 'JetBrains Mono', monospace; letter-spacing: 0.06em; color: var(--ntp-gris, #57534e); }
+@media (prefers-reduced-motion: reduce) { .nt-rot-js .nt-rot-lam, .nt-rot-js .nt-rot-lam.nt-rot-act { transition: none; } }
+@media (max-width: 640px) { .nt-rot-lam b { font-size: 22px; } }
+
+/* Ronda 53: las páginas interiores del Noticiero (el periódico, Verifica, Seguimiento y cada nota «Al momento») van sobre
+   el mismo papel y con el mismo cabezal de la portada. Todo bajo body.nt-papel-int; solo viste lo que ya había. */
+body.nt-papel .nt-portal-cab .apartado-ancho:not(:has(.apartado-auditor)) .nt-cab-nav { grid-column: 1 / -1; }
+body.nt-papel-int .nt-portal-cab .apartado-titulo { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.1; max-width: 26ch; justify-self: center; text-wrap: balance; }
+body.nt-papel-int .nt-portal-cab .apartado-entrada { max-width: 70ch; font-size: 18px; }
+body.nt-papel-int .nt-portal-cab .apartado-migas > span:last-child { display: inline-block; max-width: 24ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+body.nt-papel-int .nt-diario {
+  --nt-papel: var(--ntp-papel); --nt-filete: var(--ntp-filete); --nt-rojo: var(--ntp-rojo); --nt-op: var(--ntp-crema); --nt-gris: var(--ntp-gris); --nt-azul: var(--ntp-tinta);
+}
+/* Filetes en vez de cajas: esquinas rectas en todo lo del diario. */
+body.nt-papel-int .nt-diario, body.nt-papel-int .nt-diario *, body.nt-papel-int .nt-nota-propia * { border-radius: 0; }
+body.nt-papel-int .nt-barra, body.nt-papel-int .nt-sin-cabezal .nt-barra { background: none; border: 0; border-bottom: 1px solid var(--ntp-tinta); }
+body.nt-papel-int .nt-barra a:hover, body.nt-papel-int .nt-barra a[data-nt-tab][aria-current="true"] { background: var(--ntp-crema); }
+body.nt-papel-int .nt-barra-otra { color: var(--ntp-gris) !important; }
+body.nt-papel-int .nt-portada-raiz { background: none; border: 0; padding: 18px 0 22px; }
+body.nt-papel-int .nt-sec-cab { border-top: 3px double var(--ntp-tinta); }
+body.nt-papel-int .nt-tit { font-weight: 900; }
+body.nt-papel-int .nt-diario .nt-btn { border: 1px solid var(--ntp-tinta); background: var(--ntp-tinta); color: var(--ntp-papel); }
+body.nt-papel-int .nt-diario .nt-btn:hover { background: transparent; color: var(--ntp-tinta); }
+body.nt-papel-int .nt-diario .nt-btn-sec { background: transparent; color: var(--ntp-tinta); }
+body.nt-papel-int .nt-diario .nt-btn-sec:hover { background: var(--ntp-tinta); color: var(--ntp-papel); }
+body.nt-papel-int .nt-diario a:focus-visible, body.nt-papel-int .nt-nota-propia a:focus-visible { outline: 2px solid var(--ntp-rojo); outline-offset: 2px; }
+body.nt-papel-int .nt-puente { margin-top: 34px; }
+
+/* La nota «Al momento», como artículo de diario: una columna de lectura en serif. */
+body.nt-papel-int .nt-nota-propia { max-width: 74ch; margin: 0 auto 34px; font: 400 18px/1.65 'Source Serif 4', Georgia, serif; color: var(--ntp-tinta); }
+body.nt-papel-int .nt-nota-propia p { margin: 0 0 14px; }
+body.nt-papel-int .nt-nota-propia a { color: var(--ntp-tinta); text-decoration-color: var(--ntp-rojo); text-underline-offset: 2px; overflow-wrap: anywhere; }
+body.nt-papel-int .nt-nota-propia a:hover { color: var(--ntp-rojo); }
+body.nt-papel-int .nt-nota-propia .nt-sub { margin: 30px 0 12px; padding-top: 10px; border-top: 2px solid var(--ntp-tinta); font-size: 24px; font-weight: 900; }
+body.nt-papel-int .nt-nota-propia .col-nota, body.nt-papel-int .nt-nota-propia small, body.nt-papel-int .nt-nota-propia .col-replica-pie { font-size: 16px; line-height: 1.5; color: var(--ntp-gris); }
+body.nt-papel-int .nt-nota-propia .col-nota { padding: 10px 0; border-top: 1px solid var(--ntp-filete); border-bottom: 1px solid var(--ntp-filete); }
+body.nt-papel-int .nt-nota-propia ol, body.nt-papel-int .nt-nota-propia ul { margin: 0 0 14px; padding-left: 24px; }
+body.nt-papel-int .nt-nota-propia li { margin: 0 0 10px; }
+body.nt-papel-int .nt-cotejo { list-style: none; padding: 0 !important; counter-reset: cotejo; }
+body.nt-papel-int .nt-cotejo li { counter-increment: cotejo; margin: 0; padding: 14px 0; border-bottom: 1px solid var(--ntp-filete); }
+body.nt-papel-int .nt-cotejo li::before { content: "Afirmaci\00f3n " counter(cotejo); display: block; margin-bottom: 4px; font: 700 14px/1.4 'JetBrains Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ntp-rojo); }
+body.nt-papel-int .nt-cotejo .col-dice { font: italic 700 20px/1.4 'Playfair Display', Georgia, serif; margin-bottom: 8px; }
+body.nt-papel-int .nt-cotejo small { display: block; }
+body.nt-papel-int .nt-nota-propia .col-act { font-size: 16px; color: var(--ntp-gris); }
+body.nt-papel-int .nt-nota-propia .nt-acciones { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+body.nt-papel-int .nt-nota-propia .nt-btn { font: 700 16px/1.3 'Inter', system-ui, sans-serif; text-decoration: none; color: var(--ntp-papel); }
+body.nt-papel-int .nt-nota-propia .nt-btn:hover, body.nt-papel-int .nt-nota-propia .nt-btn-sec { color: var(--ntp-tinta); }
+body.nt-papel-int .nt-nota-propia .nt-btn-sec:hover { color: var(--ntp-papel); }
+@media (max-width: 980px) {
+  body.nt-papel-int .nt-portal-cab .apartado-migas > span:last-child { max-width: 16ch; line-height: 44px; }
+  body.nt-papel-int .nt-barra { overflow-x: auto; flex-wrap: nowrap; white-space: nowrap; }
+}
+@media (max-width: 640px) {
+  body.nt-papel-int .nt-nota-propia { font-size: 17px; }
+  body.nt-papel-int .nt-cotejo .col-dice { font-size: 18px; }
+}
+body.nt-papel-int main .est-chip.est-pendiente { color: var(--ntp-gris); }
+body.nt-papel-int .nt-cotejo li > p > span:first-child { font-weight: 700; margin-right: 6px; }

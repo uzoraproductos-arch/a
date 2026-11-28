@@ -1551,6 +1551,8 @@ def noticias(base, ref):
     for arch, ico, nom, lema, entrada, _s in nt.PARTES:
         verifica = arch == nt.VERIFICA
         paginas.append({
+            # Ronda 53: las páginas interiores del Noticiero van sobre el mismo papel y con el mismo cabezal de la portada.
+            'body_clase': nt.PAPEL['body_clase'], 'cab_extra': nt.PAPEL['cab_extra'], 'sin_icono_lema': True, 'cab_bloque': nt.cabezal(arch),
             'archivo': arch, 'menu': nom, 'menu_archivo': NOTICIAS_ARCHIVO,
             'padre': (NOTICIAS_ARCHIVO, 'Noticiero'),
             'icono': ico, 'titulo': nom, 'lema': lema, 'entrada': entrada,

@@ -21,18 +21,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261128s">
-  <script src="assets/auditor/js/iconos.js?v=20261128s"></script>
-  <script src="assets/auditor/js/acceso.js?v=20261128s"></script>
-  <script src="assets/auditor/js/tokens.js?v=20261128s"></script>
-  <script src="assets/auditor/js/volver-auditor.js?v=20261128s" defer></script>
-  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261128s">
-  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261128s">
-  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261128s">
-  <link rel="stylesheet" href="assets/auditor/css/columnas.css?v=20261128s">
-  <link rel="stylesheet" href="assets/auditor/css/noticias.css?v=20261128s">
+  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261128t">
+  <script src="assets/auditor/js/iconos.js?v=20261128t"></script>
+  <script src="assets/auditor/js/acceso.js?v=20261128t"></script>
+  <script src="assets/auditor/js/tokens.js?v=20261128t"></script>
+  <script src="assets/auditor/js/volver-auditor.js?v=20261128t" defer></script>
+  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261128t">
+  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261128t">
+  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261128t">
+  <link rel="stylesheet" href="assets/auditor/css/columnas.css?v=20261128t">
+  <link rel="stylesheet" href="assets/auditor/css/noticias.css?v=20261128t">
 </head>
-<body data-pagina="apartado">
+<body data-pagina="apartado" class="nt-papel nt-papel-int">
   <!--carcasa-->
   <aside class="avb-lado" id="avbLado" data-pestana="Noticiero" aria-label="Navegación de Auditavisión">
       <div class="avb-lado-cab">
@@ -173,13 +173,13 @@
   </aside>
 
   <main class="apartado" id="contenido">
-    <header class="apartado-cab">
+    <header class="apartado-cab nt-portal-cab">
       <div class="apartado-ancho">
         <nav class="apartado-migas" aria-label="Estás en"><a href="index.html">Inicio</a> <span aria-hidden="true">›</span> <a href="noticias-relevantes.html">Noticiero</a> <span aria-hidden="true">›</span> <span>Auditavisión Noticias</span></nav>
-        <span class="apartado-lema">🗞️ La columna periodística: la noticia, verificada, y la opinión, con documentos</span>
+        <span class="apartado-lema">La columna periodística: la noticia, verificada, y la opinión, con documentos</span>
         <h1 class="apartado-titulo">Auditavisión Noticias</h1>
         <p class="apartado-entrada">El periódico de la plataforma: la noticia, cotejada afirmación por afirmación, y la opinión, parada en documentos. Elige una sección en la barra.</p>
-        <a class="apartado-auditor" href="herramienta-inspector-pregunta.html?modo=periodista&amp;q=Auditavisi%C3%B3n%20Noticias&amp;listo=1" data-modo="periodista"><span aria-hidden="true">📰</span><span>Pregúntale al Auditor · <b>Modo Periodista</b></span></a>
+        <a class="apartado-auditor" href="herramienta-inspector-pregunta.html?modo=periodista&amp;q=Auditavisi%C3%B3n%20Noticias&amp;listo=1" data-modo="periodista"><span aria-hidden="true">📰</span><span>Pregúntale al Auditor · <b>Modo Periodista</b></span></a><p class="nt-cab-fecha"><time id="ntHoy"></time></p><p class="nt-cab-edic">México · Edición verificada</p><nav class="nt-cab-nav" aria-label="Secciones del diario"><a href="noticias-relevantes.html">Portada</a><a href="noticias-relevantes.html#auditorias">Auditorías en imágenes</a><a href="noticias-auditavision.html" aria-current="page">El periódico</a><a href="noticias-verifica.html">Verifica</a><a href="noticias-seguimiento.html">Seguimiento</a><a href="garantias.html">Garantías</a></nav><script>(function () { var t = document.getElementById('ntHoy'); if (t) t.textContent = new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); })();</script>
       </div>
     </header>
 
@@ -189,20 +189,15 @@
       <section class="apartado-seccion" id="diario" aria-labelledby="diario-tit">
         <h2 class="sr-only" id="diario-tit">Auditavisión Noticias</h2>
         <div class="apartado-bloque">
-        <div class="nt-diario">
-<header class="nt-cabezal">
-  <p class="nt-cabezal-linea"><span id="noticiasHoy">Las finanzas públicas de México</span><span>Cada cifra, con su documento</span></p>
-  <p class="nt-nombre">Auditavisión <span>Noticias</span></p>
-  <p class="nt-lema">La noticia, verificada. La opinión, con documentos. Y el caso, en seguimiento.</p>
-</header>
+        <div class="nt-diario nt-sin-cabezal">
 <nav class="nt-barra" aria-label="Secciones de esta página y las otras dos de Noticias">
     <a href="#portada" data-nt-tab="portada"><span aria-hidden="true">🗞️</span> Portada</a>
     <a href="#al-momento" data-nt-tab="al-momento"><span aria-hidden="true">📰</span> Noticias</a>
     <a href="#columnas" data-nt-tab="columnas"><span aria-hidden="true">✒️</span> Opinión</a>
     <a href="#replica" data-nt-tab="replica"><span aria-hidden="true">✉️</span> Réplica y postura</a>
-    <a class="nt-barra-otra" href="noticias-verifica.html"><span aria-hidden="true">⚖️</span> Verifica una noticia ➔</a>
-    <a class="nt-barra-otra" href="noticias-seguimiento.html"><span aria-hidden="true">🔔</span> Seguimiento ➔</a>
-    <a class="nt-barra-otra" href="periodismo-en-riesgo.html"><span aria-hidden="true">🛡️</span> Periodismo en riesgo ➔</a>
+    <a class="nt-barra-otra" href="noticias-verifica.html"><span aria-hidden="true">⚖️</span> Verifica una noticia →</a>
+    <a class="nt-barra-otra" href="noticias-seguimiento.html"><span aria-hidden="true">🔔</span> Seguimiento →</a>
+    <a class="nt-barra-otra" href="periodismo-en-riesgo.html"><span aria-hidden="true">🛡️</span> Periodismo en riesgo →</a>
 </nav>
 <section class="nt-sec nt-sec-portada" id="portada" aria-labelledby="portada-tit">
   <header class="nt-sec-cab"><h2 class="nt-tit" id="portada-tit"><span aria-hidden="true">🗞️</span> Portada</h2>
@@ -229,7 +224,7 @@
 <h3 class="nt-sub">Las que hemos recibido</h3>
 <div class="col-replicas" id="columnasReplicas"><noscript><p>La lista de réplicas necesita JavaScript.</p></noscript></div>
 </section>
-<aside class="nt-puente" aria-label="El modo Periodista y los servicios">
+<aside class="nt-puente nt-colofon" aria-label="El modo Periodista y los servicios">
   <div class="nt-pu-modo">
     <h2 class="nt-pu-tit"><span aria-hidden="true">📰</span> Pregúntaselo al Auditor en modo Periodista</h2>
     <p>Te cuenta <b>lo que casi nadie te cuenta, con documento</b>: lo que la ASF dejó por aclarar, lo que una dependencia no ha publicado y quién lo debe, y qué consta de lo que circula. Nunca un rumor ni una filtración.</p>
@@ -259,13 +254,13 @@
       <a class="apartado-volver apartado-indice" href="indice.html">🗂️ Índice general</a>
       <a class="apartado-volver" href="aviso-de-privacidad.html">🔒 Aviso de privacidad</a>
       <a class="apartado-volver" href="derecho-de-replica.html">✉️ Derecho de réplica</a>
-      <span class="apartado-pie-txt">Auditavisión · Toda cifra lleva su fuente oficial. Versión publicada: <b>20261128s</b></span>
+      <span class="apartado-pie-txt">Auditavisión · Toda cifra lleva su fuente oficial. Versión publicada: <b>20261128t</b></span>
     </div>
   </footer>
 
-  <script src="assets/auditor/js/apartados.js?v=20261128s"></script>
-  <script src="assets/auditor/js/comunidad.js?v=20261128s"></script>
-  <script src="assets/auditor/js/columnas.js?v=20261128s"></script>
-  <script src="assets/auditor/js/noticias.js?v=20261128s"></script>
+  <script src="assets/auditor/js/apartados.js?v=20261128t"></script>
+  <script src="assets/auditor/js/comunidad.js?v=20261128t"></script>
+  <script src="assets/auditor/js/columnas.js?v=20261128t"></script>
+  <script src="assets/auditor/js/noticias.js?v=20261128t"></script>
 </body>
 </html>

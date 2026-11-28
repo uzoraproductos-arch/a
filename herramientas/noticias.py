@@ -304,11 +304,12 @@ def ultimas(n=3):
                    (' · a partir de ' + h.escape(c['nota']['medio'])) if c.get('nota') else ''))
     return ('<section class="nt-ix" aria-labelledby="ntUltTit">\n'
             '  <h2 class="nt-ix-tit" id="ntUltTit"><span aria-hidden="true">⏱️</span> Lo último, verificado</h2>\n'
+            '%s\n'
             # Ronda 50: noticiero-vivo.js pone aquí arriba las notas que la administración publicó desde la mesa de
             # redacción (tabla noticiero_notas). Sin red, la lista queda con estas, escritas en la página.
             '  <ol class="nt-ix-ult" data-nt-vivo>\n%s\n  </ol>\n'
             '  <p class="nt-acciones"><a class="nt-btn nt-btn-sec" href="%s#al-momento">Todas las noticias ➔</a></p>\n'
-            '</section>') % ('\n'.join(li(c) for c in cols[:n]), DIARIO)
+            '</section>') % (rotador(), '\n'.join(li(c) for c in cols[:n]), DIARIO)
 
 
 def cierre_indice():
@@ -336,16 +337,53 @@ def _galeria():
             '  <ul>\n%s\n  </ul>\n</section>') % '\n'.join(tarj)
 
 
+# Ronda 53 (28-11-2026, encargo del autor): la portada abre con la imagen de la deuda (la de la Auditoría en imágenes
+# «deuda-soberana», en una copia ligera) y un titular y una bajada de dos o tres líneas. Ninguna cifra se escribe aquí: el
+# techo y la calificación se leen de la ficha de la investigación destacada, y si la ficha deja de decirlos, la generación
+# se detiene. La imagen original se revisa por su huella: si cambia, la copia ligera se vuelve a sacar.
+FOTO_PORTADA = ('deuda-soberana', 'assets/img/showcase_deuda_soberana-portada.webp',
+                'c36dceb60b37f7e2bcbe3aadbfda5573ad662d6881be24d9f11b2db4b3bff04d')
+
+
+def _foto_portada():
+    import hashlib
+    import os
+    import auditorias as au
+    id_, copia, huella = FOTO_PORTADA
+    a = next((x for x in au.AUDITORIAS if x[0] == id_), None)
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if not a or not os.path.exists(os.path.join(raiz, copia)):
+        raise SystemExit('noticias.py: falta la imagen de la portada (%s)' % copia)
+    if hashlib.sha256(open(os.path.join(raiz, a[1]), 'rb').read()).hexdigest() != huella:
+        raise SystemExit('noticias.py: la imagen %s cambió: vuelve a sacar su copia ligera para la portada y cambia la huella' % a[1])
+    return copia, a[2], a[3]
+
+
+def _titular():
+    """El titular y la bajada de la portada, con el techo de deuda y la calificación tal como los dice la ficha."""
+    import re
+    import auditorias as au
+    que = au._datos(DESTACADA)['que']
+    techo = re.search(r'\((\$[\d.]+ billones), art\. 2o\.\)', que)
+    nota = re.search(r'de (HR BBB\+ \(G\)) a (HR (BBB) \(G\)), con perspectiva estable', que)
+    if not techo or not nota or 'Ese mismo 15 de octubre' not in que or 'Cámara de Diputados' not in que:
+        raise SystemExit('noticias.py: la ficha de %s ya no dice el techo de deuda o la calificación como los cita la portada' % DESTACADA)
+    return ('Deuda 2027: techo de %s y nota soberana en %s' % (techo.group(1), nota.group(3)),
+            'La Ley de Ingresos 2027 autoriza un endeudamiento interno neto de hasta %s. El mismo día en que la aprobó la Cámara de '
+            'Diputados, HR Ratings bajó la calificación soberana de México de %s a %s.' % (techo.group(1), nota.group(1), nota.group(2)))
+
+
 def _destacada():
     import html as h
     import auditorias as au
     a = next((x for x in au.AUDITORIAS if x[0] == DESTACADA), None)
     if not a:
         raise SystemExit('noticias.py: DESTACADA (%s) no está en AUDITORIAS' % DESTACADA)
-    id_, img, nota, alt, etq, tit, q = a
-    que = au._datos(id_)['que']
+    id_, _img, _nota, _alt, etq, _tit, q = a
+    img, nota, alt = _foto_portada()
+    tit, baj = _titular()
     return ('<article class="nt-destacada" aria-labelledby="ntDestTit">\n'
-            '    <a href="%s" data-directa="seo"><img src="%s" alt="%s" width="1200" height="675"></a>\n'
+            '    <a href="%s" data-directa="seo"><img src="%s" alt="%s" width="1200" height="670"></a>\n'
             '    <small class="nt-dest-cred">%s</small>\n'
             '    <p class="nt-kicker">%s</p>\n'
             '    <h2 id="ntDestTit"><a href="%s" data-directa="seo">%s</a></h2>\n'
@@ -353,7 +391,74 @@ def _destacada():
             '    <p class="nt-acciones"><a class="nt-btn" href="%s" data-directa="seo">Leer la investigación ➔</a> '
             '<a class="nt-btn nt-btn-sec" href="%s">📰 Profundizar con el Auditor (Modo Periodista)</a></p>\n'
             '  </article>') % (au.archivo(id_), img, h.escape(alt, quote=True), h.escape(nota), h.escape(etq), au.archivo(id_), h.escape(tit),
-                               h.escape(que), au.archivo(id_), h.escape(au.chat_url(q), quote=True))
+                               h.escape(baj), au.archivo(id_), h.escape(au.chat_url(q), quote=True))
+
+
+# El rotador de «Lo último, verificado» (Ronda 53): las notas «Al momento» y los cotejos de «Verificado» más nuevos, uno a
+# la vez. Todo sale de columnas.js (título, balazo y fecha, tal cual; el balazo se corta en palabra entera): ninguna cifra
+# se escribe aquí. Van escritos en la página, así que sin JavaScript se lee el primero y la lista de abajo; con él,
+# noticiero-vivo.js los alterna y pone al frente las notas publicadas desde la mesa de redacción.
+ROTADOR = (('Al momento', 4), ('Verificado', 4))
+_MES = ('enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre')
+_TRAZO = {'ant': '<path d="M15 18l-6-6 6-6"/>', 'sig': '<path d="M9 18l6-6-6-6"/>',
+          'pausa': '<path d="M9 5v14M15 5v14"/>', 'sigue': '<path d="M7 5l12 7-12 7z"/>'}
+
+
+def _svg(k):
+    return ('<svg class="nt-rot-%s" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%s</svg>' % (k, _TRAZO[k]))
+
+
+def _dia(c):
+    """La fecha de una columna, para ordenar: (año, mes, día). «Al momento» la trae como dd-mm-aaaa; las demás, en su
+    «actualizado», como dd-mm-aaaa o «28 de noviembre de 2026»."""
+    import re
+    t = c.get('fecha') or c.get('actualizado') or ''
+    m = re.match(r'(\d{1,2})-(\d{1,2})-(\d{4})', t)
+    if m:
+        return int(m.group(3)), int(m.group(2)), int(m.group(1))
+    m = re.match(r'(\d{1,2}) de (\w+) de (\d{4})', t)
+    if m and m.group(2) in _MES:
+        return int(m.group(3)), _MES.index(m.group(2)) + 1, int(m.group(1))
+    raise SystemExit('noticias.py: no se pudo leer la fecha de la columna %s (%r)' % (c['id'], t))
+
+
+def rotador():
+    import html as h
+    import asistente_personajes
+    import traslado
+    todas = asistente_personajes.columnas()[0]
+    elegidas = []
+    for sec, n in ROTADOR:
+        mias = sorted((c for c in todas if c['seccion'] == sec), key=lambda c: (_dia(c), c['id']), reverse=True)[:n]
+        if len(mias) < n:
+            raise SystemExit('noticias.py: el rotador pide %d columnas de «%s» y hay %d' % (n, sec, len(mias)))
+        elegidas += mias
+    # Lo más nuevo primero; a igual fecha, se alternan las dos secciones.
+    elegidas.sort(key=lambda c: (_dia(c), c['seccion'] == 'Al momento', c['id']), reverse=True)
+
+    def lam(k, c):
+        y, m, d = _dia(c)
+        al = c['seccion'] == 'Al momento'
+        ct = c.get('cotejo') or []
+        ok = sum(1 for x in ct if x['res'] in ('consta', 'matiz'))
+        pend = sum(1 for x in ct if x['res'] == 'pendiente')
+        return ('      <li class="nt-rot-lam%s"><a href="%s">'
+                '<span class="nt-rot-k">%s · <time datetime="%04d-%02d-%02d">%d de %s de %d</time></span>'
+                '<b>%s</b><span class="nt-rot-tx">%s</span>'
+                '<small>%d con documento · %d por probar</small></a></li>'
+                % (' nt-rot-act' if k == 0 else '', (AL_MOMENTO % c['id']) if al else '%s#col-%s' % (DIARIO, c['id']),
+                   h.escape(c['seccion']), y, m, d, d, _MES[m - 1], y, h.escape(c['titulo']), h.escape(traslado._corta(c['balazo'], 220)), ok, pend))
+
+    return ('  <div class="nt-rot" id="ntRot" role="region" aria-roledescription="carrusel" aria-label="Lo más reciente, una nota a la vez">\n'
+            '    <ol class="nt-rot-pista" id="ntRotPista">\n%s\n    </ol>\n'
+            '    <p class="nt-rot-ctl" hidden>\n'
+            '      <button type="button" class="nt-rot-b" data-rot="ant" aria-label="Nota anterior">%s</button>\n'
+            '      <button type="button" class="nt-rot-b" data-rot="pausa" aria-label="Pausar la rotación" aria-pressed="false">%s%s</button>\n'
+            '      <button type="button" class="nt-rot-b" data-rot="sig" aria-label="Nota siguiente">%s</button>\n'
+            '      <span class="nt-rot-n" id="ntRotN" aria-hidden="true"></span>\n'
+            '    </p>\n'
+            '  </div>') % ('\n'.join(lam(k, c) for k, c in enumerate(elegidas)), _svg('ant'), _svg('pausa'), _svg('sigue'), _svg('sig'))
 
 
 # Ronda 33 (27-11-2026, encargo del autor: la portada como diario clásico de gran formato). El cabezal lleva la línea de
@@ -365,11 +470,23 @@ COLUMNAS = (('Sección I · Lee', 'El periódico'), ('Sección II · Verifica', 
             ('Sección III · Sigue', 'El caso no se olvida'), ('Sección IV · Protección', 'Prensa y garantías'))
 
 
-def cabezal():
-    ligas = ''.join('<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if u == ARCHIVO else '', n) for n, u in CABEZAL_NAV)
+# Ronda 53: el papel y el cabezal van en todas las páginas del Noticiero (PAPEL lo leen apartados.noticias() y
+# paginas_al_momento()); «nt-papel-int» distingue a las interiores de la portada.
+PAPEL = {'body_clase': 'nt-papel nt-papel-int', 'cab_extra': 'nt-portal-cab', 'sin_icono_lema': True}
+
+
+def cabezal(actual=ARCHIVO):
+    def a(n, u):
+        if u.startswith('#') and actual != ARCHIVO:
+            u = ARCHIVO + u
+        return '<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if u == actual else '', n)
+    ligas = ''.join(a(n, u) for n, u in CABEZAL_NAV)
     return ('<p class="nt-cab-fecha"><time id="ntHoy"></time></p>'
             '<p class="nt-cab-edic">México · Edición verificada</p>'
-            '<nav class="nt-cab-nav" aria-label="Secciones del diario">%s</nav>' % ligas)
+            '<nav class="nt-cab-nav" aria-label="Secciones del diario">%s</nav>'
+            # La fecha viva: en la portada la pinta además el guion de portada(); aquí va para todas.
+            '<script>(function () { var t = document.getElementById(\'ntHoy\'); if (t) t.textContent = new Date().toLocaleDateString(\'es-MX\', '
+            '{ weekday: \'long\', day: \'numeric\', month: \'long\', year: \'numeric\' }); })();</script>' % ligas)
 
 
 def secciones_diario():
@@ -395,8 +512,6 @@ def portada():
     periódico»). Desde la Ronda 21, como diario de investigación: la Auditoría en imágenes destacada, lo último
     verificado a su lado y la galería de todas, antes de las tarjetas."""
     return ('<div class="nt-indice nt-portal nt-diario">\n'
-            '<script>(function () { var t = document.getElementById(\'ntHoy\'); if (t) t.textContent = new Date().toLocaleDateString(\'es-MX\', '
-            '{ weekday: \'long\', day: \'numeric\', month: \'long\', year: \'numeric\' }); })();</script>\n'
             '<div class="nt-portada">\n  %s\n  <div class="nt-filete" aria-hidden="true"></div>\n%s\n</div>\n%s\n</div>') % (
         _destacada(), ultimas(5), _galeria())
 
@@ -436,9 +551,9 @@ def construir(base, ref, archivo=DIARIO):
     parte = next(p for p in PARTES if p[0] == archivo)
     mias = [x for x in SECCIONES if x[0] in parte[5]]
     nav = '\n'.join(['    <a href="#%s" data-nt-tab="%s"><span aria-hidden="true">%s</span> %s</a>' % (i, i, ico, n) for i, ico, n, _t, _e in mias] +
-                    ['    <a class="nt-barra-otra" href="%s"><span aria-hidden="true">%s</span> %s ➔</a>' % (a, ico, n.split(':')[0])
+                    ['    <a class="nt-barra-otra" href="%s"><span aria-hidden="true">%s</span> %s →</a>' % (a, ico, n.split(':')[0])
                      for a, ico, n, *_r in PARTES if a != archivo] +
-                    (['    <a class="nt-barra-otra" href="%s"><span aria-hidden="true">🛡️</span> Periodismo en riesgo ➔</a>' % PERIODISMO]
+                    (['    <a class="nt-barra-otra" href="%s"><span aria-hidden="true">🛡️</span> Periodismo en riesgo →</a>' % PERIODISMO]
                      if archivo == DIARIO else []))
     cuerpos = {
         'portada': ('<div id="noticiasPortada" class="nt-portada-raiz"><noscript><p>La portada necesita JavaScript.</p></noscript></div>'),
@@ -477,17 +592,12 @@ def construir(base, ref, archivo=DIARIO):
     clases = {'columnas': ' nt-sec-opinion', 'verifica': ' nt-sec-verifica', 'portada': ' nt-sec-portada'}
     cifra = {13: 'Trece'}.get(len(puntos_ciegos.REGLAS), str(len(puntos_ciegos.REGLAS)))
     partes = [_sec(i, ico, t, (e % cifra) if i == 'puntos-ciegos' else e, cuerpos[i], clases.get(i, '')) for i, ico, _n, t, e in mias]
-    # El cabezal del periódico va solo en el diario: en las otras dos páginas
-    # repetía el título y bajaba el contenido (16-11-2026).
-    cabezal = ('<header class="nt-cabezal">\n'
-               '  <p class="nt-cabezal-linea"><span id="noticiasHoy">Las finanzas públicas de México</span><span>Cada cifra, con su documento</span></p>\n'
-               '  <p class="nt-nombre">Auditavisión <span>Noticias</span></p>\n'
-               '  <p class="nt-lema">La noticia, verificada. La opinión, con documentos. Y el caso, en seguimiento.</p>\n'
-               '</header>\n') if archivo == DIARIO else ''
-    return ('<div class="nt-diario%s">\n%s'
+    # Ronda 53: el cabezal del periódico es el encabezado de la página (cabezal(), por cab_bloque), en las tres; el que
+    # vivía dentro del diario se quitó para no repetirlo. El cierre es el colofón, como en la portada.
+    return ('<div class="nt-diario nt-sin-cabezal">\n'
             '<nav class="nt-barra" aria-label="Secciones de esta página y las otras dos de Noticias">\n%s\n</nav>\n%s\n%s\n'
             '<script type="application/json" id="noticiasDatos">%s</script>\n'
-            '</div>') % ('' if cabezal else ' nt-sin-cabezal', cabezal, nav, '\n'.join(partes), puente(archivo),
+            '</div>') % (nav, '\n'.join(partes), puente(archivo, colofon=True),
                          json.dumps(datos(), ensure_ascii=False).replace('</', '<\\/'))
 
 
@@ -568,6 +678,7 @@ def _nota_html(c, sitio):
                   % (DIARIO, e(c['id']), e(quote(c['titulo'][:120]))))
     partes.append('<p class="col-replica-pie">¿Esta nota te alude con un dato inexacto o falso? <a href="derecho-de-replica.html">Ejerce tu derecho de réplica</a>: se publica gratis, íntegra y sin comentarios.</p>')
     partes.append('</article>')
+    partes.append(puente(DIARIO, colofon=True))
     url = sitio + AL_MOMENTO % c['id']
     ld = {'@context': 'https://schema.org', '@type': 'NewsArticle', 'headline': c['titulo'][:110], 'description': c['balazo'],
           'datePublished': _iso(c['fecha']), 'dateModified': _iso(c.get('actualizado', c['fecha'])), 'inLanguage': 'es-MX',
@@ -591,7 +702,8 @@ def paginas_al_momento():
     for c in cols:
         if c['seccion'] != 'Al momento':
             continue
-        out.append({
+        out.append(dict(PAPEL, **{
+            'cab_bloque': cabezal(DIARIO),
             'archivo': AL_MOMENTO % c['id'], 'menu': c['titulo'], 'menu_archivo': ARCHIVO,
             'padre': (DIARIO, 'Auditavisión Noticias'),
             'icono': c.get('icono', '⏱️'), 'titulo': c['titulo'], 'lema': 'Al momento · %s · Redacción Auditavisión' % c['fecha'],
@@ -599,5 +711,5 @@ def paginas_al_momento():
             'estilos': ['columnas.css'] + ESTILOS,
             'secciones': [{'id': 'nota', 'titulo': c['titulo'], 'texto': '', 'sin_cab': True, 'tarjetas': [],
                            'bloque': _nota_html(c, SITIO)}],
-        })
+        }))
     return out
