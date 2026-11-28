@@ -331,6 +331,7 @@
   /* Ronda 45: la portada en celular va limpia. «¿Quiénes somos?» lo abre el logo de la barra (apartados.js lo suma a su
      presentación) y la caja abre plegada: su título es el botón, con la flecha a la derecha (auditor-bento.js). */
   .avb-quienes { display: none; }
+  .avb-rota { margin-top: 26px; }
   .avb:not(.avb-hay) .avb-caja-t { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; margin: 0 0 0 6px; cursor: pointer; }
   .avb:not(.avb-hay) .avb-caja-flecha { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--avb-tinta); cursor: pointer; }
   .avb-caja-flecha svg { transition: transform .2s ease-out; }
