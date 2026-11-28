@@ -2002,18 +2002,43 @@ def contratos_publicos():
     import fraccionamiento
     m, cruce = _cmx_meta()
     sm = _sanc_meta()
-    arch = ''.join('<li><b>%s</b>: %s contratos <small>(sha256 %s…)</small></li>' % (a['archivo'], format(a['contratos'], ','), a['sha256'][:12])
+    arch = ''.join('<li><b>%s</b> (%s, %s): %s renglones <small>(sha256 %s…)</small></li>' % (
+        a['archivo'], a['anio'], 'Plataforma Integral' if a['formato'] == 'pic' else 'CompraNet 5', format(a['contratos'], ','), a['sha256'][:12])
                    for a in m['archivos'])
+    # Ronda 47: la cobertura por año y por nivel de gobierno, contada del catálogo (ninguna cifra se escribe aquí).
+    niv = [('APF', 'Federal · APF'), ('GE', 'Estatal · GE'), ('GM', 'Municipal · GM'), ('OT', 'Otros')]
+    desde, hasta = m['anios'][0], m['anios'][-1]
+    filas = ''.join('<tr><th scope="row">%s</th>%s<td>%s</td></tr>' % (
+        a, ''.join('<td>%s</td>' % format(m['porAnio'][a][k][0], ',') for k, _ in niv), format(m['sinRfc'].get(a, 0), ','))
+                    for a in m['anios'])
+    pie_t = '<tr><th scope="row">Total</th>%s<td>%s</td></tr>' % (
+        ''.join('<td>%s</td>' % format(m['niveles'][k][0], ',') for k, _ in niv), format(sum(m['sinRfc'].values()), ','))
+    cubre = ('<div class="cmx-metodo cmx-cubre">\n'
+             '          <div class="cmx-tabla" tabindex="0" role="region" aria-label="Contratos por año y nivel de gobierno"><table>'
+             '<caption>Contratos por año del expediente y por nivel de gobierno <span class="est-chip est-derivado">auditada</span></caption>'
+             '<thead><tr><th scope="col">Año</th>%s<th scope="col">Sin RFC en el archivo</th></tr></thead><tbody>%s</tbody><tfoot>%s</tfoot></table></div>\n'
+             '          <ul>\n'
+             '            <li><b>Federal (APF):</b> las dependencias y entidades de la Administración Pública Federal. Es casi todo el catálogo.</li>\n'
+             '            <li><b>Estatal (GE) y municipal (GM):</b> solo los contratos que esos gobiernos reportaron en CompraNet o ComprasMX, que es donde la ley pide '
+             'registrar las compras hechas, en todo o en parte, con recursos federales. <b>Lo que un estado o un municipio compra con recursos propios no está aquí</b> '
+             '<span class="est-chip est-pendiente" data-pend="cmx-recursos-propios">pendiente</span>: vive en su portal y en la Plataforma Nacional de Transparencia. '
+             'Que un gobierno local tenga pocos contratos en esta página no quiere decir que compre poco.</li>\n'
+             '            <li><b>Otros:</b> los renglones que el archivo rotula de otro modo (EPP, CI, GF), que no interpretamos.</li>\n'
+             '            <li><b>Sin RFC en el archivo:</b> en los archivos de CompraNet 5 muchos renglones no traen el RFC del proveedor (personas físicas y empresas a las que no se les capturó). '
+             'Cuentan en los totales de su institución, pero no entran a la ficha de ninguna empresa: <b>la ficha de un proveedor puede quedarse corta en esos años</b>, y un nombre nunca se usa para adivinar un RFC.</li>\n'
+             '            <li><b>Dos sistemas.</b> De %s a 2022, y una parte de 2023, los contratos vienen de CompraNet 5; desde 2023, de la Plataforma Integral (CompraNet y luego ComprasMX). '
+             'Cada sistema numera sus contratos a su modo: si una institución registró el mismo contrato en los dos durante el cambio, aquí cuenta dos veces.</li>\n'
+             '          </ul>\n        </div>') % (''.join('<th scope="col">%s</th>' % t for _, t in niv), filas, pie_t, desde)
     return {
         'archivo': 'contratos-publicos.html', 'menu': 'Contratos públicos', **HERR_SITIO,
         'padre3': ('herramienta-inspector.html', 'Modo Inspector'),
         'icono': '🧾', 'titulo': 'Contratos públicos', 'lema': 'Sigue el dinero: a quién le paga el gobierno',
-        'entrada': ('Los contratos que las dependencias federales y los gobiernos que usan ComprasMX reportaron en los expedientes de 2025 y 2026: '
-                    '%s empresas y %s instituciones. Busca una empresa, su RFC o una institución, y ve cuántos contratos tiene, por cuánto, '
-                    'por qué procedimiento y la liga de cada uno a ComprasMX. También puedes preguntárselo al Auditor: «contratos de Laboratorios Pisa», '
-                    '«¿a quién le compra el IMSS?». Revisa el cruce con la lista 69-B del SAT, el Directorio de Proveedores y Contratistas Sancionados (%s empresas sancionadas, %d con contratos en 2025-2026), '
+        'entrada': ('Los contratos que el gobierno federal, y los estados y municipios que reportan ahí, registraron en CompraNet y ComprasMX de %s a %s: '
+                    '%s contratos, %s empresas y %s instituciones, por año y por nivel de gobierno. Busca una empresa, su RFC o una institución, y ve cuántos contratos tiene, por cuánto, '
+                    'por qué procedimiento y la liga de cada uno. También puedes preguntárselo al Auditor: «contratos de Laboratorios Pisa», '
+                    '«¿a quién le compra el IMSS?». Revisa el cruce con la lista 69-B del SAT, el Directorio de Proveedores y Contratistas Sancionados (%s empresas sancionadas, %d con contratos en esos años), '
                     'las señales de contratos partidos para no pasar del tope de la adjudicación directa, y qué empresas están detrás de cada grupo.' % (
-                        format(m['proveedores'], ','), format(m['instituciones'], ','), format(sm['personas_morales'], ','), sm['en_comprasmx'])),
+                        desde, hasta, format(m['contratos'], ','), format(m['proveedores'], ','), format(m['instituciones'], ','), format(sm['personas_morales'], ','), sm['en_comprasmx'])),
         'estilos': ['contratos.css'],
         'scripts': ['contratos.js'],
         'secciones': [
@@ -2029,10 +2054,12 @@ def contratos_publicos():
              'texto': ('Cruzamos, por RFC, a cada proveedor con contratos contra el listado del artículo 69-B del SAT (empresas que facturan '
                        'operaciones inexistentes). Al corte de esta versión aparecen %d. Aparecer no es una condena: cada uno lleva su situación.' % cruce),
              'tarjetas': [], 'bloque': '<div class="cmx-cruce" id="cmxCruce"><p>Cargando el cruce…</p></div>'},
+            {'id': 'cubre', 'titulo': 'Qué cubre: %s a %s, en tres niveles de gobierno' % (desde, hasta), 'salto': 'Qué cubre',
+             'texto': 'Cuántos contratos hay de cada año y de cada nivel, y lo que esta base no trae.', 'tarjetas': [], 'bloque': cubre},
             {'id': 'sancionados', 'titulo': 'Proveedores sancionados e inhabilitados (Buen Gobierno)',
              'texto': ('Cruzamos el Directorio de Proveedores y Contratistas Sancionados de la Secretaría Anticorrupción y Buen Gobierno '
-                       '(%s registros vigentes de %s personas morales, con $%s mdp en multas al corte del %s) contra los proveedores de ComprasMX '
-                       'y contra la lista 69-B del SAT: %d empresas sancionadas tienen contratos en los expedientes de 2025 y 2026, y %d aparecen también en la lista 69-B. '
+                       '(%s registros vigentes de %s personas morales, con $%s mdp en multas al corte del %s) contra los proveedores de CompraNet y ComprasMX '
+                       'y contra la lista 69-B del SAT: %d empresas sancionadas tienen contratos en los expedientes integrados, y %d aparecen también en la lista 69-B. '
                        'Una inhabilitación impide recibir contratos nuevos durante su plazo; un contrato firmado antes o durante una suspensión judicial puede ser legal.' % (
                            format(sm['registros'], ','), format(sm['personas_morales'], ','), format(sm['multas_mdp'], ',.1f'), sm['corte'], sm['en_comprasmx'], sm['en_sat69b'])),
              'tarjetas': [], 'bloque': '<div class="cmx-cruce" id="cmxSancionados"><p>Cargando el directorio de sancionados…</p></div>'},
@@ -2040,14 +2067,15 @@ def contratos_publicos():
             __import__('empresas_grupos').seccion(),
             {'id': 'metodo', 'titulo': 'De dónde salen los datos', 'texto': 'Lo que dice el documento y lo que no.', 'tarjetas': [],
              'bloque': ('<div class="cmx-metodo">\n'
-                        '          <p>Fuente: <a href="%s" target="_blank" rel="noopener">ComprasMX, Datos Abiertos ↗</a>, «Datos relevantes de los contratos ingresados a la plataforma», '
-                        'de la Secretaría Anticorrupción y Buen Gobierno. Descargados el %s:</p>\n          <ul>%s<li><b>Directorio de Proveedores y Contratistas Sancionados</b> (<a href="%s" target="_blank" rel="noopener">Buen Gobierno ↗</a>, corte %s): %s registros (%s personas morales) <small>(sha256 %s…)</small></li></ul>\n'
+                        '          <p>Fuente: <a href="%s" target="_blank" rel="noopener">ComprasMX, Datos Abiertos ↗</a>, «Datos relevantes de los contratos ingresados a la plataforma» '
+                        '(los archivos de la Plataforma Integral y la carpeta «Contratos de Compranet 5»), de la Secretaría Anticorrupción y Buen Gobierno. Descargados el %s, cada uno con su botón:</p>\n          <ul>%s<li><b>Directorio de Proveedores y Contratistas Sancionados</b> (<a href="%s" target="_blank" rel="noopener">Buen Gobierno ↗</a>, corte %s): %s registros (%s personas morales) <small>(sha256 %s…)</small></li></ul>\n'
                         '          <ul>\n'
-                        '            <li><b>El importe de cada contrato es oficial</b> <span class="est-chip est-oficial">oficial</span>: el «Importe DRC», antes de impuestos, tal como lo reportó la institución. '
+                        '            <li><b>El importe de cada contrato es oficial</b> <span class="est-chip est-oficial">oficial</span>: el importe del contrato, antes de impuestos, tal como lo reportó la institución («Importe DRC» o «Importe del contrato», según el archivo). '
                         'Las sumas y los porcentajes son <span class="est-chip est-derivado">auditada</span>: se suman solo los contratos en pesos; los de otras monedas se muestran aparte, sin convertir.</li>\n'
-                        '            <li><b>No es lo pagado.</b> En un contrato abierto el importe suele ser el máximo. ComprasMX no publica pagos: lo pagado se rinde en la Cuenta Pública.</li>\n'
+                        '            <li><b>No es lo pagado.</b> En un contrato abierto el importe suele ser el máximo. Ni CompraNet ni ComprasMX publican pagos: lo pagado se rinde en la Cuenta Pública.</li>\n'
                         '            <li><b>El año es el del expediente</b>, no el del pago: el archivo de 2025 trae contratos firmados en 2026.</li>\n'
-                        '            <li><b>Solo lo que se reporta en ComprasMX.</b> Los estados y municipios que no la usan no aparecen, y los años anteriores a 2025 están en el CompraNet histórico, que aún no integramos.</li>\n'
+                        '            <li><b>Solo lo que se reportó ahí.</b> Las compras de estados y municipios con recursos propios no aparecen (ve <a href="#cubre">Qué cubre</a>), y los contratos anteriores a ' + desde + ' están publicados en la misma página, pero aún no los integramos <span class="est-chip est-pendiente" data-pend="cnet-historico">pendiente</span>.</li>\n'
+                        '            <li><b>La institución de los archivos de CompraNet 5</b> se reconoce por los seis primeros caracteres de su unidad compradora, porque esos archivos no traen su clave: es lectura nuestra. Lleva el nombre más reciente que traen los archivos (la Secretaría de la Función Pública, por ejemplo, aparece con su nombre de hoy).</li>\n'
                         '            <li><b>Las personas físicas no se publican</b> con nombre ni RFC: su RFC es un dato personal. Solo cuentan en los totales de cada institución.</li>\n'
                         '            <li><b>Tener contratos no es una irregularidad.</b> La plataforma no califica a nadie: muestra lo reportado y la liga al documento.</li>\n'
                         '          </ul>\n'

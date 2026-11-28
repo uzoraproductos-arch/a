@@ -7,11 +7,13 @@ para revisar”), incluida la comparación entre la fecha del contrato y la fech
 del DOF»).
 
 De dónde sale cada pieza (nada se escribe a mano aquí):
-  - Contratos 2025 y 2026: ComprasMX (actualizar_comprasmx.py). Si el catálogo
-    ya trae «cruce69b», se usa la fecha de firma; si no, la de publicación que
+  - Contratos: los Datos Abiertos de CompraNet y ComprasMX, de 2018 en
+    adelante (actualizar_comprasmx.py, Ronda 47). Con su «cruce69b.js» se usa
+    la fecha de firma de cada contrato; si un contrato no la trae, la de
+    publicación; sin ese archivo, la de publicación que
     guardan las fichas, y se dice.
-  - Contratos de años anteriores: CompraNet (actualizar_compranet.py →
-    assets/auditor/data/compranet/cruce.js). Mientras no esté, cada año queda
+  - Contratos anteriores a 2018: CompraNet (actualizar_compranet.py →
+    assets/auditor/data/compranet/cruce.js). Mientras no estén, cada año queda
     pendiente con su ficha («cnet-historico»).
   - Lista 69-B: sat-69b.js (actualizar_69b.py): situación, oficio y fecha de
     publicación en el DOF, y la del presunto si el archivo ya la trae.
@@ -82,6 +84,7 @@ TIPOS_ANT = {
     'salio': 'La empresa ya había salido de la lista cuando se hizo el contrato',
     'salio_durante': 'El contrato es de cuando era presunta; después salió de la lista',
     'salio_sin_pres': 'El contrato es de antes de que saliera de la lista; falta la fecha en que entró como presunta',
+    'sin_dof': 'El listado del SAT trae dos fechas de publicación para esta empresa: no elegimos una, así que no se compara',
 }
 SIT = {'F': 'Definitivo', 'P': 'Presunto', 'D': 'Desvirtuado', 'S': 'Sentencia favorable'}
 
@@ -117,6 +120,8 @@ def _iso(s):
 
 
 def _fecha(d):
+    if not d:
+        return '(sin fecha en el archivo)'
     MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
     return '%d de %s de %d' % (d.day, MES[d.month - 1], d.year)
 
@@ -134,19 +139,27 @@ def sat():
     return S['meta'], {r[0]: r for r in S['r']}
 
 
+def _inst(inst, k):
+    d = inst.get(k, {})
+    return d.get('s') or d.get('n') or k
+
+
 def _cmx(S):
-    """Contratos 2025-2026 de quienes están en la lista 69-B (ComprasMX)."""
+    """Contratos de quienes están en la lista 69-B (catálogo de CompraNet y ComprasMX)."""
+    from actualizar_comprasmx import liga
     T = _js(os.path.join(DATA, 'comprasmx', 'inst.js'), 'CMX_INST')
     meta, inst = T['meta'], T['i']
     out, completo = [], True
-    rico = T.get('cruce69b')
+    r69 = os.path.join(DATA, 'comprasmx', 'cruce69b.js')
+    rico = _js(r69, 'CMX_69B')['r'] if os.path.exists(r69) else None
     for r in T['sat']:
         rfc = r[0]
         if rico is not None:
             for k in rico.get(rfc, []):
                 f, campo = (k[5], 'firma') if k[5] else (k[6], 'publicacion')
-                out.append({'rfc': rfc, 'n': r[1], 'cod': k[0], 'inst': inst.get(k[1], {}).get('s', k[1]), 'imp': k[2], 'mon': k[3],
-                            'tp': k[4], 'f': f, 'campo': campo, 'liga': CMX_DETALLE % k[7] if k[7] else '', 'origen': 'ComprasMX'})
+                out.append({'rfc': rfc, 'n': r[1], 'cod': k[0], 'inst': _inst(inst, k[1]), 'imp': k[2], 'mon': k[3],
+                            'tp': k[4], 'f': f, 'campo': campo, 'liga': liga(k[7]), 'exp': int(k[8]),
+                            'origen': 'ComprasMX' if int(k[8]) >= 2025 else 'CompraNet'})
             continue
         pre = rfc[:2]
         P = _js(os.path.join(DATA, 'comprasmx', 'p-%s.js' % re.sub(r'[^A-Z0-9]', '_', pre)), 'CMX_P')
@@ -154,8 +167,8 @@ def _cmx(S):
         if d['c'] != len(d['k']):
             completo = False
         for k in d['k']:
-            out.append({'rfc': rfc, 'n': d['n'], 'cod': k[0], 'inst': inst.get(k[1], {}).get('s', k[1]), 'imp': k[3], 'mon': k[4],
-                        'tp': k[5], 'f': k[6], 'campo': 'publicacion', 'liga': CMX_DETALLE % k[7] if k[7] else '', 'origen': 'ComprasMX'})
+            out.append({'rfc': rfc, 'n': d['n'], 'cod': k[0], 'inst': _inst(inst, k[1]), 'imp': k[3], 'mon': k[4],
+                        'tp': k[5], 'f': k[6], 'campo': 'publicacion', 'liga': liga(k[7]), 'origen': 'ComprasMX'})
     return meta, out, completo, rico is not None
 
 
@@ -178,6 +191,8 @@ def clasifica(c, r):
     if not f:
         return 'pendiente', 'sin_fecha', None
     s, d = r[2], _dmy(r[4])
+    if not d:   # el listado trae la fecha de otro modo (dos fechas juntas): no se elige una
+        return 'pendiente', 'sin_dof', None
     pres = _dmy(r[6]) if len(r) > 6 else (d if s == 'P' else None)
     if s == 'F':
         if d and f >= d:
@@ -223,20 +238,22 @@ def datos():
         c['medio'] = r[5]
         c['pres'] = r[6] if len(r) > 6 else ''
         f = _iso(c['f'])
-        c['anio'] = f.year if f else int(c.get('anio') or 0)
+        # El año es el del expediente (el del archivo), como en el catálogo; sin él, el de la fecha.
+        c['anio'] = c.get('exp') or (f.year if f else int(c.get('anio') or 0))
     E, serie, montos = asf()
     anios_cnet = {int(a) for a in (nmeta or {}).get('anios', {})}
+    anios_cmx = {int(a) for a in cmeta.get('anios', [])}
     por_anio = []
     for a in range(PRIMER_ANIO, ULTIMO_ANIO + 1):
         cs = [c for c in contratos if c['anio'] == a]
-        fuente = 'ComprasMX' if a >= 2025 else ('CompraNet' if a in anios_cnet else None)
+        fuente = ('ComprasMX' if a >= 2025 else 'CompraNet') if a in anios_cmx else ('CompraNet' if a in anios_cnet else None)
         por_anio.append({'a': a, 'asf': serie.get(a), 'montos': montos.get(a), 'fuente': fuente,
                          'c': len(cs), 'm': sum(c['imp'] for c in cs if c['mon'] == 'MXN'),
                          'senal': sum(1 for c in cs if c['clase'] == 'senal'),
                          'empresas': len({c['rfc'] for c in cs})})
-    senales = sorted([c for c in contratos if c['clase'] == 'senal'], key=lambda c: (c['tipo'] != 'def', -c['imp']))
+    senales = sorted([c for c in contratos if c['clase'] == 'senal'], key=lambda c: (c['campo'] != 'firma', c['tipo'] != 'def', -c['imp'], c['cod']))   # primero, las que traen fecha de firma
     ants = sorted([c for c in contratos if c['clase'] != 'senal'], key=lambda c: (c['rfc'], c['f']))
-    return {'sat': sm, 'cmx': cmeta, 'cnet': nmeta, 'contratos': contratos, 'completo': completo, 'firma': firma,
+    return {'sat': sm, 'cmx': cmeta, 'cnet': nmeta, 'desde': min(anios_cmx | anios_cnet), 'hasta': max(anios_cmx | anios_cnet), 'contratos': contratos, 'completo': completo, 'firma': firma,
             'senales': senales, 'ants': ants, 'asf': E, 'anios': por_anio}
 
 
@@ -248,7 +265,8 @@ def _empresa(c):
 
 def _dof(c):
     return 'publicada como <b>%s</b> en el %s el %s (oficio %s) %s' % (
-        SIT[c['sit']].lower(), esc(c['medio']), _fecha(_dmy(c['dof'])), esc(c['oficio']), chip('oficial'))
+        SIT[c['sit']].lower(), esc(c['medio']), _fecha(_dmy(c['dof'])) if _dmy(c['dof']) else '«%s» (así lo trae el listado)' % esc(c['dof']),
+        esc(c['oficio']), chip('oficial'))
 
 
 def _contrato(c):
@@ -325,7 +343,7 @@ def _tabla(D):
             cont = '<td>%s</td><td>%s</td><td>%s</td>' % (
                 _n(x['c']), _mdp(x['m']) if x['c'] else '—', ('<b class="cr-num-senal">%s</b>' % x['senal']) if x['senal'] else '0')
         else:
-            cont = '<td colspan="3">%s CompraNet aún no integrado</td>' % chip('pendiente', P_CNET)
+            cont = '<td colspan="3">%s Los contratos de este año aún no están integrados</td>' % chip('pendiente', P_CNET)
         filas.append('<tr><th scope="row">%d</th>%s%s%s</tr>' % (a, asf_td, pa, cont))
     return ('<div class="cr-tabla" tabindex="0" role="region" aria-label="Contratos, lista 69-B y ASF por año">'
             '<table><caption>Año por año: lo que fiscalizó la ASF %s y los contratos con empresas de la lista 69-B (conteo y suma %s)</caption>'
@@ -351,12 +369,12 @@ def construir(base, ref):
     for c in A:
         grupos.setdefault(c['rfc'], []).append(c)
     ant = ('<ul class="cr-fichas">%s</ul>' % ''.join(_ficha_ant(g) for g in grupos.values())) if A else '<p class="cr-vacio">Sin antecedentes.</p>'
-    fecha_nota = ('la fecha de firma de cada contrato' if D['firma'] else
+    fecha_nota = ('la fecha de firma de cada contrato y, si el archivo no la trae, la de su publicación (va marcada)' if D['firma'] else
                   'la fecha de publicación que guarda nuestro catálogo de ComprasMX: la de firma entra cuando se regenere con sus archivos %s'
                   % chip('pendiente', P_FIRMA))
     cnet = D['cnet']
-    cnet_tx = ('integrado: %s' % ', '.join(sorted(cnet['anios']))) if cnet else (
-        'todavía no: su portal (upcp-compranet.hacienda.gob.mx) no respondió desde la plataforma, y el importador ya está listo %s' % chip('pendiente', P_CNET))
+    cnet_tx = ('integrado también: %s' % ', '.join(sorted(cnet['anios']))) if cnet else (
+        'los de años anteriores a %d siguen pendientes de integrar %s' % (D['desde'], chip('pendiente', P_CNET)))
     return '''
 <div class="cr" id="cr">
   <section class="cr-hero" aria-labelledby="cr-tit">
@@ -394,8 +412,8 @@ def construir(base, ref):
   <section class="cr-sec" id="metodo" aria-labelledby="cr-m-tit">
     <h2 class="cr-tit" id="cr-m-tit">🧭 Cómo lo cruzamos</h2>
     <ol class="cr-pasos">
-      <li><b>Contratos.</b> ComprasMX (2025 y 2026, %(cmx_c)s contratos de sus Datos Abiertos) y el histórico de CompraNet: %(cnet_tx)s.</li>
-      <li><b>Lista 69-B.</b> Por RFC contra el listado del SAT (%(sat_total)s registros, corte al %(sat_corte)s) %(of)s. Solo personas morales: las personas físicas no se publican. En los archivos viejos de CompraNet, sin RFC, se compara el nombre, y solo si en la lista hay una sola empresa con ese nombre; se marca así.</li>
+      <li><b>Contratos.</b> Los Datos Abiertos de CompraNet y ComprasMX, de %(desde)s a %(hasta)s (%(cmx_c)s contratos; el año es el del expediente de cada archivo, no el de la firma); %(cnet_tx)s.</li>
+      <li><b>Lista 69-B.</b> Por RFC contra el listado del SAT (%(sat_total)s registros, corte al %(sat_corte)s) %(of)s. Solo personas morales: las personas físicas no se publican. Un contrato que el archivo trae sin RFC no entra al cruce: un nombre nunca se usa para adivinar un RFC.</li>
       <li><b>Fechas.</b> La del contrato contra la de publicación en el DOF de su situación. Usamos %(fecha_nota)s. De quienes ya salieron de la lista, el catálogo todavía no guarda la fecha en que entraron como presuntas %(pe_pres)s.</li>
       <li><b>La señal.</b> Definitiva o presunta, y contrato el día de la publicación o después: señal para revisar. Desvirtuada o con sentencia favorable: nunca es señal.</li>
       <li><b>La ASF.</b> Año por año, cuánto fiscalizó y qué promovió %(of)s. Cruzar empresa por empresa con sus informes individuales es lo que sigue %(pe_emp)s.</li>
@@ -414,7 +432,7 @@ def construir(base, ref):
     <h2 class="cr-tit" id="cr-s-tit">➡️ Sigue la pista</h2>
     <ul class="cr-hermanas">
       <li><a href="herramienta-inspector-efos.html"><span aria-hidden="true">🧾</span><b>Lista negra del SAT</b><small>Busca cualquier RFC en la lista 69-B.</small></a></li>
-      <li><a href="contratos-publicos.html"><span aria-hidden="true">📑</span><b>Contratos públicos</b><small>Todos los contratos de ComprasMX, por empresa o institución.</small></a></li>
+      <li><a href="contratos-publicos.html"><span aria-hidden="true">📑</span><b>Contratos públicos</b><small>Todos los contratos de CompraNet y ComprasMX, por empresa o institución.</small></a></li>
       <li><a href="herramienta-inspector-asf.html"><span aria-hidden="true">🏛️</span><b>Expedientes de casos de la ASF</b><small>Lo que la Auditoría Superior encontró, con sus montos.</small></a></li>
       <li><a href="garantias.html"><span aria-hidden="true">🚪</span><b>Garantías cívicas</b><small>A qué puerta tocar para preguntar.</small></a></li>
     </ul>
@@ -427,7 +445,7 @@ def construir(base, ref):
         'hall': hall, 'ant': ant, 'tabla': _tabla(D), 'primer': PRIMER_ANIO,
         'corte_asf': _fecha(_iso(E['corte'])), 'asf_doc': esc(E['doc']), 'asf_url': esc(E['url']), 'asf_sha': E['sha256'][:12],
         'asf_nota': esc(E['nota']), 'fecha_nota': fecha_nota, 'cnet_tx': cnet_tx,
-        'cmx_c': _n(sum(a['contratos'] for a in D['cmx']['archivos'])),
+        'cmx_c': _n(D['cmx']['contratos']), 'desde': D['desde'], 'hasta': D['hasta'],
         'sat_total': _n(sm['total']), 'sat_corte': esc(sm['corte']),
         'pe_pres': chip('pendiente', P_PRES), 'pe_emp': chip('pendiente', P_EMPRESA),
     }
@@ -453,7 +471,7 @@ def bot():
     E = D['asf']
     ult = E['serie'][-1]
     return {'pag': PAGINA, 'hall': hall, 'ant': ant, 'nEmp': len({c['rfc'] for c in D['contratos']}),
-            'cnet': bool(D['cnet']), 'firma': D['firma'],
+            'cnet': bool(D['cnet']), 'firma': D['firma'], 'desde': D['desde'], 'hasta': D['hasta'],
             'asf': {'desde': E['serie'][0]['cp'], 'hasta': ult['cp'], 'aud': sum(x['auditorias'] for x in E['serie']),
                     'doc': E['doc'], 'url': E['url'], 'pefcf': sum(x['PEFCF'] for x in E['serie'])},
             'sat': {'corte': D['sat']['corte'], 'url': D['sat']['url']}}

@@ -107,6 +107,7 @@ def main():
     # cada uno con su prueba sin red (ejemplos fijos y una factura ficticia).
     revisiones.append(('vigía legislativo', lambda: corre('vigia_legislativo.py', '--prueba')))
     revisiones.append(('lector de facturas CFDI', lambda: corre('lector_cfdi.py', '--prueba')))
+    revisiones.append(('catálogo de contratos (dos formatos, tres niveles)', lambda: corre('actualizar_comprasmx.py', '--prueba')))
     revisiones.append(('lector de estado de resultados', lambda: corre('lector_resultados.py', '--prueba')))
     revisiones.append(('calendario de conservación', lambda: corre('insp_conservacion.py', '--prueba')))
     revisiones.append(('autodiagnóstico de cumplimiento', lambda: corre('insp_cumplimiento.py', '--prueba')))

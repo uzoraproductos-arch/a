@@ -1,0 +1,49 @@
+{
+ "nota": "Lo que el catálogo de ComprasMX de la plataforma decía de la marca Huawei cuando se cotejó la nota «huawei-gobierno-codigo-magenta» (expedientes de 2025 y 2026). Copiado del catálogo anterior a la Ronda 47 (commit 53557365f), no escrito a mano. La nota es un cotejo fechado: desde la Ronda 47 el catálogo trae además 2018 a 2024, y esa lectura nueva entra a la nota solo con un cotejo nuevo.",
+ "meta": {
+  "fuente": "ComprasMX, Datos Abiertos: Datos Relevantes de los Contratos (Secretaría Anticorrupción y Buen Gobierno)",
+  "url": "https://comprasmx.buengobierno.gob.mx/datos-abiertos",
+  "detalle": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/%s/procedimiento",
+  "archivos": [
+   {
+    "archivo": "CONTRATOS_COMPRASMX_2025.CSV",
+    "anio": "2025",
+    "contratos": 129104,
+    "sha256": "e0db2805c040583a977835562f6efba909eabe98035560499eb168dccb2afd16"
+   },
+   {
+    "archivo": "CONTRATOS_COMPRASMX_2026.CSV",
+    "anio": "2026",
+    "contratos": 92072,
+    "sha256": "c2bc7bc4cfcc4fa8f337f112d9f1fa12a24ceefdfd80cd74860d10a9cb307034"
+   }
+  ],
+  "descarga": "2026-11-21",
+  "proveedores": 21402,
+  "instituciones": 1100,
+  "nota": "Importe antes de impuestos tal como lo reportó cada institución («Importe DRC»). En contratos abiertos suele ser el máximo; ComprasMX no publica pagos."
+ },
+ "contratos": 221176,
+ "con_marca": [
+  {
+   "prov": "IKUSI MEXICO SA DE CV",
+   "cod": "C-2026-00071123",
+   "inst": "HOSPITAL JUÁREZ DE MÉXICO",
+   "tit": "SERVICIO DE INFRAESTRUCTURA TECNOLÓGICA DE LA MARCA HUAWEI 2026 - 2027",
+   "imp": 36108967.1,
+   "mon": "MXN",
+   "tipo": "LP",
+   "fecha": "2026-07-02"
+  },
+  {
+   "prov": "GLOBAL TELECOMUNICATION GROUP SA DE CV",
+   "cod": "C-2025-00039909",
+   "inst": "HOSPITAL JUÁREZ DE MÉXICO",
+   "tit": "LICENCIAMIENTO, PÓLIZA DE SERVICIO Y SOPORTE TÉCNICO PARA EQUIPOS HUAWEI",
+   "imp": 5051932.24,
+   "mon": "MXN",
+   "tipo": "I3",
+   "fecha": "2025-04-17"
+  }
+ ]
+}

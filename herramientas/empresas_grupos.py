@@ -165,9 +165,13 @@ def plano(t):
 
 
 def _indice():
-    t = open(os.path.join(CMX, 'indice.js'), encoding='utf-8').read()
-    d = json.loads(t[t.index('{'):t.rindex('}') + 1])
-    return {r[0]: r[1] for r in d['r']}
+    """RFC -> nombre: el índice del catálogo, que va partido por letra (i-X.js, Ronda 47)."""
+    idx = {}
+    for f in sorted(os.listdir(CMX)):
+        if f.startswith('i-') and f.endswith('.js'):
+            t = open(os.path.join(CMX, f), encoding='utf-8').read()
+            idx.update((r[0], r[1]) for r in json.loads(t[t.index('] = ') + 4:t.rindex(']') + 1]))
+    return idx
 
 
 def _asf_map():
@@ -257,7 +261,7 @@ def seccion():
     figs = ''.join('<li><b>%s.</b> %s <small>(%s)</small></li>' % (e(f['n']), e(f['tx']), e(f['ley'])) for f in FIGURAS)
     grupos = []
     for g in todos():
-        emp = ''.join('<li><a href="%s?q=%s"><b>%s</b></a> <small>(RFC %s)</small>: sus contratos de ComprasMX, con el importe y la liga de cada uno.</li>'
+        emp = ''.join('<li><a href="%s?q=%s"><b>%s</b></a> <small>(RFC %s)</small>: sus contratos de CompraNet y ComprasMX, con el importe y la liga de cada uno.</li>'
                       % (PAGINA, x['rfc'], e(x['n']), x['rfc']) for x in g['emp'])
         asf_li = ''.join(
             '<li><b>%s</b> (contrato <code>%s</code>, firmado el %s con <b>%s</b>, integrado por %s): '
@@ -269,7 +273,7 @@ def seccion():
                '$%s mdp' % format(a['ej22_mdp'], ',.1f'), a['cp'], format(a['aclarar_mdp'], ',.1f'),
                e(a['url']), a['num'], a['cp'], e(a['clave']), e(a['sha']))
             for a in g['asf_items'])
-        asf_bloque = ('          <p><b>Lo que auditó la ASF (contratos de años anteriores a ComprasMX 2025-2026):</b></p>\n          <ul>%s</ul>\n' % asf_li) if asf_li else ''
+        asf_bloque = ('          <p><b>Lo que auditó la ASF:</b></p>\n          <ul>%s</ul>\n' % asf_li) if asf_li else ''
         cot = ''.join('<li><b>%s.</b> %s %s<br><small>%s Dónde debe estar: <a href="%s" target="_blank" rel="noopener">%s ↗</a></small></li>'
                       % (e(fn[c['fig']]), e(c['que']), pe % c['id'], e(c['porque']), e(c['url']), e(c['url_txt'])) for c in g['cotejar'])
         pr = ''.join('<li><a href="%s" target="_blank" rel="noopener">%s ↗</a> <small>(%s, sin verificar)</small></li>' % (e(u), e(t), e(m))

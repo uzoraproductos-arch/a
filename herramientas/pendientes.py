@@ -67,22 +67,27 @@ PROPIOS = [
      'https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LAASSP_orig_18dic25.doc',
      'Reglamento de la LAASSP (DOF 18-12-2025)', [('contratos-publicos.html#fraccionamiento', 'Contratos públicos · Señales de fraccionamiento')]),
     # Contratos × lista 69-B × ASF (04-11-2026, herramientas/cruce_contratos.py).
-    ('cnet-historico', 'Contratos públicos', 'Los contratos de CompraNet, de 2002 a 2024, para cruzarlos con la lista 69-B',
-     'CompraNet fue la plataforma de compras del gobierno federal hasta abril de 2025, y sus Datos Abiertos traen un archivo de contratos por año. '
-     'Su portal (upcp-compranet.hacienda.gob.mx) no respondió desde el servidor de la plataforma el 04-11-2026 (error 502 de Hacienda). '
-     'El importador ya está listo: basta bajar los archivos y correr herramientas/actualizar_compranet.py. Mientras tanto, los años anteriores a 2025 no tienen contratos en el cruce.',
-     PLATAFORMA, 'https://upcp-compranet.hacienda.gob.mx/', 'CompraNet (Secretaría de Hacienda)',
+    ('cnet-historico', 'Contratos públicos', 'Los contratos de CompraNet, de 2002 a 2017, para cruzarlos con la lista 69-B',
+     'La plataforma ya integró los contratos de 2018 a 2026 de los Datos Abiertos de CompraNet y ComprasMX (28-11-2026). '
+     'Los archivos de 2010 a 2017 («Contratos de Compranet 5») y los de 2002 a 2011 («Contratos de Compranet 3.0») están publicados en la misma página, '
+     'pero todavía no los integramos: los más viejos vienen en otro formato y muchos no traen RFC. Mientras tanto, esos años no tienen contratos en el cruce.',
+     PLATAFORMA, 'https://comprasmx.buengobierno.gob.mx/datos-abiertos', 'Datos Abiertos de ComprasMX y CompraNet (Secretaría Anticorrupción y Buen Gobierno)',
      [('herramienta-inspector-cruce.html#por-anio', 'Modo Inspector · Contratos, lista 69-B y ASF')]),
+    ('cmx-recursos-propios', 'Contratos públicos', 'Los contratos que estados y municipios pagan con recursos propios',
+     'CompraNet y ComprasMX reúnen las compras federales y las de estados y municipios que llevan recursos federales. Lo que un gobierno local compra solo con sus ingresos '
+     'propios se publica en su portal y en las obligaciones de transparencia de cada estado (Plataforma Nacional de Transparencia), en 32 formatos distintos. '
+     'La plataforma no los ha integrado: por eso un estado o un municipio puede tener muchos más contratos de los que aquí se ven.',
+     PLATAFORMA, 'https://consultapublicamx.plataformadetransparencia.org.mx/vut-web/faces/view/consultaPublica.xhtml', 'Plataforma Nacional de Transparencia, consulta pública (contratos de cada estado y municipio)',
+     [('contratos-publicos.html#cubre', 'Contratos públicos · Qué cubre')]),
     ('asf-cp-2000-2001', 'Fiscalización', 'Auditorías y acciones de la ASF de las Cuentas Públicas 2000 y 2001',
      'La serie estadística oficial de la Auditoría Superior («Estadísticas de la Fiscalización Superior de la Cuenta Pública en México», corte al 31-03-2026) empieza en la Cuenta Pública 2002. '
      'Las cifras de 2000 y 2001 hay que buscarlas en los informes de esos años, que la plataforma aún no ha revisado.',
      PLATAFORMA, 'https://www.asf.gob.mx/Section/58_Informes_de_auditoria', 'Informes de auditoría de la ASF',
      [('herramienta-inspector-cruce.html#por-anio', 'Modo Inspector · Contratos, lista 69-B y ASF')]),
-    ('cruce-fecha-firma', 'Contratos públicos', 'La fecha de firma de los contratos de ComprasMX con empresas de la lista 69-B',
-     'ComprasMX publica la fecha de firma de cada contrato, pero el catálogo de la plataforma solo guardaba la de publicación. '
-     'Ya se corrigió el programa (actualizar_comprasmx.py guarda «cruce69b» con la fecha de firma); falta volver a correrlo con los archivos de Datos Abiertos. '
-     'Mientras tanto, el cruce compara la fecha de publicación contra la del DOF y lo dice.',
-     PLATAFORMA, 'https://comprasmx.buengobierno.gob.mx/datos-abiertos', 'Datos Abiertos de ComprasMX',
+    ('cruce-fecha-firma', 'Contratos públicos', 'La fecha de firma de los contratos que su institución reportó sin ella',
+     'El cruce ya usa la fecha de firma de cada contrato (28-11-2026). Pero en parte de los renglones de los Datos Abiertos la institución dejó vacía esa columna: '
+     'en esos contratos el cruce compara la fecha de publicación contra la del DOF, y lo marca. La fecha de firma está en el contrato mismo, que la institución debe publicar.',
+     'La institución que reportó el contrato sin su fecha de firma (cada renglón dice cuál)', 'https://comprasmx.buengobierno.gob.mx/datos-abiertos', 'Datos Abiertos de ComprasMX',
      [('herramienta-inspector-cruce.html#hallazgos', 'Modo Inspector · Contratos, lista 69-B y ASF')]),
     ('cruce-fecha-presunto', 'Contratos públicos', 'La fecha en que entraron como presuntas las empresas que ya salieron de la lista 69-B',
      'El listado completo del SAT trae, por contribuyente, la fecha de cada etapa (presunto, desvirtuado, definitivo, sentencia favorable). '

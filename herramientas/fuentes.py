@@ -61,6 +61,13 @@ def _lee(ruta, patron, tope=6000):
     return m.group(1) if m else ''
 
 
+def _corte_cmx():
+    """El corte del catálogo de contratos, leído de su ficha técnica (Ronda 47): los años y el día de la descarga."""
+    ruta = 'assets/auditor/data/comprasmx/indice.js'
+    a = re.findall(r'"(\d{4})"', _lee(ruta, r'"anios":\[([^\]]*)\]', 10 ** 6))
+    return 'contratos de %s a %s, bajados el %s' % (a[0], a[-1], _fecha(_lee(ruta, r'"descarga":"([^"]+)"', 10 ** 6))) if a else ''
+
+
 def _fecha(iso):
     """2026-11-18 → 18-11-2026 (como se escriben las fechas en la plataforma)."""
     m = re.match(r'(\d{4})-(\d{2})-(\d{2})$', iso or '')
@@ -133,10 +140,12 @@ FUENTES = [
      'modo': 'mano', 'script': 'pendiente (padron_sat.py la anota en el Registro de pendientes)', 'datos': 'pendientes.html',
      'corte': 'sin integrar', 'revisar': '2026-12-01',
      'url': 'https://asociacionesreligiosas.segob.gob.mx/es/AsuntosReligiosos/Numeralia'},
-    {'id': 'comprasmx', 'que': 'Contratos públicos de ComprasMX', 'quien': 'Secretaría Anticorrupción y Buen Gobierno',
-     'cada': 'mensual', 'publica': 'Datos abiertos que se descargan con un botón (el servidor no los sirve a una descarga directa: desde una sesión, con el navegador sin pantalla).',
+    {'id': 'comprasmx', 'que': 'Contratos públicos de CompraNet y ComprasMX, en tres niveles de gobierno', 'quien': 'Secretaría Anticorrupción y Buen Gobierno',
+     'cada': 'mensual', 'publica': ('Datos abiertos que se descargan con un botón (el servidor no los sirve a una descarga directa: desde una sesión, con el navegador sin pantalla). '
+                                    'Los años cerrados (CompraNet 5 y la Plataforma Integral hasta 2024) ya no cambian; se vuelven a bajar los dos archivos de ComprasMX. '
+                                    'Estatal y municipal: solo lo que esos gobiernos reportaron ahí; sus compras con recursos propios siguen pendientes.'),
      'modo': 'mano', 'script': 'actualizar_comprasmx.py', 'datos': 'assets/auditor/data/comprasmx/',
-     'corte': 'contratos de 2025 y 2026', 'revisar': '2026-12-21',
+     'corte': lambda: _corte_cmx(), 'revisar': '2026-12-28',
      'url': 'https://comprasmx.buengobierno.gob.mx/datos-abiertos'},
     {'id': 'rpu', 'que': 'Registro Público Único de deuda de estados y municipios', 'quien': 'SHCP',
      'cada': 'trimestral', 'publica': 'Hacienda publica el registro cada día y los saldos se reportan cada trimestre. Su servidor manda incompleta la cadena de certificados, así que se baja a mano (con el intermedio YR1 de Let\'s Encrypt en --cacert). El archivo del 21-11-2026 suma tres créditos inscritos, pero los saldos siguen al 30 de junio: los de septiembre aún no salen.',
