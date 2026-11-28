@@ -62,7 +62,7 @@ export function casos(b: Base): [string, () => void | Promise<void>][] {
         cierto(m.feeds.length > 0, m.nombre + " sin feed");
         for (const f of m.feeds) {
           const u = new URL(f);
-          cierto(u.protocol === "https:" && (u.hostname === m.dominio || u.hostname.endsWith("." + m.dominio)), "el feed " + f + " no es de " + m.dominio);
+          cierto(u.protocol === "https:" && [m.dominio, ...(m.otros ?? [])].some((d) => u.hostname === d || u.hostname.endsWith("." + d)), "el feed " + f + " no es de " + m.dominio);
         }
       }
     }],
@@ -96,6 +96,9 @@ export function casos(b: Base): [string, () => void | Promise<void>][] {
     ["la liga de una nota: solo https y solo del dominio de su medio", () => {
       igual(ligaDe("https://www.jornada.com.mx/a/b/?utm_campaign=x&id=3", "jornada.com.mx"), "https://www.jornada.com.mx/a/b/?id=3", "sin utm");
       igual(ligaDe("https://jornada.com.mx.sitio-ajeno.example/a", "jornada.com.mx"), null, "un dominio que solo se parece");
+      igual(ligaDe("https://grupoanimal.mx/sociedad/a", ["grupoanimal.mx", "animalpolitico.com"]), "https://grupoanimal.mx/sociedad/a", "el dominio nuevo de un medio");
+      igual(ligaDe("https://www.animalpolitico.com/a", ["grupoanimal.mx", "animalpolitico.com"]), "https://www.animalpolitico.com/a", "su dominio anterior");
+      igual(ligaDe("https://grupoanimal.mx.sitio-ajeno.example/a", ["grupoanimal.mx", "animalpolitico.com"]), null, "un dominio que solo se parece, con dos dominios");
       igual(ligaDe("javascript:alert(1)", "jornada.com.mx"), null, "otro protocolo");
       igual(ligaDe("https://usuario:clave@www.jornada.com.mx/a", "jornada.com.mx"), null, "con credenciales");
       igual(ligaDe("no es una liga", "jornada.com.mx"), null, "texto");

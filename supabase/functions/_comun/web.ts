@@ -15,7 +15,7 @@ export const OFICIALES = [
 /** Prensa nacional con hemeroteca en línea. Es una lista editorial: la decide
  *  el autor y se cambia aquí. Lo que viene de ella se marca «prensa». */
 export const PRENSA = [
-  "eluniversal.com.mx", "jornada.com.mx", "proceso.com.mx", "animalpolitico.com", "milenio.com",
+  "eluniversal.com.mx", "jornada.com.mx", "proceso.com.mx", "animalpolitico.com", "grupoanimal.mx", "milenio.com",
   "elfinanciero.com.mx", "expansion.mx", "eleconomista.com.mx", "aristeguinoticias.com", "elpais.com",
   "reforma.com", "excelsior.com.mx", "sinembargo.mx", "latinus.us",
 ];

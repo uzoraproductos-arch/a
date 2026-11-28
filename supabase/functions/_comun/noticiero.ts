@@ -13,7 +13,8 @@
 // nunca fuente de cifras; se cita siempre el medio y su liga.
 import { cifras } from "./cotejo.ts";
 
-export type Medio = { id: string; nombre: string; dominio: string; feeds: string[] };
+// `otros`: dominios anteriores o hermanos del mismo medio (Animal Político se mudó a grupoanimal.mx).
+export type Medio = { id: string; nombre: string; dominio: string; otros?: string[]; feeds: string[] };
 
 /** Los seis medios del radar (decisión del autor). Cada uno con sus feeds RSS
  *  públicos, en orden: se usa el primero que conteste con notas. Si un medio
@@ -26,7 +27,7 @@ export const MEDIOS: Medio[] = [
   { id: "jornada", nombre: "La Jornada", dominio: "jornada.com.mx", feeds: ["https://www.jornada.com.mx/rss/economia.xml", "https://www.jornada.com.mx/rss/politica.xml", "https://www.jornada.com.mx/rss/edicion.xml"] },
   { id: "financiero", nombre: "El Financiero", dominio: "elfinanciero.com.mx", feeds: ["https://www.elfinanciero.com.mx/arc/outboundfeeds/rss/?outputType=xml"] },
   { id: "universal", nombre: "El Universal", dominio: "eluniversal.com.mx", feeds: ["https://www.eluniversal.com.mx/arc/outboundfeeds/rss/category/cartera/?outputType=xml", "https://www.eluniversal.com.mx/arc/outboundfeeds/rss/?outputType=xml", "https://www.eluniversal.com.mx/rss.xml"] },
-  { id: "animal", nombre: "Animal Político", dominio: "animalpolitico.com", feeds: ["https://animalpolitico.com/feed", "https://www.animalpolitico.com/feed/", "https://animalpolitico.com/rss.xml", "https://www.animalpolitico.com/rss"] },
+  { id: "animal", nombre: "Animal Político", dominio: "grupoanimal.mx", otros: ["animalpolitico.com"], feeds: ["https://grupoanimal.mx/feed", "https://grupoanimal.mx/noticias/feed", "https://grupoanimal.mx/rss.xml", "https://grupoanimal.mx/rss", "https://animalpolitico.com/feed", "https://www.animalpolitico.com/feed/"] },
   { id: "economista", nombre: "El Economista", dominio: "eleconomista.com.mx", feeds: ["https://www.eleconomista.com.mx/rss/economia", "https://www.eleconomista.com.mx/rss/ultimas-noticias"] },
 ];
 
@@ -73,8 +74,13 @@ function bajoDe(host: string, dominio: string): boolean {
   return host === dominio || host.endsWith("." + dominio);
 }
 
+/** Los dominios de un medio: el suyo y, si los tiene, los otros. */
+export function dominiosDe(m: Medio): string[] {
+  return [m.dominio, ...(m.otros ?? [])];
+}
+
 /** La liga de la nota: https, del dominio de su medio, sin ancla ni rastreadores. */
-export function ligaDe(u: string, dominio: string): string | null {
+export function ligaDe(u: string, dominio: string | string[]): string | null {
   let url: URL;
   try {
     url = new URL(limpio(u));
@@ -83,7 +89,8 @@ export function ligaDe(u: string, dominio: string): string | null {
   }
   if (url.protocol === "http:") url.protocol = "https:";
   if (url.protocol !== "https:" || url.username || url.password) return null;
-  if (!bajoDe(url.hostname.toLowerCase(), dominio)) return null;
+  const host = url.hostname.toLowerCase();
+  if (![dominio].flat().some((d) => bajoDe(host, d))) return null;
   url.hash = "";
   for (const k of [...url.searchParams.keys()]) if (/^(utm_|fbclid$|gclid$|outputType$)/i.test(k)) url.searchParams.delete(k);
   const s = url.toString();
@@ -114,7 +121,7 @@ export function leeFeed(xml: string, medio: Medio, tope = 60): Nota[] {
       const m = b.match(/<link\b[^>]*?href=["']([^"']+)["'][^>]*>/i);
       liga = m ? m[1] : campo(b, ["guid", "id"]);
     }
-    const url = ligaDe(liga, medio.dominio);
+    const url = ligaDe(liga, dominiosDe(medio));
     if (titulo.length < 8 || !url) continue;
     out.push({
       medio: medio.nombre, titulo, url,
