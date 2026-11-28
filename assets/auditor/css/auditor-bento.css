@@ -85,6 +85,9 @@
 .avb-box:focus-within { border-color: #9db6e6; box-shadow: 0 10px 34px rgba(5, 16, 40, .28), 0 0 0 3px rgba(157, 182, 230, .55); }
 .avb-box.avb-sobre { border-color: var(--avb-azul); background: #f6f9ff; }
 .avb-caja-t { margin: 2px 6px 6px; font-size: 18px; font-weight: 700; color: var(--avb-tinta); }
+/* Ronda 45: el cuerpo de la caja no cambia el acomodo (sus hijos siguen siendo renglones de la rejilla); la flecha solo existe en celular. */
+.avb-box-cuerpo { display: contents; }
+.avb-caja-flecha { display: none; }
 .avb-adjuntos { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .avb-muestra {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px; border: 0; border-radius: 10px;
@@ -304,7 +307,6 @@
 .avb-mesa-x-tx { display: none; }
 @media (max-width: 980px) {
   .avb-lienzo { padding: 24px 16px 48px; gap: 22px; }
-  .avb-quienes { padding: 16px 18px; }
   .avb-rota { padding: 10px 16px; }
   .avb-box { padding: 14px 14px; }
   .avb-barra { padding: 8px 16px; }
@@ -326,19 +328,22 @@
   .avb-mesa-x { width: auto; gap: 6px; padding: 0 14px; font: inherit; font-size: 16px; font-weight: 600; }
   .avb-mesa-x-tx { display: inline; }
   .avb-velo { display: none; }
+  /* Ronda 45: la portada en celular va limpia. «¿Quiénes somos?» lo abre el logo de la barra (apartados.js lo suma a su
+     presentación) y la caja abre plegada: su título es el botón, con la flecha a la derecha (auditor-bento.js). */
+  .avb-quienes { display: none; }
+  .avb-cab { margin-top: 22px; }
+  .avb-rota { margin-top: 26px; }
+  .avb:not(.avb-hay) .avb-caja-t { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; margin: 0 0 0 6px; cursor: pointer; }
+  .avb:not(.avb-hay) .avb-caja-flecha { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--avb-tinta); cursor: pointer; }
+  .avb-caja-flecha svg { transition: transform .2s ease-out; }
+  .avb-caja-flecha[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .avb:not(.avb-hay) .avb-box.avb-plegada { padding-top: 8px; padding-bottom: 8px; }
+  .avb:not(.avb-hay) .avb-box.avb-plegada .avb-box-cuerpo { display: none; }
 }
 @media (min-width: 981px) { .avb-barra-tk { display: none; } }
-/* Ronda 28B: en celular «¿Quiénes somos?» se pliega (auditor-bento.js lo cierra al abrir) para que la caja quede en la
-   primera pantalla; su título es el botón, de 44 px. */
 @media (max-width: 700px) {
   .avb-lienzo { gap: 14px; padding-top: 14px; }
   .avb-cab { gap: 10px; }
-  .avb-quienes { padding: 0 16px; }
-  .avb-quienes > summary { pointer-events: auto; cursor: pointer; display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
-  .avb-quienes > summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid #c9d6f2; border-bottom: 2px solid #c9d6f2; transform: rotate(45deg); margin: 0 4px 4px 12px; }
-  .avb-quienes[open] > summary::after { transform: rotate(225deg); margin-bottom: -4px; }
-  .avb-quienes h2 { margin: 0; font-size: 16px; }
-  .avb-quienes p { padding-bottom: 14px; font-size: 16px; }
 }
 @media (max-width: 600px) {
   .avb-tit { font-size: 26px; }
@@ -355,7 +360,7 @@
   .avb-conteos li, .avb-pie-ligas { font-size: 16px; }
   .avb-chatcard, .avb-lector { padding: 16px; }
 }
-@media (prefers-reduced-motion: reduce) { .avb-box, .avb-acc, .avb-mesa, .avb-tour-luz { transition: none; } .avb-rota-viva li.avb-rota-on { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .avb-box, .avb-acc, .avb-mesa, .avb-tour-luz, .avb-caja-flecha svg { transition: none; } .avb-rota-viva li.avb-rota-on { animation: none; } }
 
 /* Ronda 29: la hoja de resultado. Con una pregunta (`avb-hay`), el encabezado se guarda, la plática sube arriba de la caja
    y crece con la página (sin ventana con barra propia); su barra fija dice la última pregunta y lo último que se gastó. */

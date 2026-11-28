@@ -54,6 +54,7 @@ TRAZOS = {
     'boleto': '<path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/>',
     'matraz': '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>',
     'cerrar': '<path d="M6 6l12 12M18 6 6 18"/>',
+    'abajo': '<path d="m6 9 6 6 6-6"/>',
     'carpeta': '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
     'marcador': '<path d="M6 3h12v18l-6-4-6 4z"/>',
     'liga': '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
@@ -278,7 +279,8 @@ def _caja():
         m, _e(p), _e(p), 'true' if m == ini else 'false', ico(i), n,
         ' <i class="avb-pro" aria-label="Pro">Pro</i>' if m == 'inspector' else '') for m, i, n, p in SEGMENTOS)
     return '''<form class="avb-box" id="avbForm" autocomplete="off" aria-labelledby="avbCajaT">
-        <p class="avb-caja-t" id="avbCajaT">¿Qué quieres auditar hoy?</p>
+        <p class="avb-caja-t" id="avbCajaT"><span id="avbCajaTx">¿Qué quieres auditar hoy?</span><button type="button" class="avb-caja-flecha" id="avbCajaBtn" aria-controls="avbCajaCuerpo" aria-expanded="true" aria-label="Mostrar u ocultar la caja de pregunta">%s</button></p>
+        <div class="avb-box-cuerpo" id="avbCajaCuerpo">
         <div class="avb-box-arriba">
           <div class="avb-seg" role="group" aria-label="Modo del Auditor">
 %s
@@ -298,7 +300,8 @@ def _caja():
           <button type="submit" id="avbEnvia"><span>Dictaminar</span>%s</button>
         </div>
         <p class="avb-costo" id="avbCosto" aria-live="polite"></p>
-      </form>''' % (seg, html.escape(next(p for m, _i, _n, p in SEGMENTOS if m == ini)), ico('clip'), ACEPTA, ico('matraz'), ico('flecha'))
+        </div>
+      </form>''' % (ico('abajo'), seg, html.escape(next(p for m, _i, _n, p in SEGMENTOS if m == ini)), ico('clip'), ACEPTA, ico('matraz'), ico('flecha'))
 
 
 def _chat(chat):
