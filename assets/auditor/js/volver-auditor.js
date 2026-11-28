@@ -137,12 +137,28 @@
     var lado = document.getElementById('avbLado');
     if (!lado) return;
     var btn = document.getElementById('avbLadoMenu');
-    if (btn) btn.addEventListener('click', function () {
-      var abre = !lado.classList.contains('avb-lado-abierto');
+    /* Ronda 44: en celular el menú abierto cubre el resto de la pantalla y la página de atrás no se desplaza
+       (civico.css solo lo aplica hasta 980 px). Se cierra con «Cerrar», con Escape y al tocar un destino o un botón. */
+    var cuerpo = document.getElementById('avbLadoCuerpo'), raiz = document.documentElement;
+    function menu(abre) {
+      if (abre) raiz.style.setProperty('--avb-lado-top', Math.max(0, Math.floor(lado.getBoundingClientRect().bottom) - 1) + 'px');
       lado.classList.toggle('avb-lado-abierto', abre);
+      raiz.classList.toggle('avb-sin-scroll', abre);
       btn.setAttribute('aria-expanded', abre ? 'true' : 'false');
       btn.querySelector('span').textContent = abre ? 'Cerrar' : 'Menú';
-    });
+      if (abre && cuerpo) cuerpo.scrollTop = 0;
+    }
+    if (btn) {
+      btn.addEventListener('click', function () { menu(!lado.classList.contains('avb-lado-abierto')); });
+      if (cuerpo) cuerpo.addEventListener('click', function (ev) {
+        var t = ev.target && ev.target.closest ? ev.target.closest('a[href], button') : null;
+        if (t && lado.classList.contains('avb-lado-abierto')) menu(false);
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && lado.classList.contains('avb-lado-abierto')) { menu(false); try { btn.focus({ preventScroll: true }); } catch (e) { /* nada */ } }
+      });
+      window.addEventListener('pageshow', function (ev) { if (ev.persisted && lado.classList.contains('avb-lado-abierto')) menu(false); });
+    }
     var angosta = window.matchMedia && window.matchMedia('(max-width: 980px)').matches;
     var pd = document.getElementById('avbPort');
     if (pd && angosta) pd.open = false;
