@@ -1,7 +1,286 @@
 {
- "actualizado": "28 de noviembre de 2026",
+ "actualizado": "29 de noviembre de 2026",
  "nota": "Titulares que junta herramientas/recolectar_noticias.py, sin verificar. Solo titular, medio, fecha y liga; nunca el texto de la nota.",
  "notas": [
+  {
+   "titulo": "Presupuesto de Egresos 2027 se publica en DOF; gasto superará 10 billones de pesos",
+   "medio": "sdpnoticias",
+   "fecha": "27 de noviembre de 2026",
+   "url": "https://www.sdpnoticias.com/mexico/presupuesto-de-egresos-2027-se-publica-en-dof-gasto-superara-10-billones-de-pesos/",
+   "tema": "presupuesto",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://www.sdpnoticias.com/mexico/presupuesto-de-egresos-2027-se-publica-en-dof-gasto-superara-10-billones-de-pesos/"
+  },
+  {
+   "titulo": "Eleva Standard & Poor’s nota financiera de Torreón, destacan liquidez y cero deuda",
+   "medio": "El Siglo de Torreón",
+   "fecha": "29 de noviembre de 2026",
+   "url": "https://www.elsiglodetorreon.com.mx/noticia/2026/eleva-standard-poors-nota-financiera-de-torreon-destacan-liquidez-y-cero-deuda.html",
+   "tema": "deuda",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://www.elsiglodetorreon.com.mx/noticia/2026/eleva-standard-poors-nota-financiera-de-torreon-destacan-liquidez-y-cero-deuda.html"
+  },
+  {
+   "titulo": "Sheinbaum presume que Pemex cerrará 2026 con 20 mil MDD menos de deuda",
+   "medio": "Diario de Confianza",
+   "fecha": "29 de noviembre de 2026",
+   "url": "https://diariodeconfianza.mx/sheinbaum-presume-que-pemex-cerrara-2026-con-20-mil-mdd-menos-de-deuda/",
+   "tema": "empresas",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://diariodeconfianza.mx/sheinbaum-presume-que-pemex-cerrara-2026-con-20-mil-mdd-menos-de-deuda/"
+  },
+  {
+   "titulo": "Sheinbaum asegura que deuda de Pemex será menor a 70 mdd en 2026",
+   "medio": "elcongresista",
+   "fecha": "28 de noviembre de 2026",
+   "url": "https://elcongresista.mx/finanzas/sheinbaum-deuda-pemex-2026",
+   "tema": "empresas",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://elcongresista.mx/finanzas/sheinbaum-deuda-pemex-2026"
+  },
+  {
+   "titulo": "‘Rescatamos a Pemex’: Sheinbaum prevé que deuda de la petrolera sea menor a 70 mdd al cierre de 2026",
+   "medio": "El Financiero",
+   "fecha": "28 de noviembre de 2026",
+   "url": "https://www.elfinanciero.com.mx/nacional/2026/11/28/rescatamos-a-pemex-sheinbaum-preve-que-deuda-de-la-petrolera-sea-menor-a-70-mdd-al-cierre-de-2026/",
+   "tema": "empresas",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://www.elfinanciero.com.mx/nacional/2026/11/28/rescatamos-a-pemex-sheinbaum-preve-que-deuda-de-la-petrolera-sea-menor-a-70-mdd-al-cierre-de-2026/"
+  },
+  {
+   "titulo": "Pemex ampliará producción en el Golfo de México con tres plataformas y 16 pozos",
+   "medio": "UnoTV on MSN",
+   "fecha": "28 de noviembre de 2026",
+   "url": "https://www.msn.com/es-mx/dinero/general/pemex-ampliar%C3%A1-producci%C3%B3n-en-el-golfo-de-m%C3%A9xico-con-tres-plataformas-y-16-pozos/ar-AA2irpW0",
+   "tema": "empresas",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://www.msn.com/es-mx/dinero/general/pemex-ampliar%C3%A1-producci%C3%B3n-en-el-golfo-de-m%C3%A9xico-con-tres-plataformas-y-16-pozos/ar-AA2irpW0"
+  },
+  {
+   "titulo": "Decreto presidencial amenaza al IMSS y al ISSSTE: diputado",
+   "medio": "El Siglo de Torreón",
+   "fecha": "10 de abril de 2026",
+   "url": "https://www.elsiglodetorreon.com.mx/noticia/2026/decreto-presidencial-amenaza-al-imss-y-al-issste-diputado.html",
+   "tema": "salud",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://www.elsiglodetorreon.com.mx/noticia/2026/decreto-presidencial-amenaza-al-imss-y-al-issste-diputado.html"
+  },
+  {
+   "titulo": "Trabajadores del IMSS temen que con la llegada de la cobertura universal de salud se agraven las cargas laborales y las condiciones precarias en la atención médica.",
+   "medio": "Expansión Política",
+   "fecha": "9 de noviembre de 2026",
+   "url": "https://politica.expansion.mx/mexico/2026/11/09/servicio-universal-salud-presion-economica-laboral-imss",
+   "tema": "salud",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://politica.expansion.mx/mexico/2026/11/09/servicio-universal-salud-presion-economica-laboral-imss"
+  },
+  {
+   "titulo": "Estados y municipios enfrentan presiones financieras: Moody's",
+   "medio": "El Economista",
+   "fecha": "23 de julio de 2026",
+   "url": "https://www.eleconomista.com.mx/estados/estados-municipios-enfrentan-presiones-financieras-moody-s-20260724-824825.html",
+   "tema": "estados",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://www.eleconomista.com.mx/estados/estados-municipios-enfrentan-presiones-financieras-moody-s-20260724-824825.html"
+  },
+  {
+   "titulo": "Participaciones federales registran su primera disminución desde el 2020",
+   "medio": "El Economista",
+   "fecha": "18 de octubre de 2026",
+   "url": "https://www.eleconomista.com.mx/estados/participaciones-federales-registran-primera-disminucion-20261019-839461.html",
+   "tema": "estados",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://www.eleconomista.com.mx/estados/participaciones-federales-registran-primera-disminucion-20261019-839461.html"
+  },
+  {
+   "titulo": "Nuevo León activará fondo para proteger a municipios ante caída de participaciones federales",
+   "medio": "SDPnoticias",
+   "fecha": "14 de julio de 2026",
+   "url": "https://www.sdpnoticias.com/estados/nuevo-leon/nuevo-leon-activara-fondo-para-proteger-a-municipios-ante-caida-de-participaciones-federales/",
+   "tema": "estados",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://www.sdpnoticias.com/estados/nuevo-leon/nuevo-leon-activara-fondo-para-proteger-a-municipios-ante-caida-de-participaciones-federales/"
+  },
+  {
+   "titulo": "Anulan multa a Salinas Pliego por caso Unefon",
+   "medio": "Grupo Animal",
+   "fecha": "8 de agosto de 2012",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQQnMyNjM2U01LMzdLRlRxM1BZa0xqMndmM1V4MWZBTk5BX0ZFbmR5MG96a0dvcm9Lc0pUbjM5T1F1NEJlaHYyZTljWHp6RDNLTWMzVWh3WE5kam4zRGNMcnZQOXBYbUlJNXFHUDJGQUVWU1EtcHJCMmkyeEhoUXZvRHJKdGhjSDQ?oc=5",
+   "tema": "medios",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQQnMyNjM2U01LMzdLRlRxM1BZa0xqMndmM1V4MWZBTk5BX0ZFbmR5MG96a0dvcm9Lc0pUbjM5T1F1NEJlaHYyZTljWHp6RDNLTWMzVWh3WE5kam4zRGNMcnZQOXBYbUlJNXFHUDJGQUVWU1EtcHJCMmkyeEhoUXZvRHJKdGhjSDQ?oc=5"
+  },
+  {
+   "titulo": "Niñez migrante: defendida en el papel, violentada en los hechos",
+   "medio": "Grupo Animal",
+   "fecha": "9 de julio de 2023",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQb254TnVnYXE2enZhWDh1MG9qcV92X0JjektIVk42SXVSUjllWVY3OWVydk5lXzBlMnJKT19pMElielR3bWdrSXZoN3EzN2RXZ1FFV2prN3k5blllMm5WX2VoemlmMldWS0FESGQyUWZWUGVSbzg1WEJ6SXBodTBjYTlFOWMzaEN2VjNvaUxGekVYMFpqSFJzUGdVNTlCeVNTUGpLaGZ6QXpnUQ?oc=5",
+   "tema": "medios",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQb254TnVnYXE2enZhWDh1MG9qcV92X0JjektIVk42SXVSUjllWVY3OWVydk5lXzBlMnJKT19pMElielR3bWdrSXZoN3EzN2RXZ1FFV2prN3k5blllMm5WX2VoemlmMldWS0FESGQyUWZWUGVSbzg1WEJ6SXBodTBjYTlFOWMzaEN2VjNvaUxGekVYMFpqSFJzUGdVNTlCeVNTUGpLaGZ6QXpnUQ?oc=5"
+  },
+  {
+   "titulo": "Médicos anuncian nueva marcha nacional: piden más personal, medicamentos y material",
+   "medio": "Grupo Animal",
+   "fecha": "2 de agosto de 2016",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBteVRYcU1qRjk0MTdrOGVYbF84bF90c2o2cWlBQTRfMWZOWkZZdDNtZGtwS3FKTUV0QkhCV2Q1cUxQU0NjMVZOUGEzTWFHVlNpSW1PcHFPQU9IOUFwSElnN2ZQa1A0ZFRHVldHMmhxdFBnTUEyVW9GQXJrbUk4dw?oc=5",
+   "tema": "medios",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBteVRYcU1qRjk0MTdrOGVYbF84bF90c2o2cWlBQTRfMWZOWkZZdDNtZGtwS3FKTUV0QkhCV2Q1cUxQU0NjMVZOUGEzTWFHVlNpSW1PcHFPQU9IOUFwSElnN2ZQa1A0ZFRHVldHMmhxdFBnTUEyVW9GQXJrbUk4dw?oc=5"
+  },
+  {
+   "titulo": "Miles de estudiantes exigen a Duarte pago y más recursos para la Universidad Veracruzana",
+   "medio": "Grupo Animal",
+   "fecha": "27 de febrero de 2016",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQQXhSdmg5Z2d0czlkUWRDeTdoeHhzejZlRDRsdzduUGdtSGdJWjdMaFZUd0R5NmE5ZVhpbVU2Mkt6djFpUU5sdDBuRG1kYXE0QjVCX0Q0NzBPTkJlWlc4VF91QkR3N3hfOGZMVGlPVk1xTTJjMjd6dTBRV212RTdjQ3VGMXVSUDUyRHI3eDZrVV9ibDNYWmQtZ1dsWXpQN0hOcjhzV2ZqT2hvZUxjcURvVU9odnpmTVpwU0s0ZGNheWg?oc=5",
+   "tema": "medios",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQQXhSdmg5Z2d0czlkUWRDeTdoeHhzejZlRDRsdzduUGdtSGdJWjdMaFZUd0R5NmE5ZVhpbVU2Mkt6djFpUU5sdDBuRG1kYXE0QjVCX0Q0NzBPTkJlWlc4VF91QkR3N3hfOGZMVGlPVk1xTTJjMjd6dTBRV212RTdjQ3VGMXVSUDUyRHI3eDZrVV9ibDNYWmQtZ1dsWXpQN0hOcjhzV2ZqT2hvZUxjcURvVU9odnpmTVpwU0s0ZGNheWg?oc=5"
+  },
+  {
+   "titulo": "Con Karime al frente, el DIF-Veracruz entregó más de 415 millones a red de 33 empresas fantasma",
+   "medio": "Grupo Animal",
+   "fecha": "13 de julio de 2023",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE14NTlzSXdfMVZEUkFTSVlwMmNTN20wdzlJalZ5aGM4TzVlWThmaEl0U3pRU0UyUjRTbVNld09xUWlyNUlEb2xndlZIdVBaWEhCQ05lN3J1NkpBRzg0ZWFlSkppSmkzNjBOWDVqQ0hn?oc=5",
+   "tema": "medios",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMibkFVX3lxTE14NTlzSXdfMVZEUkFTSVlwMmNTN20wdzlJalZ5aGM4TzVlWThmaEl0U3pRU0UyUjRTbVNld09xUWlyNUlEb2xndlZIdVBaWEhCQ05lN3J1NkpBRzg0ZWFlSkppSmkzNjBOWDVqQ0hn?oc=5"
+  },
+  {
+   "titulo": "Detienen al sobrino del exgobernador César Duarte en Chihuahua; lo acusan de peculado",
+   "medio": "Grupo Animal",
+   "fecha": "8 de septiembre de 2017",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1Va2cxOGdxV2FEdFM5YzVHNDFVSEdvMDk3ZU1ITXp2WFJLeU5NYW0yaXlmUGd6SlROUlB2UHdYV083dTFycld4WDVKUjJHWTJUVlFoSDlvU1dYdnItVlMyY1kwMnh1bC1meUdZYXRjWS0tYUE?oc=5",
+   "tema": "medios",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1Va2cxOGdxV2FEdFM5YzVHNDFVSEdvMDk3ZU1ITXp2WFJLeU5NYW0yaXlmUGd6SlROUlB2UHdYV083dTFycld4WDVKUjJHWTJUVlFoSDlvU1dYdnItVlMyY1kwMnh1bC1meUdZYXRjWS0tYUE?oc=5"
+  },
+  {
+   "titulo": "Aprobarán diputados reforma contra abusos de aseguradoras y hospitales privados",
+   "medio": "La Jornada",
+   "fecha": "29 de noviembre de 2026",
+   "url": "https://www.jornada.com.mx/noticia/2026/11/29/politica/aprobaran-diputados-reforma-contra-abusos-de-aseguradoras-y-hospitales-privados",
+   "tema": "medios",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://www.jornada.com.mx/noticia/2026/11/29/politica/aprobaran-diputados-reforma-contra-abusos-de-aseguradoras-y-hospitales-privados"
+  },
+  {
+   "titulo": "México: del vuelco estructural al insuficiente crecimiento",
+   "medio": "La Jornada",
+   "fecha": "28 de noviembre de 2026",
+   "url": "https://www.jornada.com.mx/noticia/2026/11/29/opinion/mexico-del-vuelco-estructural-al-insuficiente-crecimiento",
+   "tema": "medios",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://www.jornada.com.mx/noticia/2026/11/29/opinion/mexico-del-vuelco-estructural-al-insuficiente-crecimiento"
+  },
+  {
+   "titulo": "Crisis en los restaurantes de EU; récord de quiebras desde 2020",
+   "medio": "La Jornada",
+   "fecha": "28 de noviembre de 2026",
+   "url": "https://www.jornada.com.mx/noticia/2026/11/28/economia/crisis-en-los-restaurantes-de-eu-record-de-quiebras-desde-2020",
+   "tema": "medios",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://www.jornada.com.mx/noticia/2026/11/28/economia/crisis-en-los-restaurantes-de-eu-record-de-quiebras-desde-2020"
+  },
+  {
+   "titulo": "Azucena Cisneros recorre más de 250 colonias de Ecatepec para definir prioridades del presupuesto 2027",
+   "medio": "La Jornada",
+   "fecha": "28 de noviembre de 2026",
+   "url": "https://www.jornada.com.mx/noticia/2026/11/28/estados/azucena-cisneros-recorre-mas-de-250-colonias-de-ecatepec-para-definir-prioridades-del-presupuesto-2027",
+   "tema": "medios",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://www.jornada.com.mx/noticia/2026/11/28/estados/azucena-cisneros-recorre-mas-de-250-colonias-de-ecatepec-para-definir-prioridades-del-presupuesto-2027"
+  },
+  {
+   "titulo": "Sheinbaum resalta avances en la soberanía energética; logra México récord en refinación de crudo con 1.4 millones de barriles al día",
+   "medio": "La Jornada",
+   "fecha": "28 de noviembre de 2026",
+   "url": "https://www.jornada.com.mx/noticia/2026/11/28/economia/sheinbaum-resalta-recuperacion-energetica-de-mexico-refinerias-procesaron-14-millones-de-barriles-diarios",
+   "tema": "medios",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://www.jornada.com.mx/noticia/2026/11/28/economia/sheinbaum-resalta-recuperacion-energetica-de-mexico-refinerias-procesaron-14-millones-de-barriles-diarios"
+  },
+  {
+   "titulo": "¡Boletos al 2X1! México vence a Haití ; clasifica al Mundial Femenil 2027 y a Juegos Olímpicos",
+   "medio": "El Financiero",
+   "fecha": "28 de noviembre de 2026",
+   "url": "https://www.elfinanciero.com.mx/deportes/2026/11/28/mexico-vs-haiti-femenil-en-vivo-resultado-del-partido-por-el-boleto-al-mundial-2027/",
+   "tema": "medios",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://www.elfinanciero.com.mx/deportes/2026/11/28/mexico-vs-haiti-femenil-en-vivo-resultado-del-partido-por-el-boleto-al-mundial-2027/"
+  },
+  {
+   "titulo": "¿No traes ‘morralla’? Hacienda aclara que pagos con efectivo en gasolineras seguirán luego de diciembre",
+   "medio": "El Financiero",
+   "fecha": "28 de noviembre de 2026",
+   "url": "https://www.elfinanciero.com.mx/economia/2026/11/28/no-traes-morralla-hacienda-aclara-que-pagos-con-efectivo-en-gasolineras-seguiran-luego-de-diciembre/",
+   "tema": "medios",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://www.elfinanciero.com.mx/economia/2026/11/28/no-traes-morralla-hacienda-aclara-que-pagos-con-efectivo-en-gasolineras-seguiran-luego-de-diciembre/"
+  },
+  {
+   "titulo": "Reporta Hacienda caída de ingresos petroleros por 13.6 mmdp",
+   "medio": "Proceso",
+   "fecha": "30 de julio de 2007",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNLV9SVnJvYlk0cGVWUi1TNlljUnFQVkhPVkpadU03a3JDWnE2bV82b3NYTk9HVF9VaFpKY015VUVRRkxHbHRhaVdGa1hNUEdiS19Rbm5RM0xSRkI1MTJsU3NFS3ZPbkt6alljSlEwSkJUeDhxdWxzZm5jQUE2ZHM5ZTlGZWt0QXRMZklKWGRxNzNRTFJoNVF1U0JTVFp3b2IxUmNvRERnSy13ZllQSzZKS2RCZEpUUQ?oc=5",
+   "tema": "medios",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNLV9SVnJvYlk0cGVWUi1TNlljUnFQVkhPVkpadU03a3JDWnE2bV82b3NYTk9HVF9VaFpKY015VUVRRkxHbHRhaVdGa1hNUEdiS19Rbm5RM0xSRkI1MTJsU3NFS3ZPbkt6alljSlEwSkJUeDhxdWxzZm5jQUE2ZHM5ZTlGZWt0QXRMZklKWGRxNzNRTFJoNVF1U0JTVFp3b2IxUmNvRERnSy13ZllQSzZKS2RCZEpUUQ?oc=5"
+  },
+  {
+   "titulo": "Pago exclusivamente digital en gasolineras y casetas entrará en vigor en 2027",
+   "medio": "Proceso",
+   "fecha": "29 de noviembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNZ2tXN2toSDM5QmhIa3BhTFpSd3RPVUh2QmUzNXdHdTJkUEZseHhMb2dRRXlFWkczTWdHRmFiV2k4Rjc1c2VfMDgyTm10QUNVd09BcXl5UVJLLWhsQnAxX1kyMlpoWGtqd3dBV2RwSWYycUtlVGlRNmNycnItdE5leTc0LW5iV3JvTjFhS1JWTmREZEZsSHpna2trZzB1cFJqV0RIZGlaQWNZQ191OUZ4M3hmczNsbE03OTczLVE2U0FGdVpHeDJWX3pkWGtFSlNa?oc=5",
+   "tema": "medios",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNZ2tXN2toSDM5QmhIa3BhTFpSd3RPVUh2QmUzNXdHdTJkUEZseHhMb2dRRXlFWkczTWdHRmFiV2k4Rjc1c2VfMDgyTm10QUNVd09BcXl5UVJLLWhsQnAxX1kyMlpoWGtqd3dBV2RwSWYycUtlVGlRNmNycnItdE5leTc0LW5iV3JvTjFhS1JWTmREZEZsSHpna2trZzB1cFJqV0RIZGlaQWNZQ191OUZ4M3hmczNsbE03OTczLVE2U0FGdVpHeDJWX3pkWGtFSlNa?oc=5"
+  },
+  {
+   "titulo": "UIF presenta denuncias contra Guadalupe Taddei por lavado de dinero y delitos fiscales",
+   "medio": "Proceso",
+   "fecha": "29 de noviembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOelY0SDRFZnhLeU5iVE4zWko4YnFiSm5MUjI0UHZPUUIwanlYaWVUalQ5b0MwRElQYnp3ZXNlaElpWm9rMlY3Mk56Vlo3NjUtaUxVTXNLS3lzMFVaRnR3bTRqUGtxc2I4SnFEeVBzN3RMenhYMC00elgwTlJGUmpqRGFOVzBVSDJBTG9uOEl5R3ZleFZWSmdkZUtSdkhJYURNN2tVWVNRNUVDdElYeUs5UEtKTUZfSEJzajdDSldlWVBDNUNwd2JxV0FaU3VfRnRyaWJBQTdLcDJ3bEs2VGc?oc=5",
+   "tema": "medios",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOelY0SDRFZnhLeU5iVE4zWko4YnFiSm5MUjI0UHZPUUIwanlYaWVUalQ5b0MwRElQYnp3ZXNlaElpWm9rMlY3Mk56Vlo3NjUtaUxVTXNLS3lzMFVaRnR3bTRqUGtxc2I4SnFEeVBzN3RMenhYMC00elgwTlJGUmpqRGFOVzBVSDJBTG9uOEl5R3ZleFZWSmdkZUtSdkhJYURNN2tVWVNRNUVDdElYeUs5UEtKTUZfSEJzajdDSldlWVBDNUNwd2JxV0FaU3VfRnRyaWJBQTdLcDJ3bEs2VGc?oc=5"
+  },
+  {
+   "titulo": "Morena acusa a Alessandra Rojo de la Vega de usar disturbios en el Congreso de CDMX para evadir rendición de cuentas",
+   "medio": "Proceso",
+   "fecha": "24 de noviembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOVHRaS3U0Umc2b1AtazF5R2F1cW0wRkExT2ZVeWxTZFJEalloRXAtS0pvU3FPZEU3VG1XZkRmb2RXZ1FGLXV1MzJVN3p6SXZSeDJvaW5YMjYxZW4zTTkza1d2dUE0b0hzdTJPTktfeURrazloekx4Snd6X0F2MUt5TzBaTW5XblhLTmFvRHVHWk1kd0JVdk5WUnVBaDNjRWpLVENBd1NzbXNPQ2dma1BSQ19xbVpCZmVvcm5wVEI3cDQxYzRFWms1MkVtazhkdG1saWlWb0JPVmU2a25lbXNYT2N1N0VWQjZlcEpTckRNejZzOF82QVlEWDFlMlEyWjVaSUtvNHBtX3J2VlZa?oc=5",
+   "tema": "medios",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOVHRaS3U0Umc2b1AtazF5R2F1cW0wRkExT2ZVeWxTZFJEalloRXAtS0pvU3FPZEU3VG1XZkRmb2RXZ1FGLXV1MzJVN3p6SXZSeDJvaW5YMjYxZW4zTTkza1d2dUE0b0hzdTJPTktfeURrazloekx4Snd6X0F2MUt5TzBaTW5XblhLTmFvRHVHWk1kd0JVdk5WUnVBaDNjRWpLVENBd1NzbXNPQ2dma1BSQ19xbVpCZmVvcm5wVEI3cDQxYzRFWms1MkVtazhkdG1saWlWb0JPVmU2a25lbXNYT2N1N0VWQjZlcEpTckRNejZzOF82QVlEWDFlMlEyWjVaSUtvNHBtX3J2VlZa?oc=5"
+  },
+  {
+   "titulo": "29N Elecciones en España: La gran partida",
+   "medio": "Proceso",
+   "fecha": "28 de noviembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNWmJIc2FWUThEN0RwWUNBaEJ1RUpvSHQxTlczQW1kN3FGQ0h0XzMtRGt4eFoxUVg1XzJrR3BYQnVKQWRob2JKd2RpN2Fmc0swNkxFTjRpbWZTTGhXcDVmWTk5RFlYNl9RSGxYVWhlQTFqdUMxbVBrcUxkUGhkb0psRF9GR0JQbXMwNERDd0djd00yWkJIWmhzMHhQcnA5cDQ?oc=5",
+   "tema": "medios",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNWmJIc2FWUThEN0RwWUNBaEJ1RUpvSHQxTlczQW1kN3FGQ0h0XzMtRGt4eFoxUVg1XzJrR3BYQnVKQWRob2JKd2RpN2Fmc0swNkxFTjRpbWZTTGhXcDVmWTk5RFlYNl9RSGxYVWhlQTFqdUMxbVBrcUxkUGhkb0psRF9GR0JQbXMwNERDd0djd00yWkJIWmhzMHhQcnA5cDQ?oc=5"
+  },
+  {
+   "titulo": "En vísperas de la llegada del EZLN, familias buscadoras suspenden diálogo con la FGR",
+   "medio": "Proceso",
+   "fecha": "28 de noviembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeVg5N0VpVF91RWpnMDRPMjFzRVZ5NWFaVTNtc1B5T21HV3ZNVFIwdVNsX0xUa21GQlRpay1RcmdKcG82SUtvMDcwN05zaVNvWExKM0U4X0xDdTlGT3ZnWGhSTGgwMEFfZklUN3RtSDZBMEZFcDNRd3ctdGhEOWJDcWhnNnlYY2dORkxwMUZSaDBHU28zNFdsX1p0NU83LW9PQWNfajVYTDY3SWc?oc=5",
+   "tema": "medios",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeVg5N0VpVF91RWpnMDRPMjFzRVZ5NWFaVTNtc1B5T21HV3ZNVFIwdVNsX0xUa21GQlRpay1RcmdKcG82SUtvMDcwN05zaVNvWExKM0U4X0xDdTlGT3ZnWGhSTGgwMEFfZklUN3RtSDZBMEZFcDNRd3ctdGhEOWJDcWhnNnlYY2dORkxwMUZSaDBHU28zNFdsX1p0NU83LW9PQWNfajVYTDY3SWc?oc=5"
+  },
+  {
+   "titulo": "\"Perdimos la fe en la justicia\": El hijo del Guardián de la Monarca revela cómo mantiene vivo el legado de su padre",
+   "medio": "Expansión Política",
+   "fecha": "29 de noviembre de 2026",
+   "url": "https://politica.expansion.mx/mexico/2026/11/29/homero-gomez-hijo-santuario-mariposa-monarca",
+   "tema": "medios",
+   "visto": "29 de noviembre de 2026",
+   "grupo": "https://politica.expansion.mx/mexico/2026/11/29/homero-gomez-hijo-santuario-mariposa-monarca"
+  },
   {
    "titulo": "¿Cuánto presupuesto tendrá el INE en 2027?",
    "medio": "El Heraldo de México",
@@ -3322,285 +3601,6 @@
    "tema": "impuestos",
    "visto": "20 de noviembre de 2026",
    "grupo": "https://www.eluniversal.com.mx/cartera/sat-logra-nuevo-record-en-recaudacion-de-impuestos-en-noviembre-con-49-billones-de-pesos/"
-  },
-  {
-   "titulo": "Reprueban 75% de entidades en transparencia fiscal; opacidad en licitaciones y adjudicación directa: aregional",
-   "medio": "La Crónica de Hoy",
-   "fecha": "17 de septiembre de 2026",
-   "url": "https://www.cronica.com.mx/nacional/2026/09/17/reprueban-75-de-entidades-en-transparencia-fiscal-opacidad-en-licitaciones-y-adjudicacion-directa-aregional/",
-   "tema": "contratos",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://www.cronica.com.mx/nacional/2026/09/17/reprueban-75-de-entidades-en-transparencia-fiscal-opacidad-en-licitaciones-y-adjudicacion-directa-aregional/"
-  },
-  {
-   "titulo": "Defiende Calderón Alipi adjudicaciones directas del 2024",
-   "medio": "tabasco.quadratin",
-   "fecha": "19 de noviembre de 2026",
-   "url": "https://tabasco.quadratin.com.mx/salud/defiende-calderon-alipi-adjudicaciones-directas-del-2024/",
-   "tema": "contratos",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://tabasco.quadratin.com.mx/salud/defiende-calderon-alipi-adjudicaciones-directas-del-2024/"
-  },
-  {
-   "titulo": "El Gobierno de Alejandro Armenta compró por adjudicación directa un helicóptero por 115.7 millones de pesos",
-   "medio": "El Diario",
-   "fecha": "20 de octubre de 2026",
-   "url": "https://diario.mx/nacional/2026/oct/21/vuelos-morenistas-1144484.html",
-   "tema": "contratos",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://diario.mx/nacional/2026/oct/21/vuelos-morenistas-1144484.html"
-  },
-  {
-   "titulo": "Más de 2 mil 400 empresas falsearon información para obtener contratos del Gobierno de México y recibieron multas por 2 mil 182 millones de pesos e inhabilitaciones de hasta ...",
-   "medio": "El Imparcial",
-   "fecha": "13 de julio de 2026",
-   "url": "https://www.elimparcial.com/mexico/2026/07/13/mas-de-2-mil-400-empresas-falsearon-informacion-para-obtener-contratos-del-gobierno-de-mexico-y-recibieron-multas-por-2-mil-182-millones-de-pesos-e-inhabilitaciones-de-hasta-siete-anos/",
-   "tema": "contratos",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://www.elimparcial.com/mexico/2026/07/13/mas-de-2-mil-400-empresas-falsearon-informacion-para-obtener-contratos-del-gobierno-de-mexico-y-recibieron-multas-por-2-mil-182-millones-de-pesos-e-inhabilitaciones-de-hasta-siete-anos/"
-  },
-  {
-   "titulo": "Piden investigar posibles irregularidades en contratos por adjudicación directa en Azcapotzalco",
-   "medio": "Indigo",
-   "fecha": "3 de septiembre de 2026",
-   "url": "https://www.reporteindigo.com/cdmx/piden-investigar-posibles-irregularidades-en-contratos-por-adjudicacion-directa-en-azcapotzalco-20260903-0104.html",
-   "tema": "contratos",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://www.reporteindigo.com/cdmx/piden-investigar-posibles-irregularidades-en-contratos-por-adjudicacion-directa-en-azcapotzalco-20260903-0104.html"
-  },
-  {
-   "titulo": "Pemex concentró 59% de la deuda de petroleras de Latam como Petrobras, YPF y Ecopetrol",
-   "medio": "EL CEO",
-   "fecha": "19 de noviembre de 2026",
-   "url": "https://elceo.com/negocios/pemex-deuda-2025-petroleras-latam-fitch-ratings/",
-   "tema": "empresas",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://elceo.com/negocios/pemex-deuda-2025-petroleras-latam-fitch-ratings/"
-  },
-  {
-   "titulo": "S&P cambia a negativa la perspectiva de Pemex y CFE tras ajuste a calificación de México",
-   "medio": "Diario de Yucatán",
-   "fecha": "13 de mayo de 2026",
-   "url": "https://www.yucatan.com.mx/mexico/2026/05/13/sp-perspectiva-calificacion-negativa-pemex-cfemexico-deuda-deficit.html",
-   "tema": "empresas",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://www.yucatan.com.mx/mexico/2026/05/13/sp-perspectiva-calificacion-negativa-pemex-cfemexico-deuda-deficit.html"
-  },
-  {
-   "titulo": "El costo de las pensiones pone presión a Pemex y CFE: deben 2.1 billones de pesos",
-   "medio": "Indigo",
-   "fecha": "13 de agosto de 2026",
-   "url": "https://www.reporteindigo.com/dinero/el-costo-de-las-pensiones-pone-presion-a-pemex-y-cfe-deben-2.1-billones-de-pesos-20260813-0062.html",
-   "tema": "empresas",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://www.reporteindigo.com/dinero/el-costo-de-las-pensiones-pone-presion-a-pemex-y-cfe-deben-2.1-billones-de-pesos-20260813-0062.html"
-  },
-  {
-   "titulo": "Calendario Pensión IMSS 2026: ¿Cuándo depositan el pago de diciembre, el último del año?",
-   "medio": "El Informador",
-   "fecha": "20 de noviembre de 2026",
-   "url": "https://www.informador.mx/economia/calendario-pension-imss-2026-cuando-depositan-el-pago-de-diciembre-el-ultimo-del-ano-20261120-0082.html",
-   "tema": "salud",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://www.informador.mx/economia/calendario-pension-imss-2026-cuando-depositan-el-pago-de-diciembre-el-ultimo-del-ano-20261120-0082.html"
-  },
-  {
-   "titulo": "Presupuesto de salud 2027: falta la caja de compensación",
-   "medio": "El Financiero",
-   "fecha": "21 de septiembre de 2026",
-   "url": "https://www.elfinanciero.com.mx/opinion/colaborador-invitado/2026/09/22/presupuesto-de-salud-2027-falta-la-caja-de-compensacion/",
-   "tema": "salud",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://www.elfinanciero.com.mx/opinion/colaborador-invitado/2026/09/22/presupuesto-de-salud-2027-falta-la-caja-de-compensacion/"
-  },
-  {
-   "titulo": "Solicitará Congreso de CDMX 20% más recursos para 2027; erogará 10 mdp en sueldos y aguinaldos este diciembre",
-   "medio": "La Jornada",
-   "fecha": "20 de noviembre de 2026",
-   "url": "https://www.jornada.com.mx/noticia/2026/11/20/capital/solicitara-congreso-de-cdmx-20-mas-recursos-para-2027-erogara-10-mdp-en-sueldos-y-aguinaldos-este-diciembre",
-   "tema": "medios",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://www.jornada.com.mx/noticia/2026/11/20/capital/solicitara-congreso-de-cdmx-20-mas-recursos-para-2027-erogara-10-mdp-en-sueldos-y-aguinaldos-este-diciembre"
-  },
-  {
-   "titulo": "Envía gobernadora Delfina Gómez Paquete Económico 2027 por 433 mil millones de pesos",
-   "medio": "El Financiero",
-   "fecha": "19 de noviembre de 2026",
-   "url": "https://www.elfinanciero.com.mx/edomex/2026/11/19/envia-gobernadora-delfina-gomez-paquete-economico-2027-por-433-mil-millones-de-pesos/",
-   "tema": "medios",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://www.elfinanciero.com.mx/edomex/2026/11/19/envia-gobernadora-delfina-gomez-paquete-economico-2027-por-433-mil-millones-de-pesos/"
-  },
-  {
-   "titulo": "Secretario de Hacienda presume finanzas sanas y mayores ingresos propios; diputados cuestionan el gasto",
-   "medio": "El Informador",
-   "fecha": "20 de noviembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPLXE1WkVUMlU4LUNHaDFjQUNEM1J2S0xzS1I5ck45SnFFZnR5anZxTXpUUDhVZ1h4dDF4eTNRdTVvSW9tbUxqeGJGZ1kyaTlLOUpwT0VKcjhkWGE0elV6VG80c1h0UmhNV1pDMVRUMlc4eXVGOUxrbXpyQ1FtZmpkTGxiX01POGFjejFlcnJxUXAzdG84LWdnQ1dlajMxWERiTG5aU2hUVGtNbkNON1FseWIxRm1qRVZHcHMyUUZURmlveE80dkpkXzdsN29SMkwxbUZseUpmRVpsXzJKTG1rM1k4alpUU1hmVGhV0gHwAUFVX3lxTFBnTl9ZLS1NSnFxenVUX1JpTWRFa3Q5d2tzUFotRmd2N0c2Q3J6YU5UZlhIeXNIUEFlOUc2aWFyc0lvTVJMME4yYU5vREYxeHNhWExJdEpyZnBpa3FkZmprejJzTE1ITHFoOXl6Q0FNeEtEUW40LXFFbHQyT1VOS1BkODJqalpqalUwMDVCSjhBaUFHbnB1a2hTZnhlQmg4MzdjSURKSHhvZUFBaU5FR0hzOUduRXNCSVYxa285cUVIS09lVGNSN2lnSVlGY2VrNmpNci15WTF6LVdPTDhXa202X2xUWHpURC1zbFVJSTRUSA?oc=5",
-   "tema": "medios",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPLXE1WkVUMlU4LUNHaDFjQUNEM1J2S0xzS1I5ck45SnFFZnR5anZxTXpUUDhVZ1h4dDF4eTNRdTVvSW9tbUxqeGJGZ1kyaTlLOUpwT0VKcjhkWGE0elV6VG80c1h0UmhNV1pDMVRUMlc4eXVGOUxrbXpyQ1FtZmpkTGxiX01POGFjejFlcnJxUXAzdG84LWdnQ1dlajMxWERiTG5aU2hUVGtNbkNON1FseWIxRm1qRVZHcHMyUUZURmlveE80dkpkXzdsN29SMkwxbUZseUpmRVpsXzJKTG1rM1k4alpUU1hmVGhV0gHwAUFVX3lxTFBnTl9ZLS1NSnFxenVUX1JpTWRFa3Q5d2tzUFotRmd2N0c2Q3J6YU5UZlhIeXNIUEFlOUc2aWFyc0lvTVJMME4yYU5vREYxeHNhWExJdEpyZnBpa3FkZmprejJzTE1ITHFoOXl6Q0FNeEtEUW40LXFFbHQyT1VOS1BkODJqalpqalUwMDVCSjhBaUFHbnB1a2hTZnhlQmg4MzdjSURKSHhvZUFBaU5FR0hzOUduRXNCSVYxa285cUVIS09lVGNSN2lnSVlGY2VrNmpNci15WTF6LVdPTDhXa202X2xUWHpURC1zbFVJSTRUSA?oc=5"
-  },
-  {
-   "titulo": "Don Omar en México: ¿Cuánto cuesta el boleto más barato para el concierto?",
-   "medio": "El Informador",
-   "fecha": "20 de noviembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPeHE4bUN2d29BYXJWNzU5dWI4R2ZpRFZuVjVzYVE5V3V0aDZzeVd3dndtSnRQTlNDTGZQcmk3ZTlwVUZFaDRXa1hSZlk0elhoakIyeDlYLW5NaTBYTEx5ZkMxdDB1bThNVFU0Rkd0cTktR1dPVEVXUmhTRVRpMk5SQTRDUDJsMGJNczJobm1LUmxzcXZ0MHU4X0x5T0tWWE4ybmgwbDlER3BwLWF0SU5fV0hwbkhhbFhMNzQxSUN4LTdvMG96cmJyZ0VBajjSAdIBQVVfeXFMUEI5UldXMU85RjhDR0VpREVjYXBDQ3VSejJ4OFRSeTVuVEthOHh2X3JPR3pYdFlBYS00dnVMT1hrUVIxaFJQN1l0bkhfZG9ZaTVEcklONVB3YVFNeHZGLVl0Vk1qSE1sRk42dHViNkVlN3draFhNeDQ2S2NPX0dmbGg5cXB4aDdXYXpnc3U2cjliR1pYbmpnOWtGelVxU1FuZ0J1Vy0za2V2bHNkYUZUMENSNk5jaTlLZlpCZEhRcS1nSEhaWHctMW9pZ1h5Nm9HeHZR?oc=5",
-   "tema": "medios",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPeHE4bUN2d29BYXJWNzU5dWI4R2ZpRFZuVjVzYVE5V3V0aDZzeVd3dndtSnRQTlNDTGZQcmk3ZTlwVUZFaDRXa1hSZlk0elhoakIyeDlYLW5NaTBYTEx5ZkMxdDB1bThNVFU0Rkd0cTktR1dPVEVXUmhTRVRpMk5SQTRDUDJsMGJNczJobm1LUmxzcXZ0MHU4X0x5T0tWWE4ybmgwbDlER3BwLWF0SU5fV0hwbkhhbFhMNzQxSUN4LTdvMG96cmJyZ0VBajjSAdIBQVVfeXFMUEI5UldXMU85RjhDR0VpREVjYXBDQ3VSejJ4OFRSeTVuVEthOHh2X3JPR3pYdFlBYS00dnVMT1hrUVIxaFJQN1l0bkhfZG9ZaTVEcklONVB3YVFNeHZGLVl0Vk1qSE1sRk42dHViNkVlN3draFhNeDQ2S2NPX0dmbGg5cXB4aDdXYXpnc3U2cjliR1pYbmpnOWtGelVxU1FuZ0J1Vy0za2V2bHNkYUZUMENSNk5jaTlLZlpCZEhRcS1nSEhaWHctMW9pZ1h5Nm9HeHZR?oc=5"
-  },
-  {
-   "titulo": "Finanzas sanas… y muchas dudas",
-   "medio": "El Informador",
-   "fecha": "20 de noviembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNWTlvdDdidTVrN1hvVFNLN0x5UmxWN1RvZHhQY0ZONUhzSmcxNS1sWndJSFA1OHg0LU1WTVZTQW1FZWV6bmxHT0syeklLTi1PeHk1R1h2eW9jd3pJT18yYjlnVDdpWW1kTDhrcmVlV0R0N0RIZko4cHRHb1NSMDdnS3NnTUR0aGPSAYwBQVVfeXFMTXpHc1ZKRGdaNFJlSFZQOFEwZXJtUlVIbzcwSENoUktvem9nSG40Z19hQmZRR3NTU1AxeE1GU0NETURvakpVaTN3d0FRa0lwVEx5YlJKQWlCbmNMdW5xam5TS3gySGxUSl9FUHlvMURxTUhoUHFqdGNNZGtLVkVWLWplQ3Fxb0d4TFJHa04?oc=5",
-   "tema": "medios",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNWTlvdDdidTVrN1hvVFNLN0x5UmxWN1RvZHhQY0ZONUhzSmcxNS1sWndJSFA1OHg0LU1WTVZTQW1FZWV6bmxHT0syeklLTi1PeHk1R1h2eW9jd3pJT18yYjlnVDdpWW1kTDhrcmVlV0R0N0RIZko4cHRHb1NSMDdnS3NnTUR0aGPSAYwBQVVfeXFMTXpHc1ZKRGdaNFJlSFZQOFEwZXJtUlVIbzcwSENoUktvem9nSG40Z19hQmZRR3NTU1AxeE1GU0NETURvakpVaTN3d0FRa0lwVEx5YlJKQWlCbmNMdW5xam5TS3gySGxUSl9FUHlvMURxTUhoUHFqdGNNZGtLVkVWLWplQ3Fxb0d4TFJHa04?oc=5"
-  },
-  {
-   "titulo": "Tandeos del SIAPA: Zonas afectadas este lunes 16 de noviembre",
-   "medio": "El Informador",
-   "fecha": "15 de noviembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQeDVMOGoxVXNCRW9Ea21zSUlKMGU4LUJwblZzRjhyWlk1OXZOd1ZVbGJRQ1k3Nm5YLTZlY3FuRGxYQTZYS0RHWDB1ZFplTnNINWNxT3pfS1VLdy1rU0pfNWNOVkJwOXpha1dCM3pOQi1OTjhxZER4NWU4ZEdyR1I1Nm5mRmg1cEhCa3lBVFRVcnlIRVlLcldBS3NySW53aGNCVjBGdDRzMEExSXNsVE5uY21KMNIBuAFBVV95cUxNcDVLWWViU3J5c1VrRHJOWEtUWGNkSXV3NWJkTlNkbVJ3Zml3MWpySDhhYzNSRzZJcWd2R1hhSXpIVmVnMENwc2xaT285X29ReEktZk15YzRZb2t1YWgzZHVPLUlHRV8wWXBQbnpoOGRrU1ZvU3dORTVycmZuZG5UMndyd2NWbWFjcWg0cG9hYmJsS1dabGE4b1BNRENSN29hX1c5cV9naDMzV2ZGR3M0RDRSZEpTY2gy?oc=5",
-   "tema": "medios",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQeDVMOGoxVXNCRW9Ea21zSUlKMGU4LUJwblZzRjhyWlk1OXZOd1ZVbGJRQ1k3Nm5YLTZlY3FuRGxYQTZYS0RHWDB1ZFplTnNINWNxT3pfS1VLdy1rU0pfNWNOVkJwOXpha1dCM3pOQi1OTjhxZER4NWU4ZEdyR1I1Nm5mRmg1cEhCa3lBVFRVcnlIRVlLcldBS3NySW53aGNCVjBGdDRzMEExSXNsVE5uY21KMNIBuAFBVV95cUxNcDVLWWViU3J5c1VrRHJOWEtUWGNkSXV3NWJkTlNkbVJ3Zml3MWpySDhhYzNSRzZJcWd2R1hhSXpIVmVnMENwc2xaT285X29ReEktZk15YzRZb2t1YWgzZHVPLUlHRV8wWXBQbnpoOGRrU1ZvU3dORTVycmZuZG5UMndyd2NWbWFjcWg0cG9hYmJsS1dabGE4b1BNRENSN29hX1c5cV9naDMzV2ZGR3M0RDRSZEpTY2gy?oc=5"
-  },
-  {
-   "titulo": "¿Cómo obtener el 65% de descuento en multas viales en Jalisco por el Buen Fin 2026?",
-   "medio": "El Informador",
-   "fecha": "14 de noviembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNOE9vaVowMHR1MnhJOEZUT1hZRGI4UFFqcm5vZnk3bjluWUVnUHV0Y3VzdzhVMkQzZzl6R0trTkRHMjE1ZW9oOGlScENENHBVS2kzWjdNVVA2MXVobTVFMU9wWkhJVk54eHZITlFRNi0wd1J0eHhqRXZTd1BoSWU3VU5YaDhJNHBOeno1RE9YbEdNUWROZ3BUdl9sa2l2dlg5Y3Z6bXFwcVNkd3lRejFMblFhNFZORHljWWxsZTU4WVM4Z1c2RVNsam9yUU1jZFFVX3fSAdcBQVVfeXFMUDBYRXltR1JpRm9yWTlGMEUyaDAtZEJ2MkdMZUpqdjZzUGc1ZkJyTG5MMXlSTjd3NzZfcUhGNDhnSlIyd2tBQ1I3ZUpLWWhIXzRBc1RCYTlLWUtQXzExeER6Y3dzajV6T0JtZzVhTmV6NXlaM3NKdHMtMFEzSXo1MHpidU9ZdWdBLXhkTUx2Um02RlpVaTU2c21KSnMxa1FfNjR3Rlg2Z1FUV2REZ3cxcEFNMHcwcC1TVjlpUzZiMTNoelpoY3FSeURYTnR4NGpya0xqZ2dvZk0?oc=5",
-   "tema": "medios",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNOE9vaVowMHR1MnhJOEZUT1hZRGI4UFFqcm5vZnk3bjluWUVnUHV0Y3VzdzhVMkQzZzl6R0trTkRHMjE1ZW9oOGlScENENHBVS2kzWjdNVVA2MXVobTVFMU9wWkhJVk54eHZITlFRNi0wd1J0eHhqRXZTd1BoSWU3VU5YaDhJNHBOeno1RE9YbEdNUWROZ3BUdl9sa2l2dlg5Y3Z6bXFwcVNkd3lRejFMblFhNFZORHljWWxsZTU4WVM4Z1c2RVNsam9yUU1jZFFVX3fSAdcBQVVfeXFMUDBYRXltR1JpRm9yWTlGMEUyaDAtZEJ2MkdMZUpqdjZzUGc1ZkJyTG5MMXlSTjd3NzZfcUhGNDhnSlIyd2tBQ1I3ZUpLWWhIXzRBc1RCYTlLWUtQXzExeER6Y3dzajV6T0JtZzVhTmV6NXlaM3NKdHMtMFEzSXo1MHpidU9ZdWdBLXhkTUx2Um02RlpVaTU2c21KSnMxa1FfNjR3Rlg2Z1FUV2REZ3cxcEFNMHcwcC1TVjlpUzZiMTNoelpoY3FSeURYTnR4NGpya0xqZ2dvZk0?oc=5"
-  },
-  {
-   "titulo": "Cortes de agua Siapa: Zonas sin servicio o baja presión HOY domingo 15 de noviembre",
-   "medio": "El Informador",
-   "fecha": "15 de noviembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPalFHYUttVXZXRnI0NzRzOXYyLXFXRHRmLWFjdTRmSjF2SkRPRzd2ZjU5OWhIN2NoR0FkV3lualloTUtfWC1lWm1La3dCZVVpZHF6Ny1hN3k2Rnk2aGdtQ2haUWVWV0JkcXZfMUwzclZudFppc2hucTlmMWRIdnpsOVVsa3dYbnlEME5tS3R4aV80UTFwQk51S21rM29pTG1nb1B0NnRUbkt5N1loTXA5aVQtUU5IUzRpcjNyejlxRERuNUxGN2VVS2wwand5MWhp0gHWAUFVX3lxTE5qZERneEt1RDR0Y1J4VzJRZFM2aDM3NUc3TXBLbmN2OXhzb3pCc2FESXBGcW1tRGRNWmNaRHVLMmdNZXhuSjZKZjl1dFFCa19GcDgyMU50dDVMZklaNkh5OUQ1TVJGNGdxZ3g3OHdJXzZKczZBNzJsT0xrc2NLaE5UV3BQU3BQOWhZRlEtM3JlQmJyZC0yeVNJMkw5d243Y3ZpZXpQaER0ZjkzUFVwZGZpeWJjMnVMNzNHcVNEcjYtVXJ2YzNSRnlpSWNvQ1Q5c3ItbkRyNWc?oc=5",
-   "tema": "medios",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPalFHYUttVXZXRnI0NzRzOXYyLXFXRHRmLWFjdTRmSjF2SkRPRzd2ZjU5OWhIN2NoR0FkV3lualloTUtfWC1lWm1La3dCZVVpZHF6Ny1hN3k2Rnk2aGdtQ2haUWVWV0JkcXZfMUwzclZudFppc2hucTlmMWRIdnpsOVVsa3dYbnlEME5tS3R4aV80UTFwQk51S21rM29pTG1nb1B0NnRUbkt5N1loTXA5aVQtUU5IUzRpcjNyejlxRERuNUxGN2VVS2wwand5MWhp0gHWAUFVX3lxTE5qZERneEt1RDR0Y1J4VzJRZFM2aDM3NUc3TXBLbmN2OXhzb3pCc2FESXBGcW1tRGRNWmNaRHVLMmdNZXhuSjZKZjl1dFFCa19GcDgyMU50dDVMZklaNkh5OUQ1TVJGNGdxZ3g3OHdJXzZKczZBNzJsT0xrc2NLaE5UV3BQU3BQOWhZRlEtM3JlQmJyZC0yeVNJMkw5d243Y3ZpZXpQaER0ZjkzUFVwZGZpeWJjMnVMNzNHcVNEcjYtVXJ2YzNSRnlpSWNvQ1Q5c3ItbkRyNWc?oc=5"
-  },
-  {
-   "titulo": "Detienen en CDMX a Lili Campos, expresidenta municipal de Playa del Carmen",
-   "medio": "LatinUS",
-   "fecha": "20 de noviembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPY1YtMjFQS1dCck1vS2hydVBkQzByV2VFaW1lQWJKQTNmekh0clgzRXVJaDdXQ3hIOHFvTnptbTB2Y2VhSnZ4bWJFVm42RFg3X0pMT0o3SU1Eelh4TzhyM0N2blVtbE5iaGtRblg4N2xSVnhBRjR2elNNTlA0Tl9iUG81QmFWQ0FvUWFwVWZHMVhLaU5pQ2FnMGVFRVdNVS1nUnZhY01JNTlCWGxBZG1PZWE2MDV3cXBfeVFvOHVjOA?oc=5",
-   "tema": "medios",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPY1YtMjFQS1dCck1vS2hydVBkQzByV2VFaW1lQWJKQTNmekh0clgzRXVJaDdXQ3hIOHFvTnptbTB2Y2VhSnZ4bWJFVm42RFg3X0pMT0o3SU1Eelh4TzhyM0N2blVtbE5iaGtRblg4N2xSVnhBRjR2elNNTlA0Tl9iUG81QmFWQ0FvUWFwVWZHMVhLaU5pQ2FnMGVFRVdNVS1nUnZhY01JNTlCWGxBZG1PZWE2MDV3cXBfeVFvOHVjOA?oc=5"
-  },
-  {
-   "titulo": "Diputados de Veracruz reclaman a funcionarios de Nahle promover a la 4T y omitir datos durante comparecencia",
-   "medio": "LatinUS",
-   "fecha": "19 de noviembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQMUxFcTlXb1RScktjU2VaZEZLRDU0Tkx4dE14SUtXZmhiaWFuelBLSzVLM2pwY0xMZ01VVFBuZUVGV0FMTTBPUUU4amNBU0hKTW5QT2I5MUxYaXVjM1pJTWc3bkt6c2RkcGhTMWg3ckh4eXBrcDFYV2NUWVdaUHFSbUh4RTJaMkFYUlJ6V0ZONzh2d2tnb0dhN2pEUWM2bGFEQ2N3dW1BSnpFZ3BCdzJUcU9SMG9fNE5KeHlBclVyTm1HYlg1NDdYb0cxZmRaR2ZBcnZBcVVBMFdxQXdCdEVBNmRQeDRyVy13OFdRZGhR?oc=5",
-   "tema": "medios",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQMUxFcTlXb1RScktjU2VaZEZLRDU0Tkx4dE14SUtXZmhiaWFuelBLSzVLM2pwY0xMZ01VVFBuZUVGV0FMTTBPUUU4amNBU0hKTW5QT2I5MUxYaXVjM1pJTWc3bkt6c2RkcGhTMWg3ckh4eXBrcDFYV2NUWVdaUHFSbUh4RTJaMkFYUlJ6V0ZONzh2d2tnb0dhN2pEUWM2bGFEQ2N3dW1BSnpFZ3BCdzJUcU9SMG9fNE5KeHlBclVyTm1HYlg1NDdYb0cxZmRaR2ZBcnZBcVVBMFdxQXdCdEVBNmRQeDRyVy13OFdRZGhR?oc=5"
-  },
-  {
-   "titulo": "\"Calificadoras no nos bajaron la nota como país\", dice AMLO; en su administración ya lo han hecho Fitch, S&P y Moody’s",
-   "medio": "LatinUS",
-   "fecha": "24 de mayo de 2021",
-   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNaDJUTzdJYldLMFBkdDlRNktQYm05RXYtT3NMVUlaRUg3NFBWNk40OWpNb3VCdGxtWkdfU0hqSW14UVpoVXdQVml5UkQtLTMzQm9xVThiUGxMYml1TWo2QjZqYklPdUI1aDFfS2dZMEx4Y1BudnU1a3hRRGdQaU1HYmlQdGdVeWNqOThuUmlNS0NFc3NsZ1JNOXo5OEhScEJKaGxqTEkzU2IzcFh1cjM4S0xSVUxNb3R3YnM2VU40bjZURUlxX05lV01lYkRFV0lqWTViRzA4bGU3d1dFNHZkZEFIajRPZnh3U0pTSUl1OA?oc=5",
-   "tema": "medios",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNaDJUTzdJYldLMFBkdDlRNktQYm05RXYtT3NMVUlaRUg3NFBWNk40OWpNb3VCdGxtWkdfU0hqSW14UVpoVXdQVml5UkQtLTMzQm9xVThiUGxMYml1TWo2QjZqYklPdUI1aDFfS2dZMEx4Y1BudnU1a3hRRGdQaU1HYmlQdGdVeWNqOThuUmlNS0NFc3NsZ1JNOXo5OEhScEJKaGxqTEkzU2IzcFh1cjM4S0xSVUxNb3R3YnM2VU40bjZURUlxX05lV01lYkRFV0lqWTViRzA4bGU3d1dFNHZkZEFIajRPZnh3U0pTSUl1OA?oc=5"
-  },
-  {
-   "titulo": "Gobierno de México apoyó a Pemex con 19 mil millones de dólares en 2021, calcula Moody's",
-   "medio": "LatinUS",
-   "fecha": "8 de diciembre de 2021",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOdjZ3LTVfU2xmbDJXR1p3UWJxLXJEdHJiekw1YXYwUzAwWFh5VkJkTF95V01mWWJBT19qVG1qRVJFTXFnc0JZYWdPNU9zNHZGNHV2N1ZaUy16cmlSLWtwRjZGQXREb01ZSFVMQnJlLXRZbjZTekQ5TDBkYXB6ZWNIdFJzcjN6VVNYcUlEdVVoOGtOZ29nTm9WV0JvcndVRnJ4MmxXa1hqZEZ3Nk5oWmdjV1FiUmpGZDJkUlBIcl8tNEg3LUt0aldJd2JKQTZuZw?oc=5",
-   "tema": "medios",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOdjZ3LTVfU2xmbDJXR1p3UWJxLXJEdHJiekw1YXYwUzAwWFh5VkJkTF95V01mWWJBT19qVG1qRVJFTXFnc0JZYWdPNU9zNHZGNHV2N1ZaUy16cmlSLWtwRjZGQXREb01ZSFVMQnJlLXRZbjZTekQ5TDBkYXB6ZWNIdFJzcjN6VVNYcUlEdVVoOGtOZ29nTm9WV0JvcndVRnJ4MmxXa1hqZEZ3Nk5oWmdjV1FiUmpGZDJkUlBIcl8tNEg3LUt0aldJd2JKQTZuZw?oc=5"
-  },
-  {
-   "titulo": "Con más de 130 mil desaparecidos, gobierno de Sheinbaum propone aumentar sólo 0.7% el presupuesto de la Comisión de Búsqueda",
-   "medio": "LatinUS",
-   "fecha": "12 de septiembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOUzMzY3BNYXhhVmZFTHZWcDZPM0dBWHZXOGtOR3QwVU54aGwxUk54YVhaRWVQSGJ4eV9EQkNHUTZhTHdfa3pGWDJJYWRvLXB1emUzVklKLXBzclNNWUY4RWpMcVpxRWNvdG9LQmhTUkk1ck1DRlBSRXN3NjhMYmJMVi1DQkFIR2hjd1AwR0o5Q3lqSVpPNW5aU3o2OHFhNzdFYjU0eElBNFlZOC1jNVlnV1RBd1hfbUR3QjZvUDA3ZlFOd2pDdnBiRVZ5SmpvWkFfT2NjbnA4dzdHaVczWUZnMXlmZi1CUWtCNVF5ZDktWHhtOE9YQ3ctN2MxWktTdw?oc=5",
-   "tema": "medios",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOUzMzY3BNYXhhVmZFTHZWcDZPM0dBWHZXOGtOR3QwVU54aGwxUk54YVhaRWVQSGJ4eV9EQkNHUTZhTHdfa3pGWDJJYWRvLXB1emUzVklKLXBzclNNWUY4RWpMcVpxRWNvdG9LQmhTUkk1ck1DRlBSRXN3NjhMYmJMVi1DQkFIR2hjd1AwR0o5Q3lqSVpPNW5aU3o2OHFhNzdFYjU0eElBNFlZOC1jNVlnV1RBd1hfbUR3QjZvUDA3ZlFOd2pDdnBiRVZ5SmpvWkFfT2NjbnA4dzdHaVczWUZnMXlmZi1CUWtCNVF5ZDktWHhtOE9YQ3ctN2MxWktTdw?oc=5"
-  },
-  {
-   "titulo": "La secretaria de Gobernación defiende el paquete económico 2024 pese al alto déficit fiscal",
-   "medio": "LatinUS",
-   "fecha": "11 de septiembre de 2023",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOMDIwdUJCYzZSNTdZQWVOV01MbV81WmtrYkVfNmxrNEpmanBaVUc1eFBaM2JwRkZfOWo0dW9VV0FiemVpc21NeVowc2pKNEFCYjUzUXdUcTJBWTAzZnh3Mlo2V0xiV3dJUWs2SlVJa25mWlNOOWJ1eXlxZ0tjTFBRY2o2UUVDcC1Zb3JfTU5Ca05JNjZKcEpRMzN3Z2pTNGNLOHIzZFV1Zzh3STNfZWl0dEtVQVVNTzlIeWdBNXNYcEoyZ194akItQXl4cXFpajhwWnFaTlc0aw?oc=5",
-   "tema": "medios",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOMDIwdUJCYzZSNTdZQWVOV01MbV81WmtrYkVfNmxrNEpmanBaVUc1eFBaM2JwRkZfOWo0dW9VV0FiemVpc21NeVowc2pKNEFCYjUzUXdUcTJBWTAzZnh3Mlo2V0xiV3dJUWs2SlVJa25mWlNOOWJ1eXlxZ0tjTFBRY2o2UUVDcC1Zb3JfTU5Ca05JNjZKcEpRMzN3Z2pTNGNLOHIzZFV1Zzh3STNfZWl0dEtVQVVNTzlIeWdBNXNYcEoyZ194akItQXl4cXFpajhwWnFaTlc0aw?oc=5"
-  },
-  {
-   "titulo": "Dodge Charger 2027, el muscle car sin V8 ya se vende en México de forma regular, este es su precio",
-   "medio": "El Economista",
-   "fecha": "20 de noviembre de 2026",
-   "url": "https://www.eleconomista.com.mx/autos/dodge-charger-2027-muscle-car-v8-vende-mexico-forma-regular-precio-20261120-845026.html",
-   "tema": "medios",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://www.eleconomista.com.mx/autos/dodge-charger-2027-muscle-car-v8-vende-mexico-forma-regular-precio-20261120-845026.html"
-  },
-  {
-   "titulo": "Yucatán: una ruta entre pueblos mágicos, cenotes y haciendas",
-   "medio": "El Economista",
-   "fecha": "20 de noviembre de 2026",
-   "url": "https://www.eleconomista.com.mx/los-especiales/yucatan-ruta-pueblos-magicos-cenotes-haciendas-20261120-844934.html",
-   "tema": "medios",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://www.eleconomista.com.mx/los-especiales/yucatan-ruta-pueblos-magicos-cenotes-haciendas-20261120-844934.html"
-  },
-  {
-   "titulo": "La paradoja de la Revolución monetaria",
-   "medio": "El Economista",
-   "fecha": "19 de noviembre de 2026",
-   "url": "https://www.eleconomista.com.mx/opinion/paradoja-revolucion-monetaria-20261119-844920.html",
-   "tema": "medios",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://www.eleconomista.com.mx/opinion/paradoja-revolucion-monetaria-20261119-844920.html"
-  },
-  {
-   "titulo": "Presupuesto de Puebla para 2027 debe considerar mayor impulso a la competitividad: CCE",
-   "medio": "El Economista",
-   "fecha": "19 de noviembre de 2026",
-   "url": "https://www.eleconomista.com.mx/estados/presupuesto-puebla-2027-debe-considerar-mayor-impulso-competitividad-cce-20261119-844863.html",
-   "tema": "medios",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://www.eleconomista.com.mx/estados/presupuesto-puebla-2027-debe-considerar-mayor-impulso-competitividad-cce-20261119-844863.html"
-  },
-  {
-   "titulo": "Sedeco manendrá presupuesto en 2027, pero recortan recursos a Projal",
-   "medio": "El Economista",
-   "fecha": "18 de noviembre de 2026",
-   "url": "https://www.eleconomista.com.mx/estados/sedeco-manendra-presupuesto-2027-recortan-recursos-projal-20261118-844669.html",
-   "tema": "medios",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://www.eleconomista.com.mx/estados/sedeco-manendra-presupuesto-2027-recortan-recursos-projal-20261118-844669.html"
-  },
-  {
-   "titulo": "Gobierno de Hidalgo entrega al Congreso del Estado el Paquete Hacendario 2027",
-   "medio": "Proceso",
-   "fecha": "20 de noviembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNSWpBWlR4RXRZQjlYZ1RNMEc1REhUcHhyZ0ZDalFUU3ZOeUh1Qm1LMURYY3FuSFlHOHc4TC0tQlFxVmYxUTdEVlFZVk1LR2FoVG0xWERwMmpHM29YOHRyR1lSSUJfS1N2UDBJbjZ5aHdaQ2RHVHgySkF6dUt2LXRmaDVpdEQ3U0NPRm5fd1BURUtjNm1kTm1HTWxSeUg4OF9ST0Rib0sxQUd6Z3B6NjRBanpJZ2ZSeHlBNXJ5ZVJqWVBfb1JMU3VQbjVIeUwzNThEeDg0MW0tOA?oc=5",
-   "tema": "medios",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNSWpBWlR4RXRZQjlYZ1RNMEc1REhUcHhyZ0ZDalFUU3ZOeUh1Qm1LMURYY3FuSFlHOHc4TC0tQlFxVmYxUTdEVlFZVk1LR2FoVG0xWERwMmpHM29YOHRyR1lSSUJfS1N2UDBJbjZ5aHdaQ2RHVHgySkF6dUt2LXRmaDVpdEQ3U0NPRm5fd1BURUtjNm1kTm1HTWxSeUg4OF9ST0Rib0sxQUd6Z3B6NjRBanpJZ2ZSeHlBNXJ5ZVJqWVBfb1JMU3VQbjVIeUwzNThEeDg0MW0tOA?oc=5"
-  },
-  {
-   "titulo": "Alcalde de Álvaro Obregón pide aumento presupuestal del 9.6% para 2027",
-   "medio": "Proceso",
-   "fecha": "20 de noviembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNd2dNZkhGQXREbS05Sm1GT0RLQU1YWk43SWlkZFd1OXFEOWdlaEx2TWdFclp0OXp6T1l3ZHk0Nmd2bEtZYld5TFg4UkdFdEYxb0Y1N2R2QVBWckN3TkFUckVXeUNjRFZpbzVCWWF2bE9PNEhJdW5lNW45dzRqZy02SEFDUGFHQ0otZGdrcnRMSVhRUlFUV3AwRl9ScU5SazVvQk1hN2Y0SWxrT1lmQXNlVkxzYTc4RDdGamVsdXBJYWZocU83Y1FxdkJpMEI?oc=5",
-   "tema": "medios",
-   "visto": "20 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNd2dNZkhGQXREbS05Sm1GT0RLQU1YWk43SWlkZFd1OXFEOWdlaEx2TWdFclp0OXp6T1l3ZHk0Nmd2bEtZYld5TFg4UkdFdEYxb0Y1N2R2QVBWckN3TkFUckVXeUNjRFZpbzVCWWF2bE9PNEhJdW5lNW45dzRqZy02SEFDUGFHQ0otZGdrcnRMSVhRUlFUV3AwRl9ScU5SazVvQk1hN2Y0SWxrT1lmQXNlVkxzYTc4RDdGamVsdXBJYWZocU83Y1FxdkJpMEI?oc=5"
   }
  ]
 }
