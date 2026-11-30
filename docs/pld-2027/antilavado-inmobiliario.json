@@ -1,5 +1,5 @@
 {
- "documento": "Base antilavado para el sector inmobiliario: umbrales de la LFPIORPI y calendario de sus Reglas de carácter general (2026-2028)",
+ "documento": "Base antilavado: umbrales, obligaciones y sanciones de la LFPIORPI y calendario de sus Reglas de carácter general (2026-2028)",
  "corte": "2026-11-28",
  "nota": "Cada dato lleva la cita textual de su documento; herramientas/antilavado.py --prueba la busca en el archivo guardado con su huella y revisa que el valor sea el que la cita escribe con letra. Los umbrales están en veces el valor diario de la UMA: su equivalente en pesos se calcula con la UMA de docs/fiscal-2027/ y no se escribe aquí.",
  "fuentes": {
@@ -105,6 +105,125 @@
      "fuente": "LFPIORPI",
      "articulo": "Art. 17, fracción V Bis",
      "cita": "La recepción de recursos que se destinen para llevar a cabo un Desarrollo Inmobiliario cuya finalidad sea su venta o renta. Serán objeto de Aviso ante la Secretaría cuando el acto u operación sea por una cantidad igual o superior al equivalente a ocho mil veinticinco veces el valor diario de la UMA;"
+    }
+   ]
+  },
+  {
+   "id": "prestamos-aviso",
+   "concepto": "Préstamos, créditos y mutuo ofrecidos por quien no es Entidad Financiera: desde qué monto se presenta Aviso",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 1605
+   },
+   "periodo": "por acto u operación",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción IV",
+     "cita": "El ofrecimiento habitual o profesional de operaciones de mutuo o de garantía o de otorgamiento de préstamos o créditos, con o sin garantía, por parte de sujetos distintos a las Entidades Financieras. Serán objeto de Aviso ante la Secretaría cuando el acto u operación sea por una cantidad igual o superior al equivalente a mil seiscientas cinco veces el valor diario de la UMA;"
+    }
+   ]
+  },
+  {
+   "id": "joyas-identificacion",
+   "concepto": "Metales y piedras preciosas, joyas o relojes: desde qué monto es Actividad Vulnerable (identificar al cliente)",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 805
+   },
+   "periodo": "por acto u operación",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción VI, primer párrafo",
+     "cita": "La comercialización o intermediación habitual o profesional de Metales Preciosos, Piedras Preciosas, joyas o relojes, en las que se involucren operaciones de compra o venta de dichos bienes en actos u operaciones cuyo valor sea igual o superior al equivalente a ochocientas cinco veces el valor diario de la UMA, con excepción de aquellos en los que intervenga el Banco de México."
+    }
+   ]
+  },
+  {
+   "id": "joyas-aviso",
+   "concepto": "Metales y piedras preciosas, joyas o relojes: desde qué monto se presenta Aviso",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 1605
+   },
+   "periodo": "por acto u operación",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción VI, segundo párrafo",
+     "cita": "Serán objeto de Aviso ante la Secretaría cuando el monto del acto u operación sea igual o superior al equivalente a mil seiscientas cinco veces el valor diario de la UMA;"
+    }
+   ]
+  },
+  {
+   "id": "arte-identificacion",
+   "concepto": "Obras de arte: desde qué monto es Actividad Vulnerable (identificar al cliente)",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 2410
+   },
+   "periodo": "por acto u operación",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción VII, primer párrafo",
+     "cita": "La subasta o comercialización habitual o profesional de obras de arte, en las que se involucren operaciones de compra o venta de dichos bienes realizadas por actos u operaciones con un valor igual o superior al equivalente a dos mil cuatrocientas diez veces el valor diario de la UMA."
+    }
+   ]
+  },
+  {
+   "id": "arte-aviso",
+   "concepto": "Obras de arte: desde qué monto se presenta Aviso",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 4815
+   },
+   "periodo": "por acto u operación",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción VII, segundo párrafo",
+     "cita": "Serán objeto de Aviso ante la Secretaría las actividades anteriores, cuando el monto del acto u operación sea igual o superior al equivalente a cuatro mil ochocientas quince veces el valor diario de la UMA;"
+    }
+   ]
+  },
+  {
+   "id": "vehiculos-identificacion",
+   "concepto": "Vehículos nuevos o usados (aéreos, marítimos o terrestres): desde qué valor es Actividad Vulnerable (identificar al cliente)",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 3210
+   },
+   "periodo": "por acto u operación",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción VIII, primer párrafo",
+     "cita": "La comercialización o distribución habitual o profesional de vehículos, nuevos o usados, ya sean aéreos, marítimos o terrestres con un valor igual o superior al equivalente a tres mil doscientas diez veces el valor diario de la UMA."
+    }
+   ]
+  },
+  {
+   "id": "vehiculos-aviso",
+   "concepto": "Vehículos nuevos o usados: desde qué monto se presenta Aviso",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 6420
+   },
+   "periodo": "por acto u operación",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción VIII, segundo párrafo",
+     "cita": "Serán objeto de Aviso ante la Secretaría las actividades anteriores, cuando el monto del acto u operación sea igual o superior al equivalente a seis mil cuatrocientas veinte veces el valor diario de la UMA;"
     }
    ]
   }
@@ -295,6 +414,536 @@
      "cita": "el primer periodo de revisión de auditoría iniciará el primero de enero de dos mil veintiocho y concluirá el treinta y uno de diciembre del mismo año."
     }
    ]
+  }
+ ],
+ "obligaciones": [
+  {
+   "id": "ob-identificar",
+   "concepto": "Identificar y conocer de manera directa a tu cliente, verificar su identidad y recabar copia de sus documentos",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 18, fracción I",
+     "cita": "Identificar y conocer de manera directa a las personas Clientes o Usuarias con quienes realicen la Actividad Vulnerable y verificar su identidad basándose en documentos u otros medios de identificación con reconocimiento oficial, así como recabar copia de los mismos, de conformidad con las Reglas de carácter general que emita la Secretaría;"
+    }
+   ]
+  },
+  {
+   "id": "ob-actividad",
+   "concepto": "Si hay una relación de negocios, pedir a tu cliente la información de su actividad u ocupación",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 18, fracción II",
+     "cita": "Para los casos en que se establezca una Relación de negocios, se solicitará a la Persona Cliente o Usuaria la información sobre su actividad u ocupación, basándose entre otros, en los avisos de inscripción y actualización de actividades presentados para efectos del Registro Federal de Contribuyentes;"
+    }
+   ]
+  },
+  {
+   "id": "ob-beneficiario-moral",
+   "concepto": "Si tu cliente es persona moral, fideicomiso u otra figura jurídica, recabar lo que permita identificar a su Beneficiario Controlador",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 18, fracción III, primer párrafo",
+     "cita": "Cuando la Cliente o Usuaria sea persona moral, fideicomiso u otra figura jurídica, recabar documentos u otros medios de identificación con reconocimiento oficial que permita identificar a su Beneficiario Controlador, de conformidad con las Reglas de carácter general que emita la Secretaría."
+    }
+   ]
+  },
+  {
+   "id": "ob-beneficiario-fisica",
+   "concepto": "Si tu cliente es persona física, recabar su declaración de si sabe o no de un Beneficiario Controlador",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 18, fracción III, segundo párrafo",
+     "cita": "Cuando la Cliente o Usuaria sea persona física, recabar la declaración acerca de si tiene o no conocimiento de la existencia de una persona Beneficiario Controlador y, en su caso, la documentación que permita identificarla, de conformidad con las Reglas de carácter general que emita la Secretaría;"
+    }
+   ]
+  },
+  {
+   "id": "ob-conservar",
+   "concepto": "Conservar la información y la documentación de cada operación, física o electrónica",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 18, fracción IV, segundo párrafo",
+     "cita": "por al menos un plazo de diez años contado a partir de la fecha de la realización de la Actividad Vulnerable, sin perjuicio de lo establecido en otros ordenamientos aplicables."
+    }
+   ],
+   "valor": {
+    "anios": 10
+   }
+  },
+  {
+   "id": "ob-padron",
+   "concepto": "Darte de alta y registrarte en el Padrón de personas que realizan Actividades Vulnerables, y mantenerlo al día",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 18, fracción IV Bis",
+     "cita": "Realizar su alta y registro o, en su caso, modificación o baja del Padrón de personas que realizan Actividades Vulnerables, a través del Portal en Internet, de conformidad con lo establecido en la Ley, el Reglamento, y las reglas de carácter general."
+    }
+   ]
+  },
+  {
+   "id": "ob-visitas",
+   "concepto": "Dar facilidades para las visitas de verificación",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 18, fracción V",
+     "cita": "Brindar las facilidades necesarias para que se lleven a cabo las visitas de verificación en los términos de esta Ley, su Reglamento, y las reglas de carácter general;"
+    }
+   ]
+  },
+  {
+   "id": "ob-avisos",
+   "concepto": "Presentar los Avisos e Informes ante la Secretaría",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 18, fracción VI, primer párrafo",
+     "cita": "Presentar los Avisos e Informes ante la Secretaría conforme lo establecido en la presente Ley, así como en las reglas de carácter general."
+    }
+   ]
+  },
+  {
+   "id": "ob-aviso-sospecha",
+   "concepto": "Ante una sospecha, presentar Aviso aunque la operación no se haya celebrado",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 18, fracción VI, segundo párrafo",
+     "cita": "deberán presentar Aviso dentro de las 24 horas siguientes en que tuvieron conocimiento de dicha información o se generó la sospecha, incluso si el acto u operación no se celebró,"
+    }
+   ],
+   "valor": {
+    "horas": 24
+   }
+  },
+  {
+   "id": "ob-plazo-aviso",
+   "concepto": "Cuándo se presenta el Aviso de una operación",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 23, primer párrafo",
+     "cita": "presentarán ante la Secretaría los Avisos correspondientes, a más tardar el día 17 del mes inmediato siguiente, según corresponda a aquel en que se hubiera llevado a cabo la operación que le diera origen y que sea objeto de Aviso."
+    }
+   ],
+   "valor": {
+    "dia_mes": 17
+   }
+  },
+  {
+   "id": "ob-riesgos",
+   "concepto": "Hacer una evaluación con enfoque basado en Riesgos",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 18, fracción VII",
+     "cita": "Llevar a cabo una evaluación con un enfoque basado en Riesgos, en términos de las reglas de carácter general que al efecto emita la Secretaría, que les permita identificar, analizar, entender y mitigar sus Riesgos, así como los de las personas Clientes o Usuarias;"
+    }
+   ]
+  },
+  {
+   "id": "ob-manual",
+   "concepto": "Elaborar y observar un Manual de Políticas Internas",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 18, fracción VIII, primer párrafo",
+     "cita": "Elaborar y observar un Manual de Políticas Internas que contenga los criterios, medidas y procedimientos necesarios para cumplir con las obligaciones previstas en la presente Ley, incluyendo las que les permitan identificar y dar seguimiento a los actos u operaciones que lleven a cabo con Personas Políticamente Expuestas, en los términos de las reglas de carácter general que emita la Secretaría."
+    }
+   ]
+  },
+  {
+   "id": "ob-capacitacion",
+   "concepto": "Tener procesos de selección de personal y programas de capacitación anuales",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 18, fracción IX",
+     "cita": "Desarrollar procesos para la selección de personal, así como adoptar programas de capacitación anuales, dirigidos a quienes integran su órgano de administración o persona administradora única, directivas, personas representantes encargadas de cumplimiento y empleadas o empleados que tengan relación directa con las personas Clientes o Usuarias,"
+    }
+   ]
+  },
+  {
+   "id": "ob-automatizados",
+   "concepto": "Contar con mecanismos automatizados de monitoreo permanente de tus operaciones",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 18, fracción X",
+     "cita": "Contar con mecanismos automatizados que les permitan llevar a cabo un monitoreo permanente de los actos u operaciones que realicen con las personas Clientes o Usuarias para identificar aquellas que no se encuentren dentro del perfil transaccional de las personas Clientes o Usuarias conforme a las reglas de carácter general que emita la Secretaría o que deban acumularse conforme al penúltimo párrafo del artículo 17 de la Ley."
+    }
+   ]
+  },
+  {
+   "id": "ob-auditoria",
+   "concepto": "Contar con una revisión anual de auditoría: interna o externa si tu riesgo es bajo o medio; externa e independiente si es alto",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 18, fracción XI",
+     "cita": "Contar con la revisión por parte del área de auditoría interna o de una persona auditora externa independiente cuando el riesgo de quien realiza la Actividad Vulnerable sea bajo o medio, o bien, de una persona auditora externa independiente cuando el riesgo de quien realiza la Actividad Vulnerable sea alto, según la evaluación realizada conforme a la fracción VII de este artículo, para evaluar y dictaminar en un año calendario la efectividad del cumplimiento de las obligaciones previstas en la Ley y demás disposiciones aplicables."
+    }
+   ]
+  },
+  {
+   "id": "ob-representante",
+   "concepto": "Las personas morales designan ante la Secretaría a una persona Representante Encargada del Cumplimiento",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 20, primer párrafo",
+     "cita": "Las personas morales y quienes actúen a través de fideicomisos o cualquier otra figura jurídica que realicen Actividades Vulnerables, deberán designar ante la Secretaría a una persona Representante Encargada del Cumplimiento de las obligaciones derivadas de esta Ley, y mantener vigente dicha designación,"
+    }
+   ]
+  },
+  {
+   "id": "ob-sin-representante",
+   "concepto": "Mientras no haya Representante, responde el órgano de administración o el administrador único",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 20, segundo párrafo",
+     "cita": "En tanto no haya una persona Representante Encargada del Cumplimiento o la designación no sea aceptada, el cumplimiento de las obligaciones que esta Ley señala corresponderá a los integrantes del órgano de administración o a quien funja como administrador único de la persona moral;"
+    }
+   ]
+  },
+  {
+   "id": "ob-representante-capacitacion",
+   "concepto": "La persona Representante recibe capacitación cada año",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 20, tercer párrafo",
+     "cita": "La persona Representante Encargada del Cumplimiento deberá recibir anualmente capacitación para el cumplimiento de las obligaciones que establece esta Ley, conforme a las reglas de carácter general que emita la Secretaría."
+    }
+   ]
+  },
+  {
+   "id": "ob-persona-fisica",
+   "concepto": "Las personas físicas cumplen personal y directamente",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 20, cuarto párrafo",
+     "cita": "Las personas físicas que realicen Actividades Vulnerables, cumplirán personal y directamente con las obligaciones que esta Ley establece,"
+    }
+   ]
+  },
+  {
+   "id": "ob-abstenerse",
+   "concepto": "Si tu cliente se niega a darte la información, te abstienes de la operación, sin responsabilidad",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 21, segundo párrafo",
+     "cita": "Quienes realicen las Actividades Vulnerables deberán abstenerse, sin responsabilidad alguna, de llevar a cabo el acto u operación de que se trate cuando las personas Clientes o Usuarias se nieguen a proporcionarles la información o documentación a que se refiere el párrafo anterior."
+    }
+   ]
+  }
+ ],
+ "sanciones": [
+  {
+   "id": "inf-requerimientos",
+   "concepto": "No atender un requerimiento de la Secretaría",
+   "estado": "oficial",
+   "fraccion_53": "I",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 53, fracción I",
+     "cita": "Se abstengan de cumplir con los requerimientos que les formule la Secretaría en términos de esta Ley;"
+    }
+   ]
+  },
+  {
+   "id": "inf-obligaciones",
+   "concepto": "Incumplir cualquiera de las obligaciones del artículo 18 (identificar, expediente, padrón, conservación, manual, capacitación…)",
+   "estado": "oficial",
+   "fraccion_53": "II",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 53, fracción II",
+     "cita": "Incumplan con cualquiera de las obligaciones establecidas en el artículo 18 de esta Ley;"
+    }
+   ]
+  },
+  {
+   "id": "inf-aviso-tarde",
+   "concepto": "Presentar un Aviso fuera de tiempo",
+   "estado": "oficial",
+   "fraccion_53": "III",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 53, fracción III",
+     "cita": "Incumplan con la obligación de presentar en tiempo los Avisos a que se refiere el artículo 17 de esta Ley. La sanción prevista en esta fracción será aplicable cuando la presentación del Aviso se realice a más tardar dentro de los treinta días siguientes a la fecha en que debió haber sido presentado. En caso de que la extemporaneidad exceda este plazo, se aplicará la sanción prevista para el caso de omisión en el artículo 54, fracción II, de esta Ley;"
+    }
+   ],
+   "valor": {
+    "dias": 30
+   }
+  },
+  {
+   "id": "inf-aviso-requisitos",
+   "concepto": "Presentar un Aviso sin los requisitos de la ley",
+   "estado": "oficial",
+   "fraccion_53": "IV",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 53, fracción IV",
+     "cita": "Incumplan con la obligación de presentar los Avisos sin reunir los requisitos a que se refiere el artículo 24 de esta Ley;"
+    }
+   ]
+  },
+  {
+   "id": "inf-omitir-aviso",
+   "concepto": "Omitir un Aviso",
+   "estado": "oficial",
+   "fraccion_53": "VI",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 53, fracción VI",
+     "cita": "Omitan presentar los Avisos a que se refiere el artículo 17 de esta Ley, y"
+    }
+   ]
+  },
+  {
+   "id": "inf-efectivo",
+   "concepto": "Participar en una operación en efectivo que la ley prohíbe",
+   "estado": "oficial",
+   "fraccion_53": "VII",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 53, fracción VII",
+     "cita": "Participen en cualquiera de los actos u operaciones prohibidos por el artículo 32 de esta Ley."
+    }
+   ]
+  },
+  {
+   "id": "multa-i",
+   "concepto": "Multa por no atender requerimientos, incumplir obligaciones del artículo 18 o presentar Avisos tarde o sin requisitos",
+   "estado": "oficial",
+   "valor": {
+    "veces_min": 200,
+    "veces_max": 2000
+   },
+   "fracciones_53": [
+    "I",
+    "II",
+    "III",
+    "IV"
+   ],
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 54, fracción I",
+     "cita": "Se aplicará multa equivalente a doscientos y hasta dos mil veces el valor diario de la UMA en el caso de las fracciones I, II, III y IV del artículo 53 de esta Ley;"
+    }
+   ]
+  },
+  {
+   "id": "multa-ii",
+   "concepto": "Multa de la fracción II del artículo 54",
+   "estado": "oficial",
+   "valor": {
+    "veces_min": 2000,
+    "veces_max": 10000
+   },
+   "fracciones_53": [
+    "V"
+   ],
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 54, fracción II",
+     "cita": "Se aplicará multa equivalente a dos mil y hasta diez mil veces el valor diario de la UMA en el caso de la fracción V del artículo 53 de esta Ley, y"
+    }
+   ]
+  },
+  {
+   "id": "multa-iii",
+   "concepto": "Multa por omitir un Aviso o participar en una operación en efectivo prohibida",
+   "estado": "oficial",
+   "valor": {
+    "veces_min": 10000,
+    "veces_max": 65000,
+    "pct_min": 10,
+    "pct_max": 100
+   },
+   "fracciones_53": [
+    "VI",
+    "VII"
+   ],
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 54, fracción III",
+     "cita": "Se aplicará multa equivalente a diez mil y hasta sesenta y cinco mil veces el valor diario de la UMA, o del diez al cien por ciento del valor del acto u operación, cuando sean cuantificables en dinero, la que resulte mayor en el caso de las fracciones VI y VII del artículo 53 de esta Ley."
+    }
+   ]
+  },
+  {
+   "id": "credito-fiscal",
+   "concepto": "Las multas son créditos fiscales y se cobran por el procedimiento administrativo de ejecución",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 52, tercer párrafo",
+     "cita": "Las multas que se determinen en términos de esta Ley, tendrán el carácter de créditos fiscales y se fijarán en cantidad líquida, sujetándose al procedimiento administrativo de ejecución que establece la legislación aplicable."
+    }
+   ]
+  },
+  {
+   "id": "suspension",
+   "concepto": "La Secretaría puede ordenar que suspendas temporalmente las operaciones con determinados clientes",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 54 Bis",
+     "cita": "La Secretaría podrá determinar, conforme a los mecanismos que para tal efecto se emitan en términos de las reglas de carácter general, que quienes realizan Actividades Vulnerables suspendan de manera temporal la realización de actos u operaciones con determinadas personas Clientes o Usuarias en tanto se subsane o resuelva el procedimiento establecido en dichos mecanismos."
+    }
+   ]
+  },
+  {
+   "id": "abstencion",
+   "concepto": "Por única ocasión, la Secretaría no sanciona a quien se regulariza de manera espontánea antes de una verificación",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 55, primer párrafo",
+     "cita": "La Secretaría se abstendrá de sancionar al infractor, por única ocasión, el total de las infracciones en que incurra, siempre y cuando cumpla, de manera espontánea y previa al inicio de las facultades de verificación de la Secretaría, con las obligaciones respectivas y reconozca expresamente la falta en que incurrió dentro del plazo inicial del procedimiento de verificación."
+    }
+   ]
+  },
+  {
+   "id": "reduccion",
+   "concepto": "Quien ya usó ese beneficio puede tener una reducción de la multa si se regulariza de manera espontánea",
+   "estado": "oficial",
+   "valor": {
+    "pct": 50
+   },
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 55, segundo párrafo",
+     "cita": "Cuando el sujeto obligado ya haya ejercido el beneficio a que se refiere el párrafo anterior, la Secretaría reducirá hasta en un cincuenta por ciento el monto de las multas que correspondan a las infracciones que se regularicen de manera espontánea y previa al inicio de las facultades de verificación, siempre y cuando reconozca expresamente la falta cometida ante la autoridad dentro del plazo inicial del procedimiento sancionador."
+    }
+   ]
+  },
+  {
+   "id": "criterios",
+   "concepto": "Al fijar la sanción, la Secretaría toma en cuenta la reincidencia, la cuantía de la operación y la intención",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 60, fracción II",
+     "cita": "La cuantía del acto u operación, procurando la proporcionalidad del monto de la sanción con aquellos, y"
+    }
+   ]
+  },
+  {
+   "id": "efectivo-inmuebles",
+   "concepto": "Prohibido pagar o aceptar en efectivo operaciones de inmuebles desde este valor",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 8025
+   },
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 32, primer párrafo",
+     "cita": "Queda prohibido dar cumplimiento a obligaciones y, en general, liquidar o pagar, así como aceptar la liquidación o el pago, de actos u operaciones mediante el uso de monedas y billetes, en moneda nacional o divisas y Metales Preciosos,"
+    },
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 32, fracción I",
+     "cita": "Constitución o transmisión de derechos reales sobre bienes inmuebles por un valor igual o superior al equivalente a ocho mil veinticinco veces el valor diario de la UMA, al día en que se realice el pago o se cumpla la obligación;"
+    }
+   ]
+  },
+  {
+   "id": "delito-falsedad",
+   "concepto": "Dar información, documentos o imágenes falsos, alterados o ilegibles para un Aviso es delito",
+   "estado": "oficial",
+   "valor": {
+    "prision": [
+     2,
+     8
+    ],
+    "dias_multa": [
+     500,
+     2000
+    ]
+   },
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 62, primer párrafo",
+     "cita": "Se sancionará con prisión de dos a ocho años y con quinientos a dos mil días multa conforme al Código Penal Federal, a quien:"
+    },
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 62, fracción I",
+     "cita": "Proporcione a quienes deban dar Avisos, información, documentación, datos o imágenes que sean falsos, para ser incorporados en aquellos que deban presentarse;"
+    },
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 62, penúltimo párrafo",
+     "cita": "Los delitos previstos en este artículo admitirán la comisión culposa."
+    }
+   ]
+  }
+ ],
+ "pendientes": [
+  {
+   "id": "otras-fracciones",
+   "concepto": "Los umbrales de las demás fracciones del artículo 17 de la LFPIORPI (juegos con apuesta y sorteos, tarjetas, cheques de viajero, blindaje, traslado o custodia de valores y las que siguen)",
+   "estado": "pendiente",
+   "motivo": "El simulador solo calcula las fracciones cuya cita ya está cotejada en esta base. Las demás están en la ley, pero aún no las integramos con su cita.",
+   "quien": "Auditavisión (falta de la plataforma: el documento existe y aún no lo cotejamos)",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPIORPI.pdf"
+  },
+  {
+   "id": "reglas-detalle",
+   "concepto": "El detalle, artículo por artículo, de lo que deben contener el expediente de identificación, el Manual de Políticas Internas, la evaluación de riesgos y la auditoría según las Reglas de carácter general",
+   "estado": "pendiente",
+   "motivo": "De las Reglas solo están cotejados la acumulación, la copropiedad y los transitorios del Acuerdo que las modifica. Los documentos que lista el proyector salen de la ley (artículos 18 y 20), no del detalle de las Reglas.",
+   "quien": "Auditavisión (falta de la plataforma: el documento existe y aún no lo cotejamos)",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5795797&fecha=07/08/2026"
   }
  ]
 }

@@ -122,6 +122,8 @@ def main():
     revisiones.append(('base antilavado inmobiliario', lambda: corre('antilavado.py', '--prueba')))
     revisiones.append(('la base fiscal en las cuatro partes', lambda: corre('fiscal_temas.py', '--prueba')))
     # Ronda 40 (28-11-2026): el simulador fiscal no escribe cifras y sus fórmulas dan lo mismo en Python y en el navegador.
+    # Ronda 55: el simulador antilavado (ningún número fuera de la base; Python y JavaScript dan lo mismo).
+    revisiones.append(('simulador antilavado', lambda: corre('pld_simulador.py', '--prueba')))
     revisiones.append(('simulador fiscal 2027', lambda: corre('fiscal_simulador.py', '--prueba')))
     # Ronda 41: el Auditor calcula al vuelo y el anonimizador del buzón (fiscal_calculo.py).
     revisiones.append(('calculador y anonimizador', lambda: corre('fiscal_calculo.py', '--prueba')))

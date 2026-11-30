@@ -188,6 +188,12 @@
     "de": "Antes de firmar: busca el RFC de la empresa con la que rentas, vendes o construyes en las listas del SAT, la OFAC y la ONU."
    },
    {
+    "ico": "🧮",
+    "tx": "Simulador y Proyector de Cumplimiento Antilavado",
+    "url": "pld-simulador-antilavado.html",
+    "de": "Tu monto contra los umbrales, tu organigrama de cumplimiento, los rangos de multa de la ley y tu lista de blindaje. Todo en tu navegador."
+   },
+   {
     "ico": "📋",
     "tx": "¿Cumples con tus papeles?",
     "url": "herramienta-inspector-cumplimiento.html",

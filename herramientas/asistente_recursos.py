@@ -114,6 +114,8 @@ RECURSOS = [
      'peso pesos dolar dolares euro inflacion valen vale valia hoy antes poder adquisitivo'),
     ('fiscal-sim', '🧮', 'Ver simulador', 'Simulador y Blindaje Fiscal 2027', 'fiscal-simulador-2027.html', None, 'simulador',
      'resico iva opcional declaracion anual saldo favor regimen regimenes fiscal blindaje buzon tributario isr deducciones simulador'),
+    ('pld-sim', '🧮', 'Ver simulador', 'Simulador y Proyector de Cumplimiento Antilavado', 'pld-simulador-antilavado.html', None, 'simulador',
+     'antilavado lavado lfpiorpi actividad vulnerable umbral umbrales aviso avisos uif beneficiario controlador organigrama cumplimiento multa multas inmobiliaria arrendador simulador'),
     ('simulador', '🧮', 'Ver simulador', 'Reparte el presupuesto', 'simulador-presupuesto.html', None, 'simulador',
      'presupuesto egresos reparte repartir gasto simulador escenario'),
     ('expide', '🧾', 'Ver estado de cuenta', 'Estado de cuenta administrativo', EXPIDE, None, 'tablero',
