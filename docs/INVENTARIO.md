@@ -7,7 +7,7 @@ La Enciclopedia queda fuera porque está congelada.
 
 | Concepto | Cantidad |
 |---|---|
-| Páginas revisadas | 842 |
+| Páginas revisadas | 843 |
 | Páginas que solo redirigen | 30 |
 | Enlaces internos a archivos que no existen | 0 |
 | Módulos del motor que se abren desde páginas (`?ir=`) | 1 destinos |
@@ -266,7 +266,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `mis-respuestas.html` | Tus respuestas · Auditavisión | apartados.py | 41 | 0 | 1 | 1 | 1 |
 | `nepotismo-y-cargos-publicos.html` | Nepotismo y cargos públicos · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
 | `noticias-al-momento-agua-guadalajara-14500-federal.html` | El agua de Guadalajara: la Federación anuncia 14,500 millones «sin deuda», pero el dinero todavía no aparece en el Presupuesto 2027 · Auditavisión | apartados.py | 65 | 0 | 1 | 1 | 3 |
-| `noticias-al-momento-antilavado-inmobiliario-umbrales-calendario.html` | ¿Rentas en $15,000 al mes y ya debes dar aviso por la ley antilavado? No: el umbral es mensual y empieza en $188,282.55 · Auditavisión | apartados.py | 61 | 0 | 1 | 1 | 1 |
+| `noticias-al-momento-antilavado-inmobiliario-umbrales-calendario.html` | ¿Rentas en $15,000 al mes y ya debes dar aviso por la ley antilavado? No: el umbral es mensual y empieza en $188,282.55 · Auditavisión | apartados.py | 62 | 0 | 1 | 1 | 1 |
 | `noticias-al-momento-asf-nuevo-leon-triangulacion-cp2025.html` | La ASF denuncia una presunta triangulación de 7 mil 200 millones en Nuevo León: lo que dice la Matriz oficial, lo que falta y por qué «desvió» todavía no es un hecho · Auditavisión | apartados.py | 61 | 0 | 1 | 1 | 4 |
 | `noticias-al-momento-asf-segunda-entrega-cp2025.html` | La ASF y los 9 mil millones «por aclarar» de 2025: lo que dice la Matriz oficial, lo que falta y lo que nadie te explica · Auditavisión | apartados.py | 64 | 0 | 1 | 1 | 2 |
 | `noticias-al-momento-carnaval-ensenada-2026-imcudhe.html` | El Carnaval de Ensenada costó más de 22 millones y recuperó 1.2: lo que se dijo ante el Cabildo y lo que falta publicar · Auditavisión | apartados.py | 59 | 0 | 1 | 1 | 3 |
@@ -352,7 +352,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `numeros-trivia-presidentes.html` | El examen de los presidentes · Auditavisión | apartados.py | 41 | 0 | 1 | 1 | 1 |
 | `participa.html` | Comunidad · Auditavisión | apartados.py | 48 | 0 | 1 | 1 | 1 |
 | `pase-del-auditor.html` | Pase del Auditor Cívico · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
-| `pendientes.html` | Registro de pendientes · Auditavisión | apartados.py | 287 | 0 | 1 | 1 | 146 |
+| `pendientes.html` | Registro de pendientes · Auditavisión | apartados.py | 291 | 0 | 1 | 1 | 148 |
 | `periodismo-en-riesgo.html` | Periodismo en riesgo · Auditavisión | apartados.py | 41 | 0 | 12 | 6 | 1 |
 | `pilares.html` | Nuestros pilares · Auditavisión | apartados.py | 54 | 0 | 2 | 1 | 1 |
 | `planisferio-ags-administracion.html` | Su administración pública · Auditavisión | apartados.py | 62 | 0 | 15 | 6 | 1 |
@@ -488,7 +488,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-dim-administracion.html` | Administración pública · todo lo de esta dimensión · Auditavisión | apartados.py | 76 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-ambiental.html` | Ambiental · todo lo de esta dimensión · Auditavisión | apartados.py | 61 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-deuda.html` | Deuda · todo lo de esta dimensión · Auditavisión | apartados.py | 41 | 0 | 1 | 1 | 1 |
-| `planisferio-dim-financiera.html` | Financiera · todo lo de esta dimensión · Auditavisión | apartados.py | 132 | 0 | 1 | 1 | 1 |
+| `planisferio-dim-financiera.html` | Financiera · todo lo de esta dimensión · Auditavisión | apartados.py | 133 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-inversion.html` | Inversión · todo lo de esta dimensión · Auditavisión | apartados.py | 46 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-judicial.html` | Judicial · todo lo de esta dimensión · Auditavisión | apartados.py | 84 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-legislativa.html` | Legislativa · todo lo de esta dimensión · Auditavisión | apartados.py | 45 | 0 | 1 | 1 | 1 |
@@ -814,7 +814,8 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-zac-salud.html` | Su salud pública · Auditavisión | apartados.py | 62 | 0 | 20 | 12 | 4 |
 | `planisferio-zac-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 65 | 0 | 11 | 5 | 1 |
 | `planisferio-zac.html` | Zacatecas · Auditavisión | apartados.py | 59 | 0 | 3 | 3 | 2 |
-| `planisferio.html` | Planisferio · Auditavisión | apartados.py | 196 | 0 | 114 | 74 | 9 |
+| `planisferio.html` | Planisferio · Auditavisión | apartados.py | 197 | 0 | 114 | 74 | 9 |
+| `pld-simulador-antilavado.html` | Simulador y Proyector de Cumplimiento Antilavado · Auditavisión | apartados.py | 70 | 0 | 82 | 14 | 6 |
 | `preguntas-frecuentes.html` | Preguntas Frecuentes · Auditavisión | apartados.py | 48 | 0 | 1 | 1 | 1 |
 | `radar-como-leer.html` | Cómo leer estos números · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
 | `radar-duelo.html` | Duelo de administraciones · Auditavisión | apartados.py | 48 | 0 | 1 | 1 | 1 |
@@ -835,13 +836,13 @@ La Enciclopedia queda fuera porque está congelada.
 | `servicio-escenarios.html` | Escenarios del presupuesto y de las obras · Auditavisión | apartados.py | 100 | 0 | 1 | 1 | 1 |
 | `servicio-expediente.html` | Expediente de investigación · Auditavisión | apartados.py | 101 | 0 | 1 | 1 | 1 |
 | `servicio-facturas.html` | Revisión de facturas por lote · Auditavisión | apartados.py | 112 | 0 | 1 | 1 | 1 |
-| `servicio-gobernanza.html` | Gobernanza documental y cumplimiento · Auditavisión | apartados.py | 121 | 0 | 1 | 1 | 1 |
+| `servicio-gobernanza.html` | Gobernanza documental y cumplimiento · Auditavisión | apartados.py | 122 | 0 | 1 | 1 | 1 |
 | `servicio-licencia.html` | Licencia de las herramientas · Auditavisión | apartados.py | 95 | 0 | 1 | 1 | 1 |
 | `servicio-nomina.html` | Revisión de nómina · Auditavisión | apartados.py | 117 | 0 | 1 | 1 | 1 |
 | `servicio-radiografia.html` | Radiografía de tu municipio o de tu estado · Auditavisión | apartados.py | 101 | 0 | 1 | 1 | 1 |
 | `servicio-revision.html` | Revisión documental puntual · Auditavisión | apartados.py | 96 | 0 | 1 | 1 | 1 |
 | `servicio-seguimiento.html` | Vigía y seguimiento periódico · Auditavisión | apartados.py | 118 | 0 | 3 | 6 | 1 |
-| `servicio-simulacion.html` | Simulación de tu caso · Auditavisión | apartados.py | 115 | 0 | 1 | 1 | 1 |
+| `servicio-simulacion.html` | Simulación de tu caso · Auditavisión | apartados.py | 116 | 0 | 1 | 1 | 1 |
 | `servicio-temporada.html` | Licencia de temporada para redacciones · Auditavisión | apartados.py | 96 | 0 | 1 | 1 | 1 |
 | `servicios-calendario.html` | Calendario · Auditavisión | apartados.py | 50 | 0 | 1 | 1 | 1 |
 | `servicios-catalogo.html` | Catálogo · Auditavisión | apartados.py | 124 | 0 | 1 | 1 | 1 |
@@ -910,7 +911,7 @@ Se abren con `index.html?ir=…`. Cada uno es candidato a mudarse a su propia p�
 
 ## Registro de pendientes
 
-144 fichas, cada una con su porqué, su responsable y su enlace oficial.
+146 fichas, cada una con su porqué, su responsable y su enlace oficial.
 
 ## Bóveda de evidencias
 
