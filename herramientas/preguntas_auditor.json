@@ -4140,6 +4140,43 @@
    "dice": [
     "Acuerdo"
    ]
+  },
+  {
+   "q": "simulador antilavado",
+   "ir": "pld-simulador-antilavado.html#umbrales",
+   "dice": [
+    "cuatro módulos"
+   ]
+  },
+  {
+   "q": "¿Qué multa hay por no presentar un aviso antilavado?",
+   "ir": "pld-simulador-antilavado.html#escenarios",
+   "dice": [
+    "no un pronóstico",
+    "valor diario de la UMA"
+   ]
+  },
+  {
+   "q": "organigrama de cumplimiento antilavado",
+   "ir": "pld-simulador-antilavado.html#organigrama",
+   "dice": [
+    "Representante Encargada del Cumplimiento"
+   ]
+  },
+  {
+   "q": "¿Caigo en actividad vulnerable si rento en 15 mil pesos?",
+   "ir": "pld-simulador-antilavado.html#umbrales",
+   "dice": [
+    "valor diario de la UMA",
+    "la medida es mensual"
+   ]
+  },
+  {
+   "q": "umbrales antilavado inmobiliarias",
+   "ir": "pld-simulador-antilavado.html#umbrales",
+   "dice": [
+    "veces"
+   ]
   }
  ]
 }

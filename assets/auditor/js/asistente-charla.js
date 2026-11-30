@@ -2078,6 +2078,17 @@
       return null;
     }
 
+    /* La ley antilavado (pld_simulador.py, Ronda 55): umbrales, multas, estructura y el simulador. Ninguna cifra se escribe aquí. */
+    var PLD = D.pld || null;
+    function pldResp(t) {
+      if (!PLD) return null;
+      for (var i = 0; i < PLD.orden.length; i++) {
+        var x = PLD.t[PLD.orden[i]];
+        if (new RegExp(x.rx).test(t)) return { html: x.h, fu: x.fu, ci: x.ci || [], tit: x.tit, ir: x.ir, sug: x.sug };
+      }
+      return null;
+    }
+
     /* El padrón del SAT, las donatarias y las asociaciones religiosas (padron_sat.py, 19-11-2026). */
     var PAD = D.pad || null;
     function padTema(k) { var x = PAD.t[k]; return { html: x.h, fu: x.fu, ci: x.ci || [], tit: x.tit, ir: x.ir, sug: x.sug }; }
@@ -2770,6 +2781,7 @@
       /* Salud pública antes que Verificamos: «¿es cierto que el IMSS hizo 1.78 millones de cirugías?» es un cotejo de salud (27-10-2026). */
       salud: function (q) { var r = salResp(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'sal' }); },
       social: function (q) { var r = socEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'soc' }); },
+      antilavado: function (q) { var r = pldResp(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'pld' }); },
       fiscal: function (q) { var r = fisCalc(q) || fisResp(plano(q)); if (!r) return null; ultima = q; var f = fin(r, { tipo: 'fis' }); if (r.calc) f.calc = true; return f; },
       sda: function (q) { var r = sdaResp(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'sda' }); },
       patrimonial: function (q) { var r = patrimonial(q); if (!r) return null; ultima = q; return fin(r, { tipo: 'patri' }); },

@@ -162,7 +162,7 @@ FUENTES = [
      'modo': 'mano', 'script': 'fiscal_2027.py', 'datos': 'docs/fiscal-2027/',
      'corte': 'LIF 2027 y reforma a la LISR, DOF 13-11-2026; RMF 2026, DOF 28-12-2025', 'revisar': '2027-01-04',
      'url': 'https://dof.gob.mx/'},
-    {'id': 'pld-inmobiliario', 'que': 'Base antilavado del sector inmobiliario: umbrales de la LFPIORPI (art. 17, fracciones V, V Bis y XV) y calendario de sus Reglas de carácter general', 'quien': 'DOF (SHCP y Unidad de Inteligencia Financiera) y Cámara de Diputados',
+    {'id': 'pld-inmobiliario', 'que': 'Base antilavado: umbrales (art. 17), obligaciones (arts. 18 a 23) y sanciones (arts. 32 y 52 a 62) de la LFPIORPI, y calendario de sus Reglas de carácter general', 'quien': 'DOF (SHCP y Unidad de Inteligencia Financiera) y Cámara de Diputados',
      'cada': 'anual', 'publica': 'Se revisa cada año, cuando el INEGI publica la UMA, y cada vez que se reforman la ley o sus Reglas. La ley, en el portal de la Cámara de Diputados; las Reglas y las Resoluciones de formatos, en el DOF. Los umbrales en pesos se calculan con la UMA, que el INEGI publica cada enero. Cada dato lleva la cita textual de su documento, que el validador busca en el archivo guardado con su huella.',
      'modo': 'mano', 'script': 'antilavado.py', 'datos': 'docs/pld-2027/antilavado-inmobiliario.json',
      'corte': 'LFPIORPI, DOF 16-07-2025; Acuerdo 115/2026, DOF 07-08-2026; Resoluciones de formatos, DOF 24-09-2026', 'revisar': '2027-02-01',

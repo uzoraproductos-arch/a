@@ -1,0 +1,36 @@
+/* Simulador y Proyector de Cumplimiento Antilavado · Cero CIEC (Ronda 55). Solo la página pld-simulador-antilavado.html:
+   lo demás lo toma de fiscal-simulador.css. Aquí, el organigrama (SVG) y los escenarios. */
+.pldo-perfil[hidden], .plde[hidden] { display: none; }
+.pldo-perfil { margin: 16px 0; padding: 18px; border: 1px solid #d5dbe6; border-radius: 12px; background: #ffffff; }
+.pldo-perfil > .fsim-h3 { margin-top: 0; }
+.pldo-dos { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 26px; align-items: start; }
+.pldo-lienzo { min-width: 0; position: sticky; top: 90px; }
+.pldo-svg { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto; }
+.pldo-nodo rect { fill: #f6f9fd; stroke: #0b3a6e; stroke-width: 1.5; }
+.pldo-nodo circle { fill: #0b3a6e; }
+.pldo-num { fill: #ffffff; font-size: 15px; font-weight: 700; text-anchor: middle; font-family: inherit; }
+.pldo-tx { fill: #1d2a44; font-size: 15px; font-weight: 600; font-family: inherit; }
+.pldo-cabeza rect { fill: #0b3a6e; }
+.pldo-cabeza circle { fill: #c9a227; }
+.pldo-cabeza .pldo-num { fill: #1d2a44; }
+.pldo-cabeza .pldo-tx { fill: #ffffff; }
+.pldo-flecha { fill: none; stroke: #0b3a6e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pldo-svg a:hover rect, .pldo-svg a:focus rect { stroke-width: 3; }
+.pldo-svg a:focus { outline: none; }
+.pldo-detalle { min-width: 0; font-size: 16px; line-height: 1.55; color: #1d2a44; }
+.pldo-detalle > p:first-child { margin-top: 0; }
+.pldo-lista { list-style: none; margin: 14px 0 0; padding: 0; }
+.pldo-item { margin: 0 0 12px; padding: 14px 16px; border: 1px solid #d5dbe6; border-left: 5px solid #0b3a6e; border-radius: 0 10px 10px 0; background: #fbfcfe; scroll-margin-top: 96px; }
+.pldo-item:target { border-left-color: #c9a227; background: #fbf7ea; }
+.pldo-item .fsim-h4 { display: flex; gap: 10px; align-items: center; margin: 0 0 8px; }
+.pldo-n { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: #0b3a6e; color: #ffffff; font-size: 16px; }
+.pldo-docs { margin: 0 0 8px; padding-left: 22px; }
+.pldo-docs li { margin: 0 0 6px; }
+.pldo-herr { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 0; }
+.plde { margin: 16px 0; padding: 18px; border: 1px solid #d5dbe6; border-radius: 12px; background: #ffffff; font-size: 16px; line-height: 1.55; color: #1d2a44; overflow-wrap: anywhere; }
+.plde > .fsim-h3 { margin-top: 0; }
+@media (max-width: 860px) {
+  .pldo-dos { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .pldo-lienzo { position: static; }
+  .pldo-perfil, .plde { padding: 14px; }
+}

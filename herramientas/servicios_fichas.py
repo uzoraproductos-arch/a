@@ -141,6 +141,9 @@ FICHAS = {
     },
     'gobernanza': {
         'hace': [
+            ('🧮', 'Simulador y Proyector de Cumplimiento Antilavado', 'Tu monto contra los umbrales de la ley antilavado, tu organigrama de cumplimiento, '
+             'los rangos de multa que fija la ley y tu lista de blindaje con el calendario del DOF. Todo en tu navegador, sin tu Contraseña del SAT.',
+             'pld-simulador-antilavado.html', 'Nuevo'),
             ('🗄️', '¿Hasta cuándo guardas tus papeles?', 'El calendario de conservación: cada papel con su plazo, desde cuándo corre y su artículo '
              '(CFF, Código de Comercio, LSS, LFT, LFPIORPI y LFPDPPP), y la fecha mínima para lo de un año.', 'herramienta-inspector-conservacion.html', 'Nuevo'),
             ('✅', '¿Cumples con tus papeles?', 'El autodiagnóstico: 25 obligaciones de la ley sobre tus documentos y tus datos personales, contestas sí, no o no sé, '
@@ -282,6 +285,9 @@ FICHAS = {
     # 20-11-2026, pedido del autor: «integra nuestros simuladores como servicios también».
     'simulacion': {
         'hace': [
+            ('🧮', 'Simulador y Proyector de Cumplimiento Antilavado', 'Tu monto contra los umbrales de la ley antilavado, tu organigrama de cumplimiento, '
+             'los rangos de multa que fija la ley y tu lista de blindaje con el calendario del DOF. Todo en tu navegador, sin tu Contraseña del SAT.',
+             'pld-simulador-antilavado.html', 'Nuevo'),
             ('🧾', 'Tu estado de cuenta cívico', 'Lo que ganaste, lo que te retuvieron y a dónde fue tu impuesto, en un solo documento con folio y huella.',
              'herramienta-calculadora-ticket-estado.html', 'Gratis'),
             ('🌱', 'Tu estado de cuenta ambiental', 'Lo que ya te cargaron a tu nombre: tu parte de la deuda, de sus intereses y del daño ambiental.',

@@ -487,6 +487,10 @@ def recolectar():
     import fiscal_temas
     for x in fiscal_temas.pendientes():
         out.append(e(x['id'], x['tema'], x['que'], x['porque'], x['responsable'], x['enlace'], x['enlace_txt'], x['aparece']))
+    # La base antilavado (Ronda 55): lo que el simulador todavía no calcula.
+    import antilavado
+    for x in antilavado.pendientes():
+        out.append(e(x['id'], x['tema'], x['que'], x['porque'], x['responsable'], x['enlace'], x['enlace_txt'], x['aparece']))
     import padron_sat
     for x in padron_sat.pendientes():
         out.append(e(x['id'], x['tema'], x['que'], x['porque'], x['responsable'] or PLATAFORMA, x['enlace'], x['enlace_txt'], x['aparece']))

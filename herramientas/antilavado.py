@@ -29,7 +29,8 @@ import fiscal_2027 as fb
 
 RAIZ = fb.RAIZ
 BASE = os.path.join(RAIZ, 'docs', 'pld-2027', 'antilavado-inmobiliario.json')
-GRUPOS = ('umbrales', 'reglas', 'calendario')
+GRUPOS = ('umbrales', 'reglas', 'calendario', 'obligaciones', 'sanciones')   # Ronda 55: obligaciones (arts. 18 a 23) y sanciones (arts. 32 y 52 a 62)
+PRE = 'pld-'   # las fichas de sus pendientes en el Registro
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 ID_NOTA = 'antilavado-inmobiliario-umbrales-calendario'
 
@@ -37,6 +38,7 @@ ID_NOTA = 'antilavado-inmobiliario-umbrales-calendario'
 # meses por los que se multiplica. Es lo que se coteja, no un dato de la plataforma.
 CIRCULA = {'renta': 15000, 'meses': 12}
 
+SIMULADOR = 'pld-simulador-antilavado.html'   # Ronda 55: lo arma pld_simulador.py
 PADRON = 'herramienta-inspector-padron.html'
 CUMPLE = 'herramienta-inspector-cumplimiento.html'
 PLANES = 'servicios.html#precio-fundador'
@@ -52,7 +54,7 @@ def _base():
         doc = json.load(open(BASE, encoding='utf-8'))
         _M['doc'] = doc
         _M['F'] = doc['fuentes']
-        _M['D'] = {d['id']: d for g in GRUPOS for d in doc[g]}
+        _M['D'] = {d['id']: d for g in GRUPOS + ('pendientes',) for d in doc[g]}
         uma = next(d for d in fb.carga('tarifas-y-topes.json')['uma'] if d['id'] == 'uma-2026')
         _M['uma'] = uma
     return _M
@@ -92,6 +94,38 @@ def pesos(i):
 
 def P(i):
     return _pesos(pesos(i))
+
+
+def n_(v):
+    """Un entero que ya salió de la base o de CIRCULA, con separador de miles."""
+    return _e(format(v, ','))
+
+
+def N(i, k):
+    """Un número entero de un dato (años, días, horas, por ciento, veces), con separador de miles."""
+    return _e(format(D(i)['valor'][k], ','))
+
+
+def PX(i, k):
+    """Las veces de la UMA de un dato (el mínimo o el máximo de una multa), en pesos: veces × UMA diaria (derivado)."""
+    return _pesos(round(D(i)['valor'][k] * uma(), 2))
+
+
+def chip(i):
+    e = D(i)['estado']
+    return '<span class="est-chip est-%s"%s>%s</span>' % (e, ' data-pend="%s%s"' % (PRE, i) if e == 'pendiente' else '', e)
+
+
+def pendientes():
+    """Lo que esta base debe, para el Registro de pendientes (pendientes.py)."""
+    out = []
+    for d in _base()['doc']['pendientes']:
+        nuestra = d['quien'].startswith('Auditavisión')
+        out.append({'id': PRE + d['id'], 'tema': 'Prevención de lavado', 'que': d['concepto'], 'porque': d['motivo'],
+                    'responsable': 'Falta de la plataforma: el documento existe y aún no lo cotejamos' if nuestra else d['quien'], 'enlace': d['url'],
+                    'enlace_txt': 'Dónde debe estar (%s)' % re.sub(r'^https://([^/]+)/.*$', r'\1', d['url']),
+                    'aparece': [('pld-simulador-antilavado.html#blindaje', 'Simulador y Proyector de Cumplimiento Antilavado'), ('herramienta-inspector-pregunta.html', 'Pregúntale al Auditor')]})
+    return out
 
 
 def fecha(iso):
@@ -206,6 +240,28 @@ def revisa():
                 esperadas.append(letra(v['meses']) + ' meses')
             if 'fecha' in v:
                 esperadas.append(fecha_letra(v['fecha']))
+            if 'veces_min' in v:
+                esperadas.append('%s y hasta %s veces el valor diario de la UMA' % (letra(v['veces_min']), letra(v['veces_max'])))
+            if 'pct_min' in v:
+                esperadas.append('del %s al %s por ciento' % (letra(v['pct_min']), letra(v['pct_max'])))
+            if 'pct' in v:
+                esperadas.append('hasta en un %s por ciento' % letra(v['pct']))
+            if 'anios' in v:
+                esperadas.append(letra(v['anios']) + ' años')
+            if 'dias' in v:
+                esperadas.append(letra(v['dias']) + ' días')
+            if 'horas' in v:
+                esperadas.append('%d horas' % v['horas'])
+            if 'dia_mes' in v:
+                esperadas.append('día %d del mes' % v['dia_mes'])
+            if 'prision' in v:
+                esperadas.append('prisión de %s a %s años' % tuple(letra(x) for x in v['prision']))
+                esperadas.append('%s a %s días multa' % tuple(letra(x) for x in v['dias_multa']))
+            for fr in d.get('fracciones_53', []):   # a qué infracciones del art. 53 aplica cada multa del 54: lo dice su cita
+                if not re.search(r'fracci(ón|ones) [IVX, y]*\b%s\b[IVX, y]* del artículo 53' % fr, junto):
+                    errores.append('%s: su cita no nombra la fracción %s del artículo 53' % (donde, fr))
+            if 'fraccion_53' in d and not any(d['fraccion_53'] in m.get('fracciones_53', []) for m in b['doc']['sanciones']) and d['fraccion_53'] != 'V':
+                errores.append('%s: ninguna multa del artículo 54 nombra su fracción' % donde)
             if 'desde' in v:   # «del primero de enero al treinta y uno de diciembre de dos mil veintisiete»
                 esperadas += [fecha_letra(v['desde'], False), fecha_letra(v['hasta'], False), letra(int(v['hasta'][:4]))]
                 if v['desde'][:4] != v['hasta'][:4]:
@@ -213,6 +269,9 @@ def revisa():
             for x in esperadas:
                 if x not in junto.replace(' del dos mil', ' de dos mil'):
                     errores.append('%s: «%s» no aparece en su cita' % (donde, x))
+    for d in b['doc']['pendientes']:
+        if d.get('estado') != 'pendiente' or not all(d.get(k) for k in ('concepto', 'motivo', 'quien')) or not any(d.get('url', '').startswith('https://' + h + '/') for h in fb.OFICIALES):
+            errores.append('pendientes (%s): lleva su motivo, quién lo debe y la liga oficial donde debe estar' % d.get('id'))
     if sin_pdf:
         avisos.append('%d citas de la ley en PDF no se cotejaron: aquí no hay pdftotext (su huella sí se revisó)' % sin_pdf)
     return errores, avisos
@@ -334,6 +393,8 @@ def nota():
         'datos': [
             {'ico': '🛡️', 'tx': 'Revisa a tu contraparte (69-B, OFAC y ONU)', 'url': PADRON,
              'de': 'Antes de firmar: busca el RFC de la empresa con la que rentas, vendes o construyes en las listas del SAT, la OFAC y la ONU.'},
+            {'ico': '🧮', 'tx': 'Simulador y Proyector de Cumplimiento Antilavado', 'url': SIMULADOR,
+             'de': 'Tu monto contra los umbrales, tu organigrama de cumplimiento, los rangos de multa de la ley y tu lista de blindaje. Todo en tu navegador.'},
             {'ico': '📋', 'tx': '¿Cumples con tus papeles?', 'url': CUMPLE,
              'de': 'El autodiagnóstico de cumplimiento: una pregunta por obligación, con su artículo. Cuenta tus respuestas; no certifica.'},
             {'ico': '🧰', 'tx': 'Plan Pro y Plan PyME / Despacho', 'url': PLANES,
@@ -401,7 +462,7 @@ def prueba():
         return 1
     b = _base()
     print('antilavado: %d datos con su cita en %d documentos con huella; la nota coteja %d afirmaciones y no trae cifras de fuera de la base'
-          % (len(b['D']), len(b['F']), len(nt['cotejo'])))
+          % (len(b['D']) - len(b['doc']['pendientes']), len(b['F']), len(nt['cotejo'])))
     return 0
 
 
