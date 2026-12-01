@@ -590,8 +590,20 @@ def _charla(d):
             'agenda': __import__('noticias').AGENDA,
             # Las aplicaciones del chat son servicios (19-11-2026): qué servicio aprovecha cada página.
             'srv': _servicios_chat(),
+            # Ronda 56 (01-12-2026): el portal de cada herramienta en el Modo Inspector (servicios_planes.PORTAL):
+            # {página: [servicio, nombre del servicio, clase ('sim' o 'rev'), nombre de la herramienta]}. Lo que gasta
+            # lo lee el navegador de tokens.js: aquí no va un número.
+            'port': _portal_chat(),
             # Cada servicio, para el capítulo «el servicio» del dictamen (19-11-2026): ícono, nombre y forma de cobro. Nunca un monto.
             'srvs': {x[0]: [x[1], x[2], __import__('apartados').COBRO[x[0]]] for x in __import__('apartados').SERVICIOS}}
+
+
+def _portal_chat():
+    import apartados
+    import servicios_planes as sp
+    nom = {x[0]: x[2] for x in apartados.SERVICIOS}
+    tit = apartados.herr_titulos()
+    return {pg: [sid, nom[sid], clase, tit[pg]] for pg, (sid, clase) in sorted(sp.PORTAL.items())}
 
 
 def _servicios_chat():

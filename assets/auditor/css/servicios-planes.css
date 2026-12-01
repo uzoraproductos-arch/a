@@ -173,3 +173,29 @@ html[data-svp] #propuesta { margin-bottom: 0; padding-bottom: 0; border-bottom: 
   .svp-comp-t thead th, .svp-tira li, .svp-tira > span { font-size: 16px; }
   .svp-comp-t th:first-child { max-width: 150px; }
 }
+
+/* Ronda 56 (01-12-2026): los dos pilares al frente del mostrador y las herramientas de cada servicio. */
+.svp-pilares { margin: 0 0 22px; }
+.svp-pilares-t { margin: 0 0 10px; font-size: 16px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #5a6782; }
+.svp-pilares-fila { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.svp-pilar { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 20px; border-radius: 16px; border: 1px solid #0b2a63; background: #0b2a63; color: #ffffff; }
+.svp-pilar .svp-ico { color: #f4d87a; }
+.svp-pilar h3 { margin: 0; font-size: 21px; line-height: 1.25; color: #ffffff; }
+.svp-pilar > p { margin: 0; font-size: 16px; line-height: 1.5; color: #dbe5f7; }
+.svp-pilar ul { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.svp-pilar li a { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 600; color: #ffffff; text-decoration: none; }
+.svp-pilar li a:hover span, .svp-pilar li a:focus-visible span { text-decoration: underline; }
+.svp-pilar li svg { flex: none; color: #f4d87a; }
+.svp-pilar-pie { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: auto 0 0; padding-top: 10px; }
+.svp-srv-pilar { border-color: #c9a227; box-shadow: inset 0 3px 0 #c9a227; }
+.svp-pilar-et { margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #0b2a63; color: #ffffff; font-size: 12px; letter-spacing: .04em; }
+.svp-srv-herr { margin: 2px 0 0; }
+.svp-srv-herr summary { display: flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; font-size: 16px; font-weight: 700; color: #1d5fd6; }
+.svp-srv-herr ul { margin: 0 0 6px; padding: 0; list-style: none; }
+.svp-srv-herr li a { display: flex; align-items: center; min-height: 44px; padding: 4px 0; border-top: 1px solid #eef1f6; font-size: 16px; color: #0b2a63; text-decoration: none; }
+.svp-srv-herr li a:hover, .svp-srv-herr li a:focus-visible { text-decoration: underline; }
+@media (max-width: 760px) {
+  .svp-pilares-fila { grid-template-columns: minmax(0, 1fr); }
+  .svp-pilar { padding: 16px; }
+  .svp-pilar-et { font-size: 16px; }
+}

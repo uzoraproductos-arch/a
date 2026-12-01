@@ -1295,3 +1295,24 @@ a.bib-nav-estante:hover, a.bib-nav-estante[aria-current] { color: #1f3a6e; text-
 [data-theme="dark"] .sv-puente-bib { background: #16233a; border-color: #2a3b57; color: #e8eefa; }
 /* Ronda 10 (auditoría UX): en celular el texto corrido no baja de 16 px (AGENTS.md §4). */
 @media (max-width: 640px) { .apartado-seccion-texto { font-size: 16px; } }
+
+/* Ronda 56 (01-12-2026): la etiqueta de servicio de cada herramienta interactiva: de qué servicio es y lo que gasta
+   revisarla en el Modo Inspector. Va junto a «Pregúntale al Auditor», con el mismo cuerpo de pastilla. */
+.apartado-servicio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 14px 10px 0 0;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid #ecd9a0;
+  background: #fdf6e3;
+  color: #5c4605;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.apartado-servicio svg { flex: none; }
+.apartado-servicio:hover, .apartado-servicio:focus-visible { background: #faecc4; }

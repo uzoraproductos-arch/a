@@ -800,3 +800,14 @@ html[data-theme="dark"] .fis-uni { color: #a9b8d0; }
 @media (max-width: 480px) {
   .pa-ia-btn { width: 100%; }
 }
+
+/* Ronda 56 (01-12-2026): la tarjeta del portal. Cuando la respuesta toca una herramienta o un servicio, el Auditor dice
+   que sí puede revisarlo y lleva directo a su portal del Modo Inspector, con lo que gasta antes de correrlo. */
+.pa-portal { display: grid; gap: 6px; margin: 14px 0 0; padding: 14px 16px; border-radius: 14px; border: 1px solid #c9a227; background: #fffaf0; color: #23324d; }
+.pa-portal-t { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.35; color: #0b2a63; }
+.pa-portal p { margin: 0; line-height: 1.5; }
+.pa-portal-acc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.pa-portal-ir { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px; border-radius: 999px; background: #0b2a63; color: #ffffff; font-weight: 700; text-decoration: none; }
+.pa-portal a.pa-portal-ir, .pa-burbuja .pa-portal a.pa-portal-ir { color: #ffffff; }
+.pa-portal a.pa-portal-ir:hover, .pa-portal a.pa-portal-ir:focus-visible { background: #123a85; color: #ffffff; }
+.pa-portal-tk { padding: 3px 10px; border-radius: 999px; background: #fdf6e3; border: 1px solid #ecd9a0; color: #5c4605; font-size: 16px; font-weight: 700; white-space: nowrap; }

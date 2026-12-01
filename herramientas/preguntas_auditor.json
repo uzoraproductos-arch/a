@@ -11,7 +11,8 @@
   },
   {
    "q": "¿Cuánto debe Jalisco?",
-   "ir": "herramienta-inspector-entes.html#ente=estatal:JAL"
+   "ir": "herramienta-inspector-entes.html#ente=estatal:JAL",
+   "portal": "servicios-revisa.html?s=radiografia&h=herramienta-inspector-entes.html"
   },
   {
    "q": "Mi estado de cuenta ambiental",
@@ -1733,7 +1734,8 @@
     "La revisión del Inspector",
     "De qué está hecha esta respuesta",
     "Para seguir investigando"
-   ]
+   ],
+   "portal": "servicios-revisa.html?s=radiografia&h=herramienta-inspector-entes.html"
   },
   {
    "q": "¿Cuánto le llega a Oaxaca de la Federación?",
@@ -2382,7 +2384,8 @@
   },
   {
    "q": "Lector de facturas CFDI",
-   "ir": "herramienta-inspector-factura.html"
+   "ir": "herramienta-inspector-factura.html",
+   "portal": "servicios-revisa.html?s=facturas&h=herramienta-inspector-factura.html"
   },
   {
    "q": "¿Cuál es el delito más frecuente en México?",
@@ -3073,7 +3076,8 @@
   },
   {
    "q": "¿Cuánto pago de predial en Zapopan?",
-   "ir": "herramienta-calculadora-predial.html?mun=zapopan"
+   "ir": "herramienta-calculadora-predial.html?mun=zapopan",
+   "portal": "servicios-revisa.html?s=simulacion&h=herramienta-calculadora-predial.html"
   },
   {
    "q": "Me llegó un mandamiento de ejecución por no pagar el predial",
@@ -4154,7 +4158,8 @@
    "dice": [
     "no un pronóstico",
     "valor diario de la UMA"
-   ]
+   ],
+   "portal": "servicios-revisa.html?s=gobernanza&h=pld-simulador-antilavado.html"
   },
   {
    "q": "organigrama de cumplimiento antilavado",
@@ -4177,6 +4182,24 @@
    "dice": [
     "veces"
    ]
+  },
+  {
+   "q": "Catálogo histórico de contratistas",
+   "ir": "contratos-publicos.html",
+   "portal": "servicios-revisa.html?s=diligencia&h=contratos-publicos.html",
+   "dice": [
+    "Tener contratos no es una irregularidad"
+   ]
+  },
+  {
+   "q": "Simulador y Organigrama Antilavado (LFPIORPI)",
+   "ir": "pld-simulador-antilavado.html#organigrama",
+   "portal": "servicios-revisa.html?s=gobernanza&h=pld-simulador-antilavado.html"
+  },
+  {
+   "q": "Simulador y Blindaje Fiscal 2027",
+   "ir": "fiscal-simulador-2027.html#blindaje",
+   "portal": "servicios-revisa.html?s=simulacion&h=fiscal-simulador-2027.html"
   }
  ]
 }

@@ -15,7 +15,7 @@
 (function () {
   'use strict';
   if (window.AvTokens) return;
-  var T = /*tokens*/{"bienvenida":35,"renueva":"mes","costo":{"pregunta":2,"dictamen":10,"inspector":17,"servicio":17,"semaforo":17,"lote":17},"nombre":{"pregunta":"Pregunta al Auditor en modo Ciudadano, Periodista o Ambientalista","dictamen":"Ficha o dictamen sellado con huella SHA-256","inspector":"Pregunta en el Modo Inspector · Pro","servicio":"Revisión de un servicio avanzado en el Inspector de Servicios","semaforo":"Semáforo Patrimonial completo","lote":"Lote XML / CSV · Cero CIEC, con tus archivos"},"gratis":["Probar el XML de muestra","El Planisferio","El Noticiero","Las Auditorías en imágenes","La Biblioteca","Abrir una página de la plataforma desde el Auditor"],"canje":"canjea-tu-codigo.html","planes":"servicios.html#precio-fundador"}/*fin-tokens*/;
+  var T = /*tokens*/{"bienvenida":35,"renueva":"mes","costo":{"pregunta":2,"dictamen":10,"inspector":17,"servicio":17,"semaforo":17,"lote":17},"nombre":{"pregunta":"Pregunta al Auditor en modo Ciudadano, Periodista o Ambientalista","dictamen":"Ficha o dictamen sellado con huella SHA-256","inspector":"Pregunta en el Modo Inspector · Pro","servicio":"Revisión de un servicio o de una de sus herramientas (simulador, lector o calculadora) en el Modo Inspector","semaforo":"Semáforo Patrimonial completo","lote":"Lote XML / CSV · Cero CIEC, con tus archivos"},"gratis":["Probar el XML de muestra","El Planisferio","El Noticiero","Las Auditorías en imágenes","La Biblioteca","Abrir una página de la plataforma desde el Auditor"],"canje":"canjea-tu-codigo.html","planes":"servicios.html#precio-fundador"}/*fin-tokens*/;
   var CLAVE = 'av-tokens', MOVS = 30, PAGOS = 150;
 
   function ahora() { return Date.now(); }

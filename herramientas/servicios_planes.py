@@ -40,11 +40,118 @@ GRUPOS = [
 ]
 # Cada servicio: 'gratis' (lo haces tú en la plataforma, sin costo; el encargo a la medida se cotiza) o 'tokens'.
 ACCESO = {
-    'diligencia': 'gratis', 'contrapartes': 'gratis', 'radiografia': 'gratis', 'escenarios': 'gratis',
+    'diligencia': 'tokens', 'contrapartes': 'tokens', 'radiografia': 'tokens', 'escenarios': 'tokens',
     'seguimiento': 'tokens', 'facturas': 'tokens', 'nomina': 'tokens', 'gobernanza': 'tokens', 'temporada': 'tokens',
     'entrega': 'tokens', 'revision': 'tokens', 'expediente': 'tokens', 'capacitacion': 'tokens', 'licencia': 'tokens',
     'simulacion': 'tokens',
 }
+# Ronda 56 (01-12-2026, decisión del autor): **el mapa único de herramientas ↔ servicios ↔ tokens**. Toda aplicación o
+# herramienta interactiva de la plataforma es parte de un servicio y se revisa en el Modo Inspector (su portal es
+# servicios-revisa.html?s=<servicio>&h=<página>); lo que gasta es lo de su servicio, leído de PRECIO_FUNDADOR (nunca
+# un número aquí). Abrir la página de la herramienta sigue siendo lectura abierta. **Una herramienta nueva no está
+# terminada hasta que tiene aquí su renglón**: revisa_portal() detiene la generación si una aplicación de HERRAMIENTAS
+# de apartados.py no está, si su página no existe o si su servicio no está en SERVICIOS.
+# página: (servicio, clase), con clase 'sim' (un simulador: «puedes simular tu caso») o 'rev' (una revisión).
+PORTAL = {
+    # Los dos pilares: prevención antilavado y cumplimiento, y los simuladores fiscales y patrimoniales.
+    'pld-simulador-antilavado.html': ('gobernanza', 'sim'),
+    'herramienta-inspector-cumplimiento.html': ('gobernanza', 'rev'),
+    'herramienta-inspector-conservacion.html': ('gobernanza', 'rev'),
+    'herramienta-inspector-riesgos.html': ('gobernanza', 'rev'),
+    'fiscal-simulador-2027.html': ('simulacion', 'sim'),
+    'herramienta-calculadora-predial.html': ('simulacion', 'sim'),
+    'herramienta-calculadora-ticket.html': ('simulacion', 'sim'),
+    'herramienta-calculadora-inmueble.html': ('simulacion', 'sim'),
+    'herramienta-calculadora-bolsa.html': ('simulacion', 'sim'),
+    'herramienta-calculadora-laboral.html': ('simulacion', 'sim'),
+    'herramienta-calculadora-compara.html': ('simulacion', 'sim'),
+    'herramienta-ambiente-ticket.html': ('simulacion', 'sim'),
+    # Prevención: con quién tratas.
+    'contratos-publicos.html': ('diligencia', 'rev'),
+    'herramienta-inspector-efos.html': ('diligencia', 'rev'),
+    'herramienta-inspector-cruce.html': ('diligencia', 'rev'),
+    'herramienta-inspector-padron.html': ('contrapartes', 'rev'),
+    'herramienta-inspector-mia.html': ('seguimiento', 'rev'),
+    'herramienta-inspector-factura.html': ('facturas', 'rev'),
+    'herramienta-inspector-resultados.html': ('facturas', 'rev'),
+    # Gobiernos, notas y casos.
+    'herramienta-inspector-entes.html': ('radiografia', 'rev'),
+    'radar-estado-de-cuenta.html': ('radiografia', 'rev'),
+    'herramienta-inspector-nota.html': ('temporada', 'rev'),
+    'herramienta-inspector-verifica.html': ('revision', 'rev'),
+    'herramienta-inspector-asf.html': ('expediente', 'rev'),
+    'herramienta-inspector-nepotismo.html': ('expediente', 'rev'),
+    # Escenarios del presupuesto, de las obras y del ambiente.
+    'simulador-presupuesto.html': ('escenarios', 'sim'),
+    'herramienta-calculadora-reloj.html': ('escenarios', 'sim'),
+    'herramienta-megaobras-investiga.html': ('escenarios', 'sim'),
+    'herramienta-megaobras-tabla.html': ('escenarios', 'rev'),
+    'herramienta-megaobras-sector.html': ('escenarios', 'rev'),
+    'herramienta-megaobras-cero.html': ('escenarios', 'rev'),
+    'herramienta-megaobras-pulso-cuenta.html': ('escenarios', 'rev'),
+    'herramienta-ambiente-reloj.html': ('escenarios', 'sim'),
+    'herramienta-ambiente-pib.html': ('escenarios', 'sim'),
+    'herramienta-ambiente-inversion.html': ('escenarios', 'sim'),
+    'herramienta-ambiente-auditor.html': ('escenarios', 'rev'),
+    'herramienta-ambiente-crisis.html': ('escenarios', 'rev'),
+}
+# Lo que está en HERRAMIENTAS y no es una herramienta: la pestaña de Servicios misma.
+NO_HERRAMIENTA = {'servicios.html'}
+# Los dos pilares al frente (decisión del autor): (ícono, nombre, una línea, servicio, [sus herramientas estrella]).
+# Van primero en el mostrador de servicios.html y en la Mesa de Trabajo del Auditor.
+PILARES = [
+    ('escudo', 'Prevención Antilavado y Cumplimiento',
+     'La LFPIORPI en tu caso: umbrales, estructura, papeles y plazos, cada uno con su artículo.', 'gobernanza',
+     ['pld-simulador-antilavado.html', 'herramienta-inspector-cumplimiento.html', 'herramienta-inspector-conservacion.html',
+      'herramienta-inspector-riesgos.html']),
+    ('casa', 'Simuladores Fiscales y Patrimoniales',
+     'Tu régimen, tu declaración, tu predial y tu patrimonio, con tus números y la ley a la vista.', 'simulacion',
+     ['fiscal-simulador-2027.html', 'herramienta-calculadora-predial.html', 'herramienta-calculadora-inmueble.html',
+      'herramienta-calculadora-laboral.html']),
+]
+SV_REVISA = 'servicios-revisa.html'
+
+
+def portal_liga(pagina):
+    """El portal de una herramienta en el Modo Inspector: su servicio ya elegido y la herramienta lista para abrirse
+    (sin correr nada: no gasta un token hasta que el lector la abre)."""
+    return '%s?s=%s&h=%s' % (SV_REVISA, PORTAL[pagina][0], pagina)
+
+
+def tokens_de(sid):
+    """Lo que gasta revisar un servicio en el Modo Inspector, de la tabla del Precio Fundador (0 si es gratis)."""
+    import monetizacion as mo
+    return mo.consumo('servicio') if ACCESO[sid] == 'tokens' else 0
+
+
+def etiqueta_de(sid):
+    t = tokens_de(sid)
+    return '%d token%s' % (t, '' if t == 1 else 's') if t else 'Gratis'
+
+
+def herramientas_de(sid, titulos):
+    """[(página, nombre)] de las herramientas de un servicio, en el orden de PORTAL. `titulos` da el nombre de cada página."""
+    return [(p, titulos[p]) for p, (s, _c) in PORTAL.items() if s == sid]
+
+
+def revisa_portal(servicios, herramientas, modulo_archivo, raiz):
+    """Ninguna herramienta interactiva queda huérfana: cada aplicación de HERRAMIENTAS (apartados.py) tiene su servicio."""
+    import os
+    ids = {s[0] for s in servicios}
+    apps = {modulo_archivo(h[0], t[0]) for h in herramientas for t in h[7]} - NO_HERRAMIENTA
+    falta = sorted(apps - set(PORTAL))
+    if falta:
+        raise SystemExit('servicios_planes.py: herramientas sin servicio en PORTAL: %s' % ', '.join(falta))
+    for p, (sid, clase) in PORTAL.items():
+        if sid not in ids or clase not in ('sim', 'rev'):
+            raise SystemExit('servicios_planes.py: PORTAL[%s] apunta a un servicio o a una clase que no existe' % p)
+        if not os.path.exists(os.path.join(raiz, p)):
+            raise SystemExit('servicios_planes.py: la herramienta %s de PORTAL no tiene página' % p)
+    for _i, n, _t, sid, hs in PILARES:
+        if sid not in ids or any(PORTAL.get(h, ('',))[0] != sid for h in hs):
+            raise SystemExit('servicios_planes.py: el pilar «%s» nombra un servicio o una herramienta que no es suya' % n)
+
+
 # Ronda 30: el nombre corto de cada grupo de GRUPOS, para el filtro «Soy» del catálogo (mismo orden).
 GRUPOS_CORTO = ['Ciudadanos', 'Empresas y contadores', 'Periodistas e investigadores', 'Gobiernos y despachos']
 # Ronda 46: el nombre corto de cada familia de LINEAS, para el filtro «Busco» y la etiqueta de cada tarjeta.
@@ -119,7 +226,7 @@ def tira(contadores):
 # Ronda 46: cada viñeta de las tarjetas de los planes, en corto. Solo recorta el texto de PRECIO_FUNDADOR['incluye']
 # (el detalle va en la tabla comparativa); **nunca quita «(próximamente)» ni cambia una cantidad**.
 ABREVIA = [(r'^Avisos del Vigía por correo, hasta [\d,]+ RFC', 'Vigía por correo'), (r'^Portafolio ampliado en la nube', 'Portafolio en la nube'),
-           (r' con tus [\d,]+ tokens$', ''), (r'^La consulta de un RFC en la lista 69-B$', 'Un RFC en la lista 69-B'),
+           (r' con tus [\d,]+ tokens$', ''), (r'^La página de cada herramienta, abierta para leerla$', 'Cada herramienta, abierta para leerla'),
            (r'^El Noticiero y las Auditorías en imágenes$', 'Noticiero y Auditorías en imágenes')]
 
 
@@ -156,7 +263,8 @@ def comparativa():
     con = 'Con tus tokens'
     filas = [
         ('El Auditor, en sus cuatro modos', si, si, si, si),
-        ('Planisferio, Noticiero y simuladores', si, si, si, si),
+        ('Planisferio, Noticiero y Biblioteca', si, si, si, si),
+        ('Servicios y herramientas en el Modo Inspector', con, con, con, am),
         ('Tokens al mes', n(L['bienvenida']), n(pro['tokens_mes']), n(pyme['tokens_mes']), am),
         ('Lotes XML / CSV · Cero CIEC', con, con, 'Masivo', am),
         ('Avisos del Vigía por correo', no, vigia(pro), vigia(pyme), am),
@@ -256,7 +364,23 @@ CORTA = {
 }
 
 
-def catalogo(servicios, lineas, cobro, perfiles, sf, operan=True):
+def pilares(titulos):
+    """Los dos pilares, al frente del mostrador (Ronda 56): cada uno con sus herramientas estrella, que abren en su portal
+    del Modo Inspector, y lo que gasta, leído de la tabla."""
+    if not titulos:
+        return ''
+    cards = ''.join(
+        '<article class="svp-pilar"><span class="svp-ico">%s</span><h3>%s</h3><p>%s</p><ul>%s</ul>'
+        '<p class="svp-pilar-pie"><em class="svp-et">%s por revisión</em><a class="svp-btn svp-btn-of" href="%s?s=%s">Abrir en el Inspector %s</a></p></article>' % (
+            ico(i, 22), html.escape(n), html.escape(tx),
+            ''.join('<li><a href="%s">%s<span>%s</span></a></li>' % (_e(portal_liga(h)), ico('check', 16), html.escape(titulos[h])) for h in hs),
+            etiqueta_de(sid), SV_REVISA, sid, ico('flecha', 14))
+        for i, n, tx, sid, hs in PILARES)
+    return ('<div class="svp-pilares" id="pilares" aria-label="Los dos pilares de la plataforma"><p class="svp-pilares-t">Al frente: los dos pilares</p>'
+            '<div class="svp-pilares-fila">%s</div></div>' % cards)
+
+
+def catalogo(servicios, lineas, cobro, perfiles, sf, operan=True, titulos=None):
     """El mostrador (Ronda 30): los servicios en tarjetas, con dos filtros que se combinan, «Soy» (los grupos de GRUPOS)
     y «Busco» (las familias de LINEAS). Sin JavaScript se ven todos. La etiqueta de cada uno sale de ACCESO y de la
     tabla del Precio Fundador: nunca se escribe un número aquí."""
@@ -264,7 +388,11 @@ def catalogo(servicios, lineas, cobro, perfiles, sf, operan=True):
     por = {p[1]: p for p in perfiles}
     de_grupo = [{sid for n in g[3] for sid in por[n][4]} for g in GRUPOS]
     nom_l = LINEAS_CORTO
-    orden = [l[0] for l in lineas]
+    # Ronda 56: los dos pilares van al frente (sus familias primero y, dentro, el servicio del pilar).
+    pil = [x[3] for x in PILARES]
+    fam = {s[0]: s[6] for s in servicios}
+    orden = [fam[x] for x in pil] + [l[0] for l in lineas if l[0] not in {fam[x] for x in pil}]
+    titulos = titulos or {}
     tok = mo.consumo('servicio')
     falta = [s[0] for s in servicios if s[0] not in CORTA]
     if falta:
@@ -279,21 +407,27 @@ def catalogo(servicios, lineas, cobro, perfiles, sf, operan=True):
         chips('g', [('', 'Todos')] + [('g%d' % i, c) for i, c in enumerate(GRUPOS_CORTO)]),
         chips('l', [('', 'Todo')] + [(lid, nom_l[lid]) for lid in orden]), len(servicios))
     tarjetas = []
-    for s in sorted(servicios, key=lambda x: orden.index(x[6])):
+    for s in sorted(servicios, key=lambda x: (orden.index(x[6]), x[0] not in pil)):
         sid = s[0]
+        hs = herramientas_de(sid, titulos) if titulos else []
+        herr = ('<details class="svp-srv-herr"><summary>%s %d herramienta%s en el Modo Inspector</summary><ul>%s</ul></details>' % (
+            ico('lupa', 14), len(hs), '' if len(hs) == 1 else 's',
+            ''.join('<li><a href="%s">%s</a></li>' % (_e(portal_liga(pg)), html.escape(nm)) for pg, nm in hs))) if hs else ''
         gs = ' '.join('g%d' % i for i, d in enumerate(de_grupo) if sid in d)
         libre = ACCESO[sid] == 'gratis'
         tarjetas.append(
-            '          <li class="svp-srv" data-g="%s" data-l="%s"><span class="svp-srv-l">%s %s</span>'
-            '<a class="svp-srv-n" href="%s">%s</a><p class="svp-srv-tx">%s</p>'
+            '          <li class="svp-srv%s" data-g="%s" data-l="%s"><span class="svp-srv-l">%s %s%s</span>'
+            '<a class="svp-srv-n" href="%s">%s</a><p class="svp-srv-tx">%s</p>%s'
             '<p class="svp-srv-pie"><em class="svp-et%s">%s</em><span>Por encargo: %s</span></p>'
             '<p class="svp-srv-acc"><a class="svp-srv-ir" href="%s" aria-label="Revisar: %s">Revisar %s</a>'
             '<a class="svp-srv-ficha" href="servicio-%s.html" aria-label="Ficha de %s">Ver su ficha</a></p></li>' % (
-                gs, s[6], ico(ICO_LINEA[s[6]], 16), html.escape(nom_l[s[6]]), _e(sf.revisa_liga(sid)), html.escape(s[2]), html.escape(CORTA[sid]),
+                ' svp-srv-pilar' if sid in pil else '', gs, s[6], ico(ICO_LINEA[s[6]], 16), html.escape(nom_l[s[6]]),
+                ' <b class="svp-pilar-et">Pilar</b>' if sid in pil else '', _e(sf.revisa_liga(sid)), html.escape(s[2]), html.escape(CORTA[sid]), herr,
                 ' svp-et-libre' if libre else '', 'Gratis' if libre else '%d tokens' % tok,
                 html.escape(cobro[sid][0].lower() + cobro[sid][1:]), _e(sf.revisa_liga(sid)), _e(s[2]), ico('flecha', 14), sid, _e(s[2])))
-    return ('%s\n        <ul class="svp-mostrador" id="svpMostrador">\n%s\n        </ul>\n'
+    return ('%s\n        %s\n        <ul class="svp-mostrador" id="svpMostrador">\n%s\n        </ul>\n'
             '        <p class="svp-vacio" id="svpVacio" hidden>Ningún servicio con esos dos filtros. <button type="button" class="svp-chip" id="svpTodos">Ver todos</button></p>\n'
-            '        <p class="svp-nota"><b>Gratis</b> o <b>%d tokens</b>: lo que gasta revisarlo tú. <b>Por encargo</b> se cotiza por escrito%s. '
+            '        <p class="svp-nota"><b>%d tokens</b>: lo que gasta revisar un servicio o abrir una de sus herramientas en el Modo Inspector; te lo '
+            'decimos antes de correrlo. Leer la plataforma es gratis. <b>Por encargo</b> se cotiza por escrito%s. '
             'Revisar no te libra de nada ni cumple por ti ante una autoridad. Cada perfil, en <a href="servicios-tu-perfil.html">Tu perfil</a>.</p>') % (
-        filtros, '\n'.join(tarjetas), tok, ' (hoy, con código vigente)' if operan else ' (abre con el lanzamiento)')
+        pilares(titulos), filtros, '\n'.join(tarjetas), tok, ' (hoy, con código vigente)' if operan else ' (abre con el lanzamiento)')

@@ -61,8 +61,10 @@ PRECIO_FUNDADOR = {
     'decision': '25-11-2026',
     'fundadores': 100,
     'libre': {'nombre': 'Libre', 'precio': 0, 'nota': 'Siempre, sin tarjeta', 'bienvenida': 35, 'renueva': 'mes',
+              # Ronda 56 (01-12-2026, decisión del autor): toda herramienta interactiva es un servicio y gasta tokens al
+              # revisarse en el Modo Inspector; gratis queda la lectura. Ya no se promete gratis el RFC ni el predial.
               'incluye': ['El Auditor, en sus cuatro modos', 'El Planisferio', 'El Noticiero y las Auditorías en imágenes',
-                          'La consulta de un RFC en la lista 69-B', 'El simulador del predial']},
+                          'La Biblioteca', 'La página de cada herramienta, abierta para leerla']},
     'paquetes': [{'id': 't100', 'tokens': 100, 'precio': 149}, {'id': 't400', 'tokens': 400, 'precio': 499}],
     # (clave, qué, tokens): lo que gasta cada acción. Ronda 27A (26-11-2026, decisión del autor): la billetera de tokens
     # (assets/auditor/js/tokens.js) cobra con esta misma tabla, que escribir_tokens() le pasa al generar: un cambio aquí
@@ -70,7 +72,7 @@ PRECIO_FUNDADOR = {
     'consumo': [('pregunta', 'Pregunta al Auditor en modo Ciudadano, Periodista o Ambientalista', 2),
                 ('dictamen', 'Ficha o dictamen sellado con huella SHA-256', 10),
                 ('inspector', 'Pregunta en el Modo Inspector · Pro', 17),
-                ('servicio', 'Revisión de un servicio avanzado en el Inspector de Servicios', 17),
+                ('servicio', 'Revisión de un servicio o de una de sus herramientas (simulador, lector o calculadora) en el Modo Inspector', 17),
                 ('semaforo', 'Semáforo Patrimonial completo', 17),
                 ('lote', 'Lote XML / CSV · Cero CIEC, con tus archivos', 17)],
     # Lo que nunca gasta tokens: la lectura abierta (y lo que Google indexa).

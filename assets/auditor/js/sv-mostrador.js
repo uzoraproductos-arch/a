@@ -46,6 +46,7 @@
     ay.textContent = d.ay;
     ej.innerHTML = d.ej.map(function (x) { return '<button type="button" class="sv-most-chip" data-q="' + esc(x) + '">' + esc(x) + '</button>'; }).join(' ');
     if (d.app) { app.hidden = false; app.textContent = d.bt; app.setAttribute('data-app', d.app); } else app.hidden = true;
+    pintaHerr(d);
     if (lugar) lugar.hidden = !d.lugar;
     if (rfcCaja) rfcCaja.hidden = !d.patri;
     var ciec = $('svMostCiec');
@@ -57,6 +58,36 @@
     document.title = 'El Inspector: ' + d.n + ' · Auditavisión';
     costoTx();
   }
+
+  /* Ronda 56 (01-12-2026): las herramientas del servicio (servicios_planes.PORTAL), cada una con lo que gasta abrirla
+     aquí, leído de tokens.js. La que llega por la dirección (?h=) queda marcada, sin abrirse: no gasta hasta tocarla. */
+  var herrCaja = $('svMostHerr'), herrL = $('svMostHerrL'), pideH = '';
+  function tkTx() {
+    var T = window.AvTokens;
+    if (!T) return '';
+    if (T.ilimitado() || T.admin()) return 'sin descontar saldo';
+    var n = T.costo('servicio');
+    return n + (n === 1 ? ' token' : ' tokens');
+  }
+  function pintaHerr(d) {
+    if (!herrCaja) return;
+    var L = (d && d.herr) || [];
+    herrCaja.hidden = !L.length;
+    var tk = tkTx();
+    herrL.innerHTML = L.map(function (x) {
+      return '<li><button type="button" data-herr="' + esc(x[0]) + '"' + (x[0] === pideH ? ' aria-current="true"' : '') + '><span>' + esc(x[1]) +
+        '</span>' + (tk ? '<small>' + esc(tk) + '</small>' : '') + '</button></li>';
+    }).join('');
+  }
+  function abreHerr(pag) {
+    var sid = sel.value;
+    /* Abrir una herramienta en el portal es una revisión del servicio: la misma herramienta no se cobra dos veces. */
+    if (D[sid] && D[sid].pago && window.AvTokens && !window.AvTokens.cobra('servicio', sid + '|herr:' + pag)) return;
+    pideH = pag;
+    pintaHerr(D[sid]);
+    muestra(pag);
+  }
+  document.addEventListener('av-tokens', function () { pintaHerr(D[sel.value]); });
 
   /* Ronda 30: lo que gasta la revisión se dice antes de tocar «Revisar» (la tabla es la de tokens.js; aquí no hay números). */
   function costoTx() {
@@ -265,7 +296,7 @@
     if (rfcIn) rfcIn.addEventListener('change', function () { if (selE.value) revisaLugar(); });
   }
 
-  sel.addEventListener('change', function () { pinta(sel.value); anota(sel.value, ''); q.value = ''; q.focus(); calienta(); });
+  sel.addEventListener('change', function () { pideH = ''; pinta(sel.value); anota(sel.value, ''); q.value = ''; q.focus(); calienta(); });
   /* Al mostrar intención (escribir o tocar un ejemplo), el motor empieza a cargar en segundo plano. */
   q.addEventListener('input', function () { if (q.value.length > 1) calienta(); });
   ej.addEventListener('pointerenter', calienta, true);
@@ -273,14 +304,29 @@
   caja.addEventListener('click', function (ev) {
     var c = ev.target.closest('.sv-most-chip');
     if (c) { revisa(c.getAttribute('data-q')); return; }
-    if (ev.target.closest('.sv-most-app')) muestra(app.getAttribute('data-app'));
+    var h = ev.target.closest('[data-herr]');
+    if (h) { abreHerr(h.getAttribute('data-herr')); return; }
+    if (ev.target.closest('.sv-most-app')) {
+      /* Ronda 56: la aplicación principal del servicio también es una de sus herramientas. */
+      var u = app.getAttribute('data-app'), pg = u.split('#')[0].split('?')[0];
+      if (D[sel.value] && (D[sel.value].herr || []).some(function (x) { return x[0] === pg; })) {
+        if (D[sel.value].pago && window.AvTokens && !window.AvTokens.cobra('servicio', sel.value + '|herr:' + pg)) return;
+      }
+      muestra(u);
+    }
   });
 
   /* Al llegar: el servicio de ?s= (o el primero) y, si trae ?q=, ya revisando. */
   var ps = new URLSearchParams(location.search), pide = ps.get('s'), texto = ps.get('q') || '';
   var sid = D[pide] ? pide : (D[sel.value] ? sel.value : Object.keys(D)[0]);
+  var hh = ps.get('h') || '';
+  if (D[sid] && (D[sid].herr || []).some(function (x) { return x[0] === hh; })) pideH = hh;
   pinta(sid);
+  if (pideH && herrCaja) setTimeout(function () {
+    var b = herrL.querySelector('[aria-current="true"]');
+    if (b) { herrCaja.scrollIntoView({ block: 'center' }); try { b.focus({ preventScroll: true }); } catch (e) { b.focus(); } }
+  }, 350);
   pintaPort();
   if (texto) revisa(texto, ps.get('abre') || '', false);
-  else setTimeout(function () { try { q.focus({ preventScroll: true }); } catch (e) { q.focus(); } }, 300);
+  else if (!pideH) setTimeout(function () { try { q.focus({ preventScroll: true }); } catch (e) { q.focus(); } }, 300);
 })();

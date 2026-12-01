@@ -621,3 +621,18 @@ a.sv-card:hover, a.sv-card:focus-visible, article.sv-card:hover, article.sv-card
 .sv-most-costo { margin: 0; padding: 8px 12px; border-radius: 10px; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .22); font-size: 16px; line-height: 1.45; font-weight: 600; }
 .sv-most-costo:empty { display: none; }
 .sv-most-costo.sv-most-libre { background: #eaf6ee; border-color: #cfe6d8; color: #17502f; }
+
+/* Ronda 56 (01-12-2026): las herramientas de cada servicio, dentro de su portal del Inspector. Abrir una dice antes lo
+   que gasta (sv-mostrador.js, con la tabla de tokens.js). */
+.sv-most-herr { margin: 0; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .22); }
+.sv-most-herr[hidden] { display: none; }
+.sv-most-herr p { margin: 0 0 8px; font-size: 16px; font-weight: 700; }
+.sv-most-herr ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.sv-most-herr button { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .5);
+  background: transparent; color: inherit; font: inherit; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; }
+.sv-most-herr button:hover, .sv-most-herr button:focus-visible { background: rgba(255, 255, 255, .16); }
+.sv-most-herr button[aria-current="true"] { background: #ffffff; color: #0b2a63; border-color: #ffffff; }
+.sv-most-herr button small { font-size: 16px; font-weight: 700; opacity: .85; white-space: nowrap; }
+.sv-most-herr li { min-width: 0; max-width: 100%; }
+.sv-most-herr button { flex-wrap: wrap; max-width: 100%; border-radius: 22px; }
+.sv-most-herr button span { min-width: 0; }
