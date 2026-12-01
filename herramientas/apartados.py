@@ -2301,7 +2301,7 @@ SERVICIOS = [
      'Tus clientes y proveedores, todos a la vez, contra las listas del SAT (arts. 69, 17-H Bis, 69-B y 69-B Bis), el Directorio de Sancionados, '
      'la OFAC y la ONU, con la cadena de terceros de tus facturas.',
      'Una matriz con una fila por RFC y una columna por lista, ordenada por la señal más seria, cada una con su fundamento. '
-     'Hasta 2,000 RFC los revisas tú, gratis, en tu navegador.', 'Áreas de cumplimiento y de prevención de lavado (PLD), despachos y tesorerías.', 'prevencion'),
+     'Hasta 2,000 RFC los revisas tú, en tu navegador y sin Contraseña del SAT.', 'Áreas de cumplimiento y de prevención de lavado (PLD), despachos y tesorerías.', 'prevencion'),
     ('seguimiento', '📡', 'Vigía y seguimiento periódico',
      'Tu cartera de proveedores revisada contra la lista 69-B cada semana, o un tema que cambia (contratos, presupuesto, auditorías) vigilado por ti.',
      'Aviso de cada cambio relevante, con el documento que lo respalda y, en la 69-B, el párrafo y el plazo que aplican.', 'Quien necesita enterarse a tiempo, no meses después.', 'prevencion'),
@@ -2321,7 +2321,7 @@ SERVICIOS = [
      'Qué papeles guarda tu empresa, hasta cuándo y con qué ley: tu calendario de conservación por tipo de documento (fiscal, mercantil, laboral, '
      'seguridad social, prevención de lavado y datos personales), con lo que ya toca destruir y cómo hacerlo sin incumplir.',
      'Calendario por tipo de documento, cada plazo con su artículo y la regla del plazo más largo, y el protocolo para bloquear y suprimir los datos '
-     'personales al vencer. Tu primer calendario lo sacas tú, gratis, en tu navegador.',
+     'personales al vencer. Tu primer calendario lo sacas tú, en tu navegador.',
      'Empresas, despachos contables, áreas de cumplimiento, de recursos humanos y de archivo.', 'prevencion'),
     ('radiografia', '🗳️', 'Radiografía de tu municipio o de tu estado',
      'Lo que los documentos públicos dicen de un gobierno, en un solo documento: lo que le entra y lo que gasta, su deuda, su inversión, lo que dejó por aclarar ante la ASF en su estado y lo que no cuadra entre un portal y otro.',
@@ -2356,7 +2356,7 @@ SERVICIOS = [
      'tu nómina completa (lo que te retienen, lo que pone el patrón al IMSS e INFONAVIT o al ISSSTE y FOVISSSTE, y el costo de la plaza), '
      'tu finiquito o tu liquidación, tu impuesto predial y el ISR al vender una casa o un terreno o al ganar en la bolsa, cada paso con su artículo.',
      'Memoria de cálculo por escenario: cada paso con su artículo y su etiqueta, lo que el simulador no calcula y los escenarios que comparaste, '
-     'y tus estados de cuenta con folio y huella. Cada simulador lo usas tú, gratis, en tu navegador.',
+     'y tus estados de cuenta con folio y huella. Cada simulador lo usas tú, en tu navegador y sin Contraseña del SAT.',
      'Personas, despachos contables, áreas de recursos humanos y de nómina, inmobiliarias y notarías.', 'simuladores'),
     ('escenarios', '📈', 'Escenarios del presupuesto y de las obras',
      'Qué pasa si…: el presupuesto repartido de otra forma, una cifra de otro año traída a pesos de hoy, lo que cuestan las megaobras en el tiempo '

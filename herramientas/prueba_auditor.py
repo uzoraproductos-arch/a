@@ -12,6 +12,9 @@ cada una lleve a donde debe:
 - «no_dice»: frases que no debe traer.
 - «sin»: true si lo correcto es decir que no lo sabe.
 - «modo»: el modo en que se pregunta (si falta, Ciudadano, con el que abre).
+- «portal»: el portal del Modo Inspector de la tarjeta de la respuesta (Ronda 56).
+- «rotulo»: el rótulo de su cabecera (Ronda 57). Además, ninguna respuesta puede
+  traer una viñeta vacía ni rotularse «Ficha técnica de un ente» sin ser un ente.
 
 Falla si una sola pregunta cambia de destino o si la página arroja un error.
 Cuando un cambio mueve una respuesta a propósito (una página nueva, un ancla
@@ -54,7 +57,12 @@ PREGUNTA_JS = '''async (arg) => {
   const n = modo && window.AuditorBot.capaModo ? window.AuditorBot.capaModo(q, r, modo)
     : modo === 'periodista' && window.AuditorBot.periodista ? window.AuditorBot.periodista(q, r) : null;
   const t = (((r && r.html) || '') + ' ' + ((n && n.html) || '')).replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim();
-  return { ir: (r && r.ir && r.ir[0]) || null, sin: !!(r && r.sin), texto: t, portal: window.AuditorBot.portal ? window.AuditorBot.portal(r) : null };
+  // Ronda 57: el rótulo de la cabecera y las viñetas vacías de la respuesta y de su capa.
+  const caja = document.createElement('div');
+  caja.innerHTML = ((r && r.html) || '') + ((n && n.html) || '');
+  const vac = Array.prototype.filter.call(caja.querySelectorAll('li'), l => !l.textContent.trim()).length;
+  return { ir: (r && r.ir && r.ir[0]) || null, sin: !!(r && r.sin), texto: t, portal: window.AuditorBot.portal ? window.AuditorBot.portal(r) : null,
+    rotulo: r && window.AuditorBot.rotulo ? window.AuditorBot.rotulo(r) : '', vacias: vac };
 }'''
 
 
@@ -101,6 +109,13 @@ def revisa(p, r):
     # Ronda 56: el portal del Modo Inspector al que remite la tarjeta de la respuesta (servicios_planes.PORTAL).
     if 'portal' in p and r.get('portal') != p['portal']:
         mal.append('la tarjeta del portal lleva a %s y debía llevar a %s' % (r.get('portal'), p['portal']))
+    # Ronda 57: ninguna respuesta trae una viñeta vacía, y solo la ficha de un ente del Auditor de entes se rotula como tal.
+    if r.get('vacias'):
+        mal.append('trae %d viñeta(s) vacía(s)' % r['vacias'])
+    if r.get('rotulo') == 'Ficha técnica de un ente' and '#ente=' not in (r['ir'] or ''):
+        mal.append('se rotula «Ficha técnica de un ente» y no es un ente')
+    if 'rotulo' in p and r.get('rotulo') != p['rotulo']:
+        mal.append('el rótulo es «%s» y debía ser «%s»' % (r.get('rotulo'), p['rotulo']))
     for f in p.get('dice', []):
         if f not in r['texto']:
             mal.append('no dice «%s»' % f)

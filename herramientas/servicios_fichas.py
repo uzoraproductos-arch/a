@@ -593,7 +593,7 @@ def temas(servicios, cobro, lineas, perfiles, perfiles_corto, base):
             'tit': '%s: el servicio' % n,
             'h': ('<p><span aria-hidden="true">%s</span> <b>%s.</b> %s</p>'
                   '<p><b>Recibes:</b> %s <b>Para quién:</b> %s <b>Cómo se cobra:</b> %s; el costo y el plazo llegan por escrito antes de empezar.</p>'
-                  '<p>Lo básico lo puedes hacer tú, gratis, con la plataforma:</p><ul>%s</ul>'
+                  '<p>Lo básico lo puedes hacer tú con la plataforma. Cada herramienta corre en tu navegador, sin Contraseña del SAT: leer su página es gratis, y revisarlo en el Modo Inspector dice lo que gasta en tokens antes de empezar.</p><ul>%s</ul>'
                   '<p>%s</p><p><a href="%s">Ver el servicio completo</a> · <a href="servicios-cotiza.html?servicio=%s#solicitud">Pide una cotización</a></p>') % (
                 ico, esc(n), esc(que), esc(recibe), esc(quien), esc(cobro[sid]), gratis, esc(f['no']), PAGINA % sid, sid),
             'ci': [],
@@ -607,7 +607,7 @@ def temas(servicios, cobro, lineas, perfiles, perfiles_corto, base):
     for lid, lico, ltit, ltx in lineas:
         ids = [s[0] for s in servicios if s[6] == lid]
         out['srv_fam_' + lid] = {
-            'tit': ltit, 'h': '<p><span aria-hidden="true">%s</span> <b>%s.</b> %s</p>%s<p>Toca uno para ver qué hace ya la plataforma, gratis, y qué recibes por encargo.</p>' % (
+            'tit': ltit, 'h': '<p><span aria-hidden="true">%s</span> <b>%s.</b> %s</p>%s<p>Toca uno para ver qué hace ya la plataforma y qué recibes por encargo.</p>' % (
                 lico, esc(ltit), esc(ltx), lista(ids)),
             'ci': [], 'fu': [], 'sug': ['¿Qué servicios ofrece Auditavisión?'], 'ir': ['servicios-catalogo.html#fam-' + lid, ltit],
             'pal': PAL_LINEA[lid], 'pri': 1, 'req': r'servicios?|ofrecen|tienen|dan'}
@@ -618,15 +618,15 @@ def temas(servicios, cobro, lineas, perfiles, perfiles_corto, base):
         out['srv_perfil_%d' % n] = {
             'tit': 'Servicios para %s' % sec.lower(),
             'h': ('<p><span aria-hidden="true">%s</span> <b>%s.</b> %s</p><p><b>Tu reto:</b> %s</p>%s'
-                  '<p><b>Empieza gratis:</b> %s</p>') % (ico, esc(sec), esc(quien), reto, lista(ids),
+                  '<p><b>Empieza por aquí</b> (leer cada página es gratis): %s</p>') % (ico, esc(sec), esc(quien), reto, lista(ids),
                                                          ' · '.join('<a href="%s">%s</a>' % l for l in libres)),
             'ci': [], 'fu': [], 'sug': [q for q, _m in FICHAS[ids[0]]['auditor'][:2]], 'ir': ['servicios-tu-perfil.html', 'Tu perfil: ' + corto],
             'pal': PAL_PERFIL[n], 'pri': 2, 'req': r'servicios?|ofrecen|tienen|dan|me sirve|me conviene|que hay para'}
     out['srv_catalogo'] = {
         'tit': 'Los servicios de Auditavisión',
-        'h': ('<p>La consulta es gratis y lo seguirá siendo. Cuando quieras ir más a fondo, lo hacemos por encargo, con la misma regla: '
+        'h': ('<p>Leer la plataforma es gratis y lo seguirá siendo; revisar un servicio o una de sus herramientas en el Modo Inspector gasta tokens, y te decimos cuántos antes de empezar. Cuando quieras ir más a fondo, lo hacemos por encargo, con la misma regla: '
               'cada cifra con su documento, y nunca a cambio de lo que publicamos.</p>%s'
-              '<p>Cada servicio dice cómo se cobra; todavía no hay tarifas publicadas y no las vamos a inventar.</p>') % ''.join(
+              '<p>Cada servicio dice cómo se cobra: los planes y lo que gasta cada acción están en <a href="servicios.html#precio-fundador">Servicios y Planes</a>, y el encargo se cotiza por escrito.</p>') % ''.join(
             '<p><b><span aria-hidden="true">%s</span> %s</b></p>%s' % (lico, esc(ltit), lista([s[0] for s in servicios if s[6] == lid]))
             for lid, lico, ltit, _x in lineas),
         'ci': [], 'fu': [], 'sug': ['¿Qué servicios ofrecen para despachos contables?', '¿Cómo reviso a un proveedor antes de contratarlo?', '¿Cómo se sostiene Auditavisión?'],

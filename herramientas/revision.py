@@ -125,6 +125,9 @@ def main():
     # Ronda 55: el simulador antilavado (ningún número fuera de la base; Python y JavaScript dan lo mismo).
     revisiones.append(('simulador antilavado', lambda: corre('pld_simulador.py', '--prueba')))
     revisiones.append(('simulador fiscal 2027', lambda: corre('fiscal_simulador.py', '--prueba')))
+    # Ronda 57: el fraude en el chat (ningún número fuera de la base; la pregunta general y las que no lo son) y su tipo penal anclado.
+    revisiones.append(('el fraude en el chat', lambda: corre('fraude.py', '--prueba')))
+    revisiones.append(('art. 386 del CPF', lambda: corre('anclar_cpf_fraude.py', '--prueba')))
     # Ronda 41: el Auditor calcula al vuelo y el anonimizador del buzón (fiscal_calculo.py).
     revisiones.append(('calculador y anonimizador', lambda: corre('fiscal_calculo.py', '--prueba')))
     # Ronda 42: el agente lector de auditor-ia (sus tres herramientas, el tope de rondas y el candado de cifras), sin red.
@@ -133,6 +136,8 @@ def main():
     revisiones.append(('mesa de redacción del Noticiero', lambda: corre('prueba_noticiero.py')))
     if not a.rapida:
         revisiones.append(('preguntas del Auditor', lambda: corre('prueba_auditor.py')))
+        # Ronda 57: el Inspector no cobra dos veces la herramienta de su tarjeta; los otros modos sí la cobran.
+        revisiones.append(('flujo de tokens', lambda: corre('prueba_tokens.py')))
         revisiones.append(('la Enciclopedia en el Auditor', lambda: corre('cobertura_auditor.py')))
         revisiones.append(('guardia de legibilidad', lambda: corre('guardia_legibilidad.py', '--fase', os.environ.get('GUARDIA_FASE', '0'))))
     if a.base and any(c.startswith('supabase/') for c in git('diff', '--name-only', a.base + '...HEAD').split()):

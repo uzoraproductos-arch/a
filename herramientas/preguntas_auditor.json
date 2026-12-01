@@ -2811,7 +2811,7 @@
    "q": "¿Cuánto cuestan sus servicios?",
    "ir": "servicios.html",
    "dice": [
-    "todavía no hay tarifas publicadas"
+    "el encargo se cotiza por escrito"
    ]
   },
   {
@@ -4200,6 +4200,124 @@
    "q": "Simulador y Blindaje Fiscal 2027",
    "ir": "fiscal-simulador-2027.html#blindaje",
    "portal": "servicios-revisa.html?s=simulacion&h=fiscal-simulador-2027.html"
+  },
+  {
+   "q": "¿Qué me puedes decir del fraude en México?",
+   "modo": "ciudadano",
+   "ir": "aprende-fraude-en-numeros.html",
+   "rotulo": "Respuesta con datos de la plataforma",
+   "dice": [
+    "por cada 100 mil habitantes",
+    "perdió en promedio",
+    "no se denunció o no se investigó",
+    "carpetas por fraude",
+    "no una víctima ni una condena",
+    "artículo 386",
+    "Lo que todavía no se sabe",
+    "Qué hacer si te pasó",
+    "En corto",
+    "busca su RFC en la lista 69-B"
+   ],
+   "no_dice": [
+    "estado de cuenta cívico",
+    "Ficha técnica de un ente"
+   ]
+  },
+  {
+   "q": "¿Qué me puedes decir del fraude en México?",
+   "modo": "inspector",
+   "ir": "aprende-fraude-en-numeros.html",
+   "rotulo": "Respuesta con datos de la plataforma",
+   "dice": [
+    "por cada 100 mil habitantes",
+    "perdió en promedio",
+    "no se denunció o no se investigó",
+    "carpetas por fraude",
+    "no una víctima ni una condena",
+    "artículo 386",
+    "Lo que todavía no se sabe",
+    "Qué hacer si te pasó"
+   ]
+  },
+  {
+   "q": "¿Qué me puedes decir del fraude en México?",
+   "modo": "periodista",
+   "ir": "aprende-fraude-en-numeros.html",
+   "rotulo": "Respuesta con datos de la plataforma",
+   "dice": [
+    "por cada 100 mil habitantes",
+    "perdió en promedio",
+    "no se denunció o no se investigó",
+    "carpetas por fraude",
+    "no una víctima ni una condena",
+    "artículo 386",
+    "Lo que todavía no se sabe",
+    "Qué hacer si te pasó"
+   ]
+  },
+  {
+   "q": "¿Qué me puedes decir del fraude en México?",
+   "modo": "ambientalista",
+   "ir": "aprende-fraude-en-numeros.html",
+   "rotulo": "Respuesta con datos de la plataforma",
+   "dice": [
+    "por cada 100 mil habitantes",
+    "perdió en promedio",
+    "no se denunció o no se investigó",
+    "carpetas por fraude",
+    "no una víctima ni una condena",
+    "artículo 386",
+    "Lo que todavía no se sabe",
+    "Qué hacer si te pasó"
+   ]
+  },
+  {
+   "q": "El fraude en México",
+   "ir": "aprende-fraude-en-numeros.html",
+   "dice": [
+    "por cada 100 mil habitantes",
+    "perdió en promedio",
+    "no se denunció o no se investigó",
+    "carpetas por fraude",
+    "no una víctima ni una condena"
+   ]
+  },
+  {
+   "q": "Cifras de fraude",
+   "ir": "aprende-fraude-en-numeros.html",
+   "dice": [
+    "por cada 100 mil habitantes",
+    "perdió en promedio",
+    "no se denunció o no se investigó",
+    "carpetas por fraude",
+    "no una víctima ni una condena"
+   ]
+  },
+  {
+   "q": "¿Qué es el fraude?",
+   "ir": "aprende-fraude-en-numeros.html",
+   "dice": [
+    "artículo 386",
+    "Código Penal Federal"
+   ]
+  },
+  {
+   "q": "¿Qué hago si me estafaron?",
+   "ir": "aprende-fraude-en-numeros.html",
+   "dice": [
+    "Qué hacer si te pasó",
+    "Ministerio Público",
+    "088"
+   ]
+  },
+  {
+   "q": "¿Cuál es el delito más frecuente en México?",
+   "modo": "ciudadano",
+   "ir": "aprende-fraude-en-numeros.html#fr-personas",
+   "rotulo": "Ficha de datos",
+   "no_dice": [
+    "estado de cuenta cívico"
+   ]
   }
  ]
 }
