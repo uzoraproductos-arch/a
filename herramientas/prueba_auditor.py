@@ -54,7 +54,7 @@ PREGUNTA_JS = '''async (arg) => {
   const n = modo && window.AuditorBot.capaModo ? window.AuditorBot.capaModo(q, r, modo)
     : modo === 'periodista' && window.AuditorBot.periodista ? window.AuditorBot.periodista(q, r) : null;
   const t = (((r && r.html) || '') + ' ' + ((n && n.html) || '')).replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim();
-  return { ir: (r && r.ir && r.ir[0]) || null, sin: !!(r && r.sin), texto: t };
+  return { ir: (r && r.ir && r.ir[0]) || null, sin: !!(r && r.sin), texto: t, portal: window.AuditorBot.portal ? window.AuditorBot.portal(r) : null };
 }'''
 
 
@@ -98,6 +98,9 @@ def revisa(p, r):
         mal.append('no supo contestar')
     if 'ir' in p and r['ir'] != p['ir']:
         mal.append('«Saber más» lleva a %s y debía llevar a %s' % (r['ir'], p['ir']))
+    # Ronda 56: el portal del Modo Inspector al que remite la tarjeta de la respuesta (servicios_planes.PORTAL).
+    if 'portal' in p and r.get('portal') != p['portal']:
+        mal.append('la tarjeta del portal lleva a %s y debía llevar a %s' % (r.get('portal'), p['portal']))
     for f in p.get('dice', []):
         if f not in r['texto']:
             mal.append('no dice «%s»' % f)

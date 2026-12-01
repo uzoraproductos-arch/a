@@ -901,6 +901,14 @@ HERRAMIENTAS = [
          # lista 69-B × ASF, año por año (herramientas/cruce_contratos.py).
          ('inspcruce', '🔗', 'Contratos, lista 69-B y ASF', 'Año por año',
           'Cruzamos los contratos públicos con la lista negra del SAT y lo que fiscalizó la Auditoría Superior desde 2002. Separamos lo que ya declaró la autoridad de las señales que detectamos, como un contrato firmado después de que el DOF publicó a la empresa.'),
+         # Ronda 56 (01-12-2026, decisión del autor): los dos simuladores pilares y el catálogo histórico de contratistas
+         # son aplicaciones visibles del Modo Inspector. Cada una conserva su página y su pestaña (Planisferio y Comunidad).
+         ('pld-simulador-antilavado.html', '🛡️', 'Simulador y Organigrama Antilavado (LFPIORPI)', 'Simula tu caso',
+          'Los umbrales de tu actividad, el organigrama de cumplimiento de tu perfil, los escenarios con su rango de multa de ley y tu lista de blindaje con el calendario. Todo en tu navegador, sin Contraseña del SAT.'),
+         ('fiscal-simulador-2027.html', '🧮', 'Simulador y Blindaje Fiscal 2027', 'Simula tu caso',
+          'El decisor del RESICO, tu declaración anual con sueldo, el comparador de regímenes y tu lista de blindaje con el calendario, con las tasas y los topes de la base fiscal. Todo en tu navegador, sin Contraseña del SAT.'),
+         ('contratos-publicos.html', '🏛️', 'Catálogo histórico de contratistas', 'Busca y verifica',
+          'Los contratos de cada empresa con el gobierno, por año y por nivel, con su cruce con la lista 69-B, los grupos y sus filiales y las señales de fraccionamiento.'),
          # Venia de la pestana «Servicios» de Participa (pedido del autor, 11-10-2026).
          ('servicios.html', '🔎', 'Servicios de investigación', 'Investigación a la medida',
           'Cuando necesites ir más a fondo en un caso: revisión documental, expediente, seguimiento, capacitación o licencia, con la misma regla de la plataforma y su política de independencia. Tiene su propia página.'),
@@ -1301,6 +1309,10 @@ def nav_capitulos(padre, cap, palabra=('Capítulo', 'capítulos')):
             % (palabra[1], '\n'.join(f for f in filas if f)))
 
 
+# Ronda 56: las aplicaciones del Modo Inspector que viven en otra pestaña (su página no lleva «Aplicación anterior»).
+INSP_AJENAS = ('pld-simulador-antilavado.html', 'fiscal-simulador-2027.html', 'contratos-publicos.html')
+
+
 def nav_de_pagina(archivo, padre3=None, cap=None):
     """La fila compacta que le toca a una pagina, o None si no es una
     aplicacion de las cuatro herramientas (ni subpagina de una, ni el bot
@@ -1313,7 +1325,7 @@ def nav_de_pagina(archivo, padre3=None, cap=None):
             apps[modulo_archivo(h[0], t[0])] = (h, i)
     # Servicios es pestaña propia desde el 02-11-2026: su pie es el de sus
     # páginas, no «Aplicación anterior» del Modo Inspector (19-11-2026).
-    if archivo == 'servicios.html':
+    if archivo == 'servicios.html' or archivo in INSP_AJENAS:
         return None
     if archivo in apps:
         return nav_compacta(*apps[archivo])
@@ -3150,6 +3162,25 @@ def sv_most_boton(sid):
     return '<a class="sv-most-abre" href="%s"><span aria-hidden="true">🔍</span> Revísalo con el Inspector ➔</a>' % esc_attr(sf.revisa_liga(sid))
 
 
+def herr_titulos():
+    """{página: nombre} de cada aplicación de las cuatro herramientas (Ronda 56): el nombre de HERRAMIENTAS, nunca otro."""
+    return {modulo_archivo(h[0], t[0]): t[2] for h in HERRAMIENTAS for t in h[7]}
+
+
+def herr_servicio(archivo):
+    """La etiqueta de servicio de una herramienta (Ronda 56), para su cabecera; '' si la página no es una herramienta."""
+    import servicios_planes as sp
+    import auditor_bento
+    from urllib.parse import quote
+    if archivo not in sp.PORTAL:
+        return ''
+    sid = sp.PORTAL[archivo][0]
+    nom = next(x[2] for x in SERVICIOS if x[0] == sid)
+    return ('<a class="apartado-servicio" href="herramienta-inspector-pregunta.html?modo=inspector&amp;q=%s&amp;listo=1" data-servicio="%s">'
+            '%s<span>Servicio: <b>%s</b> · %s en el Modo Inspector</span></a>' % (
+                quote(herr_titulos()[archivo]), sid, auditor_bento.ico('lupa', 16), html.escape(nom), sp.etiqueta_de(sid)))
+
+
 def sv_mostrador(sf):
     """El mostrador: un solo recuadro, el servicio elegido, la caja según el servicio,
     ejemplos a un toque y la respuesta en su marco. Sin JavaScript es un formulario
@@ -3167,6 +3198,10 @@ def sv_mostrador(sf):
         # el panel (sv-mostrador.js con tokens.js); los «Gratis», nada. Así el panel, servicios.html y la Mesa dicen lo mismo.
         if __import__('servicios_planes').ACCESO[x[0]] == 'tokens':
             datos[x[0]]['pago'] = 1
+        # Ronda 56: las herramientas de cada servicio (servicios_planes.PORTAL), para abrirlas en el mismo portal.
+        hs = __import__('servicios_planes').herramientas_de(x[0], herr_titulos())
+        if hs:
+            datos[x[0]]['herr'] = [[pg, nm] for pg, nm in hs]
         if x[0] in SV_LUGAR:
             datos[x[0]]['lugar'] = 1
         if x[0] in SV_PATRI:
@@ -3201,6 +3236,7 @@ def sv_mostrador(sf):
             '            <p class="sv-most-ay" id="svMostAy"></p>\n'
             '            <p class="sv-most-costo" id="svMostCosto" aria-live="polite"></p>\n'
             '            <p class="sv-most-ej"><span>Pruébalo:</span> <span id="svMostEj"></span> <button type="button" class="sv-most-app" id="svMostApp"></button></p>\n'
+            '            <div class="sv-most-herr" id="svMostHerr" hidden><p id="svMostHerrT">Herramientas de este servicio</p><ul id="svMostHerrL"></ul></div>\n'
             '            <label class="sv-most-suelta" id="svMostSuelta" hidden><input type="file" id="svMostArch" multiple class="sr-only">'
             '<span aria-hidden="true">📥</span><span id="svMostSueltaTx"></span><small>Se leen en tu navegador: nada se sube.</small></label>\n'
             '            %s\n'
@@ -3861,6 +3897,7 @@ def servicios():
     import servicios_fichas as sf
     import servicios_planes as sp
     sp.revisa(SERVICIOS, PERFILES, LINEAS)
+    sp.revisa_portal(SERVICIOS, HERRAMIENTAS, modulo_archivo, RAIZ)
     # Las ligas viejas a una sección que se mudó, y las que traen el tema o el
     # servicio (?tema=, ?servicio=, ?plan=), se mandan a su página.
     redir = ('<script>(function () { var m = %s, h = decodeURIComponent(location.hash.slice(1)), q = location.search, '
@@ -3893,7 +3930,7 @@ def servicios():
                        'Consultar es gratis. Para ir más a fondo: tokens o un plan mensual.', sp.precios(), atr=sp.atr()),
             bloque_sec('necesitas', 'Los %d servicios' % len(SERVICIOS),
                        'Filtra por quién eres o qué buscas. Cada uno abre su Inspector.',
-                       '<span id="nuevo"></span><span id="para-quien"></span>' + sp.catalogo(SERVICIOS, LINEAS, COBRO, PERFILES, sf, SERVICIOS_OPERAN) +
+                       '<span id="nuevo"></span><span id="para-quien"></span>' + sp.catalogo(SERVICIOS, LINEAS, COBRO, PERFILES, sf, SERVICIOS_OPERAN, herr_titulos()) +
                        '\n        ' + sp.tira(monetizacion.contadores()), atr=sp.atr()),
             bloque_sec('arriesgas', 'Lo que arriesgas si no revisas',
                        'Lo que dice la ley, con su artículo. Tócalo para leer su texto.', arriesga, atr=sp.atr()),
@@ -3911,7 +3948,7 @@ def servicios():
         'archivo': sf.SV_REVISA, 'menu': 'El Inspector de tu servicio', 'titulo': 'El Inspector de tu servicio', 'icono': '🔍',
         'padre': ('servicios.html', 'Servicios'), 'lema': 'Servicios · revisa tu caso',
         'entrada': ('Elige tu servicio, escribe tu caso y ve aquí mismo lo que encontró la base, con sus fuentes. '
-                    'Tu documento es el dictamen, con folio y huella. Revisarlo aquí es gratis o gasta tokens, y te lo decimos antes; el encargo a la medida se cotiza.'),
+                    'Tu documento es el dictamen, con folio y huella. Revisar aquí o abrir una herramienta gasta tokens, y te lo decimos antes; el encargo a la medida se cotiza.'),
         'sin_saltos': True, 'scripts': ['sv-mostrador.js'],
         'secciones': [bloque_sec('inspector', 'El Inspector', '', sv_mostrador(sf) +
                                  '\n        <p class="sv-nota"><a href="servicios.html#necesitas">← Todos los servicios</a></p>', sin_cab=True)],
@@ -7714,6 +7751,11 @@ def _pagina(a, sello):
                                          or __import__('traslado').dim_de(a['archivo'])):
         migas = re.sub(r'<[^>]+>', '', padre + a['menu'])
         nota = (nota + ' ' if nota else '') + modos.enlace(a['archivo'], migas, re.sub('<[^>]+>', '', a['menu']))
+    # Ronda 56 (01-12-2026, decisión del autor): toda herramienta interactiva dice de qué servicio es y lo que gasta
+    # revisarla en el Modo Inspector (servicios_planes.PORTAL y la tabla del Precio Fundador: ningún número aquí). La
+    # liga pasa por el Auditor, en modo Inspector y con la pregunta lista: no gasta un token hasta confirmarla.
+    if herr_servicio(a['archivo']):
+        nota = (nota + ' ' if nota else '') + herr_servicio(a['archivo'])
     # Ronda 7 (22-11-2026): la Enciclopedia se volvió Planisferio. Las migas y la pestaña salen del traslado.
     padre, marca = _traslado_migas(a, padre)
     cab_clase, cab_estilo = 'apartado-cab', ''

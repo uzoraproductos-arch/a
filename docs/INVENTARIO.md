@@ -67,7 +67,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `contexto-dimensional-presupuestaria.html` | Dimensión presupuestaria · Auditavisión | apartados.py | 50 | 0 | 4 | 2 | 1 |
 | `contexto-dimensional-renglones.html` | Renglones que no se suman · Auditavisión | apartados.py | 48 | 0 | 5 | 1 | 1 |
 | `contexto-dimensional-social.html` | Dimensión social · Auditavisión | apartados.py | 48 | 0 | 7 | 1 | 2 |
-| `contratos-publicos.html` | Contratos públicos · Auditavisión | apartados.py | 65 | 0 | 12 | 8 | 12 |
+| `contratos-publicos.html` | Contratos públicos · Auditavisión | apartados.py | 66 | 0 | 12 | 8 | 12 |
 | `datos-abiertos.html` | Datos abiertos · Auditavisión | apartados.py | 43 | 0 | 1 | 1 | 1 |
 | `datos-administracion-publica-auditorias.html` | Quién la audita y cómo contrata · Auditavisión | apartados.py | 48 | 0 | 8 | 5 | 1 |
 | `datos-administracion-publica-niveles.html` | Los tres niveles y lo que hacen · Auditavisión | apartados.py | 49 | 0 | 25 | 3 | 1 |
@@ -178,7 +178,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `expedientes-investigacion.html` | Expedientes de control interno · Auditavisión | apartados.py | 75 | 0 | 1 | 1 | 1 |
 | `expedientes.html` | Los casos por aclarar · Auditavisión | apartados.py | 45 | 0 | 1 | 1 | 1 |
 | `fiscal-reforma-2027.html` | Reforma fiscal 2026 → 2027 y calendario fiscal · Auditavisión | apartados.py | 44 | 0 | 93 | 26 | 22 |
-| `fiscal-simulador-2027.html` | Simulador y Blindaje Fiscal 2027 · Auditavisión | apartados.py | 48 | 0 | 40 | 16 | 24 |
+| `fiscal-simulador-2027.html` | Simulador y Blindaje Fiscal 2027 · Auditavisión | apartados.py | 49 | 0 | 40 | 16 | 24 |
 | `fuentes-del-auditor.html` | Fuentes del auditor · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
 | `fuentes-oficiales.html` | Referencias · Auditavisión | apartados.py | 48 | 0 | 1 | 1 | 1 |
 | `garantias-brujula.html` | La brújula: ¿a qué puerta toco? · Auditavisión | apartados.py | 51 | 0 | 1 | 1 | 1 |
@@ -187,25 +187,25 @@ La Enciclopedia queda fuera porque está congelada.
 | `garantias-reto.html` | ¿Mito o realidad? · Auditavisión | apartados.py | 48 | 0 | 1 | 1 | 1 |
 | `garantias.html` | Garantías cívicas · Auditavisión | apartados.py | 46 | 0 | 1 | 1 | 1 |
 | `glosario.html` | Diccionario · Auditavisión | apartados.py | 48 | 0 | 1 | 1 | 1 |
-| `herramienta-ambiente-auditor.html` | Auditor ambiental · Auditavisión | apartados.py | 54 | 0 | 74 | 42 | 1 |
+| `herramienta-ambiente-auditor.html` | Auditor ambiental · Auditavisión | apartados.py | 55 | 0 | 74 | 42 | 1 |
 | `herramienta-ambiente-basura.html` | Basura y protección · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
-| `herramienta-ambiente-crisis.html` | Crisis ambientales · Auditavisión | apartados.py | 65 | 0 | 24 | 8 | 20 |
-| `herramienta-ambiente-inversion.html` | Simulador de inversión ambiental · Auditavisión | apartados.py | 51 | 0 | 6 | 7 | 1 |
-| `herramienta-ambiente-pib.html` | ¿Cuánto del crecimiento es real? · Auditavisión | apartados.py | 52 | 0 | 4 | 1 | 1 |
-| `herramienta-ambiente-reloj.html` | El reloj y el año · Auditavisión | apartados.py | 60 | 0 | 39 | 58 | 9 |
-| `herramienta-ambiente-ticket.html` | Tu estado de cuenta ambiental · Auditavisión | apartados.py | 58 | 0 | 10 | 13 | 1 |
+| `herramienta-ambiente-crisis.html` | Crisis ambientales · Auditavisión | apartados.py | 66 | 0 | 24 | 8 | 20 |
+| `herramienta-ambiente-inversion.html` | Simulador de inversión ambiental · Auditavisión | apartados.py | 52 | 0 | 6 | 7 | 1 |
+| `herramienta-ambiente-pib.html` | ¿Cuánto del crecimiento es real? · Auditavisión | apartados.py | 53 | 0 | 4 | 1 | 1 |
+| `herramienta-ambiente-reloj.html` | El reloj y el año · Auditavisión | apartados.py | 61 | 0 | 39 | 58 | 9 |
+| `herramienta-ambiente-ticket.html` | Tu estado de cuenta ambiental · Auditavisión | apartados.py | 59 | 0 | 10 | 13 | 1 |
 | `herramienta-ambiente.html` | Costo Ambiental · Auditavisión | apartados.py | 52 | 0 | 1 | 1 | 1 |
-| `herramienta-calculadora-bolsa.html` | Inviertes en la bolsa · Auditavisión | apartados.py | 48 | 0 | 2 | 2 | 1 |
-| `herramienta-calculadora-compara.html` | Tú contra ellos · Auditavisión | apartados.py | 56 | 0 | 47 | 20 | 10 |
-| `herramienta-calculadora-inmueble.html` | Vendes una casa o un terreno · Auditavisión | apartados.py | 48 | 0 | 4 | 3 | 1 |
-| `herramienta-calculadora-laboral.html` | Tu finiquito o tu liquidación · Auditavisión | apartados.py | 48 | 0 | 2 | 3 | 1 |
-| `herramienta-calculadora-predial.html` | Tu impuesto predial · Auditavisión | apartados.py | 50 | 0 | 4 | 5 | 4 |
-| `herramienta-calculadora-reloj.html` | El reloj de la deuda · Auditavisión | apartados.py | 60 | 0 | 7 | 9 | 2 |
+| `herramienta-calculadora-bolsa.html` | Inviertes en la bolsa · Auditavisión | apartados.py | 49 | 0 | 2 | 2 | 1 |
+| `herramienta-calculadora-compara.html` | Tú contra ellos · Auditavisión | apartados.py | 57 | 0 | 47 | 20 | 10 |
+| `herramienta-calculadora-inmueble.html` | Vendes una casa o un terreno · Auditavisión | apartados.py | 49 | 0 | 4 | 3 | 1 |
+| `herramienta-calculadora-laboral.html` | Tu finiquito o tu liquidación · Auditavisión | apartados.py | 49 | 0 | 2 | 3 | 1 |
+| `herramienta-calculadora-predial.html` | Tu impuesto predial · Auditavisión | apartados.py | 51 | 0 | 4 | 5 | 4 |
+| `herramienta-calculadora-reloj.html` | El reloj de la deuda · Auditavisión | apartados.py | 61 | 0 | 7 | 9 | 2 |
 | `herramienta-calculadora-ticket-estado.html` | Tu estado de cuenta · Auditavisión | apartados.py | 75 | 0 | 20 | 23 | 1 |
 | `herramienta-calculadora-ticket-ingreso.html` | Tu ingreso · Auditavisión | apartados.py | 74 | 0 | 19 | 23 | 1 |
 | `herramienta-calculadora-ticket-reparto.html` | A dónde va cada peso · Auditavisión | apartados.py | 77 | 0 | 20 | 23 | 1 |
 | `herramienta-calculadora-ticket-retienen.html` | Lo que te retienen · Auditavisión | apartados.py | 77 | 0 | 20 | 23 | 1 |
-| `herramienta-calculadora-ticket.html` | Tu estado de cuenta · Auditavisión | apartados.py | 58 | 0 | 1 | 1 | 1 |
+| `herramienta-calculadora-ticket.html` | Tu estado de cuenta · Auditavisión | apartados.py | 59 | 0 | 1 | 1 | 1 |
 | `herramienta-calculadora.html` | Calculadora Cívica · Auditavisión | apartados.py | 54 | 0 | 1 | 1 | 1 |
 | `herramienta-inspector-asf-2025.html` | La Cuenta Pública 2025 · Auditavisión | apartados.py | 47 | 0 | 13 | 1 | 1 |
 | `herramienta-inspector-asf-acciones.html` | Qué significa cada acción · Auditavisión | apartados.py | 47 | 0 | 2 | 1 | 1 |
@@ -218,44 +218,44 @@ La Enciclopedia queda fuera porque está congelada.
 | `herramienta-inspector-asf-estado.html` | Tu estado · Auditavisión | apartados.py | 47 | 0 | 2 | 9 | 1 |
 | `herramienta-inspector-asf-imagenes.html` | Auditoría en imágenes · Auditavisión | apartados.py | 144 | 0 | 1 | 1 | 1 |
 | `herramienta-inspector-asf-serie.html` | Seis años de revisiones · Auditavisión | apartados.py | 46 | 0 | 11 | 5 | 2 |
-| `herramienta-inspector-asf.html` | Expedientes de casos de la ASF · Auditavisión | apartados.py | 61 | 0 | 4 | 4 | 1 |
-| `herramienta-inspector-conservacion.html` | ¿Hasta cuándo guardas tus papeles? · Auditavisión | apartados.py | 50 | 0 | 3 | 2 | 1 |
-| `herramienta-inspector-cruce.html` | Contratos, lista 69-B y ASF · Auditavisión | apartados.py | 53 | 0 | 954 | 678 | 363 |
-| `herramienta-inspector-cumplimiento.html` | ¿Cumples con tus papeles? · Auditavisión | apartados.py | 65 | 0 | 3 | 2 | 1 |
+| `herramienta-inspector-asf.html` | Expedientes de casos de la ASF · Auditavisión | apartados.py | 62 | 0 | 4 | 4 | 1 |
+| `herramienta-inspector-conservacion.html` | ¿Hasta cuándo guardas tus papeles? · Auditavisión | apartados.py | 51 | 0 | 3 | 2 | 1 |
+| `herramienta-inspector-cruce.html` | Contratos, lista 69-B y ASF · Auditavisión | apartados.py | 54 | 0 | 954 | 678 | 363 |
+| `herramienta-inspector-cumplimiento.html` | ¿Cumples con tus papeles? · Auditavisión | apartados.py | 66 | 0 | 3 | 2 | 1 |
 | `herramienta-inspector-dictamen.html` | Dictamen cívico independiente · Auditavisión | apartados.py | 39 | 0 | 0 | 0 | 0 |
-| `herramienta-inspector-efos.html` | Lista negra del SAT · Auditavisión | apartados.py | 54 | 0 | 3 | 8 | 1 |
+| `herramienta-inspector-efos.html` | Lista negra del SAT · Auditavisión | apartados.py | 55 | 0 | 3 | 8 | 1 |
 | `herramienta-inspector-entes-directorio.html` | Directorio de entes públicos · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
-| `herramienta-inspector-entes.html` | Auditor de entes públicos · Auditavisión | apartados.py | 62 | 0 | 50 | 4 | 1 |
-| `herramienta-inspector-factura.html` | Lector de facturas CFDI · Auditavisión | apartados.py | 50 | 0 | 3 | 2 | 1 |
+| `herramienta-inspector-entes.html` | Auditor de entes públicos · Auditavisión | apartados.py | 63 | 0 | 50 | 4 | 1 |
+| `herramienta-inspector-factura.html` | Lector de facturas CFDI · Auditavisión | apartados.py | 51 | 0 | 3 | 2 | 1 |
 | `herramienta-inspector-investigaciones.html` | Grandes investigaciones · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
-| `herramienta-inspector-mia.html` | Mi Auditavisión · Auditavisión | apartados.py | 52 | 0 | 2 | 2 | 1 |
-| `herramienta-inspector-nepotismo.html` | Nepotismo y parentesco · Auditavisión | apartados.py | 49 | 0 | 1 | 2 | 1 |
+| `herramienta-inspector-mia.html` | Mi Auditavisión · Auditavisión | apartados.py | 53 | 0 | 2 | 2 | 1 |
+| `herramienta-inspector-nepotismo.html` | Nepotismo y parentesco · Auditavisión | apartados.py | 50 | 0 | 1 | 2 | 1 |
 | `herramienta-inspector-nota-cifras.html` | Contrasta una nota · las cifras · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
 | `herramienta-inspector-nota-liga.html` | Contrasta una nota · la nota · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
 | `herramienta-inspector-nota-veredicto.html` | Contrasta una nota · el veredicto · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
-| `herramienta-inspector-nota.html` | Contrasta una nota · Auditavisión | apartados.py | 55 | 0 | 1 | 1 | 1 |
-| `herramienta-inspector-padron.html` | Revisa a tu contraparte · Auditavisión | apartados.py | 49 | 0 | 13 | 1 | 1 |
-| `herramienta-inspector-pregunta.html` | Auditavisión · Auditor del gasto público con documentos oficiales | apartados.py | 52 | 0 | 2 | 3 | 2 |
+| `herramienta-inspector-nota.html` | Contrasta una nota · Auditavisión | apartados.py | 56 | 0 | 1 | 1 | 1 |
+| `herramienta-inspector-padron.html` | Revisa a tu contraparte · Auditavisión | apartados.py | 50 | 0 | 13 | 1 | 1 |
+| `herramienta-inspector-pregunta.html` | Auditavisión · Auditor del gasto público con documentos oficiales | apartados.py | 54 | 0 | 2 | 3 | 2 |
 | `herramienta-inspector-radar.html` | Radar por entidad · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
-| `herramienta-inspector-resultados.html` | Revisa tu estado de resultados · Auditavisión | apartados.py | 48 | 0 | 1 | 3 | 1 |
-| `herramienta-inspector-riesgos.html` | Tu matriz de riesgos documentales · Auditavisión | apartados.py | 54 | 0 | 3 | 2 | 1 |
-| `herramienta-inspector-verifica.html` | Verifica un estado de cuenta · Auditavisión | apartados.py | 48 | 0 | 1 | 1 | 1 |
-| `herramienta-inspector.html` | Modo Inspector · Auditavisión | apartados.py | 61 | 0 | 1 | 1 | 1 |
-| `herramienta-megaobras-cero.html` | Las cuatro cifras y los rescates · Auditavisión | apartados.py | 58 | 0 | 36 | 56 | 8 |
-| `herramienta-megaobras-investiga.html` | Haz tu propia investigación · Auditavisión | apartados.py | 119 | 0 | 60 | 95 | 23 |
+| `herramienta-inspector-resultados.html` | Revisa tu estado de resultados · Auditavisión | apartados.py | 49 | 0 | 1 | 3 | 1 |
+| `herramienta-inspector-riesgos.html` | Tu matriz de riesgos documentales · Auditavisión | apartados.py | 55 | 0 | 3 | 2 | 1 |
+| `herramienta-inspector-verifica.html` | Verifica un estado de cuenta · Auditavisión | apartados.py | 49 | 0 | 1 | 1 | 1 |
+| `herramienta-inspector.html` | Modo Inspector · Auditavisión | apartados.py | 64 | 0 | 1 | 1 | 1 |
+| `herramienta-megaobras-cero.html` | Las cuatro cifras y los rescates · Auditavisión | apartados.py | 59 | 0 | 36 | 56 | 8 |
+| `herramienta-megaobras-investiga.html` | Haz tu propia investigación · Auditavisión | apartados.py | 120 | 0 | 60 | 95 | 23 |
 | `herramienta-megaobras-pulso-calculo.html` | Cómo se calcula · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
 | `herramienta-megaobras-pulso-cifras.html` | Las cuatro cifras y los rescates · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
 | `herramienta-megaobras-pulso-composicion.html` | De qué está hecho el total · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
-| `herramienta-megaobras-pulso-cuenta.html` | La cuenta de cada obra y el ritmo de la pérdida · Auditavisión | apartados.py | 73 | 0 | 76 | 59 | 23 |
+| `herramienta-megaobras-pulso-cuenta.html` | La cuenta de cada obra y el ritmo de la pérdida · Auditavisión | apartados.py | 74 | 0 | 76 | 59 | 23 |
 | `herramienta-megaobras-pulso-ritmo.html` | El ritmo de la pérdida · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
 | `herramienta-megaobras-pulso.html` | El pulso del gasto · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
-| `herramienta-megaobras-sector.html` | Obra por obra, por industria · Auditavisión | apartados.py | 94 | 0 | 113 | 49 | 30 |
+| `herramienta-megaobras-sector.html` | Obra por obra, por industria · Auditavisión | apartados.py | 95 | 0 | 113 | 49 | 30 |
 | `herramienta-megaobras-sexenios.html` | Los seis sexenios · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
-| `herramienta-megaobras-tabla.html` | En qué invirtió cada presidente · Auditavisión | apartados.py | 96 | 0 | 20 | 39 | 7 |
+| `herramienta-megaobras-tabla.html` | En qué invirtió cada presidente · Auditavisión | apartados.py | 97 | 0 | 20 | 39 | 7 |
 | `herramienta-megaobras.html` | Inversión y Megaobras · Auditavisión | apartados.py | 56 | 0 | 1 | 3 | 2 |
 | `herramientas.html` | Herramientas · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
 | `index.html` | Auditavisión — Sistema Cívico de Fiscalización y Geopolítica del Gasto Público en México | a mano | 68 | 0 | 3 | 6 | 1 |
-| `indice.html` | Índice general · Auditavisión | apartados.py | 412 | 0 | 2 | 2 | 2 |
+| `indice.html` | Índice general · Auditavisión | apartados.py | 415 | 0 | 2 | 2 | 2 |
 | `informes-cuenta-publica.html` | Informes de la Cuenta Pública (ASF) · Auditavisión | apartados.py | 47 | 0 | 1 | 1 | 1 |
 | `informes-diccionario.html` | Diccionario de Datos · Auditavisión | apartados.py | 47 | 0 | 1 | 1 | 1 |
 | `informes-documentar-para-sancionar.html` | Informe especial: Documentar para sancionar · Auditavisión | apartados.py | 56 | 0 | 41 | 9 | 3 |
@@ -815,11 +815,11 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-zac-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 65 | 0 | 11 | 5 | 1 |
 | `planisferio-zac.html` | Zacatecas · Auditavisión | apartados.py | 59 | 0 | 3 | 3 | 2 |
 | `planisferio.html` | Planisferio · Auditavisión | apartados.py | 197 | 0 | 114 | 74 | 9 |
-| `pld-simulador-antilavado.html` | Simulador y Proyector de Cumplimiento Antilavado · Auditavisión | apartados.py | 70 | 0 | 82 | 14 | 6 |
+| `pld-simulador-antilavado.html` | Simulador y Proyector de Cumplimiento Antilavado · Auditavisión | apartados.py | 71 | 0 | 82 | 14 | 6 |
 | `preguntas-frecuentes.html` | Preguntas Frecuentes · Auditavisión | apartados.py | 48 | 0 | 1 | 1 | 1 |
 | `radar-como-leer.html` | Cómo leer estos números · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
 | `radar-duelo.html` | Duelo de administraciones · Auditavisión | apartados.py | 48 | 0 | 1 | 1 | 1 |
-| `radar-estado-de-cuenta.html` | Estado de cuenta administrativo · Auditavisión | apartados.py | 46 | 0 | 1 | 1 | 1 |
+| `radar-estado-de-cuenta.html` | Estado de cuenta administrativo · Auditavisión | apartados.py | 47 | 0 | 1 | 1 | 1 |
 | `radar-hacendario.html` | Radar hacendario · Auditavisión | apartados.py | 46 | 0 | 1 | 1 | 1 |
 | `radar-hoy.html` | Hoy y los estados de cuenta · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
 | `radar-peso-maquina.html` | La máquina del tiempo del peso · Auditavisión | apartados.py | 49 | 0 | 1 | 1 | 1 |
@@ -856,9 +856,9 @@ La Enciclopedia queda fuera porque está congelada.
 | `servicios-respuesta.html` | La respuesta completa · Auditavisión | apartados.py | 43 | 0 | 1 | 1 | 1 |
 | `servicios-revisa.html` | El Inspector de tu servicio · Auditavisión | apartados.py | 43 | 0 | 1 | 1 | 1 |
 | `servicios-tu-perfil.html` | Tu perfil · Auditavisión | apartados.py | 120 | 0 | 1 | 1 | 1 |
-| `servicios.html` | Servicios de investigación · Auditavisión | apartados.py | 101 | 0 | 7 | 2 | 1 |
+| `servicios.html` | Servicios de investigación · Auditavisión | apartados.py | 148 | 0 | 7 | 2 | 1 |
 | `sigue-el-dinero.html` | Números · Auditavisión | apartados.py | 45 | 0 | 1 | 1 | 1 |
-| `simulador-presupuesto.html` | Reparte el presupuesto · Auditavisión | apartados.py | 45 | 0 | 1 | 1 | 1 |
+| `simulador-presupuesto.html` | Reparte el presupuesto · Auditavisión | apartados.py | 46 | 0 | 1 | 1 | 1 |
 
 Los chips que pinta el motor al abrir un módulo no se cuentan aquí: solo los escritos en el HTML.
 

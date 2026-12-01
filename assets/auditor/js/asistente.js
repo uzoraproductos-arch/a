@@ -1382,6 +1382,15 @@
     'compras mx comprasmx compranet gobierno empresa empresas proveedor proveedores proveedora contratista contratistas quien quienes son es ' +
     'compra compro comprado vende vendio pagado paga pago pagan licitacion licitaciones adjudicacion adjudicaciones directa directas publica publicas ' +
     'dame dime ver muestra muestrame busca buscame revisa sabes hay me puedes quiero saber lista mayores principales grandes mas federal').split(' ');
+  /* Ronda 56 (01-12-2026): el catálogo histórico de contratistas es una aplicación del Modo Inspector; por su nombre,
+     el chat lo abre (y no lo busca como si fuera una empresa). Los años que cubre los dice la página, de su meta. */
+  function catalogoApp(q) {
+    var id = 'contratos-publicos.html', p = plano(q);
+    if (!APP[id] || !/catalogo (historico )?de (contratistas|proveedores|contratos)|historico de contratistas/.test(p)) return null;
+    return respApp(id, id, '<p>Te abro el <b>' + esc(APP[id].n) + '</b> aquí abajo: busca una empresa o una institución y ve sus contratos con el gobierno, ' +
+      'por año y por nivel, con su cruce con la lista 69-B del SAT.</p>' +
+      '<p class="pa-chico">Tener contratos no es una irregularidad, y las personas físicas no se publican. Qué años y qué archivos cubre lo dice la propia página.</p>');
+  }
   function contratosCmx(q) {
     var p = plano(q);
     if (!CMX_RE.test(p) || SAT_PAL.test(p) || /^ (que|q) (es|son|significa)\b/.test(p)) return null;
@@ -3332,6 +3341,37 @@
     if (!b || /^servicios?(-|\.html)/.test(b)) return [];
     return SRV[b] || [];
   }
+  /* Ronda 56 (01-12-2026, decisión del autor): toda herramienta interactiva es un servicio del Modo Inspector. Cuando la
+     respuesta toca una herramienta (PORT, de servicios_planes.PORTAL) o la página de un servicio, el Auditor lo dice en
+     afirmativo y lleva directo a su portal (servicios-revisa.html?s=&h=), con lo que gasta antes de correrlo. El número
+     sale de la tabla de tokens.js: aquí no se escribe ninguno. No entra al dictamen ni a la huella. */
+  var PORT = (B.dat && B.dat.port) || {};
+  function portDe(r) {
+    if (!r || r.plat) return null;
+    var u = (r.app && r.app.url) || (r.ir && r.ir[0]) || (r.ficha && r.ficha.ir && r.ficha.ir[0]) || '';
+    var b = sinParam(u), m = /^servicio-([a-z-]+)\.html$/.exec(b);
+    if (m && SRVS[m[1]]) return { s: m[1], n: SRVS[m[1]][1] };
+    if (/^servicios-revisa\.html/.test(b)) { m = /[?&]s=([a-z-]+)/.exec(u); return m && SRVS[m[1]] ? { s: m[1], n: SRVS[m[1]][1] } : null; }
+    var p = PORT[b];
+    return p ? { s: p[0], n: p[1], c: p[2], h: b, t: p[3] } : null;
+  }
+  function portalHtml(r) {
+    var p = portDe(r);
+    if (!p) return '';
+    var T = window.AvTokens, tk = '';
+    if (T) {
+      if (T.ilimitado() || T.admin()) tk = 'No descuenta saldo: tienes tokens ilimitados';
+      else { var n = T.costo('servicio'); tk = n + (n === 1 ? ' token' : ' tokens') + ' por revisión'; }
+    }
+    var liga = 'servicios-revisa.html?s=' + encodeURIComponent(p.s) + (p.h ? '&h=' + encodeURIComponent(p.h) : '');
+    var tit = p.c === 'sim' ? 'Sí: puedes simular tu caso ahora mismo en el Modo Inspector'
+      : 'Sí puedo hacer esta revisión contigo en el Modo Inspector';
+    var tx = p.h ? '<b>' + esc(p.t) + '</b> es una herramienta del servicio <b>' + esc(p.n) + '</b>. Ábrela en su portal: corre en tu navegador y te decimos lo que gasta antes de empezar.'
+      : 'El servicio <b>' + esc(p.n) + '</b> tiene su portal en el Modo Inspector, con sus herramientas: te decimos lo que gasta antes de empezar.';
+    return '<div class="pa-portal" data-portal="' + esc(p.s) + '"><p class="pa-portal-t">' + tit + '</p><p>' + tx + '</p>' +
+      '<p class="pa-portal-acc"><a class="pa-portal-ir" href="' + esc(liga) + '">' + esc(p.h ? 'Abrir ' + p.t : 'Abrir ' + p.n) + ' ➔</a>' +
+      (tk ? '<span class="pa-portal-tk">' + esc(tk) + '</span>' : '') + '</p></div>';
+  }
   /* La solicitud ya llena: el servicio, el tema (lo que se buscó) y la pregunta. */
   function pideLiga(sid, q, tema) {
     return 'servicios-cotiza.html?servicio=' + encodeURIComponent(sid) + '&tema=' + encodeURIComponent(String(tema || q).slice(0, 160)) +
@@ -3347,7 +3387,7 @@
     if (dic) return '<p>Lo que revisa ' + (l.length === 1 ? 'el servicio' : 'cada servicio') + ' con la base de la plataforma (' + nom + ') ya está en este dictamen.</p>' +
       '<p class="dic-chico">' + pide + ' Este capítulo no forma parte de la huella.</p>';
     return '<div class="pa-srv pa-hecho"><p class="pa-srv-t"><span aria-hidden="true">✅</span> Ya revisamos esto por ti</p>' +
-      '<p>Lo que hace ' + (l.length === 1 ? 'el servicio' : 'cada servicio') + ' con nuestra base ya está aquí, gratis: ' + nom + '.</p>' +
+      '<p>Lo que hace ' + (l.length === 1 ? 'el servicio' : 'cada servicio') + ' con nuestra base ya está en esta respuesta: ' + nom + '.</p>' +
       '<p class="pa-chico">' + pide + '</p></div>';
   }
   function servicioHtml(r, q) { return resueltoHtml(srvDe(r), q || r.q, r.integ && r.integ.tema); }
@@ -3467,7 +3507,7 @@
     if (dr) return dr;
     var pd = padronResp(q);
     if (pd) return pd;
-    var cx = fraccCmx(q) || cruceAsf(q) || cruceSat(q) || sancionesCmx(q) || contratosCmx(q) || empresaNombre(q, previas);
+    var cx = catalogoApp(q) || fraccCmx(q) || cruceAsf(q) || cruceSat(q) || sancionesCmx(q) || contratosCmx(q) || empresaNombre(q, previas);
     if (cx) return cx;
     var pe = personaje(q);
     if (pe) return pe;
@@ -3702,13 +3742,13 @@
       if (r.anota && !ya) anota(q, 'sin');
       r.q = q;
       if (SOLO) {
-        li.querySelector('.pa-burbuja').innerHTML = cabResp(r) + remiteHtml(q, r) + '<div class="pa-resp pa-corto">' + corto(r.html) + '</div>' + accionesSv(q, r, previas) +
+        li.querySelector('.pa-burbuja').innerHTML = cabResp(r) + remiteHtml(q, r) + '<div class="pa-resp pa-corto">' + corto(r.html) + '</div>' + portalHtml(r) + accionesSv(q, r, previas) +
           (r.sug && r.sug.length ? '<p class="pa-mas-t">Sigue preguntando</p>' + chips(r.sug.slice(0, 4)) : '');
         if (!ya) caso(q, r, previas);
         guarda();
         return;
       }
-      li.querySelector('.pa-burbuja').innerHTML = cabResp(r) + remiteHtml(q, r) + claveHtml(r) + '<div class="pa-resp">' + esquema(r.html) + '</div>' + acciones(q, r, previas) +
+      li.querySelector('.pa-burbuja').innerHTML = cabResp(r) + remiteHtml(q, r) + claveHtml(r) + '<div class="pa-resp">' + esquema(r.html) + '</div>' + portalHtml(r) + acciones(q, r, previas) +
         servicioHtml(r, q) + expInvHtml(q, r) +
         periodistaHtml(q, r) + capaModoHtml(q, r) +
         appDe(r) +
@@ -4246,6 +4286,7 @@
   /* Para revisar cómo puntúa una pregunta desde la consola. visual (Ronda 26B): el expediente visual de una pregunta,
      para el «Expediente vivo» de la Mesa de Trabajo (auditor-bento.js); no entra a la huella. */
   window.AuditorBot = { buscar: buscar, charla: charla, respuesta: respuesta, enciclopedia: enciclopediaPara, periodista: periodista, capaModo: capaModo, abre: abre, servicio: servicioHtml,
+    portal: function (r) { var x = portDe(r); return x ? 'servicios-revisa.html?s=' + x.s + (x.h ? '&h=' + x.h : '') : null; },
     visual: function (q, el, listo) { pintaVisual(q, null, el, listo); } };
   pintaLista();
   if (canal) document.getElementById('paSinRespNota').innerHTML = 'La lista se guarda solo en tu navegador y no se envía sola: con «Enviarlas a Auditavisión» nos la haces llegar tú.';

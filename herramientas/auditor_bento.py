@@ -12,7 +12,7 @@ Ronda 24 (25-11-2026, decisión del autor): **la Estación de Auditoría en tres
   «¿Quiénes somos?» de acceso.QUIENES_ENTRADA y las preguntas de acceso.PREGUNTAS_ENTRADA, una cada 4 s: **se cambian
   allá, nunca aquí**), la única caja (con «Probar XML de muestra», que arma en el navegador un CFDI ficticio con RFC
   genéricos del SAT), los ejemplos, la plática y el lector local.
-- **Derecha, la Mesa de Trabajo**: «Herramientas» (los seis accesos a Servicios con su etiqueta, leída de
+- **Derecha, la Mesa de Trabajo**: «Herramientas» (los accesos a Servicios, con los dos pilares al frente y su etiqueta, leída de
   monetizacion.PRECIO_FUNDADOR, y el resumen de planes) y «Expediente vivo» (auditor-bento.js lee las fuentes de la
   última respuesta del chat: no escribe ninguna).
 - **El pie** trae los cinco conteos de monetizacion.contadores() (**ninguna cifra escrita a mano**).
@@ -128,17 +128,24 @@ IDEAS = {
 # Los accesos de la Mesa de Trabajo: (ícono, etiqueta, título, una línea, servicio o liga, precio). El precio es
 # ('gratis',), ('consumo', clave de PRECIO_FUNDADOR['consumo']) o ('plan', id de PRECIO_FUNDADOR['planes']): la
 # etiqueta se arma de la tabla, nunca se escribe aquí.
+# Ronda 56 (01-12-2026, decisión del autor): los dos pilares van al frente (el simulador antilavado y los simuladores
+# fiscales y patrimoniales), ya nada dice «Gratis» (revisar en el Modo Inspector gasta lo de su servicio) y el destino
+# 'h:<página>' es el portal de esa herramienta (servicios_planes.portal_liga()).
 ACCESOS = [
-    ('escudo', 'Prevención', 'Contrapartes y 69-B',
-     'Tu cartera contra las listas del SAT, Sancionados, la OFAC y la ONU.', 'contrapartes', ('gratis',)),
-    ('factura', 'Facturas', 'Facturas XML · Cero CIEC',
-     'Tus CFDI y recibos revisados por proveedor, con su cruce con la 69-B.', 'facturas', ('consumo', 'lote')),
+    ('escudo', 'Pilar · Antilavado', 'Simulador Antilavado LFPIORPI',
+     'Tus umbrales, tu organigrama de cumplimiento, los escenarios y tu lista de blindaje.', 'h:pld-simulador-antilavado.html', ('consumo', 'servicio')),
+    ('casa', 'Pilar · Simuladores', 'Blindaje Fiscal 2027',
+     'Tu régimen, tu declaración anual y el comparador, con las tasas de la base fiscal.', 'h:fiscal-simulador-2027.html', ('consumo', 'servicio')),
     ('casa', 'Simuladores', 'Semáforo Patrimonial',
      'Antes de comprar o rentar: el predial de su ley, el Índice SHF y con quién firmas.', 'simulacion', ('consumo', 'semaforo')),
+    ('escudo', 'Prevención', 'Contrapartes y 69-B',
+     'Tu cartera contra las listas del SAT, Sancionados, la OFAC y la ONU.', 'contrapartes', ('consumo', 'servicio')),
+    ('factura', 'Facturas', 'Facturas XML · Cero CIEC',
+     'Tus CFDI y recibos revisados por proveedor, con su cruce con la 69-B.', 'facturas', ('consumo', 'lote')),
+    ('edificio', 'Proveedores', 'Catálogo de contratistas',
+     'Los contratos de una empresa con el gobierno, la 69-B, Sancionados y la ASF.', 'h:contratos-publicos.html', ('consumo', 'servicio')),
     ('mapa', 'Gobiernos', 'Estados y municipios',
-     'Lo que le entra y lo que gasta, su deuda, su inversión y lo pendiente ante la ASF.', 'radiografia', ('gratis',)),
-    ('edificio', 'Proveedores', 'Contratos y ASF',
-     'Los contratos de una empresa en ComprasMX, la 69-B, Sancionados y la ASF.', 'diligencia', ('gratis',)),
+     'Lo que le entra y lo que gasta, su deuda, su inversión y lo pendiente ante la ASF.', 'radiografia', ('consumo', 'servicio')),
     ('campana', 'Vigilancia', 'Vigía 69-B',
      'Cada semana, las altas, los cambios de situación y las bajas de la lista del SAT.', 'servicio-seguimiento.html#vigia', ('plan', 'pro')),
 ]
@@ -161,6 +168,9 @@ def _e(x):
 
 
 def _liga(destino):
+    if destino.startswith('h:'):
+        import servicios_planes
+        return servicios_planes.portal_liga(destino[2:])
     return destino if '.html' in destino else 'servicios-revisa.html?s=' + destino
 
 
@@ -190,6 +200,11 @@ def revisa(servicios):
         if '.html' not in a[4] and a[4] not in servicios:
             raise SystemExit('auditor_bento.py: el servicio %s no está en SERVICIOS' % a[4])
         etiqueta(a[5])
+        if a[5][0] == 'gratis':
+            raise SystemExit('auditor_bento.py: ningún acceso de la Mesa es gratis desde la Ronda 56 (%s)' % a[2])
+    import servicios_planes
+    if [a[4][2:] for a in ACCESOS[:len(servicios_planes.PILARES)]] != [p[4][0] for p in servicios_planes.PILARES]:
+        raise SystemExit('auditor_bento.py: la Mesa abre con los dos pilares de servicios_planes.PILARES, en su orden')
     if not open(os.path.join(RAIZ, 'servicio-seguimiento.html'), encoding='utf-8').read().count('id="vigia"'):
         raise SystemExit('auditor_bento.py: servicio-seguimiento.html ya no tiene #vigia')
     import asistente
@@ -231,6 +246,7 @@ def lado(actual, n_serv, en_auditor=False, pestana=''):
     investigación» va dentro de «Tu portafolio». `actual`: el destino de NAV que se marca (aria-current), o '' si ninguno."""
     nav = []
     for u, i_, t in NAV:
+        # Ronda 56: la pastilla sigue contando los servicios (las herramientas se reúnen dentro de ellos: servicios_planes.PORTAL).
         pastilla = ' <span class="avb-pastilla" title="%d servicios">%d</span>' % (n_serv, n_serv) if u == 'servicios.html' else ''
         nav.append('        <a href="%s"%s>%s<span>%s</span>%s</a>' % (u, ' aria-current="page"' if u == actual else '', ico(i_), t, pastilla))
     ley = '\n'.join('          <li><span class="est-chip est-%s">%s</span> %s</li>' % (c, n, html.escape(x)) for c, n, x in LEYENDA)
