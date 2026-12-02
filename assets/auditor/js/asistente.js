@@ -62,7 +62,7 @@
     cargo: ['💼', 'Remuneración de un cargo'], seccion: ['📍', 'Sección de la plataforma'],
     autoridad: ['🏛️', 'Autoridad fiscalizadora'], entrega: ['📡', 'Seguimiento de la fiscalización'],
     estado: ['🧾', 'Estado de cuenta'], ficha: ['🏢', 'Ficha técnica de un ente'], municipio: ['🏙️', 'Ficha técnica de un municipio'],
-    cifra: ['📋', 'Cifra oficial del catálogo'], calculo: ['🧮', 'Respuesta con datos de la plataforma'],
+    cifra: ['📋', 'Cifra oficial del catálogo'], dato: ['📋', 'Ficha de datos'], calculo: ['🧮', 'Respuesta con datos de la plataforma'],
     ley: ['⚖️', 'Artículo de ley'], faq: ['❓', 'Pregunta del Diccionario'],
     investigacion: ['🖼️', 'Investigación de Auditoría en imágenes'], app: ['🧩', 'Aplicación de la plataforma'],
     columna: ['📰', 'Columna de Noticias relevantes']
@@ -924,6 +924,11 @@
     var t = textoDe(r.html).replace(/📎.*$/, '').trim(), t1 = textoDe(p1).replace(/📎.*$/, '').trim();
     var corto = (t1.match(/^.*?[.!?](\s|$)/) || [t1])[0].trim().replace(/\s+([.,;:])/g, '$1');
     if ((r.ficha && r.ficha.t === 'glosario') || /:$/.test(corto)) corto = '';
+    /* Ronda 57: «En corto» no repite el primer renglón. Si la respuesta trae su síntesis (corto, armada con la base), va esa; si la
+       primera oración es solo el título de la ficha, va su primera cifra con lo que mide. Nunca una cifra de fuera de la respuesta. */
+    var c0 = r.ficha && (r.ficha.ci || [])[0];
+    if (r.corto) corto = r.corto;
+    else if (corto && c0 && c0.v && c0.etq && plano(corto).trim() === plano(r.ficha.tit || '').trim()) corto = (c0.v + ' ' + c0.etq).replace(/\s+/g, ' ').replace(/[.\s]+$/, '') + '.';
     if (corto.length > 260) corto = recorta(corto, 240);
     var pt = ' ' + plano(t) + ' ', vistos = {}, pals = [];
     F.forEach(function (f) {
@@ -937,9 +942,20 @@
       (pals.length ? '<p class="pa-rep-s">Palabras que quizá no conoces</p><ul class="pa-lista">' + pals.map(function (f) {
         return '<li><b>' + esc(f.tit) + ':</b> ' + esc(recorta(f.txt, 150)) + ' <a href="' + esc(f.ir[0]) + '">Glosario ➔</a></li>';
       }).join('') + '</ul>' : '') +
-      '<p class="pa-rep-s">¿Y a ti en qué te toca?</p><p>Con tu sueldo, tu <a href="herramienta-calculadora-ticket.html">estado de cuenta cívico</a> te dice cuánto pagas de impuestos y a dónde va cada peso. ' +
-      'Si quieres ir a fondo, toca «Saber más» o cámbiame al modo Inspector.</p></div>';
+      tocaHtml(q, r) + '</div>';
     return { html: hh };
+  }
+  /* Ronda 57: el cierre del modo Ciudadano va con el tema. Una respuesta de fraude cierra con prevención y revisión (D.fra.toca,
+     de fraude.py); la calculadora de impuestos solo sale cuando la pregunta es de impuestos, sueldo o dinero público. */
+  var FRA = (B.dat && B.dat.fra) || null;
+  var TOCA_RX = / (impuestos?|isr|iva|ieps|sat|sueldos?|salarios?|aguinaldo|nomina|retien\w*|presupuest\w*|gast\w*|egresos?|ingresos?|recaud\w*|deudas?|ramos?|subsidios?|pension\w*|dinero|pesos?|cuesta|costo|paga\w*) /;
+  function tocaHtml(q, r) {
+    var base = sinParam((r.ir || [''])[0]).split('#')[0];
+    if (FRA && FRA.toca && base === FRA.pag) return FRA.toca;
+    if (TOCA_RX.test(' ' + plano(q + ' ' + ((r.ficha && r.ficha.tit) || '')) + ' '))
+      return '<p class="pa-rep-s">¿Y a ti en qué te toca?</p><p>Con tu sueldo, tu <a href="herramienta-calculadora-ticket.html">estado de cuenta cívico</a> te dice cuánto pagas de impuestos y a dónde va cada peso. ' +
+        'Si quieres ir a fondo, toca «Saber más» o cámbiame al modo Inspector.</p>';
+    return '<p>Si quieres ir a fondo, toca «Saber más» o cámbiame al modo Inspector.</p>';
   }
   /* El puente de cada tema a su lado ambiental: [palabras, ícono, texto, página, 'q' si solo cuenta la pregunta].
      Solo páginas que ya existen. */
@@ -3345,7 +3361,7 @@
      respuesta toca una herramienta (PORT, de servicios_planes.PORTAL) o la página de un servicio, el Auditor lo dice en
      afirmativo y lleva directo a su portal (servicios-revisa.html?s=&h=), con lo que gasta antes de correrlo. El número
      sale de la tabla de tokens.js: aquí no se escribe ninguno. No entra al dictamen ni a la huella. */
-  var PORT = (B.dat && B.dat.port) || {};
+  var PORT = (B.dat && B.dat.port) || {}, INSP_PAGO = {};
   function portDe(r) {
     if (!r || r.plat) return null;
     var u = (r.app && r.app.url) || (r.ir && r.ir[0]) || (r.ficha && r.ficha.ir && r.ficha.ir[0]) || '';
@@ -3358,12 +3374,15 @@
   function portalHtml(r) {
     var p = portDe(r);
     if (!p) return '';
-    var T = window.AvTokens, tk = '';
+    var T = window.AvTokens, tk = '', incl = false;
     if (T) {
       if (T.ilimitado() || T.admin()) tk = 'No descuenta saldo: tienes tokens ilimitados';
+      /* Ronda 57: la pregunta ya se pagó en el Modo Inspector, así que abrir la herramienta de esta tarjeta no vuelve a gastar.
+         La billetera la deja pagada (incluye(), sin descontar saldo); desde otro modo, o entrando directo a Servicios, sí gasta. */
+      else if (p.h && r.q && INSP_PAGO[r.q] && T.incluye) { T.incluye('servicio', p.s + '|herr:' + p.h); incl = true; tk = 'Incluido en tu consulta del Modo Inspector'; }
       else { var n = T.costo('servicio'); tk = n + (n === 1 ? ' token' : ' tokens') + ' por revisión'; }
     }
-    var liga = 'servicios-revisa.html?s=' + encodeURIComponent(p.s) + (p.h ? '&h=' + encodeURIComponent(p.h) : '');
+    var liga = 'servicios-revisa.html?s=' + encodeURIComponent(p.s) + (p.h ? '&h=' + encodeURIComponent(p.h) : '') + (incl ? '&de=inspector' : '');
     var tit = p.c === 'sim' ? 'Sí: puedes simular tu caso ahora mismo en el Modo Inspector'
       : 'Sí puedo hacer esta revisión contigo en el Modo Inspector';
     var tx = p.h ? '<b>' + esc(p.t) + '</b> es una herramienta del servicio <b>' + esc(p.n) + '</b>. Ábrela en su portal: corre en tu navegador y te decimos lo que gasta antes de empezar.'
@@ -3487,6 +3506,8 @@
     var sfi = charla && charla.fiscal && charla.fiscal(q); if (sfi) return sfi;
     /* La ley antilavado (Ronda 55): el umbral, la multa, la estructura o el simulador; la reforma y su calendario siguen siendo de la nota del Noticiero. */
     var spl = charla && charla.antilavado && charla.antilavado(q); if (spl) return spl;
+    /* El fraude, la pregunta general (Ronda 57): la respuesta completa de «El fraude en números», antes que la ficha suelta de una sola cifra. */
+    var sfr = charla && charla.fraude && charla.fraude(q); if (sfr) return sfr;
     var tc = tituloColumna(q);
     if (tc) return tc;
     var tm = temaColumna(q);
@@ -3579,6 +3600,9 @@
      puertas en paneles que se abren. Nada de esto cambia un dato: solo ordena. */
   function cabResp(r) {
     var f = r.ficha, t = f && TIPO[f.t], est = {};
+    /* Ronda 57: «Ficha técnica de un ente» es solo de los entes del Auditor de entes (su liga lleva #ente=); las fichas de un tema
+       (el fraude, una ley, la prensa en riesgo) son fichas de datos. */
+    if (f && f.t === 'ficha' && !/#ente=/.test((f.ir && f.ir[0]) || '')) t = TIPO.dato;
     (r.html.match(/est-chip est-(oficial|derivado|pendiente)/g) || []).forEach(function (m) { est[m.slice(13)] = 1; });
     var chs = ['oficial', 'derivado', 'pendiente'].filter(function (e) { return est[e]; });
     var mt = (r.q && modoToca(r.q, r)) || modoVivo();
@@ -3718,6 +3742,7 @@
       try { document.dispatchEvent(new CustomEvent('av-tokens-falta', { detail: { q: q, accion: tk } })); } catch (e) { /* nada */ }
       return;
     }
+    if (tk === 'inspector' && !(quieto && abreUna)) INSP_PAGO[q] = 1;
     /* Ya empezó la plática: los ejemplos del arranque se guardan, como en cualquier chat. */
     var ejs = document.querySelector('.pa-ejs');
     if (ejs) ejs.hidden = true;
@@ -3748,7 +3773,7 @@
         guarda();
         return;
       }
-      li.querySelector('.pa-burbuja').innerHTML = cabResp(r) + remiteHtml(q, r) + claveHtml(r) + '<div class="pa-resp">' + esquema(r.html) + '</div>' + portalHtml(r) + acciones(q, r, previas) +
+      li.querySelector('.pa-burbuja').innerHTML = cabResp(r) + remiteHtml(q, r) + claveHtml(r) + '<div class="pa-resp">' + (r.entera ? r.html : esquema(r.html)) + '</div>' + portalHtml(r) + acciones(q, r, previas) +
         servicioHtml(r, q) + expInvHtml(q, r) +
         periodistaHtml(q, r) + capaModoHtml(q, r) +
         appDe(r) +
@@ -4287,6 +4312,8 @@
      para el «Expediente vivo» de la Mesa de Trabajo (auditor-bento.js); no entra a la huella. */
   window.AuditorBot = { buscar: buscar, charla: charla, respuesta: respuesta, enciclopedia: enciclopediaPara, periodista: periodista, capaModo: capaModo, abre: abre, servicio: servicioHtml,
     portal: function (r) { var x = portDe(r); return x ? 'servicios-revisa.html?s=' + x.s + (x.h ? '&h=' + x.h : '') : null; },
+    /* Ronda 57: el rótulo de la cabecera de una respuesta, para el banco de pruebas. */
+    rotulo: function (r) { if (!r || !r.html) return ''; var d = document.createElement('div'); d.innerHTML = cabResp(r); var t = d.querySelector('.pa-cab-tipo'), i = t && t.querySelector('[aria-hidden]'); if (i) i.remove(); return t ? t.textContent.trim() : ''; },
     visual: function (q, el, listo) { pintaVisual(q, null, el, listo); } };
   pintaLista();
   if (canal) document.getElementById('paSinRespNota').innerHTML = 'La lista se guarda solo en tu navegador y no se envía sola: con «Enviarlas a Auditavisión» nos la haces llegar tú.';

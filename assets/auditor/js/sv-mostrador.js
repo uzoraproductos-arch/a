@@ -61,7 +61,7 @@
 
   /* Ronda 56 (01-12-2026): las herramientas del servicio (servicios_planes.PORTAL), cada una con lo que gasta abrirla
      aquí, leído de tokens.js. La que llega por la dirección (?h=) queda marcada, sin abrirse: no gasta hasta tocarla. */
-  var herrCaja = $('svMostHerr'), herrL = $('svMostHerrL'), pideH = '';
+  var herrCaja = $('svMostHerr'), herrL = $('svMostHerrL'), pideH = '', inclH = '';
   function tkTx() {
     var T = window.AvTokens;
     if (!T) return '';
@@ -75,8 +75,11 @@
     herrCaja.hidden = !L.length;
     var tk = tkTx();
     herrL.innerHTML = L.map(function (x) {
+      /* Ronda 57: la herramienta ya pagada no vuelve a gastar, y se dice; la que llega de una pregunta del Modo Inspector va incluida en ella. */
+      var T = window.AvTokens, ya = T && T.pagado && !T.ilimitado() && T.pagado('servicio', sel.value + '|herr:' + x[0]);
+      var t1 = ya ? (x[0] === inclH ? 'Incluido en tu consulta del Modo Inspector' : 'ya abierta: no vuelve a gastar') : tk;
       return '<li><button type="button" data-herr="' + esc(x[0]) + '"' + (x[0] === pideH ? ' aria-current="true"' : '') + '><span>' + esc(x[1]) +
-        '</span>' + (tk ? '<small>' + esc(tk) + '</small>' : '') + '</button></li>';
+        '</span>' + (t1 ? '<small>' + esc(t1) + '</small>' : '') + '</button></li>';
     }).join('');
   }
   function abreHerr(pag) {
@@ -320,7 +323,7 @@
   var ps = new URLSearchParams(location.search), pide = ps.get('s'), texto = ps.get('q') || '';
   var sid = D[pide] ? pide : (D[sel.value] ? sel.value : Object.keys(D)[0]);
   var hh = ps.get('h') || '';
-  if (D[sid] && (D[sid].herr || []).some(function (x) { return x[0] === hh; })) pideH = hh;
+  if (D[sid] && (D[sid].herr || []).some(function (x) { return x[0] === hh; })) { pideH = hh; if (ps.get('de') === 'inspector') inclH = hh; }
   pinta(sid);
   if (pideH && herrCaja) setTimeout(function () {
     var b = herrL.querySelector('[aria-current="true"]');

@@ -19,7 +19,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `administracion-codigos.html` | Administración de códigos · Auditavisión | apartados.py | 44 | 0 | 1 | 1 | 1 |
 | `agora.html` | Ágora cívica · Auditavisión | apartados.py | 49 | 0 | 1 | 1 | 1 |
 | `aprende-auditoria.html` | Cómo se audita · Auditavisión | apartados.py | 58 | 0 | 21 | 1 | 1 |
-| `aprende-fraude-en-numeros.html` | El fraude en números · Auditavisión | apartados.py | 50 | 0 | 14 | 4 | 7 |
+| `aprende-fraude-en-numeros.html` | El fraude en números · Auditavisión | apartados.py | 50 | 0 | 15 | 4 | 9 |
 | `aprende-recursos-naturales.html` | Los recursos naturales · Auditavisión | apartados.py | 66 | 0 | 128 | 67 | 2 |
 | `aprende.html` | Aprende · Auditavisión | apartados.py | 46 | 0 | 1 | 1 | 1 |
 | `auditoria-agronitrogenados.html` | Plantas de fertilizantes Agronitrogenados · Auditoría en imágenes · Auditavisión | auditorias.py | 89 | 0 | 5 | 3 | 3 |
@@ -352,7 +352,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `numeros-trivia-presidentes.html` | El examen de los presidentes · Auditavisión | apartados.py | 41 | 0 | 1 | 1 | 1 |
 | `participa.html` | Comunidad · Auditavisión | apartados.py | 48 | 0 | 1 | 1 | 1 |
 | `pase-del-auditor.html` | Pase del Auditor Cívico · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
-| `pendientes.html` | Registro de pendientes · Auditavisión | apartados.py | 291 | 0 | 1 | 1 | 148 |
+| `pendientes.html` | Registro de pendientes · Auditavisión | apartados.py | 292 | 0 | 1 | 1 | 149 |
 | `periodismo-en-riesgo.html` | Periodismo en riesgo · Auditavisión | apartados.py | 41 | 0 | 12 | 6 | 1 |
 | `pilares.html` | Nuestros pilares · Auditavisión | apartados.py | 54 | 0 | 2 | 1 | 1 |
 | `planisferio-ags-administracion.html` | Su administración pública · Auditavisión | apartados.py | 62 | 0 | 15 | 6 | 1 |
@@ -911,7 +911,7 @@ Se abren con `index.html?ir=…`. Cada uno es candidato a mudarse a su propia p�
 
 ## Registro de pendientes
 
-146 fichas, cada una con su porqué, su responsable y su enlace oficial.
+147 fichas, cada una con su porqué, su responsable y su enlace oficial.
 
 ## Bóveda de evidencias
 

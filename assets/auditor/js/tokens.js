@@ -107,6 +107,17 @@
     avisa();
     return true;
   }
+  /* Ronda 57: deja pagada una acción sin descontar saldo, porque ya va incluida en otra que sí se pagó (la herramienta que abre
+     la tarjeta de una pregunta del Modo Inspector). Solo guarda la huella, como cualquier pago. */
+  function incluye(c, q) {
+    if (!costo(c) || ilimitado() || q == null || q === '') return;
+    var b = billetera(), k = huella(c, q);
+    if (b.p[k]) return;
+    b.p[k] = ahora();
+    guarda(b);
+    avisa();
+  }
+  function pagado(c, q) { return q != null && q !== '' && !!billetera().p[huella(c, q)]; }
   /* Devuelve lo cobrado por una pregunta que el Auditor no supo contestar. */
   function devuelve(c, q) {
     if (ilimitado()) return;
@@ -213,7 +224,7 @@
   }, true);
 
   window.addEventListener('storage', function (ev) { if (ev.key === CLAVE) avisa(); });
-  window.AvTokens = { tabla: T, saldo: saldo, costo: costo, ilimitado: ilimitado, admin: admin, cobra: cobra, devuelve: devuelve,
+  window.AvTokens = { tabla: T, saldo: saldo, costo: costo, ilimitado: ilimitado, admin: admin, cobra: cobra, incluye: incluye, pagado: pagado, devuelve: devuelve,
     suma: suma, ilimitadoHasta: ilimitadoHasta, aviso: aviso, pinta: pinta, movimientos: function () { return billetera().h.slice(); } };
   billetera();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', avisa); else avisa();

@@ -578,6 +578,8 @@ def _charla(d):
             'fis': dict(__import__('fiscal_temas').chat(), calc=__import__('fiscal_calculo').chat()),
             # La ley antilavado (pld_simulador.py, Ronda 55): umbrales, multas y estructura, de docs/pld-2027/; «Saber más» abre el módulo del simulador.
             'pld': __import__('pld_simulador').chat(),
+            # El fraude, la pregunta general (fraude.py, Ronda 57): cuatro cifras, las dos mediciones, la ley, qué hacer y lo que falta.
+            'fra': __import__('fraude').chat(),
             # Los rangos del semáforo del Sistema de Alertas, con sus Acuerdos del DOF (sistema_alertas.py, Ronda 14).
             'sda': __import__('sistema_alertas').visual(), 'sdaR': __import__('sistema_alertas').chat(),
             # Nepotismo y cargos publicos (28-10-2026): la tabla de la calculadora.
