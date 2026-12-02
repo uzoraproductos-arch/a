@@ -128,6 +128,8 @@ def main():
     # Ronda 57: el fraude en el chat (ningún número fuera de la base; la pregunta general y las que no lo son) y su tipo penal anclado.
     revisiones.append(('el fraude en el chat', lambda: corre('fraude.py', '--prueba')))
     revisiones.append(('art. 386 del CPF', lambda: corre('anclar_cpf_fraude.py', '--prueba')))
+    # Ronda 59: las respuestas de despacho de los temas troncales (ningún número fuera de la base; la pregunta amplia y las que no lo son) y los chips de seguimiento.
+    revisiones.append(('los temas troncales en el chat', lambda: corre('troncales.py', '--prueba')))
     # Ronda 41: el Auditor calcula al vuelo y el anonimizador del buzón (fiscal_calculo.py).
     revisiones.append(('calculador y anonimizador', lambda: corre('fiscal_calculo.py', '--prueba')))
     # Ronda 42: el agente lector de auditor-ia (sus tres herramientas, el tope de rondas y el candado de cifras), sin red.

@@ -2102,6 +2102,20 @@
       return { html: x.h, fu: x.fu, ci: x.ci || [], tit: x.tit, ir: x.ir, sug: x.sug, corto: x.corto, entera: 1 };
     }
 
+    /* Ronda 59: la respuesta de despacho de los temas troncales (troncales.py): la deuda, el presupuesto, los contratistas y la
+       lista 69-B, la salud y la educación. La pregunta amplia abre con sus cifras clave en vez de una ficha de un renglón.
+       Ninguna cifra se escribe aquí. Con un estado o un municipio en la pregunta no entra: eso tiene su ficha. */
+    var TRO = D.tro || null;
+    function troResp(t) {
+      var s = t.trim();
+      if (!TRO || new RegExp(TRO.no).test(s) || estados(t).e.length) return null;
+      for (var i = 0; i < TRO.orden.length; i++) {
+        var x = TRO.t[TRO.orden[i]];
+        if (new RegExp(x.rx).test(s)) return { html: x.h, fu: x.fu, ci: x.ci || [], tit: x.tit, ir: x.ir, sug: x.sug, corto: x.corto, toca: x.toca, entera: 1 };
+      }
+      return null;
+    }
+
     /* El padrón del SAT, las donatarias y las asociaciones religiosas (padron_sat.py, 19-11-2026). */
     var PAD = D.pad || null;
     function padTema(k) { var x = PAD.t[k]; return { html: x.h, fu: x.fu, ci: x.ci || [], tit: x.tit, ir: x.ir, sug: x.sug }; }
@@ -2671,7 +2685,7 @@
         fu: r.fu.filter(function (x) { return x && x.fu && x.fu.tx; }).map(function (x) { return x.fu; }).filter(function (f, i, a) { return a.map(function (z) { return z.tx; }).indexOf(f.tx) === i; }),
         ir: r.ir || ['indice.html', 'el índice general']
       } : null);
-      return { html: html, ficha: ficha, ir: r.ir, plat: r.plat, tit: r.tit, corto: r.corto, entera: r.entera, anota: r.sinDato, val: r.val, tend: r.tend, pasa: r.pasa, claim: r.claim, sug: (r.sug || sugerir(ctx)).filter(function (x) { return plano(x) !== plano(ultima); }) };
+      return { html: html, ficha: ficha, ir: r.ir, plat: r.plat, tit: r.tit, corto: r.corto, toca: r.toca, entera: r.entera, anota: r.sinDato, val: r.val, tend: r.tend, pasa: r.pasa, claim: r.claim, sug: (r.sug || sugerir(ctx)).filter(function (x) { return plano(x) !== plano(ultima); }) };
     }
     function sugerir(c) {
       if (c.tipo === 'edo' && c.es && c.es.length === 1) {
@@ -2796,6 +2810,7 @@
       social: function (q) { var r = socEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'soc' }); },
       antilavado: function (q) { var r = pldResp(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'pld' }); },
       fraude: function (q) { var r = fraResp(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'fra' }); },
+      troncal: function (q) { var r = troResp(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'tro' }); },
       fiscal: function (q) { var r = fisCalc(q) || fisResp(plano(q)); if (!r) return null; ultima = q; var f = fin(r, { tipo: 'fis' }); if (r.calc) f.calc = true; return f; },
       sda: function (q) { var r = sdaResp(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'sda' }); },
       patrimonial: function (q) { var r = patrimonial(q); if (!r) return null; ultima = q; return fin(r, { tipo: 'patri' }); },
