@@ -660,7 +660,7 @@ def temas():
         pendientes=['rmf-2027'], cita_de=['iva-saldo-a-favor', 'iva-opcional-resico-sin-acreditamiento'], sim='resico')
     t['sim_anual'] = _tema(
         'Simula tu declaración anual de 2026', 'tarifas',
-        r'(simul|calcul|estim).*(declaracion anual|isr anual|mi anual|la anual|saldo a favor)|saldo a (favor|cargo)|cuanto (me (regresan|devuelven|devolveran)|(voy a )?pag(o|ar|aria)|me sale).*(declaracion anual|la anual|isr anual)|(calcul|cuanto es).*isr (anual|del ano)',
+        r'(simul|calcul|estim).*(declaracion anual|isr anual|mi anual|la anual|saldo a favor)|como (hago|calculo|armo) mi (declaracion )?anual|declaracion anual (con|de) (sueldos?|salarios?)|saldo a (favor|cargo)|cuanto (me (regresan|devuelven|devolveran)|(voy a )?pag(o|ar|aria)|me sale).*(declaracion anual|la anual|isr anual)|(calcul|cuanto es).*isr (anual|del ano)',
         ['Tu ISR del año sale de la tarifa anual (%s) sobre tu ingreso menos tus deducciones personales; si te retuvieron más que eso, tienes saldo a favor, y si menos, saldo a cargo.'
          % liga('isr-tarifa-anual-2026'),
          'Tus deducciones tienen un tope global: lo menor entre %s veces la UMA anual (<b>%s</b>) y el <b>%s</b> de tus ingresos. Las aportaciones de retiro y las colegiaturas van aparte.'

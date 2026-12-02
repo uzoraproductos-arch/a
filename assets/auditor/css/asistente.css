@@ -790,6 +790,11 @@ html[data-theme="dark"] .fis-uni { color: #a9b8d0; }
 .pa-ia-btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; text-align: left; }
 .pa-ia-btn[hidden] { display: none; }
 .pa-ia-ico { flex: 0 0 auto; }
+/* Ronda 58: la respuesta de la IA en bloques: su rótulo y sus viñetas. */
+.pa-ia-rot { margin: .6rem 0 .15rem; }
+.pa-ia-rot:first-child { margin-top: 0; }
+.pa-burbuja ul.pa-ia-li { margin: 0 0 .5rem; padding-left: 1.15rem; display: grid; gap: .25rem; }
+.pa-ia-li li { min-width: 0; overflow-wrap: anywhere; }
 .pa-burbuja ul.pa-ia-fu { list-style: none; margin: 0 0 .7rem; padding: 0; display: grid; gap: .5rem; }
 .pa-ia-fu li { padding: .6rem .75rem; border: 1px solid rgba(90, 103, 130, .3); border-radius: 12px; min-width: 0; overflow-wrap: anywhere; }
 .pa-ia-doc { display: flex; align-items: flex-start; gap: .4rem; margin-top: .3rem; font-size: 15px; line-height: 1.4; }

@@ -937,6 +937,14 @@ EJEMPLOS.extend([('Mapa ambiental de megaobras por estado', '🗺️'), ('¿Es c
 EJEMPLOS.extend([('¿Qué pasó con Dos Bocas?', '🛢️'), ('¿Qué es el huachicol fiscal?', '⛽'),
                  ('¿Qué dejó por aclarar la ASF en el Tren Maya?', '🚆')])
 
+# Ronda 58 (02-12-2026): el modo Inspector, con las dudas de contadores e inmobiliarias. Cada una la contesta la base
+# (los temas antilavado de pld_simulador.py, los del simulador fiscal y el padrón de contrapartes): ninguna promete lo pendiente.
+EJEMPLOS.extend([('¿Desde qué monto la compraventa de un inmueble es Actividad Vulnerable?', '🏠'),
+                 ('Soy desarrollador inmobiliario, ¿qué obligaciones antilavado tengo?', '🏢'),
+                 ('¿Cuál es el calendario antilavado?', '📅'),
+                 ('¿Me conviene el RESICO o actividad empresarial?', '🧮'),
+                 ('¿Cómo reviso los RFC de mis proveedores contra la lista 69-B?', '🧾')])
+
 
 
 # Los cuatro modos del Auditor (decisión del autor, 29-10-2026): las

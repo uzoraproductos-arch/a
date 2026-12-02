@@ -1941,6 +1941,8 @@
     function patrimonial(q) {
       var t = plano(q);
       if (!PATRI_RX.test(t) || /\b(vend[oeií]|vendemos|vender|venta de mi)\b/.test(t) && !/semaforo patrimonial/.test(t)) return null;
+      /* Ronda 58: una duda de la ley antilavado («¿desde qué monto la compraventa es Actividad Vulnerable?») es de su tema, no del semáforo. */
+      if (!/semaforo patrimonial/.test(t) && pldResp(t)) return null;
       var ES = estados(t), mm = municipio(ES.resto, /municipi|alcaldi/.test(t), ES.e), m = mm && mm.m, e = m ? porA[m.a] : (ES.e.length === 1 ? ES.e[0] : null);
       var rz = /(?:desarrolladora|inmobiliaria|constructora)\s*:\s*([^·\n]{3,80})/i.exec(String(q)), razon = rz ? rz[1].trim().replace(/[¿?¡!.]+$/, '') : '';
       var rfc = (String(q).match(/\b[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}\b/gi) || [])[0], fu = [], ci = [], h = [];

@@ -4318,6 +4318,167 @@
    "no_dice": [
     "estado de cuenta cívico"
    ]
+  },
+  {
+   "q": "¿Desde qué renta mensual tengo que dar aviso por arrendamiento?",
+   "modo": "inspector",
+   "ir": "pld-simulador-antilavado.html#umbrales",
+   "portal": "servicios-revisa.html?s=gobernanza&h=pld-simulador-antilavado.html",
+   "dice": [
+    "1,605 veces",
+    "3,210 veces",
+    "$188,282.55",
+    "la medida es mensual",
+    "No es una asesoría legal"
+   ]
+  },
+  {
+   "q": "¿Desde qué monto la compraventa de un inmueble es Actividad Vulnerable?",
+   "modo": "inspector",
+   "ir": "pld-simulador-antilavado.html#umbrales",
+   "portal": "servicios-revisa.html?s=gobernanza&h=pld-simulador-antilavado.html",
+   "dice": [
+    "8,025 veces",
+    "$941,412.75",
+    "valor diario de la UMA"
+   ],
+   "no_dice": [
+    "Semáforo Patrimonial"
+   ]
+  },
+  {
+   "q": "Soy desarrollador inmobiliario, ¿qué obligaciones antilavado tengo?",
+   "modo": "inspector",
+   "ir": "pld-simulador-antilavado.html#organigrama",
+   "portal": "servicios-revisa.html?s=gobernanza&h=pld-simulador-antilavado.html",
+   "dice": [
+    "artículo 18",
+    "Beneficiario Controlador",
+    "día 17",
+    "10 años",
+    "sigue pendiente de integrar"
+   ]
+  },
+  {
+   "q": "Soy corredor inmobiliario, ¿tengo que identificar a mis clientes?",
+   "modo": "inspector",
+   "ir": "pld-simulador-antilavado.html#organigrama",
+   "portal": "servicios-revisa.html?s=gobernanza&h=pld-simulador-antilavado.html",
+   "dice": [
+    "identificar",
+    "la actividad ya lo es"
+   ]
+  },
+  {
+   "q": "¿Cuál es el calendario antilavado?",
+   "modo": "inspector",
+   "ir": "pld-simulador-antilavado.html#blindaje",
+   "portal": "servicios-revisa.html?s=gobernanza&h=pld-simulador-antilavado.html",
+   "dice": [
+    "30 de noviembre de 2026",
+    "1 de febrero de 2027",
+    "1 de marzo de 2027",
+    "1 de junio de 2027",
+    "auditoría"
+   ]
+  },
+  {
+   "q": "¿Qué es la acumulación de seis meses en antilavado?",
+   "modo": "inspector",
+   "ir": "pld-simulador-antilavado.html#umbrales",
+   "portal": "servicios-revisa.html?s=gobernanza&h=pld-simulador-antilavado.html",
+   "dice": [
+    "6 meses",
+    "podrá ser considerada",
+    "sin interpretarlas"
+   ]
+  },
+  {
+   "q": "¿Qué pasa si presento tarde un aviso de la LFPIORPI?",
+   "modo": "inspector",
+   "ir": "pld-simulador-antilavado.html#escenarios",
+   "portal": "servicios-revisa.html?s=gobernanza&h=pld-simulador-antilavado.html",
+   "dice": [
+    "30 días",
+    "artículo 54, fracción II",
+    "es la III",
+    "no elegimos por ti",
+    "no un pronóstico"
+   ]
+  },
+  {
+   "q": "¿Puedo recibir efectivo por la venta de una casa?",
+   "modo": "inspector",
+   "ir": "pld-simulador-antilavado.html#escenarios",
+   "portal": "servicios-revisa.html?s=gobernanza&h=pld-simulador-antilavado.html",
+   "dice": [
+    "prohibido pagar o aceptar el pago en efectivo",
+    "8,025 veces",
+    "no un pronóstico"
+   ]
+  },
+  {
+   "q": "¿Qué estructura de cumplimiento antilavado necesita una inmobiliaria?",
+   "modo": "inspector",
+   "ir": "pld-simulador-antilavado.html#organigrama",
+   "portal": "servicios-revisa.html?s=gobernanza&h=pld-simulador-antilavado.html",
+   "dice": [
+    "Representante Encargada del Cumplimiento",
+    "Manual de Políticas Internas"
+   ]
+  },
+  {
+   "q": "¿Me conviene el RESICO o actividad empresarial?",
+   "modo": "inspector",
+   "ir": "fiscal-simulador-2027.html#regimenes",
+   "portal": "servicios-revisa.html?s=simulacion&h=fiscal-simulador-2027.html",
+   "dice": [
+    "depende de tus ingresos y de tus gastos",
+    "113-E"
+   ],
+   "no_dice": [
+    "Tu reto"
+   ]
+  },
+  {
+   "q": "¿Cómo hago mi declaración anual con sueldos y deducciones?",
+   "modo": "inspector",
+   "ir": "fiscal-simulador-2027.html#anual",
+   "portal": "servicios-revisa.html?s=simulacion&h=fiscal-simulador-2027.html",
+   "dice": [
+    "tope global",
+    "saldo a favor"
+   ]
+  },
+  {
+   "q": "¿Cuánto IVA pago en RESICO en 2027, 7 o 16?",
+   "modo": "inspector",
+   "ir": "fiscal-simulador-2027.html#resico",
+   "portal": "servicios-revisa.html?s=simulacion&h=fiscal-simulador-2027.html",
+   "dice": [
+    "7 %",
+    "16 %",
+    "56.25 %"
+   ]
+  },
+  {
+   "q": "¿Cómo reviso los RFC de mis proveedores contra la lista 69-B?",
+   "modo": "inspector",
+   "ir": "herramienta-inspector-padron.html#lote",
+   "portal": "servicios-revisa.html?s=contrapartes&h=herramienta-inspector-padron.html",
+   "dice": [
+    "2,000 RFC",
+    "69-B"
+   ]
+  },
+  {
+   "q": "Soy contador, ¿cómo verifico facturas de mis clientes contra la 69-B?",
+   "modo": "inspector",
+   "ir": "herramienta-inspector-padron.html#lote",
+   "portal": "servicios-revisa.html?s=contrapartes&h=herramienta-inspector-padron.html",
+   "dice": [
+    "facturas en XML"
+   ]
   }
  ]
 }

@@ -486,19 +486,29 @@ def _tema(tit, ancla, rx, parrafos, ids, ci, sug, citas=()):
     return {'tit': tit, 'rx': rx, 'h': h, 'fu': [x for i in ids for x in _fu(i)], 'ci': ci, 'ir': [ARCHIVO + '#' + ancla, TITULO], 'sug': sug}
 
 
-ORDEN = ['multas', 'organigrama', 'umbrales', 'simulador']
+# Ronda 58: de lo particular a lo general. El Aviso tardío va antes que las multas; el efectivo, el calendario y la acumulación, antes que
+# la estructura y los umbrales.
+ORDEN = ['tarde', 'multas', 'efectivo', 'calendario', 'acumulacion', 'organigrama', 'obligaciones', 'umbrales', 'simulador']
 
 
 def chat():
-    """D.pld del chat: cuatro temas que contestan con la cifra de la base y abren su módulo del simulador. Las expresiones van
+    """D.pld del chat: nueve temas (cuatro de la Ronda 55 y cinco de la Ronda 58, para contadores e inmobiliarias) que contestan con la cifra de la base y abren su módulo del simulador. Las expresiones van
     sin acentos (el chat las prueba sobre la pregunta en plano) y sin lookbehind. Lo que es de la nota del Noticiero (la reforma,
     desde qué renta aplica) sigue yendo a la nota: aquí solo entra quien pide el umbral, la multa, la estructura o el simulador."""
     ci = lambda v, etq, est='oficial': {'v': v, 'etq': etq, 'e': est}
     sug = ['¿Qué multa hay por no presentar un aviso antilavado?', 'organigrama de cumplimiento antilavado', 'reforma antilavado inmobiliarias']
     ley = r'(antilavado|lavado de dinero|lfpiorpi|actividad(es)? vulnerables?|\bpld\b)'
+    # Ronda 58: quien pregunta desde su oficio (inmobiliaria, desarrolladora, corredor, arrendador) o por la operación.
+    inm = r'(inmobiliari[oa]s?|desarrollador(a|as|es)?|corredor(a|as|es)? inmobiliari|arrendador(a|as|es)?|compraventa|venta de (un |una |mi |su )?(inmueble|casa|terreno|departamento|local))'
+    tarde = r'(tarde|tardi[oa]|extemporane[oa]|fuera de (tiempo|plazo)|con retraso|atrasad[oa])'
+    cap = 'del %s al %s' % (al.fecha(_n('capacitacion', 'desde')), al.fecha(_n('capacitacion', 'hasta')))
+    aud = 'del %s al %s' % (al.fecha(_n('auditoria', 'desde')), al.fecha(_n('auditoria', 'hasta')))
+    rango = lambda i: '%s a %s' % (PX(i, 'veces_min'), PX(i, 'veces_max'))
     t = {
         'umbrales': _tema('Los umbrales de la ley antilavado', 'umbrales',
-                          r'umbral(es)? (de |del |de la |para )?(la )?(ley )?%s|caigo en (una )?actividad vulnerable|soy (una )?actividad vulnerable|\brent[oa]\b.*actividad vulnerable|actividad vulnerable.*\brent[oa]\b' % ley,
+                          r'umbral(es)? (de |del |de la |para )?(la )?(ley )?%s|caigo en (una )?actividad vulnerable|soy (una )?actividad vulnerable|\brent[oa]\b.*actividad vulnerable|actividad vulnerable.*\brent[oa]\b'
+                          r'|(compraventa|compra|venta|desarroll|constru|intermedi)[a-z ]*.*(actividad vulnerable|aviso (antilavado|de la lfpiorpi|a la uif))'
+                          r'|(dar|doy|presentar|presento|presenta) (el |un )?aviso[a-z ]*.*(arrendamiento|arrend[oa]|\brentas?\b|compraventa|inmueble)|aviso (por|de|del) arrendamiento|cuantas? (veces la )?uma[a-z ]*.*(aviso|%s)' % (ley, ley),
                           ['La ley fija los umbrales en <b>veces el valor diario de la UMA</b> (%s). Rentar un inmueble es Actividad Vulnerable cuando la renta de <b>un mes</b> es superior a '
                            '<b>%s veces</b> (%s) y se presenta Aviso desde <b>%s veces</b> (%s). En la construcción, el desarrollo y la intermediación en la compraventa de inmuebles, '
                            'el Aviso va desde <b>%s veces</b> (%s) por acto u operación.'
@@ -506,7 +516,70 @@ def chat():
                            'La renta no se multiplica por los meses del año: la medida es mensual. En el <b>simulador</b> escribes tu monto y te dice si identificas, si das Aviso y cuánto te falta.'],
                           ['renta-identificacion', 'renta-aviso', 'inmueble-aviso'],
                           [ci(P('renta-identificacion'), 'renta mensual: desde aquí se identifica', 'derivado'), ci(P('renta-aviso'), 'renta mensual: desde aquí hay Aviso', 'derivado'),
-                           ci(P('inmueble-aviso'), 'compraventa de inmuebles: Aviso', 'derivado')], sug, ['renta-identificacion', 'renta-aviso']),
+                           ci(P('inmueble-aviso'), 'compraventa de inmuebles: Aviso', 'derivado'), ci(al.UMA(), 'valor diario de la UMA con que se hace la cuenta')], sug,
+                          ['renta-identificacion', 'renta-aviso', 'inmueble-aviso']),
+        'tarde': _tema('Presentar un Aviso antilavado fuera de tiempo', 'escenarios',
+                       r'%s[a-z ]*.*aviso.*%s|aviso.*%s.*%s|aviso.*%s[a-z ]*.*%s|aviso (tardio|extemporaneo)' % (tarde, ley, ley, tarde, tarde, ley),
+                       ['Presentar un Aviso fuera de tiempo se multa con <b>%s a %s veces</b> el valor diario de la UMA (de %s a %s), si lo presentas a más tardar dentro de los <b>%s días</b> '
+                        'siguientes a su fecha.' % (N('multa-i', 'veces_min'), N('multa-i', 'veces_max'), PX('multa-i', 'veces_min'), PX('multa-i', 'veces_max'), N('inf-aviso-tarde', 'dias')),
+                        'Si te pasas de ese plazo, la ley remite, al pie de la letra, a «la sanción prevista para el caso de omisión en el artículo 54, fracción II»: de <b>%s a %s veces</b> (de %s a %s). '
+                        'Pero la fracción que el propio artículo 54 asigna a omitir un Aviso es la III: de <b>%s a %s veces</b> (de %s a %s). <b>Te enseñamos las dos lecturas, tal como están escritas; no elegimos por ti.</b>'
+                        % (N('multa-ii', 'veces_min'), N('multa-ii', 'veces_max'), PX('multa-ii', 'veces_min'), PX('multa-ii', 'veces_max'),
+                           N('multa-iii', 'veces_min'), N('multa-iii', 'veces_max'), PX('multa-iii', 'veces_min'), PX('multa-iii', 'veces_max')),
+                        'Es el rango de la ley, <b>no un pronóstico</b>: la multa la fija la autoridad, y la ley prevé no sancionar, por única ocasión, a quien se regulariza por su cuenta. '
+                        'El <b>simulador</b> trae este escenario con sus citas.'],
+                       ['inf-aviso-tarde', 'multa-i', 'multa-ii', 'multa-iii', 'abstencion'],
+                       [ci(rango('multa-i'), 'Aviso tarde, dentro del plazo', 'derivado'), ci(N('inf-aviso-tarde', 'dias') + ' días', 'el plazo para que valga esa multa'),
+                        ci(rango('multa-ii'), 'pasado el plazo: lectura de la fracción II', 'derivado'), ci(rango('multa-iii'), 'pasado el plazo: lectura de la fracción III', 'derivado')],
+                       ['¿Qué multa hay por no presentar un aviso antilavado?', 'calendario antilavado', 'organigrama de cumplimiento antilavado'], ['inf-aviso-tarde']),
+        'efectivo': _tema('El límite del efectivo en operaciones de inmuebles', 'escenarios',
+                          r'efectivo.{0,60}(compraventa|venta|vend[eio]|compra|compr[oae]|inmueble|inmobiliari)|(compraventa|venta|vend[eio]|compra|compr[oae]|inmueble|inmobiliari).{0,60}efectivo|efectivo[a-z ]*.*%s|%s[a-z ]*.*efectivo' % (ley, ley),
+                          ['En las operaciones de inmuebles está <b>prohibido pagar o aceptar el pago en efectivo</b> desde <b>%s veces</b> el valor diario de la UMA (%s).'
+                           % (V('efectivo-inmuebles'), P('efectivo-inmuebles')),
+                           'Participar en una operación en efectivo que la ley prohíbe se multa con <b>%s a %s veces</b> (de %s a %s), o del %s al %s por ciento del valor de la operación, la que resulte mayor. '
+                           'Es el rango de la ley, <b>no un pronóstico</b>: la multa la fija la autoridad.'
+                           % (N('multa-iii', 'veces_min'), N('multa-iii', 'veces_max'), PX('multa-iii', 'veces_min'), PX('multa-iii', 'veces_max'), N('multa-iii', 'pct_min'), N('multa-iii', 'pct_max')),
+                           'Los pesos son veces × la UMA diaria (%s): cambian cuando entra la UMA nueva. El <b>simulador</b> trae el escenario con sus citas.' % al.UMA()],
+                          ['efectivo-inmuebles', 'inf-efectivo', 'multa-iii'],
+                          [ci(P('efectivo-inmuebles'), 'desde aquí no se paga ni se acepta efectivo por un inmueble', 'derivado'), ci(V('efectivo-inmuebles') + ' veces', 'el límite, en veces la UMA diaria'),
+                           ci(rango('multa-iii'), 'multa por participar en una operación en efectivo prohibida', 'derivado')],
+                          ['umbrales antilavado inmobiliarias', '¿Qué multa hay por no presentar un aviso antilavado?', 'calendario antilavado'], ['efectivo-inmuebles']),
+        'calendario': _tema('El calendario antilavado del DOF', 'blindaje',
+                            r'(calendario|fechas?|plazos?|cuando (entra|entran|inicia|empieza|vence))[a-z0-9 ]*.*%s|%s[a-z0-9 ]*.*(calendario|fechas? clave|cuando (entra|entran|empieza))' % (ley, ley),
+                            ['El Acuerdo que modifica las Reglas de la ley antilavado entró en vigor el <b>%s</b>. Sus obligaciones nuevas llegan por fechas, cada una con su transitorio:' % F('vigor'),
+                             '<b>%s</b>: nuevo formato de alta y registro en el padrón. <b>%s</b>: la evaluación con enfoque basado en riesgo, el Manual de Políticas Internas y las nuevas reglas de identificación del cliente. '
+                             '<b>%s</b>: los mecanismos automatizados y los nuevos formatos de Avisos e informes.' % (F('formato-alta'), F('manual'), F('automatizados')),
+                             'El primer periodo anual de capacitación va <b>%s</b>, y el primer periodo de revisión de auditoría, <b>%s</b>. En el <b>simulador</b> marcas lo que ya tienes en tu lista de blindaje.' % (cap, aud)],
+                            ['vigor', 'formato-alta', 'evaluacion-riesgo', 'manual', 'capitulos-cliente', 'capacitacion', 'automatizados', 'formatos-avisos', 'auditoria'],
+                            [ci(F('vigor'), 'entró en vigor el Acuerdo que modifica las Reglas'), ci(F('formato-alta'), 'nuevo formato de alta en el padrón'),
+                             ci(F('manual'), 'Manual, evaluación de riesgo y reglas de identificación'), ci(F('automatizados'), 'mecanismos automatizados y nuevos formatos de Avisos')],
+                            ['organigrama de cumplimiento antilavado', '¿Qué obligaciones antilavado tiene una inmobiliaria?', 'umbrales antilavado inmobiliarias'], ['vigor']),
+        'acumulacion': _tema('La acumulación de seis meses en la ley antilavado', 'umbrales',
+                             r'acumula[a-z]*[a-z0-9 ]*.*(%s|aviso|seis meses|6 meses|umbral)|(suma|sumo|sumar|junt[oa])[a-z ]*.*(seis|6) meses.*(aviso|%s)' % (ley, ley),
+                             ['Una operación por debajo del umbral no da lugar a obligación. Pero si con la misma persona sumas, en <b>%s meses</b>, más que el monto de Aviso de tu fracción, la ley dice que '
+                              '<b>«podrá ser considerada»</b> como operación sujeta a Aviso. Te lo decimos con sus dos citas, la de la ley y la de las Reglas, sin interpretarlas.' % N('acumulacion-ley', 'meses'),
+                              'En arrendamiento la medida sigue siendo la renta de <b>un mes</b>: el Aviso va desde %s veces la UMA diaria (%s). El <b>simulador</b> hace la suma con tus montos, en tu navegador.'
+                              % (V('renta-aviso'), P('renta-aviso'))],
+                             ['acumulacion-ley', 'acumulacion-reglas', 'renta-aviso'],
+                             [ci(N('acumulacion-ley', 'meses') + ' meses', 'el periodo en que se suman las operaciones'), ci(P('renta-aviso'), 'renta mensual: monto de Aviso', 'derivado'),
+                              ci(P('inmueble-aviso'), 'compraventa de inmuebles: monto de Aviso', 'derivado')],
+                             ['umbrales antilavado inmobiliarias', 'calendario antilavado', '¿Qué multa hay por no presentar un aviso antilavado?'], ['acumulacion-ley', 'acumulacion-reglas']),
+        'obligaciones': _tema('Tus obligaciones antilavado si rentas, vendes o desarrollas inmuebles', 'organigrama',
+                              r'(obligaci[a-z]*|que (debo|tengo que|me toca|hay que) (hacer|cumplir|tener)|(debo|tengo que|hay que) identificar|identificar a (mis|los|sus) clientes?|cumplimiento)[a-z ]*.*(%s|%s)|(%s|%s)[a-z ]*.*(obligaci[a-z]*|(debo|tengo que) identificar|identificar a (mis|los|sus) clientes?|que (debo|tengo que|me toca) (hacer|cumplir))' % (ley, inm, ley, inm),
+                              ['Si lo que haces es Actividad Vulnerable, el artículo 18 de la ley te pide: <b>identificar</b> a tu cliente y a su Beneficiario Controlador, <b>darte de alta</b> en el padrón, '
+                               '<b>presentar tus Avisos</b> (a más tardar el día <b>%s</b> del mes siguiente a la operación; ante una sospecha, dentro de las <b>%s horas</b>), tener tu evaluación de riesgos, '
+                               'tu Manual de Políticas Internas, capacitación anual, mecanismos automatizados y una revisión anual de auditoría, y <b>conservar</b> la documentación por al menos <b>%s años</b>.'
+                               % (N('ob-plazo-aviso', 'dia_mes'), N('ob-aviso-sospecha', 'horas'), N('ob-conservar', 'anios')),
+                               'Rentar un inmueble es Actividad Vulnerable desde una renta mensual superior a <b>%s veces</b> la UMA diaria (%s); en la construcción, el desarrollo y la intermediación en la '
+                               'compraventa, la ley no fija un monto para identificar: la actividad ya lo es, y el Aviso va desde <b>%s veces</b> (%s).'
+                               % (V('renta-identificacion'), P('renta-identificacion'), V('inmueble-aviso'), P('inmueble-aviso')),
+                               'Persona física o moral lo decide tu situación, no tu oficio: las morales designan a su Representante; las físicas cumplen personal y directamente. '
+                               'El <b>proyector</b> del simulador dibuja tu estructura con los documentos de cada bloque y sus fechas del DOF; el detalle de las Reglas sigue pendiente de integrar.'],
+                              ['ob-identificar', 'ob-beneficiario-moral', 'ob-padron', 'ob-avisos', 'ob-plazo-aviso', 'ob-aviso-sospecha', 'ob-riesgos', 'ob-manual', 'ob-capacitacion', 'ob-automatizados',
+                               'ob-auditoria', 'ob-conservar', 'ob-representante', 'ob-persona-fisica'],
+                              [ci('día ' + N('ob-plazo-aviso', 'dia_mes'), 'del mes siguiente: límite para presentar el Aviso'), ci(N('ob-aviso-sospecha', 'horas') + ' horas', 'para el Aviso ante una sospecha'),
+                               ci(N('ob-conservar', 'anios') + ' años', 'conservación de la documentación'), ci(P('inmueble-aviso'), 'compraventa de inmuebles: Aviso', 'derivado')],
+                              ['organigrama de cumplimiento antilavado', 'calendario antilavado', '¿Puedo recibir efectivo por la venta de un inmueble?'], ['ob-identificar', 'ob-plazo-aviso']),
         'multas': _tema('Las multas de la ley antilavado', 'escenarios',
                         r'(multa|sancion|sanciones|castigo|que (me )?pasa si)[a-z ]*.*%s|(omit|no present|no di|no doy)[a-z ]*.*aviso.*%s' % (ley, ley),
                         ['Omitir un Aviso se multa con <b>%s a %s veces</b> el valor diario de la UMA (de %s a %s), o del %s al %s por ciento del valor de la operación, la que resulte mayor. '
@@ -536,7 +609,16 @@ def chat():
 
 
 # Preguntas que el chat debe contestar con cada tema, y las que siguen siendo de la nota del Noticiero (la prueba las compara en Python).
-CHAT_CASOS = [('simulador antilavado', 'simulador'), ('que multa hay por no presentar un aviso antilavado', 'multas'), ('organigrama de cumplimiento antilavado', 'organigrama'),
+CHAT_CASOS = [('que pasa si presento tarde un aviso de la lfpiorpi', 'tarde'), ('aviso antilavado fuera de plazo', 'tarde'),
+              ('puedo recibir efectivo por la venta de una casa', 'efectivo'), ('me pagan un terreno en efectivo es legal por la ley antilavado', 'efectivo'),
+              ('cual es el calendario antilavado 2026 2028', 'calendario'), ('fechas de la reforma a las reglas de la lfpiorpi', 'calendario'),
+              ('que es la acumulacion de seis meses en antilavado', 'acumulacion'),
+              ('soy desarrollador inmobiliario que obligaciones antilavado tengo', 'obligaciones'), ('soy corredor inmobiliario tengo que identificar a mis clientes', 'obligaciones'),
+              ('que obligaciones antilavado tiene una inmobiliaria', 'obligaciones'),
+              ('desde que monto la compraventa de un inmueble es actividad vulnerable', 'umbrales'), ('desde que renta mensual tengo que dar aviso por arrendamiento', 'umbrales'),
+              ('que estructura de cumplimiento antilavado necesita una inmobiliaria', 'organigrama'),
+              ('pago en efectivo del predial de mi casa', None), ('depositos en efectivo que informa el banco al sat', None), ('cuando entra en vigor el iva del 7', None),
+              ('simulador antilavado', 'simulador'), ('que multa hay por no presentar un aviso antilavado', 'multas'), ('organigrama de cumplimiento antilavado', 'organigrama'),
               ('caigo en actividad vulnerable si rento en 15 mil pesos', 'umbrales'), ('umbrales antilavado inmobiliarias', 'umbrales'),
               ('desde que renta mensual aplica la ley antilavado a quien arrienda un inmueble', None), ('reforma antilavado inmobiliarias', None),
               ('que es una actividad vulnerable', None), ('cuanto tiempo se guarda el expediente de un cliente en una actividad vulnerable', None)]
