@@ -1746,14 +1746,16 @@ AVISO = {
                     'además de una huella cifrada de tu conexión (no tu dirección IP) para frenar el spam. <b>Para qué:</b> solo para mandarte tu código '
                     'y, si lo pides otra vez, saber que ya lo tenías. No lo usamos para publicidad ni lo compartimos. <b>Cuánto tiempo:</b> la solicitud '
                     'se borra sola 12 meses después de atendida. Para pedir que la borremos antes, responde al correo con el que te mandamos tu código.</p>')},
-        {'id': 'ia', 'titulo': 'Si le pides algo a la inteligencia artificial', 'texto': 'La IA del Auditor, a pedido (02-11-2026; desde el 28-11-2026 busca ella misma en lo publicado).', 'tarjetas': [],
+        {'id': 'ia', 'titulo': 'Si le pides algo a la inteligencia artificial', 'texto': 'La IA del Auditor, a pedido (02-11-2026; desde el 28-11-2026 busca ella misma en lo publicado; desde el 02-12-2026 lee también la base antilavado y sabe en qué modo del chat estás).', 'tarjetas': [],
          'bloque': ('<p>El Auditor contesta con su base sin ninguna IA. Solo si pulsas <b>«Buscar y redactar con el Auditor IA»</b> '
                     '(antes, «Redáctalo con las fichas»), tu pregunta se manda a <b>Anthropic</b> (el modelo Claude, en Estados Unidos), que '
-                    'busca en las fichas y en la base fiscal ya publicadas de la plataforma y redacta la respuesta solo con lo que encuentra. '
+                    'busca en las fichas, en la base fiscal y en la base antilavado (la de la LFPIORPI) ya publicadas de la plataforma y redacta la respuesta solo con lo que encuentra. '
+                    'Junto con tu pregunta va <b>el modo del chat en que estás</b> (Inspector, Ciudadano, Periodista o Ambientalista): es una sola palabra, no dice nada de ti, '
+                    'y solo sirve para elegir el enfoque de la redacción (más técnico o más llano); no cambia los datos ni las reglas, y no lo guardamos. '
                     '<b>Antes de salir de tu navegador</b>, a tu pregunta se le quitan el RFC, la CURP, los correos y los teléfonos; y si pedía una '
                     'cuenta con tus montos, también los montos. Nuestra base lo vuelve a hacer antes de llamar a la IA. Las cifras de una pregunta '
                     'que no es una cuenta («¿es cierto que el tope es de…?») sí viajan, porque sin ellas no se entiende.</p>\n'
-                    '<p>Guardamos en nuestra base la pregunta <b>ya sin esos datos y sin montos</b>, qué fichas y qué datos fiscales leyó la IA, '
+                    '<p>Guardamos en nuestra base la pregunta <b>ya sin esos datos y sin montos</b>, qué fichas y qué datos fiscales o antilavado leyó la IA, '
                     'qué herramientas de búsqueda usó (solo su nombre), lo que contestó y una huella cifrada de tu conexión (no tu dirección IP), '
                     'para auditar a la IA y frenar el abuso; <b>nada de tu nombre ni tu correo</b>. Se borra solo a los <b>12 meses</b>. '
                     'El anonimizador no reconoce nombres de personas ni domicilios: por eso, <b>no escribas datos personales en tu pregunta</b>.</p>\n'

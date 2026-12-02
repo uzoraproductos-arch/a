@@ -1,9 +1,10 @@
 // El agente lector de auditor-ia (Ola 4, entrega B, Ronda 42). Cuando el
 // buscador de la página y el calculador no contestan, el modelo puede BUSCAR
-// él mismo en lo publicado, con tres herramientas de solo lectura:
-//   buscar_fichas          las fichas de asistente-base.js
-//   consultar_dato_fiscal  los datos de docs/fiscal-2027/ con su cita textual
-//   consultar_pendientes   lo que esa base sigue debiendo, con quién lo debe
+// él mismo en lo publicado, con cuatro herramientas de solo lectura:
+//   buscar_fichas              las fichas de asistente-base.js
+//   consultar_dato_fiscal      los datos de docs/fiscal-2027/ con su cita textual
+//   consultar_dato_antilavado  los de docs/pld-2027/ (LFPIORPI), igual (Ronda 58)
+//   consultar_pendientes       lo que esas dos bases siguen debiendo, con quién lo debe
 // El candado de cifras no cambia: todo lo que devuelve una herramienta se suma
 // a la evidencia de esa consulta, y sinDocumento() tira la respuesta si trae
 // una cifra que no salió de ahí. Dos cuidados para que el candado no se pueda
@@ -27,11 +28,15 @@ export type Dato = {
   id: string; concepto: string; estado: string; archivo: string; grupo: string;
   valor?: Record<string, unknown>; tabla?: Record<string, unknown>[]; unidad?: string; operacion?: string; nota?: string;
   vigencia_desde?: string; en_letra?: string[]; citas?: Cita[]; motivo?: string; quien?: string; url?: string;
+  /** Solo en la base antilavado: la medida del umbral, su criterio y a qué fracción del art. 53 toca. */
+  periodo?: string; criterio?: string; fraccion_53?: string; fracciones_53?: string[];
 };
 export type FuenteFiscal = { nombre?: string; publicacion?: string; url?: string };
 
 export const MAX_FICHAS_HERRAMIENTA = 6;
 export const MAX_DATOS_HERRAMIENTA = 5;
+/** La base antilavado es chica y sus grupos se leen juntos (el calendario trae nueve fechas). */
+export const MAX_DATOS_PLD = 9;
 export const MAX_RONDAS = 3;
 export const MAX_LLAMADAS_RONDA = 3;
 const TOPE_TEXTO = 1500;
@@ -127,9 +132,50 @@ export function datosFiscales(archivos: Record<string, unknown>): Dato[] {
 export function indiceDatos(datos: Dato[]): Campos[] {
   return datos.map((d) => ({
     a: " " + plano(d.concepto),
-    b: " " + plano(d.id + " " + d.grupo + " " + (d.unidad ?? "") + " " + (d.citas ?? []).map((c) => c.fuente + " " + (c.articulo ?? "")).join(" ") + " " + (d.quien ?? "")),
-    c: " " + plano((d.nota ?? "") + " " + (d.operacion ?? "") + " " + (d.motivo ?? "") + " " + (d.citas ?? []).map((c) => c.cita).join(" ") + " " + Object.keys(d.valor ?? {}).join(" ")),
+    b: " " + plano(d.id + " " + d.grupo + " " + (d.unidad ?? "") + " " + (d.citas ?? []).map((c) => c.fuente + " " + (c.articulo ?? "")).join(" ") + " " + (d.quien ?? "") + " " + (PALABRAS_PLD[d.grupo] && d.archivo === ARCHIVO_PLD ? PALABRAS_PLD[d.grupo] : "")),
+    c: " " + plano((d.nota ?? "") + " " + (d.operacion ?? "") + " " + (d.motivo ?? "") + " " + (d.citas ?? []).map((c) => c.cita).join(" ") + " " + Object.keys(d.valor ?? {}).join(" ") + " " + (d.periodo ?? "")),
   }));
+}
+
+// ---------------------------------------------------------------- la base antilavado
+
+/** El archivo publicado de docs/pld-2027/ y sus grupos (los de GRUPOS de antilavado.py, más los pendientes). */
+export const ARCHIVO_PLD = "antilavado-inmobiliario";
+export const GRUPOS_PLD = ["umbrales", "reglas", "calendario", "obligaciones", "sanciones", "pendientes"] as const;
+/** El id de un dato antilavado lleva este prefijo: es el mismo de su ficha del Registro de pendientes. */
+export const PREFIJO_PLD = "pld-";
+/** La UMA con que antilavado.py pasa las veces a pesos (su _base()): prueba_agente.py compara los dos resultados. */
+export const UMA_PLD = "uma-2026";
+/** Cómo se pide cada grupo en la calle; solo sirve para encontrarlo, nunca entra al resultado. */
+const PALABRAS_PLD: Record<string, string> = {
+  umbrales: "umbral monto limite actividad vulnerable identificacion aviso uma",
+  reglas: "regla acumulacion seis meses suma",
+  calendario: "calendario fecha plazo cuando entrada vigor reglas dof",
+  obligaciones: "obligacion obligaciones deber estructura organigrama cumplimiento expediente responsable",
+  sanciones: "sancion sanciones multa multas infraccion rango delito prision",
+};
+
+/** Los datos de docs/pld-2027/antilavado-inmobiliario.json, uno por renglón, con su id del Registro. */
+export function datosAntilavado(j: unknown): Dato[] {
+  const out: Dato[] = [];
+  if (!j || typeof j !== "object") return out;
+  for (const grupo of GRUPOS_PLD) {
+    const lista = (j as Record<string, unknown>)[grupo];
+    if (!Array.isArray(lista)) continue;
+    for (const x of lista) if (x && typeof x === "object" && typeof x.id === "string" && typeof x.concepto === "string") out.push({ ...x, id: PREFIJO_PLD + x.id, archivo: ARCHIVO_PLD, grupo });
+  }
+  return out;
+}
+
+/** El redondeo a centavos de pld_simulador.py (r2). */
+function r2(x: number): number {
+  return Math.floor(x * 100 + 0.5) / 100;
+}
+
+/** Las veces de la UMA de un dato, en pesos: veces × UMA diaria (auditada). Sin UMA, nada. */
+export function pesosPld(d: Dato, uma: number | null): [string, number, number][] {
+  if (!uma || !d.valor) return [];
+  return Object.entries(d.valor).filter(([k, v]) => k.startsWith("veces_") && typeof v === "number").map(([k, v]): [string, number, number] => [k, v as number, r2((v as number) * uma)]);
 }
 
 function nombreFuente(clave: string, fuentes: Record<string, FuenteFiscal>): FuenteFiscal {
@@ -142,7 +188,7 @@ function valorTx(v: unknown): string {
 }
 
 /** El dato tal como lo lee el modelo. Un pendiente nunca lleva valor: lleva por qué falta y quién lo debe. */
-export function datoTx(d: Dato, fuentes: Record<string, FuenteFiscal>): string {
+export function datoTx(d: Dato, fuentes: Record<string, FuenteFiscal>, uma: number | null = null): string {
   const r = ["<dato id=\"" + d.id + "\" estado=\"" + d.estado + "\">", "Concepto: " + d.concepto];
   if (d.estado === "pendiente") {
     r.push("Estado: PENDIENTE. La plataforma no tiene este dato; no lo afirmes ni lo estimes.");
@@ -153,6 +199,12 @@ export function datoTx(d: Dato, fuentes: Record<string, FuenteFiscal>): string {
     if (d.valor) r.push("Valor: " + valorTx(d.valor));
     if (d.tabla) r.push("Tabla:\n" + d.tabla.map((x) => "- " + valorTx(x)).join("\n"));
     if (d.en_letra?.length) r.push("En letra: " + d.en_letra.join("; "));
+    if (d.periodo) r.push("Medida: " + d.periodo + (d.criterio ? " (" + d.criterio + " ese valor)" : ""));
+    const fr = d.fracciones_53 ?? (d.fraccion_53 ? [d.fraccion_53] : []);
+    if (fr.length) r.push("Fracciones del artículo 53 a las que toca: " + fr.join(", "));
+    for (const [k, veces, pesos] of pesosPld(d, uma)) {
+      r.push("Equivalente en pesos de " + k.replace(/_/g, " ") + " (auditada: " + veces + " × la UMA diaria vigente de " + uma + "; cambia cuando entra la UMA nueva): " + pesos);
+    }
     if (d.unidad) r.push("Unidad: " + d.unidad);
     if (d.vigencia_desde) r.push("Vigencia desde: " + d.vigencia_desde);
     if (d.operacion) r.push("Operación (dato auditado, calculado por la plataforma): " + d.operacion);
@@ -171,11 +223,30 @@ export type Contexto = {
   fichas: Ficha[]; idxFichas: Campos[];
   /** null si los archivos fiscales no se pudieron leer: la herramienta lo dice y el agente sigue con las fichas. */
   datos: Dato[] | null; idxDatos: Campos[]; fuentes: Record<string, FuenteFiscal>;
+  /** null si la base antilavado no se pudo leer (o el encargo no la usa): su herramienta no se ofrece. */
+  pld: Dato[] | null; idxPld: Campos[]; fuentesPld: Record<string, FuenteFiscal>;
+  /** La UMA diaria de la base fiscal, para decir los umbrales en pesos; null si no se pudo leer. */
+  uma: number | null;
 };
 
-export function contexto(fichas: Ficha[], archivos: Record<string, unknown> | null, fuentes: Record<string, FuenteFiscal> = {}): Contexto {
+export function contexto(fichas: Ficha[], archivos: Record<string, unknown> | null, fuentes: Record<string, FuenteFiscal> = {}, antilavado: unknown = null): Contexto {
   const datos = archivos ? datosFiscales(archivos) : null;
-  return { fichas, idxFichas: indiceFichas(fichas), datos, idxDatos: indiceDatos(datos ?? []), fuentes };
+  const pld = antilavado ? datosAntilavado(antilavado) : null;
+  const u = (datos ?? []).find((d) => d.id === UMA_PLD)?.valor?.diaria;
+  return {
+    fichas, idxFichas: indiceFichas(fichas), datos, idxDatos: indiceDatos(datos ?? []), fuentes,
+    pld: pld && pld.length ? pld : null, idxPld: indiceDatos(pld ?? []),
+    fuentesPld: ((antilavado as { fuentes?: Record<string, FuenteFiscal> } | null)?.fuentes) ?? {},
+    uma: typeof u === "number" ? u : null,
+  };
+}
+
+/** Las fuentes y el texto de un dato, según la base de la que salió. */
+export function esPld(d: Dato): boolean {
+  return d.archivo === ARCHIVO_PLD;
+}
+function datoDe(d: Dato, ctx: Contexto): string {
+  return esPld(d) ? datoTx(d, ctx.fuentesPld, ctx.uma) : datoTx(d, ctx.fuentes);
 }
 
 const consultaEsquema = { type: "string", description: "Palabras clave en español, pocas y concretas (el tema, la institución, el concepto). No es una pregunta completa." };
@@ -200,11 +271,22 @@ export const HERRAMIENTAS = [
   },
   {
     name: "consultar_pendientes",
-    description: "Dice qué sigue PENDIENTE en la base fiscal (por ejemplo la RMF 2027, la UMA y el salario mínimo de 2027, tarifas actualizadas, criterios de la SCJN, multas): por qué falta, quién lo debe publicar y donde. Úsala antes de afirmar que algo de 2027 ya está definido, o cuando un dato no aparezca. Con la consulta vacía lista todos los pendientes.",
+    description: "Dice qué sigue PENDIENTE en la base fiscal y en la base antilavado (por ejemplo la RMF 2027, la UMA y el salario mínimo de 2027, tarifas actualizadas, criterios de la SCJN, los umbrales de otras fracciones del artículo 17 de la LFPIORPI, el detalle de sus Reglas): por qué falta, quién lo debe publicar y donde. Úsala antes de afirmar que algo de 2027 ya está definido, o cuando un dato no aparezca. Con la consulta vacía lista todos los pendientes.",
+    strict: true,
+    input_schema: { type: "object", properties: { consulta: consultaEsquema }, required: ["consulta"], additionalProperties: false },
+  },
+  {
+    name: "consultar_dato_antilavado",
+    description: "Busca en la base antilavado de la plataforma (LFPIORPI, la ley de prevención de lavado de dinero, para quien renta, construye, desarrolla, vende o intermedia inmuebles y otras Actividades Vulnerables): umbrales del artículo 17 en veces la UMA y su equivalente en pesos, la acumulación de seis meses, obligaciones (artículos 18 a 23), infracciones y rangos de multa (artículos 32 y 52 a 62), el calendario de las Reglas publicado en el DOF y lo que sigue pendiente. Devuelve cada dato con su valor, su estado y su cita textual. Palabras que sirven: umbral, aviso, identificación, arrendamiento, compraventa, desarrollo, acumulación, obligaciones, calendario, multa, sanción, efectivo.",
     strict: true,
     input_schema: { type: "object", properties: { consulta: consultaEsquema }, required: ["consulta"], additionalProperties: false },
   },
 ];
+
+/** Las herramientas que se le ofrecen al modelo: la antilavado, solo si su base se pudo leer. */
+export function herramientasDe(ctx: Contexto): typeof HERRAMIENTAS {
+  return HERRAMIENTAS.filter((h) => h.name !== "consultar_dato_antilavado" || !!ctx.pld);
+}
 
 export type Resultado = { texto: string; fichas: number[]; datos: string[]; error?: boolean };
 
@@ -217,23 +299,38 @@ export function ejecuta(nombre: string, entrada: unknown, ctx: Contexto): Result
     if (!ns.length) return { texto: "Ninguna ficha de la plataforma coincide con esas palabras. Prueba con otras más generales o con otra herramienta.", fichas: [], datos: [] };
     return { texto: ns.map((n) => documento(n, ctx.fichas[n], TOPE_TEXTO)).join("\n\n"), fichas: ns, datos: [] };
   }
+  if (nombre === "consultar_dato_antilavado") {
+    if (!ctx.pld) return { texto: "La base antilavado no está disponible en este momento. No afirmes ningún umbral, multa ni fecha de memoria.", fichas: [], datos: [], error: true };
+    const ds = puntos(terminos(consulta), ctx.idxPld).map((x) => ctx.pld![x.i]).slice(0, MAX_DATOS_PLD);
+    // Sin coincidencia: el índice de lo que hay, sin valores, para que la siguiente consulta atine.
+    if (!ds.length) {
+      return {
+        texto: "La base antilavado de la plataforma no tiene un dato con esas palabras. No lo afirmes de memoria. Esto es lo que sí tiene (pide el grupo o el concepto):\n" +
+          GRUPOS_PLD.map((g) => "- " + g + ": " + ctx.pld!.filter((d) => d.grupo === g).map((d) => d.concepto).join(" | ")).join("\n"),
+        fichas: [], datos: [],
+      };
+    }
+    return { texto: ds.map((d) => datoDe(d, ctx)).join("\n\n"), fichas: [], datos: ds.map((d) => d.id) };
+  }
   if (nombre === "consultar_dato_fiscal" || nombre === "consultar_pendientes") {
-    if (!ctx.datos) return { texto: "La base fiscal no está disponible en este momento. No afirmes ningún dato fiscal de memoria.", fichas: [], datos: [], error: true };
     const soloPend = nombre === "consultar_pendientes";
+    if (!ctx.datos && !(soloPend && ctx.pld)) return { texto: "La base fiscal no está disponible en este momento. No afirmes ningún dato fiscal de memoria.", fichas: [], datos: [], error: true };
     const ts = terminos(consulta);
     let ds = puntos(ts, ctx.idxDatos).map((x) => ctx.datos![x.i]).filter((d) => !soloPend || d.estado === "pendiente");
+    // Los pendientes se leen de las dos bases: primero los fiscales, luego los de la antilavado.
+    if (soloPend) ds = ds.concat(puntos(ts, ctx.idxPld).map((x) => ctx.pld![x.i]).filter((d) => d.estado === "pendiente"));
     if (soloPend && !ds.length) {
       // Sin coincidencia (o sin consulta): la lista completa, en corto, para que el agente sepa qué falta.
-      ds = ctx.datos.filter((d) => d.estado === "pendiente");
+      ds = [...(ctx.datos ?? []), ...(ctx.pld ?? [])].filter((d) => d.estado === "pendiente");
       return {
-        texto: "Pendientes de la base fiscal de la plataforma (ninguno tiene valor todavía):\n" +
+        texto: "Pendientes de la base fiscal y de la base antilavado de la plataforma (ninguno tiene valor todavía):\n" +
           ds.map((d) => "- [" + d.id + "] " + d.concepto + (d.quien ? " · lo debe: " + d.quien : "") + (d.url ? " <" + d.url + ">" : "")).join("\n"),
         fichas: [], datos: ds.map((d) => d.id),
       };
     }
     ds = ds.slice(0, MAX_DATOS_HERRAMIENTA);
     if (!ds.length) return { texto: "La base fiscal de la plataforma no tiene un dato con esas palabras. No lo afirmes de memoria: revisa con consultar_pendientes si es algo que sigue pendiente.", fichas: [], datos: [] };
-    return { texto: ds.map((d) => datoTx(d, ctx.fuentes)).join("\n\n"), fichas: [], datos: ds.map((d) => d.id) };
+    return { texto: ds.map((d) => datoDe(d, ctx)).join("\n\n"), fichas: [], datos: ds.map((d) => d.id) };
   }
   return { texto: "Esa herramienta no existe.", fichas: [], datos: [], error: true };
 }
@@ -247,16 +344,57 @@ Por qué importa: la plataforma vive de que cada cifra tenga su documento. Un pr
 Cómo trabajar:
 - Tienes como máximo tres rondas de búsqueda. Pide en una misma ronda las búsquedas que no dependan una de otra. Si con la primera ronda alcanza, contesta.
 - Las consultas a las herramientas son palabras clave, no la pregunta completa. No pongas en ellas datos personales ni montos de la persona.
-- Regla fiscal, tasa, tope o plazo: consultar_dato_fiscal. Algo de 2027 que podría no estar definido aún: consultar_pendientes. Todo lo demás: buscar_fichas.
+- Regla fiscal, tasa, tope o plazo: consultar_dato_fiscal. Prevención de lavado (LFPIORPI): umbrales, Avisos, obligaciones, multas o su calendario: consultar_dato_antilavado, si la tienes. Algo que podría no estar definido aún: consultar_pendientes. Todo lo demás: buscar_fichas.
 
 Cómo contestar:
 - Toda cifra que escribas (montos, porcentajes, fechas, años, números de artículo) debe aparecer tal cual en lo que recuperaste. No calcules, no redondees, no conviertas unidades, no escribas una cifra en otra forma (si la fuente dice 3500000, no escribas 3.5 millones). Tampoco repitas una cifra de la pregunta si no la encontraste en la evidencia.
-- Si la pregunta pide una cuenta con los montos de la persona, no la hagas: explica la regla con su fuente y di que la cuenta se hace en el simulador fiscal de la plataforma.
+- Si la pregunta pide una cuenta con los montos de la persona, no la hagas: explica la regla con su fuente y di que la cuenta se hace en el simulador de la plataforma.
+- Una multa se dice como el rango que fija la ley, nunca como pronóstico: la impone la autoridad. Un umbral en veces la UMA se dice con sus veces y, si la evidencia lo trae, con su equivalente en pesos, diciendo que es una cuenta de la plataforma que cambia con la UMA.
 - Respeta el estado de cada dato: lo «pendiente» se dice como pendiente, con quién lo debe; lo «auditada» es una cuenta de la plataforma sobre datos oficiales; lo de 2027 rige desde la fecha que diga su vigencia.
 - Si lo que encontraste no contesta la pregunta, pon sin_respuesta en true y di en una frase qué sí tiene la plataforma sobre el tema. Es mejor eso que una respuesta forzada.
-- Escribe en español de México, de tú, claro, corto y cálido: dos o tres párrafos breves. Sin listas largas, sin encabezados, sin emojis. Cuando cites una ley, nombra su artículo si viene en la evidencia.
+- Cuando cites una ley, nombra su artículo si viene en la evidencia.
 - No opines sobre partidos ni personas: describe lo que dicen los documentos. Esto no es asesoría fiscal ni legal.
-- En fichas_usadas pon los números de las fichas de las que tomaste algo, y en datos_usados los id de los datos fiscales que usaste.`;
+- En fichas_usadas pon los números de las fichas de las que tomaste algo, y en datos_usados los id de los datos (fiscales o antilavado) que usaste.`;
+
+/**
+ * Ronda 58 · la forma de la respuesta, la misma en el modo de siempre y en el agente.
+ * Sin números de lista: el candado lee cada número como una cifra.
+ */
+export const FORMATO = `Forma de la respuesta (español de México, de tú, claro y sin relleno; sin emojis, sin negritas ni otro marcado):
+- Cuatro bloques cortos, separados por una línea en blanco. Cada bloque empieza con su rótulo en un renglón propio, terminado en dos puntos:
+Respuesta directa:
+(una o dos líneas que contestan la pregunta)
+
+Cifras y fundamento:
+(viñetas cortas que empiezan con «- »: una cifra, umbral, fecha o artículo por viñeta, tal cual está en la evidencia, con su documento)
+
+Advertencia:
+(lo que la cifra no dice, o lo que sigue pendiente y quién lo debe; omite este bloque si no aplica)
+
+Siguiente paso:
+(qué página, simulador o herramienta de Auditavisión le sirve; nómbralo por su tipo, por ejemplo «el simulador antilavado» o «el simulador fiscal», sin años ni números en el nombre)
+- No numeres los bloques ni las viñetas: un número de lista cuenta como cifra sin documento y descarta la respuesta entera.
+- Si pones sin_respuesta en true, basta el bloque «Respuesta directa:» y, si ayuda, «Siguiente paso:».`;
+
+/** Los modos del chat que la página puede decir (los de MODOS de asistente.py). Lo demás se ignora. */
+export const MODOS_CHAT = ["inspector", "ciudadano", "periodista", "ambientalista"] as const;
+export type ModoChat = typeof MODOS_CHAT[number];
+export function modoChat(x: unknown): ModoChat | null {
+  return typeof x === "string" && (MODOS_CHAT as readonly string[]).includes(x) ? x as ModoChat : null;
+}
+
+/** El modo cambia la forma de contestar, nunca los datos ni los candados. */
+export const VOCES: Record<ModoChat, string> = {
+  inspector: "Enfoque de esta respuesta (Modo Inspector): quien pregunta es un profesionista (contador, fiscalista, oficial de cumplimiento, corredor o desarrollador inmobiliario). Ve al fundamento legal con su artículo, a los umbrales y topes, al rango de sanción que fija la ley y a qué documento conviene cruzar; cierra con el simulador o la revisión del Modo Inspector que le toca.",
+  ciudadano: "Enfoque de esta respuesta (Modo Ciudadano): español llano, sin tecnicismos (o explicados en una frase). Di qué le cambia en la práctica a una persona y qué puede hacer hoy.",
+  periodista: "Enfoque de esta respuesta (Modo Periodista): el hallazgo que consta en documentos, qué documentos públicos conviene cruzar y qué sigue sin transparentar (lo pendiente, con quién lo debe). Sin adjetivos: una acusación no es una condena.",
+  ambientalista: "Enfoque de esta respuesta (Modo Ambientalista): el costo o el daño ambiental que consta en la evidencia, quién lo paga y las alertas verificadas. Si la evidencia no trae un lado ambiental, dilo en una línea y contesta lo que sí hay.",
+};
+
+/** Las instrucciones completas de un encargo: la base, la forma y, si la página dijo su modo, su enfoque. */
+export function instrucciones(base: string, modo: ModoChat | null = null): string {
+  return base + "\n\n" + FORMATO + (modo ? "\n\n" + VOCES[modo] : "");
+}
 
 export const ESQUEMA_AGENTE = {
   type: "object",
@@ -305,6 +443,8 @@ export async function agente(
     pregunta: string; ctx: Contexto; semillas?: Semilla[]; maxRondas?: number; ahora?: () => number; limite?: number;
     /** Ronda 50: otro encargo con las mismas herramientas (la mesa de redacción del Noticiero): sus instrucciones y su revisión final. */
     instrucciones?: string; revisa?: typeof valida;
+    /** Ronda 58: el modo del chat, ya validado (modoChat); solo cambia el enfoque de la redacción. */
+    modo?: ModoChat | null;
   },
 ): Promise<Corrida> {
   const max = Math.min(MAX_RONDAS, Math.max(0, o.maxRondas ?? MAX_RONDAS));
@@ -322,7 +462,7 @@ export async function agente(
   for (;;) {
     const sinTiempo = o.limite != null && (o.ahora ?? Date.now)() > o.limite;
     const ultima = c.rondas >= max || sinTiempo;
-    const r = await crea({ system: o.instrucciones ?? INSTRUCCIONES_AGENTE, tools: HERRAMIENTAS, tool_choice: { type: ultima ? "none" : "auto" }, messages });
+    const r = await crea({ system: o.instrucciones ?? instrucciones(INSTRUCCIONES_AGENTE, o.modo ?? null), tools: herramientasDe(o.ctx), tool_choice: { type: ultima ? "none" : "auto" }, messages });
     c.llamadas++;
     c.tokens_in += r.usage?.input_tokens ?? 0;
     c.tokens_out += r.usage?.output_tokens ?? 0;

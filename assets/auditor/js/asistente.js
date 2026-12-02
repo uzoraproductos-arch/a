@@ -418,7 +418,7 @@
   function iaHtml(q) {
     if (!funcionBase || !window.fetch) return '';
     return '<div class="pa-rec pa-ia"><p class="pa-mas-t">Búscalo con el Auditor IA</p>' +
-      '<p class="pa-chico">Una inteligencia artificial <b>busca en las fichas y en la base fiscal</b> y redacta solo con lo que encuentra. ' +
+      '<p class="pa-chico">Una inteligencia artificial <b>busca en las fichas y en las bases fiscal y antilavado</b> y redacta solo con lo que encuentra. ' +
       'Si escribe una cifra que no está en esos documentos, se descarta la respuesta. ' +
       'Tu pregunta viaja sin RFC, CURP, correo ni teléfono (<a href="aviso-de-privacidad.html#ia">aviso de privacidad</a>).</p>' +
       '<p><button type="button" class="pa-boton pa-ia-btn" data-pa-ia="' + esc(q) + '">' + ICO_IA + '<span>Buscar y redactar con el Auditor IA</span></button></p>' +
@@ -428,7 +428,8 @@
   function iaFuentes(lista) {
     return (lista || []).map(function (x) {
       var ir = x.ir && x.ir[0] ? '<a class="pa-ia-ir" href="' + esc(x.ir[0]) + '">' + esc(x.ir[1] || 'Saber más') + '</a>' : '';
-      var est = x.estado ? chip({ e: x.estado === 'auditada' ? 'derivado' : x.estado, p: x.estado === 'pendiente' ? 'fiscal-' + x.dato : '' }) + ' ' : '';
+      /* El pendiente de la base antilavado ya trae el id de su ficha del Registro (pld-<id>); el fiscal lleva su prefijo. */
+      var est = x.estado ? chip({ e: x.estado === 'auditada' ? 'derivado' : x.estado, p: x.estado === 'pendiente' ? (x.base === 'pld' ? x.dato : 'fiscal-' + x.dato) : '' }) + ' ' : '';
       var docs = (x.fu || []).map(function (f) {
         return /^https:\/\//.test(f.url || '') ? '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.tx) + '</a>' : esc(f.tx);
       }).join(' · ');
@@ -444,6 +445,26 @@
     return String(t).split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean)
       .map(function (x) { return '<p>' + esc(x).replace(/\n/g, '<br>') + '</p>'; }).join('');
   }
+  /* Ronda 58: la respuesta de la IA llega en bloques con rótulo («Respuesta directa:») y viñetas («- »). Todo se pinta como texto:
+     un renglón corto que termina en dos puntos es un rótulo, los que empiezan con guion son una lista, y lo demás, párrafos como antes. */
+  function iaTexto(t) {
+    return String(t).split(/\n\s*\n/).map(function (blo) {
+      var ls = blo.split('\n').map(function (x) { return x.trim(); }).filter(Boolean), out = '', li = [], pa = [];
+      var suelta = function () {
+        if (pa.length) { out += '<p>' + pa.map(esc).join('<br>') + '</p>'; pa = []; }
+        if (li.length) { out += '<ul class="pa-ia-li">' + li.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; li = []; }
+      };
+      ls.forEach(function (l, k) {
+        var v = /^[-•–]\s+(.+)$/.exec(l);
+        if (v) { if (pa.length) suelta(); li.push(v[1]); return; }
+        if (li.length) suelta();
+        if (k === 0 && /^[^.:]{3,40}:$/.test(l)) { out += '<p class="pa-ia-rot"><b>' + esc(l.slice(0, -1)) + '</b></p>'; return; }
+        pa.push(l);
+      });
+      suelta();
+      return out;
+    }).join('');
+  }
   function postea(nombre, cuerpo) {
     return fetch(funcionBase + '/' + nombre, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) })
       .then(function (r) { return r.json().catch(function () { return { ok: false }; }); });
@@ -452,12 +473,13 @@
     var q = bt.getAttribute('data-pa-ia'), sal = bt.closest('.pa-ia').querySelector('.pa-ia-sal');
     if (!window.fetch) return;
     bt.disabled = true;
-    sal.innerHTML = '<p class="pa-chico pa-ia-espera">Buscando en las fichas y en la base fiscal… hasta un minuto.</p>';
+    sal.innerHTML = '<p class="pa-chico pa-ia-espera">Buscando en las fichas y en las bases fiscal y antilavado… hasta un minuto.</p>';
     /* Las fichas más cercanas del buscador de la página van de adelanto (cuatro como mucho); la función las lee de lo publicado. */
-    postea('auditor-ia', { pregunta: preguntaIa(q), modo: 'agente', fichas: idsIa(q).slice(0, 4), version: selloSitio() }).then(function (j) {
+    /* Ronda 58: va también el modo del chat (modo_chat), que solo cambia el enfoque de la redacción; la función lo revisa contra su lista. */
+    postea('auditor-ia', { pregunta: preguntaIa(q), modo: 'agente', modo_chat: modoVivo() || 'ciudadano', fichas: idsIa(q).slice(0, 4), version: selloSitio() }).then(function (j) {
       if (j && j.ok) {
         var fu = iaFuentes(j.fuentes);
-        sal.innerHTML = '<div class="pa-resp">' + parrafos(j.respuesta) + '</div>' +
+        sal.innerHTML = '<div class="pa-resp">' + iaTexto(j.respuesta) + '</div>' +
           (fu ? '<p class="pa-mas-t">De dónde sale</p><ul class="pa-ia-fu">' + fu + '</ul>' : '') +
           '<p class="pa-chico pa-ia-aviso">' + ICO_IA + '<span>' + esc(j.aviso || 'Redactado por IA solo con lo que encontró en la plataforma. Verifica en los documentos.') + '</span></p>' +
           (j.sin_respuesta ? iaBuzon(sal, q) : '');

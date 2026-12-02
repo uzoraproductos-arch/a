@@ -368,7 +368,8 @@ PAL_PERFIL = [
     r'universidad\w*|academi\w*|profesor\w*|estudiantes?',
     r'tesorerias?|dependencias?|gobiernos? (municipal|estatal|local)\w*',
     # Ronda 7 (22-11-2026): empresas que compran o le venden al gobierno, y la ciudadanía.
-    r'empresas?|areas? de compras|compradores?|mi negocio|mi pyme',
+    # Ronda 58: «empresa» como palabra entera, para que «actividad empresarial» (un régimen fiscal) no sea un perfil.
+    r'\bempresas?\b|areas? de compras|compradores?|mi negocio|mi pyme',
     r'ciudadan\w*|contribuyentes?|vecin\w*',
 ]
 
