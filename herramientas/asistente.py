@@ -580,6 +580,8 @@ def _charla(d):
             'pld': __import__('pld_simulador').chat(),
             # El fraude, la pregunta general (fraude.py, Ronda 57): cuatro cifras, las dos mediciones, la ley, qué hacer y lo que falta.
             'fra': __import__('fraude').chat(),
+            # Ronda 59: la respuesta de despacho de los demás temas troncales (troncales.py) y el seguimiento contextual por tema y por modo.
+            'tro': {k: v for k, v in __import__('troncales').chat(d, num).items() if k != '_base'}, 'sig': __import__('troncales').sigue(),
             # Los rangos del semáforo del Sistema de Alertas, con sus Acuerdos del DOF (sistema_alertas.py, Ronda 14).
             'sda': __import__('sistema_alertas').visual(), 'sdaR': __import__('sistema_alertas').chat(),
             # Nepotismo y cargos publicos (28-10-2026): la tabla de la calculadora.

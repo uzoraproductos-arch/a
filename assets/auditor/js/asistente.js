@@ -973,6 +973,7 @@
   var TOCA_RX = / (impuestos?|isr|iva|ieps|sat|sueldos?|salarios?|aguinaldo|nomina|retien\w*|presupuest\w*|gast\w*|egresos?|ingresos?|recaud\w*|deudas?|ramos?|subsidios?|pension\w*|dinero|pesos?|cuesta|costo|paga\w*) /;
   function tocaHtml(q, r) {
     var base = sinParam((r.ir || [''])[0]).split('#')[0];
+    if (r.toca) return r.toca;
     if (FRA && FRA.toca && base === FRA.pag) return FRA.toca;
     if (TOCA_RX.test(' ' + plano(q + ' ' + ((r.ficha && r.ficha.tit) || '')) + ' '))
       return '<p class="pa-rep-s">¿Y a ti en qué te toca?</p><p>Con tu sueldo, tu <a href="herramienta-calculadora-ticket.html">estado de cuenta cívico</a> te dice cuánto pagas de impuestos y a dónde va cada peso. ' +
@@ -3393,9 +3394,14 @@
     var p = PORT[b];
     return p ? { s: p[0], n: p[1], c: p[2], h: b, t: p[3] } : null;
   }
-  function portalHtml(r) {
+  function portalHtml(r, enc) {
     var p = portDe(r);
     if (!p) return '';
+    /* Ronda 59: en la burbuja del chat, la tarjeta del portal ya nombra a su servicio, así que «Ya revisamos esto por ti» no lo
+       repite (servicioHtml(r, q, true)); el encargo de ese servicio, que vivía en aquel recuadro, queda aquí en un renglón. */
+    var pide = enc && srvDe(r).some(function (x) { return x[0] === p.s; })
+      ? '<p class="pa-portal-enc">¿Prefieres que lo sigamos por ti (cada semana, con tu cartera completa o con documentos que no son públicos)? <a href="' +
+        esc(pideLiga(p.s, r.q, r.integ && r.integ.tema)) + '">Pídelo por encargo ➔</a> El costo y el plazo te llegan por escrito antes de empezar.</p>' : '';
     var T = window.AvTokens, tk = '', incl = false;
     if (T) {
       if (T.ilimitado() || T.admin()) tk = 'No descuenta saldo: tienes tokens ilimitados';
@@ -3411,7 +3417,7 @@
       : 'El servicio <b>' + esc(p.n) + '</b> tiene su portal en el Modo Inspector, con sus herramientas: te decimos lo que gasta antes de empezar.';
     return '<div class="pa-portal" data-portal="' + esc(p.s) + '"><p class="pa-portal-t">' + tit + '</p><p>' + tx + '</p>' +
       '<p class="pa-portal-acc"><a class="pa-portal-ir" href="' + esc(liga) + '">' + esc(p.h ? 'Abrir ' + p.t : 'Abrir ' + p.n) + ' ➔</a>' +
-      (tk ? '<span class="pa-portal-tk">' + esc(tk) + '</span>' : '') + '</p></div>';
+      (tk ? '<span class="pa-portal-tk">' + esc(tk) + '</span>' : '') + '</p>' + pide + '</div>';
   }
   /* La solicitud ya llena: el servicio, el tema (lo que se buscó) y la pregunta. */
   function pideLiga(sid, q, tema) {
@@ -3431,7 +3437,11 @@
       '<p>Lo que hace ' + (l.length === 1 ? 'el servicio' : 'cada servicio') + ' con nuestra base ya está en esta respuesta: ' + nom + '.</p>' +
       '<p class="pa-chico">' + pide + '</p></div>';
   }
-  function servicioHtml(r, q) { return resueltoHtml(srvDe(r), q || r.q, r.integ && r.integ.tema); }
+  function servicioHtml(r, q, sinPortal) {
+    var l = srvDe(r), p = sinPortal ? portDe(r) : null;
+    if (p) l = l.filter(function (x) { return x[0] !== p.s; });
+    return resueltoHtml(l, q || r.q, r.integ && r.integ.tema);
+  }
   function svDicHtml(q, r) { return resueltoHtml(srvDe(r), q, r.integ && r.integ.tema, true); }
 
   /* La revisión completa de una empresa: con un RFC de persona moral, una empresa de ComprasMX o un
@@ -3505,6 +3515,9 @@
     if (hm) return hm;
     /* El Semáforo Patrimonial (Ronda 25): «voy a comprar casa en Zapopan» antes que el grupo de la desarrolladora, el precio de la vivienda, el padrón y el predial. */
     var spa = charla && charla.patrimonial && charla.patrimonial(q); if (spa) return spa;
+    /* Ronda 59: la pregunta amplia de un tema troncal (deuda, presupuesto, contratistas y lista 69-B, salud, educación) abre con su
+       respuesta de despacho, antes que la ficha suelta, el ramo o el buscador de empresas. Sus expresiones son cerradas (troncales.py). */
+    var stt = charla && charla.troncal && charla.troncal(q); if (stt) return stt;
     var ge = grupoEmp(q);
     if (ge) return ge;
     var xi = expInvResp(q);
@@ -3752,6 +3765,27 @@
     return '<div class="pa-clave" role="group" aria-label="Hallazgos clave">' + ci.map(function (c) {
       return '<div class="pa-clave-i"><b class="pa-clave-v">' + esc(c.v) + '</b><span>' + esc(c.etq) + '</span>' + chip(c) + '</div>'; }).join('') + '</div>';
   }
+  /* Ronda 59: el seguimiento contextual. «Sigue preguntando» se adapta al tema de la respuesta y al modo activo, y lleva del
+     dato general a la acción concreta (simular, revisar un RFC, abrir el desglose). Los chips vienen de troncales.py (D.sig:
+     [páginas del tema, por defecto, {modo: preguntas}]) y todos son preguntas del banco del Auditor. Los propios de la respuesta
+     (los de una empresa, un estado o una obra) van primero; los del tema completan hasta cuatro. */
+  var SIG = (B.dat && B.dat.sig) || [];
+  function sigueCtx(q, r, modo) {
+    var propias = r.sug || [];
+    if (r.tambien || r.sin) return propias;
+    var u = String((r.ir || [''])[0] || ''), base = sinParam(u);
+    var s = SIG.filter(function (x) { return x[0].some(function (p) { return /[#?]/.test(p) ? u.indexOf(p) === 0 : /\.html$/.test(p) ? base === p : base.indexOf(p) === 0; }); })[0];
+    if (!s) return propias;
+    var m = modo || modoVivo(), tema = s[2][m] || s[1], pq = plano(q);
+    var visto = {}, out = [];
+    var mete = function (x) { var k = plano(typeof x === 'string' ? x : (x && x.tit) || ''); if (k !== pq && !visto[k] && out.length < 4) { visto[k] = 1; out.push(x); } };
+    /* Si los chips propios son los de siempre del tema (una respuesta de despacho), mandan los del modo. */
+    var deTema = r.entera || (propias.length && propias.every(function (x) { return typeof x === 'string' && s[1].indexOf(x) >= 0; }));
+    (deTema ? [] : propias.slice(0, 2)).forEach(mete);
+    tema.forEach(mete);
+    propias.forEach(mete);
+    return out;
+  }
   function responde(q, quieto, ya) {
     q = String(q || '').trim().slice(0, 600);
     if (!q) return;
@@ -3788,6 +3822,7 @@
       }
       if (r.anota && !ya) anota(q, 'sin');
       r.q = q;
+      r.sug = sigueCtx(q, r);
       if (SOLO) {
         li.querySelector('.pa-burbuja').innerHTML = cabResp(r) + remiteHtml(q, r) + '<div class="pa-resp pa-corto">' + corto(r.html) + '</div>' + portalHtml(r) + accionesSv(q, r, previas) +
           (r.sug && r.sug.length ? '<p class="pa-mas-t">Sigue preguntando</p>' + chips(r.sug.slice(0, 4)) : '');
@@ -3795,8 +3830,8 @@
         guarda();
         return;
       }
-      li.querySelector('.pa-burbuja').innerHTML = cabResp(r) + remiteHtml(q, r) + claveHtml(r) + '<div class="pa-resp">' + (r.entera ? r.html : esquema(r.html)) + '</div>' + portalHtml(r) + acciones(q, r, previas) +
-        servicioHtml(r, q) + expInvHtml(q, r) +
+      li.querySelector('.pa-burbuja').innerHTML = cabResp(r) + remiteHtml(q, r) + claveHtml(r) + '<div class="pa-resp">' + (r.entera ? r.html : esquema(r.html)) + '</div>' + portalHtml(r, true) + acciones(q, r, previas) +
+        servicioHtml(r, q, true) + expInvHtml(q, r) +
         periodistaHtml(q, r) + capaModoHtml(q, r) +
         appDe(r) +
         panel(r.plat ? '' : recursosHtml(conInv(q, r, r.rec || recursosPara(q, r))), '🧭', 'Explóralo a fondo') +
@@ -4335,6 +4370,9 @@
   window.AuditorBot = { buscar: buscar, charla: charla, respuesta: respuesta, enciclopedia: enciclopediaPara, periodista: periodista, capaModo: capaModo, abre: abre, servicio: servicioHtml,
     portal: function (r) { var x = portDe(r); return x ? 'servicios-revisa.html?s=' + x.s + (x.h ? '&h=' + x.h : '') : null; },
     /* Ronda 57: el rótulo de la cabecera de una respuesta, para el banco de pruebas. */
+    /* Ronda 59: los chips de «Sigue preguntando» de una respuesta en un modo, y sus mosaicos, para el banco de pruebas. */
+    sigue: function (q, r, modo) { return sigueCtx(q, r, modo).map(function (x) { return typeof x === 'string' ? x : (x && x.tit) || ''; }); },
+    clave: function (r) { var d = document.createElement('div'); d.innerHTML = claveHtml(r); return Array.prototype.map.call(d.querySelectorAll('.pa-clave-i'), function (i) { return !!i.querySelector('.est-chip'); }); },
     rotulo: function (r) { if (!r || !r.html) return ''; var d = document.createElement('div'); d.innerHTML = cabResp(r); var t = d.querySelector('.pa-cab-tipo'), i = t && t.querySelector('[aria-hidden]'); if (i) i.remove(); return t ? t.textContent.trim() : ''; },
     visual: function (q, el, listo) { pintaVisual(q, null, el, listo); } };
   pintaLista();

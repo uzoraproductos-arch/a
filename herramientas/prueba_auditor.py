@@ -62,8 +62,17 @@ PREGUNTA_JS = '''async (arg) => {
   caja.innerHTML = ((r && r.html) || '') + ((n && n.html) || '');
   const vac = Array.prototype.filter.call(caja.querySelectorAll('li'), l => !l.textContent.trim()).length;
   return { ir: (r && r.ir && r.ir[0]) || null, sin: !!(r && r.sin), texto: t, portal: window.AuditorBot.portal ? window.AuditorBot.portal(r) : null,
-    rotulo: r && window.AuditorBot.rotulo ? window.AuditorBot.rotulo(r) : '', vacias: vac };
+    rotulo: r && window.AuditorBot.rotulo ? window.AuditorBot.rotulo(r) : '', vacias: vac,
+    // Ronda 59: los mosaicos de cifras clave (cada uno, ¿con su chip?), los chips de estado, los bloques de la respuesta y sus chips de seguimiento.
+    clave: r && !r.sin && window.AuditorBot.clave ? window.AuditorBot.clave(r) : [],
+    chips: caja.querySelectorAll('.est-chip').length, pend: caja.querySelectorAll('.est-pendiente').length,
+    bloques: caja.querySelectorAll('p, li').length,
+    sigue: r && !r.sin && window.AuditorBot.sigue ? window.AuditorBot.sigue(q, r, modo || 'ciudadano') : [] };
 }'''
+
+
+# Ronda 59: los cuatro perfiles del banco «duelo vs. IA genérica» (campo `duelo` de un renglón del banco).
+DUELO = ('ciudadano', 'contador', 'inmobiliaria', 'periodista')
 
 
 class _Silencioso(http.server.SimpleHTTPRequestHandler):
@@ -116,6 +125,22 @@ def revisa(p, r):
         mal.append('se rotula «Ficha técnica de un ente» y no es un ente')
     if 'rotulo' in p and r.get('rotulo') != p['rotulo']:
         mal.append('el rótulo es «%s» y debía ser «%s»' % (r.get('rotulo'), p['rotulo']))
+    # Ronda 59: el banco «duelo» (las 20 preguntas de referencia contra una IA genérica) cumple el estándar mínimo de un tema troncal:
+    # no es una respuesta de un renglón, trae sus cifras clave con chip (o su pendiente explícito) y guía a la siguiente pregunta.
+    if p.get('duelo'):
+        if r.get('bloques', 0) < 3:
+            mal.append('duelo: es una respuesta de un solo renglón (%d bloques)' % r.get('bloques', 0))
+        cl = r.get('clave') or []
+        if not ((len(cl) >= 2 and all(cl)) or r.get('chips', 0) >= 2 or r.get('pend', 0)):
+            mal.append('duelo: no trae cifras clave con su chip ni un pendiente explícito')
+        if not r.get('sigue'):
+            mal.append('duelo: no ofrece ningún chip de «Sigue preguntando»')
+    if 'sigue' in p:
+        falta = [x for x in p['sigue'] if x not in (r.get('sigue') or [])]
+        if falta:
+            mal.append('«Sigue preguntando» no ofrece: %s (ofrece %s)' % ('; '.join(falta), '; '.join(r.get('sigue') or [])))
+    if 'mosaicos' in p and len(r.get('clave') or []) < p['mosaicos']:
+        mal.append('abre con %d mosaicos de cifras clave y debían ser al menos %d' % (len(r.get('clave') or []), p['mosaicos']))
     for f in p.get('dice', []):
         if f not in r['texto']:
             mal.append('no dice «%s»' % f)
@@ -142,6 +167,13 @@ def main():
         vistas.add(clave)
         if not p.get('sin') and 'ir' not in p and not p.get('dice'):
             sys.exit('La pregunta «%s» no dice qué espera (ir, dice o sin).' % p['q'])
+
+    # Ronda 59: el banco «duelo» es permanente: 20 preguntas, cinco por perfil.
+    if not a.solo:
+        import collections
+        dl = collections.Counter(p['duelo'] for p in banco if p.get('duelo'))
+        if dict(dl) != {k: 5 for k in DUELO}:
+            sys.exit('El banco «duelo» debe tener cinco preguntas por perfil (%s) y tiene %s.' % (', '.join(DUELO), dict(dl)))
 
     try:
         from playwright.sync_api import sync_playwright

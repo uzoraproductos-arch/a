@@ -1,5 +1,5 @@
 {
- "nota": "Banco de preguntas de prueba del Auditor (herramientas/prueba_auditor.py). Cada renglón dice adónde debe llevar «Saber más» (ir), qué frases debe traer la respuesta (dice) o si lo correcto es decir que no lo sabe (sin). Si un cambio mueve una respuesta a propósito, se corrige aquí en el mismo commit; si la mueve sin querer, el error está en el cambio. Con «modo», la pregunta se hace en ese modo y «dice» revisa también lo que el modo agrega (la nota del Periodista).",
+ "nota": "Banco de preguntas de prueba del Auditor (herramientas/prueba_auditor.py). Cada renglón dice adónde debe llevar «Saber más» (ir), qué frases debe traer la respuesta (dice) o si lo correcto es decir que no lo sabe (sin). Si un cambio mueve una respuesta a propósito, se corrige aquí en el mismo commit; si la mueve sin querer, el error está en el cambio. Con «modo», la pregunta se hace en ese modo y «dice» revisa también lo que el modo agrega (la nota del Periodista). Con «duelo» (Ronda 59), el renglón es una de las 20 preguntas de referencia contra una IA genérica (cinco por perfil: ciudadano, contador, inmobiliaria y periodista) y debe cumplir el estándar mínimo: más de un renglón, cifras clave con su chip o un pendiente explícito, y chips de seguimiento. «mosaicos» pide cuántas cifras clave abren la respuesta y «sigue», chips que «Sigue preguntando» debe ofrecer en ese modo.",
  "preguntas": [
   {
    "q": "Dame mi estado de cuenta cívico",
@@ -404,7 +404,8 @@
   },
   {
    "q": "¿Cuánto es la deuda pública?",
-   "ir": "numeros-ramos-y-dependencias.html"
+   "ir": "numeros-ingreso-deuda.html",
+   "mosaicos": 4
   },
   {
    "q": "Gano 15 mil al mes, ¿cuánto me retienen?",
@@ -4221,6 +4222,12 @@
    "no_dice": [
     "estado de cuenta cívico",
     "Ficha técnica de un ente"
+   ],
+   "duelo": "ciudadano",
+   "mosaicos": 4,
+   "sigue": [
+    "¿Cuántos fraudes hubo en Guadalajara?",
+    "¿Cómo denuncio un fraude?"
    ]
   },
   {
@@ -4344,7 +4351,8 @@
    ],
    "no_dice": [
     "Semáforo Patrimonial"
-   ]
+   ],
+   "duelo": "inmobiliaria"
   },
   {
    "q": "Soy desarrollador inmobiliario, ¿qué obligaciones antilavado tengo?",
@@ -4380,7 +4388,8 @@
     "1 de marzo de 2027",
     "1 de junio de 2027",
     "auditoría"
-   ]
+   ],
+   "duelo": "inmobiliaria"
   },
   {
    "q": "¿Qué es la acumulación de seis meses en antilavado?",
@@ -4404,7 +4413,8 @@
     "es la III",
     "no elegimos por ti",
     "no un pronóstico"
-   ]
+   ],
+   "duelo": "inmobiliaria"
   },
   {
    "q": "¿Puedo recibir efectivo por la venta de una casa?",
@@ -4425,7 +4435,8 @@
    "dice": [
     "Representante Encargada del Cumplimiento",
     "Manual de Políticas Internas"
-   ]
+   ],
+   "duelo": "inmobiliaria"
   },
   {
    "q": "¿Me conviene el RESICO o actividad empresarial?",
@@ -4438,7 +4449,8 @@
    ],
    "no_dice": [
     "Tu reto"
-   ]
+   ],
+   "duelo": "contador"
   },
   {
    "q": "¿Cómo hago mi declaración anual con sueldos y deducciones?",
@@ -4448,7 +4460,8 @@
    "dice": [
     "tope global",
     "saldo a favor"
-   ]
+   ],
+   "duelo": "contador"
   },
   {
    "q": "¿Cuánto IVA pago en RESICO en 2027, 7 o 16?",
@@ -4479,6 +4492,236 @@
    "dice": [
     "facturas en XML"
    ]
+  },
+  {
+   "q": "¿Cuánto debe México?",
+   "modo": "ciudadano",
+   "ir": "numeros-ingreso-deuda.html",
+   "duelo": "ciudadano",
+   "mosaicos": 4,
+   "dice": [
+    "no es una sola cifra",
+    "Lo que la base todavía no cubre",
+    "En corto"
+   ],
+   "sigue": [
+    "¿Cuánto debe Jalisco?"
+   ]
+  },
+  {
+   "q": "¿Cuánto se gasta en salud?",
+   "modo": "ciudadano",
+   "ir": "datos-salud-sistema.html",
+   "duelo": "ciudadano",
+   "mosaicos": 4,
+   "dice": [
+    "no está en una sola bolsa",
+    "IMSS-Bienestar",
+    "Lo que la base todavía no cubre"
+   ],
+   "sigue": [
+    "¿Cuántas consultas da el IMSS?"
+   ]
+  },
+  {
+   "q": "¿Cuánto se gasta en educación?",
+   "modo": "ciudadano",
+   "ir": "numeros-ramos-y-dependencias.html",
+   "duelo": "ciudadano",
+   "mosaicos": 4,
+   "dice": [
+    "nómina educativa",
+    "No los sumamos"
+   ],
+   "no_dice": [
+    "Ficha técnica de un ente"
+   ]
+  },
+  {
+   "q": "¿Cuánto es el presupuesto de 2027?",
+   "modo": "ciudadano",
+   "ir": "numeros-presupuesto.html",
+   "duelo": "ciudadano",
+   "mosaicos": 4,
+   "dice": [
+    "Lo que viene",
+    "rige desde el 1 de enero",
+    "una propuesta no es un presupuesto aprobado"
+   ]
+  },
+  {
+   "q": "¿Cuál es el tope del RESICO en 2027?",
+   "modo": "inspector",
+   "ir": "fiscal-reforma-2027.html#cambios",
+   "duelo": "contador",
+   "mosaicos": 2,
+   "sigue": [
+    "¿Cuánto IVA pago en RESICO en 2027, 7 o 16?"
+   ]
+  },
+  {
+   "q": "¿Qué plazo tengo si mi proveedor cayó en la lista 69-B?",
+   "modo": "inspector",
+   "ir": "fiscal-reforma-2027.html#fiscalizacion",
+   "duelo": "contador"
+  },
+  {
+   "q": "¿Qué es la lista 69-B?",
+   "modo": "inspector",
+   "ir": "herramienta-inspector-efos.html",
+   "portal": "servicios-revisa.html?s=diligencia&h=herramienta-inspector-efos.html",
+   "duelo": "contador",
+   "mosaicos": 4,
+   "dice": [
+    "Presunto no es definitivo",
+    "no es una condena penal"
+   ],
+   "sigue": [
+    "¿Cómo reviso los RFC de mis proveedores contra la lista 69-B?"
+   ]
+  },
+  {
+   "q": "¿Qué multa hay por no presentar un aviso antilavado?",
+   "modo": "inspector",
+   "ir": "pld-simulador-antilavado.html#escenarios",
+   "portal": "servicios-revisa.html?s=gobernanza&h=pld-simulador-antilavado.html",
+   "duelo": "inmobiliaria",
+   "sigue": [
+    "¿Qué estructura de cumplimiento antilavado necesita una inmobiliaria?"
+   ]
+  },
+  {
+   "q": "¿Qué me puedes decir de los contratistas del gobierno?",
+   "modo": "periodista",
+   "ir": "contratos-publicos.html",
+   "portal": "servicios-revisa.html?s=diligencia&h=contratos-publicos.html",
+   "duelo": "periodista",
+   "mosaicos": 4,
+   "dice": [
+    "Venderle al gobierno no es una irregularidad",
+    "nunca una acusación"
+   ],
+   "sigue": [
+    "Cruce de contratos con la lista 69-B y la ASF"
+   ]
+  },
+  {
+   "q": "¿Cómo va la deuda del país?",
+   "modo": "periodista",
+   "ir": "numeros-ingreso-deuda.html",
+   "duelo": "periodista",
+   "mosaicos": 4,
+   "dice": [
+    "Un techo es el máximo que se autoriza"
+   ],
+   "sigue": [
+    "¿La deuda pública subió?"
+   ]
+  },
+  {
+   "q": "Paquete Económico 2027",
+   "modo": "periodista",
+   "ir": "numeros-presupuesto.html",
+   "duelo": "periodista",
+   "mosaicos": 4,
+   "dice": [
+    "gasto neto pagado"
+   ]
+  },
+  {
+   "q": "¿Cuánto han costado las megaobras?",
+   "modo": "periodista",
+   "ir": "herramienta-megaobras.html",
+   "duelo": "periodista",
+   "mosaicos": 3
+  },
+  {
+   "q": "¿A quién le compra el IMSS?",
+   "modo": "periodista",
+   "duelo": "periodista",
+   "mosaicos": 3,
+   "dice": [
+    "IMSS"
+   ]
+  },
+  {
+   "q": "¿A quién le compra el IMSS?",
+   "dice": [
+    "INSTITUTO MEXICANO DEL SEGURO SOCIAL"
+   ]
+  },
+  {
+   "q": "¿Cuánto debe México?",
+   "ir": "numeros-ingreso-deuda.html"
+  },
+  {
+   "q": "¿Cuánto se gasta en salud?",
+   "ir": "datos-salud-sistema.html"
+  },
+  {
+   "q": "Secretaría de Educación Pública",
+   "ir": "herramienta-inspector-entes.html#ente=federal:sep",
+   "rotulo": "Ficha técnica de un ente"
+  },
+  {
+   "q": "¿Cómo denuncio un fraude?",
+   "ir": "aprende-fraude-en-numeros.html",
+   "dice": [
+    "Qué hacer si te pasó"
+   ]
+  },
+  {
+   "q": "¿Cómo reviso a un proveedor antes de contratarlo?",
+   "ir": "servicio-diligencia.html"
+  },
+  {
+   "q": "¿Está en la lista negra del SAT el RFC EYA840229LX3?",
+   "ir": "herramienta-inspector-padron.html?q=EYA840229LX3"
+  },
+  {
+   "q": "deuda pública",
+   "ir": "numeros-ingreso-deuda.html",
+   "mosaicos": 4
+  },
+  {
+   "q": "presupuesto",
+   "ir": "numeros-presupuesto.html",
+   "mosaicos": 4
+  },
+  {
+   "q": "contratistas",
+   "ir": "contratos-publicos.html",
+   "mosaicos": 4
+  },
+  {
+   "q": "contratos públicos",
+   "ir": "contratos-publicos.html",
+   "mosaicos": 4
+  },
+  {
+   "q": "salud",
+   "ir": "datos-salud-sistema.html",
+   "mosaicos": 4
+  },
+  {
+   "q": "educación",
+   "ir": "numeros-ramos-y-dependencias.html",
+   "mosaicos": 4
+  },
+  {
+   "q": "¿Qué es la lista 69-B?",
+   "ir": "herramienta-inspector-efos.html",
+   "mosaicos": 4
+  },
+  {
+   "q": "lista negra del SAT",
+   "modo": "inspector",
+   "ir": "herramienta-inspector-efos.html",
+   "rotulo": "Aplicación de la plataforma"
+  },
+  {
+   "q": "¿Qué es la deuda pública?",
+   "ir": "glosario.html#Deuda-Publica-y-SHRFSP"
   }
  ]
 }
