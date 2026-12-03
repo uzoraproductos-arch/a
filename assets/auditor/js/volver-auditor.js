@@ -207,8 +207,8 @@
       if (!b || b.disabled) return;
       var u = b.getAttribute('data-u'), q = b.getAttribute('data-q') || document.title;
       var l = lee().filter(function (x) { return !(x && x.u === u); });
-      l.unshift({ s: '', o: 'auditoria', q: q, t: q, u: u, dic: '', f: new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' }) });
-      try { localStorage.setItem('av-portafolio', JSON.stringify(l.slice(0, 60))); pinta(b, true); }
+      l.unshift({ s: '', o: b.getAttribute('data-o') || 'auditoria', q: q, t: q, u: u, dic: '', f: new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' }) });
+      try { localStorage.setItem('av-portafolio', JSON.stringify(l.slice(0, 60))); guardas(); }
       catch (e) { b.querySelector('span').textContent = 'Tu navegador no deja guardar aquí'; }
       port();
     });

@@ -455,3 +455,18 @@
 .au-guarda:hover, .au-guarda:focus-visible { background: rgba(7, 25, 62, .78); border-color: #ffffff; }
 .au-guarda:disabled { background: #f1faf4; border-color: #cfe6d8; color: #1d6a3d; cursor: default; }
 .au-guarda .avb-i { flex: none; display: block; }
+
+/* Ronda 61: el bloque unificado de cada investigación: su expediente y «Guardar en mi portafolio», arriba y al pie. */
+.au-unido { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.au-unido .au-guarda { margin-top: 0; }
+.au-unido-ex { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid #ffffff; border-radius: 10px; background: #ffffff; color: #0b2a63; font-size: 16px; font-weight: 700; text-decoration: none; }
+.au-unido-ex:hover, .au-unido-ex:focus-visible { background: #e9f0fc; }
+.au-unido-ex .avb-i, .au-unido-canal .avb-i { flex: none; display: block; }
+.au-unido-pie { margin-top: 4px; }
+.au-guarda-claro { border-color: #0b2a63; background: #ffffff; color: #0b2a63; }
+.au-guarda-claro:hover, .au-guarda-claro:focus-visible { background: #e9f0fc; border-color: #0b2a63; }
+.au-unido-canal { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border-radius: 10px; color: #0b2a63; font-size: 16px; font-weight: 600; text-decoration: none; }
+.au-unido-canal:hover, .au-unido-canal:focus-visible { text-decoration: underline; }
+@media (max-width: 640px) {
+  .au-unido > * { flex: 1 1 100%; justify-content: center; }
+}

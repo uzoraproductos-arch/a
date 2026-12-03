@@ -112,3 +112,109 @@
 }
 .xi-mios { margin-top: 4px; }
 .xi-mios-borra { min-height: 44px; }
+
+/* Ronda 61 (03-12-2026): el Centro de Investigaciones Unificado. El mando (buscador, canales y pestañas), las tarjetas de
+   las Auditorías en imágenes, los renglones de los expedientes y «Mi portafolio». Sin emojis: íconos de trazo. */
+.ci-mando { display: grid; gap: 14px; margin: 4px 0 22px; }
+.ci-filtra { display: grid; gap: 10px; padding: 14px; border: 1px solid #dfe5f0; border-radius: 16px; background: #f7f9fd; }
+.ci-sin-js .ci-filtra { display: none; }
+.ci-busca-caja { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border: 1px solid #c9d2e3; border-radius: 12px; background: #ffffff; color: #5a6782; }
+.ci-busca-caja:focus-within { border-color: #0b2a63; box-shadow: 0 0 0 3px rgba(11, 42, 99, .14); }
+.ci-busca-caja .avb-i { flex: none; }
+.ci-busca { flex: 1; min-width: 0; min-height: 46px; border: 0; background: transparent; font: inherit; font-size: 16px; color: #13284a; outline: none; }
+.ci-canales { display: flex; flex-wrap: wrap; gap: 8px; }
+.ci-canal { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border: 1px solid #c9d2e3; border-radius: 999px; background: #ffffff; font: inherit; font-size: 15px; font-weight: 700; color: #13284a; cursor: pointer; text-align: left; }
+.ci-canal small { font-size: 13px; font-weight: 700; color: #5a6782; }
+.ci-canal .avb-i, .ci-chip .avb-i, .ci-liga .avb-i, .ci-tab .avb-i, .ci-guarda .avb-i { flex: none; display: block; }
+.ci-canal:hover, .ci-canal:focus-visible { border-color: #0b2a63; }
+.ci-canal[aria-pressed="true"] { background: #0b2a63; border-color: #0b2a63; color: #ffffff; }
+.ci-canal[aria-pressed="true"] small { color: #d6e0f3; }
+.ci-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 6px; border: 1px solid #dfe5f0; border-radius: 16px; background: #eef2f9; }
+.ci-tab { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 8px 12px; border-radius: 12px; font-size: 16px; font-weight: 800; color: #24324d; text-decoration: none; text-align: center; }
+.ci-tab small { padding: 2px 9px; border-radius: 999px; background: #dfe6f3; font-size: 13px; font-weight: 800; color: #24324d; white-space: nowrap; }
+.ci-tab:hover, .ci-tab:focus-visible { background: #ffffff; }
+.ci-tab-on { background: #0b2a63; color: #ffffff; box-shadow: 0 4px 14px rgba(11, 42, 99, .22); }
+.ci-tab-on:hover, .ci-tab-on:focus-visible { background: #0b2a63; }
+.ci-tab-on small { background: rgba(255, 255, 255, .2); color: #ffffff; }
+.ci-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.ci-tarjeta { display: grid; grid-template-rows: auto 1fr; border: 1px solid #dfe5f0; border-radius: 16px; overflow: hidden; background: #ffffff; color: #13284a; }
+.ci-tarjeta:hover, .ci-tarjeta:focus-within { border-color: #0b2a63; box-shadow: 0 6px 18px rgba(11, 42, 99, .12); }
+.ci-t-img { display: block; }
+.ci-t-img img { width: 100%; height: 160px; object-fit: cover; display: block; }
+.ci-t-tx { display: grid; gap: 8px; align-content: start; padding: 14px 16px 16px; }
+.ci-t-tx h3, .ci-exp h3 { margin: 0; font-size: 18px; line-height: 1.35; }
+.ci-t-tx h3 a, .ci-exp h3 a { color: #0b2a63; text-decoration: none; }
+.ci-t-tx h3 a:hover, .ci-exp h3 a:hover { text-decoration: underline; }
+.ci-t-tx p { margin: 0; font-size: 16px; line-height: 1.5; color: #44526b; }
+.ci-chip { display: inline-flex; align-items: center; gap: 6px; justify-self: start; min-height: 28px; padding: 2px 10px; border-radius: 999px; background: #eef2f9; font-size: 13px; font-weight: 800; letter-spacing: .01em; color: #24324d; text-decoration: none; }
+a.ci-chip { min-height: 44px; padding: 6px 14px; font-size: 15px; border: 1px solid #c9d2e3; background: #ffffff; }
+a.ci-chip:hover, a.ci-chip:focus-visible { border-color: #0b2a63; }
+.ci-estado { display: inline-flex; align-items: center; gap: 7px; justify-self: start; min-height: 28px; padding: 2px 11px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+.ci-estado::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.ci-abierto { background: #fdf1e2; color: #7a4a06; border: 1px solid #f0cf9c; }
+.ci-doc { background: #e8f5ec; color: #1d5e33; border: 1px solid #b9dcc5; }
+.ci-acc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.ci-liga, .ci-guarda, .ci-quita { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 14px; border: 1px solid #c9d2e3; border-radius: 10px; background: #ffffff; font: inherit; font-size: 15px; font-weight: 700; color: #0b2a63; text-decoration: none; cursor: pointer; }
+.ci-liga:hover, .ci-liga:focus-visible, .ci-guarda:hover, .ci-guarda:focus-visible, .ci-quita:hover, .ci-quita:focus-visible { border-color: #0b2a63; background: #f4f7fc; }
+.ci-liga-pri { background: #0b2a63; border-color: #0b2a63; color: #ffffff; }
+.ci-liga-pri:hover, .ci-liga-pri:focus-visible { background: #133a80; border-color: #133a80; }
+.ci-guarda:disabled { background: #f1faf4; border-color: #cfe6d8; color: #1d6a3d; cursor: default; }
+.ci-quita { color: #7a2e1c; }
+.ci-lista { display: grid; gap: 12px; margin-top: 12px; }
+.ci-exp { display: grid; gap: 10px; padding: 16px 18px; border: 1px solid #dfe5f0; border-left: 5px solid #0b2a63; border-radius: 14px; background: #ffffff; }
+.ci-exp[data-ci-ab="1"] { border-left-color: #c9831a; }
+.ci-exp[data-ci-ab="0"] { border-left-color: #2e8b57; }
+.ci-e-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ci-e-num { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 800; color: #44526b; }
+.ci-e-datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 0; }
+.ci-e-datos div { padding: 8px 12px; border-radius: 10px; background: #f4f7fc; }
+.ci-e-datos dt { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: #5a6782; }
+.ci-e-datos dd { margin: 2px 0 0; font-size: 16px; font-weight: 700; color: #13284a; }
+.ci-e-ult { margin: 0; font-size: 16px; line-height: 1.5; color: #44526b; }
+.ci-p-grupo + .ci-p-grupo { margin-top: 20px; }
+.ci-p-grupo h3 { margin: 0 0 10px; font-size: 18px; color: #0b2a63; }
+.ci-p-grupo h3 small { margin-left: 6px; padding: 2px 9px; border-radius: 999px; background: #eef2f9; font-size: 13px; color: #24324d; }
+.ci-p-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.ci-p { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px; border: 1px solid #dfe5f0; border-radius: 14px; background: #ffffff; }
+.ci-p > img { width: 112px; height: 80px; object-fit: cover; border-radius: 10px; display: block; }
+.ci-p > .ci-p-tx:first-child { grid-column: 1 / -1; }
+.ci-p-tx { display: grid; gap: 6px; min-width: 0; }
+.ci-p-tit { font-size: 16px; font-weight: 800; line-height: 1.4; color: #0b2a63; text-decoration: none; overflow-wrap: anywhere; }
+.ci-p-tit:hover { text-decoration: underline; }
+.ci-p-tx small { font-size: 14px; color: #5a6782; }
+/* La liga destacada de cada expediente a su Auditoría en imágenes. */
+.xi-origen { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; margin-bottom: 14px; padding: 12px; border: 1px solid #0b2a63; border-radius: 16px; background: #f1f5fc; }
+.xi-origen-au { display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; gap: 14px; align-items: center; min-height: 44px; color: #0b2a63; text-decoration: none; }
+.xi-origen-au img { width: 132px; height: 84px; object-fit: cover; border-radius: 10px; display: block; }
+.xi-origen-tx { display: grid; gap: 2px; }
+.xi-origen-tx small { font-size: 13px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #44526b; }
+.xi-origen-tx b { font-size: 18px; line-height: 1.35; }
+.xi-origen-tx span { font-size: 16px; color: #44526b; }
+.xi-origen-au:hover b, .xi-origen-au:focus-visible b { text-decoration: underline; }
+.xi-origen-acc { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+@media (max-width: 900px) {
+  .xi-origen { grid-template-columns: 1fr; }
+  .xi-origen-acc { justify-content: flex-start; }
+}
+@media (max-width: 720px) {
+  .ci-tabs { grid-template-columns: 1fr; }
+  .ci-tab { justify-content: flex-start; }
+  .ci-tab small { margin-left: auto; }
+  .ci-canales { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .ci-canal { flex: none; }
+  .ci-rejilla, .ci-p-lista { grid-template-columns: 1fr; }
+  .ci-acc > * { flex: 1 1 100%; justify-content: center; }
+  .xi-origen-au { grid-template-columns: 96px minmax(0, 1fr); }
+  .xi-origen-au img { width: 96px; height: 68px; }
+  .xi-origen-au > .avb-i { display: none; }
+  .ci-p { grid-template-columns: 88px minmax(0, 1fr); }
+  .ci-p > img { width: 88px; height: 64px; }
+}
+[data-theme="dark"] .ci-filtra, [data-theme="dark"] .ci-tabs, [data-theme="dark"] .xi-origen { background: #1a2942; border-color: #2a3a58; }
+[data-theme="dark"] .ci-tarjeta, [data-theme="dark"] .ci-exp, [data-theme="dark"] .ci-p, [data-theme="dark"] .ci-busca-caja, [data-theme="dark"] .ci-canal, [data-theme="dark"] .ci-liga, [data-theme="dark"] .ci-guarda, [data-theme="dark"] .ci-quita, [data-theme="dark"] a.ci-chip { background: #142036; border-color: #2a3a58; color: #e6ecf7; }
+[data-theme="dark"] .ci-busca, [data-theme="dark"] .ci-tab, [data-theme="dark"] .ci-t-tx h3 a, [data-theme="dark"] .ci-exp h3 a, [data-theme="dark"] .ci-p-tit, [data-theme="dark"] .ci-p-grupo h3, [data-theme="dark"] .ci-e-datos dd, [data-theme="dark"] .xi-origen-au { color: #e6ecf7; }
+[data-theme="dark"] .ci-t-tx p, [data-theme="dark"] .ci-e-ult, [data-theme="dark"] .ci-e-datos dt, [data-theme="dark"] .ci-e-num, [data-theme="dark"] .ci-p-tx small, [data-theme="dark"] .xi-origen-tx small, [data-theme="dark"] .xi-origen-tx span, [data-theme="dark"] .ci-canal small { color: #a9b8d3; }
+[data-theme="dark"] .ci-e-datos div, [data-theme="dark"] .ci-chip, [data-theme="dark"] .ci-tab small { background: #1a2942; color: #d5deee; }
+[data-theme="dark"] .ci-canal[aria-pressed="true"], [data-theme="dark"] .ci-tab-on, [data-theme="dark"] .ci-liga-pri { background: #2f5fb8; border-color: #2f5fb8; color: #ffffff; }
+[data-theme="dark"] .ci-tab:hover { background: #142036; }
+[data-theme="dark"] .ci-tab-on:hover { background: #2f5fb8; }
