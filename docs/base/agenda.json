@@ -1,8 +1,10 @@
 {
  "que_es": "Lo que toca revisar de la base de datos. La escribe herramientas/fuentes.py --agenda en el flujo «Base al día».",
- "revisado": "2026-11-25",
+ "revisado": "2026-12-03",
  "toca": [
-  "pef"
+  "asociaciones-religiosas",
+  "pef",
+  "efipem"
  ],
  "fuentes": [
   {
@@ -23,7 +25,7 @@
    "quien": "SAT",
    "modo": "sola",
    "cada": "mensual",
-   "corte": "bajadas el 21-11-2026",
+   "corte": "bajadas el 03-12-2026",
    "revisar": "",
    "toca": false,
    "script": "anclar_listas.py",
@@ -35,7 +37,7 @@
    "quien": "Departamento del Tesoro de EE. UU. y Consejo de Seguridad de la ONU",
    "modo": "sola",
    "cada": "semanal",
-   "corte": "bajadas el 21-11-2026",
+   "corte": "bajadas el 03-12-2026",
    "revisar": "",
    "toca": false,
    "script": "anclar_listas.py",
@@ -133,18 +135,18 @@
    "cada": "mensual",
    "corte": "sin integrar",
    "revisar": "2026-12-01",
-   "toca": false,
+   "toca": true,
    "script": "pendiente (padron_sat.py la anota en el Registro de pendientes)",
    "url": "https://asociacionesreligiosas.segob.gob.mx/es/AsuntosReligiosos/Numeralia"
   },
   {
    "id": "comprasmx",
-   "que": "Contratos públicos de ComprasMX",
+   "que": "Contratos públicos de CompraNet y ComprasMX, en tres niveles de gobierno",
    "quien": "Secretaría Anticorrupción y Buen Gobierno",
    "modo": "mano",
    "cada": "mensual",
-   "corte": "contratos de 2025 y 2026",
-   "revisar": "2026-12-21",
+   "corte": "contratos de 2018 a 2026, bajados el 28-11-2026",
+   "revisar": "2026-12-28",
    "toca": false,
    "script": "actualizar_comprasmx.py",
    "url": "https://comprasmx.buengobierno.gob.mx/datos-abiertos"
@@ -174,6 +176,30 @@
    "url": "https://www.disciplinafinanciera.hacienda.gob.mx/"
   },
   {
+   "id": "fiscal-2027",
+   "que": "Base fiscal 2026-2027: UMA, salario mínimo, tarifas del ISR, subsidio para el empleo, RESICO, retenciones, recargos, plazos de fiscalización y la reforma que rige desde el 1 de enero de 2027",
+   "quien": "DOF (SHCP, SAT, INEGI y CONASAMI) y Cámara de Diputados",
+   "modo": "mano",
+   "cada": "anual",
+   "corte": "LIF 2027 y reforma a la LISR, DOF 13-11-2026; RMF 2026, DOF 28-12-2025",
+   "revisar": "2027-01-04",
+   "toca": false,
+   "script": "fiscal_2027.py",
+   "url": "https://dof.gob.mx/"
+  },
+  {
+   "id": "pld-inmobiliario",
+   "que": "Base antilavado: umbrales (art. 17), obligaciones (arts. 18 a 23) y sanciones (arts. 32 y 52 a 62) de la LFPIORPI, y calendario de sus Reglas de carácter general",
+   "quien": "DOF (SHCP y Unidad de Inteligencia Financiera) y Cámara de Diputados",
+   "modo": "mano",
+   "cada": "anual",
+   "corte": "LFPIORPI, DOF 16-07-2025; Acuerdo 115/2026, DOF 07-08-2026; Resoluciones de formatos, DOF 24-09-2026",
+   "revisar": "2027-02-01",
+   "toca": false,
+   "script": "antilavado.py",
+   "url": "https://dof.gob.mx/"
+  },
+  {
    "id": "shf-vivienda",
    "que": "Índice SHF de Precios de la Vivienda: precios de avalúo por entidad y variación anual por entidad y municipio",
    "quien": "Sociedad Hipotecaria Federal",
@@ -184,6 +210,18 @@
    "toca": false,
    "script": "anclar_shf_vivienda.py",
    "url": "https://www.gob.mx/shf/documentos/indice-shf-de-precios-de-la-vivienda-en-mexico-2025-a-2026"
+  },
+  {
+   "id": "cpf-fraude",
+   "que": "El tipo penal del fraude: Código Penal Federal, art. 386 (solo la definición)",
+   "quien": "Cámara de Diputados",
+   "modo": "mano",
+   "cada": "anual",
+   "corte": "última reforma DOF 13-11-2026",
+   "revisar": "2027-06-01",
+   "toca": false,
+   "script": "anclar_cpf_fraude.py",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPF.pdf"
   },
   {
    "id": "sesnsp",
@@ -469,7 +507,7 @@
    "cada": "anual",
    "corte": "ejercicio 2024, cifras definitivas",
    "revisar": "2026-12-01",
-   "toca": false,
+   "toca": true,
    "script": "anclar_egresos_entidades.py, anclar_ingresos_entidades.py, anclar_*_municipios.py",
    "url": "https://www.inegi.org.mx/programas/finanzas/"
   },
