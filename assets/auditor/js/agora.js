@@ -38,11 +38,20 @@
     lupa: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',
     apoyo: '<path d="M7 10v11H3V10z"/><path d="M7 10l4-8a3 3 0 0 1 3 3v4h6a2 2 0 0 1 2 2.3l-1.4 8a2 2 0 0 1-2 1.7H7"/>',
     datos: '<path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/>',
+    auditor: '<path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
     borrar: '<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/>'
   };
   function ic(n, t) {
     return '<svg class="ag-ic" width="' + (t || 16) + '" height="' + (t || 16) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" '
       + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + TRAZO[n] + '</svg>';
+  }
+  /* Ronda 60: las insignias son medallas clásicas en SVG: listón, disco con doble aro y su emblema de trazo. */
+  function medalla(n, t) {
+    return '<svg class="ag-medalla" width="' + (t || 40) + '" height="' + Math.round((t || 40) * 1.25) + '" viewBox="0 0 40 50" fill="none" stroke="currentColor" stroke-width="1.6" '
+      + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+      + '<path class="ag-medalla-cinta" d="M13 3h14l-3 13h-8z"/><path d="M20 3v13"/>'
+      + '<circle class="ag-medalla-disco" cx="20" cy="31" r="15"/><circle cx="20" cy="31" r="11.5" stroke-dasharray="1.5 2.6"/>'
+      + '<g transform="translate(12.2 23.2) scale(.65)">' + TRAZO[n] + '</g></svg>';
   }
   function punto(id) { return '<i class="ag-dot ag-dot-' + esc(id || 'matiz') + '" aria-hidden="true"></i>'; }
   var POSTURAS = {};
@@ -190,8 +199,11 @@
     }).join('');
     document.getElementById('agInsignias').innerHTML = ins.lista.map(function (i) {
       return '<span class="ag-insignia' + (i[3] ? ' ag-ganada' : '') + '" title="' + esc(i[1] + ': ' + i[2] + (i[3] ? '' : ' (todavía no)')) + '">'
-        + ic(i[0], 20) + '<span class="sr-only">' + esc(i[1]) + (i[3] ? ', ganada' : ', pendiente') + '</span></span>';
+        + medalla(i[0]) + '<span class="sr-only">' + esc(i[1]) + (i[3] ? ', ganada' : ', pendiente') + '</span></span>';
     }).join('');
+    /* Ronda 60: el contador del banner cuenta las publicaciones de este navegador; nunca una cifra escrita. */
+    var cm = document.getElementById('agCuentaMuro');
+    if (cm) cm.textContent = String(h.length);
     var f = document.getElementById('agPerfilForm');
     f.agNick.value = p.nick || '';
     f.agLugar.value = p.lugar || '';
@@ -210,8 +222,8 @@
     document.getElementById('agTemas').innerHTML = chips.join('');
     var top = Object.keys(cuenta).filter(function (k) { return TEMAS[k]; }).sort(function (a, b) { return cuenta[b] - cuenta[a]; }).slice(0, 5);
     document.getElementById('agTendencias').innerHTML = top.length ? top.map(function (k) {
-      return '<li><button type="button" class="ag-tend-btn" data-tema="' + k + '"><span>' + TEMAS[k].ico + ' ' + esc(etiqueta(TEMAS[k].nombre)) + '</span><small>' + cuenta[k] + (cuenta[k] === 1 ? ' hilo' : ' hilos') + '</small></button></li>';
-    }).join('') : '<li class="ag-vacio-mini">Todavía no hay conversación. Las tendencias aparecen cuando publiques.</li>';
+      return '<li><button type="button" class="ag-tend-btn" data-tema="' + k + '"><span>' + esc(etiqueta(TEMAS[k].nombre)) + '</span><small>' + cuenta[k] + (cuenta[k] === 1 ? ' hilo' : ' hilos') + '</small></button></li>';
+    }).join('') : '<li class="ag-vacio-mini">Todavía no hay debate. Los temas aparecen aquí cuando publiques.</li>';
   }
 
   function tarjeta(d, p, apoyos, pedidas) {
@@ -227,6 +239,7 @@
     return '<article class="ag-post ag-postura-' + esc(d.postura || 'matiz') + '" id="' + esc(d.id) + '">'
       + '<header class="ag-post-cab">' + avatar(d.autor_nick, d.autor_avatar_color)
       + '<div class="ag-post-quien"><b>' + esc(d.autor_nick || '@Ciudadano') + '</b>' + (mio ? ' <span class="ag-tu">tú</span>' : '')
+      + (esUrl(d.fuente_url || d.fuente) ? ' <span class="ag-sello" title="Esta publicación enlaza su documento.">' + ic('doc', 14) + '<span class="sr-only">Con documento</span></span>' : '')
       + '<span class="ag-post-meta"><time datetime="' + (ts ? new Date(ts).toISOString() : '') + '" title="' + esc(fechaLarga(ts)) + '">' + hace(ts) + '</time> · '
       + '<button type="button" class="ag-link" data-acc="tema" data-tema="' + esc(d.tema_id || 'general') + '">' + esc(etiqueta(tema.nombre)) + '</button></span></div>'
       + '<span class="ag-postura-chip">' + punto(d.postura) + esc(post.nombre) + '</span></header>'
@@ -235,11 +248,13 @@
       + fuenteHtml(d.fuente, d.fuente_url)
       + (!tieneFuente && (d.pide_fuente || 0) > 0 ? '<p class="ag-pide">' + ic('lupa', 14) + ' ' + d.pide_fuente + (d.pide_fuente === 1 ? ' persona pidió' : ' personas pidieron') + ' la fuente de este hilo.</p>' : '')
       + '<footer class="ag-acciones">'
-      + '<button type="button" class="ag-acc' + (ap ? ' ag-on' : '') + '" data-acc="apoyar" aria-pressed="' + ap + '">' + ic('apoyo') + ' Apoyar <b>' + (d.apoyos || 0) + '</b></button>'
-      + '<button type="button" class="ag-acc" data-acc="replicar" aria-expanded="' + abierto + '" aria-controls="hilo-' + esc(d.id) + '">' + ic('voz') + ' Replicar <b>' + reps.length + '</b></button>'
+      + '<button type="button" class="ag-acc' + (ap ? ' ag-on' : '') + '" data-acc="apoyar" aria-pressed="' + ap + '">' + ic('apoyo') + ' Respaldar <b>' + (d.apoyos || 0) + '</b></button>'
+      + '<button type="button" class="ag-acc" data-acc="replicar" aria-expanded="' + abierto + '" aria-controls="hilo-' + esc(d.id) + '">' + ic('voz') + ' Responder <b>' + reps.length + '</b></button>'
       + (tieneFuente ? '' : '<button type="button" class="ag-acc' + (pid ? ' ag-on' : '') + '" data-acc="fuente" aria-pressed="' + pid + '" title="Pide al autor el documento que sostiene su argumento">' + ic('lupa') + ' Pedir fuente</button>')
       + '<button type="button" class="ag-acc" data-acc="compartir">' + ic('liga') + ' Compartir</button>'
       + '<a class="ag-acc" href="' + esc(tema.url) + '">' + ic('datos') + ' Ver los datos</a>'
+      /* Ronda 60: la tesis va al Auditor escrita y sin enviar (&listo=1): no gasta un token hasta que la confirmas. */
+      + '<a class="ag-acc ag-verifica" href="herramienta-inspector-pregunta.html?q=' + encodeURIComponent(d.tesis || '') + '&listo=1">' + ic('auditor') + ' Verificar en el Auditor</a>'
       + (mio ? '<button type="button" class="ag-acc ag-borrar" data-acc="borrar" title="Borrar este hilo de tu navegador" aria-label="Borrar este hilo de tu navegador">' + ic('borrar') + '</button>' : '')
       + '</footer>'
       + '<div class="ag-hilo" id="hilo-' + esc(d.id) + '"' + (abierto ? '' : ' hidden') + '>'
@@ -280,8 +295,8 @@
     if (orden === 'fuente') l = l.filter(function (d) { return d.fuente || d.fuente_url; });
     if (orden === 'mios') l = l.filter(function (d) { return d.propio || esMio(d.autor_nick, p); });
     l.sort(function (a, b) {
-      if (orden === 'apoyados') return (b.apoyos || 0) - (a.apoyos || 0) || momento(b) - momento(a);
-      if (orden === 'replicados') return ((b.replicas || []).length - (a.replicas || []).length) || momento(b) - momento(a);
+      /* «Más debatidos»: primero por réplicas, luego por respaldos. */
+      if (orden === 'debatidos') return ((b.replicas || []).length - (a.replicas || []).length) || (b.apoyos || 0) - (a.apoyos || 0) || momento(b) - momento(a);
       return momento(b) - momento(a);
     });
     /* «Abrir en el Auditor» (Ronda 26D): lleva al chat la búsqueda o el tema que tienes a la vista, para contrastarlo
@@ -289,7 +304,7 @@
     var aud = document.getElementById('agAuditor');
     if (aud) {
       var qa = busqueda || (filtroTema && TEMAS[filtroTema] ? TEMAS[filtroTema].nombre : '');
-      aud.href = 'herramienta-inspector-pregunta.html' + (qa ? '?q=' + encodeURIComponent(qa) : '');
+      aud.href = 'herramienta-inspector-pregunta.html' + (qa ? '?q=' + encodeURIComponent(qa) + '&listo=1' : '');
     }
     var feed = document.getElementById('agFeed');
     if (!l.length) {
@@ -297,7 +312,7 @@
         ? '<div class="ag-vacio"><div class="ag-vacio-ico">' + ic('lupa', 32) + '</div><h3>Nada con ese filtro</h3><p>Prueba con otro tema u orden, o borra la búsqueda.</p></div>'
         : '<div class="ag-vacio"><div class="ag-vacio-ico">' + ic('voz', 32) + '</div><h3>El muro está esperando la primera voz</h3>'
           + '<p>Escribe arriba qué quieres poner a debate, o elige una de las <b>preguntas para empezar</b>. '
-          + 'Tu primer hilo te da la insignia «Primera voz».</p>'
+          + 'Tu primer hilo te da la medalla «Primera voz».</p>'
           + '<button type="button" class="ag-btn ag-btn-of" data-acc="escribir">' + ic('nota') + ' Escribir mi primer hilo</button></div>';
       return;
     }
@@ -330,13 +345,14 @@
   var cuenta = document.getElementById('agCuenta');
   texto.addEventListener('input', function () { cuenta.textContent = texto.value.length + ' / 1200'; });
   tesis.addEventListener('focus', function () { comp.classList.add('ag-comp-abierto'); });
+  comp.addEventListener('change', function (ev) { if (ev.target.name === 'agPostura') comp.classList.add('ag-comp-abierto'); });
 
   function escribir(tema, frase) {
     comp.classList.add('ag-comp-abierto');
     if (tema) document.getElementById('agTema').value = tema;
     if (frase) {
       tesis.value = frase;
-      var r = comp.querySelector('input[name="agPostura"][value="matiz"]');
+      var r = comp.querySelector('input[name="agPostura"][value="pregunta"]');
       if (r) r.checked = true;
     }
     comp.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -352,7 +368,7 @@
     if (!t || !c) { estado('Falta tu tesis o tu argumento.', true); (t ? texto : tesis).focus(); return; }
     if (f && !esUrl(f)) { estado('La fuente debe ser un enlace que empiece con https://', true); document.getElementById('agFuente').focus(); return; }
     var p = asegurarPerfil();
-    var postura = (comp.querySelector('input[name="agPostura"]:checked') || {}).value || 'matiz';
+    var postura = (comp.querySelector('input[name="agPostura"]:checked') || {}).value || 'pregunta';
     var tema = document.getElementById('agTema').value;
     var h = hilos();
     var nuevo = {

@@ -4387,6 +4387,10 @@ AGORA_TEMAS = [
     ('municipios', '📍', 'Estados y municipios', 'auditoria-ramo-33.html'),
     ('salud', '💊', 'Salud y medicinas', 'auditoria-megafarmacia.html'),
     ('ambiente', '🌳', 'Ambiente', 'herramienta-ambiente.html'),
+    # Ronda 60: los tres pilares nuevos de la base, cada uno con su página.
+    ('antilavado', '', 'Antilavado', 'pld-simulador-antilavado.html'),
+    ('fiscal', '', 'Fiscal', 'fiscal-reforma-2027.html'),
+    ('fraude', '', 'Fraude', 'aprende-fraude-en-numeros.html'),
     ('legislativo', '🏛️', 'Congreso', 'herramienta-inspector-entes.html'),
     ('judicial', '⚖️', 'Poder Judicial', 'herramienta-inspector-entes.html'),
     ('politicos', '👥', 'Personajes', 'diccionario.html'),
@@ -4397,9 +4401,16 @@ AGORA_POSTURAS = [
     ('a_favor', '🟢', 'A favor'),
     ('en_contra', '🔴', 'En contra'),
     ('matiz', '🟡', 'Matiz'),
-    ('aporte', '📄', 'Aporte documental'),
+    ('aporte', '📄', 'Dato con documento'),
     ('pregunta', '❓', 'Pregunta'),
+    ('replica', '', 'Réplica'),
+    ('alerta', '', 'Alerta ciudadana'),
 ]
+# Ronda 60: las cuatro etiquetas que ofrece el compositor. Las posturas de antes (a favor, en contra, matiz) siguen
+# valiendo para los hilos ya guardados en el navegador. «Dato con documento» y no «verificado»: el Ágora no coteja lo
+# que publica un lector; quien lo coteja es el Auditor, con el botón de cada publicación.
+AGORA_COMPONE = ('aporte', 'pregunta', 'replica', 'alerta')
+AGORA_FOTO = 'assets/auditor/img/agora-portada.webp'
 # Preguntas de la plataforma para abrir conversacion (tema, pregunta,
 # pagina donde estan los datos). Son preguntas, no cifras ni opiniones.
 AGORA_PREGUNTAS = [
@@ -4445,7 +4456,7 @@ def agora_red():
     opciones = ''.join('<option value="%s">%s</option>' % (t[0], t[2]) for t in AGORA_TEMAS)
     posturas = ''.join(
         '<label class="ag-postura"><input type="radio" name="agPostura" value="%s"%s><span><i class="ag-dot ag-dot-%s" aria-hidden="true"></i>%s</span></label>'
-        % (x[0], ' checked' if x[0] == 'matiz' else '', x[0], x[2]) for x in AGORA_POSTURAS)
+        % (x[0], ' checked' if x[0] == 'pregunta' else '', x[0], x[2]) for x in AGORA_POSTURAS if x[0] in AGORA_COMPONE)
     colores = ''.join(
         '<label class="ag-color" style="--c:%s"><input type="radio" name="agColor" value="%s"%s><span class="sr-only">Color %d</span></label>'
         % (c, c, ' checked' if i == 0 else '', i + 1) for i, c in enumerate(AGORA_COLORES))
@@ -4467,86 +4478,24 @@ def agora_red():
         opciones=opciones, preguntas=preguntas, servidor=servidor,
         i_lupa=ico('lupa', 18), i_auditor=ico('panel', 18), i_pluma=ico('pluma', 18), i_flecha=ico('flecha', 16),
         i_check=ico('check', 16), i_azar=ico('mas', 18), i_baja=ico('documento', 18),
-        t_cuenta=tit('campana', 'Cuéntanos lo que viste', ''),
-        t_replica=tit('escudo', 'Derecho de réplica', ''),
+        i_dona=ico('boleto', 18), i_bib=ico('libro', 18), i_mios=ico('usuario', 18), i_errata=ico('info', 18),
+        t_ir=tit('marcador', 'También en Comunidad', 'agIrTit'), t_acc=tit('campana', 'Acciones cívicas', 'agAccTit'),
         t_reglas=tit('libro', 'Cómo se debate aquí', 'agReglasTit'),
         t_perfil=tit('usuario', 'Tu perfil cívico', 'agPerfilTit'),
-        t_tend=tit('periodico', 'Temas en conversación', 'agTendTit'),
-        t_preg=tit('ayuda', 'Preguntas para empezar', 'agPregTit'),
-        t_como=tit('personas', 'Cómo se replica bien', 'agComoTit'),
-        t_pronto=tit('herramientas', 'Lo que llega con el servidor', 'agProntoTit'))
+        t_tend=tit('periodico', 'Temas en debate', 'agTendTit'),
+        t_preg=tit('ayuda', 'Preguntas para empezar', 'agPregTit'))
 
 
 AGORA_MOLDE = '''<script type="application/json" id="agDatos">{datos}</script>
         <div class="ag ag-red" id="agora">
-          <div class="ag-centro">
-            <form class="ag-card ag-composer" id="agComposer" novalidate>
-              <div class="ag-comp-cab"><span class="ag-avatar" id="agAvatarMini" aria-hidden="true">?</span>
-                <label class="sr-only" for="agTesis">Tu tesis</label>
-                <input id="agTesis" type="text" maxlength="160" placeholder="¿Qué quieres poner a debate?" autocomplete="off" required></div>
-              <div class="ag-comp-mas" id="agCompMas">
-                <label class="sr-only" for="agTexto">Tu argumento</label>
-                <textarea id="agTexto" rows="4" maxlength="1200" placeholder="Desarrolla tu argumento: qué afirmas, por qué y con qué datos." required></textarea>
-                <fieldset class="ag-posturas"><legend>Tu postura</legend>{posturas}</fieldset>
-                <div class="ag-comp-fila">
-                  <div class="ag-campo"><label for="agTema">Tema</label><select id="agTema">{opciones}</select></div>
-                  <div class="ag-campo ag-campo-ancho"><label for="agFuente">Fuente oficial (enlace)</label>
-                    <input id="agFuente" type="url" maxlength="400" placeholder="https://… (ASF, DOF, Hacienda, INEGI)"></div>
-                </div>
-                <div class="ag-comp-pie"><span class="ag-cuenta" id="agCuenta">0 / 1200</span>
-                  <span class="ag-estado" id="agEstado" role="status"></span>
-                  <button type="submit" class="ag-btn ag-btn-of">Publicar</button></div>
-              </div>
-            </form>
-
-            <div class="ag-barra">
-              <div class="ag-orden" role="group" aria-label="Ordenar el muro">
-                <button type="button" class="ag-orden-btn" data-orden="recientes" aria-pressed="true">Recientes</button>
-                <button type="button" class="ag-orden-btn" data-orden="apoyados" aria-pressed="false">Más apoyados</button>
-                <button type="button" class="ag-orden-btn" data-orden="replicados" aria-pressed="false">Más replicados</button>
-                <button type="button" class="ag-orden-btn" data-orden="fuente" aria-pressed="false">Con fuente</button>
-                <button type="button" class="ag-orden-btn" data-orden="mios" aria-pressed="false">Mis hilos</button>
-              </div>
-              <div class="ag-barra-der">
-                <label class="ag-buscar-caja">{i_lupa}<span class="sr-only">Buscar en el muro</span>
-                  <input id="agBuscar" class="ag-buscar" type="search" placeholder="Buscar en el muro" autocomplete="off"></label>
-                <a class="ag-btn ag-auditor" id="agAuditor" href="herramienta-inspector-pregunta.html" title="Contrasta el tema con los documentos de la base">{i_auditor}Abrir en el Auditor</a>
-              </div>
-            </div>
-            <div class="ag-chips" id="agTemas" role="group" aria-label="Filtrar por tema"></div>
-            <div class="ag-feed" id="agFeed" aria-live="polite"></div>
-          </div>
-
-          <aside class="ag-der" aria-label="Acciones cívicas">
-            <section class="ag-card ag-accion ag-accion-oro" aria-label="Cuéntanos lo que viste">
-              {t_cuenta}
-              <p class="ag-card-sub">Reporta algo raro, señala un error o propón un tema.</p>
-              <a class="ag-btn ag-btn-of ag-btn-bloque" href="comunidad.html" data-puerta>{i_pluma}Cuéntanos lo que viste</a>
-            </section>
-            <section class="ag-card ag-accion ag-accion-marino" aria-label="Derecho de réplica">
-              {t_replica}
-              <p class="ag-card-sub">Si una publicación te alude, tu respuesta se publica íntegra y sin comentarios, en el mismo lugar (Ley del Derecho de Réplica, art. 6).</p>
-              <a class="ag-btn ag-btn-bloque" href="derecho-de-replica.html">Cómo pedir tu réplica {i_flecha}</a>
-            </section>
-            <section class="ag-card ag-guia" aria-labelledby="agReglasTit">
-              {t_reglas}
-              <ul class="ag-garantias">
-                <li>{i_check}<span>Sin correo obligatorio: firmas con seudónimo.</span></li>
-                <li>{i_check}<span>Sin rastreo: lo que publicas se queda en tu navegador.</span></li>
-                <li>{i_check}<span>Cada cifra, con su fuente oficial.</span></li>
-              </ul>
-              <details class="ag-reglas-mas"><summary>Las seis reglas del Ágora</summary>
-              <ol class="ag-reglas">
-{reglas}
-              </ol></details>
-            </section>
+          <aside class="ag-izq" aria-label="Tu perfil cívico">
             <section class="ag-card ag-perfil" aria-labelledby="agPerfilTit">
               {t_perfil}
               <div class="ag-perfil-cab"><span class="ag-avatar ag-avatar-xl" id="agAvatar" aria-hidden="true">?</span>
                 <div class="ag-perfil-id"><b id="agPerfilNick">Sin seudónimo</b><span id="agPerfilLugar">Elige cómo firmar</span></div></div>
               <p class="ag-perfil-bio" id="agPerfilBio" hidden></p>
               <dl class="ag-stats" id="agStats"></dl>
-              <div class="ag-insignias" id="agInsignias" aria-label="Insignias"></div>
+              <div class="ag-insignias" id="agInsignias" aria-label="Medallas cívicas"></div>
               <details class="ag-editar" id="agEditar">
                 <summary>{i_pluma}Editar perfil</summary>
                 <form id="agPerfilForm" class="ag-form">
@@ -4562,12 +4511,86 @@ AGORA_MOLDE = '''<script type="application/json" id="agDatos">{datos}</script>
                 </form>
               </details>
               <div class="ag-perfil-acc">
+                <button type="button" class="ag-btn ag-orden-btn ag-mios" data-orden="mios" aria-pressed="false">{i_mios}Mis publicaciones</button>
                 <button type="button" class="ag-btn" id="agDescargar">{i_baja}Descargar mis hilos</button>
               </div>
             </section>
+            <nav class="ag-card ag-ir" aria-labelledby="agIrTit">
+              {t_ir}
+              <a class="ag-ir-liga" href="donaciones.html">{i_dona}<span><b>Donaciones</b><small>Sostén la auditoría independiente</small></span></a>
+              <a class="ag-ir-liga" href="diccionario.html">{i_bib}<span><b>Biblioteca del Erario</b><small>Glosario, colecciones y la base en números</small></span></a>
+            </nav>
+          </aside>
+
+          <div class="ag-centro">
+            <form class="ag-card ag-composer" id="agComposer" novalidate>
+              <div class="ag-comp-cab"><span class="ag-avatar" id="agAvatarMini" aria-hidden="true">?</span>
+                <label class="sr-only" for="agTesis">Tu tesis</label>
+                <input id="agTesis" type="text" maxlength="160" placeholder="¿Qué viste, qué dudas tienes o qué quieres debatir con documento?" autocomplete="off" required></div>
+              <fieldset class="ag-posturas"><legend class="sr-only">Qué publicas</legend>{posturas}</fieldset>
+              <div class="ag-comp-mas" id="agCompMas">
+                <label class="sr-only" for="agTexto">Tu argumento</label>
+                <textarea id="agTexto" rows="4" maxlength="1200" placeholder="Desarrolla tu argumento: qué afirmas, por qué y con qué datos." required></textarea>
+                <div class="ag-comp-fila">
+                  <div class="ag-campo"><label for="agTema">Tema</label><select id="agTema">{opciones}</select></div>
+                  <div class="ag-campo ag-campo-ancho"><label for="agFuente">Fuente oficial (enlace)</label>
+                    <input id="agFuente" type="url" maxlength="400" placeholder="https://… (ASF, DOF, Hacienda, INEGI)"></div>
+                </div>
+                <p class="ag-comp-nota">Una alerta ciudadana no es una denuncia: para eso están las <a href="garantias.html">Garantías cívicas</a>.</p>
+                <div class="ag-comp-pie"><span class="ag-cuenta" id="agCuenta">0 / 1200</span>
+                  <span class="ag-estado" id="agEstado" role="status"></span>
+                  <button type="submit" class="ag-btn ag-btn-of">Publicar</button></div>
+              </div>
+            </form>
+
+            <div class="ag-barra">
+              <div class="ag-orden" role="group" aria-label="Ordenar el muro">
+                <button type="button" class="ag-orden-btn" data-orden="recientes" aria-pressed="true">Recientes</button>
+                <button type="button" class="ag-orden-btn" data-orden="debatidos" aria-pressed="false">Más debatidos</button>
+                <button type="button" class="ag-orden-btn" data-orden="fuente" aria-pressed="false">Con documento</button>
+              </div>
+              <div class="ag-barra-der">
+                <label class="ag-buscar-caja">{i_lupa}<span class="sr-only">Buscar en el muro</span>
+                  <input id="agBuscar" class="ag-buscar" type="search" placeholder="Buscar en el muro" autocomplete="off"></label>
+                <a class="ag-btn ag-auditor" id="agAuditor" href="herramienta-inspector-pregunta.html" title="Contrasta el tema con los documentos de la base">{i_auditor}Abrir en el Auditor</a>
+              </div>
+            </div>
+            <div class="ag-chips" id="agTemas" role="group" aria-label="Filtrar por tema"></div>
+            <div class="ag-feed" id="agFeed" aria-live="polite"></div>
+          </div>
+
+          <aside class="ag-der" aria-label="Temas y acciones cívicas">
             <section class="ag-card" aria-labelledby="agTendTit">
               {t_tend}
               <ol class="ag-tend" id="agTendencias"></ol>
+            </section>
+            <section class="ag-card ag-accion" aria-labelledby="agAccTit">
+              {t_acc}
+              <p class="ag-card-sub">Reporta una obra o algo raro con el dinero público, señala una errata o propón un tema.</p>
+              <a class="ag-btn ag-btn-of ag-btn-bloque" href="comunidad.html" data-puerta>{i_pluma}Cuéntanos lo que viste</a>
+              <a class="ag-btn ag-btn-bloque" href="derecho-de-replica.html" title="Si una publicación te alude, tu respuesta se publica íntegra y sin comentarios (Ley del Derecho de Réplica, art. 6)">Derecho de réplica {i_flecha}</a>
+            </section>
+            <section class="ag-card ag-guia" aria-labelledby="agReglasTit">
+              {t_reglas}
+              <ul class="ag-garantias">
+                <li>{i_check}<span>Sin correo obligatorio: firmas con seudónimo.</span></li>
+                <li>{i_check}<span>Sin rastreo: lo que publicas se queda en tu navegador.</span></li>
+                <li>{i_check}<span>Cada cifra, con su fuente oficial.</span></li>
+              </ul>
+              <details class="ag-reglas-mas"><summary>Las seis reglas del Ágora</summary>
+              <ol class="ag-reglas">
+{reglas}
+              </ol></details>
+              <details class="ag-reglas-mas"><summary>Cómo se replica bien</summary>
+              <ol class="ag-como">
+                <li><b>Cita.</b> Di con qué parte del argumento no estás de acuerdo.</li>
+                <li><b>Prueba.</b> Enlaza el documento oficial que sostiene tu dato.</li>
+                <li><b>Propón.</b> Termina con lo que harías tú o con la pregunta que falta responder.</li>
+              </ol></details>
+              <details class="ag-reglas-mas ag-pronto"><summary>Lo que llega con el servidor</summary>
+              <ul>
+{servidor}
+              </ul></details>
             </section>
             <section class="ag-card" aria-labelledby="agPregTit">
               {t_preg}
@@ -4576,26 +4599,45 @@ AGORA_MOLDE = '''<script type="application/json" id="agDatos">{datos}</script>
 {preguntas}
               </ul>
             </section>
-            <section class="ag-card" aria-labelledby="agComoTit">
-              {t_como}
-              <ol class="ag-como">
-                <li><b>Cita.</b> Di con qué parte del argumento no estás de acuerdo.</li>
-                <li><b>Prueba.</b> Enlaza el documento oficial que sostiene tu dato.</li>
-                <li><b>Propón.</b> Termina con lo que harías tú o con la pregunta que falta responder.</li>
-              </ol>
-            </section>
-            <section class="ag-card ag-pronto" aria-labelledby="agProntoTit">
-              {t_pronto}
-              <ul>
-{servidor}
-              </ul>
-            </section>
           </aside>
         </div>
         <noscript><p class="sv-aviso">El Ágora necesita JavaScript para funcionar.</p></noscript>'''
 
 AGORA_AVISO = ('      <p class="sv-aviso ag-aviso"><span class="sz-et">Versión de prueba</span> Lo que publiques se guarda '
                '<b>solo en tu navegador</b>: nadie más lo ve todavía. Puedes descargar tus hilos.</p>')
+
+
+def agora_banner():
+    """Ronda 60 (03-12-2026, encargo del autor): el banner editorial de El Ágora, dentro del encabezado de Comunidad y
+    de agora.html (cab_bloque). La ilustración es AGORA_FOTO: si el archivo existe, se pinta; si todavía no, queda el
+    dibujo de trazo sobre mármol. Para ponerla basta guardar el .webp en esa ruta y regenerar (sello.py lo hace): no se
+    toca el HTML ni el CSS. El texto va en su franja, nunca encima del centro de la ilustración. Sus dos contadores no
+    se escriben a mano: uno sale de monetizacion.contadores() (los documentos de la bóveda) y el otro lo cuenta agora.js
+    en el muro del navegador."""
+    import monetizacion
+    bov = [c for c in monetizacion.contadores() if c[0] == 'boveda']
+    if not bov:
+        raise SystemExit('agora_banner(): falta el conteo «boveda» en monetizacion.contadores()')
+    if os.path.exists(os.path.join(RAIZ, AGORA_FOTO)):
+        arte = '<img class="ag-banner-img" src="%s" alt="" width="1600" height="900" decoding="async">' % AGORA_FOTO
+    else:
+        # Ruta de la ilustración: assets/auditor/img/agora-portada.webp (16:9). Mientras no exista, este dibujo.
+        arte = ('<svg class="ag-banner-svg" viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" '
+                'stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M70 62 160 22l90 40z"/><path d="M78 62h164M84 70h152"/>'
+                '<path d="M96 70v62M128 70v62M160 70v62M192 70v62M224 70v62"/><path d="M80 132h160M70 142h180M58 152h204"/>'
+                '<ellipse cx="160" cy="112" rx="34" ry="9"/><circle cx="160" cy="45" r="6"/></svg>')
+    return ('<div class="ag-banner"><!-- ilustración: %s -->'
+            '<div class="ag-banner-arte">%s</div>'
+            '<div class="ag-banner-txt"><p class="ag-banner-sobre">Comunidad</p>'
+            '<p class="ag-banner-tit" aria-hidden="true">El Ágora <span>· Comunidad Auditavisión</span></p>'
+            '<p class="ag-banner-baja">Debate ciudadano con documento en mano: pregunta, aporta evidencia y contrasta.</p>'
+            '<dl class="ag-banner-cifras">'
+            '<div><dt>documentos oficiales con huella en la base</dt><dd>%s</dd></div>'
+            '<div><dt>publicaciones en tu muro, en este navegador</dt><dd id="agCuentaMuro">%s</dd></div></dl></div></div>'
+            % (AGORA_FOTO, arte, '{:,}'.format(bov[0][1]), '&ndash;'))
+
+
+AGORA_CAB = {'cab_extra': 'ag-cab', 'body_clase': 'ag-marmol'}
 
 
 def agora():
@@ -4607,7 +4649,7 @@ def agora():
                     'Firmas con seudónimo: sin correo, sin teléfono y sin rastreo.'),
         'estilos': ['servicios.css', 'agora.css'],
         'scripts': ['agora.js'],
-        'antes': AGORA_AVISO,
+        'antes': AGORA_AVISO, 'cab_bloque': agora_banner(), **AGORA_CAB,
         'secciones': [
             {'id': 'muro', 'titulo': 'El muro', 'texto': '', 'sin_cab': True, 'tarjetas': [], 'bloque': agora_red()},
         ],
@@ -6421,6 +6463,7 @@ def esc_attr(s):
 # Ronda 26D (va aquí porque agora_red() usa esc_attr): Comunidad lleva el mismo bloque que agora.html.
 [x for x in APARTADOS if x['archivo'] == 'participa.html'][0].update({
     'estilos': ['servicios.css', 'agora.css'], 'scripts': ['agora.js'], 'antes': AGORA_AVISO,
+    'cab_bloque': agora_banner(), **AGORA_CAB,
     'secciones': [{'id': 'agora-red', 'titulo': 'Ágora cívica', 'texto': '', 'sin_cab': True, 'tarjetas': [], 'bloque': agora_red()}],
 })
 
