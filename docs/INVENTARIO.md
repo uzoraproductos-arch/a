@@ -22,29 +22,29 @@ La Enciclopedia queda fuera porque está congelada.
 | `aprende-fraude-en-numeros.html` | El fraude en números · Auditavisión | apartados.py | 50 | 0 | 15 | 4 | 9 |
 | `aprende-recursos-naturales.html` | Los recursos naturales · Auditavisión | apartados.py | 66 | 0 | 128 | 67 | 2 |
 | `aprende.html` | Aprende · Auditavisión | apartados.py | 46 | 0 | 1 | 1 | 1 |
-| `auditoria-agronitrogenados.html` | Plantas de fertilizantes Agronitrogenados · Auditoría en imágenes · Auditavisión | auditorias.py | 89 | 0 | 5 | 3 | 3 |
-| `auditoria-aifa.html` | Aeropuerto Internacional Felipe Ángeles (AIFA) · Auditoría en imágenes · Auditavisión | auditorias.py | 89 | 0 | 3 | 5 | 2 |
-| `auditoria-bunker-garcia-luna.html` | El Búnker de Seguridad de García Luna (SSPC) · Auditoría en imágenes · Auditavisión | auditorias.py | 89 | 0 | 5 | 3 | 3 |
-| `auditoria-deuda-congreso-2027.html` | Diputados aprobó la deuda de 2027: Ley de Ingresos y nota soberana · Auditoría en imágenes · Auditavisión | auditorias.py | 89 | 0 | 7 | 2 | 2 |
-| `auditoria-deuda-soberana.html` | Los intereses de la deuda pública · Auditoría en imágenes · Auditavisión | auditorias.py | 89 | 0 | 3 | 4 | 2 |
-| `auditoria-dos-bocas.html` | Refinería Olmeca (Dos Bocas) · Auditoría en imágenes · Auditavisión | auditorias.py | 89 | 0 | 3 | 5 | 2 |
-| `auditoria-enciclomedia.html` | Programa Enciclomedia · Auditoría en imágenes · Auditavisión | auditorias.py | 89 | 0 | 6 | 3 | 2 |
-| `auditoria-estela-luz.html` | Estela de Luz (Bicentenario) · Auditoría en imágenes · Auditavisión | auditorias.py | 89 | 0 | 5 | 3 | 3 |
-| `auditoria-farac-carretero.html` | FARAC (Rescate Carretero de 1997) · Auditoría en imágenes · Auditavisión | auditorias.py | 89 | 0 | 5 | 4 | 2 |
-| `auditoria-fertinal.html` | Compra de Grupo Fertinal · Auditoría en imágenes · Auditavisión | auditorias.py | 89 | 0 | 7 | 2 | 2 |
-| `auditoria-fobaproa.html` | FOBAPROA / IPAB (Rescate Bancario de 1998) · Auditoría en imágenes · Auditavisión | auditorias.py | 89 | 0 | 5 | 4 | 2 |
-| `auditoria-guaymas-gas.html` | Guaymas y la Gaceta Parlamentaria: el proyecto de gas y su revisión ambiental · Auditoría en imágenes · Auditavisión | auditorias.py | 89 | 0 | 5 | 3 | 3 |
-| `auditoria-huachicol-fiscal.html` | Huachicol fiscal: el impuesto que no entra · Auditoría en imágenes · Auditavisión | auditorias.py | 89 | 0 | 3 | 3 | 3 |
-| `auditoria-ine-contratos.html` | El INE: su presupuesto, lo auditado y los contratos en revisión · Auditoría en imágenes · Auditavisión | auditorias.py | 89 | 0 | 5 | 2 | 3 |
-| `auditoria-inversion-megaobras.html` | Inversión en megaobras y rescates: 11 obras, 2 rescates y 6 sexenios · Auditoría en imágenes · Auditavisión | auditorias.py | 89 | 0 | 2 | 6 | 3 |
-| `auditoria-lego-cienega.html` | Ciénega de Flores: el dinero público alrededor de LEGO · Auditoría en imágenes · Auditavisión | auditorias.py | 89 | 0 | 3 | 4 | 2 |
-| `auditoria-medicamentos-imss.html` | Compras de medicamentos y contratos del sector salud · Auditoría en imágenes · Auditavisión | auditorias.py | 89 | 0 | 5 | 3 | 3 |
-| `auditoria-megafarmacia.html` | Megafarmacia del Bienestar (Huehuetoca) · Auditoría en imágenes · Auditavisión | auditorias.py | 89 | 0 | 5 | 3 | 2 |
-| `auditoria-ramo-33.html` | Ramo 33: el dinero para estados y municipios · Auditoría en imágenes · Auditavisión | auditorias.py | 89 | 0 | 5 | 2 | 2 |
-| `auditoria-refineria-tula.html` | Refinería Bicentenario en Tula (Barda Perimetral) · Auditoría en imágenes · Auditavisión | auditorias.py | 89 | 0 | 5 | 4 | 2 |
-| `auditoria-seguro-popular.html` | Seguro Popular: 53.5 millones de afiliados y lo que pasó después · Auditoría en imágenes · Auditavisión | auditorias.py | 89 | 0 | 7 | 3 | 3 |
-| `auditoria-tren-maya.html` | Tren Maya · Auditoría en imágenes · Auditavisión | auditorias.py | 89 | 0 | 3 | 4 | 2 |
-| `auditoria-tren-toluca.html` | Tren Interurbano México-Toluca «El Insurgente» · Auditoría en imágenes · Auditavisión | auditorias.py | 89 | 0 | 3 | 5 | 2 |
+| `auditoria-agronitrogenados.html` | Plantas de fertilizantes Agronitrogenados · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 5 | 3 | 3 |
+| `auditoria-aifa.html` | Aeropuerto Internacional Felipe Ángeles (AIFA) · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 3 | 5 | 2 |
+| `auditoria-bunker-garcia-luna.html` | El Búnker de Seguridad de García Luna (SSPC) · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 5 | 3 | 3 |
+| `auditoria-deuda-congreso-2027.html` | Diputados aprobó la deuda de 2027: Ley de Ingresos y nota soberana · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 7 | 2 | 2 |
+| `auditoria-deuda-soberana.html` | Los intereses de la deuda pública · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 3 | 4 | 2 |
+| `auditoria-dos-bocas.html` | Refinería Olmeca (Dos Bocas) · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 3 | 5 | 2 |
+| `auditoria-enciclomedia.html` | Programa Enciclomedia · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 6 | 3 | 2 |
+| `auditoria-estela-luz.html` | Estela de Luz (Bicentenario) · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 5 | 3 | 3 |
+| `auditoria-farac-carretero.html` | FARAC (Rescate Carretero de 1997) · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 5 | 4 | 2 |
+| `auditoria-fertinal.html` | Compra de Grupo Fertinal · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 7 | 2 | 2 |
+| `auditoria-fobaproa.html` | FOBAPROA / IPAB (Rescate Bancario de 1998) · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 5 | 4 | 2 |
+| `auditoria-guaymas-gas.html` | Guaymas y la Gaceta Parlamentaria: el proyecto de gas y su revisión ambiental · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 5 | 3 | 3 |
+| `auditoria-huachicol-fiscal.html` | Huachicol fiscal: el impuesto que no entra · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 3 | 3 | 3 |
+| `auditoria-ine-contratos.html` | El INE: su presupuesto, lo auditado y los contratos en revisión · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 5 | 2 | 3 |
+| `auditoria-inversion-megaobras.html` | Inversión en megaobras y rescates: 11 obras, 2 rescates y 6 sexenios · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 2 | 6 | 3 |
+| `auditoria-lego-cienega.html` | Ciénega de Flores: el dinero público alrededor de LEGO · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 3 | 4 | 2 |
+| `auditoria-medicamentos-imss.html` | Compras de medicamentos y contratos del sector salud · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 5 | 3 | 3 |
+| `auditoria-megafarmacia.html` | Megafarmacia del Bienestar (Huehuetoca) · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 5 | 3 | 2 |
+| `auditoria-ramo-33.html` | Ramo 33: el dinero para estados y municipios · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 5 | 2 | 2 |
+| `auditoria-refineria-tula.html` | Refinería Bicentenario en Tula (Barda Perimetral) · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 5 | 4 | 2 |
+| `auditoria-seguro-popular.html` | Seguro Popular: 53.5 millones de afiliados y lo que pasó después · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 7 | 3 | 3 |
+| `auditoria-tren-maya.html` | Tren Maya · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 3 | 4 | 2 |
+| `auditoria-tren-toluca.html` | Tren Interurbano México-Toluca «El Insurgente» · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 3 | 5 | 2 |
 | `aviso-de-privacidad.html` | Aviso de privacidad · Auditavisión | apartados.py | 39 | 0 | 2 | 1 | 1 |
 | `base-al-dia.html` | La base al día · Auditavisión | apartados.py | 40 | 0 | 1 | 1 | 1 |
 | `biblioteca-base.html` | La base en números · Biblioteca del Erario Público · Auditavisión | apartados.py | 61 | 0 | 2 | 2 | 1 |
@@ -147,35 +147,35 @@ La Enciclopedia queda fuera porque está congelada.
 | `datos-salud-sistema.html` | Seguro Popular, INSABI, IMSS-Bienestar e ISSSTE · Auditavisión | apartados.py | 50 | 0 | 27 | 12 | 3 |
 | `derecho-de-replica.html` | Derecho de réplica · Auditavisión | apartados.py | 43 | 0 | 2 | 1 | 1 |
 | `descarga-los-datos.html` | Datos · Auditavisión | apartados.py | 50 | 0 | 1 | 1 | 1 |
-| `diccionario.html` | Biblioteca del Erario Público · Auditavisión | apartados.py | 72 | 0 | 1 | 1 | 1 |
+| `diccionario.html` | Biblioteca del Erario Público · Auditavisión | apartados.py | 73 | 0 | 1 | 1 | 1 |
 | `donaciones.html` | Donaciones · Auditavisión | apartados.py | 43 | 0 | 1 | 1 | 1 |
 | `enciclopedia-auditavision.html` | Enciclopedia · Auditavisión | apartados.py | 44 | 0 | 1 | 1 | 1 |
 | `enciclopedia.html` | La Enciclopedia antigua · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
 | `estado-de-cuenta.html` | Contexto dimensional · Auditavisión | apartados.py | 53 | 0 | 1 | 1 | 1 |
-| `expediente-agronitrogenados.html` | Expediente: Plantas de fertilizantes Agronitrogenados · Auditavisión | apartados.py | 59 | 0 | 4 | 2 | 3 |
-| `expediente-aifa.html` | Expediente: Aeropuerto Internacional Felipe Ángeles (AIFA) · Auditavisión | apartados.py | 66 | 0 | 2 | 4 | 4 |
-| `expediente-bunker-garcia-luna.html` | Expediente: El Búnker de Seguridad de García Luna (SSPC) · Auditavisión | apartados.py | 58 | 0 | 4 | 2 | 4 |
-| `expediente-deuda-congreso-2027.html` | Expediente: Diputados aprobó la deuda de 2027: Ley de Ingresos y nota soberana · Auditavisión | apartados.py | 68 | 0 | 6 | 1 | 1 |
-| `expediente-deuda-soberana.html` | Expediente: Los intereses de la deuda pública · Auditavisión | apartados.py | 57 | 0 | 2 | 3 | 2 |
-| `expediente-dos-bocas.html` | Expediente: Refinería Olmeca (Dos Bocas) · Auditavisión | apartados.py | 67 | 0 | 2 | 4 | 4 |
-| `expediente-enciclomedia.html` | Expediente: Programa Enciclomedia · Auditavisión | apartados.py | 55 | 0 | 5 | 2 | 1 |
-| `expediente-estela-luz.html` | Expediente: Estela de Luz (Bicentenario) · Auditavisión | apartados.py | 57 | 0 | 4 | 2 | 3 |
-| `expediente-farac-carretero.html` | Expediente: FARAC (Rescate Carretero de 1997) · Auditavisión | apartados.py | 55 | 0 | 4 | 3 | 1 |
-| `expediente-fertinal.html` | Expediente: Compra de Grupo Fertinal · Auditavisión | apartados.py | 55 | 0 | 6 | 1 | 1 |
-| `expediente-fobaproa.html` | Expediente: FOBAPROA / IPAB (Rescate Bancario de 1998) · Auditavisión | apartados.py | 57 | 0 | 4 | 3 | 1 |
-| `expediente-guaymas-gas.html` | Expediente: Guaymas y la Gaceta Parlamentaria: el proyecto de gas y su revisión ambiental · Auditavisión | apartados.py | 67 | 0 | 4 | 2 | 3 |
-| `expediente-huachicol-fiscal.html` | Expediente: Huachicol fiscal: el impuesto que no entra · Auditavisión | apartados.py | 71 | 0 | 2 | 2 | 5 |
-| `expediente-ine-contratos.html` | Expediente: El INE: su presupuesto, lo auditado y los contratos en revisión · Auditavisión | apartados.py | 80 | 0 | 4 | 1 | 4 |
-| `expediente-inversion-megaobras.html` | Expediente: Inversión en megaobras y rescates: 11 obras, 2 rescates y 6 sexenios · Auditavisión | apartados.py | 70 | 0 | 1 | 5 | 16 |
-| `expediente-lego-cienega.html` | Expediente: Ciénega de Flores: el dinero público alrededor de LEGO · Auditavisión | apartados.py | 56 | 0 | 2 | 3 | 1 |
-| `expediente-medicamentos-imss.html` | Expediente: Compras de medicamentos y contratos del sector salud · Auditavisión | apartados.py | 63 | 0 | 4 | 2 | 3 |
-| `expediente-megafarmacia.html` | Expediente: Megafarmacia del Bienestar (Huehuetoca) · Auditavisión | apartados.py | 58 | 0 | 4 | 2 | 2 |
-| `expediente-ramo-33.html` | Expediente: Ramo 33: el dinero para estados y municipios · Auditavisión | apartados.py | 71 | 0 | 4 | 1 | 1 |
-| `expediente-refineria-tula.html` | Expediente: Refinería Bicentenario en Tula (Barda Perimetral) · Auditavisión | apartados.py | 55 | 0 | 4 | 3 | 1 |
-| `expediente-seguro-popular.html` | Expediente: Seguro Popular: 53.5 millones de afiliados y lo que pasó después · Auditavisión | apartados.py | 64 | 0 | 6 | 2 | 3 |
-| `expediente-tren-maya.html` | Expediente: Tren Maya · Auditavisión | apartados.py | 64 | 0 | 2 | 3 | 2 |
-| `expediente-tren-toluca.html` | Expediente: Tren Interurbano México-Toluca «El Insurgente» · Auditavisión | apartados.py | 58 | 0 | 2 | 4 | 2 |
-| `expedientes-investigacion.html` | Expedientes de control interno · Auditavisión | apartados.py | 75 | 0 | 1 | 1 | 1 |
+| `expediente-agronitrogenados.html` | Expediente: Plantas de fertilizantes Agronitrogenados · Auditavisión | apartados.py | 60 | 0 | 4 | 2 | 3 |
+| `expediente-aifa.html` | Expediente: Aeropuerto Internacional Felipe Ángeles (AIFA) · Auditavisión | apartados.py | 67 | 0 | 2 | 4 | 4 |
+| `expediente-bunker-garcia-luna.html` | Expediente: El Búnker de Seguridad de García Luna (SSPC) · Auditavisión | apartados.py | 59 | 0 | 4 | 2 | 4 |
+| `expediente-deuda-congreso-2027.html` | Expediente: Diputados aprobó la deuda de 2027: Ley de Ingresos y nota soberana · Auditavisión | apartados.py | 69 | 0 | 6 | 1 | 1 |
+| `expediente-deuda-soberana.html` | Expediente: Los intereses de la deuda pública · Auditavisión | apartados.py | 58 | 0 | 2 | 3 | 2 |
+| `expediente-dos-bocas.html` | Expediente: Refinería Olmeca (Dos Bocas) · Auditavisión | apartados.py | 68 | 0 | 2 | 4 | 4 |
+| `expediente-enciclomedia.html` | Expediente: Programa Enciclomedia · Auditavisión | apartados.py | 56 | 0 | 5 | 2 | 1 |
+| `expediente-estela-luz.html` | Expediente: Estela de Luz (Bicentenario) · Auditavisión | apartados.py | 58 | 0 | 4 | 2 | 3 |
+| `expediente-farac-carretero.html` | Expediente: FARAC (Rescate Carretero de 1997) · Auditavisión | apartados.py | 56 | 0 | 4 | 3 | 1 |
+| `expediente-fertinal.html` | Expediente: Compra de Grupo Fertinal · Auditavisión | apartados.py | 56 | 0 | 6 | 1 | 1 |
+| `expediente-fobaproa.html` | Expediente: FOBAPROA / IPAB (Rescate Bancario de 1998) · Auditavisión | apartados.py | 58 | 0 | 4 | 3 | 1 |
+| `expediente-guaymas-gas.html` | Expediente: Guaymas y la Gaceta Parlamentaria: el proyecto de gas y su revisión ambiental · Auditavisión | apartados.py | 68 | 0 | 4 | 2 | 3 |
+| `expediente-huachicol-fiscal.html` | Expediente: Huachicol fiscal: el impuesto que no entra · Auditavisión | apartados.py | 72 | 0 | 2 | 2 | 5 |
+| `expediente-ine-contratos.html` | Expediente: El INE: su presupuesto, lo auditado y los contratos en revisión · Auditavisión | apartados.py | 81 | 0 | 4 | 1 | 4 |
+| `expediente-inversion-megaobras.html` | Expediente: Inversión en megaobras y rescates: 11 obras, 2 rescates y 6 sexenios · Auditavisión | apartados.py | 71 | 0 | 1 | 5 | 16 |
+| `expediente-lego-cienega.html` | Expediente: Ciénega de Flores: el dinero público alrededor de LEGO · Auditavisión | apartados.py | 57 | 0 | 2 | 3 | 1 |
+| `expediente-medicamentos-imss.html` | Expediente: Compras de medicamentos y contratos del sector salud · Auditavisión | apartados.py | 64 | 0 | 4 | 2 | 3 |
+| `expediente-megafarmacia.html` | Expediente: Megafarmacia del Bienestar (Huehuetoca) · Auditavisión | apartados.py | 59 | 0 | 4 | 2 | 2 |
+| `expediente-ramo-33.html` | Expediente: Ramo 33: el dinero para estados y municipios · Auditavisión | apartados.py | 72 | 0 | 4 | 1 | 1 |
+| `expediente-refineria-tula.html` | Expediente: Refinería Bicentenario en Tula (Barda Perimetral) · Auditavisión | apartados.py | 56 | 0 | 4 | 3 | 1 |
+| `expediente-seguro-popular.html` | Expediente: Seguro Popular: 53.5 millones de afiliados y lo que pasó después · Auditavisión | apartados.py | 65 | 0 | 6 | 2 | 3 |
+| `expediente-tren-maya.html` | Expediente: Tren Maya · Auditavisión | apartados.py | 65 | 0 | 2 | 3 | 2 |
+| `expediente-tren-toluca.html` | Expediente: Tren Interurbano México-Toluca «El Insurgente» · Auditavisión | apartados.py | 59 | 0 | 2 | 4 | 2 |
+| `expedientes-investigacion.html` | Centro de Investigaciones · Auditavisión | apartados.py | 202 | 0 | 1 | 1 | 1 |
 | `expedientes.html` | Los casos por aclarar · Auditavisión | apartados.py | 45 | 0 | 1 | 1 | 1 |
 | `fiscal-reforma-2027.html` | Reforma fiscal 2026 → 2027 y calendario fiscal · Auditavisión | apartados.py | 44 | 0 | 93 | 26 | 22 |
 | `fiscal-simulador-2027.html` | Simulador y Blindaje Fiscal 2027 · Auditavisión | apartados.py | 49 | 0 | 40 | 16 | 24 |
@@ -496,29 +496,29 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-dim-salud.html` | Salud pública · todo lo de esta dimensión · Auditavisión | apartados.py | 42 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-social.html` | Social · todo lo de esta dimensión · Auditavisión | apartados.py | 40 | 0 | 1 | 1 | 1 |
 | `planisferio-dinero.html` | Cuánto dinero es · Auditavisión | apartados.py | 97 | 0 | 16 | 29 | 2 |
-| `planisferio-ficha-auditoria-agronitrogenados.html` | Plantas de fertilizantes Agronitrogenados · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 5 | 3 | 3 |
-| `planisferio-ficha-auditoria-aifa.html` | Aeropuerto Internacional Felipe Ángeles (AIFA) · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 3 | 5 | 2 |
-| `planisferio-ficha-auditoria-bunker-garcia-luna.html` | El Búnker de Seguridad de García Luna (SSPC) · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 5 | 3 | 3 |
-| `planisferio-ficha-auditoria-deuda-congreso-2027.html` | Diputados aprobó la deuda de 2027: Ley de Ingresos y nota soberana · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 7 | 2 | 2 |
-| `planisferio-ficha-auditoria-deuda-soberana.html` | Los intereses de la deuda pública · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 3 | 4 | 2 |
-| `planisferio-ficha-auditoria-dos-bocas.html` | Refinería Olmeca (Dos Bocas) · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 3 | 5 | 2 |
-| `planisferio-ficha-auditoria-enciclomedia.html` | Programa Enciclomedia · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 6 | 3 | 2 |
-| `planisferio-ficha-auditoria-estela-luz.html` | Estela de Luz (Bicentenario) · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 5 | 3 | 3 |
-| `planisferio-ficha-auditoria-farac-carretero.html` | FARAC (Rescate Carretero de 1997) · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 5 | 4 | 2 |
-| `planisferio-ficha-auditoria-fertinal.html` | Compra de Grupo Fertinal · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 7 | 2 | 2 |
-| `planisferio-ficha-auditoria-fobaproa.html` | FOBAPROA / IPAB (Rescate Bancario de 1998) · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 5 | 4 | 2 |
-| `planisferio-ficha-auditoria-guaymas-gas.html` | Guaymas y la Gaceta Parlamentaria: el proyecto de gas y su revisión ambiental · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 5 | 3 | 3 |
-| `planisferio-ficha-auditoria-huachicol-fiscal.html` | Huachicol fiscal: el impuesto que no entra · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 3 | 3 | 3 |
-| `planisferio-ficha-auditoria-ine-contratos.html` | El INE: su presupuesto, lo auditado y los contratos en revisión · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 5 | 2 | 3 |
-| `planisferio-ficha-auditoria-inversion-megaobras.html` | Inversión en megaobras y rescates: 11 obras, 2 rescates y 6 sexenios · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 2 | 6 | 3 |
-| `planisferio-ficha-auditoria-lego-cienega.html` | Ciénega de Flores: el dinero público alrededor de LEGO · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 3 | 4 | 2 |
-| `planisferio-ficha-auditoria-medicamentos-imss.html` | Compras de medicamentos y contratos del sector salud · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 5 | 3 | 3 |
-| `planisferio-ficha-auditoria-megafarmacia.html` | Megafarmacia del Bienestar (Huehuetoca) · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 5 | 3 | 2 |
-| `planisferio-ficha-auditoria-ramo-33.html` | Ramo 33: el dinero para estados y municipios · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 5 | 2 | 2 |
-| `planisferio-ficha-auditoria-refineria-tula.html` | Refinería Bicentenario en Tula (Barda Perimetral) · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 5 | 4 | 2 |
-| `planisferio-ficha-auditoria-seguro-popular.html` | Seguro Popular: 53.5 millones de afiliados y lo que pasó después · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 7 | 3 | 3 |
-| `planisferio-ficha-auditoria-tren-maya.html` | Tren Maya · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 3 | 4 | 2 |
-| `planisferio-ficha-auditoria-tren-toluca.html` | Tren Interurbano México-Toluca «El Insurgente» · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 3 | 5 | 2 |
+| `planisferio-ficha-auditoria-agronitrogenados.html` | Plantas de fertilizantes Agronitrogenados · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 5 | 3 | 3 |
+| `planisferio-ficha-auditoria-aifa.html` | Aeropuerto Internacional Felipe Ángeles (AIFA) · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 3 | 5 | 2 |
+| `planisferio-ficha-auditoria-bunker-garcia-luna.html` | El Búnker de Seguridad de García Luna (SSPC) · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 5 | 3 | 3 |
+| `planisferio-ficha-auditoria-deuda-congreso-2027.html` | Diputados aprobó la deuda de 2027: Ley de Ingresos y nota soberana · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 7 | 2 | 2 |
+| `planisferio-ficha-auditoria-deuda-soberana.html` | Los intereses de la deuda pública · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 3 | 4 | 2 |
+| `planisferio-ficha-auditoria-dos-bocas.html` | Refinería Olmeca (Dos Bocas) · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 3 | 5 | 2 |
+| `planisferio-ficha-auditoria-enciclomedia.html` | Programa Enciclomedia · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 6 | 3 | 2 |
+| `planisferio-ficha-auditoria-estela-luz.html` | Estela de Luz (Bicentenario) · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 5 | 3 | 3 |
+| `planisferio-ficha-auditoria-farac-carretero.html` | FARAC (Rescate Carretero de 1997) · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 5 | 4 | 2 |
+| `planisferio-ficha-auditoria-fertinal.html` | Compra de Grupo Fertinal · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 7 | 2 | 2 |
+| `planisferio-ficha-auditoria-fobaproa.html` | FOBAPROA / IPAB (Rescate Bancario de 1998) · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 5 | 4 | 2 |
+| `planisferio-ficha-auditoria-guaymas-gas.html` | Guaymas y la Gaceta Parlamentaria: el proyecto de gas y su revisión ambiental · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 5 | 3 | 3 |
+| `planisferio-ficha-auditoria-huachicol-fiscal.html` | Huachicol fiscal: el impuesto que no entra · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 3 | 3 | 3 |
+| `planisferio-ficha-auditoria-ine-contratos.html` | El INE: su presupuesto, lo auditado y los contratos en revisión · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 5 | 2 | 3 |
+| `planisferio-ficha-auditoria-inversion-megaobras.html` | Inversión en megaobras y rescates: 11 obras, 2 rescates y 6 sexenios · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 2 | 6 | 3 |
+| `planisferio-ficha-auditoria-lego-cienega.html` | Ciénega de Flores: el dinero público alrededor de LEGO · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 3 | 4 | 2 |
+| `planisferio-ficha-auditoria-medicamentos-imss.html` | Compras de medicamentos y contratos del sector salud · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 5 | 3 | 3 |
+| `planisferio-ficha-auditoria-megafarmacia.html` | Megafarmacia del Bienestar (Huehuetoca) · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 5 | 3 | 2 |
+| `planisferio-ficha-auditoria-ramo-33.html` | Ramo 33: el dinero para estados y municipios · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 5 | 2 | 2 |
+| `planisferio-ficha-auditoria-refineria-tula.html` | Refinería Bicentenario en Tula (Barda Perimetral) · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 5 | 4 | 2 |
+| `planisferio-ficha-auditoria-seguro-popular.html` | Seguro Popular: 53.5 millones de afiliados y lo que pasó después · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 7 | 3 | 3 |
+| `planisferio-ficha-auditoria-tren-maya.html` | Tren Maya · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 3 | 4 | 2 |
+| `planisferio-ficha-auditoria-tren-toluca.html` | Tren Interurbano México-Toluca «El Insurgente» · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 3 | 5 | 2 |
 | `planisferio-ficha-aviso-de-privacidad.html` | Aviso de privacidad · Auditavisión | apartados.py | 41 | 0 | 2 | 1 | 1 |
 | `planisferio-ficha-comunidad-erratas.html` | Fe de erratas · Auditavisión | apartados.py | 54 | 0 | 1 | 1 | 1 |
 | `planisferio-ficha-comunidad-tema.html` | Un tema que deberíamos investigar · Auditavisión | apartados.py | 50 | 0 | 1 | 1 | 1 |
