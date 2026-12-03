@@ -125,6 +125,51 @@ TEMAS = [
 ]
 
 
+# Ronda 61 (03-12-2026): el mapa único del Centro de Investigaciones. Cada investigación pertenece a UN canal temático;
+# de aquí leen el canal la Auditoría en imágenes, su expediente y el Centro (expedientes_inv.py). El título, la imagen y
+# la pregunta siguen saliendo de AUDITORIAS y el expediente, de expedientes_inv: aquí no se repite ninguno.
+# (id del canal, nombre, ícono de trazo de auditor_bento, investigaciones). Una investigación nueva necesita aquí su canal.
+CANALES = [
+    ('megaobras', 'Megaobras y seguimiento', 'edificio',
+     ['inversion-megaobras', 'tren-maya', 'dos-bocas', 'aifa', 'tren-toluca', 'megafarmacia', 'agronitrogenados', 'fertinal',
+      'estela-luz', 'refineria-tula', 'enciclomedia']),
+    ('seguridad', 'Seguridad, Defensa y Justicia', 'escudo', ['bunker-garcia-luna']),
+    ('ambiente', 'Ecocidios, Agua y Ambiente', 'hoja', ['guaymas-gas']),
+    ('contratos', 'Contratos, 69-B y Compras públicas', 'factura', ['ine-contratos', 'medicamentos-imss']),
+    ('deuda', 'Deuda, Presupuesto y Salud', 'panel',
+     ['deuda-soberana', 'deuda-congreso-2027', 'ramo-33', 'lego-cienega', 'fobaproa', 'farac-carretero', 'seguro-popular']),
+    ('antilavado', 'Antilavado (LFPIORPI), Fiscal y Fraude', 'lupa', ['huachicol-fiscal']),
+]
+CENTRO = 'expedientes-investigacion.html'
+
+
+def _valida_canales():
+    ids = [a[0] for a in AUDITORIAS]
+    en = [i for c in CANALES for i in c[3]]
+    if sorted(en) != sorted(ids):
+        raise SystemExit('auditorias.py: cada investigación va en un canal de CANALES, y solo en uno. Revisa: %s' % ', '.join(
+            sorted(set(ids) ^ set(en)) or sorted(i for i in set(en) if en.count(i) > 1)))
+
+
+def canal_de(id_):
+    """(id, nombre, ícono) del canal temático de una investigación."""
+    return next(c[:3] for c in CANALES if id_ in c[3])
+
+
+def centro_liga(canal='', pestana='auditorias'):
+    """La liga al Centro de Investigaciones, con el canal ya filtrado si se pide."""
+    return '%s%s#%s' % (CENTRO, ('?canal=' + canal) if canal else '', pestana)
+
+
+def vinculo(id_):
+    """El renglón del mapa único: la investigación, su expediente y su canal, cada dato leído de su módulo."""
+    import expedientes_inv
+    a = next(x for x in AUDITORIAS if x[0] == id_)
+    b = expedientes_inv.para_bot(id_)
+    return {'id': id_, 'tit': html.unescape(re.sub('<[^>]+>', '', a[5])).strip(), 'au': archivo(id_), 'img': a[1],
+            'canal': canal_de(id_), 'ex': b['ex'], 'exn': b['exn'], 'ab': b['ab'], 'nd': b['nd'], 'nb': b['nb'], 'np': b['np']}
+
+
 # Recorrido de cada investigacion (propuesta de Astra, entrega 1, 10-10-2026):
 # entender el caso aqui, explorar sus numeros en «Numeros» y revisar la
 # evidencia en el Inspector. id: (tarjeta de Numeros, que la abre, modulo del
@@ -475,36 +520,53 @@ def pagina(a, sello):
 </html>
 '''.format(csp=seguridad.meta(), titulo_doc=re.sub('<[^>]+>', '', titulo), pregunta_attr=esc_attr(pregunta), favicon=FAVICON,
            sello=sello, cabecera=cabecera(archivo(id_), sello, archivo(id_)), img=img, alt=esc_attr(alt), nota_img=nota_img,
-           titulo=titulo, badge=badge, pregunta=pregunta, id=id_, otras=otras(id_), temas=temas(id_), extra=extra, ruta=ruta(id_), lectura=lectura(id_), guarda=guarda(id_, titulo), servicio=expediente_puerta(id_) + '\n' + servicio(titulo),
+           titulo=titulo, badge=badge, pregunta=pregunta, id=id_, otras=otras(id_), temas=temas(id_), extra=extra, ruta=ruta(id_), lectura=lectura(id_), guarda=unido(id_, titulo), servicio=expediente_puerta(id_, titulo) + '\n' + servicio(titulo),
            sociales=sociales(archivo(id_), re.sub('<[^>]+>', '', titulo) + ' · Auditavisión', pregunta, img))
 
 
 
-def guarda(id_, titulo):
+def guarda(id_, titulo, clase='au-guarda'):
     """Ronda 26E: «Guardar en mi portafolio» de cada investigación. Lo mueve volver-auditor.js: guarda en av-portafolio
     (solo en el navegador) el título, la fecha y la dirección de la investigación; nunca una cifra. Ícono SVG de trazo."""
     from auditor_bento import ico
     t = html.unescape(re.sub('<[^>]+>', '', titulo)).strip()
-    return ('        <button type="button" class="au-guarda" data-av-guarda data-q="%s" data-u="%s" aria-pressed="false">'
-            '%s<span>Guardar en mi portafolio</span></button>') % (esc_attr(t), esc_attr(archivo(id_)), ico('marcador', 18))
+    return ('<button type="button" class="%s" data-av-guarda data-q="%s" data-u="%s" aria-pressed="false">'
+            '%s<span>Guardar en mi portafolio</span></button>') % (clase, esc_attr(t), esc_attr(archivo(id_)), ico('marcador', 18))
 
 
-def expediente_puerta(id_):
+def unido(id_, titulo):
+    """Ronda 61: el bloque unificado de la cabecera de cada investigación: la liga a su expediente y «Guardar en mi
+    portafolio». Es lo único que cambia en estas páginas; no trae cifras."""
+    from auditor_bento import ico
+    v = vinculo(id_)
+    return ('        <div class="au-unido">'
+            '<a class="au-unido-ex" href="%s">%s<span>Expediente %s · %s</span></a>'
+            '%s</div>') % (v['ex'], ico('carpeta', 18), 'abierto' if v['ab'] else 'documentado', v['exn'], guarda(id_, titulo))
+
+
+def expediente_puerta(id_, titulo=''):
     """La puerta de cada investigación a su expediente de control interno
-    (pedido del autor, 17-11-2026: «que quede vinculado»). No repite cifras."""
-    import expedientes_inv
-    b = expedientes_inv.para_bot(id_)
-    det = ['%d documento%s' % (b['nd'], '' if b['nd'] == 1 else 's')]
-    if b['nb']:
-        det.append('%d en su bitácora' % b['nb'])
-    if b['np']:
-        det.append('%d pendiente%s' % (b['np'], '' if b['np'] == 1 else 's'))
+    (pedido del autor, 17-11-2026: «que quede vinculado»). No repite cifras.
+    Ronda 61: es el mismo bloque unificado del encabezado, al pie: el expediente, «Guardar en mi portafolio» y su
+    canal en el Centro de Investigaciones."""
+    from auditor_bento import ico
+    v = vinculo(id_)
+    det = ['%d documento%s' % (v['nd'], '' if v['nd'] == 1 else 's')]
+    if v['nb']:
+        det.append('%d en su bitácora' % v['nb'])
+    if v['np']:
+        det.append('%d pendiente%s' % (v['np'], '' if v['np'] == 1 else 's'))
     return ('      <aside class="au-servicio au-expediente" aria-label="Expediente de control interno">\n'
             '        <p><b>🗂️ Su expediente de control interno: %s.</b> Junta este caso con su bitácora del Noticiero, lo que sigue, '
             'lo que falta y sus dictámenes (%s). Se pone al día cada día y %s.</p>\n'
-            '        <a class="camino-ir" href="%s">Abrir el expediente ➔</a>\n'
-            '      </aside>') % (b['exn'], ', '.join(det),
-                                 'sigue abierto' if b['ab'] else 'está documentado', expedientes_inv.archivo(id_))
+            '        <div class="au-unido au-unido-pie">'
+            '<a class="camino-ir" href="%s">Abrir el expediente ➔</a>'
+            '%s'
+            '<a class="au-unido-canal" href="%s">%s<span>Centro de Investigaciones · %s</span></a></div>\n'
+            '      </aside>') % (v['exn'], ', '.join(det),
+                                 'sigue abierto' if v['ab'] else 'está documentado', v['ex'],
+                                 guarda(id_, titulo or v['tit'], 'au-guarda au-guarda-claro'),
+                                 centro_liga(v['canal'][0]), ico(v['canal'][2], 18), v['canal'][1])
 
 
 def servicio(titulo):
@@ -663,6 +725,7 @@ def portada():
 
 
 def generar(sello):
+    _valida_canales()
     for a in AUDITORIAS:
         texto = pagina(a, sello).replace('\r\n', '\n').replace('\n', '\r\n')
         texto = __import__('traslado').sin_privadas(texto)

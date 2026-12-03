@@ -279,8 +279,9 @@ BIBLIOTECA = [
      'Cómo funciona el gasto público, la deuda, el dinero de estados y municipios, qué revisa la Auditoría Superior y cuánto cuesta el Poder Judicial. Cada respuesta con sus fuentes.'),
     # Quinta tarjeta (pedido del autor, 16-11-2026): las grandes investigaciones
     # con seguimiento. Las arma herramientas/expedientes_inv.py con la base.
-    ('expedientes-investigacion.html', '🗂️', 'Expedientes de control interno', 'Las grandes investigaciones, con seguimiento',
-     'Cada gran investigación en un solo lugar: el caso en cinco preguntas, su bitácora, lo que sigue y lo que falta. Se arman solos con la base de datos, se ponen al día cada día y también se pueden pedir.'),
+    # Ronda 61 (03-12-2026): es el Centro de Investigaciones Unificado (Auditorías en imágenes, expedientes y portafolio).
+    ('expedientes-investigacion.html', '🗂️', 'Centro de Investigaciones', 'Auditorías en imágenes, expedientes y tu portafolio',
+     'Cada gran investigación en un solo lugar: su Auditoría en imágenes y su expediente de control interno, con su bitácora, lo que sigue y lo que falta. Los expedientes se arman solos con la base de datos, se ponen al día cada día y también se pueden pedir.'),
 ]
 DIC_ENLACE = ('<p class="bib-sello">📚 Forma parte de la <a href="diccionario.html">%s</a>, '
               'la obra de consulta de la plataforma.</p>' % BIB_NOMBRE)
@@ -1702,7 +1703,7 @@ _AV_NAVEGADOR = [
     ('Tus respuestas', 'av-caso', 'Lo que le preguntaste al Auditor, hasta 60: la pregunta, la fecha, el modo, la respuesta en corto, su página y los servicios que vienen al caso, para armar «Tus respuestas» (mis-respuestas.html). Nunca sale del navegador; la borras ahí mismo, o una por una.'),
     ('Tus dictámenes de cada expediente', 'av-dics', 'La pregunta, el folio y el enlace de los dictámenes que generas y tocan una investigación, hasta 60, para listarlos en su expediente. Los borras ahí mismo.'),
     ('Tu billetera de tokens', 'av-tokens', 'Tu saldo de tokens (empieza con los gratis del mes y, si tienes menos, vuelve a esa cantidad cada mes), el mes de la última renovación, los últimos 30 movimientos (cuánto y por qué acción), las huellas de lo que ya pagaste (un número sacado de la pregunta o del enlace, para no cobrarte dos veces lo mismo: nunca la pregunta escrita), los números de los códigos de recarga que canjeaste y, si uno te dio tokens ilimitados, hasta cuándo. Es una medida de uso, no una cuenta ni dinero; nunca sale del navegador y se borra con los datos del sitio (con ello vuelves a la bienvenida, y lo que ya canjeaste no se vuelve a sumar).'),
-    ('Tu portafolio de investigaciones', 'av-portafolio', 'Las revisiones que guardas en el Inspector de Servicios, en el Expediente vivo o bajo cada respuesta del Auditor, y las Auditorías en imágenes que guardas, hasta 60: el servicio, la pregunta, la fecha, su título, el enlace de su dictamen y, de una investigación, su dirección, para reabrirlas desde el Auditor, Servicios o los Expedientes de control interno. Nunca guarda la respuesta. Nunca sale del navegador; las borras ahí mismo, una por una o todas.'),
+    ('Tu portafolio de investigaciones', 'av-portafolio', 'Las revisiones que guardas en el Inspector de Servicios, en el Expediente vivo o bajo cada respuesta del Auditor, y las Auditorías en imágenes y los expedientes que guardas, hasta 60: el servicio, la pregunta, la fecha, su título, el enlace de su dictamen y, de una investigación, su dirección, para reabrirlas desde el Auditor, Servicios o el Centro de Investigaciones. Nunca guarda la respuesta. Nunca sale del navegador; las borras ahí mismo, una por una o todas.'),
     ('«Volver al Auditor»', 'av-volver y av-volver-oculto', 'Viven en la pestaña (sessionStorage): si llegaste desde una respuesta del Auditor y si ocultaste su botón flotante. Son un «1» y se borran al cerrarla.'),
     ('El recorrido del Auditor', 'av-tour-visto', 'Solo si abres «Cómo funciona (3 pasos)» en el Auditor: recuerda que ya lo viste. Es un «1» y nada más.'),
     ('Mi Auditavisión', 'av-mia', 'Los RFC de tus proveedores, el resumen de las revisiones que guardas y, para el aviso del Vigía de proveedores, la situación en la lista 69-B que viste de cada uno y el corte del SAT de tu última visita. Nunca sale del navegador; lo borras con «🗑️ Borrar todo mi tablero».'),
@@ -2140,7 +2141,7 @@ BIB_COLECCIONES = [
     ('glosario.html', 'Diccionario y Glosario', 'libro', '#1a56b8'),
     ('fuentes-oficiales.html', 'Fuentes Oficiales', 'documento', '#0f7b4f'),
     ('marco-legal.html', 'Marco Legal', 'escudo', '#9a7400'),
-    ('expedientes-investigacion.html', 'Expedientes e Investigaciones', 'carpeta', '#0b2a63'),
+    ('expedientes-investigacion.html', 'Centro de Investigaciones', 'carpeta', '#0b2a63'),
 ]
 BIB_FAQ = 'preguntas-frecuentes.html'
 # Ronda 49 (28-11-2026, decisión del autor): la portada de la Biblioteca son cuatro tarjetas autónomas y cada una abre su
@@ -2401,7 +2402,7 @@ def bib_paginas():
             'los %d apartados de consulta, cada uno con su página.' % len(BIBLIOTECA),
             'Las colecciones de la Biblioteca',
             'Los apartados de consulta de la Biblioteca: el <b>Diccionario</b>, las <b>Referencias</b>, el <b>Marco Legal Hacendario</b>, '
-            'los <b>Expedientes de control interno</b> y las <b>Preguntas Frecuentes</b>. Elige una: cada colección abre su propia página.',
+            'el <b>Centro de Investigaciones</b> (Auditorías en imágenes y Expedientes de control interno) y las <b>Preguntas Frecuentes</b>. Elige una: cada colección abre su propia página.',
             {'tarjetas': [], 'bloque': bib_cuerpo()}, {}),
         'base': (
             'Los %d conteos de la base de datos, cada uno con su operación, su fuente y la liga a donde se revisa.' % len(monetizacion.contadores()),
@@ -2430,9 +2431,14 @@ def bib_paginas():
         '<span class="bib-col-nom">%s</span><span class="bib-col-lema">%s</span><span class="bib-col-desc">%s</span>'
         '<span class="bib-col-ir">Abrir %s</span></a>'
         % (b[0], b[4], ico(b[3], 26), b[2], b[5], partes[b[1]][0], ico('flecha', 16)) for b in BIB_PARTES)
+    # Ronda 61: el Centro de Investigaciones, a la vista desde la portada de la Biblioteca (no es una quinta tarjeta: es
+    # la colección de expedientes, que vive en «Las colecciones»). El texto sale de su renglón de BIBLIOTECA.
+    centro = next(x for x in BIBLIOTECA if x[0] == 'expedientes-investigacion.html')
+    banda = ('\n        <a class="bib-faq bib-centro" href="%s">%s<span><b>%s.</b> %s. %s</span><span class="bib-col-ir">Abrir %s</span></a>'
+             % (centro[0], ico('carpeta', 24), centro[2], centro[3], centro[4], ico('flecha', 16)))
     DICCIONARIO['secciones'] = [{
         'id': 'tarjetas', 'titulo': 'Las cuatro puertas de la Biblioteca', 'texto': 'Elige una: cada tarjeta abre su propia página.',
-        'tarjetas': [], 'bloque': '<div class="bib-cols bib-partes">\n%s\n        </div>' % tarjetas}]
+        'tarjetas': [], 'bloque': '<div class="bib-cols bib-partes">\n%s\n        </div>%s' % (tarjetas, banda)}]
     DICCIONARIO['cab_bloque'] = bib_buscador(portada=True)
     DICCIONARIO['hash_a_pagina'] = dict(DICCIONARIO['hash_a_pagina'], **{b[1]: b[0] for b in BIB_PARTES})
     paginas = []

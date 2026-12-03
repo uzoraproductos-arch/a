@@ -138,3 +138,8 @@ a.bib-letra { display: inline-grid; place-items: center; text-decoration: none; 
 .bib-nav-a[aria-current="page"] > .avb-i { color: #ffffff; }
 @media (max-width: 1100px) { .bib-partes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .bib-partes { grid-template-columns: 1fr; } }
+
+/* Ronda 61: la banda del Centro de Investigaciones en la portada de la Biblioteca. */
+.bib-centro { background: #f1f5fc; border-color: #0b2a63; }
+.bib-centro > .avb-i { color: #0b2a63; }
+.bib-centro:hover, .bib-centro:focus-visible { border-color: #0b2a63; box-shadow: 0 6px 18px rgba(11, 42, 99, .12); }

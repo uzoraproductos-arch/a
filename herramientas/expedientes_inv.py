@@ -256,6 +256,12 @@ def todos():
             e['num'] = 'EXP-%03d' % n
             e['hx'] = _huella(e)
         _valida_solicitados()
+        auditorias._valida_canales()
+        import miniaturas
+        mini = miniaturas.revisa([(a[0], a[1]) for a in auditorias.AUDITORIAS])
+        for e in _TODOS:
+            e['mini'] = mini[e['id']]
+            e['canal'] = auditorias.canal_de(e['id'])
         cols = {c.get('id') for c in _columnas()}
         casos = {e['id'] for e in _TODOS}
         for c, ids in VINCULOS.items():
@@ -291,7 +297,7 @@ def _esc(s):
 
 def _caratula(e):
     d = e['d']
-    datos = [('Expediente', e['num']), ('Tema', '%s %s' % (e['tema'][0], e['tema'][1])),
+    datos = [('Expediente', e['num']), ('Canal', e['canal'][1]),
              ('Último registro fechado', _fecha_tx(e['nov']) or 'Sin registros fechados todavía'),
              ('Cifras', str(len(d['cuanto']))), ('Documentos', str(len(d['docs']))),
              ('En la bitácora', str(len(e['bit']))), ('Pendientes', str(len(e['pend'])))]
@@ -305,6 +311,35 @@ def _caratula(e):
             '          </div>\n        </div>') % (
         e['img'], _esc(e['alt']), e['etq'], _esc(e['preg']), _estado(e),
         ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, _esc(v)) for k, v in datos))
+
+
+def _ico(n, t=18):
+    from auditor_bento import ico
+    return ico(n, t)
+
+
+def _guarda(u, q, o=''):
+    """«Guardar en mi portafolio» (lo mueve volver-auditor.js, solo en el navegador): el título, la fecha y la dirección."""
+    return ('<button type="button" class="ci-guarda" data-av-guarda%s data-q="%s" data-u="%s" aria-pressed="false">'
+            '%s<span>Guardar en mi portafolio</span></button>') % ((' data-o="%s"' % o) if o else '', _esc(q), _esc(u), _ico('marcador'))
+
+
+def _canal(e, liga=True):
+    c = e['canal']
+    if not liga:
+        return '<span class="ci-chip">%s<span>%s</span></span>' % (_ico(c[2], 16), _esc(c[1]))
+    return '<a class="ci-chip" href="%s">%s<span>%s</span></a>' % (auditorias.centro_liga(c[0]), _ico(c[2], 16), _esc(c[1]))
+
+
+def _origen(e):
+    """Ronda 61: la liga destacada del expediente a su Auditoría en imágenes, con su canal y «Guardar en mi portafolio»."""
+    return ('<div class="xi-origen">\n'
+            '          <a class="xi-origen-au" href="%s"><img src="%s" alt="" loading="lazy" width="480" height="268">'
+            '<span class="xi-origen-tx"><small>Auditoría en imágenes de este caso</small><b>%s</b>'
+            '<span>Las cuentas paso a paso, con sus documentos.</span></span>%s</a>\n'
+            '          <div class="xi-origen-acc">%s%s</div>\n'
+            '        </div>') % (auditorias.archivo(e['id']), e['mini'], _esc(e['tit']), _ico('flecha', 20),
+                                 _canal(e), _guarda(archivo(e['id']), 'Expediente: ' + e['tit'], 'expediente'))
 
 
 def _caso(e):
@@ -355,7 +390,7 @@ def _sigue(e):
 
 def _puertas(e):
     q = pregunta(e['id'])
-    p = [(auditorias.archivo(e['id']), '📖', 'La investigación en imágenes', 'Las cuentas paso a paso')]
+    p = []
     if e['asf']:
         p.append((e['asf'], '📂', 'Su caso en la ASF', 'Las auditorías y lo que quedó por aclarar'))
     p += [('%s?modo=inspector&amp;q=%s' % (CHAT, quote(q)), '💬', 'Pregúntale al Auditor', 'El expediente, en la plática'),
@@ -391,14 +426,14 @@ def pagina(e):
     def sec(id_, titulo, texto, bloque):
         return {'id': id_, 'titulo': titulo, 'texto': texto, 'tarjetas': [], 'bloque': bloque}
     return dict(_migas(), **{
-        'archivo': archivo(e['id']), 'menu': 'Expediente: ' + e['tit'], 'padre3': (INDICE, 'Expedientes de control interno'),
+        'archivo': archivo(e['id']), 'menu': 'Expediente: ' + e['tit'], 'padre3': (INDICE, CENTRO_NOM),
         'icono': '🗂️', 'titulo': 'Expediente: ' + e['tit'],
         'lema': '%s · %s' % (e['num'], 'abierto, en seguimiento' if e['abierto'] else 'documentado'),
         'entrada': ('Todo lo que la plataforma sabe de este caso, en un solo lugar: el caso en cinco preguntas, su bitácora, '
                     'lo que sigue y lo que falta. Se arma solo con la base de datos, y cada cifra lleva su documento.'),
         'estilos': ESTILOS, 'scripts': SCRIPTS, 'sin_saltos': True,
         'secciones': [
-            sec('caratula', '🗂️ Carátula', 'El caso de un vistazo.', _caratula(e) + '\n        ' + _puertas(e)),
+            sec('caratula', '🗂️ Carátula', 'El caso de un vistazo.', _origen(e) + '\n        ' + _caratula(e) + '\n        ' + _puertas(e)),
             sec('caso', '📝 El caso en cinco preguntas', 'Con las mismas cifras y documentos de su investigación.', _caso(e)),
             sec('bitacora', '🕰️ Bitácora', 'Lo que la plataforma ha publicado sobre el caso, de lo más nuevo a lo más viejo.', _bitacora(e)),
             sec('sigue', '🧭 Lo que sigue y lo que falta', 'El caso no se olvida: esto es lo que queda por revisar.',
@@ -410,16 +445,72 @@ def pagina(e):
     })
 
 
+CENTRO_NOM = 'Centro de Investigaciones'
+
+
+def _estado_tx(e):
+    return ('<span class="ci-estado ci-abierto">Abierto: hay cosas por saber</span>' if e['abierto']
+            else '<span class="ci-estado ci-doc">Documentado</span>')
+
+
+def _atr(e):
+    return 'data-ci-id="%s" data-ci-canal="%s" data-ci-ab="%d" data-ci-tx="%s"' % (
+        e['id'], e['canal'][0], 1 if e['abierto'] else 0,
+        _esc(_plano(e['tit'] + ' ' + e['preg'] + ' ' + e['canal'][1] + ' ' + ' '.join(auditorias.TEMA_BOT[e['id']])).strip()))
+
+
 def _tarjeta(e):
-    return ('<a class="xi-tarjeta" href="%s" data-xi-tx="%s" data-xi-ab="%d">'
-            '<img src="%s" alt="" loading="lazy" width="480" height="270">'
-            '<span class="xi-t-tx"><span class="xi-t-num">%s</span><b>%s</b>'
-            '<small>%s</small>%s'
-            '<span class="xi-t-pie">%d cifras · %d documentos · %d en bitácora%s</span></span></a>') % (
-        archivo(e['id']), _esc(_plano(e['tit'] + ' ' + e['preg'] + ' ' + ' '.join(auditorias.TEMA_BOT[e['id']])).strip()),
-        1 if e['abierto'] else 0, e['img'], e['num'], _esc(e['tit']), _esc(e['preg']), _estado(e),
-        len(e['d']['cuanto']), len(e['d']['docs']), len(e['bit']),
-        (' · último registro: ' + _fecha_tx(e['nov'])) if e['nov'] else '')
+    """La tarjeta de una Auditoría en imágenes en el Centro: miniatura, canal, estado, su expediente y «Guardar»."""
+    au = auditorias.archivo(e['id'])
+    return ('<article class="ci-tarjeta" %s data-ci-u="%s">'
+            '<a class="ci-t-img" href="%s" tabindex="-1" aria-hidden="true"><img src="%s" alt="" loading="lazy" width="480" height="268"></a>'
+            '<div class="ci-t-tx">%s<h3><a href="%s">%s</a></h3><p>%s</p>%s'
+            '<div class="ci-acc"><a class="ci-liga" href="%s">%s<span>Expediente %s</span></a>%s</div></div></article>') % (
+        _atr(e), au, au, e['mini'], _canal(e, False), au, _esc(e['tit']), _esc(e['preg']), _estado_tx(e),
+        archivo(e['id']), _ico('carpeta', 16), e['num'], _guarda(au, e['tit']))
+
+
+def _fila(e):
+    """El renglón de un expediente en el Centro: su bitácora viva, su última actualización, sus pendientes y la liga a su
+    Auditoría en imágenes. Los conteos salen del propio expediente."""
+    ex = archivo(e['id'])
+    ult = e['bit'][0] if e['bit'] else None
+    datos = [('Última actualización', _fecha_tx(e['nov']) or 'Sin registros fechados'),
+             ('Bitácora', '%d registro%s' % (len(e['bit']), '' if len(e['bit']) == 1 else 's')),
+             ('Pendientes', str(len(e['pend']))), ('Documentos', str(len(e['d']['docs'])))]
+    return ('<article class="ci-exp" %s data-ci-u="%s">'
+            '<div class="ci-e-cab"><span class="ci-e-num">%s</span>%s%s</div>'
+            '<h3><a href="%s">%s</a></h3>'
+            '<dl class="ci-e-datos">%s</dl>%s'
+            '<div class="ci-acc"><a class="ci-liga ci-liga-pri" href="%s">%s<span>Abrir el expediente</span></a>'
+            '<a class="ci-liga" href="%s">%s<span>Su Auditoría en imágenes</span></a>%s</div></article>') % (
+        _atr(e), ex, e['num'], _estado_tx(e), _canal(e, False), ex, _esc(e['tit']),
+        ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, _esc(v)) for k, v in datos),
+        ('<p class="ci-e-ult">Lo último en su bitácora: <a href="%s">%s</a></p>' % (_esc(ult['url']), _esc(ult['tit']))) if ult else
+        '<p class="ci-e-ult">Su bitácora todavía no tiene registros fechados.</p>',
+        ex, _ico('carpeta', 16), auditorias.archivo(e['id']), _ico('documento', 16), _guarda(ex, 'Expediente: ' + e['tit'], 'expediente'))
+
+
+def _mando(ex):
+    """El mando del Centro: el buscador, los seis canales y las tres pestañas. Sin JavaScript, las pestañas son ligas a
+    las tres secciones, que se ven una tras otra, y el buscador y los canales no se enseñan."""
+    canales = ''.join(
+        '<button type="button" class="ci-canal" data-ci-canal="%s" aria-pressed="false">%s<span>%s</span><small>%d</small></button>'
+        % (c[0], _ico(c[2], 16), _esc(c[1]), len(c[3])) for c in auditorias.CANALES)
+    abiertos = sum(1 for e in ex if e['abierto'])
+    return ('      <div class="ci-mando ci-sin-js" id="ciMando">\n'
+            '        <div class="ci-filtra">\n'
+            '          <label class="ci-busca-caja">%s<span class="sr-only">Busca una investigación</span>'
+            '<input type="search" id="ciBusca" class="ci-busca" placeholder="Busca un caso: tren, deuda, medicamentos…" autocomplete="off"></label>\n'
+            '          <div class="ci-canales" role="group" aria-label="Filtra por canal temático">'
+            '<button type="button" class="ci-canal" data-ci-canal="" aria-pressed="true"><span>Todos los canales</span><small>%d</small></button>%s</div>\n'
+            '        </div>\n'
+            '        <nav class="ci-tabs" id="ciTabs" aria-label="Las tres partes del Centro">'
+            '<a class="ci-tab" href="#auditorias" data-ci-tab="auditorias">%s<span>Auditorías en imágenes</span><small>%d</small></a>'
+            '<a class="ci-tab" href="#expedientes" data-ci-tab="expedientes">%s<span>Expedientes abiertos</span><small>%d de %d</small></a>'
+            '<a class="ci-tab" href="#portafolio" data-ci-tab="portafolio">%s<span>Mi portafolio</span><small id="ciPortN" hidden></small></a></nav>\n'
+            '        <p class="xi-vacio" id="ciNada" role="status" hidden>Nada coincide con ese filtro. Prueba con otra palabra u otro canal, o <a href="#pide">pide tu caso</a>.</p>\n'
+            '      </div>') % (_ico('lupa', 20), len(ex), canales, _ico('documento', 18), len(ex), _ico('carpeta', 18), abiertos, len(ex), _ico('marcador', 18))
 
 
 PIDE = ('<div class="xi-pide">\n'
@@ -452,42 +543,43 @@ def _archivero():
 
 
 def indice():
+    """Ronda 61 (03-12-2026): el Centro de Investigaciones Unificado. Tres pestañas sobre las mismas 23 investigaciones
+    (Auditorías en imágenes, Expedientes abiertos y Mi portafolio), con el buscador y los seis canales de
+    auditorias.CANALES. No trae cifras propias: cada tarjeta lee su investigación y su expediente."""
     ex = todos()
-    grupos = []
-    for ico, nom, ids in auditorias.TEMAS:
-        lista = sorted([e for e in ex if e['id'] in ids], key=lambda e: _fecha(e['nov']) or (0, 0, 0), reverse=True)
-        grupos.append('<h3 class="xi-grupo">%s %s <small>%d</small></h3>\n          <div class="xi-rejilla">%s</div>' % (
-            ico, nom, len(lista), ''.join(_tarjeta(e) for e in lista)))
+    orden = {c[0]: n for n, c in enumerate(auditorias.CANALES)}
+    por_canal = sorted(ex, key=lambda e: (orden[e['canal'][0]], e['num']))
+    al_dia = sorted(ex, key=lambda e: (0 if e['abierto'] else 1, tuple(-x for x in (_fecha(e['nov']) or (0, 0, 0))), e['num']))
     abiertos = sum(1 for e in ex if e['abierto'])
-    barra = ('<div class="xi-barra">\n'
-             '          <label class="sr-only" for="xiBusca">Busca un expediente</label>\n'
-             '          <input type="search" id="xiBusca" class="xi-busca" placeholder="Busca un caso: tren, deuda, medicamentos…" autocomplete="off">\n'
-             '          <div class="xi-filtros" role="group" aria-label="Filtra por estado">\n'
-             '            <button type="button" class="xi-filtro" data-xi-f="" aria-pressed="true">Todos · %d</button>\n'
-             '            <button type="button" class="xi-filtro" data-xi-f="1" aria-pressed="false">🟠 Abiertos · %d</button>\n'
-             '            <button type="button" class="xi-filtro" data-xi-f="0" aria-pressed="false">🟢 Documentados · %d</button>\n'
-             '          </div>\n'
-             '          <p class="xi-vacio" id="xiNada" hidden>Ningún expediente coincide. Prueba con otra palabra o <a href="#pide">pide el tuyo</a>.</p>\n'
-             '        </div>') % (len(ex), abiertos, len(ex) - abiertos)
+    estados = ('<div class="xi-filtros" role="group" aria-label="Filtra por estado">\n'
+               '            <button type="button" class="xi-filtro" data-xi-f="" aria-pressed="true">Todos · %d</button>\n'
+               '            <button type="button" class="xi-filtro" data-xi-f="1" aria-pressed="false">Abiertos · %d</button>\n'
+               '            <button type="button" class="xi-filtro" data-xi-f="0" aria-pressed="false">Documentados · %d</button>\n'
+               '          </div>') % (len(ex), abiertos, len(ex) - abiertos)
     return dict(_migas(), **{
-        'archivo': INDICE, 'menu': 'Expedientes de control interno', 'icono': '🗂️', 'titulo': 'Expedientes de control interno',
-        'lema': 'Las grandes investigaciones, con seguimiento',
-        'entrada': ('El archivero digital de la plataforma: aquí se arman y se guardan las grandes investigaciones, las nuestras y las que '
-                    'nos piden. Cada expediente junta el caso en cinco preguntas, su bitácora, sus dictámenes, lo que sigue y lo que falta. '
-                    '<b>Se arman solos con la base de datos</b> y se ponen al día cada día, sin esperar a una publicación.'),
+        'archivo': INDICE, 'menu': CENTRO_NOM, 'icono': '🗂️', 'titulo': CENTRO_NOM + ' Unificado',
+        'lema': 'Auditorías en imágenes, expedientes y tu portafolio',
+        'entrada': ('Las grandes investigaciones de la plataforma, en un solo lugar: cada <b>Auditoría en imágenes</b> con su '
+                    '<b>expediente de control interno</b> (su bitácora, lo que sigue y lo que falta) y, junto a ellas, <b>tu portafolio</b>. '
+                    'Los expedientes <b>se arman solos con la base de datos</b> y se ponen al día cada día.'),
         'estilos': ESTILOS, 'scripts': SCRIPTS, 'sin_saltos': True,
-        'pie_extra': None,
+        'pie_extra': None, 'en_pagina': _mando(ex),
         'secciones': [
-            {'id': 'expedientes', 'titulo': '🗂️ Los expedientes', 'texto': 'Toca uno para abrirlo. Los que tienen el registro más reciente en su bitácora van primero.',
-             'tarjetas': [], 'bloque': barra + '\n        <div id="xiLista">\n          ' + '\n          '.join(grupos) + '\n        </div>'},
+            {'id': 'auditorias', 'titulo': 'Auditorías en imágenes', 'atr': ' data-ci-panel',
+             'texto': 'El caso contado paso a paso, con sus cuentas y sus documentos. Cada una lleva a su expediente.',
+             'tarjetas': [], 'bloque': '<div class="ci-rejilla" id="ciAud">\n          ' + '\n          '.join(_tarjeta(e) for e in por_canal) + '\n        </div>'},
+            {'id': 'expedientes', 'titulo': 'Expedientes abiertos', 'atr': ' data-ci-panel',
+             'texto': 'La bitácora viva de cada caso. Los abiertos van primero, del registro más reciente al más viejo; los documentados, al final.',
+             'tarjetas': [], 'bloque': estados + '\n        <div class="ci-lista" id="ciExp">\n          ' + '\n          '.join(_fila(e) for e in al_dia) + '\n        </div>'},
             # Ronda 8 (22-11-2026): el portafolio que el lector arma en el Inspector de Servicios, leído de su navegador
-            # (av-portafolio, lo escribe sv-mostrador.js). Sin JavaScript o sin nada guardado, solo dice cómo se llena.
-            {'id': 'portafolio', 'titulo': '💼 Tu portafolio de investigaciones',
-             'texto': 'Lo que guardaste en el Inspector de Servicios, junto a los expedientes.', 'tarjetas': [],
-             'bloque': ('<div class="xi-port" id="xiPort" data-revisa="servicios-revisa.html">'
-                        '<p class="xi-chico" id="xiPortVacio">Aún no guardas nada. En <a href="servicios-revisa.html">el Inspector de Servicios</a>, '
-                        'revisa un RFC, un municipio o tus facturas y toca <b>«💾 Guardar en mi portafolio de investigaciones»</b>. '
-                        'Se guarda solo en este navegador: nadie más lo ve.</p><ol class="xi-dics-lista" id="xiPortLista"></ol></div>')},
+            # (av-portafolio). Ronda 61: suma las Auditorías en imágenes y los expedientes guardados, en tres grupos.
+            {'id': 'portafolio', 'titulo': 'Mi portafolio', 'atr': ' data-ci-panel',
+             'texto': 'Lo que guardaste: tus revisiones del Inspector y del Auditor, y las investigaciones y expedientes que marcaste.', 'tarjetas': [],
+             'bloque': ('<div class="xi-port ci-port" id="xiPort" data-revisa="servicios-revisa.html" data-auditor="%s">'
+                        '<p class="xi-chico" id="xiPortVacio">Aún no guardas nada. Toca <b>«Guardar en mi portafolio»</b> en una Auditoría en imágenes o en un '
+                        'expediente, o revisa un RFC, un municipio o tus facturas en <a href="servicios-revisa.html">el Inspector de Servicios</a> y guárdalo ahí. '
+                        'Se guarda solo en este navegador: nadie más lo ve.</p><div id="ciPortGrupos"></div>'
+                        '<noscript><p class="xi-chico">Tu portafolio vive en tu navegador y necesita JavaScript para leerse.</p></noscript></div>') % CHAT},
             {'id': 'archivero', 'titulo': '🗃️ El archivero: cómo se construye un expediente',
              'texto': 'Las investigaciones propias y las que nos piden pasan por las mismas cuatro etapas.', 'tarjetas': [], 'bloque': _archivero()},
             {'id': 'pide', 'titulo': '✍️ Pide un expediente', 'texto': 'También investigamos a pedido.', 'tarjetas': [], 'bloque': PIDE},
