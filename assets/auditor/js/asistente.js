@@ -3513,6 +3513,9 @@
       return charla.lectura(q, hm || tituloColumna(tx0) || temaColumna(tx0));
     }
     if (hm) return hm;
+    /* Ronda 62B: quien pide la «Auditoría en imágenes» de un tema, o escribe la pregunta de su diapositiva casi tal cual, recibe esa investigación
+       antes que la respuesta de despacho, la nota o la aplicación del mismo tema. */
+    var aiq = invPide(q); if (aiq) return aiq;
     /* El Semáforo Patrimonial (Ronda 25): «voy a comprar casa en Zapopan» antes que el grupo de la desarrolladora, el precio de la vivienda, el padrón y el predial. */
     var spa = charla && charla.patrimonial && charla.patrimonial(q); if (spa) return spa;
     /* Ronda 59: la pregunta amplia de un tema troncal (deuda, presupuesto, contratistas y lista 69-B, salud, educación) abre con su
@@ -3674,6 +3677,22 @@
      las grandes investigaciones, la respuesta trae la tarjeta de su expediente,
      que arma herramientas/expedientes_inv.py con la base. */
   var EXP_INDICE = 'expedientes-investigacion.html';
+  function invPide(q) {
+    var p = plano(q), ws = fichas(q), mejor = null, ms = 0;
+    if (!charla) return null;
+    if (/ (auditorias?|investigacion(es)?) en imagenes /.test(p) && !/ expedientes? /.test(p)) { var f = invToca(q, null) || invTit(p); if (f) return charla.deFicha(f); }
+    if (ws.length < 5) return null;
+    INV.forEach(function (f) { f._qs.forEach(function (t) {
+      var comun = t.filter(function (w, i) { return t.indexOf(w) === i && ws.indexOf(w) >= 0; }).length, s = comun / Math.max(t.length, ws.length);
+      if (s > ms) { ms = s; mejor = f; }
+    }); });
+    return ms >= 0.9 ? charla.deFicha(mejor) : null;
+  }
+  function invTit(p) {
+    var hit = null;
+    INV.forEach(function (f) { if (!hit && f._k.some(function (x) { return p.indexOf(x) >= 0; })) hit = f; });
+    return hit;
+  }
   function invToca(q, r) {
     var p = plano(q + ' ' + ((r && r.ficha && r.ficha.tit) || (r && r.tit) || '')), hit = null;
     INV.forEach(function (f) { if (!hit && f.ex && f._k.some(function (x) { return p.indexOf(x) >= 0; })) hit = f; });
@@ -3702,8 +3721,11 @@
     var p = plano(q);
     if (!charla || !/ expedientes? /.test(p) || / (asf|casos?|pliegos?|por aclarar) /.test(p)) return null;
     /* «¿Qué me entregan si contrato el expediente…?» pide el servicio, no la Biblioteca (servicio-expediente.html). */
-    if (/ (contrat\w*|encarg\w*|cotiz\w*|servicios?|me entregan) /.test(p)) return null;
-    var f = invToca(q, null);
+    var f = invToca(q, null), sinTema = p;
+    /* Ronda 62B: las palabras del propio caso («contratos y la lista 69 b») no cuentan como pedir el servicio. */
+    if (f) f._k.forEach(function (x) { sinTema = sinTema.split(x).join(' '); });
+    if (/ (contrat\w*|encarg\w*|cotiz\w*|servicios?|me entregan) /.test(' ' + sinTema + ' ')) return null;
+    
     if (f) {
       var r = charla.deFicha(f);
       r.ir = [f.ex, 'su expediente'];

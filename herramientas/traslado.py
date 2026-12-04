@@ -106,7 +106,12 @@ def _resuelve(f, resto):
     if not resto:
         return None
     if f not in _MAPAS:
-        import apartados
+        # Ronda 62B: si apartados.py corre como programa (el flujo diario), sus mapas viven en __main__; importarlo
+        # de nuevo traia una copia sin llenar y la liga caia en la sustituta general.
+        import sys
+        apartados = sys.modules.get('__main__') if hasattr(sys.modules.get('__main__'), 'NUMEROS_ABRIR') else None
+        if apartados is None:
+            import apartados
         a = next((x for x in apartados.APARTADOS if x['archivo'] == f), {})
         _MAPAS[f] = (a.get('abrir_a_pagina') or {}, a.get('hash_a_pagina') or {})
     ab, ha = _MAPAS[f]

@@ -349,13 +349,14 @@ def _caso(e):
     tabla = ('<div class="xi-tabla"><table><thead><tr><th>Cifra</th><th>Qué es</th><th>Estado</th></tr></thead>'
              '<tbody>%s</tbody></table></div>' % filas) if filas else '<p>Este caso no trae cifras propias: lleva a las de su página.</p>'
     docs = ''.join('<li>%s</li>' % x for x in d['docs'])
+    rot = d.get('rotulos') or ('Qué pasó', 'Cuánto dinero')   # Ronda 62B: una ley o una encuesta no son «dinero»
     return ('<div class="xi-caso">\n'
-            '          <div class="xi-bloque"><h3>🔎 Qué pasó</h3><p>%s</p></div>\n'
-            '          <div class="xi-bloque"><h3>💰 Cuánto dinero</h3>%s</div>\n'
+            '          <div class="xi-bloque"><h3>🔎 {r0}</h3><p>%s</p></div>\n'
+            '          <div class="xi-bloque"><h3>💰 {r1}</h3>%s</div>\n'
             '          <div class="xi-bloque"><h3>🏛️ Quién interviene</h3><p>%s</p></div>\n'
             '          <div class="xi-bloque"><h3>📄 Qué documento lo acredita</h3><ol class="xi-docs">%s</ol></div>\n'
             '          <div class="xi-bloque xi-falta"><h3>❓ Qué falta saber</h3><p>%s</p></div>\n'
-            '        </div>') % (_esc(d['que']), tabla, _esc(d['quien']), docs, _esc(d['falta']))
+            '        </div>').replace('{r0}', rot[0]).replace('{r1}', rot[1]) % (_esc(d['que']), tabla, _esc(d['quien']), docs, _esc(d['falta']))
 
 
 def _bitacora(e):
@@ -543,7 +544,7 @@ def _archivero():
 
 
 def indice():
-    """Ronda 61 (03-12-2026): el Centro de Investigaciones Unificado. Tres pestañas sobre las mismas 23 investigaciones
+    """Ronda 61 (03-12-2026): el Centro de Investigaciones Unificado. Tres pestañas sobre las mismas investigaciones
     (Auditorías en imágenes, Expedientes abiertos y Mi portafolio), con el buscador y los seis canales de
     auditorias.CANALES. No trae cifras propias: cada tarjeta lee su investigación y su expediente."""
     ex = todos()
