@@ -648,6 +648,9 @@
       if (tablero) tablero.setAttribute('data-dim', id);
       if (dTit) dTit.textContent = 'Dimensión ' + D.dims[id].n.toLowerCase();
       if (dQ) dQ.textContent = D.dims[id].q || '';
+      /* Ronda 65: el número de lentes se lee dentro, contado de las lentes de la dimensión (gemela de len_txt() de planisferio.py). */
+      var dLen = document.getElementById('plDimLen'), nLen = D.lentes.filter(function (l) { return l.dim === id; }).length;
+      if (dLen) dLen.textContent = nLen + (nLen === 1 ? ' lente' : ' lentes') + ' para ver en el mapa';
       ponLente(ultima[id] || D.lentes.filter(function (l) { return l.dim === id; })[0].id);
       if (!sel) ficha.innerHTML = VACIA;
     }
