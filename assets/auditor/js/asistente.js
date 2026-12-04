@@ -3513,6 +3513,8 @@
       return charla.lectura(q, hm || tituloColumna(tx0) || temaColumna(tx0));
     }
     if (hm) return hm;
+    /* Ronda 64: «¿qué hacen con mis facturas?», «¿cómo saco un dictamen?»: la plataforma se explica antes de abrir la aplicación del mismo tema. */
+    var ipl = charla && charla.plataforma && charla.plataforma(q); if (ipl) return ipl;
     /* Ronda 62B: quien pide la «Auditoría en imágenes» de un tema, o escribe la pregunta de su diapositiva casi tal cual, recibe esa investigación
        antes que la respuesta de despacho, la nota o la aplicación del mismo tema. */
     var aiq = invPide(q); if (aiq) return aiq;

@@ -4918,6 +4918,352 @@
     "¿Qué me puedes decir del fraude en México?",
     "Estado de cuenta de Zapopan"
    ]
+  },
+  {
+   "q": "Explica tu modelo de negocio",
+   "modo": "ciudadano",
+   "dice": [
+    "Lo que es gratis, siempre",
+    "Lo que gasta tokens",
+    "Hoy no hay pagos en línea",
+    "se cotiza por escrito",
+    "Por qué se cobra"
+   ],
+   "no_dice": [
+    "Ficha técnica de un ente",
+    "estado de cuenta cívico"
+   ],
+   "sigue": [
+    "¿Por qué preguntarte a ti y no a ChatGPT?",
+    "Ayúdame a usar la aplicación"
+   ]
+  },
+  {
+   "q": "¿Qué me estás vendiendo?",
+   "modo": "ciudadano",
+   "dice": [
+    "Lo que es gratis, siempre",
+    "Lo que gasta tokens",
+    "Hoy no hay pagos en línea",
+    "se cotiza por escrito",
+    "Por qué se cobra"
+   ],
+   "no_dice": [
+    "Ficha técnica de un ente",
+    "estado de cuenta cívico"
+   ],
+   "sigue": [
+    "¿Por qué preguntarte a ti y no a ChatGPT?",
+    "Ayúdame a usar la aplicación"
+   ]
+  },
+  {
+   "q": "¿Por qué te contrataría?",
+   "modo": "ciudadano",
+   "dice": [
+    "Lo que es gratis, siempre",
+    "Lo que gasta tokens",
+    "Hoy no hay pagos en línea",
+    "se cotiza por escrito",
+    "Por qué se cobra"
+   ],
+   "no_dice": [
+    "Ficha técnica de un ente",
+    "estado de cuenta cívico"
+   ],
+   "sigue": [
+    "¿Por qué preguntarte a ti y no a ChatGPT?",
+    "Ayúdame a usar la aplicación"
+   ]
+  },
+  {
+   "q": "¿Cuánto cuesta?",
+   "modo": "ciudadano",
+   "dice": [
+    "Lo que es gratis, siempre",
+    "Lo que gasta tokens",
+    "Hoy no hay pagos en línea",
+    "se cotiza por escrito",
+    "Por qué se cobra"
+   ],
+   "no_dice": [
+    "Ficha técnica de un ente",
+    "estado de cuenta cívico"
+   ],
+   "sigue": [
+    "¿Por qué preguntarte a ti y no a ChatGPT?",
+    "Ayúdame a usar la aplicación"
+   ]
+  },
+  {
+   "q": "¿Cómo funcionan los tokens?",
+   "modo": "inspector",
+   "dice": [
+    "Lo que es gratis, siempre",
+    "Lo que gasta tokens",
+    "Hoy no hay pagos en línea",
+    "se cotiza por escrito",
+    "Por qué se cobra"
+   ],
+   "no_dice": [
+    "Ficha técnica de un ente",
+    "estado de cuenta cívico"
+   ],
+   "sigue": [
+    "¿Por qué preguntarte a ti y no a ChatGPT?",
+    "Ayúdame a usar la aplicación"
+   ]
+  },
+  {
+   "q": "¿Por qué cobran si son transparencia?",
+   "modo": "periodista",
+   "dice": [
+    "Lo que es gratis, siempre",
+    "Lo que gasta tokens",
+    "Hoy no hay pagos en línea",
+    "se cotiza por escrito",
+    "Por qué se cobra"
+   ],
+   "no_dice": [
+    "Ficha técnica de un ente",
+    "estado de cuenta cívico"
+   ],
+   "sigue": [
+    "¿Por qué preguntarte a ti y no a ChatGPT?",
+    "Ayúdame a usar la aplicación"
+   ]
+  },
+  {
+   "q": "Ayúdame a usar la aplicación",
+   "modo": "ciudadano",
+   "dice": [
+    "Cuatro pasos",
+    "Cero CIEC",
+    "Registro de pendientes",
+    "Guardar en mi portafolio",
+    "Para qué sirve cada pestaña"
+   ],
+   "no_dice": [
+    "Ficha técnica de un ente",
+    "estado de cuenta cívico"
+   ],
+   "sigue": [
+    "¿Qué me puedes decir del fraude en México?",
+    "Estado de cuenta de Zapopan"
+   ]
+  },
+  {
+   "q": "¿Por dónde empiezo?",
+   "modo": "ciudadano",
+   "dice": [
+    "Cuatro pasos",
+    "Cero CIEC",
+    "Registro de pendientes",
+    "Guardar en mi portafolio",
+    "Para qué sirve cada pestaña"
+   ],
+   "no_dice": [
+    "Ficha técnica de un ente",
+    "estado de cuenta cívico"
+   ],
+   "sigue": [
+    "¿Qué me puedes decir del fraude en México?",
+    "Estado de cuenta de Zapopan"
+   ]
+  },
+  {
+   "q": "¿Cómo reviso mis XML?",
+   "modo": "inspector",
+   "ir": "herramienta-inspector-factura.html",
+   "no_dice": [
+    "Ficha técnica de un ente"
+   ]
+  },
+  {
+   "q": "¿Cómo saco un dictamen?",
+   "modo": "ciudadano",
+   "dice": [
+    "Cuatro pasos",
+    "Cero CIEC",
+    "Registro de pendientes",
+    "Guardar en mi portafolio",
+    "Para qué sirve cada pestaña"
+   ],
+   "no_dice": [
+    "Ficha técnica de un ente",
+    "estado de cuenta cívico"
+   ],
+   "sigue": [
+    "¿Qué me puedes decir del fraude en México?",
+    "Estado de cuenta de Zapopan"
+   ]
+  },
+  {
+   "q": "¿Quién te financia?",
+   "modo": "ciudadano",
+   "dice": [
+    "Quién nos sostiene",
+    "al mismo precio que cualquiera",
+    "Registro de pendientes",
+    "derecho de réplica",
+    "No sustituyo a tu contador ni a tu abogado"
+   ],
+   "no_dice": [
+    "Ficha técnica de un ente",
+    "estado de cuenta cívico"
+   ],
+   "sigue": [
+    "¿Por qué preguntarte a ti y no a ChatGPT?",
+    "Explica tu modelo de negocio"
+   ]
+  },
+  {
+   "q": "¿Eres de algún partido o del gobierno?",
+   "modo": "periodista",
+   "dice": [
+    "Quién nos sostiene",
+    "al mismo precio que cualquiera",
+    "Registro de pendientes",
+    "derecho de réplica",
+    "No sustituyo a tu contador ni a tu abogado"
+   ],
+   "no_dice": [
+    "Ficha técnica de un ente",
+    "estado de cuenta cívico"
+   ],
+   "sigue": [
+    "¿Por qué preguntarte a ti y no a ChatGPT?",
+    "Explica tu modelo de negocio"
+   ]
+  },
+  {
+   "q": "¿Cómo sé que no inventas datos?",
+   "modo": "ciudadano",
+   "dice": [
+    "Quién nos sostiene",
+    "al mismo precio que cualquiera",
+    "Registro de pendientes",
+    "derecho de réplica",
+    "No sustituyo a tu contador ni a tu abogado"
+   ],
+   "no_dice": [
+    "Ficha técnica de un ente",
+    "estado de cuenta cívico"
+   ],
+   "sigue": [
+    "¿Por qué preguntarte a ti y no a ChatGPT?",
+    "Explica tu modelo de negocio"
+   ]
+  },
+  {
+   "q": "¿Es legal lo que hacen?",
+   "modo": "ciudadano",
+   "dice": [
+    "Quién nos sostiene",
+    "al mismo precio que cualquiera",
+    "Registro de pendientes",
+    "derecho de réplica",
+    "No sustituyo a tu contador ni a tu abogado"
+   ],
+   "no_dice": [
+    "Ficha técnica de un ente",
+    "estado de cuenta cívico"
+   ],
+   "sigue": [
+    "¿Por qué preguntarte a ti y no a ChatGPT?",
+    "Explica tu modelo de negocio"
+   ]
+  },
+  {
+   "q": "¿Sustituyen a un contador o abogado?",
+   "modo": "inspector",
+   "dice": [
+    "Quién nos sostiene",
+    "al mismo precio que cualquiera",
+    "Registro de pendientes",
+    "derecho de réplica",
+    "No sustituyo a tu contador ni a tu abogado"
+   ],
+   "no_dice": [
+    "Ficha técnica de un ente",
+    "estado de cuenta cívico"
+   ],
+   "sigue": [
+    "¿Por qué preguntarte a ti y no a ChatGPT?",
+    "Explica tu modelo de negocio"
+   ]
+  },
+  {
+   "q": "¿Se quedan con mi contraseña del SAT?",
+   "modo": "ciudadano",
+   "dice": [
+    "Contraseña del SAT",
+    "e.firma",
+    "no se suben",
+    "Lo que sí sale, y solo si tú lo pides",
+    "aviso de privacidad"
+   ],
+   "no_dice": [
+    "Ficha técnica de un ente",
+    "estado de cuenta cívico"
+   ],
+   "sigue": [
+    "¿Quién te financia?",
+    "Ayúdame a usar la aplicación"
+   ]
+  },
+  {
+   "q": "¿Qué hacen con mis datos?",
+   "modo": "ciudadano",
+   "dice": [
+    "Contraseña del SAT",
+    "e.firma",
+    "no se suben",
+    "Lo que sí sale, y solo si tú lo pides",
+    "aviso de privacidad"
+   ],
+   "no_dice": [
+    "Ficha técnica de un ente",
+    "estado de cuenta cívico"
+   ],
+   "sigue": [
+    "¿Quién te financia?",
+    "Ayúdame a usar la aplicación"
+   ]
+  },
+  {
+   "q": "¿Qué hacen con mis facturas?",
+   "modo": "inspector",
+   "dice": [
+    "Contraseña del SAT",
+    "e.firma",
+    "no se suben",
+    "Lo que sí sale, y solo si tú lo pides",
+    "aviso de privacidad"
+   ],
+   "no_dice": [
+    "Ficha técnica de un ente",
+    "estado de cuenta cívico"
+   ],
+   "sigue": [
+    "¿Quién te financia?",
+    "Ayúdame a usar la aplicación"
+   ]
+  },
+  {
+   "q": "¿Por qué preguntarte a ti y no a Gemini o ChatGPT?",
+   "modo": "ciudadano",
+   "dice": [
+    "cada cifra llega con su documento",
+    "una IA general es mejor"
+   ],
+   "no_dice": [
+    "Ficha técnica de un ente",
+    "estado de cuenta cívico"
+   ],
+   "sigue": [
+    "¿Qué me puedes decir del fraude en México?"
+   ]
   }
  ]
 }
