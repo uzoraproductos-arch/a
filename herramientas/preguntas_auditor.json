@@ -4722,6 +4722,42 @@
   {
    "q": "¿Qué es la deuda pública?",
    "ir": "glosario.html#Deuda-Publica-y-SHRFSP"
+  },
+  {
+   "q": "¿Desde qué montos alcanza la ley antilavado a quien renta, vende o desarrolla inmuebles, y qué fechas fija el Diario Oficial?",
+   "ir": "auditoria-antilavado-inmobiliario.html"
+  },
+  {
+   "q": "Muéstrame la auditoría en imágenes de la ley antilavado en inmuebles",
+   "ir": "auditoria-antilavado-inmobiliario.html"
+  },
+  {
+   "q": "Expediente de antilavado inmobiliario",
+   "ir": "expediente-antilavado-inmobiliario.html"
+  },
+  {
+   "q": "¿Cuántos fraudes estima el INEGI, cuántos llegan a una carpeta de investigación y por qué esas dos cifras no se restan?",
+   "ir": "auditoria-fraude-mexico.html"
+  },
+  {
+   "q": "Muéstrame la auditoría en imágenes del fraude en México",
+   "ir": "auditoria-fraude-mexico.html"
+  },
+  {
+   "q": "Expediente de fraude en mexico",
+   "ir": "expediente-fraude-mexico.html"
+  },
+  {
+   "q": "¿Cuántos contratos públicos tienen las empresas que el SAT publicó en la lista 69-B, y cuáles son una señal para revisar?",
+   "ir": "auditoria-contratos-69b.html"
+  },
+  {
+   "q": "Muéstrame la auditoría en imágenes de los contratos y la lista 69-B",
+   "ir": "auditoria-contratos-69b.html"
+  },
+  {
+   "q": "Expediente de contratos y la lista 69 b",
+   "ir": "expediente-contratos-69b.html"
   }
  ]
 }

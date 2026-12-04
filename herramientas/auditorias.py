@@ -112,6 +112,20 @@ AUDITORIAS = [
      'Ilustración de un centro de salud con personas en la sala de espera, una póliza de afiliación y una gráfica de la gente sin acceso a la salud de 2016 a 2024',
      '🏥 Salud pública · Seguro Popular, INSABI e IMSS-Bienestar (2004–2024)', 'Seguro Popular: 53.5 millones de afiliados y lo que pasó después',
      '¿A cuántas personas llegó a cubrir el Seguro Popular, cuántas se quedaron sin acceso a la salud después y qué le observó la ASF?'),
+    # Ronda 62B (03-12-2026): tres investigaciones armadas con la base ya verificada (auditorias_base.py). Sus títulos no
+    # llevan años ni cifras: los años y los números salen de la base cada vez que se genera.
+    ('antilavado-inmobiliario', 'assets/auditor/img/showcase_antilavado_inmobiliario.jpg', 'Ilustración generada con IA',
+     'Ilustración de edificios de departamentos junto a planos, un contrato, unas llaves, una lupa y una balanza sobre una mesa',
+     '🔍 Prevención de lavado · LFPIORPI y Diario Oficial', 'Ley antilavado en inmuebles: umbrales, calendario y multas',
+     '¿Desde qué montos alcanza la ley antilavado a quien renta, vende o desarrolla inmuebles, y qué fechas fija el Diario Oficial?'),
+    ('fraude-mexico', 'assets/auditor/img/showcase_fraude_mexico.jpg', 'Ilustración generada con IA',
+     'Ilustración de un témpano: sobre el agua, un expediente sellado; bajo el agua, tarjetas, teléfonos, sobres y candados',
+     '🔎 Seguridad y justicia · INEGI y SESNSP', 'El fraude en México: víctimas y carpetas',
+     '¿Cuántos fraudes estima el INEGI, cuántos llegan a una carpeta de investigación y por qué esas dos cifras no se restan?'),
+    ('contratos-69b', 'assets/auditor/img/showcase_contratos_69b.jpg', 'Ilustración generada con IA',
+     'Ilustración de un archivo con expedientes unidos por hilos sobre una mesa, maquetas de obra pública y una fachada de utilería bajo una lámpara',
+     '📄 Contratos públicos · CompraNet, ComprasMX y SAT', 'Contratos públicos y la lista 69-B del SAT',
+     '¿Cuántos contratos públicos tienen las empresas que el SAT publicó en la lista 69-B, y cuáles son una señal para revisar?'),
 ]
 
 
@@ -122,7 +136,17 @@ TEMAS = [
     ('🗺️', 'Dinero para estados y municipios', ['ramo-33', 'lego-cienega']),
     ('💸', 'Deuda e ingresos del gobierno', ['deuda-soberana', 'huachicol-fiscal', 'deuda-congreso-2027']),
     ('🔍', 'Contratos, salud y órganos autónomos', ['ine-contratos', 'medicamentos-imss', 'seguro-popular']),
+    ('🔎', 'Antilavado, fraude y contratos con la lista 69-B', ['antilavado-inmobiliario', 'fraude-mexico', 'contratos-69b']),
 ]
+
+# Ronda 62B: las 23 investigaciones anteriores se conservan intactas (candado del autor: en ellas solo cambia el sello).
+# Por eso el lote nuevo se lista al pie de sus propias páginas, en el Centro de Investigaciones, en el Inspector y en la
+# portada, pero todavía no al pie de las anteriores. Vaciar este conjunto las enlaza desde todas.
+SOLO_EN_NUEVAS = {'antilavado-inmobiliario', 'fraude-mexico', 'contratos-69b'}
+
+
+def _se_lista(i, actual):
+    return i not in SOLO_EN_NUEVAS or actual in SOLO_EN_NUEVAS
 
 
 # Ronda 61 (03-12-2026): el mapa único del Centro de Investigaciones. Cada investigación pertenece a UN canal temático;
@@ -135,10 +159,10 @@ CANALES = [
       'estela-luz', 'refineria-tula', 'enciclomedia']),
     ('seguridad', 'Seguridad, Defensa y Justicia', 'escudo', ['bunker-garcia-luna']),
     ('ambiente', 'Ecocidios, Agua y Ambiente', 'hoja', ['guaymas-gas']),
-    ('contratos', 'Contratos, 69-B y Compras públicas', 'factura', ['ine-contratos', 'medicamentos-imss']),
+    ('contratos', 'Contratos, 69-B y Compras públicas', 'factura', ['ine-contratos', 'medicamentos-imss', 'contratos-69b']),
     ('deuda', 'Deuda, Presupuesto y Salud', 'panel',
      ['deuda-soberana', 'deuda-congreso-2027', 'ramo-33', 'lego-cienega', 'fobaproa', 'farac-carretero', 'seguro-popular']),
-    ('antilavado', 'Antilavado (LFPIORPI), Fiscal y Fraude', 'lupa', ['huachicol-fiscal']),
+    ('antilavado', 'Antilavado (LFPIORPI), Fiscal y Fraude', 'lupa', ['huachicol-fiscal', 'antilavado-inmobiliario', 'fraude-mexico']),
 ]
 CENTRO = 'expedientes-investigacion.html'
 
@@ -225,15 +249,22 @@ RUTAS = {
 
 
 def ruta(id_):
-    ancla, num_txt, insp, insp_txt = RUTAS[id_]
-    pasos = [
-        ('📖', 'Entiende el caso', 'Qué pasó, cuánto dinero involucra, quién interviene y qué falta saber.',
-         '#auLectura', 'Leer el caso', ' aqui'),
-        ('💰', 'Explora los números', num_txt + ', con su fuente oficial.',
-         'sigue-el-dinero.html?abrir=' + ancla, 'Ir a Números', ''),
-        ('🔍', 'Revisa la evidencia', insp_txt + ': los documentos que sostienen el caso.',
-         insp, 'Abrir el Inspector', ''),
-    ]
+    import auditorias_base
+    if id_ in auditorias_base.IDS:
+        # Ronda 62B: el recorrido lleva a la herramienta donde se revisa el caso (el simulador, las cifras, el catálogo).
+        (h2, t2, d2, b2), (h3, t3, d3, b3) = auditorias_base.ruta(id_)
+        pasos = [('📖', 'Entiende el caso', 'Qué dice la base, qué mide cada cifra, quién interviene y qué falta saber.', '#auLectura', 'Leer el caso', ' aqui'),
+                 ('💰', t2, d2 + '.', h2, b2, ''), ('🔍', t3, d3 + '.', h3, b3, '')]
+    else:
+        ancla, num_txt, insp, insp_txt = RUTAS[id_]
+        pasos = [
+            ('📖', 'Entiende el caso', 'Qué pasó, cuánto dinero involucra, quién interviene y qué falta saber.',
+             '#auLectura', 'Leer el caso', ' aqui'),
+            ('💰', 'Explora los números', num_txt + ', con su fuente oficial.',
+             'sigue-el-dinero.html?abrir=' + ancla, 'Ir a Números', ''),
+            ('🔍', 'Revisa la evidencia', insp_txt + ': los documentos que sostienen el caso.',
+             insp, 'Abrir el Inspector', ''),
+        ]
     return ('      <section class="camino au-ruta" aria-labelledby="auRutaTit">\n'
             '        <h2 class="camino-tit" id="auRutaTit">El recorrido de esta investigación</h2>\n'
             '        <p class="camino-txt">Tres pasos: entender el caso, comprobar sus números y revisar los documentos que lo sostienen.</p>\n'
@@ -283,6 +314,9 @@ def _ref(clave):
 
 
 def _datos(id_):
+    import auditorias_base
+    if id_ in auditorias_base.IDS:
+        return auditorias_base.datos(id_)   # Ronda 62B: se arma con la base cada vez; no vive en window.AUDIT_DB
     D = db()
     if id_ in EXPEDIENTE:
         f = next(x for x in D['expedientes']['fichas'] if x['id'] == EXPEDIENTE[id_])
@@ -386,8 +420,9 @@ def lectura(id_):
     d = _datos(id_)
     cuanto = '\n'.join('            <li><b>%s</b> %s %s</li>' % (html.escape(v), html.escape(etq), _chip(e, pend)) for v, etq, e, pend in d['cuanto'])
     docs = '\n'.join('            <li>%s</li>' % x for x in d['docs'])
-    filas = [('🔎', 'Qué pasó', '<p>%s</p>' % html.escape(d['que'])),
-             ('💰', 'Cuánto dinero', '<ul>\n%s\n          </ul>' % cuanto),
+    r_que, r_cuanto = d.get('rotulos') or ('Qué pasó', 'Cuánto dinero')   # Ronda 62B: una ley o una encuesta no son «dinero»
+    filas = [('🔎', r_que, '<p>%s</p>' % html.escape(d['que'])),
+             ('💰', r_cuanto, '<ul>\n%s\n          </ul>' % cuanto),
              ('🏛️', 'Quién interviene', '<p>%s</p>' % html.escape(d['quien'])),
              ('📄', 'Qué documento lo acredita', '<ul>\n%s\n          </ul>' % docs),
              ('❓', 'Qué falta saber', '<p>%s</p>' % html.escape(d['falta']))]
@@ -413,7 +448,7 @@ def temas(actual):
             ' <small>· el tema de esta investigación</small>' if actual in ids else '',
             ''.join(('<span aria-current="page">%s</span>' if i == actual else '<a href="%s">%%s</a>' % archivo(i)) % au[i][5]
                     for i in ids))
-        for ico, tit, ids in sorted(TEMAS, key=lambda t: actual not in t[2]))
+        for ico, tit, ids in sorted(TEMAS, key=lambda t: actual not in t[2]) if any(_se_lista(i, actual) for i in ids))
     return ('        <div class="au-temas">\n%s\n        </div>\n'
             '        <p class="au-metodo"><span aria-hidden="true">🔎</span> <b>Cómo verificamos:</b> cada cifra lleva su fuente oficial y su estado: '
             '<span class="est-chip est-oficial">oficial</span> <span class="est-chip est-derivado">auditada</span> '
@@ -425,7 +460,7 @@ def otras(actual):
     filas = []
     mismo = tema_de(actual)[2]
     for a in sorted(AUDITORIAS, key=lambda a: a[0] not in mismo):
-        if a[0] == actual:
+        if a[0] == actual or not _se_lista(a[0], actual):
             continue
         filas.append('          <a class="au-otra" href="%s"><img src="%s" alt="" loading="lazy">'
                      '<span class="au-otra-txt"><span class="au-otra-badge">%s</span>%s</span></a>'
@@ -438,6 +473,9 @@ def pagina(a, sello):
     # LEGO necesita el padron municipal del INEGI; las demas no lo cargan.
     extra = ('\n  <script src="assets/auditor/js/municipios-efipem.js?v=%s"></script>' % sello
              if id_ == 'lego-cienega' else '')
+    import auditorias_base
+    if id_ in auditorias_base.IDS:
+        extra = '\n  <script type="application/json" id="auBase">%s</script>' % auditorias_base.para_pagina(id_)
     return '''<!DOCTYPE html>
 <!-- Página generada por herramientas/auditorias.py: no la edites a mano. -->
 <html lang="es" data-theme="light">
@@ -647,6 +685,9 @@ TEMA_BOT = {
     'fobaproa': ['fobaproa', 'ipab', 'rescate bancario', 'ramo 34'],
     'farac-carretero': ['farac', 'fonadin', 'rescate carretero', 'autopistas rescatadas'],
     'seguro-popular': ['seguro popular', 'insabi', 'proteccion social en salud', 'regimenes estatales de proteccion social'],
+    'antilavado-inmobiliario': ['antilavado inmobiliario', 'ley antilavado en inmuebles', 'antilavado en inmuebles', 'prevencion de lavado'],
+    'fraude-mexico': ['fraude en mexico', 'fraude en numeros', 'victimas y carpetas', 'carpetas por fraude'],
+    'contratos-69b': ['contratos y la lista 69 b', 'contratos con la lista 69 b', 'cruce de contratos', 'lista 69 b'],
 }
 
 
@@ -710,10 +751,15 @@ def portada():
 
     def attrs(m):
         id_, q = next(orden)
-        ancla, _, insp, _ = RUTAS[id_]
+        import auditorias_base
+        if id_ in auditorias_base.IDS:
+            (numeros, _, _, _), (insp, _, _, _) = auditorias_base.ruta(id_)
+        else:
+            ancla, _, insp, _ = RUTAS[id_]
+            numeros = 'sigue-el-dinero.html?abrir=' + ancla
         nom = esc_attr(re.sub('<[^>]+>', '', au[id_][5]))
-        return ('<a class="showcase-slide" href="%s" data-caso="%s" data-nombre="%s" data-numeros="sigue-el-dinero.html?abrir=%s" '
-                'data-evidencia="%s" title="Pregúntale al Periodista: %s"') % (esc_attr(chat_url(q)), archivo(id_), nom, ancla, insp, nom)
+        return ('<a class="showcase-slide" href="%s" data-caso="%s" data-nombre="%s" data-numeros="%s" '
+                'data-evidencia="%s" title="Pregúntale al Periodista: %s"') % (esc_attr(chat_url(q)), archivo(id_), nom, esc_attr(numeros), esc_attr(insp), nom)
     d, n = re.subn(r'<a class="showcase-slide" href="[^"]*"(?: data-caso="[^"]*")?(?: data-nombre="[^"]*" data-numeros="[^"]*" data-evidencia="[^"]*")?(?: title="[^"]*")?',
                    attrs, d)
     if n != len(AUDITORIAS):

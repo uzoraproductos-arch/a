@@ -518,6 +518,31 @@
     };
   }
 
+  /* Ronda 62B (03-12-2026): las investigaciones que se arman con la base ya
+     verificada (herramientas/auditorias_base.py). No viven en AUDIT_DB: la
+     pagina trae su entrada en #auBase, hecha al generar con las cifras de
+     su modulo. Aqui solo se pinta: ni una cifra se escribe ni se calcula. */
+  function desdeBase() {
+    var el = document.getElementById('auBase');
+    if (!el) return null;
+    var A = JSON.parse(el.textContent);
+    var f = A.fuentes || [];
+    return {
+      cont: A.cont || [],
+      mapaTit: A.mapaTit, mapaBtn: A.mapaBtn,
+      rastroTit: A.rastroTit,
+      rastroEst: A.rastroEst || 'oficial',
+      rastro: A.rastro || [],
+      agendaTit: A.agendaTit, agendaTxt: A.agendaTxt, agenda: A.agenda || [],
+      escena: { tipo: 'serie', tit: A.serieTit, txt: A.serieTxt, serie: A.serie || [] },
+      hallazgo: A.que,
+      pendiente: A.falta,
+      pendienteId: A.pendiente_id || null,
+      fuente: f.map(function (x) { return x.doc; }).join('; ') + '.',
+      acciones: (A.acciones || []).concat(f.slice(0, 2).map(function (x) { return { txt: 'Abrir el documento: ' + x.doc, url: x.url }; }))
+    };
+  }
+
   var ARMA = {
     'tren-maya': function () { return desdeExpediente('tren-maya'); },
     'dos-bocas': function () { return desdeExpediente('dos-bocas'); },
@@ -564,7 +589,9 @@
   }
 
   // --- 1. El dinero, paso a paso -------------------------------------------
+  var VER = 'Ver gasto';
   function htmlMapa(p) {
+    VER = p.mapaBtn || VER;
     var cajas = p.cont.map(function (c, i) {
       var cifra = (c.v !== undefined)
         ? '<span class="au-paso-v num-tabular" data-v="' + c.v + '" data-f="' + c.f + '">' + fmt(0, c.f) + '</span>'
@@ -578,9 +605,9 @@
         '</div>';
     }).join('');
     return '<section class="au-sec" aria-labelledby="auMapaTit">' +
-      '<div class="au-sec-cab"><h2 class="au-sec-tit" id="auMapaTit"><span class="au-num" aria-hidden="true">1</span> El dinero, paso a paso</h2>' +
-      '<p class="au-sec-txt">Las cuentas arrancan en cero. Pulsa «Ver gasto» y sube cada una hasta su cifra, con su fuente.</p></div>' +
-      '<div class="au-mandos"><button type="button" class="au-btn" id="auVer">▶ Ver gasto</button>' +
+      '<div class="au-sec-cab"><h2 class="au-sec-tit" id="auMapaTit"><span class="au-num" aria-hidden="true">1</span> ' + esc(p.mapaTit || 'El dinero, paso a paso') + '</h2>' +
+      '<p class="au-sec-txt">Las cuentas arrancan en cero. Pulsa «' + esc(VER) + '» y sube cada una hasta su cifra, con su fuente.</p></div>' +
+      '<div class="au-mandos"><button type="button" class="au-btn" id="auVer">▶ ' + esc(VER) + '</button>' +
       '<span class="au-estado" id="auVerEst" role="status">Las cuentas están en cero.</span></div>' +
       '<div class="au-mapa" id="auMapa">' + cajas + '</div></section>';
   }
@@ -594,8 +621,8 @@
         zona.querySelectorAll('[data-v]').forEach(function (el) { el.textContent = fmt(0, el.dataset.f); });
         zona.classList.remove('au-listo');
         estado = 'cero';
-        btn.textContent = '▶ Ver gasto';
-        est.textContent = 'Las cuentas volvieron a cero. Pulsa «Ver gasto» para contar de nuevo.';
+        btn.textContent = '▶ ' + VER;
+        est.textContent = 'Las cuentas volvieron a cero. Pulsa «' + VER + '» para contar de nuevo.';
         return;
       }
       estado = 'contando';
@@ -877,7 +904,7 @@
       var k = r.url ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.k) + ' ↗</a>' : esc(r.k);
       return '<li class="au-fila">' +
         '<div class="au-fila-cab"><span class="au-fila-k">' + k + (r.est ? ' ' + chip(r.est) : '') + '</span>' +
-        '<span class="au-fila-v num-tabular">' + r.v.toFixed(1) + ' millones' + (r.pct !== undefined ? ' · ' + r.pct.toFixed(1) + '%' : '') + '</span></div>' +
+        '<span class="au-fila-v num-tabular">' + (r.tx ? esc(r.tx) : r.v.toFixed(1) + ' millones' + (r.pct !== undefined ? ' · ' + r.pct.toFixed(1) + '%' : '')) + '</span></div>' +
         '<span class="au-riel"><span class="au-barra" data-w="' + (r.v / mayor * 100).toFixed(2) + '" style="width:0%"></span></span>' +
         (r.sub ? '<span class="au-fila-sub">' + esc(r.sub) + '</span>' : '') +
       '</li>';
@@ -891,7 +918,7 @@
       var k = r.url ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.k) + ' ↗</a>' : (r.href ? '<a href="' + esc(r.href) + '">' + esc(r.k) + ' ➔</a>' : esc(r.k));
       return '<li class="au-fila">' +
         '<div class="au-fila-cab"><span class="au-fila-k">' + k + (r.est ? ' ' + chip(r.est) : '') + '</span>' +
-        '<span class="au-fila-v num-tabular">' + fmt(r.v, 'mdp1') + '</span></div>' +
+        '<span class="au-fila-v num-tabular">' + (r.tx ? esc(r.tx) : fmt(r.v, 'mdp1')) + '</span></div>' +
         '<span class="au-riel"><span class="au-barra" data-w="' + (r.v / mayor * 100).toFixed(2) + '" style="width:0%"></span></span>' +
         (r.sub ? '<span class="au-fila-sub">' + esc(r.sub) + '</span>' : '') +
       '</li>';
@@ -900,6 +927,20 @@
       '<div class="au-sec-cab"><h2 class="au-sec-tit" id="auRasTit"><span class="au-num" aria-hidden="true">3</span> ' + esc(p.rastroTit) + (p.rastroEst ? ' ' + chip(p.rastroEst) : '') + '</h2>' +
       '<p class="au-sec-txt">Renglón por renglón. Cada nombre con ↗ abre el documento oficial.</p></div>' +
       '<ul class="au-rastro" id="auRastro">' + filas + '</ul></section>';
+  }
+
+  /* Ronda 62B: una lista de fechas (el calendario del DOF), cada una con su
+     documento. Sin barras: una fecha no se mide. */
+  function htmlAgenda(p) {
+    if (!p.agenda || !p.agenda.length) return '';
+    return '<section class="au-sec" aria-labelledby="auAgeTit">' +
+      '<div class="au-sec-cab"><h2 class="au-sec-tit" id="auAgeTit">' + esc(p.agendaTit) + '</h2>' +
+      '<p class="au-sec-txt">' + esc(p.agendaTxt || '') + '</p></div>' +
+      '<ul class="au-rastro au-agenda">' + p.agenda.map(function (r) {
+        return '<li class="au-fila"><div class="au-fila-cab"><span class="au-fila-k">' + esc(r.k) + (r.est ? ' ' + chip(r.est) : '') + '</span></div>' +
+          '<span class="au-fila-k au-agenda-que">' + (r.url ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.tx) + ' ↗</a>' : esc(r.tx)) + '</span>' +
+          (r.sub ? '<span class="au-fila-sub">' + esc(r.sub) + '</span>' : '') + '</li>';
+      }).join('') + '</ul></section>';
   }
 
   // --- 4 y 5. Lo que se encontro y a donde seguir ----------------------------
@@ -921,12 +962,12 @@
 
   // --- Arranque -------------------------------------------------------------
   var id = raiz.dataset.id, p = null;
-  try { p = ARMA[id] ? ARMA[id]() : null; } catch (err) { p = null; }
+  try { p = ARMA[id] ? ARMA[id]() : desdeBase(); } catch (err) { p = null; }
   if (!p) {
     raiz.innerHTML = '<p class="au-pendiente">' + chip('pendiente') + ' La base no trae todavía los datos de esta auditoría.</p>';
     return;
   }
-  raiz.innerHTML = htmlMapa(p) + htmlEscena(p) + htmlRastro(p) + htmlCierre(p);
+  raiz.innerHTML = htmlMapa(p) + htmlEscena(p) + htmlRastro(p) + htmlAgenda(p) + htmlCierre(p);
   armarMapa();
   armarReparto();
   if (p.escena.tipo === 'reloj') armarReloj(p);

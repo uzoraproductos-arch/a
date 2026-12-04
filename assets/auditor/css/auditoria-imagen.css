@@ -332,6 +332,8 @@
 .au-fila-k { font-size: 14.5px; font-weight: 700; color: #1c2a44; min-width: 0; }
 .au-fila-k a { color: var(--civ-azul-medio); }
 .au-fila-v { font-family: var(--font-mono, monospace); font-size: 14px; font-weight: 800; color: var(--civ-azul); white-space: nowrap; }
+/* Ronda 62B: en celular, una cifra larga (un rango en pesos) baja de renglón en vez de ensanchar la página. */
+@media (max-width: 640px) { .au-fila-cab { flex-wrap: wrap; } .au-fila-k { flex: 1 1 100%; } .au-fila-v { white-space: normal; } }
 .au-riel { display: block; height: 10px; border-radius: 5px; background: #e8edf5; overflow: hidden; }
 .au-barra { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, #f59e0b, #fbbf24); }
 .au-fila-sub { font-size: 13px; color: #5b6880; }
