@@ -21,14 +21,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261203f">
-  <script src="assets/auditor/js/iconos.js?v=20261203f"></script>
-  <script src="assets/auditor/js/acceso.js?v=20261203f"></script>
-  <script src="assets/auditor/js/tokens.js?v=20261203f"></script>
-  <script src="assets/auditor/js/volver-auditor.js?v=20261203f" defer></script>
-  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261203f">
-  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261203f">
-  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261203f">
+  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261204a">
+  <script src="assets/auditor/js/iconos.js?v=20261204a"></script>
+  <script src="assets/auditor/js/acceso.js?v=20261204a"></script>
+  <script src="assets/auditor/js/tokens.js?v=20261204a"></script>
+  <script src="assets/auditor/js/volver-auditor.js?v=20261204a" defer></script>
+  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261204a">
+  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261204a">
+  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261204a">
 </head>
 <body data-pagina="apartado">
   <!--carcasa-->
@@ -189,6 +189,7 @@
           <a href="#codigos">Si pides o canjeas un código de acceso</a>
           <a href="#ia">Si le pides algo a la inteligencia artificial</a>
           <a href="#buzon">Las cuentas del Auditor y el buzón de aprendizaje</a>
+          <a href="#agora">El Ágora: qué se guarda y cómo pedir el retiro</a>
           <a href="#uso">Cómo medimos el uso de la plataforma</a>
           <a href="#terceros">Servicios de terceros</a>
           <a href="#seguridad">Cómo protegemos la información</a>
@@ -237,7 +238,7 @@
 <li><b>Mi Auditavisión</b> (<code>av-mia</code>): Los RFC de tus proveedores, el resumen de las revisiones que guardas y, para el aviso del Vigía de proveedores, la situación en la lista 69-B que viste de cada uno y el corte del SAT de tu última visita. Nunca sale del navegador; lo borras con «🗑️ Borrar todo mi tablero».</li>
 <li><b>El seguimiento de tus hallazgos</b> (<code>av-hallazgos</code>): Las señales que guardas desde el Lector de facturas o que anotas a mano en Mi Auditavisión, hasta 200: su título, su detalle, el RFC (tapado si es de una persona física), los folios fiscales, y el estado que tú le pones (por revisar, aclarado o descartado) con su fecha y tu nota. Nunca guarda el XML. Nunca sale del navegador; lo borras ahí mismo, uno por uno o todo.</li>
 <li><b>Las columnas que sigues</b> (<code>av-sigo</code>): Cuáles casos de Verificamos sigues y qué versión viste, para avisarte cuando cambian.</li>
-<li><b>Ágora cívica</b> (<code>auditavision_foro_debates y otras</code>): Tus hilos, tus apoyos y el seudónimo que elijas. No se publican: viven solo en tu navegador.</li>
+<li><b>Ágora cívica</b> (<code>auditavision_agora_perfil, auditavision_agora_enviados y otras</code>): El seudónimo, el lugar, la línea y el color que elijas (<code>auditavision_agora_perfil</code>); lo que enviaste a revisión, con su texto y en qué va, para «Mis publicaciones» (<code>auditavision_agora_enviados</code>, hasta 80); cuáles hilos respaldaste (<code>auditavision_agora_respaldos</code>); un identificador al azar para no contar dos veces tu respaldo o tu reporte (<code>auditavision_agora_sesion</code>); la última copia del muro, por si no hay conexión (<code>auditavision_agora_muro</code>), y los borradores de la versión de prueba, que nunca salieron de tu navegador (<code>auditavision_foro_debates</code>). Lo que envías a revisión sí llega a nuestra base: abajo, en «El Ágora».</li>
 <li><b>Preferencias de las herramientas</b> (<code>av-am-reloj, crReloj y otras</code>): Cómo dejaste un reloj, una unidad o un filtro.</li>
 <li><b>Tu lista de blindaje antilavado</b> (<code>av-pld-blindaje</code>): Cuáles puntos de la lista del Simulador y Proyector de Cumplimiento Antilavado marcaste como resueltos. Nunca guarda montos, tu perfil ni datos tuyos o de tus clientes: lo que escribes en el simulador se calcula en tu navegador y no se guarda. Se borra con el botón de esa lista.</li>
 <li><b>Tu lista de blindaje fiscal</b> (<code>av-fiscal-blindaje</code>): Cuáles puntos de la lista del Simulador y Blindaje Fiscal 2027 marcaste como resueltos. Nunca guarda tus ingresos, tus gastos ni ningún monto: lo que escribes en el simulador no se guarda en ningún lado. La borras ahí mismo, con su botón.</li>
@@ -278,6 +279,21 @@
         <p><b>Las cuentas fiscales se hacen en tu navegador.</b> Cuando le escribes al Auditor una pregunta con montos («¿cuánto pago si cobro tanto al mes?»), la cuenta se hace en tu propia pantalla: <b>tus ingresos, tus gastos y tus montos no se envían a ningún servidor</b>. Por eso esa respuesta no ofrece dictamen, cuyo enlace llevaría tu pregunta en la dirección. Si esa pregunta se anota en «Lo que aún no sé» o la marcas con «No era lo que buscaba», sale ya sin montos ni datos personales. La plática sí queda, como siempre, en tu navegador, hasta que cierras la pestaña o la limpias.</p>
 <p><b>El buzón de aprendizaje es voluntario.</b> Bajo cada respuesta está el botón «¿No resolvió tu duda? Envíala para investigar». Nada sale si no lo pulsas y luego confirmas con «Enviar al buzón». Antes de enviar, tu navegador cambia lo que parezca un RFC, una CURP, un correo o un teléfono por su marca, y cada monto por <code>[MONTO]</code>, y te enseña el texto exacto que saldría. <b>Ese filtro es automático y no reconoce nombres de personas ni domicilios: revisa el texto y no los escribas.</b></p>
 <p><b>Qué se guarda</b> en nuestra base (Supabase): la pregunta ya anonimizada, el modo del chat, si había quedado sin respuesta, cuántas veces ha llegado esa misma duda y la versión del sitio. <b>No se guarda tu nombre, tu correo ni la huella de tu conexión junto a la pregunta</b>; una huella cifrada de la conexión (no tu dirección IP) se usa solo para limitar los envíos por hora. La función vuelve a pasar el filtro y la base rechaza lo que todavía traiga un correo o un monto. <b>Para qué:</b> para saber qué le falta a la base y cotejarlo contra su documento oficial. <b>Quién lo ve:</b> solo la administración, con sesión de dos factores. Como no sabemos quién la mandó, no se le contesta a nadie en lo individual. <b>Cuánto tiempo:</b> mientras sirva para mejorar la base; lo que la administración descarta se borra solo a los 12 meses.</p>
+        </div>
+      </section>
+
+      <section class="apartado-seccion" id="agora" aria-labelledby="agora-tit">
+        <div class="apartado-seccion-cab">
+          <h2 class="apartado-seccion-titulo" id="agora-tit"><span class="sr-only"></span>El Ágora: qué se guarda y cómo pedir el retiro</h2>
+          <p class="apartado-seccion-texto">El muro es público y compartido; lo que envías se revisa antes de publicarse (04-12-2026).</p>
+        </div>
+        <div class="apartado-bloque">
+        <p><b>El Ágora es un muro público.</b> Lo que envías desde <a href="herramienta-inspector-pregunta.html?q=el%20%C3%81gora&amp;modo=inspector&amp;abre=agora.html">el Ágora</a> o desde Comunidad (un hilo o una réplica) llega a nuestra base (Supabase) y entra a una cola de <b>moderación previa</b>: una persona de la administración, con sesión de dos factores, lo lee antes de que aparezca. Cuando se aprueba, <b>lo puede leer cualquiera</b>. Nada de un tercero aparece en el muro sin esa revisión.</p>
+<p><b>Qué se guarda de una publicación:</b> el seudónimo con el que firmas y el color de tu avatar, su etiqueta, su tema, tu tesis, tu argumento, el enlace de tu fuente si pusiste uno, las fechas y su estado (en revisión, publicada, rechazada u oculta). <b>No se guarda tu nombre, tu correo, tu teléfono ni la huella de tu conexión junto a lo que publicas</b>, y no hay cuenta: el lugar y la línea de tu perfil se quedan en tu navegador. Un seudónimo no está reservado para nadie y no acredita quién eres.</p>
+<p><b>Datos personales: tres filtros.</b> Antes de enviar, tu navegador te avisa si el texto parece traer un correo, un RFC, una CURP o un teléfono; nuestra base cambia lo que todavía lo parezca por su marca, y la tabla rechaza lo que quede. <b>Esos filtros son automáticos y no reconocen nombres de personas ni domicilios</b>: por eso además hay una persona que revisa, y por eso te pedimos no escribir datos personales, tuyos ni de nadie.</p>
+<p><b>Respaldos y reportes.</b> Al respaldar un hilo o reportar una publicación se guarda una huella cifrada (un resumen que mezcla tu conexión con un número al azar de tu navegador; <b>no es tu dirección IP ni se puede regresar a ella</b>), solo para no contar dos veces el mismo respaldo o el mismo reporte. Del reporte se guarda su motivo y el detalle que escribas. Otra huella cifrada de la conexión limita cuántos envíos se aceptan por hora, como en el resto de la plataforma. <b>Nadie de fuera lee los respaldos ni los reportes</b>: el público solo ve el contador de cada hilo.</p>
+<p><b>Cómo pedir el retiro de una publicación.</b> Si es tuya, usa <b>«Pedir retiro»</b> en la propia publicación (es el botón «Reportar», con el motivo «Es mía y quiero que se retire»). Si te alude o trae datos tuyos, usa «Reportar» con el motivo que corresponda, o escribe al responsable (abajo, en «Tus derechos»); si además quieres responder, está el <a href="planisferio-ficha-derecho-de-replica.html">derecho de réplica</a>. Como no hay cuentas, no podemos comprobar quién escribió algo: una persona de la administración revisa cada solicitud y, si procede, <b>oculta la publicación del muro</b>. Un reporte no oculta nada por sí solo.</p>
+<p><b>Quién lo ve y cuánto tiempo.</b> Lo publicado, cualquiera, mientras siga en el muro. Lo que está en revisión, lo rechazado, lo oculto y los reportes, solo la administración; cada decisión de moderación queda en su bitácora, sin el texto de la publicación. <b>Lo rechazado y lo oculto se borra solo a los 6 meses</b>, igual que los reportes ya atendidos. Tu navegador recuerda lo que enviaste para enseñarte en qué va; esa lista la borras ahí mismo.</p>
         </div>
       </section>
 
@@ -372,11 +388,11 @@
       <a class="apartado-volver apartado-indice" href="indice.html">🗂️ Índice general</a>
       <a class="apartado-volver" href="aviso-de-privacidad.html">🔒 Aviso de privacidad</a>
       <a class="apartado-volver" href="derecho-de-replica.html">✉️ Derecho de réplica</a>
-      <span class="apartado-pie-txt">Auditavisión · Toda cifra lleva su fuente oficial. Versión publicada: <b>20261203f</b></span>
+      <span class="apartado-pie-txt">Auditavisión · Toda cifra lleva su fuente oficial. Versión publicada: <b>20261204a</b></span>
     </div>
   </footer>
 
-  <script src="assets/auditor/js/apartados.js?v=20261203f"></script>
-  <script src="assets/auditor/js/comunidad.js?v=20261203f"></script>
+  <script src="assets/auditor/js/apartados.js?v=20261204a"></script>
+  <script src="assets/auditor/js/comunidad.js?v=20261204a"></script>
 </body>
 </html>

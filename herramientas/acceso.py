@@ -382,6 +382,8 @@ HOJAS = [
     ('aprendizaje', 'matraz', 'Aprendizaje'),
     # Ronda 50: la mesa de redacción verificada del Noticiero (borradores del radar y de la administración).
     ('redaccion', 'periodico', 'Redacción'),
+    # Ronda 63: la moderación previa de El Ágora (la cola de hilos y réplicas, los reportes y el fijado).
+    ('agora', 'personas', 'Ágora'),
     ('bitacora', 'documento', 'Bitácora'),
     ('acceso', 'escudo', 'Mi acceso'),
     # Ronda 7 (22-11-2026): la antigua Enciclopedia, solo para la administración (traslado.py).
@@ -532,6 +534,39 @@ def _redaccion():
         ', '.join(MEDIOS_NT[:-1]) + ' y ' + MEDIOS_NT[-1], medios, ops, temas)
 
 
+# Ronda 63: la hoja «Ágora», la moderación previa de la red social cívica de Comunidad. Los estados son los de las
+# tablas agora_hilos y agora_replicas y los motivos, los de agora_reportes (herramientas/prueba_agora.py lo revisa).
+ESTADOS_AG = [('pendiente', 'En revisión'), ('publicado', 'Publicado'), ('rechazado', 'Rechazado'), ('oculto', 'Oculto')]
+MOTIVOS_AG = [('datos_personales', 'Trae datos personales'), ('odio', 'Odio, amenazas o ataque a una persona'),
+              ('suplantacion', 'Suplanta a una persona o institución'), ('spam', 'Publicidad o texto repetido'),
+              ('retiro', 'Quien la publicó pide retirarla'), ('otro', 'Otro motivo')]
+
+
+def _agora():
+    ops = ''.join('<option value="%s"%s>%s</option>' % (v, ' selected' if v == 'pendiente' else '', t) for v, t in ESTADOS_AG)
+    motivos = ''.join('<option value="%s">%s</option>' % m for m in MOTIVOS_AG)
+    return ('      <h3>Moderación del Ágora <span class="ac-chip ac-sin_usar" id="acAgCuenta"></span></h3>\n'
+            '      <details class="ac-nota"><summary>Cómo se modera y qué cuidar</summary>\n'
+            '      <p class="ac-ayuda">Todo hilo y toda réplica que alguien envía desde Comunidad llega aquí «En revisión». Nada aparece en el muro hasta que pulsas «Aprobar». '
+            '«Rechazar» es para lo que no debe salir; «Ocultar» retira del muro algo que ya estaba publicado, y «Fijar» deja un debate publicado arriba del muro (tres a la vez como mucho).</p>\n'
+            '      <p class="ac-ayuda">Antes de aprobar, revisa las seis reglas del Ágora: argumentos y no personas, nada de datos de terceros, cero odio y cero amenazas, y que el seudónimo no suplante a nadie. '
+            'El filtro automático cambia por su marca lo que parece un correo, un RFC, una CURP o un teléfono, pero no reconoce nombres de personas ni domicilios: eso lo ves tú. '
+            'A las personas privadas no se les nombra, y una acusación no es una condena.</p>\n'
+            '      <p class="ac-ayuda">Aprobar no es verificar: el Ágora no coteja lo que publica un lector, y una alerta ciudadana no es una denuncia. '
+            'Un reporte no oculta nada solo: decides tú, y al decidir sobre una publicación sus reportes quedan atendidos. Quien pide el retiro de algo suyo no puede probar que es suyo (no hay cuentas): valóralo con el texto. '
+            'Cada decisión queda en la Bitácora, sin el texto; lo rechazado y lo oculto se borra a los 6 meses. El texto de una publicación no se edita: se aprueba o no.</p></details>\n'
+            '      <div class="ac-orden">\n'
+            '        <label class="ac-busca">Estado <select class="ac-campo" id="acAgEstado"><option value="">Todos</option>%s</select></label>\n'
+            '        <label class="ac-busca">Qué <select class="ac-campo" id="acAgTipo"><option value="">Hilos y réplicas</option><option value="hilo">Solo hilos</option>'
+            '<option value="replica">Solo réplicas</option><option value="reportes">Solo con reportes</option></select></label>\n'
+            '        <label class="ac-busca">Buscar <input class="ac-campo" id="acAgBusca" type="search" placeholder="Una palabra del texto o del seudónimo" autocomplete="off"></label>\n'
+            '        <button class="sz-btn ac-chico ac-claro" type="button" id="acAgRecargar">Actualizar</button>\n'
+            '      </div>\n'
+            '      <select id="acAgMotivos" hidden aria-hidden="true" tabindex="-1">%s</select>\n'
+            '      <p class="ac-estado" id="acAgAviso" role="status" aria-live="polite"></p>\n'
+            '      <div class="ac-nt-lista" id="acAgLista"></div>\n') % (ops, motivos)
+
+
 def pagina_panel():
     import auditor_bento
     opciones = ''.join('<option value="%s"%s>%s</option>' % (v, ' selected' if v == '7 days' else '', t) for v, t in DURACIONES)
@@ -586,6 +621,9 @@ def pagina_panel():
               '    </section>\n'
               '    <section class="ac-hoja" id="ac-hoja-redaccion" role="tabpanel" aria-labelledby="ac-tab-redaccion" hidden>\n'
               + _redaccion() +
+              '    </section>\n'
+              '    <section class="ac-hoja" id="ac-hoja-agora" role="tabpanel" aria-labelledby="ac-tab-agora" hidden>\n'
+              + _agora() +
               '    </section>\n'
               '    <section class="ac-hoja" id="ac-hoja-bitacora" role="tabpanel" aria-labelledby="ac-tab-bitacora" hidden>\n'
               + _bitacora() +

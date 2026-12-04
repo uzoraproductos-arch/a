@@ -25,6 +25,8 @@ probada. Falta solo lo que toca al autor: crear la cuenta y poner las llaves.
    ├─ recibir-formulario ──▶ envios          (antispam + 5 envíos / 10 min)
    ├─ pregunta-bot ────────▶ preguntas_bot   («Lo que aún no sé»)
    ├─ aprendizaje ─────────▶ preguntas_aprendizaje   (el buzón de aprendizaje, Ronda 41: dudas anonimizadas en el navegador)
+   ├─ agora ───────────────▶ agora_hilos, agora_replicas, agora_apoyos, agora_reportes
+   │                          (El Ágora en vivo, Ronda 63: todo entra «pendiente»; solo la administración publica)
    ├─ portales ────────────▶ portales_cache  (Banxico SIE; INEGI por verificar)
    ├─ auditor-ia ──────────▶ consultas_ia    (Claude, con cuatro candados; desde la Ronda 42, agente lector con tres herramientas)
    ├─ buscar-web ──────────▶ busquedas_web   (internet: solo enlaces)

@@ -20,6 +20,11 @@ verify_jwt = false
 [functions.aprendizaje]
 verify_jwt = false
 
+# El Ágora en vivo (Ronda 63): la usa cualquier visitante, sin cuenta. Lo que recibe entra «pendiente»;
+# aprobar, rechazar, ocultar y fijar es de la administración, con dos factores, desde el panel.
+[functions.agora]
+verify_jwt = false
+
 # La mesa de redacción del Noticiero revisa sola quién llama: la administración con dos
 # factores o el flujo diario con su llave (RADAR_TOKEN).
 [functions.noticiero-agente]

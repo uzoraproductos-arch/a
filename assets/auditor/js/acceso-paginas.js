@@ -610,7 +610,7 @@
       });
       try { sessionStorage.setItem('av-admin-hoja', id); } catch (e) {}
       if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
-      if (s && !admin.hidden) { if (id === 'tablero' && !cargado.tablero) tablero(); if (id === 'bitacora' && !cargado.bitacora) bitacora(); if (id === 'aprendizaje' && !cargado.aprendizaje) aprendizaje(); if (id === 'redaccion' && !cargado.redaccion) redaccion(); }
+      if (s && !admin.hidden) { if (id === 'tablero' && !cargado.tablero) tablero(); if (id === 'bitacora' && !cargado.bitacora) bitacora(); if (id === 'aprendizaje' && !cargado.aprendizaje) aprendizaje(); if (id === 'redaccion' && !cargado.redaccion) redaccion(); if (id === 'agora' && !cargado.agora) agoraHoja(); }
     }
     raiz.querySelectorAll('[data-hoja]').forEach(function (b, i, todas) {
       b.addEventListener('click', function () { hoja(b.dataset.hoja); });
@@ -973,6 +973,90 @@
     }
     $('acNtRadar').addEventListener('click', function () { radarNt('radar'); });
     $('acNtFeeds').addEventListener('click', function () { radarNt('feeds'); });
+    // ---------------------------------------------------------------------
+    // La moderación previa de El Ágora (Ronda 63). Todo hilo y toda réplica que alguien envía desde Comunidad llega
+    // «pendiente» (la función «agora» nunca publica). Esta hoja lee la cola (agora_cola) y aprueba, rechaza u oculta
+    // (agora_modera), fija un debate (agora_fija) y atiende reportes (agora_reporte_atiende): todo con es_admin().
+    // El texto de una publicación se pinta siempre escapado y no se edita aquí.
+    var ags = { hilos: [], replicas: [], reportes: [] }, AG_ET = {}, AG_MOT = {};
+    [].forEach.call($('acAgEstado').options, function (o) { if (o.value) AG_ET[o.value] = o.textContent; });
+    [].forEach.call($('acAgMotivos').options, function (o) { AG_MOT[o.value] = o.textContent; });
+    var AG_POSTURA = { dato_doc: 'Dato con documento', pregunta: 'Pregunta', replica: 'Réplica', alerta: 'Alerta ciudadana' };
+    var AG_TIPO = { contrapunto: 'Contrapunto', coincidencia: 'Coincidencia', dato: 'Dato adicional', pregunta: 'Pregunta' };
+    function tarjetaAg(x, tipo) {
+      var url = ligaSegura(x.fuente_url), esHilo = tipo === 'hilo';
+      var reps = ags.reportes.filter(function (r) { return esHilo ? r.hilo_id === x.id : r.replica_id === x.id; });
+      var bot = [];
+      if (x.estado !== 'publicado') bot.push('<button class="sz-btn ac-chico sz-btn-of" type="button" data-ag-estado="publicado">Aprobar</button>');
+      if (x.estado === 'pendiente') bot.push('<button class="sz-btn ac-chico ac-claro" type="button" data-ag-estado="rechazado">Rechazar</button>');
+      if (x.estado === 'publicado') bot.push('<button class="sz-btn ac-chico ac-claro" type="button" data-ag-estado="oculto">Ocultar del muro</button>');
+      if (esHilo && x.estado === 'publicado') bot.push('<button class="sz-btn ac-chico ac-claro" type="button" data-ag-fija="' + (x.fijado ? '0' : '1') + '">' + (x.fijado ? 'Quitar el fijado' : 'Fijar arriba del muro') + '</button>');
+      return '<article class="ac-nt ac-ag ac-ag-' + esc(x.estado) + '" data-ag="' + x.id + '" data-ag-tipo="' + tipo + '">' +
+        '<p class="ac-nt-chips"><span class="ac-chip ac-nt-e">' + esc(AG_ET[x.estado] || x.estado) + '</span> ' +
+        '<span class="ac-chip">' + (esHilo ? 'Hilo · ' + esc(AG_POSTURA[x.postura] || x.postura) : 'Réplica · ' + esc(AG_TIPO[x.tipo] || x.tipo)) + '</span> ' +
+        (esHilo ? '<span class="ac-chip">Tema: ' + esc(x.tema_id) + '</span> ' : '') +
+        (x.fijado ? '<span class="ac-chip ac-nt-ok">Fijado</span> ' : '') +
+        (reps.length ? '<span class="ac-chip ac-nt-mal">' + num(reps.length) + (reps.length === 1 ? ' reporte' : ' reportes') + '</span>' : '') + '</p>' +
+        '<p class="ac-nt-origen"><b>' + esc(x.seudonimo) + '</b> · llegó ' + esc(fecha(x.creado_en)) + (x.publicado_en ? ' · publicado ' + esc(fecha(x.publicado_en)) : '') +
+        (esHilo ? ' · ' + num(x.apoyos) + (x.apoyos === 1 ? ' respaldo' : ' respaldos') + ' · ' + num(x.replicas) + (x.replicas === 1 ? ' réplica publicada' : ' réplicas publicadas') : '') + '</p>' +
+        (esHilo ? '<h4>' + esc(x.tesis) + '</h4>' : '<p class="ac-ayuda">Responde al hilo «' + esc(x.hilo_tesis) + '»' + (x.hilo_estado !== 'publicado' ? ' (que ya no está publicado: la réplica no se verá aunque la apruebes)' : '') + '</p>') +
+        '<p class="ac-ag-texto">' + esc(x.contenido) + '</p>' +
+        '<p class="ac-nt-origen">' + (url ? 'Fuente: <a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(url) + '</a>' : 'Sin fuente enlazada') + '</p>' +
+        (reps.length ? '<ul class="ac-ag-reportes">' + reps.map(function (r) {
+          return '<li><b>' + esc(AG_MOT[r.motivo] || r.motivo) + '</b>' + (r.detalle ? ': ' + esc(r.detalle) : '') + ' <small>(' + esc(fecha(r.creado_en)) + ')</small> ' +
+            '<button class="sz-btn ac-chico ac-claro" type="button" data-ag-reporte="' + r.id + '">Atendido, sin mover la publicación</button></li>';
+        }).join('') + '</ul>' : '') +
+        '<label class="ac-nt-et">Nota interna (opcional; no se publica)<input class="ac-campo" data-ag-nota maxlength="300" value="' + esc(x.nota_admin || '') + '" autocomplete="off"></label>' +
+        '<p class="ac-acciones">' + bot.join(' ') + '</p>' +
+        '<p class="ac-estado" data-ag-aviso role="status" aria-live="polite"></p></article>';
+    }
+    function pintaAg() {
+      var est = $('acAgEstado').value, tipo = $('acAgTipo').value, q = limpiaBusca($('acAgBusca').value);
+      var pend = ags.hilos.concat(ags.replicas).filter(function (x) { return x.estado === 'pendiente'; }).length;
+      $('acAgCuenta').textContent = (pend ? pend + ' por revisar' : 'nada por revisar') +
+        (ags.reportes.length ? ' · ' + ags.reportes.length + (ags.reportes.length === 1 ? ' reporte' : ' reportes') : '');
+      var todo = ags.hilos.map(function (x) { return [x, 'hilo']; }).concat(ags.replicas.map(function (x) { return [x, 'replica']; }));
+      var ver = todo.filter(function (p) {
+        var x = p[0];
+        if (est && x.estado !== est) return false;
+        if (tipo === 'reportes') { if (!(+x.reportes > 0)) return false; } else if (tipo && p[1] !== tipo) return false;
+        return !q || limpiaBusca([x.seudonimo, x.tesis || '', x.contenido, x.hilo_tesis || ''].join(' ')).indexOf(q) >= 0;
+      }).sort(function (a, b) {
+        return ((b[0].estado === 'pendiente') - (a[0].estado === 'pendiente')) || (Date.parse(b[0].creado_en) - Date.parse(a[0].creado_en));
+      });
+      $('acAgLista').innerHTML = ver.map(function (p) { return tarjetaAg(p[0], p[1]); }).join('') ||
+        '<p class="ac-ayuda">' + (todo.length ? 'Nada coincide con el filtro.' : 'Todavía no llega ninguna publicación al Ágora.') + '</p>';
+    }
+    function agoraHoja() {
+      cargado.agora = true;
+      $('acAgAviso').textContent = 'Leyendo la cola del Ágora…';
+      return rpc('agora_cola').then(function (j) {
+        j = j || {};
+        ags = { hilos: j.hilos || [], replicas: j.replicas || [], reportes: j.reportes || [] };
+        $('acAgAviso').textContent = ''; pintaAg();
+      }).catch(function (e) {
+        cargado.agora = false;
+        $('acAgAviso').textContent = 'No se pudo leer la cola del Ágora' + motivo(e) + '. Si la migración del Ágora (20261204000001) todavía no llega a Supabase, se sube sola con el flujo «Sube la base de datos».';
+      });
+    }
+    ['acAgEstado', 'acAgTipo'].forEach(function (i) { $(i).addEventListener('change', pintaAg); });
+    $('acAgBusca').addEventListener('input', pintaAg);
+    $('acAgRecargar').addEventListener('click', agoraHoja);
+    $('acAgLista').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-ag-estado], button[data-ag-fija], button[data-ag-reporte]'); if (!b) return;
+      var art = b.closest('[data-ag]'), id = +art.dataset.ag, tipo = art.dataset.agTipo, a = art.querySelector('[data-ag-aviso]');
+      var nota = art.querySelector('[data-ag-nota]').value.trim();
+      art.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
+      a.textContent = 'Guardando…';
+      var que = b.dataset.agReporte ? rpc('agora_reporte_atiende', { p_id: +b.dataset.agReporte })
+        : b.dataset.agFija ? rpc('agora_fija', { p_id: id, p_fijado: b.dataset.agFija === '1' })
+        : rpc('agora_modera', { p_tipo: tipo, p_id: id, p_estado: b.dataset.agEstado, p_nota: nota || null });
+      var dicho = b.dataset.agReporte ? 'Reporte atendido: la publicación no se movió.'
+        : b.dataset.agFija ? (b.dataset.agFija === '1' ? 'Fijado arriba del muro.' : 'Se quitó el fijado.')
+        : b.dataset.agEstado === 'publicado' ? 'Aprobado: ya sale en el muro del Ágora.' : 'Listo: quedó como «' + (AG_ET[b.dataset.agEstado] || b.dataset.agEstado) + '» y no sale en el muro.';
+      que.then(function () { cargado.bitacora = false; return agoraHoja(); }).then(function () { $('acAgAviso').textContent = dicho; })
+        .catch(function (e2) { art.querySelectorAll('button').forEach(function (x) { x.disabled = false; }); a.textContent = 'No se pudo' + motivo(e2) + '.'; });
+    });
     $('acBitQue').addEventListener('change', pintaBit);
     $('acBitBusca').addEventListener('input', pintaBit);
     $('acBitCsv').addEventListener('click', function () {

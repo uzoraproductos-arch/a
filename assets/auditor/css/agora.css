@@ -282,3 +282,32 @@ body.ag-marmol .apartado-cuerpo { padding-top: 14px; }
   .ag-banner-sobre { font-size: 16px; letter-spacing: .08em; }
 }
 @media (prefers-reduced-motion: reduce) { .ag-post { transition: none; } }
+
+/* Ronda 63: el muro compartido con moderación previa. La marca de cada publicación tuya (en revisión, no se publicó,
+   borrador local), el debate fijado, el aviso de conexión y el reporte ciudadano. */
+.ag-comp-modera { font-weight: 600; color: var(--ag-tinta-2); }
+.ag-estado { display: block; margin: 0; min-height: 1.2em; }
+.ag-marca { display: inline-flex; gap: 5px; align-items: center; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 2px 9px; background: #FBF1D9; color: #6B4E06; cursor: help; }
+.ag-marca-rechazado, .ag-marca-oculto, .ag-marca-retirado { background: #F6E3E1; color: #7A1C14; }
+.ag-marca-local { background: #E8ECF3; color: #2F3A4F; }
+.ag-post-mio { border-style: dashed; background: var(--ag-arena); }
+.ag-rep-mia { background: var(--ag-arena); border-radius: 12px; padding: 8px; }
+.ag-fijado { display: flex; gap: 6px; align-items: center; margin: 0 0 4px; font-size: var(--ag-s); font-weight: 700; color: var(--ag-oro); }
+.ag-post-fijado { border-top: 3px solid var(--ag-oro); }
+.ag-conexion { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin: 0; padding: 10px 14px; border-radius: 12px; font-size: 15px;
+  background: var(--ag-carta); border: 1px solid var(--ag-piedra); color: var(--ag-gris); }
+.ag-conexion[hidden] { display: none; }
+.ag-conexion-copia, .ag-conexion-caida { background: #FBF1D9; border-color: #E6D29A; color: #5A4205; }
+.ag-reporte { display: grid; gap: 8px; margin-top: 10px; padding: 12px; border: 1px solid var(--ag-piedra-2); border-radius: 12px; background: var(--ag-arena); }
+.ag-reporte-tit { display: flex; gap: 6px; align-items: center; margin: 0; font-weight: 700; font-size: 15px; color: var(--ag-tinta); }
+.ag-reporte-pie { display: flex; gap: 8px; flex-wrap: wrap; }
+.ag-reporte-nota, .ag-rep-estado { margin: 0; font-size: var(--ag-s); color: var(--ag-gris); }
+.ag-reporte-nota.ag-mal, .ag-rep-estado.ag-mal { color: #8a1c14; font-weight: 600; }
+.ag-rep-estado { grid-column: 1 / -1; min-height: 1.2em; }
+.ag-rep-estado.ag-bien { color: var(--ag-verde); font-weight: 600; }
+.ag-rep-reportar { font-weight: 500; color: var(--ag-gris); min-height: 24px; }
+.ag-modera { margin: 0 0 10px; padding-left: 18px; display: grid; gap: 8px; font-size: 15px; line-height: 1.5; color: var(--ag-texto); }
+@media (max-width: 980px) {
+  .ag-marca, .ag-fijado, .ag-conexion, .ag-reporte-tit, .ag-reporte-nota, .ag-rep-estado, .ag-modera, .ag-comp-nota { font-size: 16px; }
+  .ag-rep-reportar { min-height: 44px; }
+}
