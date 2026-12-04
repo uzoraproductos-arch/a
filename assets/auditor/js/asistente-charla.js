@@ -2417,7 +2417,10 @@
 
     /* ---------- Plática ---------- */
     var SUG_INICIO = ['¿Cuánto debe mi estado?', '¿Qué estado debe más?', '¿Cuánto gana un diputado?', '¿Cuánta lana le llega a Zapopan?'];
+    var DIF = D.dif || null;
     function platica(t) {
+      /* Ronda 64: «¿por qué preguntarte a ti y no a ChatGPT?» (diferencia.py). Respuesta de la plataforma: sin ficha ni dictamen. */
+      if (DIF && new RegExp(DIF.rx).test(t) && !new RegExp(DIF.no).test(t)) return { html: DIF.h, tit: DIF.tit, sug: DIF.sug, entera: 1 };
       if (/^\s*(hola|holi|ola|buen(os|as)? (dias|tardes|noches)|buen dia|que (onda|tal|hubo|hubole|pex|pedo)|quiubo|hey|saludos|buenas)\b/.test(t) && t.trim().split(/\s+/).length <= 5)
         return { html: '<p>¡Hola! ¿Qué quieres saber del dinero público? Pregúntame como le preguntarías a un amigo: cuánto debe tu estado, cuánta lana le llega a tu municipio, cuánto gana un diputado o qué significa algún término.</p>', sug: SUG_INICIO };
       if (/^\s*(gracias|grax|muchas gracias|mil gracias|chido|perfecto|excelente|genial|ok|okay|va|vale|sale|orale|de pelos|que padre|buenisimo)\b/.test(t) && t.trim().split(/\s+/).length <= 5)
