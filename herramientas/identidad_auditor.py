@@ -41,7 +41,7 @@ RX = {
         r'|\bes segur[oa] (usar|subir|usarte|esto|la plataforma|auditavision|darte|poner)\b|\b(mi|la) privacidad\b|\bmis datos (personales|estan)\b'),
     'independencia': (
         r'\bquien (te|los|las|lo|la) (financia|paga|patrocina|mantiene|sostiene)\b|\bquien esta detras\b|\bde quien (eres|son)\b'
-        r'|\bquien es (tu|su|el) dueno\b|\bde donde sale (tu|su|el) dinero\b|\bcomo se (financian|sostienen|mantienen)\s*$|\bcomo se (financia|sostiene|mantiene)n? (auditavision|la plataforma|esto|el auditor)\b'
+        r'|\bquien es (tu|su|el) dueno\b|\bde donde sale (tu|su|el) dinero\b|\bcomo se (financian|sostienen|mantienen)\s*$'
         r'|\b(eres|son|es auditavision|es esto) (de|del) (algun |un |el |la )?(partido|gobierno|morena|pan|pri|oposicion)\b'
         r'|\b(trabajas|trabajan) para (el gobierno|un partido|algun partido|morena|la oposicion)\b'
         r'|\b(eres|son) (independientes?|imparcial(es)?|neutral(es)?)\b|\ba quien (apoyas|apoyan|le vas|le van)\b|\b(tienes|tienen) (sesgo|linea politica)\b'
@@ -97,7 +97,7 @@ NULOS = ['quien eres', 'que puedes hacer', 'hola', 'cuanto cuesta el tren maya',
          'cuanto cobra un diputado', 'que es el dictamen civico independiente', 'que es la e firma', 'quien financia a los partidos politicos',
          'cuanto cuesta el ine', 'como funciona el ramo 33', 'cuanto debe jalisco', 'que partido gobierna jalisco', 'es cierto que cobran por los datos',
          'revisa a mi proveedor en la lista 69 b', 'que es el precio de la vivienda', 'como se financia la deuda publica',
-         'como reviso mis xml']   # abre el Lector de facturas, que es mejor respuesta que la guía
+         'como reviso mis xml', 'como se sostiene auditavision', 'de que vive auditavision', 'que es el glosario']   # abre el Lector de facturas, que es mejor respuesta que la guía
 
 MALAS = ('comprar', 'paga en línea', 'pagar en línea', 'gobiernos, partidos ni', 'ni de gobiernos', 'alucina', 'Ficha técnica de un ente', 'herramienta-calculadora')
 
@@ -208,7 +208,7 @@ def guia():
         '<li><b><a href="planisferio.html">Planisferio</a></b>: el mapa de México por dimensiones, estado por estado y municipio por municipio.</li>'
         '<li><b><a href="noticias-relevantes.html">Noticiero</a></b>: las noticias del dinero público, cotejadas contra su documento.</li>'
         '<li><b><a href="participa.html">Comunidad</a></b>: el Ágora, para debatir con datos; lo que envías se revisa antes de publicarse.</li>'
-        '<li><b><a href="diccionario.html">Biblioteca</a></b>: el glosario, las fuentes, el Centro de Investigaciones y la base en números.</li></ul></div>'
+        '<li><b><a href="diccionario.html">Biblioteca</a></b>: el diccionario de términos, las fuentes, el Centro de Investigaciones y la base en números.</li></ul></div>'
         '<p class="pa-chico">Si una respuesta no era lo que buscabas, dilo con «No era lo que buscaba»: ahí puedes pedir la redacción con IA o mandar tu duda al buzón, sin tus datos. '
         'No es asesoría legal ni fiscal.</p>'
         % (_e(_lista(modos)), _n(con['inspector']), _n(con['pregunta']), _n(con['dictamen']))
