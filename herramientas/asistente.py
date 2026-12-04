@@ -580,6 +580,10 @@ def _charla(d):
             'pld': __import__('pld_simulador').chat(),
             # El fraude, la pregunta general (fraude.py, Ronda 57): cuatro cifras, las dos mediciones, la ley, qué hacer y lo que falta.
             'fra': __import__('fraude').chat(),
+            # Ronda 64: por qué preguntarle al Auditor y no a una IA general (diferencia.py): respuesta de la plataforma, sin ficha.
+            'dif': __import__('diferencia').chat(),
+            # Ronda 64: el Auditor contesta sobre la propia plataforma (negocio, guía, independencia y privacidad).
+            'ide': __import__('identidad_auditor').chat(),
             # Ronda 59: la respuesta de despacho de los demás temas troncales (troncales.py) y el seguimiento contextual por tema y por modo.
             'tro': {k: v for k, v in __import__('troncales').chat(d, num).items() if k != '_base'}, 'sig': __import__('troncales').sigue(),
             # Los rangos del semáforo del Sistema de Alertas, con sus Acuerdos del DOF (sistema_alertas.py, Ronda 14).
@@ -752,7 +756,7 @@ def escribir_base():
     import periodistas
     # Las leyes del dinero en los tres niveles (03-11-2026).
     import leyes_niveles
-    fichas = _fichas(d) + asistente_personajes.fichas() + periodistas.fichas() + __import__('fraude').fichas() + leyes_niveles.fichas(d) + _pendientes() + _paginas()
+    fichas = _fichas(d) + asistente_personajes.fichas() + periodistas.fichas() + __import__('fraude').fichas() + leyes_niveles.fichas(d) + __import__('identidad_auditor').fichas() + _pendientes() + _paginas()
     cuenta = {}
     for f in fichas:
         cuenta[f['t']] = cuenta.get(f['t'], 0) + 1

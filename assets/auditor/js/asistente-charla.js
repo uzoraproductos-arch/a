@@ -2417,7 +2417,17 @@
 
     /* ---------- Plática ---------- */
     var SUG_INICIO = ['¿Cuánto debe mi estado?', '¿Qué estado debe más?', '¿Cuánto gana un diputado?', '¿Cuánta lana le llega a Zapopan?'];
+    var DIF = D.dif || null; var IDE = D.ide || [];
+    function ideResp(t) {
+      for (var ii = 0; ii < IDE.length; ii++)
+        if (new RegExp(IDE[ii].rx).test(t) && !new RegExp(IDE[ii].no).test(t)) return { html: IDE[ii].h, tit: IDE[ii].tit, sug: IDE[ii].sug, entera: 1 };
+      return null;
+    }
     function platica(t) {
+      /* Ronda 64: «¿por qué preguntarte a ti y no a ChatGPT?» (diferencia.py). Respuesta de la plataforma: sin ficha ni dictamen. */
+      if (DIF && new RegExp(DIF.rx).test(t) && !new RegExp(DIF.no).test(t)) return { html: DIF.h, tit: DIF.tit, sug: DIF.sug, entera: 1 };
+      /* Ronda 64: negocio, guía, independencia y privacidad (identidad_auditor.py), en su orden. */
+      var ri = ideResp(t); if (ri) return ri;
       if (/^\s*(hola|holi|ola|buen(os|as)? (dias|tardes|noches)|buen dia|que (onda|tal|hubo|hubole|pex|pedo)|quiubo|hey|saludos|buenas)\b/.test(t) && t.trim().split(/\s+/).length <= 5)
         return { html: '<p>¡Hola! ¿Qué quieres saber del dinero público? Pregúntame como le preguntarías a un amigo: cuánto debe tu estado, cuánta lana le llega a tu municipio, cuánto gana un diputado o qué significa algún término.</p>', sug: SUG_INICIO };
       if (/^\s*(gracias|grax|muchas gracias|mil gracias|chido|perfecto|excelente|genial|ok|okay|va|vale|sale|orale|de pelos|que padre|buenisimo)\b/.test(t) && t.trim().split(/\s+/).length <= 5)
@@ -2810,6 +2820,8 @@
       social: function (q) { var r = socEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'soc' }); },
       antilavado: function (q) { var r = pldResp(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'pld' }); },
       fraude: function (q) { var r = fraResp(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'fra' }); },
+      /* Ronda 64: las preguntas sobre la propia plataforma (identidad_auditor.py) van antes que la aplicación del mismo tema. */
+      plataforma: function (q) { var r = ideResp(plano(q)); if (!r) return null; ultima = q; r.plat = 1; return fin(r, { tipo: '' }); },
       troncal: function (q) { var r = troResp(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'tro' }); },
       fiscal: function (q) { var r = fisCalc(q) || fisResp(plano(q)); if (!r) return null; ultima = q; var f = fin(r, { tipo: 'fis' }); if (r.calc) f.calc = true; return f; },
       sda: function (q) { var r = sdaResp(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'sda' }); },
