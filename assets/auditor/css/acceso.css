@@ -435,6 +435,12 @@ main.apartado:has(.ac-cab) .apartado-cuerpo { padding-top: 16px; }
 .ac-nt-fu { margin: 0; padding-left: 20px; font-size: 16px; display: grid; gap: 4px; }
 .ac-nt .ac-acciones { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .ac-nt .ac-estado, .ac-nt .ac-ojo { margin: 0; }
+/* Ronda 63: la hoja «Ágora» (la moderación previa). Usa las tarjetas de la Redacción; aquí solo lo suyo. */
+.ac-ag-pendiente { border-left-color: #b7791f; }
+.ac-ag-publicado { border-left-color: #1a7f4b; }
+.ac-ag-rechazado, .ac-ag-oculto { background: #f7f9fc; }
+.ac-ag-texto { margin: 0; font-size: 16px; line-height: 1.55; color: #1c2536; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ac-ag-reportes { margin: 0; padding: 10px 12px 10px 28px; display: grid; gap: 8px; font-size: 16px; background: #fdf3f3; border-radius: 10px; color: #5f1717; }
 @media (max-width: 760px) {
   .ac-nt-dos { grid-template-columns: minmax(0, 1fr); }
   .ac-nt, .ac-nt-caja { padding: 14px; }

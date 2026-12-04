@@ -1709,7 +1709,7 @@ _AV_NAVEGADOR = [
     ('Mi Auditavisión', 'av-mia', 'Los RFC de tus proveedores, el resumen de las revisiones que guardas y, para el aviso del Vigía de proveedores, la situación en la lista 69-B que viste de cada uno y el corte del SAT de tu última visita. Nunca sale del navegador; lo borras con «🗑️ Borrar todo mi tablero».'),
     ('El seguimiento de tus hallazgos', 'av-hallazgos', 'Las señales que guardas desde el Lector de facturas o que anotas a mano en Mi Auditavisión, hasta 200: su título, su detalle, el RFC (tapado si es de una persona física), los folios fiscales, y el estado que tú le pones (por revisar, aclarado o descartado) con su fecha y tu nota. Nunca guarda el XML. Nunca sale del navegador; lo borras ahí mismo, uno por uno o todo.'),
     ('Las columnas que sigues', 'av-sigo', 'Cuáles casos de Verificamos sigues y qué versión viste, para avisarte cuando cambian.'),
-    ('Ágora cívica', 'auditavision_foro_debates y otras', 'Tus hilos, tus apoyos y el seudónimo que elijas. No se publican: viven solo en tu navegador.'),
+    ('Ágora cívica', 'auditavision_agora_perfil, auditavision_agora_enviados y otras', 'El seudónimo, el lugar, la línea y el color que elijas (<code>auditavision_agora_perfil</code>); lo que enviaste a revisión, con su texto y en qué va, para «Mis publicaciones» (<code>auditavision_agora_enviados</code>, hasta 80); cuáles hilos respaldaste (<code>auditavision_agora_respaldos</code>); un identificador al azar para no contar dos veces tu respaldo o tu reporte (<code>auditavision_agora_sesion</code>); la última copia del muro, por si no hay conexión (<code>auditavision_agora_muro</code>), y los borradores de la versión de prueba, que nunca salieron de tu navegador (<code>auditavision_foro_debates</code>). Lo que envías a revisión sí llega a nuestra base: abajo, en «El Ágora».'),
     ('Preferencias de las herramientas', 'av-am-reloj, crReloj y otras', 'Cómo dejaste un reloj, una unidad o un filtro.'),
     ('Tu lista de blindaje antilavado', 'av-pld-blindaje', 'Cuáles puntos de la lista del Simulador y Proyector de Cumplimiento Antilavado marcaste como resueltos. Nunca guarda montos, tu perfil ni datos tuyos o de tus clientes: lo que escribes en el simulador se calcula en tu navegador y no se guarda. Se borra con el botón de esa lista.'),
     ('Tu lista de blindaje fiscal', 'av-fiscal-blindaje', 'Cuáles puntos de la lista del Simulador y Blindaje Fiscal 2027 marcaste como resueltos. Nunca guarda tus ingresos, tus gastos ni ningún monto: lo que escribes en el simulador no se guarda en ningún lado. La borras ahí mismo, con su botón.'),
@@ -1779,6 +1779,24 @@ AVISO = {
                     'La función vuelve a pasar el filtro y la base rechaza lo que todavía traiga un correo o un monto. <b>Para qué:</b> para saber qué le falta a la base y cotejarlo contra su documento oficial. '
                     '<b>Quién lo ve:</b> solo la administración, con sesión de dos factores. Como no sabemos quién la mandó, no se le contesta a nadie en lo individual. '
                     '<b>Cuánto tiempo:</b> mientras sirva para mejorar la base; lo que la administración descarta se borra solo a los 12 meses.</p>')},
+        {'id': 'agora', 'titulo': 'El Ágora: qué se guarda y cómo pedir el retiro', 'texto': 'El muro es público y compartido; lo que envías se revisa antes de publicarse (04-12-2026).', 'tarjetas': [],
+         'bloque': ('<p><b>El Ágora es un muro público.</b> Lo que envías desde <a href="agora.html">el Ágora</a> o desde Comunidad (un hilo o una réplica) llega a nuestra base (Supabase) y entra a una cola de <b>moderación previa</b>: '
+                    'una persona de la administración, con sesión de dos factores, lo lee antes de que aparezca. Cuando se aprueba, <b>lo puede leer cualquiera</b>. Nada de un tercero aparece en el muro sin esa revisión.</p>\n'
+                    '<p><b>Qué se guarda de una publicación:</b> el seudónimo con el que firmas y el color de tu avatar, su etiqueta, su tema, tu tesis, tu argumento, el enlace de tu fuente si pusiste uno, las fechas y su estado (en revisión, publicada, rechazada u oculta). '
+                    '<b>No se guarda tu nombre, tu correo, tu teléfono ni la huella de tu conexión junto a lo que publicas</b>, y no hay cuenta: el lugar y la línea de tu perfil se quedan en tu navegador. '
+                    'Un seudónimo no está reservado para nadie y no acredita quién eres.</p>\n'
+                    '<p><b>Datos personales: tres filtros.</b> Antes de enviar, tu navegador te avisa si el texto parece traer un correo, un RFC, una CURP o un teléfono; nuestra base cambia lo que todavía lo parezca por su marca, y la tabla rechaza lo que quede. '
+                    '<b>Esos filtros son automáticos y no reconocen nombres de personas ni domicilios</b>: por eso además hay una persona que revisa, y por eso te pedimos no escribir datos personales, tuyos ni de nadie.</p>\n'
+                    '<p><b>Respaldos y reportes.</b> Al respaldar un hilo o reportar una publicación se guarda una huella cifrada (un resumen que mezcla tu conexión con un número al azar de tu navegador; <b>no es tu dirección IP ni se puede regresar a ella</b>), '
+                    'solo para no contar dos veces el mismo respaldo o el mismo reporte. Del reporte se guarda su motivo y el detalle que escribas. Otra huella cifrada de la conexión limita cuántos envíos se aceptan por hora, como en el resto de la plataforma. '
+                    '<b>Nadie de fuera lee los respaldos ni los reportes</b>: el público solo ve el contador de cada hilo.</p>\n'
+                    '<p><b>Cómo pedir el retiro de una publicación.</b> Si es tuya, usa <b>«Pedir retiro»</b> en la propia publicación (es el botón «Reportar», con el motivo «Es mía y quiero que se retire»). '
+                    'Si te alude o trae datos tuyos, usa «Reportar» con el motivo que corresponda, o escribe al responsable (abajo, en «Tus derechos»); si además quieres responder, está el <a href="derecho-de-replica.html">derecho de réplica</a>. '
+                    'Como no hay cuentas, no podemos comprobar quién escribió algo: una persona de la administración revisa cada solicitud y, si procede, <b>oculta la publicación del muro</b>. '
+                    'Un reporte no oculta nada por sí solo.</p>\n'
+                    '<p><b>Quién lo ve y cuánto tiempo.</b> Lo publicado, cualquiera, mientras siga en el muro. Lo que está en revisión, lo rechazado, lo oculto y los reportes, solo la administración; cada decisión de moderación queda en su bitácora, sin el texto de la publicación. '
+                    '<b>Lo rechazado y lo oculto se borra solo a los 6 meses</b>, igual que los reportes ya atendidos. '
+                    'Tu navegador recuerda lo que enviaste para enseñarte en qué va; esa lista la borras ahí mismo.</p>')},
         {'id': 'uso', 'titulo': 'Cómo medimos el uso de la plataforma', 'texto': 'Para mejorarla, sin saber quién eres (18-11-2026).', 'tarjetas': [],
          'bloque': ('<p>Para saber qué temas interesan, qué páginas sirven y dónde falta información, la plataforma anota en nuestra base '
                     '(Supabase) <b>qué página abres, cuánto tiempo la tienes a la vista y qué liga o botón tocas</b> (la página a la que lleva o el '
@@ -4434,11 +4452,32 @@ AGORA_REGLAS = [
     ('Cero odio y cero amenazas.', 'Lo que ataque a un grupo o a una persona no tiene lugar aquí.'),
     ('El desacuerdo se replica.', 'Si no estás de acuerdo, responde con tu argumento y tu fuente.'),
 ]
+# Ronda 63 (04-12-2026): el muro ya es compartido y vive en la base, con moderación previa. Lo que todavía no existe se
+# dice como lo que sigue, nunca como si ya operara.
 AGORA_SERVIDOR = [
-    'Muro público: lo que publiques lo leerá cualquiera.',
     'Seguir temas y personas, y avisos cuando alguien te replique.',
-    'Moderación con estas mismas reglas, publicadas y con apelación.',
+    'Apelación de una decisión de moderación, por escrito.',
     'Verificación de fuentes entre pares: quien revisa un enlace lo marca.',
+]
+# Cómo viaja cada etiqueta del compositor a la base (agora_hilos.postura): «aporte» es «dato_doc». Los tipos de réplica
+# y los motivos de un reporte son los de las tablas y los de supabase/functions/_comun/agora.ts:
+# herramientas/prueba_agora.py revisa que los tres digan lo mismo.
+AGORA_SERVIDOR_POSTURA = {'aporte': 'dato_doc'}
+AGORA_TIPOS = [('contrapunto', 'Contrapunto'), ('coincidencia', 'Coincidencia'), ('dato', 'Dato adicional'), ('pregunta', 'Pregunta')]
+AGORA_MOTIVOS = [
+    ('datos_personales', 'Trae datos personales'),
+    ('odio', 'Odio, amenazas o ataque a una persona'),
+    ('suplantacion', 'Suplanta a una persona o institución'),
+    ('spam', 'Publicidad o texto repetido'),
+    ('retiro', 'Es mía y quiero que se retire'),
+    ('otro', 'Otro motivo'),
+]
+# Lo que hace la moderación previa, dicho al lector (columna derecha del Ágora).
+AGORA_MODERA = [
+    ('Nada se publica solo.', 'Tu hilo o tu réplica llega a una cola; una persona de la administración lo lee antes de que aparezca en el muro.'),
+    ('Se revisan las reglas, no las opiniones.', 'Se aprueba lo que cumple las seis reglas del Ágora, piense lo que piense quien lo escribió.'),
+    ('La moderación no coteja cifras.', 'Aprobar una publicación no la vuelve un dato verificado: para eso está «Verificar en el Auditor».'),
+    ('Puedes reportar y pedir el retiro.', 'Cada publicación del muro tiene «Reportar». Un reporte no oculta nada solo: lo decide una persona.'),
 ]
 AGORA_COLORES = ['#1a56b8', '#0f7b4f', '#b45309', '#b3261e', '#6d28d9', '#be185d', '#0e7490', '#334155']
 
@@ -4458,7 +4497,8 @@ def agora_red():
     ico = auditor_bento.ico
     # Los íconos de los temas y las posturas no viajan al navegador: el muro los pinta con trazo y color (agora.js).
     temas_json = json.dumps({'temas': [(t[0], '', t[2], t[3]) for t in AGORA_TEMAS], 'posturas': [(x[0], '', x[2]) for x in AGORA_POSTURAS],
-                             'colores': AGORA_COLORES}, ensure_ascii=False)
+                             'colores': AGORA_COLORES, 'compone': list(AGORA_COMPONE), 'aBase': AGORA_SERVIDOR_POSTURA,
+                             'tipos': AGORA_TIPOS, 'motivos': AGORA_MOTIVOS}, ensure_ascii=False)
     opciones = ''.join('<option value="%s">%s</option>' % (t[0], t[2]) for t in AGORA_TEMAS)
     posturas = ''.join(
         '<label class="ag-postura"><input type="radio" name="agPostura" value="%s"%s><span><i class="ag-dot ag-dot-%s" aria-hidden="true"></i>%s</span></label>'
@@ -4473,6 +4513,7 @@ def agora_red():
         % (x[0], esc_attr(x[1]), temas[x[0]][2], x[1], x[2], ico('flecha', 14)) for x in AGORA_PREGUNTAS)
     reglas = '\n'.join('              <li><b>%s</b> %s</li>' % r for r in AGORA_REGLAS)
     servidor = '\n'.join('              <li>%s</li>' % x for x in AGORA_SERVIDOR)
+    modera = '\n'.join('                <li><b>%s</b> %s</li>' % m for m in AGORA_MODERA)
 
     def tit(n, t, i):
         # Cuéntanos y Réplica van sin ancla: sus páginas propias (comunidad.html, derecho-de-replica.html) son las que
@@ -4481,7 +4522,7 @@ def agora_red():
 
     return AGORA_MOLDE.format(
         datos=temas_json.replace('</', '<\\/'), colores=colores, reglas=reglas, posturas=posturas,
-        opciones=opciones, preguntas=preguntas, servidor=servidor,
+        opciones=opciones, preguntas=preguntas, servidor=servidor, modera=modera,
         i_lupa=ico('lupa', 18), i_auditor=ico('panel', 18), i_pluma=ico('pluma', 18), i_flecha=ico('flecha', 16),
         i_check=ico('check', 16), i_azar=ico('mas', 18), i_baja=ico('documento', 18),
         i_dona=ico('boleto', 18), i_bib=ico('libro', 18), i_mios=ico('usuario', 18), i_errata=ico('info', 18),
@@ -4543,9 +4584,10 @@ AGORA_MOLDE = '''<script type="application/json" id="agDatos">{datos}</script>
                     <input id="agFuente" type="url" maxlength="400" placeholder="https://… (ASF, DOF, Hacienda, INEGI)"></div>
                 </div>
                 <p class="ag-comp-nota">Una alerta ciudadana no es una denuncia: para eso están las <a href="garantias.html">Garantías cívicas</a>.</p>
+                <p class="ag-comp-nota ag-comp-modera">Moderación previa: lo que envías pasa a revisión antes de publicarse en el muro. No escribas datos personales, tuyos ni de nadie.</p>
                 <div class="ag-comp-pie"><span class="ag-cuenta" id="agCuenta">0 / 1200</span>
-                  <span class="ag-estado" id="agEstado" role="status"></span>
-                  <button type="submit" class="ag-btn ag-btn-of">Publicar</button></div>
+                  <button type="submit" class="ag-btn ag-btn-of">Enviar a revisión</button></div>
+                <p class="ag-estado" id="agEstado" role="status" aria-live="polite"></p>
               </div>
             </form>
 
@@ -4562,6 +4604,7 @@ AGORA_MOLDE = '''<script type="application/json" id="agDatos">{datos}</script>
               </div>
             </div>
             <div class="ag-chips" id="agTemas" role="group" aria-label="Filtrar por tema"></div>
+            <p class="ag-conexion ag-conexion-cargando" id="agConexion" role="status" aria-live="polite">Leyendo el muro…</p>
             <div class="ag-feed" id="agFeed" aria-live="polite"></div>
           </div>
 
@@ -4580,7 +4623,7 @@ AGORA_MOLDE = '''<script type="application/json" id="agDatos">{datos}</script>
               {t_reglas}
               <ul class="ag-garantias">
                 <li>{i_check}<span>Sin correo obligatorio: firmas con seudónimo.</span></li>
-                <li>{i_check}<span>Sin rastreo: lo que publicas se queda en tu navegador.</span></li>
+                <li>{i_check}<span>Moderación previa: nada aparece en el muro sin revisión.</span></li>
                 <li>{i_check}<span>Cada cifra, con su fuente oficial.</span></li>
               </ul>
               <details class="ag-reglas-mas"><summary>Las seis reglas del Ágora</summary>
@@ -4593,7 +4636,12 @@ AGORA_MOLDE = '''<script type="application/json" id="agDatos">{datos}</script>
                 <li><b>Prueba.</b> Enlaza el documento oficial que sostiene tu dato.</li>
                 <li><b>Propón.</b> Termina con lo que harías tú o con la pregunta que falta responder.</li>
               </ol></details>
-              <details class="ag-reglas-mas ag-pronto"><summary>Lo que llega con el servidor</summary>
+              <details class="ag-reglas-mas"><summary>Cómo se modera</summary>
+              <ul class="ag-modera">
+{modera}
+              </ul>
+              <p class="ag-card-sub">Qué se guarda y cómo pedir el retiro: <a href="aviso-de-privacidad.html#agora">aviso de privacidad</a>.</p></details>
+              <details class="ag-reglas-mas ag-pronto"><summary>Lo que sigue</summary>
               <ul>
 {servidor}
               </ul></details>
@@ -4609,8 +4657,10 @@ AGORA_MOLDE = '''<script type="application/json" id="agDatos">{datos}</script>
         </div>
         <noscript><p class="sv-aviso">El Ágora necesita JavaScript para funcionar.</p></noscript>'''
 
-AGORA_AVISO = ('      <p class="sv-aviso ag-aviso"><span class="sz-et">Versión de prueba</span> Lo que publiques se guarda '
-               '<b>solo en tu navegador</b>: nadie más lo ve todavía. Puedes descargar tus hilos.</p>')
+# Ronda 63: el letrero «Versión de prueba · solo en tu navegador» se retiró; el muro es compartido y se modera antes.
+AGORA_AVISO = ('      <p class="sv-aviso ag-aviso"><span class="sz-et">Moderación previa</span> El muro es compartido: lo que envías pasa a '
+               '<b>revisión antes de publicarse</b> y lo lee cualquiera cuando se aprueba. Firmas con seudónimo y no escribas datos personales. '
+               '<a href="aviso-de-privacidad.html#agora">Qué se guarda y cómo pedir el retiro</a>.</p>')
 
 
 def agora_banner():
@@ -4619,7 +4669,7 @@ def agora_banner():
     dibujo de trazo sobre mármol. Para ponerla basta guardar el .webp en esa ruta y regenerar (sello.py lo hace): no se
     toca el HTML ni el CSS. El texto va en su franja, nunca encima del centro de la ilustración. Sus dos contadores no
     se escriben a mano: uno sale de monetizacion.contadores() (los documentos de la bóveda) y el otro lo cuenta agora.js
-    en el muro del navegador."""
+    en el muro compartido (Ronda 63: las publicaciones aprobadas que devuelve la función «agora»)."""
     import monetizacion
     bov = [c for c in monetizacion.contadores() if c[0] == 'boveda']
     if not bov:
@@ -4639,7 +4689,7 @@ def agora_banner():
             '<p class="ag-banner-baja">Debate ciudadano con documento en mano: pregunta, aporta evidencia y contrasta.</p>'
             '<dl class="ag-banner-cifras">'
             '<div><dt>documentos oficiales con huella en la base</dt><dd>%s</dd></div>'
-            '<div><dt>publicaciones en tu muro, en este navegador</dt><dd id="agCuentaMuro">%s</dd></div></dl></div></div>'
+            '<div><dt>publicaciones aprobadas en el muro compartido</dt><dd id="agCuentaMuro">%s</dd></div></dl></div></div>'
             % (AGORA_FOTO, arte, '{:,}'.format(bov[0][1]), '&ndash;'))
 
 
@@ -4652,7 +4702,7 @@ def agora():
         'padre': ('participa.html', 'Comunidad'),
         'icono': '💬', 'sin_icono_lema': True, 'titulo': 'Ágora cívica', 'lema': 'La red de réplica y diálogo',
         'entrada': ('Pon a debate lo que viste en los números, sostenlo con su fuente y replica a quien piense distinto. '
-                    'Firmas con seudónimo: sin correo, sin teléfono y sin rastreo.'),
+                    'Firmas con seudónimo, sin correo y sin teléfono; lo que envías se revisa antes de publicarse en el muro.'),
         'estilos': ['servicios.css', 'agora.css'],
         'scripts': ['agora.js'],
         'antes': AGORA_AVISO, 'cab_bloque': agora_banner(), **AGORA_CAB,
