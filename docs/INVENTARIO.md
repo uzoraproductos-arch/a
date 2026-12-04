@@ -17,7 +17,7 @@ La Enciclopedia queda fuera porque está congelada.
 | Página | Título | Generador | Enlaces internos | Módulos embebidos | oficial | derivado | pendiente |
 |---|---|---|---:|---:|---:|---:|---:|
 | `administracion-codigos.html` | Administración de códigos · Auditavisión | apartados.py | 44 | 0 | 1 | 1 | 1 |
-| `agora.html` | Ágora cívica · Auditavisión | apartados.py | 52 | 0 | 1 | 1 | 1 |
+| `agora.html` | Ágora cívica · Auditavisión | apartados.py | 54 | 0 | 1 | 1 | 1 |
 | `aprende-auditoria.html` | Cómo se audita · Auditavisión | apartados.py | 58 | 0 | 21 | 1 | 1 |
 | `aprende-fraude-en-numeros.html` | El fraude en números · Auditavisión | apartados.py | 50 | 0 | 15 | 4 | 9 |
 | `aprende-recursos-naturales.html` | Los recursos naturales · Auditavisión | apartados.py | 66 | 0 | 128 | 67 | 2 |
@@ -48,7 +48,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `auditoria-seguro-popular.html` | Seguro Popular: 53.5 millones de afiliados y lo que pasó después · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 7 | 3 | 3 |
 | `auditoria-tren-maya.html` | Tren Maya · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 3 | 4 | 2 |
 | `auditoria-tren-toluca.html` | Tren Interurbano México-Toluca «El Insurgente» · Auditoría en imágenes · Auditavisión | auditorias.py | 91 | 0 | 3 | 5 | 2 |
-| `aviso-de-privacidad.html` | Aviso de privacidad · Auditavisión | apartados.py | 39 | 0 | 2 | 1 | 1 |
+| `aviso-de-privacidad.html` | Aviso de privacidad · Auditavisión | apartados.py | 41 | 0 | 2 | 1 | 1 |
 | `base-al-dia.html` | La base al día · Auditavisión | apartados.py | 40 | 0 | 1 | 1 | 1 |
 | `biblioteca-base.html` | La base en números · Biblioteca del Erario Público · Auditavisión | apartados.py | 61 | 0 | 2 | 2 | 1 |
 | `biblioteca-colecciones.html` | Las colecciones · Biblioteca del Erario Público · Auditavisión | apartados.py | 52 | 0 | 1 | 1 | 1 |
@@ -356,7 +356,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `numeros-se-recauda.html` | Se recauda · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
 | `numeros-se-revisa.html` | Se revisa · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
 | `numeros-trivia-presidentes.html` | El examen de los presidentes · Auditavisión | apartados.py | 41 | 0 | 1 | 1 | 1 |
-| `participa.html` | Comunidad · Auditavisión | apartados.py | 51 | 0 | 1 | 1 | 1 |
+| `participa.html` | Comunidad · Auditavisión | apartados.py | 53 | 0 | 1 | 1 | 1 |
 | `pase-del-auditor.html` | Pase del Auditor Cívico · Auditavisión | apartados.py | 2 | 0 | 0 | 0 | 0 |
 | `pendientes.html` | Registro de pendientes · Auditavisión | apartados.py | 292 | 0 | 1 | 1 | 149 |
 | `periodismo-en-riesgo.html` | Periodismo en riesgo · Auditavisión | apartados.py | 41 | 0 | 12 | 6 | 1 |
@@ -528,7 +528,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-ficha-auditoria-seguro-popular.html` | Seguro Popular: 53.5 millones de afiliados y lo que pasó después · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 7 | 3 | 3 |
 | `planisferio-ficha-auditoria-tren-maya.html` | Tren Maya · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 3 | 4 | 2 |
 | `planisferio-ficha-auditoria-tren-toluca.html` | Tren Interurbano México-Toluca «El Insurgente» · Auditoría en imágenes · Auditavisión | auditorias.py | 93 | 0 | 3 | 5 | 2 |
-| `planisferio-ficha-aviso-de-privacidad.html` | Aviso de privacidad · Auditavisión | apartados.py | 41 | 0 | 2 | 1 | 1 |
+| `planisferio-ficha-aviso-de-privacidad.html` | Aviso de privacidad · Auditavisión | apartados.py | 43 | 0 | 2 | 1 | 1 |
 | `planisferio-ficha-comunidad-erratas.html` | Fe de erratas · Auditavisión | apartados.py | 54 | 0 | 1 | 1 | 1 |
 | `planisferio-ficha-comunidad-tema.html` | Un tema que deberíamos investigar · Auditavisión | apartados.py | 50 | 0 | 1 | 1 | 1 |
 | `planisferio-ficha-derecho-de-replica.html` | Derecho de réplica · Auditavisión | apartados.py | 45 | 0 | 2 | 1 | 1 |
