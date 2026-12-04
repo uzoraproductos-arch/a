@@ -113,6 +113,13 @@ DIM_CORTA = {
     'administracion': 'El gobierno que ejecuta: su gente, su gasto y sus contratos.',
     'penal': 'El fraude que la gente reporta y las carpetas que se abren.',
 }
+
+
+def len_txt(n):
+    """Cuántas lentes trae una dimensión, dicho igual aquí y en planisferio.js (lenTxt): se cuentan de LENTES, nunca se escriben."""
+    return '%d %s para ver en el mapa' % (n, 'lente' if n == 1 else 'lentes')
+
+
 TODO_MARCA = '<!--pl-todo:%s-->'
 
 
@@ -1496,11 +1503,11 @@ def pagina_mapa(base, ref, tres, padron, cuenta, cuanto='', origenes=''):
         nl = sum(1 for l in LENTES if l['dim'] == i)
         if i not in DIM_TRAZO or i not in DIM_CORTA:
             raise SystemExit('planisferio: la dimensión %s no tiene su trazo o su línea corta (DIM_TRAZO y DIM_CORTA)' % i)
-        dims.append('<button type="button" class="pl-dim%s" aria-expanded="false" aria-controls="plTablero" data-dim="%s">'
-                    '<span class="pl-dim-ico" aria-hidden="true">%s</span><span class="pl-dim-n">%s</span>'
-                    '<span class="pl-dim-d">%s</span><small>%s</small></button>' % (
-                        '' if pinta else ' pl-dim-prox', i, trazo(i), nom, DIM_CORTA[i],
-                        ('%d %s' % (nl, 'lente' if nl == 1 else 'lentes')) if pinta else 'Próximamente'))
+        # Ronda 65 (04-12-2026, decisión del autor): la tarjeta lleva solo el nombre. Su línea corta queda de ayuda al pasar el
+        # cursor, y la descripción y el número de lentes se leen dentro, en el encabezado del panel (len_txt()).
+        dims.append('<button type="button" class="pl-dim%s" aria-expanded="false" aria-controls="plTablero" data-dim="%s" title="%s">'
+                    '<span class="pl-dim-ico" aria-hidden="true">%s</span><span class="pl-dim-n">%s</span></button>' % (
+                        '' if pinta else ' pl-dim-prox', i, html.escape(DIM_CORTA[i], quote=True), trazo(i), nom))
     otras = ''.join('<li><span aria-hidden="true">%s</span> <b>%s.</b> %s <a href="%s">Ya está en la Enciclopedia ➔</a></li>' % (
         ico, nom, que, ir) for _, ico, nom, que, ir, _, pinta in DIMENSIONES if ir and not pinta)
     pintadas = [d for d in DIMENSIONES if d[6]]
@@ -1674,6 +1681,7 @@ def pagina_mapa(base, ref, tres, padron, cuenta, cuanto='', origenes=''):
               <button type="button" class="pl-cerrar" id="plCerrar">__X__ Cerrar dimensión</button>
               <h3 class="pl-tab-tit" id="plDimTit">Dimensión %s</h3>
               <p class="pl-tab-q" id="plDimQ">%s</p>
+              <p class="pl-tab-len" id="plDimLen">%s</p>
             </header>
             <div class="pl-barra">
               <label class="pl-busca"><span>🔎 Busca tu estado</span>
@@ -1714,7 +1722,7 @@ def pagina_mapa(base, ref, tres, padron, cuenta, cuanto='', origenes=''):
           <template id="plTplIndice">%s</template>
           <script type="application/json" id="plDatos" data-src="%s"></script>
           <noscript><p>El mapa se colorea con JavaScript; sin él, cada entidad se abre desde esta lista.</p><nav class="pl-indice" aria-label="Las 32 entidades"><ul>__IND__</ul></nav></noscript>''' % (
-        ''.join(dims), d0[0], d0[2].lower(), d0[3], lentes, svg, ''.join(cajones), _bloque_judicial_mapa(base, ref, filas), ''.join(plantillas),
+        ''.join(dims), d0[0], d0[2].lower(), d0[3], len_txt(sum(1 for l in LENTES if l['dim'] == d0[0])), lentes, svg, ''.join(cajones), _bloque_judicial_mapa(base, ref, filas), ''.join(plantillas),
         _cajon('📍', 'Las 32 entidades', 'Elige una entidad para entrar a su portal', 'plTplIndiceTit',
                '<nav class="pl-indice" aria-label="Las 32 entidades, una por una"><ul>%s</ul></nav>' % indice),
         datos_externos('planisferio-datos.json', datos))
@@ -1773,7 +1781,7 @@ def pagina_mapa(base, ref, tres, padron, cuenta, cuanto='', origenes=''):
             # Ronda 31 (27-11-2026, decisión del autor): las diez dimensiones abren cerradas; cada una despliega su panel con
             # el mapa, sus lentes, lo suyo y «Todo lo de esta dimensión». Ya no hay tarjeta del dinero suelta ni sección #todo.
             {'id': 'mapa', 'titulo': 'Elige una dimensión',
-             'texto': 'Toca una y se abre su mapa, con sus lentes y sus páginas.',
+             'texto': '',
              'tarjetas': [], 'bloque': bloque_mapa},
         ] + ([] if not otras else [
             {'id': 'dimensiones', 'titulo': 'Las dimensiones que vienen',
