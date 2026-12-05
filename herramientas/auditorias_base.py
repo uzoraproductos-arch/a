@@ -24,7 +24,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-IDS = ('antilavado-inmobiliario', 'fraude-mexico', 'contratos-69b')
+IDS = ('antilavado-inmobiliario', 'fraude-mexico', 'contratos-69b', 'reforma-fiscal-2027', 'publicidad-oficial', 'crisis-ambiental')
 NUM = re.compile(r'\d[\d,]*(?:\.\d+)?')
 FIJOS = {'69'}   # «lista 69-B» es el nombre de la lista, no una cifra
 _OK = set()
@@ -297,7 +297,232 @@ def _contratos():
     }
 
 
-_ARMA = {'antilavado-inmobiliario': _antilavado, 'fraude-mexico': _fraude, 'contratos-69b': _contratos}
+# ---------------------------------------------------------------- 4. La reforma fiscal y la Ley de Ingresos que viene (Ronda 67)
+def _plano(h):
+    import html
+    return b(html.unescape(re.sub(r'<[^>]+>', '', h)).strip())
+
+
+def _mdp(v):
+    """Millones de pesos de la base, como los dice el chat."""
+    import troncales
+    return b(troncales._m(v))
+
+
+def _reforma():
+    import fiscal_temas as ft
+    import presupuesto_modulos as pm
+    import servicios_planes as sp
+    T = ft.temas()
+    L = pm.lif27()
+    A = L['articulo_1']
+    ley = b(L['documento'])
+    url_lif = L['fuentes']['dof_nota']['url']
+    pend = ['fiscal-rmf-2027', 'fiscal-isr-tarifas-2027', 'fiscal-uma-2027', 'fiscal-salario-minimo-2027']
+
+    def paso(ico, tit, tema, i):
+        c = T[tema]['ci'][i]
+        return {'ico': ico, 'tit': tit, 'txt': b(c['v']), 'etq': b(c['etq']), 'est': c['e']}
+
+    def barra(k, i):
+        c = ft.D(i)['citas'][0]
+        return {'k': k, 'v': ft._v(i), 'tx': b(ft.P(i)), 'sub': b(ft.A(i)), 'url': ft._url(c['fuente']), 'est': ft.estado(i)}
+
+    ids = ['resico-pf-tope-2026', 'resico-pf-tope-2027', 'resico-pm-tope-2026', 'resico-pm-tope-2027', 'iva-opcional-resico-7',
+           'iva-opcional-resico-sin-acreditamiento', 'iva-opcional-resico-aviso']
+    fuentes = [(ley + ', Diario Oficial de la Federación', url_lif)]
+    for i in ids:
+        fuentes += [(f['fu']['tx'], f['fu']['url']) for f in ft.fu(i)]
+    return {
+        'que': ('La %s se publicó en el Diario Oficial el %s y %s. Prevé ingresos por %s: %s sin deuda y %s de financiamiento. Con el paquete cambian reglas '
+                'de impuestos. El tope del RESICO de personas físicas pasa de %s a %s al año, y el de personas morales, de %s a %s. Quien tributa en el RESICO '
+                'puede optar por pagar el IVA con una tasa de %s sobre lo que cobró, como pago definitivo, a cambio de no acreditar el IVA que le trasladaron; '
+                'la tasa general sigue en %s. La retención sobre intereses pasa de %s a %s. Hasta que termine el año valen las cifras vigentes. %s %s'
+                % (ley, b(ft.fecha(L['fecha_publicacion_dof'])), b(ft.RIGE), _mdp(A['total_lif_mdp']), _mdp(A['ingresos_presupuestarios_mdp']),
+                   _mdp(A['ingresos_derivados_financiamientos_mdp']), b(ft.P('resico-pf-tope-2026')), b(ft.P('resico-pf-tope-2027')),
+                   b(ft.P('resico-pm-tope-2026')), b(ft.P('resico-pm-tope-2027')), b(ft.T('iva-opcional-resico-7')), b(ft.T('sin-cambio-iva-general')),
+                   b(T['intereses']['ci'][0]['v']), b(T['intereses']['ci'][1]['v']), _plano(pm.pef27_estado()), b(ft.NO_ASESORIA))),
+        'quien': ('El Ejecutivo propone el Paquete Económico por conducto de la Secretaría de Hacienda. El Congreso de la Unión aprueba la Ley de Ingresos y las '
+                  'reformas a las leyes fiscales, y la Cámara de Diputados, el Presupuesto de Egresos. El SAT publica cada año la Resolución Miscelánea Fiscal y '
+                  'sus anexos, con las tarifas; el INEGI, la Unidad de Medida y Actualización, y la CONASAMI, el salario mínimo.'),
+        'falta': _falta(pend),
+        'pendiente_id': pend[0],
+        'mapaTit': 'La reforma, paso a paso', 'mapaBtn': 'Ver los cambios',
+        'rotulos': ('Qué cambia', 'Las cifras de la reforma'),
+        'cont': [
+            {'ico': '🏛️', 'tit': 'Ingresos totales de la Ley de Ingresos que viene', 'txt': _mdp(A['total_lif_mdp']),
+             'etq': '%s, artículo primero; incluye %s de financiamiento' % (ley, _mdp(A['ingresos_derivados_financiamientos_mdp'])), 'est': 'oficial'},
+            paso('🧾', 'RESICO de personas físicas, hoy', 'resico_pf', 0),
+            paso('📈', 'RESICO de personas físicas, con la reforma', 'resico_pf', 1),
+            paso('💼', 'RESICO de personas morales, con la reforma', 'resico_pm', 1),
+            paso('➕', 'IVA opcional para el RESICO', 'iva7', 0),
+            paso('📉', 'Retención sobre intereses, con la reforma', 'intereses', 1),
+            {'ico': '⏳', 'tit': 'Lo que falta por publicar', 'txt': 'Pendiente', 'etq': b(_pend(pend[0])['que']), 'est': 'pendiente', 'pend': pend[0]},
+        ],
+        'serieTit': 'De dónde saldrá el dinero: los ingresos sin deuda, por rubro',
+        'serieTxt': ('Los rubros del artículo primero de la ley, en millones de pesos. Son lo que la ley prevé recaudar, no lo recaudado: '
+                     'lo que de verdad entre se sabrá con la Cuenta Pública.'),
+        'serie': [{'k': b(re.sub(r' \(FMPED\)$', '', r['concepto'])), 'v': r['mdp'], 'tx': _mdp(r['mdp']), 'est': 'oficial', 'url': url_lif} for r in L['_pres']],
+        'rastroTit': 'Los topes del RESICO, antes y después',
+        'rastroEst': 'oficial',
+        'rastro': [barra('Personas físicas, tope vigente', 'resico-pf-tope-2026'), barra('Personas físicas, tope con la reforma', 'resico-pf-tope-2027'),
+                   barra('Personas morales, tope vigente', 'resico-pm-tope-2026'), barra('Personas morales, tope con la reforma', 'resico-pm-tope-2027')],
+        'fuentes': _fu(fuentes),
+        'acciones': [
+            {'txt': 'Simular tu caso: tu régimen, tu declaración anual y tu lista de blindaje', 'href': ft.SIMULADOR},
+            {'txt': 'Leer la reforma completa, con cada cita de la ley', 'href': ft.ARCHIVO},
+            {'txt': 'Abrir el simulador en el Modo Inspector (dice lo que gasta antes de empezar)', 'href': sp.portal_liga(ft.SIMULADOR)},
+            {'txt': 'Ver lo que falta por publicar, con quién lo debe', 'href': ft.ARCHIVO + '#pendientes'},
+        ],
+        '_ruta': (ft.ARCHIVO, 'Explora los números', 'La reforma fiscal y el calendario: cada tope, cada tasa y cada fecha con su cita de la ley', 'Leer la reforma',
+                  ft.SIMULADOR, 'El Simulador y Blindaje Fiscal: tu régimen, tu declaración anual y el comparador, con las tasas de la base', 'Abrir el simulador'),
+    }
+
+
+# ---------------------------------------------------------------- 5. La publicidad oficial en los contratos públicos (Ronda 67)
+def _publicidad():
+    import integrar_al_momento as im
+    import servicios_planes as sp
+    meta = im._cmx_meta()
+    grupos, deps = im._pub_cmx()
+    anios = [b(a) for a in im.PUB_ANIOS]
+    rango = '%s y %s' % (anios[0], anios[-1])
+    mill = lambda v: b('$%s millones' % format(v / 1e6, ',.1f'))
+    circ = lambda v: b('$%s millones' % format(v, ',.0f'))
+    tot, ctos = sum(x['m'] for x in grupos), sum(x['c'] for x in grupos)
+    emp = [e for x in grupos for e in x['emp']]
+    pend = ['red-publicidad-oficial-televisa-multimedios-jornada-1', 'red-publicidad-oficial-televisa-multimedios-jornada-3']
+    nota = 'noticias-al-momento-publicidad-oficial-televisa-multimedios-jornada.html'
+    fu_cmx = (b(meta['fuente']), meta['url'])
+    ico = ['📡', '📰', '📄']
+    return {
+        'que': ('Circuló en medios que el gobierno federal destinó %s a publicidad oficial y que tres grupos de medios concentran %s. Esas dos cifras son lo que '
+                'circuló: no tienen un desglose oficial que la plataforma haya podido cotejar, y quedan como pendientes. Lo que sí está en la base son los '
+                'contratos: en el catálogo de CompraNet y ComprasMX, las %s razones sociales de esos tres grupos suman %s en %s contratos de %s, todos por '
+                'adjudicación directa (%s). Tres límites del catálogo: de cada proveedor guarda solo sus cinco contratos más grandes, los renglones sin RFC no '
+                'se publican y el tipo de procedimiento no viene separado por año. Un importe contratado no es lo pagado: lo ejercido se lee en la Cuenta '
+                'Pública. Tener contratos no es una irregularidad, y una adjudicación directa tampoco lo es por sí sola.'
+                % (circ(im.CIRCULA_PUB['total']), circ(im.CIRCULA_PUB['grupos']), n(len(emp)), mill(tot), n(ctos), rango,
+                   '; '.join('%s, %s en %s contratos' % (b(x['n']), mill(x['m']), n(x['c'])) for x in grupos))),
+        'quien': ('Las dependencias y entidades federales contratan su comunicación social y reportan sus contratos en CompraNet y ComprasMX, que publica la '
+                  'Secretaría Anticorrupción y Buen Gobierno. La Secretaría de Gobernación lleva la política de comunicación social, y la Secretaría de '
+                  'Hacienda publica lo ejercido en la Cuenta Pública. La suma por grupo es de Auditavisión.'),
+        'falta': _falta(pend) + ' ' + b(meta['nota']),
+        'pendiente_id': pend[0],
+        'mapaTit': 'Los contratos, paso a paso', 'mapaBtn': 'Ver los contratos',
+        'rotulos': ('Qué dicen los contratos', 'Cuánto se contrató'),
+        'cont': [{'ico': ico[i % len(ico)], 'tit': b(x['n']), 'txt': mill(x['m']),
+                  'etq': '%s contratos de %s, todos por adjudicación directa. Operación: suma de los importes, antes de impuestos, de sus razones sociales en el catálogo'
+                         % (n(x['c']), rango), 'est': 'derivado'} for i, x in enumerate(grupos)] + [
+            {'ico': '➕', 'tit': 'Los tres grupos juntos', 'txt': mill(tot),
+             'etq': '%s contratos de %s razones sociales. Importe contratado, no pagado' % (n(ctos), n(len(emp))), 'est': 'derivado'},
+            {'ico': '⏳', 'tit': 'El total que circuló', 'txt': circ(im.CIRCULA_PUB['total']),
+             'etq': 'Es la cifra de la afirmación que se coteja, no un dato de la plataforma. ' + b(_pend(pend[0])['que']), 'est': 'pendiente', 'pend': pend[0]},
+        ],
+        'serieTit': 'Los contratos, razón social por razón social',
+        'serieTxt': ('Importe contratado de %s, antes de impuestos, de cada razón social en el catálogo. Solo empresas: las personas físicas no se publican.' % rango),
+        'serie': [{'k': b(e['n']), 'v': round(sum(e['m'].values()) / 1e6, 1), 'tx': mill(sum(e['m'].values())),
+                   'sub': '%s contratos · RFC %s' % (n(sum(e['c'].values())), b(e['rfc'])), 'est': 'derivado', 'url': meta['url']} for e in emp],
+        'rastroTit': 'Lo contratado a los tres grupos, año por año',
+        'rastroEst': 'derivado',
+        'rastro': [{'k': a, 'v': round(sum(e['m'][a] for e in emp) / 1e6, 1), 'tx': mill(sum(e['m'][a] for e in emp)),
+                    'sub': '%s contratos de las %s razones sociales' % (n(sum(e['c'][a] for e in emp)), n(len(emp))), 'url': meta['url'], 'est': 'derivado'}
+                   for a in im.PUB_ANIOS],
+        'fuentes': _fu([fu_cmx, ('Punto de partida, sin verificar: lo que circuló en medios', im.PUB_IP)]),
+        'acciones': [
+            {'txt': 'Buscar a cualquier proveedor en el catálogo histórico de contratistas', 'href': im.CONTRATOS_PAG},
+            {'txt': 'Revisarlo en el Modo Inspector (dice lo que gasta antes de empezar)', 'href': sp.portal_liga(im.CONTRATOS_PAG)},
+            {'txt': 'Leer el cotejo completo, afirmación por afirmación', 'href': nota},
+        ],
+        '_ruta': (im.CONTRATOS_PAG, 'Explora los contratos', 'El catálogo histórico de contratistas: cada proveedor con sus contratos, por año y por nivel de gobierno', 'Abrir el catálogo',
+                  sp.portal_liga(im.CONTRATOS_PAG), 'El Modo Inspector: los contratos de una empresa, la lista del SAT, los sancionados y la ASF', 'Abrir el Inspector'),
+    }
+
+
+# ---------------------------------------------------------------- 6. Agua, fuego y presupuesto ambiental (Ronda 67)
+def _ambiental():
+    import pendientes
+    import recursos_naturales as rn
+    d = pendientes.db()
+    T = rn.temas()
+    C = d['cuentas_ecologicas']
+    PR = d['ambiente']['presupuesto']
+    FA = d['ambiente']['fuentes']
+    refs = {r['id']: r for r in d['referencias_legales']}
+    anio_c = b(str(C['ejercicio']))
+    dano, prot = C['ctada'], C['gasto_proteccion_ambiental']
+    url_c = refs[C['ref_fuente']]['url']
+    pesos = lambda v: _mdp(v / 1e6)
+    pend = ['acuiferos-disponibilidad-nueva', 'ambiente-2', 'ambiente-profepa-rezago']
+    ag, inc = T['rn_agua'], T['rn_incendios']
+
+    def paso(ico, tit, t, i):
+        c = t['ci'][i]
+        return {'ico': ico, 'tit': tit, 'txt': b(c['v']), 'etq': b(c['etq']) + (('. Operación: ' + b(c['op'])) if c.get('op') else ''), 'est': c['e']}
+
+    fuentes = [(f['fu']['tx'], f['fu']['url']) for t in (ag, inc) for f in t['fu'][:2]]
+    fuentes += [('INEGI, %s %s' % (C['titulo'], C['ejercicio']), url_c), (FA['PEF']['doc'], FA['PEF']['url']), (FA['AV2T2026']['doc'], FA['AV2T2026']['url'])]
+    return {
+        'que': ('Tres mediciones que no se mezclan. El agua del subsuelo: %s %s, y lo que se les debe (la %s) es de %s; la disponibilidad es el agua que todavía se puede '
+                'concesionar, no el agua que queda, y un acuífero sin disponibilidad no es lo mismo que uno sobreexplotado: son dos mediciones distintas de la '
+                'CONAGUA. El fuego: %s %s, con %s de %s; %s %s, así que la superficie afectada no es bosque perdido: casi toda es pasto y matorral. '
+                'Y el dinero: el INEGI calcula que el daño ambiental de %s costó %s (%s %% del PIB), mientras el sector público gastó %s en proteger el ambiente; '
+                'son dos cuentas distintas y una no se resta de la otra. El presupuesto ambiental federal (Ramo %s, %s) tiene aprobados %s, de los que se '
+                'habían pagado %s al %s.'
+                % (b(ag['ci'][0]['v']), b(ag['ci'][0]['etq']), b(ag['ci'][1]['etq']), b(ag['ci'][1]['v']),
+                   b(inc['ci'][0]['v']), b(inc['ci'][0]['etq']), b(inc['ci'][1]['v']), b(inc['ci'][1]['etq']), b(inc['ci'][2]['v']), b(inc['ci'][2]['etq']),
+                   anio_c, _mdp(dano['total_mdp']), b(str(dano['pct_pib'])), _mdp(prot['monto_mdp']), b(PR['ramo']), b(PR['nombre']),
+                   pesos(PR['aprobado2026']['valor']), pesos(PR['pagado2026']['valor']), b(PR['pagado2026']['corte']))),
+        'quien': ('La Comisión Nacional del Agua (CONAGUA) mide y publica la disponibilidad de cada acuífero. La Comisión Nacional Forestal (CONAFOR) publica '
+                  'el cierre de cada temporada de incendios. El INEGI calcula el costo del daño ambiental en sus cuentas económicas y ecológicas. La Cámara de '
+                  'Diputados aprueba el presupuesto ambiental, la SEMARNAT y sus órganos lo ejercen y la PROFEPA vigila que se cumpla la ley ambiental.'),
+        'falta': _falta(pend),
+        'pendiente_id': pend[0],
+        'mapaTit': 'El agua, el fuego y el dinero, paso a paso', 'mapaBtn': 'Ver las cifras',
+        'rotulos': ('Qué se sabe', 'Las cifras'),
+        'cont': [
+            paso('💧', 'Acuíferos sin disponibilidad', ag, 0),
+            paso('📉', 'El agua que se le debe al subsuelo', ag, 1),
+            paso('🔥', 'Incendios forestales', inc, 0),
+            paso('🌲', 'Superficie afectada por el fuego', inc, 1),
+            {'ico': '💰', 'tit': 'Lo que costó el daño ambiental', 'txt': _mdp(dano['total_mdp']),
+             'etq': '%s, en %s: %s %% del PIB. Es el costo de agotar y degradar la naturaleza, no un gasto del gobierno' % (b(dano['nombre']), anio_c, b(str(dano['pct_pib']))),
+             'est': dano['estado']},
+            {'ico': '🛡️', 'tit': 'Lo que gastó el sector público en proteger', 'txt': _mdp(prot['monto_mdp']),
+             'etq': 'gasto en protección ambiental de %s; %s' % (anio_c, b(prot['cobertura'])), 'est': prot['estado']},
+            {'ico': '🏛️', 'tit': 'Presupuesto ambiental federal aprobado', 'txt': pesos(PR['aprobado2026']['valor']),
+             'etq': 'Ramo %s, %s; pagado al %s: %s' % (b(PR['ramo']), b(PR['nombre']), b(PR['pagado2026']['corte']), pesos(PR['pagado2026']['valor'])),
+             'est': PR['aprobado2026']['estado']},
+            {'ico': '⏳', 'tit': 'Lo que falta', 'txt': 'Pendiente', 'etq': b(_pend(pend[0])['que']), 'est': 'pendiente', 'pend': pend[0]},
+        ],
+        'serieTit': 'El presupuesto ambiental federal, órgano por órgano',
+        'serieTxt': ('Lo aprobado a cada órgano del ramo ambiental, en millones de pesos. Es gasto público para cuidar el ambiente: '
+                     'no mide el daño ni dice cuánto se reparó.'),
+        'serie': [{'k': b(pendientes.limpio(u['nombre'])), 'v': round(u['aprobado'] / 1e6, 1), 'tx': pesos(u['aprobado']),
+                   'sub': 'pagado al %s: %s' % (b(PR['pagado2026']['corte']), pesos(u['pagado'])), 'est': 'oficial', 'url': FA['PEF']['url']}
+                  for u in sorted(PR['unidades'], key=lambda u: (-u['aprobado'], u['nombre']))],
+        'rastroTit': 'El daño y la protección: dos cuentas que no se restan',
+        'rastroEst': 'oficial',
+        'rastro': [
+            {'k': 'Costo del daño ambiental', 'v': dano['total_mdp'], 'tx': _mdp(dano['total_mdp']),
+             'sub': 'Lo que costó agotar y degradar la naturaleza para producir · INEGI, cuentas económicas y ecológicas', 'url': url_c, 'est': dano['estado']},
+            {'k': 'Gasto público en protección ambiental', 'v': prot['monto_mdp'], 'tx': _mdp(prot['monto_mdp']),
+             'sub': b(prot['cobertura']), 'url': url_c, 'est': prot['estado']},
+        ],
+        'fuentes': _fu(fuentes),
+        'acciones': [
+            {'txt': 'Ver el ambiente estado por estado en el Planisferio', 'href': 'planisferio.html?d=ambiental'},
+            {'txt': 'Todo lo de la dimensión ambiental, página por página', 'href': 'planisferio-dim-ambiental.html'},
+            {'txt': 'Preguntarle al Auditor en Modo Ambientalista', 'href': 'herramienta-inspector-pregunta.html?modo=ambientalista'},
+            {'txt': 'Leer el agua, los incendios y los bosques, con cada documento', 'href': rn.ARCHIVO},
+        ],
+        '_ruta': (rn.ARCHIVO, 'Explora los números', 'Los recursos naturales: los acuíferos, los incendios y la superficie forestal, estado por estado', 'Ver las cifras',
+                  'planisferio.html?d=ambiental', 'La dimensión ambiental del Planisferio: cada lente con su mapa y su documento', 'Abrir el Planisferio'),
+    }
+
+
+_ARMA = {'antilavado-inmobiliario': _antilavado, 'fraude-mexico': _fraude, 'contratos-69b': _contratos,
+         'reforma-fiscal-2027': _reforma, 'publicidad-oficial': _publicidad, 'crisis-ambiental': _ambiental}
 
 
 def entrada(id_):

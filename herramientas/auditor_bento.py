@@ -366,7 +366,7 @@ def _caja():
           <p class="avb-pista" id="avbPista" aria-live="polite">%s</p>
         </div>
         <label class="sr-only" for="avbQ">Pregunta por un RFC, un municipio, una megaobra o una nota</label>
-        <textarea id="avbQ" rows="3" maxlength="600" placeholder="Por ejemplo: ¿quién ganó los contratos de la obra de mi ciudad?" required></textarea>
+        <textarea id="avbQ" rows="3" maxlength="600" placeholder="Escribe tu pregunta" required></textarea>
         <div class="avb-box-abajo">
           <div class="avb-adjuntos" id="avbAdjuntos">
             <label class="avb-adjunta" id="avbSuelta" for="avbArch" title="Se leen en tu navegador: nada se sube y nunca te pedimos la Contraseña del SAT">
