@@ -126,6 +126,19 @@ AUDITORIAS = [
      'Ilustración de un archivo con expedientes unidos por hilos sobre una mesa, maquetas de obra pública y una fachada de utilería bajo una lámpara',
      '📄 Contratos públicos · CompraNet, ComprasMX y SAT', 'Contratos públicos y la lista 69-B del SAT',
      '¿Cuántos contratos públicos tienen las empresas que el SAT publicó en la lista 69-B, y cuáles son una señal para revisar?'),
+    # Ronda 67 (05-12-2026): el segundo lote armado con la base (auditorias_base.py). Las ilustraciones son del autor.
+    ('reforma-fiscal-2027', 'assets/auditor/img/showcase_reforma_fiscal_2027.jpg', 'Ilustración generada con IA',
+     'Ilustración de una balanza en un patio con columnas: en un platillo, libros de leyes, una calculadora y recibos; en el otro, monedas y una gráfica de barras',
+     '🧾 Impuestos y Paquete Económico · Diario Oficial y leyes fiscales', 'Reforma fiscal y Paquete Económico 2027',
+     '¿Qué cambia con la reforma fiscal de 2027, cuánto prevé recaudar la Ley de Ingresos y qué falta por publicar?'),
+    ('publicidad-oficial', 'assets/auditor/img/showcase_publicidad_oficial.jpg', 'Ilustración generada con IA',
+     'Ilustración de una fila de expedientes sellados que sale de un edificio público hasta un escritorio con un megáfono, un periódico y un televisor',
+     '📄 Contratos públicos · CompraNet y ComprasMX', 'Publicidad oficial en los contratos públicos',
+     '¿Cuánto suman los contratos de publicidad oficial de Televisa, La Jornada y Multimedios en el catálogo, y qué parte de lo que circuló sigue sin documento?'),
+    ('crisis-ambiental', 'assets/auditor/img/showcase_crisis_ambiental.jpg', 'Ilustración generada con IA',
+     'Ilustración de un valle en corte: de un lado, bosque y un río sobre un acuífero lleno; del otro, tierra seca, un cerro que se quema y el subsuelo vacío',
+     '🌎 Ambiente · CONAGUA, CONAFOR e INEGI', 'Agua, fuego y presupuesto ambiental',
+     '¿Cuántos acuíferos ya no tienen agua disponible, cuánto se quemó y cuánto se gasta en proteger el ambiente frente a lo que cuesta el daño?'),
 ]
 
 
@@ -137,12 +150,14 @@ TEMAS = [
     ('💸', 'Deuda e ingresos del gobierno', ['deuda-soberana', 'huachicol-fiscal', 'deuda-congreso-2027']),
     ('🔍', 'Contratos, salud y órganos autónomos', ['ine-contratos', 'medicamentos-imss', 'seguro-popular']),
     ('🔎', 'Antilavado, fraude y contratos con la lista 69-B', ['antilavado-inmobiliario', 'fraude-mexico', 'contratos-69b']),
+    ('🧾', 'Reforma fiscal, publicidad oficial y ambiente', ['reforma-fiscal-2027', 'publicidad-oficial', 'crisis-ambiental']),
 ]
 
-# Ronda 62B: las 23 investigaciones anteriores se conservan intactas (candado del autor: en ellas solo cambia el sello).
-# Por eso el lote nuevo se lista al pie de sus propias páginas, en el Centro de Investigaciones, en el Inspector y en la
-# portada, pero todavía no al pie de las anteriores. Vaciar este conjunto las enlaza desde todas.
-SOLO_EN_NUEVAS = {'antilavado-inmobiliario', 'fraude-mexico', 'contratos-69b'}
+# Ronda 62B: el lote nuevo se listaba solo al pie de sus propias páginas (candado del autor: en las 23 anteriores solo
+# cambiaba el sello). Ronda 67 (05-12-2026, aprobado por el autor): el conjunto queda vacío y todas las Auditorías en
+# imágenes se enlazan entre sí en su pie; en las anteriores cambia ese pie y nada de su cuerpo. Una investigación que
+# deba quedar fuera del pie de las demás vuelve a entrar aquí, con decisión del autor.
+SOLO_EN_NUEVAS = set()
 
 
 def _se_lista(i, actual):
@@ -158,11 +173,11 @@ CANALES = [
      ['inversion-megaobras', 'tren-maya', 'dos-bocas', 'aifa', 'tren-toluca', 'megafarmacia', 'agronitrogenados', 'fertinal',
       'estela-luz', 'refineria-tula', 'enciclomedia']),
     ('seguridad', 'Seguridad, Defensa y Justicia', 'escudo', ['bunker-garcia-luna']),
-    ('ambiente', 'Ecocidios, Agua y Ambiente', 'hoja', ['guaymas-gas']),
-    ('contratos', 'Contratos, 69-B y Compras públicas', 'factura', ['ine-contratos', 'medicamentos-imss', 'contratos-69b']),
+    ('ambiente', 'Ecocidios, Agua y Ambiente', 'hoja', ['guaymas-gas', 'crisis-ambiental']),
+    ('contratos', 'Contratos, 69-B y Compras públicas', 'factura', ['ine-contratos', 'medicamentos-imss', 'contratos-69b', 'publicidad-oficial']),
     ('deuda', 'Deuda, Presupuesto y Salud', 'panel',
      ['deuda-soberana', 'deuda-congreso-2027', 'ramo-33', 'lego-cienega', 'fobaproa', 'farac-carretero', 'seguro-popular']),
-    ('antilavado', 'Antilavado (LFPIORPI), Fiscal y Fraude', 'lupa', ['huachicol-fiscal', 'antilavado-inmobiliario', 'fraude-mexico']),
+    ('antilavado', 'Antilavado (LFPIORPI), Fiscal y Fraude', 'lupa', ['huachicol-fiscal', 'antilavado-inmobiliario', 'fraude-mexico', 'reforma-fiscal-2027']),
 ]
 CENTRO = 'expedientes-investigacion.html'
 
@@ -688,6 +703,9 @@ TEMA_BOT = {
     'antilavado-inmobiliario': ['antilavado inmobiliario', 'ley antilavado en inmuebles', 'antilavado en inmuebles', 'prevencion de lavado'],
     'fraude-mexico': ['fraude en mexico', 'fraude en numeros', 'victimas y carpetas', 'carpetas por fraude'],
     'contratos-69b': ['contratos y la lista 69 b', 'contratos con la lista 69 b', 'cruce de contratos', 'lista 69 b'],
+    'reforma-fiscal-2027': ['reforma fiscal y paquete economico', 'reforma fiscal y el paquete economico', 'reforma fiscal de 2027 y la ley de ingresos'],
+    'publicidad-oficial': ['publicidad oficial en los contratos', 'contratos de publicidad oficial', 'publicidad oficial en comprasmx'],
+    'crisis-ambiental': ['crisis ambiental', 'agua fuego y presupuesto ambiental', 'acuiferos e incendios'],
 }
 
 
