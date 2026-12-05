@@ -20,6 +20,7 @@ Sin emojis: íconos SVG de trazo (auditor_bento.ico). Los pagos en línea siguen
 piloto y promocionales; la página lo dice junto a los botones.
 """
 import html
+import os
 
 from auditor_bento import ico
 
@@ -95,6 +96,59 @@ PORTAL = {
     'herramienta-ambiente-auditor.html': ('escenarios', 'rev'),
     'herramienta-ambiente-crisis.html': ('escenarios', 'rev'),
 }
+# Ronda 66 (05-12-2026): el mapa único que liga cada servicio del Inspector con el resto de la plataforma, para la barra
+# «Explora este tema en la plataforma» de servicios-revisa.html: (dimensión del Planisferio, o '' para el mapa entero;
+# modo del Auditor que le toca). La pregunta del Auditor es el primer ejemplo de SV_ENTRADA del servicio (que el chat ya
+# contesta) y va con &listo=1: no gasta un token hasta confirmar. **Un servicio nuevo necesita aquí su renglón**:
+# revisa_explora() detiene la generación si falta uno, si la dimensión no existe o si el modo no es de los cuatro.
+EXPLORA = {
+    'diligencia': ('administracion', 'inspector'),
+    'contrapartes': ('financiera', 'inspector'),
+    'seguimiento': ('financiera', 'inspector'),
+    'facturas': ('financiera', 'inspector'),
+    'nomina': ('', 'ciudadano'),
+    'gobernanza': ('penal', 'inspector'),
+    'radiografia': ('financiera', 'ciudadano'),
+    'temporada': ('legislativa', 'periodista'),
+    'entrega': ('deuda', 'inspector'),
+    'revision': ('inversion', 'periodista'),
+    'expediente': ('inversion', 'periodista'),
+    'capacitacion': ('', 'ciudadano'),
+    'licencia': ('', 'inspector'),
+    'simulacion': ('financiera', 'ciudadano'),
+    'escenarios': ('ambiental', 'ambientalista'),
+}
+
+
+def revisa_explora(servicios, dimensiones, modos):
+    """Se detiene si EXPLORA no cubre justo los servicios, o si nombra una dimensión o un modo que no existen."""
+    ids = [x[0] for x in servicios]
+    if sorted(ids) != sorted(EXPLORA):
+        raise SystemExit('Servicios: EXPLORA no coincide con SERVICIOS (%s)' % ', '.join(sorted(set(ids) ^ set(EXPLORA))))
+    for sid, (dim, modo) in EXPLORA.items():
+        if dim and dim not in dimensiones:
+            raise SystemExit('Servicios: EXPLORA de %s nombra una dimensión del Planisferio que no existe (%s)' % (sid, dim))
+        if modo not in modos:
+            raise SystemExit('Servicios: EXPLORA de %s nombra un modo del Auditor que no existe (%s)' % (sid, modo))
+
+
+def explora(sid, nombre, ejemplo, dimensiones, modos, por_auditor, chat):
+    """Las cuatro ligas de la barra de un servicio: [[texto, liga]]. La del Planisferio pasa por el chat de Servicios
+    (todo cruce de pestaña pasa por el Auditor); la del Auditor lleva el modo, la pregunta y &listo=1."""
+    from urllib.parse import quote
+    import html as _h
+    dim, modo = EXPLORA[sid]
+    if not os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'servicio-%s.html' % sid)):
+        raise SystemExit('Servicios: EXPLORA liga a una ficha que no existe (servicio-%s.html)' % sid)
+    pl = 'planisferio.html' + ('?d=' + dim if dim else '')
+    pl_tx = 'Planisferio · ' + (dimensiones[dim] if dim else 'el mapa de México')
+    pl_q = ('Dimensión %s del Planisferio' % dimensiones[dim].lower()) if dim else 'Planisferio'
+    return [[pl_tx, _h.unescape(por_auditor(pl, pl_q, modo, 'Servicios'))],
+            ['Ficha del servicio', 'servicio-%s.html' % sid],
+            ['Catálogo de Servicios', 'servicios.html#necesitas'],
+            ['Preguntar en el Auditor · Modo %s' % modos[modo], '%s?modo=%s&q=%s&listo=1' % (chat, modo, quote(ejemplo))]]
+
+
 # Lo que está en HERRAMIENTAS y no es una herramienta: la pestaña de Servicios misma.
 NO_HERRAMIENTA = {'servicios.html'}
 # Los dos pilares al frente (decisión del autor): (ícono, nombre, una línea, servicio, [sus herramientas estrella]).

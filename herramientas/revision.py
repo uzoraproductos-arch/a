@@ -145,6 +145,8 @@ def main():
         revisiones.append(('preguntas del Auditor', lambda: corre('prueba_auditor.py')))
         # Ronda 57: el Inspector no cobra dos veces la herramienta de su tarjeta; los otros modos sí la cobran.
         revisiones.append(('flujo de tokens', lambda: corre('prueba_tokens.py')))
+        # Ronda 66: el Inspector de Servicios no ensucia el historial ni arrastra el servicio anterior (Mesa → servicio → otro servicio → Volver).
+        revisiones.append(('el Inspector de Servicios', lambda: corre('prueba_mostrador.py')))
         revisiones.append(('la Enciclopedia en el Auditor', lambda: corre('cobertura_auditor.py')))
         revisiones.append(('guardia de legibilidad', lambda: corre('guardia_legibilidad.py', '--fase', os.environ.get('GUARDIA_FASE', '0'))))
     if a.base and any(c.startswith('supabase/') for c in git('diff', '--name-only', a.base + '...HEAD').split()):
