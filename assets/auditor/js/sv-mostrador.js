@@ -57,6 +57,17 @@
     }
     document.title = 'El Inspector: ' + d.n + ' · Auditavisión';
     costoTx();
+    pintaExp(d);
+  }
+
+  /* Ronda 66 (05-12-2026): «Explora este tema en la plataforma». Las ligas las arma servicios_planes.explora() al
+     generar (el Planisferio, por el chat de Servicios; el Auditor, con su modo y &listo=1): aquí solo se pintan. */
+  var expCaja = $('svMostExp'), expL = $('svMostExpL');
+  function pintaExp(d) {
+    if (!expCaja) return;
+    var L = (d && d.exp) || [];
+    expCaja.hidden = !L.length;
+    expL.innerHTML = L.map(function (x) { return '<li><a href="' + esc(x[1]) + '">' + esc(x[0]) + '</a></li>'; }).join('');
   }
 
   /* Ronda 56 (01-12-2026): las herramientas del servicio (servicios_planes.PORTAL), cada una con lo que gasta abrirla
@@ -125,11 +136,27 @@
   function bot() { try { return marco.contentWindow && marco.contentWindow.AuditorBot; } catch (e) { return null; } }
 
   /* El motor, una sola vez: el marco carga la página de la respuesta sin pregunta y, ya lista, arma las que lleguen. */
+  /* Ronda 66 (05-12-2026): el marco nunca escribe en el historial del navegador. Poner `marco.src` otra vez agrega una
+     entrada por cada herramienta o cada carga del motor, y «Volver» se quedaba dando vueltas dentro del marco; con
+     location.replace() la página nueva toma el lugar de la anterior. Si el navegador no deja tocar el marco, se cambia
+     por uno nuevo, que estrena su primera carga sin dejar entrada. **Aquí nunca se vuelve a asignar `marco.src` a un
+     marco ya cargado.** */
+  function va(url) {
+    var abs = url;
+    try { abs = new URL(url, location.href).href; } catch (e) { /* se queda como llegó */ }
+    try { marco.contentWindow.location.replace(abs); return; } catch (e) { /* sin ventana todavía, o de otro origen */ }
+    var nuevo = marco.cloneNode(false);
+    nuevo.removeAttribute('src');
+    nuevo.addEventListener('load', alCargar);
+    nuevo.src = abs;
+    marco.parentNode.replaceChild(nuevo, marco);
+    marco = nuevo;
+  }
   function calienta() {
     if (marco.getAttribute('data-es') === 'resp') return;
     marco.setAttribute('data-es', 'resp');
     listo = false;
-    marco.src = RESP + '?vista=1';
+    va(RESP + '?vista=1');
   }
   function muestra(src, baja) {
     abreRes(baja);
@@ -137,7 +164,24 @@
     marco.style.height = '';
     marco.setAttribute('data-es', 'app');
     listo = false;
-    marco.src = src;
+    va(src);
+  }
+  /* Al cambiar de servicio no queda nada del anterior: ni su resultado, ni su lugar, ni sus archivos. */
+  function limpia() {
+    res.hidden = true;
+    if (doc) doc.hidden = true;
+    carga.hidden = true;
+    clearInterval(mide);
+    mide = 0;
+    marco.style.height = '';
+    ultimo = null; pendiente = null; archivos = null; ultLugar = '';
+    if (guarda) guarda.hidden = true;
+    if (selE) { selE.value = ''; selM.innerHTML = '<option value="">Toda la entidad</option>'; selM.disabled = true; }
+    if (rfcIn) rfcIn.value = '';
+    if (arch) arch.value = '';
+    lugarEst('');
+    /* La herramienta abierta se retira del marco (sin entrada en el historial) y el motor queda listo otra vez. */
+    if (marco.getAttribute('data-es') === 'app') marco.removeAttribute('data-es');
   }
 
   function revisa(texto, abreL, baja, lug) {
@@ -163,7 +207,8 @@
     calienta();
   }
 
-  marco.addEventListener('load', function () {
+  marco.addEventListener('load', alCargar);
+  function alCargar() {
     alto();
     if (marco.getAttribute('data-es') === 'resp') {
       listo = true;
@@ -174,11 +219,12 @@
     }
     carga.hidden = true;
     if (archivos) pasaArchivos();
-  });
+  }
 
   /* La página de la respuesta avisa qué se revisó (avisaPadre() de asistente.js). */
   window.svListo = function (info) {
     carga.hidden = true;
+    lugarEst('');
     ultimo = info && info.q ? info : null;
     if (guarda) { guarda.hidden = !ultimo; guarda.textContent = '💾 Guardar en mi portafolio de investigaciones'; guarda.disabled = false; }
     setTimeout(alto, 60);
@@ -252,7 +298,13 @@
   /* El lugar (Ronda 9): entidad y municipio del padrón del INEGI, siempre «Municipio, Entidad» con su clave. El padrón se
      carga solo al elegir una entidad. La pregunta lleva la palabra «municipio» (o «alcaldía») para que el dictamen, que
      solo recibe la pregunta, encuentre el mismo lugar. */
-  var padron = null;
+  var padron = null, ultLugar = '', lugEst = $('svMostLugarEst');
+  function lugarEst(t) {
+    if (!lugEst) return;
+    lugEst.hidden = !t;
+    lugEst.textContent = t || '';
+    if (lugar) lugar.setAttribute('aria-busy', t ? 'true' : 'false');
+  }
   function traePadron() {
     if (window.AUDIT_MUNICIPIOS) return Promise.resolve(window.AUDIT_MUNICIPIOS);
     if (!padron) padron = new Promise(function (ok, mal) {
@@ -276,30 +328,39 @@
       var rz = rfcIn ? rfcIn.value.trim() : '';
       t = 'Semáforo patrimonial: ' + t + (rz ? (/^[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}$/i.test(rz) ? ' · RFC de la desarrolladora ' + rz.toUpperCase() : ' · desarrolladora: ' + rz) : '');
     }
+    /* Ronda 66: el mismo lugar no se revisa dos veces seguidas, y mientras responde se dice. */
+    var llave = sel.value + '|' + e[0] + '|' + mun + '|' + (rfcIn ? rfcIn.value.trim().toUpperCase() : '');
+    if (llave === ultLugar && !res.hidden) return;
+    ultLugar = llave;
+    lugarEst('Revisando ' + (mun ? o.getAttribute('data-n') + ', ' : '') + e[2] + '…');
     calienta();
     revisa(t, '', true, { ent: e[0], mun: mun });
+    if (res.hidden) { ultLugar = ''; lugarEst(''); }  // sin saldo, la revisión no salió
+    else if (carga.hidden) setTimeout(function () { lugarEst(''); }, 900);
   }
   if (lugar) {
     selE.addEventListener('change', function () {
       var e = entDe(selE.value);
       selM.innerHTML = '<option value="">Toda la entidad</option>';
       selM.disabled = true;
-      if (!e) return;
+      if (!e) { ultLugar = ''; lugarEst(''); return; }
+      selM.innerHTML = '<option value="">Cargando los municipios de ' + esc(e[2]) + '…</option>';
       calienta();
       traePadron().then(function (MU) {
+        if (entDe(selE.value) !== e) return;  // ya se eligió otra entidad
         var L = MU && MU.ent[e[0]] ? MU.ent[e[0]].lista : [];
         selM.innerHTML = '<option value="">Toda la entidad: ' + esc(e[2]) + '</option>' + L.map(function (r) {
           return '<option value="' + e[1] + r[0] + '" data-n="' + esc(r[1]) + '">' + esc(r[1] + ', ' + e[2] + ' · ' + e[1] + r[0]) + '</option>';
         }).join('');
         selM.disabled = false;
-      }, function () { selM.disabled = true; });
+      }, function () { selM.innerHTML = '<option value="">Toda la entidad: ' + esc(e[2]) + '</option>'; selM.disabled = true; });
       revisaLugar();
     });
     selM.addEventListener('change', revisaLugar);
     if (rfcIn) rfcIn.addEventListener('change', function () { if (selE.value) revisaLugar(); });
   }
 
-  sel.addEventListener('change', function () { pideH = ''; pinta(sel.value); anota(sel.value, ''); q.value = ''; q.focus(); calienta(); });
+  sel.addEventListener('change', function () { pideH = ''; inclH = ''; limpia(); pinta(sel.value); anota(sel.value, ''); q.value = ''; q.focus(); calienta(); });
   /* Al mostrar intención (escribir o tocar un ejemplo), el motor empieza a cargar en segundo plano. */
   q.addEventListener('input', function () { if (q.value.length > 1) calienta(); });
   ej.addEventListener('pointerenter', calienta, true);

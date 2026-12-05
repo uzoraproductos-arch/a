@@ -636,3 +636,19 @@ a.sv-card:hover, a.sv-card:focus-visible, article.sv-card:hover, article.sv-card
 .sv-most-herr li { min-width: 0; max-width: 100%; }
 .sv-most-herr button { flex-wrap: wrap; max-width: 100%; border-radius: 22px; }
 .sv-most-herr button span { min-width: 0; }
+/* Ronda 66 (05-12-2026): «Explora este tema en la plataforma», el aviso de carga del lugar y la herramienta que llega marcada. */
+.sv-most-exp { margin: 0; padding: 10px 12px; border-radius: 12px; border: 1px dashed rgba(255, 255, 255, .4); display: grid; gap: 8px; }
+.sv-most-exp[hidden] { display: none; }
+.sv-most-exp b { font-size: 16px; }
+.sv-most-exp ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.sv-most-exp li { min-width: 0; max-width: 100%; }
+.sv-most-exp a { min-height: 44px; display: inline-flex; align-items: center; padding: 6px 14px; border-radius: 22px; border: 1px solid rgba(255, 255, 255, .5);
+  color: #ffffff; font-size: 16px; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.sv-most-exp a::after { content: '→'; margin-left: 8px; }
+.sv-most-exp a:hover, .sv-most-exp a:focus-visible { background: rgba(255, 255, 255, .16); }
+.sv-most-lugar-est { margin: 0; grid-column: 1 / -1; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.sv-most-lugar-est[hidden] { display: none; }
+.sv-most-lugar-est::before { content: ''; width: 14px; height: 14px; flex: none; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .45); border-top-color: #ffffff; animation: sv-most-gira .8s linear infinite; }
+@keyframes sv-most-gira { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .sv-most-lugar-est::before { animation: none; } }
+.sv-most-herr button[aria-current="true"] { box-shadow: 0 0 0 3px rgba(255, 255, 255, .45); }

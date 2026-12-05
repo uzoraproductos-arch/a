@@ -3216,10 +3216,16 @@ def sv_mostrador(sf):
         raise SystemExit('Servicios: SV_ENTRADA no dice qué recibe %s' % ', '.join(falta))
     monta = sv_monta()
     datos = {}
+    # Ronda 66: la barra «Explora este tema en la plataforma» (servicios_planes.EXPLORA), con sus ligas ya armadas.
+    import planisferio as _plx, modos as _mdx
+    _sp = __import__('servicios_planes')
+    _dims = {d[0]: d[2] for d in _plx.DIMENSIONES}
+    _sp.revisa_explora(SERVICIOS, _dims, _mdx.MODOS_NOMBRE)
     for x in SERVICIOS:
         k, ph, ay, ej, bt = SV_ENTRADA[x[0]]
         datos[x[0]] = {'n': x[2], 'k': k, 'ph': ph, 'ay': ay, 'ej': ej, 'q': sv_pregunta(x[0])[0],
                        'app': monta[x[0]][1], 'bt': bt, 'cobro': COBRO[x[0]]}
+        datos[x[0]]['exp'] = _sp.explora(x[0], x[2], ej[0], _dims, _mdx.MODOS_NOMBRE, sf.por_auditor, sf.CHAT)
         # Ronda 27A: los servicios «Con tokens / Plan» del catálogo (servicios_planes.ACCESO) gastan lo de 'servicio' en
         # el panel (sv-mostrador.js con tokens.js); los «Gratis», nada. Así el panel, servicios.html y la Mesa dicen lo mismo.
         if __import__('servicios_planes').ACCESO[x[0]] == 'tokens':
@@ -3243,6 +3249,7 @@ def sv_mostrador(sf):
     lugar = ('            <fieldset class="sv-most-lugar" id="svMostLugar" hidden><legend>O elige el lugar</legend>'
              '<div><label for="svMostEnt">Entidad</label><select id="svMostEnt"><option value="">Elige una de las 32 entidades</option>%s</select></div>'
              '<div><label for="svMostMun">Municipio o alcaldía</label><select id="svMostMun" disabled><option value="">Toda la entidad</option></select></div>'
+             '<p class="sv-most-lugar-est" id="svMostLugarEst" role="status" aria-live="polite" hidden></p>'
              '<div class="sv-most-rfc" id="svMostRfcCaja" hidden><label for="svMostRfc">RFC o razón social de la desarrolladora (opcional)</label>'
              '<input id="svMostRfc" type="text" maxlength="80" autocomplete="off" placeholder="Por ejemplo, el RFC de su factura" aria-describedby="svMostRfcAy">'
              '<small id="svMostRfcAy">Solo empresas: de una persona física no publicamos nada. Una coincidencia en una lista es una señal para revisar, nunca una acusación.</small></div>'
@@ -3267,6 +3274,8 @@ def sv_mostrador(sf):
             '<span aria-hidden="true">📥</span><span id="svMostSueltaTx"></span><small>Se leen en tu navegador: nada se sube.</small></label>\n'
             '            %s\n'
             '%s'
+            '            <nav class="sv-most-exp" id="svMostExp" aria-labelledby="svMostExpT" hidden><b id="svMostExpT">Explora este tema en la plataforma</b>'
+            '<ul id="svMostExpL"></ul></nav>\n'
             '          </form>\n'
             '          <div class="sv-most-res" id="svMostRes" hidden aria-live="polite">'
             '<p class="sv-most-carga" id="svMostCarga">Revisando la base…</p>'
