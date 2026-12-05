@@ -1,7 +1,313 @@
 {
- "actualizado": "4 de diciembre de 2026",
+ "actualizado": "5 de diciembre de 2026",
  "nota": "Titulares que junta herramientas/recolectar_noticias.py, sin verificar. Solo titular, medio, fecha y liga; nunca el texto de la nota.",
  "notas": [
+  {
+   "titulo": "Congreso aprueba presupuesto 2027 por 194 mil 453 millones de pesos",
+   "medio": "MEGANOTICIAS",
+   "fecha": "5 de diciembre de 2026",
+   "url": "https://www.meganoticias.mx/guadalajara/noticia/congreso-aprueba-presupuesto-2027-por-194-mil-453-millones-de-pesos/795416",
+   "tema": "presupuesto",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://www.meganoticias.mx/guadalajara/noticia/congreso-aprueba-presupuesto-2027-por-194-mil-453-millones-de-pesos/795416"
+  },
+  {
+   "titulo": "Hacienda coloca 35 mil mdp en deuda sostenible; demanda supera 2.4 veces la oferta",
+   "medio": "La Razón de México",
+   "fecha": "4 de diciembre de 2026",
+   "url": "https://www.razon.com.mx/negocios/2026/12/04/hacienda-coloca-35-mil-mdp-en-deuda-sostenible-demanda-supera-24-veces-la-oferta/",
+   "tema": "deuda",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://www.razon.com.mx/negocios/2026/12/04/hacienda-coloca-35-mil-mdp-en-deuda-sostenible-demanda-supera-24-veces-la-oferta/"
+  },
+  {
+   "titulo": "Alcaldesa de Valle de Bravo asignó fondos federales a obras fantasma",
+   "medio": "El Universal Online on MSN",
+   "fecha": "5 de diciembre de 2026",
+   "url": "https://www.msn.com/es-mx/noticias/otras/auditor%C3%ADa-denunci%C3%B3-a-alcaldesa-de-valle-de-bravo-por-transar-fondos-federales/ar-AA2iUhWx",
+   "tema": "asf",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://www.msn.com/es-mx/noticias/otras/auditor%C3%ADa-denunci%C3%B3-a-alcaldesa-de-valle-de-bravo-por-transar-fondos-federales/ar-AA2iUhWx"
+  },
+  {
+   "titulo": "Para evitar que se borre o altere evidencia digital clave, la Auditoría Superior de la Federación aseguró los servidores de Territorium Life mientras investiga las fallas y ...",
+   "medio": "EL IMPARCIAL",
+   "fecha": "24 de noviembre de 2026",
+   "url": "https://www.elimparcial.com/mexico/2026/11/24/para-evitar-que-se-borre-o-altere-evidencia-digital-clave-la-auditoria-superior-de-la-federacion-aseguro-los-servidores-de-territorium-life-mientras-investiga-las-fallas-y-posibles-filtraciones-en-el-examen-de-la-unam/",
+   "tema": "asf",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://www.elimparcial.com/mexico/2026/11/24/para-evitar-que-se-borre-o-altere-evidencia-digital-clave-la-auditoria-superior-de-la-federacion-aseguro-los-servidores-de-territorium-life-mientras-investiga-las-fallas-y-posibles-filtraciones-en-el-examen-de-la-unam/"
+  },
+  {
+   "titulo": "Michelle Núñez, bajo la lupa de la ASF por más de 40 millones de pesos",
+   "medio": "sdpnoticias",
+   "fecha": "3 de diciembre de 2026",
+   "url": "https://www.sdpnoticias.com/mexico/michelle-nunez-bajo-la-lupa-de-la-asf-por-mas-de-40-millones-de-pesos/",
+   "tema": "asf",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://www.sdpnoticias.com/mexico/michelle-nunez-bajo-la-lupa-de-la-asf-por-mas-de-40-millones-de-pesos/"
+  },
+  {
+   "titulo": "Alcaldesa de Valle de Bravo suma irregularidades millonarias en gasto público del ayuntamiento",
+   "medio": "Milenio on MSN",
+   "fecha": "4 de diciembre de 2026",
+   "url": "https://www.msn.com/es-mx/noticias/otras/alcaldesa-de-valle-de-bravo-suma-irregularidades-millonarias-en-gasto-p%C3%BAblico-del-ayuntamiento/ar-AA2iSQWS",
+   "tema": "asf",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://www.msn.com/es-mx/noticias/otras/alcaldesa-de-valle-de-bravo-suma-irregularidades-millonarias-en-gasto-p%C3%BAblico-del-ayuntamiento/ar-AA2iSQWS"
+  },
+  {
+   "titulo": "Designan a Aureliano Hernández como nuevo titular de la Auditoría Superior de la Federación",
+   "medio": "El Siglo de Torreón",
+   "fecha": "10 de marzo de 2026",
+   "url": "https://www.elsiglodetorreon.com.mx/noticia/2026/designan-a-aureliano-hernandez-como-nuevo-titular-de-la-auditoria-superior-de-la-federacion.html",
+   "tema": "asf",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://www.elsiglodetorreon.com.mx/noticia/2026/designan-a-aureliano-hernandez-como-nuevo-titular-de-la-auditoria-superior-de-la-federacion.html"
+  },
+  {
+   "titulo": "Observaciones de la ASF a extinto Instituto de la Mujer",
+   "medio": "El Regional del Sur",
+   "fecha": "4 de diciembre de 2026",
+   "url": "https://elregional.com.mx/observaciones-de-la-asf-a-extinto-instituto-de-la-mujer",
+   "tema": "asf",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://elregional.com.mx/observaciones-de-la-asf-a-extinto-instituto-de-la-mujer"
+  },
+  {
+   "titulo": "Tres de cada cuatro contratos que da el Gobierno Federal son por adjudicación directa",
+   "medio": "Centro Noticias Tamaulipas",
+   "fecha": "5 de diciembre de 2026",
+   "url": "https://cntamaulipas.mx/2026/12/05/tres-de-cada-cuatro-contratos-que-da-el-gobierno-federal-son-por-adjudicacion-directa/",
+   "tema": "contratos",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://cntamaulipas.mx/2026/12/05/tres-de-cada-cuatro-contratos-que-da-el-gobierno-federal-son-por-adjudicacion-directa/"
+  },
+  {
+   "titulo": "Zacatecas defiende sus cifras de compras públicas y cuestiona metodología del INEGI",
+   "medio": "Imagen Zacatecas",
+   "fecha": "4 de diciembre de 2026",
+   "url": "https://imagenzac.com.mx/capital/zacatecas-defiende-sus-cifras-de-compras-publicas-y-cuestiona-metodologia-del-inegi",
+   "tema": "contratos",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://imagenzac.com.mx/capital/zacatecas-defiende-sus-cifras-de-compras-publicas-y-cuestiona-metodologia-del-inegi"
+  },
+  {
+   "titulo": "Empresas que pierden licitaciones difunden noticias falsas para extorsionar: Presidencia",
+   "medio": "La Jornada",
+   "fecha": "5 de diciembre de 2026",
+   "url": "https://www.jornada.com.mx/2026/12/05/politica/010n3pol",
+   "tema": "contratos",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://www.jornada.com.mx/2026/12/05/politica/010n3pol"
+  },
+  {
+   "titulo": "Teléfono Rojo. Bonos decembrinos para sanear Pemex y CFE. Por José Ureña",
+   "medio": "noticiazavaleta.info",
+   "fecha": "3 de diciembre de 2026",
+   "url": "https://www.noticiazavaleta.info/telefono-rojo-bonos-decembrinos-para-sanear-pemex-y-cfe-por-jose-urena/",
+   "tema": "empresas",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://www.msn.com/es-mx/noticias/mexico/bonos-decembrinos-para-sanear-pemex-y-cfe/ar-AA2iQ2zz"
+  },
+  {
+   "titulo": "S&P cambia a negativa perspectiva de calificación crediticia de Pemex y CFE",
+   "medio": "Aristegui Noticias",
+   "fecha": "13 de mayo de 2026",
+   "url": "https://aristeguinoticias.com/1305/dinero-y-economia/sp-cambia-a-negativa-perspectiva-de-calificacion-crediticia-de-pemex-y-cfe/",
+   "tema": "empresas",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://www.yucatan.com.mx/mexico/2026/05/13/sp-perspectiva-calificacion-negativa-pemex-cfemexico-deuda-deficit.html"
+  },
+  {
+   "titulo": "Compromisos laborales de las 12 acciones IMSS, Issste e IMSS-Bienestar",
+   "medio": "La Jornada",
+   "fecha": "4 de diciembre de 2026",
+   "url": "https://www.jornada.com.mx/noticia/2026/12/05/opinion/compromisos-laborales-de-las-12-acciones-imss-issste-e-imssbienestar",
+   "tema": "salud",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://www.jornada.com.mx/noticia/2026/12/05/opinion/compromisos-laborales-de-las-12-acciones-imss-issste-e-imssbienestar"
+  },
+  {
+   "titulo": "Recortan participaciones federales a cinco municipios de Nuevo León",
+   "medio": "Milenio",
+   "fecha": "25 de julio de 2026",
+   "url": "https://www.milenio.com/politica/participaciones-federales-nuevo-leon-recortes-5-municipios-2026",
+   "tema": "estados",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://www.milenio.com/politica/participaciones-federales-nuevo-leon-recortes-5-municipios-2026"
+  },
+  {
+   "titulo": "Diputados ponen tope a gasto corriente y deuda del gobierno federal",
+   "medio": "Grupo Animal",
+   "fecha": "17 de octubre de 2013",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQS25KWU1XMllRdWFHd1Q1NllRN2dLUVZuQ2Q1a1laRUtERTZKanJaMzhyNU1wLWN6RUxEVjNkeXVKVlpjV3hDMjg1bWIzaDZXR1AzMTdxbG1uZDd4Y0hXLUtKVGxDbDVRV1lyeWVxRW5OX09GWmhDeWxJc1EwUTVrMXdKMnZzbm90VWJrVl9mNXhaNkQ3eGtYV0plZ1pRd3I5cFRWTm9R?oc=5",
+   "tema": "medios",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQS25KWU1XMllRdWFHd1Q1NllRN2dLUVZuQ2Q1a1laRUtERTZKanJaMzhyNU1wLWN6RUxEVjNkeXVKVlpjV3hDMjg1bWIzaDZXR1AzMTdxbG1uZDd4Y0hXLUtKVGxDbDVRV1lyeWVxRW5OX09GWmhDeWxJc1EwUTVrMXdKMnZzbm90VWJrVl9mNXhaNkQ3eGtYV0plZ1pRd3I5cFRWTm9R?oc=5"
+  },
+  {
+   "titulo": "“Sí, es un fraude”: ASF",
+   "medio": "Grupo Animal",
+   "fecha": "9 de julio de 2023",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5IdGxGT2tIWGRyRUZvdGZ0cDNlTzA2Ulpua245YWp5Q0ZobE1UbXFuZzh4ZDhsdlBTemxRajdOeUJTODlEUnlYRjBvcTZJY282aXFIN3gxU2tEXzRxWi12azh1TERac19XYVd1bmtJcFV5U1VkMFp2WUpVWWRpdw?oc=5",
+   "tema": "medios",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5IdGxGT2tIWGRyRUZvdGZ0cDNlTzA2Ulpua245YWp5Q0ZobE1UbXFuZzh4ZDhsdlBTemxRajdOeUJTODlEUnlYRjBvcTZJY282aXFIN3gxU2tEXzRxWi12azh1TERac19XYVd1bmtJcFV5U1VkMFp2WUpVWWRpdw?oc=5"
+  },
+  {
+   "titulo": "Sedesol: ¿Dónde quedó el dinero para los más pobres?",
+   "medio": "Grupo Animal",
+   "fecha": "9 de julio de 2023",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNb0dyS3V6dkJ3SGFSYVN6MGg0X0RjOXBJd2hVTVRHaHRxamZBUUdzbTdDSmVWemhtSF9idGNHY0JEUEFQWHFCa2JybkpacV9qRmVoY0pHeWNIb09DYmQtaUVDMGJVSGpGYTJuNE1DaTFyTkRUMmFMYmdSVkRMOWpUVk95ZUdLMUJlcTJ1RXExRQ?oc=5",
+   "tema": "medios",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNb0dyS3V6dkJ3SGFSYVN6MGg0X0RjOXBJd2hVTVRHaHRxamZBUUdzbTdDSmVWemhtSF9idGNHY0JEUEFQWHFCa2JybkpacV9qRmVoY0pHeWNIb09DYmQtaUVDMGJVSGpGYTJuNE1DaTFyTkRUMmFMYmdSVkRMOWpUVk95ZUdLMUJlcTJ1RXExRQ?oc=5"
+  },
+  {
+   "titulo": "Gobierno de Sonora investiga a 12 exfuncionarios de Padrés por presunto desvío de recursos",
+   "medio": "Grupo Animal",
+   "fecha": "9 de octubre de 2015",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPNGtXTU4wbTNabFZZV3ZZV0pqSXNhREs5cVNGVjFRNy1lSWM0OUxlWEV6Wkg4NWczcnc2dzR1TnV2a0l0NVozNkZPMTBmR2RMek9IZ0JULTFBMk85UEhnV2xXR01FVThHUER3VnViYTdCYmptQjQyYXpMdkNQRHR5S0pNNUZDazdMMmg3VzFYaGFSSlloaFdrMjZqS1kzZWFNeEdVMmVKY3AxaDJJelZ5TGxJN2JqTjBPZjNabUt6RFJPTmc?oc=5",
+   "tema": "medios",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPNGtXTU4wbTNabFZZV3ZZV0pqSXNhREs5cVNGVjFRNy1lSWM0OUxlWEV6Wkg4NWczcnc2dzR1TnV2a0l0NVozNkZPMTBmR2RMek9IZ0JULTFBMk85UEhnV2xXR01FVThHUER3VnViYTdCYmptQjQyYXpMdkNQRHR5S0pNNUZDazdMMmg3VzFYaGFSSlloaFdrMjZqS1kzZWFNeEdVMmVKY3AxaDJJelZ5TGxJN2JqTjBPZjNabUt6RFJPTmc?oc=5"
+  },
+  {
+   "titulo": "Mexicanos Contra la Corrupción denuncia ante la PGR a funcionarios relacionados con la Estafa Maestra",
+   "medio": "Grupo Animal",
+   "fecha": "19 de septiembre de 2018",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPTElPOXZ2anJOYjkzaGpodU8yUEZLNC1CdzA0M3NNTjlyaGtlRVd0SWJpX1hMVEdwdTlXWEJZWXVSMUd3OGgyc1Fzd1ljdFNXUUVWUTR2akRvNmhfbkVQaGprSU5XdFZFZkxucG9hOVFmcW9CcDZKOG54bTFlMDVjNXFIR1RFUUdFaDFqRV85TXd6SzQ?oc=5",
+   "tema": "medios",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPTElPOXZ2anJOYjkzaGpodU8yUEZLNC1CdzA0M3NNTjlyaGtlRVd0SWJpX1hMVEdwdTlXWEJZWXVSMUd3OGgyc1Fzd1ljdFNXUUVWUTR2akRvNmhfbkVQaGprSU5XdFZFZkxucG9hOVFmcW9CcDZKOG54bTFlMDVjNXFIR1RFUUdFaDFqRV85TXd6SzQ?oc=5"
+  },
+  {
+   "titulo": "Mujeres Cuidadoras sin Oportunidades",
+   "medio": "Grupo Animal",
+   "fecha": "27 de febrero de 2025",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPb09fX1JvWFBnYmNNZFlRS1F2M2kxZkRGLWNFZ28zWkktNjctRTNFTC1Wbld3MVJacUVlYlppZm1reTY2MWVQWFVjUUp0OFlmX25kQkd3WGN4SGpMUVBjb042RUpIeV9rQXdPNnZleEFwZVhqREM4V0JHWjlGTWxSSlpiM1doLTNK?oc=5",
+   "tema": "medios",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPb09fX1JvWFBnYmNNZFlRS1F2M2kxZkRGLWNFZ28zWkktNjctRTNFTC1Wbld3MVJacUVlYlppZm1reTY2MWVQWFVjUUp0OFlmX25kQkd3WGN4SGpMUVBjb042RUpIeV9rQXdPNnZleEFwZVhqREM4V0JHWjlGTWxSSlpiM1doLTNK?oc=5"
+  },
+  {
+   "titulo": "Por qué los altos rendimientos de la deuda no amenazan a las bolsas",
+   "medio": "El Financiero",
+   "fecha": "2 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQb0FPazY4MnBjMnQ2cm54dS1XLVJkZHhtR1RHVDU5RXlmMF9SRVE2RnpyczJldzdTLUpWTlNMMm10Z1FucWhnaW41dzgzMWo5WFU0NVRQUEhMRWthNFBDMENPR1NYaE9kZ0hXOUhHam41NC11TmpCd2xUSDdjc09ST25jTXdUbWlkcnlYS3ZBWl9NZTdRS0xSclRDYXdTbmdoMFlCd2hkeHdtMVBQVHc0WUpsS2lteDhOYWlRc2ZsQ3laTHllbHpneFpRT2VSbklNQnhhM1lfWQ?oc=5",
+   "tema": "medios",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQb0FPazY4MnBjMnQ2cm54dS1XLVJkZHhtR1RHVDU5RXlmMF9SRVE2RnpyczJldzdTLUpWTlNMMm10Z1FucWhnaW41dzgzMWo5WFU0NVRQUEhMRWthNFBDMENPR1NYaE9kZ0hXOUhHam41NC11TmpCd2xUSDdjc09ST25jTXdUbWlkcnlYS3ZBWl9NZTdRS0xSclRDYXdTbmdoMFlCd2hkeHdtMVBQVHc0WUpsS2lteDhOYWlRc2ZsQ3laTHllbHpneFpRT2VSbklNQnhhM1lfWQ?oc=5"
+  },
+  {
+   "titulo": "La cantera",
+   "medio": "El Financiero",
+   "fecha": "3 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQTnNSTTZGZXFkc3loSERvZFRQM1lNNzV1eS1zZnBHLXpEd3JvR0tIWTFjRmJ1N3NsYzNEb2NyWGlSeVpTZ2E0eWV1U1RkNGdadTJpYy1CNG04RjJ6S2xRU0ZjalBZODdxUG5qREJpNXIwZkE0MXZYVTV0Z0pSUk1xNHZOcnVHQllZUTA0?oc=5",
+   "tema": "medios",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQTnNSTTZGZXFkc3loSERvZFRQM1lNNzV1eS1zZnBHLXpEd3JvR0tIWTFjRmJ1N3NsYzNEb2NyWGlSeVpTZ2E0eWV1U1RkNGdadTJpYy1CNG04RjJ6S2xRU0ZjalBZODdxUG5qREJpNXIwZkE0MXZYVTV0Z0pSUk1xNHZOcnVHQllZUTA0?oc=5"
+  },
+  {
+   "titulo": "¿Freno a reforma de seguros de gastos médicos mayores? Sheinbaum pide reunión con aseguradoras",
+   "medio": "El Financiero",
+   "fecha": "2 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPdi1neE1KVDRXVl9uWDRLRm11NzE4aHhGSTBycEo5d21UUnFIZF9GMnFDT0dNNWFmc3ZhdldiWTFJaGxCNXVhTXlYT0lIaHpUSTJfQ3QxZndHYklZS2tqTjQ1dWVONGFKbFdRZ3I0X0xuNkRiNlJ6cFFiWDJzbDJXQmpQSHg4WVlZa2dTcXI2Rm43dnZ0UUFZMGtGcVdmb3NrcnRpOFllZXk3M3FZTU0ySmFtMExWWlNTbUlZYk91TnNhVi1TVVRqd08tanprSTNNSjdWMk1BQk9VRWFjUmc?oc=5",
+   "tema": "medios",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxObUpaaXBWYUk2d3pEWG5uLWJEY2FYeC1vRDF1QkNTMW51aG82V0YwOTJaMWZFczNxNm9reE9xeU52Y2huZUZpQWdXZGpvQ05ZMERRejJLODRUb09SZXc0UGNISnRGWmNUUF95YTJNOF9VaTFLQVcwQlR3VU52bGhfWTFERFptNWhuSmFxMlk3UHE4ZFFvclpERlFmZkJURENFc2lXUENKLVpqZlFwODBVaHhJdTZvZkdqSmpvUThRbFRnWmlRLUxBQS1ZVEQ2TmppQXZUT3V3YzZEVW52cE5mNTZ5Q09YdERJYXVZVTFrNUt3MzlkLVVj0gH8AUFVX3lxTE5fVjQ0TzU0WWVIbGctWWEwRDcwdHVBc2xGc0xOR3VwbTloWEkzN0wzV05LWGk5YUtacjNqQkxORXV1Y0FjSzFpN09Gc2tXel9BN0xJZ1BSZDRYQmJGRTNwWDNHYVlfSWNvZ2dweVgtaWFmVmllSzBGUDB2YW43TmRYZTVWVE9vbzFCQ0RtdTY4enh1Nks1S0ZXYS1zcEpqZjhjanpiQkhacXlmX0pKVFVNNVlMVGxGR0oxYV9JcXdpNXh3TEdMUXpOYWU5RGcyVk1RaU1OS3lXamtOMmE5V2hZYjNaZ0FsOXFqcUtvU0RTMHR3d3d0RUxqc0VnZg?oc=5"
+  },
+  {
+   "titulo": "Sheinbaum niega irregularidades en contratos de comunicación social: ‘No es algo ilegal ni inmoral’",
+   "medio": "El Financiero",
+   "fecha": "2 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxONU93UF9OaGFMdFY4X0pBbWVEb0ZJaUg1bDIwR0RQdHlqWndVdUFLOXVZcXUtazdHeE5NeFlvS19iYTI1d1pPUzNROEthMlRsQkVWbzJPeFVKcWx1YjBsQkJoVzRVUk9rZmtVSlE3czFxTmFzcjRuWWhIWDBlX0tlYkx3bWlyWG03RDQxUEl2V19CQ3plNE03ZVRuNnktQktTSWZrelFpb28wOEpfR1c2cEJndWp4QmJtNTN0Nw?oc=5",
+   "tema": "medios",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMivAFBVV95cUxONU93UF9OaGFMdFY4X0pBbWVEb0ZJaUg1bDIwR0RQdHlqWndVdUFLOXVZcXUtazdHeE5NeFlvS19iYTI1d1pPUzNROEthMlRsQkVWbzJPeFVKcWx1YjBsQkJoVzRVUk9rZmtVSlE3czFxTmFzcjRuWWhIWDBlX0tlYkx3bWlyWG03RDQxUEl2V19CQ3plNE03ZVRuNnktQktTSWZrelFpb28wOEpfR1c2cEJndWp4QmJtNTN0Nw?oc=5"
+  },
+  {
+   "titulo": "México 2027: crecer más allá del ciclo",
+   "medio": "El Financiero",
+   "fecha": "2 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNblJkZ0lvT2pTcGJjTzBfYTJKVDdYTmZ3ak5FX2xsYVpNQm9OSHphV1V2Vkhoa3V2VFRXYW5FX0pPRWZ0NjIzdnM2czYzQ0pfMkFOck5VZTVGN3VPR0tJNllLS3RCTDdlaTBMbkRLQjE1QmZJR0ZVU1Ytemk3Sjhnd2lGRk9wOFRoZDh4NzZYMllVa1NvejkyVkpnRnZuWWx3TzBwbG5GektROGFMNFlr?oc=5",
+   "tema": "medios",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNblJkZ0lvT2pTcGJjTzBfYTJKVDdYTmZ3ak5FX2xsYVpNQm9OSHphV1V2Vkhoa3V2VFRXYW5FX0pPRWZ0NjIzdnM2czYzQ0pfMkFOck5VZTVGN3VPR0tJNllLS3RCTDdlaTBMbkRLQjE1QmZJR0ZVU1Ytemk3Sjhnd2lGRk9wOFRoZDh4NzZYMllVa1NvejkyVkpnRnZuWWx3TzBwbG5GektROGFMNFlr?oc=5"
+  },
+  {
+   "titulo": "La crisis del INE puede esperar: Diputados prevén adelantar cinco días sus vacaciones",
+   "medio": "El Financiero",
+   "fecha": "1 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNMkxHNGhyQWVwY0VNWmlNTFRJWXl4QkszaWdLdDdyOVdTRm9HVFlqTTdGdTlGR1JkaTlJb29XcGZsNU1GOGpLWFJBbFB5MTRFaTUzN21GM0xzRzNCS1lTd3RmbGtfN1JlQUxhZWxXc0EwREVDdHRaUEZ4M1BFa2VaNlVvOEFLZk5Xd0hqTTVHUE10ay1pQUxKOVpTTThySERRb3k0NDdmMUJtSDB3U2tBRldON1JkZGF6NWVSeGxXeVo3SGZWMlV0RzFSSQ?oc=5",
+   "tema": "medios",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNMkxHNGhyQWVwY0VNWmlNTFRJWXl4QkszaWdLdDdyOVdTRm9HVFlqTTdGdTlGR1JkaTlJb29XcGZsNU1GOGpLWFJBbFB5MTRFaTUzN21GM0xzRzNCS1lTd3RmbGtfN1JlQUxhZWxXc0EwREVDdHRaUEZ4M1BFa2VaNlVvOEFLZk5Xd0hqTTVHUE10ay1pQUxKOVpTTThySERRb3k0NDdmMUJtSDB3U2tBRldON1JkZGF6NWVSeGxXeVo3SGZWMlV0RzFSSQ?oc=5"
+  },
+  {
+   "titulo": "Cinco meses antes de su detención, la ASF presentó denuncia penal contra la alcaldesa morenista de Valle de Bravo",
+   "medio": "LatinUS",
+   "fecha": "4 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNN1pQajhNN2k3MlVNM0ZhU1dlU0wyajRLOWZnWUdkZVFrMGxnMTZyRGE2SVlFVUVOdXpsaFZ2TjZVbFFNVHJOaGc4czRRbXZuWUlnZmR4YWhRdF9rWEMyNzJ4MDRuSzFtY1JFMUptby1XdGVVdnlwVUJDbVVpVGtKQ29TeEJmOGhLeFJlOUVkbEt2NG04WThIU0xNbzd3azhvTHlvTEo5cE1BS0JvQTJ5TERjTXRuQThIOVRHU3luZlJjR1dxX1JLY1dROXJyeklmc3EzV01FT3RkMml0TC1ScERVdlJsaFJwRUZjRkJYdS1VUQ?oc=5",
+   "tema": "medios",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNN1pQajhNN2k3MlVNM0ZhU1dlU0wyajRLOWZnWUdkZVFrMGxnMTZyRGE2SVlFVUVOdXpsaFZ2TjZVbFFNVHJOaGc4czRRbXZuWUlnZmR4YWhRdF9rWEMyNzJ4MDRuSzFtY1JFMUptby1XdGVVdnlwVUJDbVVpVGtKQ29TeEJmOGhLeFJlOUVkbEt2NG04WThIU0xNbzd3azhvTHlvTEo5cE1BS0JvQTJ5TERjTXRuQThIOVRHU3luZlJjR1dxX1JLY1dROXJyeklmc3EzV01FT3RkMml0TC1ScERVdlJsaFJwRUZjRkJYdS1VUQ?oc=5"
+  },
+  {
+   "titulo": "Cabilderos derrotan a Monreal; aliados retiran su apoyo a Morena para aprobar iniciativa que limite su “actividad opaca”",
+   "medio": "LatinUS",
+   "fecha": "3 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQM1hpeGFHaXVKanpxaEM0T1loRzFaaFJJR2ZHa25KODVLRU1ESFd4c0R1Vk4wRnRPT0tDR0h3OURyaEt0dUVEeDZtdmdVWDZUd1VuWnNLZnR1NWd3SVVCNzl4a1NDUVVELVBYQ2Z3QlF6TjZSOFNUYmIxZG5kaTZoeVpTeExrdEY0U1Y2ZklmMUpzd1htR3VnUFloci1Gc09vUmF3S1liUWY3OXR6M2Y2Z0RSV0habEY4SVRtd2dwMEdMS1M1aG8yWk1sSE9Rdm9KMTZ1d25vYTNILTMxUTJUY3dRMERaeDIyOEdOVEJCVmJRNWdYYjJadw?oc=5",
+   "tema": "medios",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQM1hpeGFHaXVKanpxaEM0T1loRzFaaFJJR2ZHa25KODVLRU1ESFd4c0R1Vk4wRnRPT0tDR0h3OURyaEt0dUVEeDZtdmdVWDZUd1VuWnNLZnR1NWd3SVVCNzl4a1NDUVVELVBYQ2Z3QlF6TjZSOFNUYmIxZG5kaTZoeVpTeExrdEY0U1Y2ZklmMUpzd1htR3VnUFloci1Gc09vUmF3S1liUWY3OXR6M2Y2Z0RSV0habEY4SVRtd2dwMEdMS1M1aG8yWk1sSE9Rdm9KMTZ1d25vYTNILTMxUTJUY3dRMERaeDIyOEdOVEJCVmJRNWdYYjJadw?oc=5"
+  },
+  {
+   "titulo": "Diputados de oposición impiden a morenistas acudir al festejo por 15 años de su partido; “lo veremos por redes o televisión”, se resigna Monreal",
+   "medio": "LatinUS",
+   "fecha": "7 de octubre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPVV93TVNWTTM4UWJzQVBGU204U0thY00xQmJCZGdTUmo3aW5hS3lyU2l6aHZJSWw2QXZLSWFVZ0RIVDhCakF4SmxKbmpnV3NjMnRUcHlqVE1HQ3drdnpUeWRZblNYMVNxMWljWDF2NXgwV0Z6eDBnN1NWMmg2bVhINDZyN3ZpeEVFYjM1SXI5dlZVWXViaFU5R21uOEVOZnhMOWZVYm1hWFdKYWRpcDlFU2JIUHJndFdTdC1hNW1kcU9FRHI3X3FtTFo4YUxkMWZiUFN2RFZpYldaem5qRHptX0NUTzZHUF9UNHFsQ2I2QUxDUVJadWY5X1BFRXdFVXpCdEVYV0VOaWxPclB0MnBBdFNR?oc=5",
+   "tema": "medios",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPVV93TVNWTTM4UWJzQVBGU204U0thY00xQmJCZGdTUmo3aW5hS3lyU2l6aHZJSWw2QXZLSWFVZ0RIVDhCakF4SmxKbmpnV3NjMnRUcHlqVE1HQ3drdnpUeWRZblNYMVNxMWljWDF2NXgwV0Z6eDBnN1NWMmg2bVhINDZyN3ZpeEVFYjM1SXI5dlZVWXViaFU5R21uOEVOZnhMOWZVYm1hWFdKYWRpcDlFU2JIUHJndFdTdC1hNW1kcU9FRHI3X3FtTFo4YUxkMWZiUFN2RFZpYldaem5qRHptX0NUTzZHUF9UNHFsQ2I2QUxDUVJadWY5X1BFRXdFVXpCdEVYV0VOaWxPclB0MnBBdFNR?oc=5"
+  },
+  {
+   "titulo": "Diputados acuerdan comparecencia del titular de Hacienda para el próximo 20 de septiembre",
+   "medio": "LatinUS",
+   "fecha": "11 de septiembre de 2023",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNX2FjT2lWdlQ2ei1Mdkkzb1c1SjJOMFpuTENaYWx5S2tIMWNaSzYwVWlVamcweEZDaDV0RmljLWExVWc2UUYyNThqdUhrY201TjZwck5kaloteE1WMG9FTTZSOHMwUWpVT1pRemxWZlFvTmNYd2JMYjYyT3FVUGhZTlJTWlQ4QnBJbG1PM0h3UmYwNnlLRV9ZZkkyZlNzbEZxYnFtOEpHUk9rX1pXS09JaHpoeVN0SXRibTMxQWV0dU8wNHBZZmxEajhGX3dmeTFRTVE?oc=5",
+   "tema": "medios",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNX2FjT2lWdlQ2ei1Mdkkzb1c1SjJOMFpuTENaYWx5S2tIMWNaSzYwVWlVamcweEZDaDV0RmljLWExVWc2UUYyNThqdUhrY201TjZwck5kaloteE1WMG9FTTZSOHMwUWpVT1pRemxWZlFvTmNYd2JMYjYyT3FVUGhZTlJTWlQ4QnBJbG1PM0h3UmYwNnlLRV9ZZkkyZlNzbEZxYnFtOEpHUk9rX1pXS09JaHpoeVN0SXRibTMxQWV0dU8wNHBZZmxEajhGX3dmeTFRTVE?oc=5"
+  },
+  {
+   "titulo": "Noemí Luna se opone a presupuesto de 13 mil mdp del INE para elegir a jueces, ministros y magistrados \"a modo”",
+   "medio": "LatinUS",
+   "fecha": "10 de noviembre de 2024",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOUVNWMTFJUnExWC1aNzAxQzNYR1VBaTZWLWhranh2T2E1clNTOU91MHQwTGZGYi05YUwzV1FxUTdISjl2UFZaMzhLOUl0RTlENWxYd1pGVWZycEFNSVhDX3ZHS0FRX0VRMHZXTzBfX1kyOTlaOG0wcEpXUzVsZi1WODJjdmtxbGk1emtYdUNOOE8tNWg2dWNESnBxeTJ0SUxxMm5ib3NMSW9jbXE0ZGthTEY4SVE5ODE4R1AtZWxZMks1bThPSTFQVW9GeHF2b2VNUk80eFZpWFM5SUk1azh4UFF5Z1TSAeQBQVVfeXFMTlFTVjExSVJxMVgtWjcwMUMzWEdVQWk2Vi1oa2p4dk9hNXJTUzlPdTB0MExmRmItOWFMM1dRcVE3SEo5dlBWWjM4SzlJdEU5RDVsWHdaRlVmcnBBTUlYQ192R0tBUV9FUTB2V08wX19ZMjk5WjhtMHBKV1M1bGYtVjgyY3ZrcWxpNXprWHVDTjhPLTVoNnVjREpwcXkydElMcTJuYm9zTElvY21xNGRrYUxGOElROTgxOEdQLWVsWTJLNW04T0kxUFVvRnhxdm9lTVJPNHhWaVhTOUlJNWs4eFBReWdU?oc=5",
+   "tema": "medios",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOUVNWMTFJUnExWC1aNzAxQzNYR1VBaTZWLWhranh2T2E1clNTOU91MHQwTGZGYi05YUwzV1FxUTdISjl2UFZaMzhLOUl0RTlENWxYd1pGVWZycEFNSVhDX3ZHS0FRX0VRMHZXTzBfX1kyOTlaOG0wcEpXUzVsZi1WODJjdmtxbGk1emtYdUNOOE8tNWg2dWNESnBxeTJ0SUxxMm5ib3NMSW9jbXE0ZGthTEY4SVE5ODE4R1AtZWxZMks1bThPSTFQVW9GeHF2b2VNUk80eFZpWFM5SUk1azh4UFF5Z1TSAeQBQVVfeXFMTlFTVjExSVJxMVgtWjcwMUMzWEdVQWk2Vi1oa2p4dk9hNXJTUzlPdTB0MExmRmItOWFMM1dRcVE3SEo5dlBWWjM4SzlJdEU5RDVsWHdaRlVmcnBBTUlYQ192R0tBUV9FUTB2V08wX19ZMjk5WjhtMHBKV1M1bGYtVjgyY3ZrcWxpNXprWHVDTjhPLTVoNnVjREpwcXkydElMcTJuYm9zTElvY21xNGRrYUxGOElROTgxOEdQLWVsWTJLNW04T0kxUFVvRnhxdm9lTVJPNHhWaVhTOUlJNWs4eFBReWdU?oc=5"
+  },
+  {
+   "titulo": "\"Morena le dice a Andy, ‘el presupuesto a tus pies, chamaquito’ tras aprobarse con los votos de Diputados de la 4T y MC los egresos para el 2027\", afirma el PAN",
+   "medio": "LatinUS",
+   "fecha": "5 de noviembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOMmx5c3NtY3FNMFNzZ2VhN3JIRTBOQ0o4WF9lSFJzWkVQSG1GVVV3UlNrcmE1bVA5bVhRRUVHQzdqdmJVcjJWRmRtVVl1TGZPczduaXBxNUhoZ2Y4STM1VGhKSTJkQ3ByZTdIdTlKUFRDV3NQZ0k1TDFBMEw2UW5aX1pPNXo5OVVwOUpCRmVWS1BqZWlhUnRYcXUwX1NkUWJ1SFZFWXctOXBqazhIbVI3ajlJVXA3b0tMdHlqc3B6ODJoSFpOM1dPUndXbVVoWEJCLWlhVXhIa25oSV9HUGpqRlZBUDM4WmFGQnJveUg5Yk1zUXRCV3dNR1IzNkloM2NBMlk3NmVyZG9nQQ?oc=5",
+   "tema": "medios",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOMmx5c3NtY3FNMFNzZ2VhN3JIRTBOQ0o4WF9lSFJzWkVQSG1GVVV3UlNrcmE1bVA5bVhRRUVHQzdqdmJVcjJWRmRtVVl1TGZPczduaXBxNUhoZ2Y4STM1VGhKSTJkQ3ByZTdIdTlKUFRDV3NQZ0k1TDFBMEw2UW5aX1pPNXo5OVVwOUpCRmVWS1BqZWlhUnRYcXUwX1NkUWJ1SFZFWXctOXBqazhIbVI3ajlJVXA3b0tMdHlqc3B6ODJoSFpOM1dPUndXbVVoWEJCLWlhVXhIa25oSV9HUGpqRlZBUDM4WmFGQnJveUg5Yk1zUXRCV3dNR1IzNkloM2NBMlk3NmVyZG9nQQ?oc=5"
+  },
+  {
+   "titulo": "La Tarifa y Texcoco",
+   "medio": "El Economista",
+   "fecha": "5 de diciembre de 2026",
+   "url": "https://www.eleconomista.com.mx/opinion/tarifa-texcoco-20261205-847471.html",
+   "tema": "medios",
+   "visto": "5 de diciembre de 2026",
+   "grupo": "https://www.eleconomista.com.mx/opinion/tarifa-texcoco-20261205-847471.html"
+  },
   {
    "titulo": "Aprueban incremento en Presupuesto de Egresos 2027 de Jalisco: ¿De cuánto es y en qué se gastará?",
    "medio": "Telediario México on MSN",
@@ -3295,312 +3601,6 @@
    "tema": "medios",
    "visto": "26 de noviembre de 2026",
    "grupo": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNZmoxMXJ5Nk1hNDFPMmdnelBTLWpaY292LUF0M2E3bk9BUTA2cWpYLS1UN0RqSk9PamhxaHBPUWx1TFduWkxFVWNhWGxMSHBGdGlQT0V4ZFpVSlhJMDhZSWhidXR4QjgzTVlXYVo4cjFxVkUzRnZIMWhpNm9rUVhYYmpoUUVjU18xT0xJWHVYX1V2VlVud19uMEZwekZwZWh3Q0RoLW5peGo0MEhON0V6cm5jMlJ1OXJGdUZFRERoRnVtMXRoVFpIRmZBX3VhM3ExbG11eVBXb2VJSnVxUl9kMF9n0gHnAUFVX3lxTE5CTExMTGs2TXdpVE4zQ0RRb0RXOW9QMUdqUmljeGJQbVBMZjVtdkpyYVZhaE10NW1lTnpKaTQ5dkhWeUhBM1JVYVRPMEFDQzNwOUV5VmtfZTdwemxJeWZObmpReF9IU0hFSUlScTE1UEdoX1c4dFNkLWgyTTlnR19TOHVyWlAzakZPa3ZseEdVZmtIYXhlS1VwV1BBRFdyd05KeDVnU2o5YXNnNFFQYjJ6YkxldFRzaFRwdkVLUW1WOWRpbHAyMHhMMHd3Q2wwWktwMHZtdUZhd2c4MFlfaFVMNVhCckg5bw?oc=5"
-  },
-  {
-   "titulo": "Morena y oposición en el Senado exigen investigar contrato millonario de la Secretaría de Energía a empresa ligada a Jack Landsmanas",
-   "medio": "LatinUS",
-   "fecha": "25 de noviembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNS0liM2ttdUpaajJGU3A2aXZkX3luOVBYdDNLYnk0VlBRdm1Mc0gyNXh2OHZXZXk0MHdRaEVhMWQxQ3I5VFBqMDV3Y0lDcXZ1TWRnVGtFV0FPXy1jRTJKdFNCUDAtMHZHVF9fRWd4bzFGVERFUGNWTlB6eDhuV3pRaGV3RVpTZ1NGX21mODBPR25Mem53NEZkR2pCSXMxTms4ZXpKaHR1YTI0cGN1M295UDZJVlNUM0RXSzNrb1BDTnBCQlFNdjNiWDA4YlVxTnh5QTlieWVGTW9CQ2tFZjNhSzIwYkFXRUFmSndDeVQ3cVRtdy03ZUxGRkhVazJnd3c4czZEU2Rhc2tyMlk?oc=5",
-   "tema": "medios",
-   "visto": "26 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNS0liM2ttdUpaajJGU3A2aXZkX3luOVBYdDNLYnk0VlBRdm1Mc0gyNXh2OHZXZXk0MHdRaEVhMWQxQ3I5VFBqMDV3Y0lDcXZ1TWRnVGtFV0FPXy1jRTJKdFNCUDAtMHZHVF9fRWd4bzFGVERFUGNWTlB6eDhuV3pRaGV3RVpTZ1NGX21mODBPR25Mem53NEZkR2pCSXMxTms4ZXpKaHR1YTI0cGN1M295UDZJVlNUM0RXSzNrb1BDTnBCQlFNdjNiWDA4YlVxTnh5QTlieWVGTW9CQ2tFZjNhSzIwYkFXRUFmSndDeVQ3cVRtdy03ZUxGRkhVazJnd3c4czZEU2Rhc2tyMlk?oc=5"
-  },
-  {
-   "titulo": "Nuevo pleito en la SCJN: Lenia Batres acusa \"animadversión insana\" en su contra; \"seamos serios\", pide Yasmín Esquivel",
-   "medio": "LatinUS",
-   "fecha": "13 de agosto de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOV3Z5YlRRT3dDQUFndkd2dHZRVEdDQkxvWkhFckJQejVneHBHSDlaNDN4bXdWd2ZGeDFCR1NyS0ZpQVpvd2FrYVBpTnFnTnZkTDBjVnJMaWt6bTBuWFpEN05UWXo5d0Q5Wm92aVBRci1mSHpRbFRDWC1hcVV5N2NCVFpTMFZua3JuZy1zSHdFS2VFbTZDTkk3M01FN2trUzQtbjctMGRoc2g5bFY1ZmJDWkpmeWVHTDBIQy04Z3FZa0J3c0lJejI5bWNnYUZldmhGOGZxZS1CTXZ4bWFjMVFrNFY3Q05DRHpqQ0NfU09QZDA?oc=5",
-   "tema": "medios",
-   "visto": "26 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOV3Z5YlRRT3dDQUFndkd2dHZRVEdDQkxvWkhFckJQejVneHBHSDlaNDN4bXdWd2ZGeDFCR1NyS0ZpQVpvd2FrYVBpTnFnTnZkTDBjVnJMaWt6bTBuWFpEN05UWXo5d0Q5Wm92aVBRci1mSHpRbFRDWC1hcVV5N2NCVFpTMFZua3JuZy1zSHdFS2VFbTZDTkk3M01FN2trUzQtbjctMGRoc2g5bFY1ZmJDWkpmeWVHTDBIQy04Z3FZa0J3c0lJejI5bWNnYUZldmhGOGZxZS1CTXZ4bWFjMVFrNFY3Q05DRHpqQ0NfU09QZDA?oc=5"
-  },
-  {
-   "titulo": "Gobierno de Sheinbaum identifica “desvío” de medicamentos del sector de salud pública para su venta externa",
-   "medio": "LatinUS",
-   "fecha": "20 de octubre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNMUNHTzhnRGRGRTZTV0pEUnItSWdqdnZqRUtkVDlOeEdhN3RUQk9yR2FNWHVxUEhYV2FiWDhQckdNcHNJVUlRV21ES2p3SWtKYnRBVUY5NUl3cmMxSTI2d045ZllSRlN0Tkx4dWNaYzFVYjRxY0o3ZkRHbF9tQ0EyeXBNdk52VTlTZHluRDlUZXpVUEZ1VGI0OVBfN1FMbno1ZmRLTDJKM3pEeVRUbXotRTgzSkhpQnluT0RiWGNBRGVQZWkzWHhVbFhkWk5nUk1XeUE4WlhheHBiSVVwdlFzMkR2eEpYbWE4N0E?oc=5",
-   "tema": "medios",
-   "visto": "26 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNMUNHTzhnRGRGRTZTV0pEUnItSWdqdnZqRUtkVDlOeEdhN3RUQk9yR2FNWHVxUEhYV2FiWDhQckdNcHNJVUlRV21ES2p3SWtKYnRBVUY5NUl3cmMxSTI2d045ZllSRlN0Tkx4dWNaYzFVYjRxY0o3ZkRHbF9tQ0EyeXBNdk52VTlTZHluRDlUZXpVUEZ1VGI0OVBfN1FMbno1ZmRLTDJKM3pEeVRUbXotRTgzSkhpQnluT0RiWGNBRGVQZWkzWHhVbFhkWk5nUk1XeUE4WlhheHBiSVVwdlFzMkR2eEpYbWE4N0E?oc=5"
-  },
-  {
-   "titulo": "\"Dinero público es sagrado: se acabaron excesos, lujos y despilfarro”: Morena tras aprobación del Presupuesto de Egresos 2027",
-   "medio": "LatinUS",
-   "fecha": "9 de noviembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQOWgxY3ZFZ0tFbGRDNkQ2Q2VVNXZVMHA4UFN6WHQ1bzJZdzJJSVFGbWlMWFVSWWQ3T3UtZUhmTlJSbVNsaW9JQ3FDQ0duZDNxVlloaUFSTE5SXy1XelhmNkdmTVk5c3FGblhiWTRsMzF5SEIzTkw1OUFDWU9IVy1CQUZJZDE0YjZWNFBwdGlfUGkxNWtTVGV2TkhfQ3kzM3dUSFVuU0hsQTY5NzlNdzhrNVJ2aHhWcjdiMl92X1gtX3hrRWlWd0lESDM3WWFQcWpRcVRoSDIteFdqQ0VYZDJiWGt6aGdCaUEwa0hVeVdlSzhCb1JFSUhfWFN4VVM?oc=5",
-   "tema": "medios",
-   "visto": "26 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQOWgxY3ZFZ0tFbGRDNkQ2Q2VVNXZVMHA4UFN6WHQ1bzJZdzJJSVFGbWlMWFVSWWQ3T3UtZUhmTlJSbVNsaW9JQ3FDQ0duZDNxVlloaUFSTE5SXy1XelhmNkdmTVk5c3FGblhiWTRsMzF5SEIzTkw1OUFDWU9IVy1CQUZJZDE0YjZWNFBwdGlfUGkxNWtTVGV2TkhfQ3kzM3dUSFVuU0hsQTY5NzlNdzhrNVJ2aHhWcjdiMl92X1gtX3hrRWlWd0lESDM3WWFQcWpRcVRoSDIteFdqQ0VYZDJiWGt6aGdCaUEwa0hVeVdlSzhCb1JFSUhfWFN4VVM?oc=5"
-  },
-  {
-   "titulo": "Activistas critican el aumento de presupuesto de Biden para las agencias de control de migración",
-   "medio": "LatinUS",
-   "fecha": "29 de marzo de 2022",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPcjh3UW9oT2t2OW0tOUNwTDFTSUQ5cWY2RVV2Nk81Qi12ajlrdUlwN2ZGbTQ4LW42N1poekNfLVhUa2N1SVNSSnRBZGJSMDEtdFNsOXJCUHI3dEZnN19EaUNXSlU5VXpSNGJnNEpEcllMTTYzWmtiZmtQQ1c5X1F5Yk9ScUtETTVlcVlxUzZGWDlwSGJuTko1MVVYMkl6OUZJX3VEV0ZUM2xnR1BzTUdlajNHRzFycnVKb3plNHAwdXVISkMyY09uRjJCeGhtM3J6ZGJkYUdn?oc=5",
-   "tema": "medios",
-   "visto": "26 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPcjh3UW9oT2t2OW0tOUNwTDFTSUQ5cWY2RVV2Nk81Qi12ajlrdUlwN2ZGbTQ4LW42N1poekNfLVhUa2N1SVNSSnRBZGJSMDEtdFNsOXJCUHI3dEZnN19EaUNXSlU5VXpSNGJnNEpEcllMTTYzWmtiZmtQQ1c5X1F5Yk9ScUtETTVlcVlxUzZGWDlwSGJuTko1MVVYMkl6OUZJX3VEV0ZUM2xnR1BzTUdlajNHRzFycnVKb3plNHAwdXVISkMyY09uRjJCeGhtM3J6ZGJkYUdn?oc=5"
-  },
-  {
-   "titulo": "En 24 horas, diputados de la 4T meten tijera otra vez al presupuesto del INE por mil millones de pesos",
-   "medio": "LatinUS",
-   "fecha": "6 de noviembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQMTZjSW9zd2hmdmZXaEJjdUdBNkxYbEJhVjZHME5qWnBaZk03U2tXY0lnRHVmcC03RGNjSzNabjU0VmlfaVBsNWJoV1N0dXhfbmlPVEVCcWhXYS1HSE9WcHZFcUduaTBkYlpnUzdtbFhJRnk4ZVk5R091aklvd2JyX0NnX2NERVl5b0RrZWw3ZWtMOGlZTWRPdkNUWTVldnNiNlpEbnVIMmZac0w2QWFSWUtxOUE5Z3JmRGlaTGVsZW1HeXdpN1ZOUXNSWnQ2VUREbFlmaWVYdy1COE5RQnVQaHBqZw?oc=5",
-   "tema": "medios",
-   "visto": "26 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQMTZjSW9zd2hmdmZXaEJjdUdBNkxYbEJhVjZHME5qWnBaZk03U2tXY0lnRHVmcC03RGNjSzNabjU0VmlfaVBsNWJoV1N0dXhfbmlPVEVCcWhXYS1HSE9WcHZFcUduaTBkYlpnUzdtbFhJRnk4ZVk5R091aklvd2JyX0NnX2NERVl5b0RrZWw3ZWtMOGlZTWRPdkNUWTVldnNiNlpEbnVIMmZac0w2QWFSWUtxOUE5Z3JmRGlaTGVsZW1HeXdpN1ZOUXNSWnQ2VUREbFlmaWVYdy1COE5RQnVQaHBqZw?oc=5"
-  },
-  {
-   "titulo": "La UE sigue sin encontrar un acuerdo sobre el presupuesto",
-   "medio": "El Economista",
-   "fecha": "26 de noviembre de 2026",
-   "url": "https://www.eleconomista.com.mx/internacionales/ue-sigue-encontrar-acuerdo-sobre-presupuesto-20261126-846020.html",
-   "tema": "medios",
-   "visto": "26 de noviembre de 2026",
-   "grupo": "https://www.eleconomista.com.mx/internacionales/ue-sigue-encontrar-acuerdo-sobre-presupuesto-20261126-846020.html"
-  },
-  {
-   "titulo": "Yucatán propone presupuesto de 2027 por 70,000 millones de pesos sin nuevos impuestos",
-   "medio": "El Economista",
-   "fecha": "25 de noviembre de 2026",
-   "url": "https://www.eleconomista.com.mx/estados/yucatan-propone-presupuesto-2027-70-000-millones-pesos-nuevos-impuestos-20261126-845856.html",
-   "tema": "medios",
-   "visto": "26 de noviembre de 2026",
-   "grupo": "https://www.eleconomista.com.mx/estados/yucatan-propone-presupuesto-2027-70-000-millones-pesos-nuevos-impuestos-20261126-845856.html"
-  },
-  {
-   "titulo": "Por la narcoguerra en Sinaloa, Coparmex pide a Sheinbaum un presupuesto extraordinario",
-   "medio": "Proceso",
-   "fecha": "26 de noviembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOV3p1RjNlREdyRENIT0hHcjNCdkdTQzliY2VTQ25WNlEtUVNvemNORVJiZzlWT2FNTlIyOXpIcHdxZl9yRDQzV2k5VWRYdk91dUhtRF9LRG4wVEd6b05ka0RsaWIyYVRxUENaT3BSY1FMLW9HSXkzZFZoR21IZ1lVTUtFUmdETjZnUXpzRDg5Zm9RNzNyNi02RjhyNFM4MXh6dTI5Vmw1Vm85TGRkck1LSjhCYl91VzBNellkN0VTUHFDVE9MbDdkMGZ5YkxVeEo2eWRWNU1BZFgzTnVG?oc=5",
-   "tema": "medios",
-   "visto": "26 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOV3p1RjNlREdyRENIT0hHcjNCdkdTQzliY2VTQ25WNlEtUVNvemNORVJiZzlWT2FNTlIyOXpIcHdxZl9yRDQzV2k5VWRYdk91dUhtRF9LRG4wVEd6b05ka0RsaWIyYVRxUENaT3BSY1FMLW9HSXkzZFZoR21IZ1lVTUtFUmdETjZnUXpzRDg5Zm9RNzNyNi02RjhyNFM4MXh6dTI5Vmw1Vm85TGRkck1LSjhCYl91VzBNellkN0VTUHFDVE9MbDdkMGZ5YkxVeEo2eWRWNU1BZFgzTnVG?oc=5"
-  },
-  {
-   "titulo": "Ramírez Bedolla no libera recursos al IEM y plantea recorte millonario en vísperas de las elecciones de 2027",
-   "medio": "Proceso",
-   "fecha": "26 de noviembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPbEFOamdzZThVVHhZMTVVc3ZSOGZXUmVNVTBYWDNtZEtMTU9SSldjTncyeEhjeFl6Q3htNF95eENsWHljSS0wU0RwVzFDdHNicWtUbkFLUXZXd2RzQzR2MUVsTmg1anMtRkJvMVJrbGUxRVBfQW9OTHNEbHRBVWtDS3VEU1RRWVowMm80c3pwM3FkMGlTWEhNZzRjVE5oNjZLWGxQN2l4N3RuVzlmVE15UzZOY3gwelhFTjF4ZzRLdXpablVpS2dOY2FRdjItb2UzRDAw?oc=5",
-   "tema": "medios",
-   "visto": "26 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPbEFOamdzZThVVHhZMTVVc3ZSOGZXUmVNVTBYWDNtZEtMTU9SSldjTncyeEhjeFl6Q3htNF95eENsWHljSS0wU0RwVzFDdHNicWtUbkFLUXZXd2RzQzR2MUVsTmg1anMtRkJvMVJrbGUxRVBfQW9OTHNEbHRBVWtDS3VEU1RRWVowMm80c3pwM3FkMGlTWEhNZzRjVE5oNjZLWGxQN2l4N3RuVzlmVE15UzZOY3gwelhFTjF4ZzRLdXpablVpS2dOY2FRdjItb2UzRDAw?oc=5"
-  },
-  {
-   "titulo": "Diputados reciben iniciativa para crear Ley IMSS-Bienestar",
-   "medio": "Proceso",
-   "fecha": "26 de noviembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPckVpSU5EaXhYQnE3SS1BSFgwNUhuUVRKbVNfTURlbHVCQ1NWMnhXbnpyVlY5TFozNVZjNE56ZGxYZ3pFRzk3ZHlySWl5UTc0VS0xeUp1UTl0VDl2NFV0X2lDeFRudXctc2VaXzhCNk1tY2N3el9UZnZkUmZieTZJV3F5STIzY2tIaEVYQ0JTV3JscmZYVmJsWHlYajh0eU1hSEtWZWp3dDI1Y1lCOFlmbFlKYlljdnRv?oc=5",
-   "tema": "medios",
-   "visto": "26 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPckVpSU5EaXhYQnE3SS1BSFgwNUhuUVRKbVNfTURlbHVCQ1NWMnhXbnpyVlY5TFozNVZjNE56ZGxYZ3pFRzk3ZHlySWl5UTc0VS0xeUp1UTl0VDl2NFV0X2lDeFRudXctc2VaXzhCNk1tY2N3el9UZnZkUmZieTZJV3F5STIzY2tIaEVYQ0JTV3JscmZYVmJsWHlYajh0eU1hSEtWZWp3dDI1Y1lCOFlmbFlKYlljdnRv?oc=5"
-  },
-  {
-   "titulo": "Proceso - Noticias",
-   "medio": "Proceso",
-   "fecha": "25 de febrero de 2010",
-   "url": "https://news.google.com/rss/articles/CBMiQEFVX3lxTE02TVNHWl8tSDhYSjJ0bTM4a2gtMkNidG5HVDBjZDVKczk4bjBZcU5BX1c4TE9MZm1lc3ZkX0ZqdnY?oc=5",
-   "tema": "medios",
-   "visto": "26 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMiQEFVX3lxTE02TVNHWl8tSDhYSjJ0bTM4a2gtMkNidG5HVDBjZDVKczk4bjBZcU5BX1c4TE9MZm1lc3ZkX0ZqdnY?oc=5"
-  },
-  {
-   "titulo": "El mensaje del 25N: “Una mujer presidenta no significa la desaparición de la violencia”",
-   "medio": "Proceso",
-   "fecha": "26 de noviembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOdUdhWFpOSW8wZHVrTkJDNU9tYXdqSXUtTnBreGxFcDhxdGw1Tk9IVkxXYlJla3A4RkpTUE1tUG1qWGVBLUR3MVRUZEI4UkVTc3Rub3gyaV9JNmNxZHphXzNnVXptbThxc3EtOF95RzctLTRQMWxRLWpoY0ZKRXpSd0h0ZHlBb3pEc2dpS2UyOFVydk5TZXFPZ2lKUUNYUE5IcFJqckJJMHRpeFVmR0d2X3JFeTRHTTM1SkNtMXFxc2V0SkoyY2ZF?oc=5",
-   "tema": "medios",
-   "visto": "26 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOdUdhWFpOSW8wZHVrTkJDNU9tYXdqSXUtTnBreGxFcDhxdGw1Tk9IVkxXYlJla3A4RkpTUE1tUG1qWGVBLUR3MVRUZEI4UkVTc3Rub3gyaV9JNmNxZHphXzNnVXptbThxc3EtOF95RzctLTRQMWxRLWpoY0ZKRXpSd0h0ZHlBb3pEc2dpS2UyOFVydk5TZXFPZ2lKUUNYUE5IcFJqckJJMHRpeFVmR0d2X3JFeTRHTTM1SkNtMXFxc2V0SkoyY2ZF?oc=5"
-  },
-  {
-   "titulo": "Economía",
-   "medio": "Proceso",
-   "fecha": "21 de agosto de 2020",
-   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE91TGkxbzR5NUo1OXM1ZDVQa3JFZEtvUzZhR1lybkdCVi11S3hCaW5sNERxYS13OVdaV1hEVXZzbFI0Smp0Z0k5aHhkSQ?oc=5",
-   "tema": "medios",
-   "visto": "26 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE91TGkxbzR5NUo1OXM1ZDVQa3JFZEtvUzZhR1lybkdCVi11S3hCaW5sNERxYS13OVdaV1hEVXZzbFI0Smp0Z0k5aHhkSQ?oc=5"
-  },
-  {
-   "titulo": "Diputados aprueban Presupuesto de Egresos 2027 con recorte al INE y 6 mil 500 MDP para agua de Jalisco",
-   "medio": "El Informador",
-   "fecha": "11 de noviembre de 2026",
-   "url": "https://www.informador.mx/mexico/diputados-aprueban-presupuesto-de-egresos-2027-con-recorte-al-ine-y-6-mil-500-mdp-para-agua-de-jalisco-20261111-0054.html",
-   "tema": "presupuesto",
-   "visto": "25 de noviembre de 2026",
-   "grupo": "https://www.elfinanciero.com.mx/nacional/2026/11/11/morena-y-aliados-no-mueven-ni-una-coma-presupuesto-de-egresos-2027-sera-de-106-billones-de-pesos/"
-  },
-  {
-   "titulo": "Aprueban egresos federales por 10.63 billones de pesos para 2027 con recorte al INE",
-   "medio": "La Voz de Michoacán",
-   "fecha": "11 de noviembre de 2026",
-   "url": "https://www.lavozdemichoacan.com.mx/mexico/presupuesto-egresos-2027-mexico/",
-   "tema": "presupuesto",
-   "visto": "25 de noviembre de 2026",
-   "grupo": "https://www.lavozdemichoacan.com.mx/mexico/presupuesto-egresos-2027-mexico/"
-  },
-  {
-   "titulo": "Deuda de México, en el límite, dice Monex",
-   "medio": "Periódico Zócalo",
-   "fecha": "25 de noviembre de 2026",
-   "url": "https://www.zocalo.com.mx/deuda-de-mexico-en-el-limite-dice-monex/",
-   "tema": "deuda",
-   "visto": "25 de noviembre de 2026",
-   "grupo": "https://www.zocalo.com.mx/deuda-de-mexico-en-el-limite-dice-monex/"
-  },
-  {
-   "titulo": "México es el segundo país en América Latina que más gasta en intereses de su deuda pública",
-   "medio": "EL CEO",
-   "fecha": "25 de noviembre de 2026",
-   "url": "https://elceo.com/economia/mexico-segundo-pais-america-latina-que-mas-gasta-intereses-deuda-publica/",
-   "tema": "deuda",
-   "visto": "25 de noviembre de 2026",
-   "grupo": "https://elceo.com/economia/mexico-segundo-pais-america-latina-que-mas-gasta-intereses-deuda-publica/"
-  },
-  {
-   "titulo": "José Antonio Meade reconoce manejo de Hacienda y financiamiento de programas sociales de Sheinbaum",
-   "medio": "EL CHAMUCO Y LOS HIJOS DEL AVERNO",
-   "fecha": "25 de noviembre de 2026",
-   "url": "https://elchamuco.com.mx/2026/11/25/jose-antonio-meade-reconoce-manejo-de-hacienda-y-financiamiento-de-programas-sociales-de-sheinbaum/",
-   "tema": "deuda",
-   "visto": "25 de noviembre de 2026",
-   "grupo": "https://elchamuco.com.mx/2026/11/25/jose-antonio-meade-reconoce-manejo-de-hacienda-y-financiamiento-de-programas-sociales-de-sheinbaum/"
-  },
-  {
-   "titulo": "ASF investiga cómo y bajo qué condiciones UNAM contrató y adjudicó a Territorium Life el examen digital de ingreso",
-   "medio": "La Jornada",
-   "fecha": "24 de noviembre de 2026",
-   "url": "https://www.jornada.com.mx/noticia/2026/11/24/politica/asf-investiga-como-y-bajo-que-condiciones-unam-contrato-y-adjudico-a-territorium-life-el-examen-digital-de-ingreso",
-   "tema": "asf",
-   "visto": "25 de noviembre de 2026",
-   "grupo": "https://www.jornada.com.mx/noticia/2026/11/24/politica/asf-investiga-como-y-bajo-que-condiciones-unam-contrato-y-adjudico-a-territorium-life-el-examen-digital-de-ingreso"
-  },
-  {
-   "titulo": "Veracruz reduce al mínimo las observaciones de la Auditoría Superior de la Federación",
-   "medio": "MÁSNOTICIAS",
-   "fecha": "23 de noviembre de 2026",
-   "url": "https://www.masnoticias.mx/veracruz-reduce-al-minimo-las-observaciones-de-la-auditoria-superior-de-la-federacion/",
-   "tema": "asf",
-   "visto": "25 de noviembre de 2026",
-   "grupo": "https://www.masnoticias.mx/veracruz-reduce-al-minimo-las-observaciones-de-la-auditoria-superior-de-la-federacion/"
-  },
-  {
-   "titulo": "¿Por qué México recauda pocos impuestos y ahora puede convertirse en un problema?",
-   "medio": "Diario de Yucatán",
-   "fecha": "12 de noviembre de 2026",
-   "url": "https://www.yucatan.com.mx/mexico/2026/11/12/mexico-recauda-pocos-impuestos-programas-clientelares.html",
-   "tema": "impuestos",
-   "visto": "25 de noviembre de 2026",
-   "grupo": "https://www.yucatan.com.mx/mexico/2026/11/12/mexico-recauda-pocos-impuestos-programas-clientelares.html"
-  },
-  {
-   "titulo": "Grupo Salinas reporta pago de 325 mil millones en impuestos",
-   "medio": "ADN 40",
-   "fecha": "24 de noviembre de 2026",
-   "url": "https://www.adn40.mx/finanzas/2026-11-24/grupo-salinas-reporta-pago-de-325-mil-millones-en-impuestos/",
-   "tema": "impuestos",
-   "visto": "25 de noviembre de 2026",
-   "grupo": "https://www.adn40.mx/finanzas/2026-11-24/grupo-salinas-reporta-pago-de-325-mil-millones-en-impuestos/"
-  },
-  {
-   "titulo": "Gobierno de AMLO otorga 8 de cada 10 contratos públicos mediante adjudicación directa",
-   "medio": "Proceso",
-   "fecha": "28 de marzo de 2019",
-   "url": "https://www.proceso.com.mx/nacional/2019/3/28/gobierno-de-amlo-otorga-de-cada-10-contratos-publicos-mediante-adjudicacion-directa-222397.html",
-   "tema": "contratos",
-   "visto": "25 de noviembre de 2026",
-   "grupo": "https://www.proceso.com.mx/nacional/2019/3/28/gobierno-de-amlo-otorga-de-cada-10-contratos-publicos-mediante-adjudicacion-directa-222397.html"
-  },
-  {
-   "titulo": "Pemex tiene una cita con los bancos en 2030 y si no sanea sus finanzas tendrá que pedir ayuda a Hacienda para pagar",
-   "medio": "Expansión",
-   "fecha": "25 de noviembre de 2026",
-   "url": "https://expansion.mx/empresas/2026/11/25/pemex-pago-deuda-2030-bancos-ayuda-a-hacienda-para-pagar",
-   "tema": "empresas",
-   "visto": "25 de noviembre de 2026",
-   "grupo": "https://expansion.mx/empresas/2026/11/25/pemex-pago-deuda-2030-bancos-ayuda-a-hacienda-para-pagar"
-  },
-  {
-   "titulo": "Perspectiva negativa de México alcanza a Pemex y CFE: S&P",
-   "medio": "El Economista",
-   "fecha": "13 de mayo de 2026",
-   "url": "https://www.eleconomista.com.mx/empresas/perspectiva-negativa-mexico-alcanza-pemex-cfe-s-p-20260514-813493.html",
-   "tema": "empresas",
-   "visto": "25 de noviembre de 2026",
-   "grupo": "https://www.yucatan.com.mx/mexico/2026/05/13/sp-perspectiva-calificacion-negativa-pemex-cfemexico-deuda-deficit.html"
-  },
-  {
-   "titulo": "De cada 100 pesos del presupuesto del IMSS, 59 se van a pensiones y solo 36 pesos a hospitales y atención médica",
-   "medio": "Expansión Política on MSN",
-   "fecha": "25 de noviembre de 2026",
-   "url": "https://www.msn.com/es-mx/noticias/mexico/de-cada-100-pesos-del-presupuesto-del-imss-59-se-van-a-pensiones-y-solo-36-pesos-a-hospitales-y-atenci%C3%B3n-m%C3%A9dica/ar-AA2iel2l",
-   "tema": "salud",
-   "visto": "25 de noviembre de 2026",
-   "grupo": "https://www.msn.com/es-mx/noticias/mexico/de-cada-100-pesos-del-presupuesto-del-imss-59-se-van-a-pensiones-y-solo-36-pesos-a-hospitales-y-atenci%C3%B3n-m%C3%A9dica/ar-AA2iel2l"
-  },
-  {
-   "titulo": "Planes de fortalecimiento del IMSS, ISSSTE e IMSS-Bienestar registran avances: Sheinbaum",
-   "medio": "UnoTV on MSN",
-   "fecha": "24 de noviembre de 2026",
-   "url": "https://www.msn.com/es-mx/noticias/other/planes-de-fortalecimiento-del-imss-issste-e-imss-bienestar-registran-avances-sheinbaum/ar-AA2iaKrH",
-   "tema": "salud",
-   "visto": "25 de noviembre de 2026",
-   "grupo": "https://www.msn.com/es-mx/noticias/other/planes-de-fortalecimiento-del-imss-issste-e-imss-bienestar-registran-avances-sheinbaum/ar-AA2iaKrH"
-  },
-  {
-   "titulo": "Doce, los municipios que se oponen al descuento del dos por ciento",
-   "medio": "La Unión de Morelos",
-   "fecha": "1 de marzo de 2017",
-   "url": "https://www.launion.com.mx/morelos/politica/noticias/103160-doce-los-municipios-que-se-oponen-al-descuento-del-dos-por-ciento.html",
-   "tema": "estados",
-   "visto": "25 de noviembre de 2026",
-   "grupo": "https://www.launion.com.mx/morelos/politica/noticias/103160-doce-los-municipios-que-se-oponen-al-descuento-del-dos-por-ciento.html"
-  },
-  {
-   "titulo": "A revisión en Michoacán criterios de reparto de dinero a municipios",
-   "medio": "Quadratín",
-   "fecha": "24 de noviembre de 2026",
-   "url": "https://www.quadratin.com.mx/politicas/a-revision-en-michoacan-criterios-de-reparto-de-dinero-a-municipios/",
-   "tema": "estados",
-   "visto": "25 de noviembre de 2026",
-   "grupo": "https://www.quadratin.com.mx/politicas/a-revision-en-michoacan-criterios-de-reparto-de-dinero-a-municipios/"
-  },
-  {
-   "titulo": "Gobierno de NL liquida 118.9 mdp de fondos federales a municipios",
-   "medio": "Milenio",
-   "fecha": "28 de septiembre de 2026",
-   "url": "https://www.milenio.com/politica/estado-transfiere-118-mdp-feief-municipios-nuevo-leon",
-   "tema": "estados",
-   "visto": "25 de noviembre de 2026",
-   "grupo": "https://www.milenio.com/politica/estado-transfiere-118-mdp-feief-municipios-nuevo-leon"
-  },
-  {
-   "titulo": "Alcaldes panistas urgen a gobierno entregar a estados y municipios 26 mmdp en participaciones federales antes de que concluya el actual ejercicio fiscal",
-   "medio": "Indigo",
-   "fecha": "13 de octubre de 2026",
-   "url": "https://www.reporteindigo.com/nacional/alcaldes-panistas-urgen-a-gobierno-entregar-a-estados-y-municipios-26-mmdp-en-participaciones-federales-antes-de-que-concluya-el-actual-ejercicio-fiscal-20261013-0114.html",
-   "tema": "estados",
-   "visto": "25 de noviembre de 2026",
-   "grupo": "https://www.reporteindigo.com/nacional/alcaldes-panistas-urgen-a-gobierno-entregar-a-estados-y-municipios-26-mmdp-en-participaciones-federales-antes-de-que-concluya-el-actual-ejercicio-fiscal-20261013-0114.html"
-  },
-  {
-   "titulo": "En 2015, Duarte desfalcó 873 mdp que debían usarse en seguridad pública de Veracruz: Auditoría",
-   "medio": "Grupo Animal",
-   "fecha": "17 de febrero de 2017",
-   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOMHNCNWpFcE5tYU5fekE0OHo0aW53d2tJV1IzMU9xWXlVLWJpQjBSVVFJZHBpekF6TE9lSVBjQ1dvV2ZCQVlNbTRQUzIzZjBZUy1JYkFyWFhHX2VwdEQ5Y0dhNVNtajV5RlVGTnhIYk54MVNpak1hQmlLUkpBVWZWRUl3?oc=5",
-   "tema": "medios",
-   "visto": "25 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOMHNCNWpFcE5tYU5fekE0OHo0aW53d2tJV1IzMU9xWXlVLWJpQjBSVVFJZHBpekF6TE9lSVBjQ1dvV2ZCQVlNbTRQUzIzZjBZUy1JYkFyWFhHX2VwdEQ5Y0dhNVNtajV5RlVGTnhIYk54MVNpak1hQmlLUkpBVWZWRUl3?oc=5"
-  },
-  {
-   "titulo": "Gasta Hacienda 633% más en comunicación social",
-   "medio": "Grupo Animal",
-   "fecha": "19 de agosto de 2011",
-   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPblpGNldxY1RidU1WQ1BvZUdmRnA5eFM4S0VSWE5CX1poREEtd3NpZGU1Z0xRdG1ZTmM1UUhxTUV3bThqdGJKSVhuTEN5aHotT25IRE04NGxtWHlhTldGcVdidFFyRUx5MldkWWU4ekxKa0xhX2JHalk4cm5VNHBSQzY4ZUZHSzg?oc=5",
-   "tema": "medios",
-   "visto": "25 de noviembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPblpGNldxY1RidU1WQ1BvZUdmRnA5eFM4S0VSWE5CX1poREEtd3NpZGU1Z0xRdG1ZTmM1UUhxTUV3bThqdGJKSVhuTEN5aHotT25IRE04NGxtWHlhTldGcVdidFFyRUx5MldkWWU4ekxKa0xhX2JHalk4cm5VNHBSQzY4ZUZHSzg?oc=5"
   }
  ]
 }
