@@ -437,7 +437,8 @@
       var K = window.AvTokens;
       if (!cto || !K) return;
       var m = app && app.getAttribute('data-modo'), c = m === 'inspector' ? 'inspector' : 'pregunta';
-      cto.innerHTML = K.ilimitado() ? '<b>Sin límite de tokens</b> en este navegador.'
+      cto.hidden = K.ilimitado();
+      cto.innerHTML = K.ilimitado() ? ''
         : (m === 'inspector' ? 'Inspector <span class="avb-pro">Pro</span>: ' : 'Esta pregunta: ') + '<b>' + K.costo(c) + ' tokens</b> · ficha o dictamen: ' +
           K.costo('dictamen') + ' · tienes <b>' + K.saldo() + '</b>';
     }

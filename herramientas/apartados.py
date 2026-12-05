@@ -2184,20 +2184,15 @@ def _bib_foto_ok():
         raise SystemExit('apartados.py: la imagen de la Biblioteca no es la aprobada (%s): revisa su huella' % BIB_FOTO[0])
 
 
-def bib_buscador(portada=False):
-    """El buscador y la barra A–Z del encabezado de la Biblioteca. En la página de los términos (BIB_TERMINOS) los conecta
-    biblioteca-portada.js y filtran ahí mismo; en la portada (Ronda 49) son un formulario y ligas que llevan a esa página con
-    la búsqueda (`?q=`) o la letra (`?l=`) ya puestas: funcionan sin JavaScript."""
+def bib_buscador():
+    """El buscador y la barra A–Z del Diccionario: viven solo en el encabezado de la página de los términos (BIB_TERMINOS),
+    donde los conecta biblioteca-portada.js y filtran ahí mismo. Ronda 68 (decisión del autor): la portada ya no los lleva,
+    porque son del Diccionario y no de toda la Biblioteca."""
     _bib_foto_ok()
     import auditor_bento
     caja = ('<label class="bib-busca-caja">%s<span class="sr-only">Busca un término del Diccionario</span>'
             '<input type="search" id="bibBusca" name="q" placeholder="Busca un término: deuda, Ramo 28, FONE…" autocomplete="off"></label>'
             % auditor_bento.ico('lupa', 22))
-    if portada:
-        letras = ''.join('<a class="bib-letra" href="%s?l=%s">%s</a>' % (BIB_TERMINOS, l, l) for l in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')
-        return ('<form class="bib-busca" role="search" action="%s" method="get">%s</form>'
-                '<nav class="bib-az" aria-label="Términos por letra">'
-                '<a class="bib-letra bib-letra-todas" href="%s">Todas</a>%s</nav>' % (BIB_TERMINOS, caja, BIB_TERMINOS, letras))
     letras = ''.join('<button type="button" class="bib-letra" data-letra="%s" aria-pressed="false">%s</button>' % (l, l)
                      for l in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')
     return ('<form class="bib-busca" role="search" action="%s" onsubmit="return false">%s</form>'
@@ -2446,22 +2441,22 @@ def bib_paginas():
         raise SystemExit('apartados.py: la Biblioteca no tiene página para %s (bib_paginas)' % ', '.join(faltan or sorted(partes)))
     tarjetas = '\n'.join(
         '          <a class="bib-col bib-parte" href="%s" style="--acento:%s"><span class="bib-col-ico">%s</span>'
-        '<span class="bib-col-nom">%s</span><span class="bib-col-lema">%s</span><span class="bib-col-desc">%s</span>'
+        '<span class="bib-col-nom">%s</span><span class="bib-col-lema">%s</span>'
         '<span class="bib-col-ir">Abrir %s</span></a>'
-        % (b[0], b[4], ico(b[3], 26), b[2], b[5], partes[b[1]][0], ico('flecha', 16)) for b in BIB_PARTES)
+        % (b[0], b[4], ico(b[3], 26), b[2], b[5], ico('flecha', 16)) for b in BIB_PARTES)
     # Ronda 61: el Centro de Investigaciones, a la vista desde la portada de la Biblioteca (no es una quinta tarjeta: es
     # la colección de expedientes, que vive en «Las colecciones»). El texto sale de su renglón de BIBLIOTECA.
     centro = next(x for x in BIBLIOTECA if x[0] == 'expedientes-investigacion.html')
     banda = ('\n        <a class="bib-faq bib-centro" href="%s">%s<span><b>%s.</b> %s. %s</span><span class="bib-col-ir">Abrir %s</span></a>'
              % (centro[0], ico('carpeta', 24), centro[2], centro[3], centro[4], ico('flecha', 16)))
     DICCIONARIO['secciones'] = [{
-        'id': 'tarjetas', 'titulo': 'Las cuatro puertas de la Biblioteca', 'texto': 'Elige una: cada tarjeta abre su propia página.',
+        'id': 'tarjetas', 'titulo': 'Las cuatro puertas de la Biblioteca', 'texto': '',
         'tarjetas': [], 'bloque': '<div class="bib-cols bib-partes">\n%s\n        </div>%s' % (tarjetas, banda)}]
-    DICCIONARIO['cab_bloque'] = bib_buscador(portada=True)
     DICCIONARIO['hash_a_pagina'] = dict(DICCIONARIO['hash_a_pagina'], **{b[1]: b[0] for b in BIB_PARTES})
     paginas = []
     for b in BIB_PARTES:
-        _, titulo, entrada, seccion, mas = partes[b[1]]
+        # Ronda 68 (decisión del autor): la descripción que llevaba la tarjeta de la portada es la entrada de su página.
+        entrada, titulo, _, seccion, mas = partes[b[1]]
         paginas.append(dict({
             'archivo': b[0], 'menu': b[2], 'menu_archivo': 'aprende.html', 'padre': ('aprende.html', 'Aprende'),
             'padre2': ('diccionario.html', BIB_NOMBRE), 'icono': '📚',
