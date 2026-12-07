@@ -264,7 +264,7 @@ def entrada_html(sello):
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0b2a63">
   <meta name="color-scheme" content="light">
-  <link rel="icon" href="assets/auditor/img/logo-auditavision.svg">
+  {favicon}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -362,7 +362,7 @@ def entrada_html(sello):
   <script src="assets/auditor/js/acceso-paginas.js?v={sello}"></script>
 </body>
 </html>
-""".format(csp=seguridad.meta(), sello=sello, logo=apartados.LOGO_IMG, notas=notas, casillas=casillas, sin_base=sin_base,
+""".format(csp=seguridad.meta(), favicon=apartados.FAVICON, sello=sello, logo=apartados.LOGO_IMG, notas=notas, casillas=casillas, sin_base=sin_base,
                   desc=esc(DESC_ENTRADA), url=url, sitio=apartados.SITIO, quienes=esc(QUIENES_ENTRADA), preguntas=preguntas, faq=faq, ld=ld, ejes=ejes,
                   foto=FOTO_ENTRADA[0], foto_alt=esc(FOTO_ENTRADA[1]), tira=tira)
 
