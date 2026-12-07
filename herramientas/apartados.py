@@ -34,7 +34,11 @@ import seguridad
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Ronda 26B (26-11-2026): el logo de la plataforma como favicon en todas las páginas (antes, un SVG en línea).
-FAVICON = 'assets/auditor/img/logo-auditavision.svg'
+# Ronda 69 (07-12-2026): los íconos de la marca (la moneda sobre azul marino) salen de marca_google.py, que revisa
+# que sigan siendo los del logo; FAVICON son los renglones completos del <head>.
+import marca_google
+marca_google.revisa()
+FAVICON = marca_google.enlaces()
 
 
 
@@ -1062,6 +1066,13 @@ def sociales(archivo, titulo, descripcion, imagen=None):
              '<meta property="og:description" content="%s">' % d]
     if imagen:
         filas.append('<meta property="og:image" content="%s">' % (SITIO + imagen))
+    elif archivo not in marca_google.SIN_TARJETA:
+        # Ronda 69: la página sin imagen propia se comparte con la tarjeta de la marca.
+        imagen = marca_google.OG
+        filas += ['<meta property="og:image" content="%s">' % (SITIO + imagen),
+                  '<meta property="og:image:width" content="%d">' % marca_google.OG_MEDIDA[0],
+                  '<meta property="og:image:height" content="%d">' % marca_google.OG_MEDIDA[1],
+                  '<meta property="og:image:alt" content="%s">' % esc_attr(marca_google.OG_ALT)]
     filas.append('<meta name="twitter:card" content="%s">' % ('summary_large_image' if imagen else 'summary'))
     return '\n'.join('  ' + f for f in filas)
 
@@ -7610,7 +7621,7 @@ def pagina(a, sello):
         # barra superior del sitio, con el logo de favicon y el pie con los conteos de la base (auditor_bento.pie()).
         import auditor_bento
         texto = re.sub(r'\n  <!--carcasa-->.*?<!--/carcasa-->\n', '\n', texto, count=1, flags=re.S)
-        texto = texto.replace('<link rel="icon" href="%s">' % FAVICON, '<link rel="icon" href="assets/auditor/img/logo-auditavision.svg" type="image/svg+xml">', 1)
+        texto = texto.replace('</head>', marca_google.identidad() + '</head>', 1)
         texto = re.sub(r'  <footer class="apartado-pie">.*?</footer>', lambda m: auditor_bento.pie(sello), texto, count=1, flags=re.S)
     if a['archivo'] not in traslado.PRIVADAS and a['archivo'] != 'administracion-codigos.html':
         # Ninguna liga pública a esas portadas: cada una va a su sustituta.
@@ -7652,7 +7663,6 @@ def pagina(a, sello):
     if a['archivo'] == 'servicios.html':
         # Ronda 24 (25-11-2026): el logo de favicon, como en el Auditor, y sin emojis dentro de <main> (íconos de trazo).
         import auditor_bento
-        texto = texto.replace('<link rel="icon" href="%s">' % FAVICON, '<link rel="icon" href="assets/auditor/img/logo-auditavision.svg" type="image/svg+xml">', 1)
         i, j = texto.find('<main'), texto.rfind('</main>')
         cuerpo = texto[i:j].replace('<span class="apartado-lema">🔎 ', '<span class="apartado-lema">').replace(' ➔', ' ' + auditor_bento.ico('flecha', 14))
         cuerpo = re.sub(r'\s*<span class="apartado-lema"></span>|\s*<p class="apartado-entrada"></p>', '', cuerpo)  # Ronda 43
@@ -7913,7 +7923,7 @@ def _pagina(a, sello):
 {sociales}
   <meta name="theme-color" content="#0b2a63">
   <meta name="color-scheme" content="light">
-  <link rel="icon" href="{favicon}">
+  {favicon}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -8360,7 +8370,7 @@ def redireccion(destino, nombre, texto):
   <title>{nombre} · Auditavisión</title>
   <meta name="robots" content="noindex">
   <meta http-equiv="refresh" content="0; url={destino}">
-  <link rel="icon" href="{favicon}">
+  {favicon}
   <script>(function () {{ var u = '{url}'; if (!/[?#]/.test(u)) u += location.search + location.hash; window.location.replace(u); }})();</script>
 </head>
 <body style="font-family:system-ui,sans-serif;background:#ffffff;color:#1c2a44;padding:24px">
