@@ -113,6 +113,23 @@
     }
     pintaBtn();
 
+    /* Ronda 73: el buscador de «Todos los servicios» de la Mesa. Filtra por el nombre y la línea de cada servicio (sin
+       acentos); una familia sin resultados se oculta. */
+    var srvQ = document.getElementById('avbSrvsQ'), srvVacio = document.getElementById('avbSrvsVacio');
+    function llano(x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+    if (srvQ) srvQ.addEventListener('input', function () {
+      var pal = llano(srvQ.value).split(/\s+/).filter(Boolean), hay = 0;
+      Array.prototype.forEach.call(document.querySelectorAll('#avbSrvsL [data-avb-g]'), function (g) {
+        var n = 0;
+        Array.prototype.forEach.call(g.querySelectorAll('[data-avb-s]'), function (li) {
+          var tx = llano(li.getAttribute('data-avb-s')), si = pal.every(function (w) { return tx.indexOf(w) >= 0; });
+          li.hidden = !si; if (si) n += 1;
+        });
+        g.hidden = !n; hay += n;
+      });
+      if (srvVacio) srvVacio.hidden = hay > 0;
+    });
+
     /* Las dos pestañas de la Mesa. */
     var tabs = [document.getElementById('avbTabH'), document.getElementById('avbTabE')];
     function pestana(i, foco) {

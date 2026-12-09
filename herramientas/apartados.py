@@ -1370,7 +1370,7 @@ def herramienta_asistente(bloque):
         'entrada': '<b>%s.</b> %s' % (ASISTENTE[2], ASISTENTE[3]),
         'fondo': FOTO_AUDITOR, 'rubro': rubro, 'foto_clase': 'foto-auditor',
         # Ronda 21 (25-11-2026, diseño D + F del autor): barra lateral y lienzo modular (auditor_bento.py).
-        'secciones': [{'id': 'chat', 'titulo': ASISTENTE[1], 'texto': '', 'sin_cab': True, 'tarjetas': [], 'bloque': __import__('auditor_bento').bloque(bloque, [s[0] for s in SERVICIOS])}],
+        'secciones': [{'id': 'chat', 'titulo': ASISTENTE[1], 'texto': '', 'sin_cab': True, 'tarjetas': [], 'bloque': __import__('auditor_bento').bloque(bloque, [s[0] for s in SERVICIOS], SERVICIOS, LINEAS)}],
         'bento': True,
         # Ronda 26B (26-11-2026): la raíz del sitio abre aquí; el título y la descripción dicen qué es la plataforma hoy.
         'titulo_doc': 'Auditavisión · Auditor del gasto público con documentos oficiales',
@@ -1716,6 +1716,7 @@ _AV_NAVEGADOR = [
     ('Tu billetera de tokens', 'av-tokens', 'Tu saldo de tokens (empieza con los gratis del mes y, si tienes menos, vuelve a esa cantidad cada mes), el mes de la última renovación, los últimos 30 movimientos (cuánto y por qué acción), las huellas de lo que ya pagaste (un número sacado de la pregunta o del enlace, para no cobrarte dos veces lo mismo: nunca la pregunta escrita), los números de los códigos de recarga que canjeaste y, si uno te dio tokens ilimitados, hasta cuándo. Es una medida de uso, no una cuenta ni dinero; nunca sale del navegador y se borra con los datos del sitio (con ello vuelves a la bienvenida, y lo que ya canjeaste no se vuelve a sumar).'),
     ('Tu portafolio de investigaciones', 'av-portafolio', 'Las revisiones que guardas en el Inspector de Servicios, en el Expediente vivo o bajo cada respuesta del Auditor, y las Auditorías en imágenes y los expedientes que guardas, hasta 60: el servicio, la pregunta, la fecha, su título, el enlace de su dictamen y, de una investigación, su dirección, para reabrirlas desde el Auditor, Servicios o el Centro de Investigaciones. Nunca guarda la respuesta. Nunca sale del navegador; las borras ahí mismo, una por una o todas.'),
     ('«Volver al Auditor»', 'av-volver y av-volver-oculto', 'Viven en la pestaña (sessionStorage): si llegaste desde una respuesta del Auditor y si ocultaste su botón flotante. Son un «1» y se borran al cerrarla.'),
+    ('La barra lateral, abierta o compacta', 'av-lado-abierto', 'Solo si usas el botón que contrae o expande la barra lateral en una computadora: recuerda cómo la dejaste. Es un «1» (abierta) o un «0» (compacta) y nada más.'),
     ('El recorrido del Auditor', 'av-tour-visto', 'Solo si abres «Cómo funciona (3 pasos)» en el Auditor: recuerda que ya lo viste. Es un «1» y nada más.'),
     ('Mi Auditavisión', 'av-mia', 'Los RFC de tus proveedores, el resumen de las revisiones que guardas y, para el aviso del Vigía de proveedores, la situación en la lista 69-B que viste de cada uno y el corte del SAT de tu última visita. Nunca sale del navegador; lo borras con «🗑️ Borrar todo mi tablero».'),
     ('El seguimiento de tus hallazgos', 'av-hallazgos', 'Las señales que guardas desde el Lector de facturas o que anotas a mano en Mi Auditavisión, hasta 200: su título, su detalle, el RFC (tapado si es de una persona física), los folios fiscales, y el estado que tú le pones (por revisar, aclarado o descartado) con su fecha y tu nota. Nunca guarda el XML. Nunca sale del navegador; lo borras ahí mismo, uno por uno o todo.'),
@@ -2695,6 +2696,12 @@ PREGUNTAS = [
      'Y puedes comprobarlo: tus facturas, nóminas y estados de resultados se leen en tu navegador, no se suben; nunca te pedimos la contraseña del SAT '
      'ni la de tu banco; cada cifra va con su documento y su etiqueta (oficial, auditada o pendiente), y ningún cliente ni donante compra lo que '
      'publicamos. <a href="servicios-por-que.html#diferencia">Más sobre cómo te protegemos ➔</a>'),
+    # Ronda 73 (encargo del autor): las alertas por correo (Ronda 72, gratuitas y por tema) no son los avisos del Vigía.
+    ('¿Las alertas por correo cuestan? ¿Son lo mismo que los avisos del Vigía?', 'No cuestan, y no son lo mismo. Las alertas por correo son una '
+     'suscripción gratuita por tema: te apuntas con tu correo en el Noticiero o en el Centro de Investigaciones, la confirmas con la liga que te llega '
+     'y te das de baja en un clic' + ('.' if __import__('alertas').ENVIOS else '; los envíos todavía no empiezan, y su recuadro lo dice.') +
+     ' Los «Avisos del Vigía por correo» son otra cosa: la vigilancia de tus propios RFC contra la lista 69-B del SAT, que es parte de los planes '
+     'de pago y sigue marcada «(próximamente)». Hoy el Vigía de tus proveedores funciona en tu navegador, en Mi Auditavisión.'),
     ('¿Atienden a gobiernos y a partidos?', 'Sí, con la misma regla para todos: el mismo servicio y el mismo precio, con factura y sin cortesías, y nunca a cambio de cambiar lo que publicamos. En campaña no investigamos por encargo a una candidatura rival. Si quien solicita es parte del caso, se dice en la cotización.'),
     ('¿Cuándo abren?', 'Ya operan para quien tiene un código de acceso vigente: arma tu solicitud y envíala. ¿No tienes código? Pídelo en «Canjea tu código».'
      if SERVICIOS_OPERAN else 'Con el lanzamiento de la plataforma. Ya puedes armar tu solicitud; el envío se activa entonces.'),
@@ -4003,7 +4010,7 @@ def servicios():
             bloque_sec('necesitas', 'Los %d servicios' % len(SERVICIOS),
                        'Filtra por quién eres o qué buscas. Cada uno abre su Inspector.',
                        '<span id="nuevo"></span><span id="para-quien"></span>' + sp.catalogo(SERVICIOS, LINEAS, COBRO, PERFILES, sf, SERVICIOS_OPERAN, herr_titulos()) +
-                       '\n        ' + sp.tira(monetizacion.contadores()), atr=sp.atr()),
+                       '\n        ' + sp.abierto(RAIZ) + '\n        ' + sp.tira(monetizacion.contadores()), atr=sp.atr()),
             bloque_sec('arriesgas', 'Lo que arriesgas si no revisas',
                        'Lo que dice la ley, con su artículo. Tócalo para leer su texto.', arriesga, atr=sp.atr()),
             bloque_sec('preguntas-f', 'Preguntas frecuentes', 'Lo que casi todos preguntan antes de contratar.', faq +
