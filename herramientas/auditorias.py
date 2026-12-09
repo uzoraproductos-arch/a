@@ -12,6 +12,7 @@ Lo llama apartados.generar(), asi que sello.py las regenera con el sello.
 """
 import html
 import seguridad
+import seo
 import json
 import os
 import re
@@ -498,9 +499,10 @@ def pagina(a, sello):
   <meta charset="UTF-8">
   {csp}
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{titulo_doc} · Auditoría en imágenes · Auditavisión</title>
+  <title>{titulo_doc}</title>
   <meta name="description" content="{pregunta_attr}">
 {sociales}
+  {articulo}
   <meta name="theme-color" content="#0b2a63">
   <meta name="color-scheme" content="light">
   {favicon}
@@ -571,7 +573,7 @@ def pagina(a, sello):
   <script src="assets/auditor/js/auditoria-imagen.js?v={sello}"></script>
 </body>
 </html>
-'''.format(csp=seguridad.meta(), titulo_doc=re.sub('<[^>]+>', '', titulo), pregunta_attr=esc_attr(pregunta), favicon=FAVICON,
+'''.format(csp=seguridad.meta(), titulo_doc=seo.titulo_auditoria(titulo), articulo=seo.articulo(archivo(id_), titulo, pregunta, img), pregunta_attr=esc_attr(pregunta), favicon=FAVICON,
            sello=sello, cabecera=cabecera(archivo(id_), sello, archivo(id_)), img=img, alt=esc_attr(alt), nota_img=nota_img,
            titulo=titulo, badge=badge, pregunta=pregunta, id=id_, otras=otras(id_), temas=temas(id_), extra=extra, ruta=ruta(id_), lectura=lectura(id_), guarda=unido(id_, titulo), servicio=expediente_puerta(id_, titulo) + '\n' + servicio(titulo),
            sociales=sociales(archivo(id_), re.sub('<[^>]+>', '', titulo) + ' · Auditavisión', pregunta, img))
