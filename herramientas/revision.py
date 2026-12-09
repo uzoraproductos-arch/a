@@ -144,6 +144,8 @@ def main():
     revisiones.append(('mesa de redacción del Noticiero', lambda: corre('prueba_noticiero.py')))
     # Ronda 63: El Ágora en vivo (el candado de datos personales de la función, la moderación previa y que tablas, función, página y panel digan lo mismo), sin red.
     revisiones.append(('El Ágora en vivo', lambda: corre('prueba_agora.py')))
+    # Ronda 72: las alertas por correo (doble confirmación, baja en un clic, solo conteos a la administración) y el Canal de WhatsApp.
+    revisiones.append(('las alertas por correo', lambda: corre('prueba_alertas.py')))
     if not a.rapida:
         revisiones.append(('preguntas del Auditor', lambda: corre('prueba_auditor.py')))
         # Ronda 57: el Inspector no cobra dos veces la herramienta de su tarjeta; los otros modos sí la cobran.

@@ -817,4 +817,71 @@ reset role;
 select pg_temp.igual((select count(*) from public.agora_hilos where id = :ag2), 0, 'un hilo rechazado hace más de 6 meses se borra');
 select pg_temp.igual((select count(*) from public.agora_hilos where id = :ag1), 1, 'uno oculto hace poco sigue en la base');
 
+-- ---------------------------------------------------------------- Ronda 72: las alertas por correo
+-- Los correos de ejemplo son inventados (dominio ejemplo.mx).
+set role anon;
+select pg_temp.debe_fallar($$select * from public.suscriptores_alertas$$, 'el público no lee las suscripciones');
+select pg_temp.debe_fallar($$insert into public.suscriptores_alertas (correo, temas, token_baja) values ('ana@ejemplo.mx', '{fiscal}', repeat('a', 48))$$, 'el público no se anota directo en la tabla');
+select pg_temp.debe_fallar($$select public.alertas_alta('ana@ejemplo.mx', '{fiscal}')$$, 'el público no llama al alta sin pasar por la función');
+select pg_temp.debe_fallar($$select public.alertas_baja(repeat('a', 48))$$, 'ni a la baja');
+select pg_temp.debe_fallar($$select public.alertas_conteo()$$, 'ni al conteo');
+select pg_temp.debe_fallar($$select public.pendientes_admin()$$, 'ni a los pendientes de la administración');
+reset role;
+set role authenticated;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000ad';
+set request.jwt.claims = '{"aal":"aal2"}';
+select pg_temp.debe_fallar($$select * from public.suscriptores_alertas$$, 'la administración tampoco lee los correos');
+select pg_temp.debe_fallar($$select public.alertas_alta('ana@ejemplo.mx', '{fiscal}')$$, 'ni anota a nadie');
+select pg_temp.igual((public.alertas_conteo() ->> 'activas')::int, 0, 'la administración ve el conteo: nadie al empezar');
+reset role;
+reset request.jwt.claim.sub;
+reset request.jwt.claims;
+set role service_role;
+select public.alertas_alta(' Ana.Perez@Ejemplo.MX ', '{fiscal,noticiero,fiscal}') as al1 \gset
+select pg_temp.igual((:'al1'::jsonb ->> 'estado' = 'nueva')::int, 1, 'una suscripción nueva pide su correo de confirmación');
+select (:'al1'::jsonb ->> 'token') as alt1 \gset
+select pg_temp.igual((select count(*) from public.suscriptores_alertas where correo = 'ana.perez@ejemplo.mx' and not activo and temas = '{fiscal,noticiero}'), 1, 'nace inactiva, en minúsculas y con sus temas sin repetir');
+select pg_temp.igual((public.alertas_alta('ana.perez@ejemplo.mx', '{fiscal}') ->> 'estado' = 'espera')::int, 1, 'no se le manda otro correo antes de 10 minutos');
+select pg_temp.debe_fallar($$select public.alertas_alta('no-es-un-correo', '{fiscal}')$$, 'algo que no es un correo');
+select pg_temp.debe_fallar($$select public.alertas_alta('luis@ejemplo.mx', '{deportes}')$$, 'un tema que no existe');
+select pg_temp.debe_fallar($$select public.alertas_alta('luis@ejemplo.mx', '{}')$$, 'una suscripción sin temas');
+select pg_temp.igual(public.alertas_confirma(repeat('f', 48))::int, 0, 'una llave que no existe no confirma nada');
+select pg_temp.igual(public.alertas_confirma('no-es-una-llave')::int, 0, 'ni una mal formada');
+select pg_temp.igual(public.alertas_confirma(:'alt1')::int, 1, 'la liga del correo confirma');
+select pg_temp.igual((select count(*) from public.suscriptores_alertas where activo), 1, 'y la suscripción queda activa');
+select pg_temp.igual((public.alertas_alta('ana.perez@ejemplo.mx', '{antilavado}') ->> 'estado' = 'activa')::int, 1, 'quien ya confirmó solo cambia sus temas');
+select pg_temp.igual((select count(*) from public.suscriptores_alertas where temas = '{antilavado}' and activo and token_baja = :'alt1'), 1, 'sin perder su llave de baja');
+select public.alertas_alta('luis@ejemplo.mx', '{auditorias}') ->> 'token' as alt2 \gset
+reset role;
+update public.suscriptores_alertas set creado_en = now() - interval '11 minutes' where correo = 'luis@ejemplo.mx';
+set role service_role;
+select public.alertas_alta('luis@ejemplo.mx', '{auditorias,fiscal}') as al3 \gset
+select pg_temp.igual((:'al3'::jsonb ->> 'estado' = 'reenvio')::int, 1, 'pasados 10 minutos se vuelve a mandar');
+select pg_temp.igual((:'al3'::jsonb ->> 'token' <> :'alt2')::int, 1, 'con una llave nueva');
+select pg_temp.igual(public.alertas_confirma(:'alt2')::int, 0, 'la llave anterior ya no sirve');
+reset role;
+set role authenticated;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000ad';
+set request.jwt.claims = '{"aal":"aal2"}';
+select pg_temp.igual((public.alertas_conteo() ->> 'activas')::int, 1, 'el conteo dice una activa');
+select pg_temp.igual((public.alertas_conteo() ->> 'por_confirmar')::int, 1, 'y una por confirmar');
+select pg_temp.igual((public.alertas_conteo() -> 'temas' ->> 'antilavado')::int, 1, 'con sus temas');
+select pg_temp.igual((public.alertas_conteo()::text !~ '@')::int, 1, 'y ningún correo');
+reset role;
+reset request.jwt.claim.sub;
+reset request.jwt.claims;
+update public.suscriptores_alertas set creado_en = now() - interval '8 days';
+set role service_role;
+select public.alertas_alta('eva@ejemplo.mx', '{noticiero}') ->> 'token' as alt4 \gset
+select pg_temp.igual((select count(*) from public.suscriptores_alertas where correo = 'luis@ejemplo.mx'), 0, 'lo que no se confirma en 7 días se borra');
+select pg_temp.igual((select count(*) from public.suscriptores_alertas where correo = 'ana.perez@ejemplo.mx' and activo), 1, 'lo confirmado se queda');
+select pg_temp.igual(public.alertas_baja(:'alt1')::int, 1, 'la baja en un clic funciona');
+select pg_temp.igual((select count(*) from public.suscriptores_alertas where correo = 'ana.perez@ejemplo.mx'), 0, 'y borra el renglón entero');
+select pg_temp.igual(public.alertas_baja(:'alt1')::int, 0, 'una segunda baja ya no encuentra nada');
+select pg_temp.igual(public.alertas_baja(:'alt4')::int, 1, 'una suscripción sin confirmar también se puede borrar');
+select pg_temp.igual((public.pendientes_admin() ? 'redaccion' and public.pendientes_admin() ? 'agora')::int, 1, 'los pendientes de la administración son dos conteos');
+select pg_temp.igual((public.pendientes_admin() ->> 'redaccion')::int, (select count(*)::int from public.noticiero_notas where estado = 'borrador'), 'los borradores de Redacción');
+select pg_temp.igual((public.pendientes_admin() ->> 'agora')::int, (select count(*)::int from public.agora_hilos where estado = 'pendiente') + (select count(*)::int from public.agora_replicas where estado = 'pendiente'), 'y lo pendiente del Ágora');
+reset role;
+
 \echo 'Todas las pruebas de permisos pasaron.'

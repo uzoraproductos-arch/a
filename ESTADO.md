@@ -5,7 +5,7 @@ historia completa de cada decisión en [CONTEXT.md](CONTEXT.md), que pasa de
 7,000 renglones: aquí va solo lo que necesitas para no repetir trabajo ni
 pisar el de otro. **Se actualiza en el mismo commit que cambia lo que dice.**
 
-Última actualización: 09-12-2026 · sello `20261209b` · rama `claude/funny-turing-imtm54`.
+Última actualización: 09-12-2026 · sello `20261209d` · rama `claude/funny-turing-imtm54`.
 
 ## Antes de empezar y antes de empujar
 
@@ -41,6 +41,7 @@ que necesita navegador.
 
 ## Lo último que entró
 
+- **09-12-2026, sello 20261209d.** **Ronda 72: alertas por correo y Canal de WhatsApp** (encargo del autor). Recuadro de suscripción en el Noticiero y en el Centro de Investigaciones (`herramientas/alertas.py`, `alertas.js`), con doble confirmación y baja en un clic que borra el renglón (tabla `suscriptores_alertas`, función `alertas`); resumen diario para la administración solo si hay borradores en «Redacción» o pendientes en «Ágora» (flujo del radar); sección `#alertas` del aviso de privacidad; y `CANAL_WHATSAPP` de `apartados.py`, vacío hasta que el autor pase la liga. `prueba_alertas.py` corre en `revision.py`. **Las alertas todavía no se envían** (`ENVIOS = False`): el recuadro lo dice. Al integrar se despliega la función y sube la migración.
 - **09-12-2026, sello 20261209b.** **Ronda 71: lo que leen los buscadores** (encargo del autor). Las cinco páginas pilar (simulador antilavado, simulador y reforma fiscal, catálogo de contratos y predial) dicen su título y su descripción de `herramientas/seo.py`, dentro de los largos que Google enseña; el simulador antilavado, los contratos y el predial suman «Preguntas frecuentes» con su `FAQPage` (y `SoftwareApplication` donde faltaba), y cada Auditoría en imágenes lleva su `Article` en el encabezado, sin tocar su cuerpo. `prueba_seo.py` corre en `revision.py`. Ninguna cifra nueva. Pendiente dicho al autor: el `Article` va sin fecha de publicación porque ninguna está cotejada.
 - **09-12-2026, sello 20261209a.** **Ronda 70: filtros en el Inspector, la Mesa y el catálogo de contratistas** (encargo del autor). El selector del Inspector de Servicios va por familia con los pilares al frente y trae filtros rápidos por perfil (Todos, Inmobiliarias, Contadores, Periodistas, Ciudadanos; `RAPIDOS` de `servicios_planes.py`); la consulta y las herramientas interactivas van en dos vías separadas; cada acceso de la Mesa dice si abre un simulador, una herramienta o una revisión; y `contratos-publicos.html` filtra a un clic por nivel de gobierno y por la lista 69-B, con conteo vivo y «Limpiar filtros». Ninguna cifra nueva. Pendiente de decisión del autor: «Inmobiliarias» es una lectura nuestra, no un perfil de `PERFILES`.
 - **07-12-2026, sello 20261207a.** **Ronda 69: la identidad en buscadores y redes** (encargo del autor). Los íconos de toda página son la moneda sobre azul marino (`favicon.ico` en la raíz, SVG y PNG de 48, 192 y 512 px, y el de Apple), y la página sin imagen propia se comparte con la tarjeta de la marca (1200 × 630, sin cifras). Todo sale del logo con `herramientas/marca_google.py`, que revisa su huella; el Auditor e `index.html` llevan la verificación de Google y la organización con su logo. En el dictamen y en la entrada solo cambiaron los íconos.

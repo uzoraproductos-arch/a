@@ -73,6 +73,8 @@ jobs:
           supabase functions deploy aprendizaje --project-ref "$PROYECTO" --no-verify-jwt --yes
           # El Ágora en vivo (Ronda 63): el muro compartido. La función nunca publica; aprobar es de la administración.
           supabase functions deploy agora --project-ref "$PROYECTO" --no-verify-jwt --yes
+          # Las alertas por correo (Ronda 72): alta con doble confirmación, baja en un clic y el resumen diario de la administración.
+          supabase functions deploy alertas --project-ref "$PROYECTO" --no-verify-jwt --yes
       # La IA del Auditor (02-11-2026): la llave ANTHROPIC_API_KEY vive solo en
       # los secretos de Supabase (la puso el autor); aquí solo se suben las
       # funciones. Sin la llave, contestan «pendiente» y el chat sigue igual.

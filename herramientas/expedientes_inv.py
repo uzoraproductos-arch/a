@@ -563,8 +563,9 @@ def indice():
         'entrada': ('Las grandes investigaciones de la plataforma, en un solo lugar: cada <b>Auditoría en imágenes</b> con su '
                     '<b>expediente de control interno</b> (su bitácora, lo que sigue y lo que falta) y, junto a ellas, <b>tu portafolio</b>. '
                     'Los expedientes <b>se arman solos con la base de datos</b> y se ponen al día cada día.'),
-        'estilos': ESTILOS, 'scripts': SCRIPTS, 'sin_saltos': True,
-        'pie_extra': None, 'en_pagina': _mando(ex),
+        'estilos': ESTILOS, 'scripts': SCRIPTS + [__import__('alertas').SCRIPT], 'sin_saltos': True,
+        # Ronda 72: el recuadro de las alertas por correo, al pie del Centro.
+        'pie_extra': __import__('alertas').recuadro(), 'en_pagina': _mando(ex),
         'secciones': [
             {'id': 'auditorias', 'titulo': 'Auditorías en imágenes', 'atr': ' data-ci-panel',
              'texto': 'El caso contado paso a paso, con sus cuentas y sus documentos. Cada una lleva a su expediente.',

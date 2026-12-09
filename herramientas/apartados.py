@@ -1557,7 +1557,7 @@ def noticias(base, ref):
     'cab_extra': 'nt-portal-cab',
     # Ronda 33 (27-11-2026): el cabezal del diario (línea de edición y barra de secciones), el papel en toda la página
     # (body_clase) y las tarjetas como «Secciones y archivo del diario» en cuatro columnas (en_pagina). Sin emojis: SIN_EMOJI.
-    'sin_icono_lema': True, 'cab_bloque': nt.cabezal(), 'body_clase': 'nt-papel', 'en_pagina': nt.secciones_diario(),
+    'sin_icono_lema': True, 'cab_bloque': nt.cabezal() + canal_whatsapp('av-wa-nt'), 'body_clase': 'nt-papel', 'en_pagina': nt.secciones_diario(),
     'antes': nt.portada(),
     # Tablero de tarjetas por grupo desde el 16-11-2026 (reestructura del autor):
     # cada sección tiene su tarjeta (nt.tablero()), y abajo van lo último, el
@@ -1567,7 +1567,7 @@ def noticias(base, ref):
     'hash_a_pagina': nt.ANCLAS,
     'estilos': nt.ESTILOS,
     # Ronda 50: las notas publicadas desde la mesa de redacción se leen en vivo (noticiero-vivo.js).
-    'scripts': ['noticiero-vivo.js'],
+    'scripts': ['noticiero-vivo.js', 'alertas.js'],   # Ronda 72: el recuadro de las alertas por correo
     'secciones': [dict({'id': i, 'pagina': pag, 'pestana': pest}, **({'grupo': g} if g else {})) for g, i, pag, pest in nt.tablero()],
     'cierre': nt.cierre_indice(),
     }
@@ -1808,6 +1808,7 @@ AVISO = {
                     '<p><b>Quién lo ve y cuánto tiempo.</b> Lo publicado, cualquiera, mientras siga en el muro. Lo que está en revisión, lo rechazado, lo oculto y los reportes, solo la administración; cada decisión de moderación queda en su bitácora, sin el texto de la publicación. '
                     '<b>Lo rechazado y lo oculto se borra solo a los 6 meses</b>, igual que los reportes ya atendidos. '
                     'Tu navegador recuerda lo que enviaste para enseñarte en qué va; esa lista la borras ahí mismo.</p>')},
+        __import__('alertas').privacidad(),
         {'id': 'uso', 'titulo': 'Cómo medimos el uso de la plataforma', 'texto': 'Para mejorarla, sin saber quién eres (18-11-2026).', 'tarjetas': [],
          'bloque': ('<p>Para saber qué temas interesan, qué páginas sirven y dónde falta información, la plataforma anota en nuestra base '
                     '(Supabase) <b>qué página abres, cuánto tiempo la tienes a la vista y qué liga o botón tocas</b> (la página a la que lleva o el '
@@ -1824,7 +1825,7 @@ AVISO = {
         {'id': 'terceros', 'titulo': 'Servicios de terceros', 'texto': 'Lo que tu navegador pide a otros sitios al abrir una página.', 'tarjetas': [],
          'bloque': ('<p>Para mostrarte la página, tu navegador se conecta a GitHub Pages (donde vive el sitio), a Google Fonts (las letras) '
                     'y a cdnjs (la librería de los mapas). Si abres un formulario para enviarlo, también a Cloudflare Turnstile, '
-                    'que comprueba que eres una persona y no un programa; y si usas la IA, a nuestra base, que llama a Anthropic (arriba). Si pides un código de acceso, nuestra base avisa a la administración por correo con el servicio <b>Resend</b> (en Estados Unidos), que recibe para ese aviso el nombre, el correo y el motivo que escribiste. Esos servicios reciben, como cualquier sitio, tu dirección IP y los datos técnicos '
+                    'que comprueba que eres una persona y no un programa; y si usas la IA, a nuestra base, que llama a Anthropic (arriba). Si pides un código de acceso, nuestra base avisa a la administración por correo con el servicio <b>Resend</b> (en Estados Unidos), que recibe para ese aviso el nombre, el correo y el motivo que escribiste. Si te suscribes a las alertas, el correo para confirmar tu suscripción sale por ese mismo servicio, que recibe para eso tu dirección. Esos servicios reciben, como cualquier sitio, tu dirección IP y los datos técnicos '
                     'de tu navegador, y los tratan con sus propias políticas. Los enlaces a portales oficiales y a noticias te llevan a '
                     'sitios con sus propios avisos.</p>')},
         # Cómo se protege y qué se hace si algo falla (19-11-2026, pedido del autor: «la
@@ -4708,6 +4709,24 @@ AGORA_AVISO = ('      <p class="sv-aviso ag-aviso"><span class="sz-et">Moderaci�
                '<a href="aviso-de-privacidad.html#agora">Qué se guarda y cómo pedir el retiro</a>.</p>')
 
 
+# Ronda 72 (09-12-2026): el Canal de WhatsApp de la plataforma. Una sola constante: con una liga
+# https://whatsapp.com/channel/... el botón «Seguir Canal de WhatsApp» sale en el Noticiero, en Comunidad y al pie de
+# las Auditorías en imágenes; vacía, no se pinta nada. Cualquier otra cosa detiene la generación.
+CANAL_WHATSAPP = ''
+
+
+def canal_whatsapp(clase=''):
+    """El botón del Canal de WhatsApp (trazo SVG, sin emojis), o '' si todavía no hay canal."""
+    if not CANAL_WHATSAPP:
+        return ''
+    if not re.match(r'^https://(www\.)?whatsapp\.com/channel/[0-9A-Za-z]{10,40}$', CANAL_WHATSAPP):
+        raise SystemExit('CANAL_WHATSAPP debe ser una liga https://whatsapp.com/channel/... o quedar vacía')
+    return ('<a class="av-wa%s" href="%s" target="_blank" rel="noopener noreferrer">'
+            '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+            '<path d="M3.5 20.5l1.3-4.6A8.5 8.5 0 1 1 8.2 19.3z"/><path d="M9 9.5c.4 2.7 2.8 5.1 5.5 5.5"/></svg>'
+            '<span>Seguir Canal de WhatsApp</span></a>') % ((' ' + clase) if clase else '', esc_attr(CANAL_WHATSAPP))
+
+
 def agora_banner():
     """Ronda 60 (03-12-2026, encargo del autor): el banner editorial de El Ágora, dentro del encabezado de Comunidad y
     de agora.html (cab_bloque). La ilustración es AGORA_FOTO: si el archivo existe, se pinta; si todavía no, queda el
@@ -4734,8 +4753,8 @@ def agora_banner():
             '<p class="ag-banner-baja">Debate ciudadano con documento en mano: pregunta, aporta evidencia y contrasta.</p>'
             '<dl class="ag-banner-cifras">'
             '<div><dt>documentos oficiales con huella en la base</dt><dd>%s</dd></div>'
-            '<div><dt>publicaciones aprobadas en el muro compartido</dt><dd id="agCuentaMuro">%s</dd></div></dl></div></div>'
-            % (AGORA_FOTO, arte, '{:,}'.format(bov[0][1]), '&ndash;'))
+            '<div><dt>publicaciones aprobadas en el muro compartido</dt><dd id="agCuentaMuro">%s</dd></div></dl>%s</div></div>'
+            % (AGORA_FOTO, arte, '{:,}'.format(bov[0][1]), '&ndash;', canal_whatsapp('av-wa-ag')))
 
 
 AGORA_CAB = {'cab_extra': 'ag-cab', 'body_clase': 'ag-marmol'}
@@ -8487,7 +8506,7 @@ def generar(sello=None):
     import leyes_niveles
     import presupuesto_modulos
     import mis_respuestas
-    for extra in [mis_respuestas.pagina(SERVICIOS, COBRO, __import__('asistente').MODOS, AUDITOR_VIRTUAL)] + planisferio.paginas(base, ref, numeros_datos(base), numeros_tres(numeros_datos(base)), presupuesto_modulos.cuanto(base, ref, '', ('', [], '')), numeros_renglones(base, numeros_datos(base), lleno=True)) + [leyes_niveles.pagina(base, planisferio._padron()), __import__('fiscal_temas').pagina(), __import__('fiscal_simulador').pagina(), __import__('pld_simulador').pagina(), DICCIONARIO, *BIB_PAGINAS, metodologia_auditoria.pagina(), fraude.pagina(), recursos_naturales.pagina(), *noticias(base, ref), PILARES, AVISO, REPLICA, periodistas.pagina(), *acceso.paginas(), contratos_publicos(), GLOSARIO, indice(base, ref), simulador(), *servicios(), agora(), donaciones()] + datos_paginas() + poderes_paginas(base) + garantias() + comunidad() + radar() + datos_ambiente.paginas(base, ref) + NUMEROS_PAGINAS + PAGINAS_BIBLIOTECA + [dict(x, pie_extra=bib_nav(expedientes_inv.INDICE)) for x in expedientes_inv.paginas()]:
+    for extra in [mis_respuestas.pagina(SERVICIOS, COBRO, __import__('asistente').MODOS, AUDITOR_VIRTUAL)] + planisferio.paginas(base, ref, numeros_datos(base), numeros_tres(numeros_datos(base)), presupuesto_modulos.cuanto(base, ref, '', ('', [], '')), numeros_renglones(base, numeros_datos(base), lleno=True)) + [leyes_niveles.pagina(base, planisferio._padron()), __import__('fiscal_temas').pagina(), __import__('fiscal_simulador').pagina(), __import__('pld_simulador').pagina(), DICCIONARIO, *BIB_PAGINAS, metodologia_auditoria.pagina(), fraude.pagina(), recursos_naturales.pagina(), *noticias(base, ref), PILARES, AVISO, REPLICA, periodistas.pagina(), *acceso.paginas(), contratos_publicos(), GLOSARIO, indice(base, ref), simulador(), *servicios(), agora(), donaciones()] + datos_paginas() + poderes_paginas(base) + garantias() + comunidad() + radar() + datos_ambiente.paginas(base, ref) + NUMEROS_PAGINAS + PAGINAS_BIBLIOTECA + [dict(x, pie_extra=(x.get('pie_extra') or '') + bib_nav(expedientes_inv.INDICE)) for x in expedientes_inv.paginas()]:
         texto = pagina(extra, sello).replace('\r\n', '\n').replace('\n', '\r\n')
         open(os.path.join(RAIZ, extra['archivo']), 'wb').write(texto.encode('utf-8'))
     # Ronda 7 (22-11-2026): la Enciclopedia se volvió Planisferio; cada dimensión, con todo lo que trae (traslado.py).
