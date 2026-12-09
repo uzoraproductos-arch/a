@@ -2099,6 +2099,18 @@ def contratos_publicos():
                         '          <form class="cmx-forma" id="cmxForma" role="search"><label for="cmxQ">Empresa, RFC o institución</label>'
                         '<div class="cmx-fila"><input id="cmxQ" type="search" autocomplete="off" placeholder="Ej. Laboratorios Pisa, IMSS…">'
                         '<button type="submit">Buscar</button></div></form>\n'
+                        # Ronda 70: los filtros rápidos (contratos.js). Sin JavaScript no se ven: el buscador tampoco corre.
+                        '          <div class="cmx-rapidos" id="cmxRapidos" hidden>'
+                        '<p class="cmx-filtro" role="group" aria-labelledby="cmxFN"><span id="cmxFN">Instituciones, por nivel de gobierno</span>'
+                        '<button type="button" class="cmx-niv-b" data-niv="" aria-pressed="true">Todos</button>'
+                        '<button type="button" class="cmx-niv-b" data-niv="APF" aria-pressed="false">Federal · APF</button>'
+                        '<button type="button" class="cmx-niv-b" data-niv="GE" aria-pressed="false">Estatal · GE</button>'
+                        '<button type="button" class="cmx-niv-b" data-niv="GM" aria-pressed="false">Municipal · GM</button></p>'
+                        '<p class="cmx-filtro" role="group" aria-labelledby="cmxFE"><span id="cmxFE">Empresas</span>'
+                        '<button type="button" class="cmx-niv-b cmx-sat-b" id="cmxFSat" aria-pressed="false">En la lista 69-B del SAT</button>'
+                        '<button type="button" class="cmx-limpia" id="cmxLimpia" hidden>Limpiar filtros</button></p>'
+                        '<p class="cmx-rap-nota">Estar en la lista 69-B o en el Directorio de Sancionados es una señal para revisar, nunca una acusación ni una condena.</p>'
+                        '<p class="cmx-cuenta" id="cmxCuenta" role="status" aria-live="polite" hidden></p></div>\n'
                         '          <div class="cmx-sal" id="cmxSal" aria-live="polite"></div>\n'
                         '          <noscript><p>El buscador necesita JavaScript.</p></noscript>\n'
                         '        </div>')},
@@ -3261,25 +3273,43 @@ def sv_mostrador(sf):
              '<small id="svMostRfcAy">Solo empresas: de una persona física no publicamos nada. Una coincidencia en una lista es una señal para revisar, nunca una acusación.</small></div>'
              '<small>Cada municipio va con su entidad y su clave del INEGI, para que no se confunda con otro del mismo nombre.</small></fieldset>\n') % ''.join(
         '<option value="%s">%s</option>' % (esc_attr(a), html.escape(nm)) for a, c, nm in ents)
+    # Ronda 70 (09-12-2026): el selector va por familia con los dos pilares al frente (servicios_planes.familias()), y
+    # arriba van los filtros rápidos por perfil (servicios_planes.rapidos()); el panel rehace el selector con estos datos.
+    nom = {x[0]: x[2] for x in SERVICIOS}
+    fams = _sp.familias(SERVICIOS, LINEAS)
+    perf = _sp.rapidos(SERVICIOS, PERFILES)
+    datos['_fam'] = [[tit, ids] for tit, ids in fams]
+    datos['_perf'] = [[rid, rot, ids] for rid, rot, ids in perf]
     opciones = ''.join('<optgroup label="%s">%s</optgroup>' % (esc_attr(tit), ''.join(
-        '<option value="%s">%s</option>' % (x[0], html.escape(x[2])) for x in SERVICIOS if x[6] == lid))
-        for lid, _i, tit, _t in LINEAS if any(x[6] == lid for x in SERVICIOS))
+        '<option value="%s">%s</option>' % (i, html.escape(nom[i])) for i in ids)) for tit, ids in fams)
+    chips = ''.join('<button type="button" class="sv-most-pf" data-pf="%s" aria-pressed="%s">%s</button>' % (
+        rid, 'false' if rid else 'true', html.escape(rot)) for rid, rot in [('', 'Todos')] + [(r[0], r[1]) for r in perf])
     return ('<div class="sv-most" id="mostrador">\n'
             '          <script type="application/json" id="svMostDatos">%s</script>\n'
             '          <form class="sv-most-caja" action="%s" method="get" role="search" aria-label="El Inspector de Servicios">\n'
+            '            <div class="sv-most-perf" id="svMostPerf" role="group" aria-labelledby="svMostPerfT" hidden><span id="svMostPerfT">Soy</span>%s'
+            '<small id="svMostPerfEst" role="status" aria-live="polite"></small></div>\n'
             '            <div class="sv-most-cab"><span class="sv-most-logo" aria-hidden="true">🔍</span><b>El Inspector</b>'
             '<label for="svMostSrv">Servicio</label><select id="svMostSrv">%s</select>'
             '</div>\n'
+            '            <div class="sv-most-via sv-most-via-q" role="group" aria-labelledby="svMostViaQ">\n'
+            '            <p class="sv-most-via-t" id="svMostViaQ"><b>Haz una consulta</b> <span>por texto o por lugar: la contesta el Inspector con la base.</span></p>\n'
             '            <div class="sv-most-fila"><input id="svMostQ" name="q" type="text" maxlength="300" autocomplete="off" aria-describedby="svMostAy">'
             '<input type="hidden" name="vista" value="1"><button type="submit" class="sz-btn sz-btn-of">Revisar</button></div>\n'
             '            <p class="sv-most-ay" id="svMostAy"></p>\n'
             '            <p class="sv-most-costo" id="svMostCosto" aria-live="polite"></p>\n'
-            '            <p class="sv-most-ej"><span>Pruébalo:</span> <span id="svMostEj"></span> <button type="button" class="sv-most-app" id="svMostApp"></button></p>\n'
-            '            <div class="sv-most-herr" id="svMostHerr" hidden><p id="svMostHerrT">Herramientas de este servicio</p><ul id="svMostHerrL"></ul></div>\n'
+            '            <p class="sv-most-ej"><span>Pruébalo:</span> <span id="svMostEj"></span></p>\n'
+            '%s'
+            '            </div>\n'
+            '            <p class="sv-most-o" id="svMostO" aria-hidden="true" hidden><span>o</span></p>\n'
+            '            <div class="sv-most-via sv-most-via-h" id="svMostViaH" role="group" aria-labelledby="svMostViaHT" hidden>\n'
+            '            <p class="sv-most-via-t" id="svMostViaHT"><b>Abre una herramienta interactiva</b> <span>un simulador o una aplicación que llenas tú, sin escribir una pregunta.</span></p>\n'
+            '            <div class="sv-most-herr" id="svMostHerr" hidden><p id="svMostHerrT">Cada una dice lo que gasta antes de abrirse</p><ul id="svMostHerrL"></ul></div>\n'
+            '            <p class="sv-most-appf"><button type="button" class="sv-most-app" id="svMostApp" hidden></button></p>\n'
             '            <label class="sv-most-suelta" id="svMostSuelta" hidden><input type="file" id="svMostArch" multiple class="sr-only">'
             '<span aria-hidden="true">📥</span><span id="svMostSueltaTx"></span><small>Se leen en tu navegador: nada se sube.</small></label>\n'
+            '            </div>\n'
             '            %s\n'
-            '%s'
             '            <nav class="sv-most-exp" id="svMostExp" aria-labelledby="svMostExpT" hidden><b id="svMostExpT">Explora este tema en la plataforma</b>'
             '<ul id="svMostExpL"></ul></nav>\n'
             '          </form>\n'
@@ -3295,8 +3325,8 @@ def sv_mostrador(sf):
             '<button type="button" class="sv-port-borra" id="svPortBorra">🗑️ Borrar todo mi portafolio</button></section>\n'
             '          <p class="sv-most-pie">Los archivos se leen en tu navegador y no se suben. Cada cifra trae su documento; la revisión no es un documento oficial ni un peritaje, '
             'y una coincidencia en una lista es una señal para revisar, nunca una acusación. ¿Prefieres platicar? <a href="%s">Abre el Inspector completo ➔</a></p>\n'
-            '        </div>') % (json.dumps(datos, ensure_ascii=False).replace('</', '<\\/'), sf.SV_RESP, opciones,
-                               __import__('insp_factura').cero_ciec('svMostCiec', oculto=True), lugar, 'expedientes-investigacion.html', sf.SV_CHAT)
+            '        </div>') % (json.dumps(datos, ensure_ascii=False).replace('</', '<\\/'), sf.SV_RESP, chips, opciones, lugar,
+                               __import__('insp_factura').cero_ciec('svMostCiec', oculto=True), 'expedientes-investigacion.html', sf.SV_CHAT)
 
 
 # Ronda 9 (pedido del autor, 22-11-2026): los servicios del territorio traen el selector «Entidad + Municipio».

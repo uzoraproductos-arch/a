@@ -174,6 +174,9 @@
 .avb-acc small { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--avb-gris); font-weight: 600; }
 .avb-acc b { font-size: 16px; color: #0b2a63; }
 .avb-acc-tx > span { font-size: 14px; line-height: 1.45; color: var(--avb-gris); }
+/* Ronda 70: qué abre cada acceso (auditor_bento.tipo()): un simulador o una herramienta, o una revisión del Inspector. */
+.avb-acc-tipo { justify-self: start; margin-top: 4px; font-style: normal; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #eef3fc; border: 1px solid #c9d6ee; color: #0b2a63; }
+.avb-acc-tipo-insp, .avb-acc-tipo-ficha { background: #ffffff; border-style: dashed; border-color: #9aa8bf; color: #3d4757; }
 .avb-et { font-style: normal; white-space: nowrap; padding: 2px 8px; border-radius: 999px; background: #fdf6e3; border: 1px solid #ecd9a0; color: #7a5d08; font-size: 12px; font-weight: 700; }
 .avb-et-libre { background: #f1faf4; border-color: #cfe6d8; color: #1d6a3d; }
 .avb-mplan { padding: 14px; border-radius: 12px; background: #0b2457; color: #e8eefc; }

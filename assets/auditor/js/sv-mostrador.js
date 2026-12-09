@@ -20,8 +20,8 @@
   if (!caja || !datosEl) return;
   var D = {};
   try { D = JSON.parse(datosEl.textContent); } catch (e) { return; }
-  var ENTS = D._ents || [];
-  delete D._ents;
+  var ENTS = D._ents || [], FAM = D._fam || [], PERF = D._perf || [];
+  delete D._ents; delete D._fam; delete D._perf;
   var RESP = 'servicios-respuesta.html', PORT = 'av-portafolio';
   var $ = function (id) { return document.getElementById(id); };
   var sel = $('svMostSrv'), q = $('svMostQ'), ay = $('svMostAy'), ej = $('svMostEj'), app = $('svMostApp'), res = $('svMostRes'),
@@ -41,12 +41,17 @@
   function pinta(sid) {
     var d = D[sid];
     if (!d) return;
+    if (!enPerfil(sid)) ponPerfil('', true);  // el servicio pedido no es del perfil elegido: se ven todos
     sel.value = sid;
     q.placeholder = d.ph;
     ay.textContent = d.ay;
     ej.innerHTML = d.ej.map(function (x) { return '<button type="button" class="sv-most-chip" data-q="' + esc(x) + '">' + esc(x) + '</button>'; }).join(' ');
     if (d.app) { app.hidden = false; app.textContent = d.bt; app.setAttribute('data-app', d.app); } else app.hidden = true;
     pintaHerr(d);
+    /* Ronda 70: las dos vías van separadas. La de las herramientas solo sale si el servicio trae una, su aplicación o archivos. */
+    var hayH = !!((d.herr && d.herr.length) || d.app || d.suelta);
+    if (viaH) viaH.hidden = !hayH;
+    if (viaO) viaO.hidden = !hayH;
     if (lugar) lugar.hidden = !d.lugar;
     if (rfcCaja) rfcCaja.hidden = !d.patri;
     var ciec = $('svMostCiec');
@@ -58,6 +63,47 @@
     document.title = 'El Inspector: ' + d.n + ' · Auditavisión';
     costoTx();
     pintaExp(d);
+  }
+
+  /* Ronda 70 (09-12-2026): los filtros rápidos por perfil (servicios_planes.rapidos()). Elegir uno rehace el selector
+     con sus servicios, por familia, y deja elegido el primero; nada del servicio anterior se queda a la vista. El
+     selector se rehace entero (y no con `hidden` en cada opción) porque el de iOS enseña las opciones ocultas. */
+  var perfCaja = $('svMostPerf'), perfEst = $('svMostPerfEst'), viaH = $('svMostViaH'), viaO = $('svMostO'), perfil = '';
+  function dePerfil(pid) {
+    var p = PERF.filter(function (x) { return x[0] === pid; })[0];
+    return p ? p[2] : null;
+  }
+  function enPerfil(sid) { var L = dePerfil(perfil); return !L || L.indexOf(sid) >= 0; }
+  function ponPerfil(pid, callado) {
+    var L = dePerfil(pid), antes = sel.value, n = 0;
+    perfil = L ? pid : '';
+    sel.innerHTML = FAM.map(function (f) {
+      var ids = f[1].filter(function (s) { return D[s] && (!L || L.indexOf(s) >= 0); });
+      n += ids.length;
+      return ids.length ? '<optgroup label="' + esc(f[0]) + '">' + ids.map(function (s) { return '<option value="' + esc(s) + '">' + esc(D[s].n) + '</option>'; }).join('') + '</optgroup>' : '';
+    }).join('');
+    if (perfCaja) Array.prototype.forEach.call(perfCaja.querySelectorAll('[data-pf]'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-pf') === perfil ? 'true' : 'false');
+    });
+    if (perfEst) {
+      var rot = L ? PERF.filter(function (x) { return x[0] === perfil; })[0][1] : '';
+      perfEst.textContent = L ? n + (n === 1 ? ' servicio' : ' servicios') + ' para ' + rot : '';
+    }
+    if (callado) return;
+    if (enPerfil(antes)) { sel.value = antes; return; }  // el servicio abierto también es de este perfil: se queda, con su resultado
+    pideH = ''; inclH = '';
+    limpia();
+    pinta(sel.options.length ? sel.options[0].value : antes);
+    anota(sel.value, '');
+    q.value = '';
+    calienta();
+  }
+  if (perfCaja && PERF.length && FAM.length) {
+    perfCaja.hidden = false;
+    perfCaja.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-pf]');
+      if (b) ponPerfil(b.getAttribute('data-pf'));
+    });
   }
 
   /* Ronda 66 (05-12-2026): «Explora este tema en la plataforma». Las ligas las arma servicios_planes.explora() al
@@ -90,7 +136,7 @@
       var T = window.AvTokens, ya = T && T.pagado && !T.ilimitado() && T.pagado('servicio', sel.value + '|herr:' + x[0]);
       var t1 = ya ? (x[0] === inclH ? 'Incluido en tu consulta del Modo Inspector' : 'ya abierta: no vuelve a gastar') : tk;
       return '<li><button type="button" data-herr="' + esc(x[0]) + '"' + (x[0] === pideH ? ' aria-current="true"' : '') + '><span>' + esc(x[1]) +
-        '</span>' + (t1 ? '<small>' + esc(t1) + '</small>' : '') + '</button></li>';
+        '</span>' + (x[0] === pideH ? '<em>Elegida</em>' : '') + (t1 ? '<small>' + esc(t1) + '</small>' : '') + '</button></li>';
     }).join('');
   }
   function abreHerr(pag) {
