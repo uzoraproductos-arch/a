@@ -937,7 +937,6 @@ Se abren con `index.html?ir=…`. Cada uno es candidato a mudarse a su propia p�
 
 ## Bóveda de evidencias
 
-Documentos en `docs/boveda/evidencias.json`: 342 copiado, 9 no abrió, 8 sin copia, 1 sustituida.
+Documentos en `docs/boveda/evidencias.json`: 346 copiado, 14 no abrió, 8 sin copia, 1 sustituida.
 
-- FALTA: cotejo 0 de `oxfam-salario-minimo-recaudacion` → https://www.gob.mx/conasami/prensa/salario-minimo-aumenta-10-5-en-2027-y-alcanza-10-588-pesos-mensuales-avanza-la-recuperacion-del-poder-adquisitivo-442558
-- FALTA: cotejo 1 de `oxfam-salario-minimo-recaudacion` → https://www.gob.mx/conasami/es/articulos/el-impacto-del-salario-minimo-en-la-pobreza-durante-el-periodo-2018-2024
+Todos los cotejos «consta» y «matiz» tienen su evidencia.
