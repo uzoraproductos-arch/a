@@ -7880,6 +7880,12 @@ def _pagina(a, sello):
     scripts = ''.join('\n  <script src="assets/auditor/js/%s?v=%s"></script>' % (js, sello) for js in a.get('scripts', []))
     titulo_doc = a.get('titulo_doc') or '%s · Auditavisión' % re.sub('<[^>]+>', '', a['menu'])
     descripcion = a.get('descripcion') or re.sub('<[^>]+>', '', a['entrada'])
+    # Ronda 71 (09-12-2026): las páginas pilar dicen a los buscadores su título y su descripción de seo.py (dentro de los
+    # largos que Google enseña), y suman al pie sus preguntas frecuentes con los mismos textos en sus datos estructurados.
+    import seo
+    if seo.meta(a['archivo']):
+        titulo_doc, descripcion = seo.meta(a['archivo'])
+    seo_faq, seo_ld = seo.bloques(a)
     padre = ('<a href="%s">%s</a> <span aria-hidden="true">›</span> ' % a['padre']) if a.get('padre') else ''
     if (a.get('menu_archivo', a['archivo']) in ENCICLO_MARCAN and a['archivo'] != ENCICLOPEDIA
             and (a.get('padre') or (None,))[0] != ENCICLOPEDIA):
@@ -7913,6 +7919,8 @@ def _pagina(a, sello):
         # Ronda 26D: un bloque propio dentro del encabezado (el buscador de la Biblioteca).
         nota += a['cab_bloque']
     pie_extra = ('\n\n      ' + a['pie_extra']) if a.get('pie_extra') else ''
+    if seo_faq:
+        pie_extra += '\n\n      ' + seo_faq + seo_ld
     entrada = a['entrada']
     if a.get('cajon'):
         # Boton 📖 al final de la entrada: abre su plantilla en la ventana

@@ -1315,4 +1315,13 @@ a.bib-nav-estante:hover, a.bib-nav-estante[aria-current] { color: #1f3a6e; text-
   text-decoration: none;
 }
 .apartado-servicio svg { flex: none; }
-.apartado-servicio:hover, .apartado-servicio:focus-visible { background: #faecc4; }
+.apartado-servicio:hover, .apartado-servicio:focus-visible { background: #faecc4; }
+
+/* Ronda 71 (09-12-2026): las preguntas frecuentes al pie de las páginas pilar (seo.py). Lo mismo que va en sus datos estructurados. */
+.seo-faq { margin: 2.5rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid var(--civ-gris-borde); }
+.seo-faq > h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.5rem; line-height: 1.25; margin: 0 0 .9rem; color: var(--civ-azul); }
+.seo-faq-p { border: 1px solid var(--civ-gris-borde); border-radius: 10px; background: var(--tarjeta); margin: 0 0 .6rem; }
+.seo-faq-p > summary { cursor: pointer; min-height: 44px; padding: .7rem 1rem; font-weight: 600; font-size: 1rem; line-height: 1.4; }
+.seo-faq-p > summary:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+.seo-faq-r { padding: 0 1rem .9rem; font-size: 1rem; line-height: 1.6; overflow-wrap: anywhere; }
+.seo-faq-r p { margin: .5rem 0; max-width: 72ch; }

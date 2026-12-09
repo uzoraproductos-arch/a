@@ -132,6 +132,8 @@ def main():
     revisiones.append(('los temas troncales en el chat', lambda: corre('troncales.py', '--prueba')))
     revisiones.append(('el Auditor frente a una IA general', lambda: corre('diferencia.py', '--prueba')))
     revisiones.append(('la identidad en buscadores y redes', lambda: corre('marca_google.py', '--prueba')))
+    # Ronda 71: títulos, descripciones y datos estructurados (JSON válido, sin números de fuera, canónicas y og:image en su lugar).
+    revisiones.append(('lo que leen los buscadores', lambda: corre('prueba_seo.py')))
     revisiones.append(('el Auditor sobre la propia plataforma', lambda: corre('identidad_auditor.py', '--prueba')))
     revisiones.append(('auditorías armadas con la base', lambda: corre('auditorias_base.py', '--prueba')))
     # Ronda 41: el Auditor calcula al vuelo y el anonimizador del buzón (fiscal_calculo.py).
