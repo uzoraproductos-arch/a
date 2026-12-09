@@ -484,6 +484,13 @@ def otras(actual):
     return '\n'.join(filas)
 
 
+def _canal():
+    """Ronda 72: el botón del Canal de WhatsApp al pie de cada investigación; nada mientras no haya canal."""
+    import apartados
+    b = getattr(__import__('sys').modules.get('__main__'), 'canal_whatsapp', apartados.canal_whatsapp)('av-wa-pie')
+    return ('\n      <p class="av-wa-fila">%s</p>' % b) if b else ''
+
+
 def pagina(a, sello):
     id_, img, nota_img, alt, badge, titulo, pregunta = a
     # LEGO necesita el padron municipal del INEGI; las demas no lo cargan.
@@ -575,7 +582,7 @@ def pagina(a, sello):
 </html>
 '''.format(csp=seguridad.meta(), titulo_doc=seo.titulo_auditoria(titulo), articulo=seo.articulo(archivo(id_), titulo, pregunta, img), pregunta_attr=esc_attr(pregunta), favicon=FAVICON,
            sello=sello, cabecera=cabecera(archivo(id_), sello, archivo(id_)), img=img, alt=esc_attr(alt), nota_img=nota_img,
-           titulo=titulo, badge=badge, pregunta=pregunta, id=id_, otras=otras(id_), temas=temas(id_), extra=extra, ruta=ruta(id_), lectura=lectura(id_), guarda=unido(id_, titulo), servicio=expediente_puerta(id_, titulo) + '\n' + servicio(titulo),
+           titulo=titulo, badge=badge, pregunta=pregunta, id=id_, otras=otras(id_), temas=temas(id_), extra=extra, ruta=ruta(id_), lectura=lectura(id_), guarda=unido(id_, titulo), servicio=expediente_puerta(id_, titulo) + '\n' + servicio(titulo) + _canal(),
            sociales=sociales(archivo(id_), re.sub('<[^>]+>', '', titulo) + ' · Auditavisión', pregunta, img))
 
 

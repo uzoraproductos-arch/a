@@ -29,14 +29,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261209b">
-  <script src="assets/auditor/js/iconos.js?v=20261209b"></script>
-  <script src="assets/auditor/js/acceso.js?v=20261209b"></script>
-  <script src="assets/auditor/js/tokens.js?v=20261209b"></script>
-  <script src="assets/auditor/js/volver-auditor.js?v=20261209b" defer></script>
-  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261209b">
-  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261209b">
-  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261209b">
+  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261209c">
+  <script src="assets/auditor/js/iconos.js?v=20261209c"></script>
+  <script src="assets/auditor/js/acceso.js?v=20261209c"></script>
+  <script src="assets/auditor/js/tokens.js?v=20261209c"></script>
+  <script src="assets/auditor/js/volver-auditor.js?v=20261209c" defer></script>
+  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261209c">
+  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261209c">
+  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261209c">
 </head>
 <body data-pagina="apartado">
   <!--carcasa-->
@@ -198,6 +198,7 @@
           <a href="#ia">Si le pides algo a la inteligencia artificial</a>
           <a href="#buzon">Las cuentas del Auditor y el buzón de aprendizaje</a>
           <a href="#agora">El Ágora: qué se guarda y cómo pedir el retiro</a>
+          <a href="#alertas">Las alertas por correo: qué se guarda y cómo darte de baja</a>
           <a href="#uso">Cómo medimos el uso de la plataforma</a>
           <a href="#terceros">Servicios de terceros</a>
           <a href="#seguridad">Cómo protegemos la información</a>
@@ -305,6 +306,21 @@
         </div>
       </section>
 
+      <section class="apartado-seccion" id="alertas" aria-labelledby="alertas-tit">
+        <div class="apartado-seccion-cab">
+          <h2 class="apartado-seccion-titulo" id="alertas-tit"><span class="sr-only"></span>Las alertas por correo: qué se guarda y cómo darte de baja</h2>
+          <p class="apartado-seccion-texto">Suscribirte es voluntario, se confirma por correo y se borra con un clic (09-12-2026).</p>
+        </div>
+        <div class="apartado-bloque">
+        <p><b>Suscribirte es voluntario.</b> En el Noticiero y en el Centro de Investigaciones hay un recuadro para recibir alertas por correo. Nada se guarda si no escribes tu correo y pulsas «Suscribirme».</p>
+<p><b>Qué se guarda</b> en nuestra base (Supabase): tu correo, los temas que elegiste (notas verificadas del noticiero, nuevas investigaciones y auditorías en imágenes, antilavado para inmobiliarias, fiscal y reforma), una llave al azar que sirve para confirmar y para darte de baja, si ya confirmaste y la fecha en que te anotaste. <b>No se guarda tu nombre, la huella de tu conexión junto a tu correo ni qué abres o lees</b>; una huella cifrada de la conexión (no tu dirección IP) se usa solo para limitar los intentos por hora.</p>
+<p><b>Doble confirmación.</b> Al anotarte te mandamos un correo con una liga para confirmar que eres tú: así nadie puede suscribir a otra persona. Ese correo sale por el servicio <b>Resend</b> (en Estados Unidos), que recibe para eso tu dirección. Si no confirmas, tu correo se borra solo a los 7 días; si el correo de confirmación no puede salir, tu suscripción no se guarda.</p>
+<p><b>Para qué:</b> solo para avisarte de las investigaciones y las notas verificadas de los temas que elegiste. No mandamos publicidad, no compartimos ni vendemos la lista, y no la usamos para nada más. Las alertas todavía no se envían: por ahora solo se guarda tu lugar en la lista.</p>
+<p><b>Baja en un clic.</b> El correo de confirmación y cada alerta traen una liga de baja: al abrirla, <b>tu renglón se borra entero</b>, sin iniciar sesión y sin preguntas. Si ya no tienes ese correo, escríbenos y lo borramos.</p>
+<p><b>Quién lo ve:</b> nadie desde la página. La administración, con sesión de dos factores, solo puede ver cuántas suscripciones hay por tema, no los correos; los correos solo los lee el programa que envía.</p>
+        </div>
+      </section>
+
       <section class="apartado-seccion" id="uso" aria-labelledby="uso-tit">
         <div class="apartado-seccion-cab">
           <h2 class="apartado-seccion-titulo" id="uso-tit"><span class="sr-only"></span>Cómo medimos el uso de la plataforma</h2>
@@ -324,7 +340,7 @@
           <p class="apartado-seccion-texto">Lo que tu navegador pide a otros sitios al abrir una página.</p>
         </div>
         <div class="apartado-bloque">
-        <p>Para mostrarte la página, tu navegador se conecta a GitHub Pages (donde vive el sitio), a Google Fonts (las letras) y a cdnjs (la librería de los mapas). Si abres un formulario para enviarlo, también a Cloudflare Turnstile, que comprueba que eres una persona y no un programa; y si usas la IA, a nuestra base, que llama a Anthropic (arriba). Si pides un código de acceso, nuestra base avisa a la administración por correo con el servicio <b>Resend</b> (en Estados Unidos), que recibe para ese aviso el nombre, el correo y el motivo que escribiste. Esos servicios reciben, como cualquier sitio, tu dirección IP y los datos técnicos de tu navegador, y los tratan con sus propias políticas. Los enlaces a portales oficiales y a noticias te llevan a sitios con sus propios avisos.</p>
+        <p>Para mostrarte la página, tu navegador se conecta a GitHub Pages (donde vive el sitio), a Google Fonts (las letras) y a cdnjs (la librería de los mapas). Si abres un formulario para enviarlo, también a Cloudflare Turnstile, que comprueba que eres una persona y no un programa; y si usas la IA, a nuestra base, que llama a Anthropic (arriba). Si pides un código de acceso, nuestra base avisa a la administración por correo con el servicio <b>Resend</b> (en Estados Unidos), que recibe para ese aviso el nombre, el correo y el motivo que escribiste. Si te suscribes a las alertas, el correo para confirmar tu suscripción sale por ese mismo servicio, que recibe para eso tu dirección. Esos servicios reciben, como cualquier sitio, tu dirección IP y los datos técnicos de tu navegador, y los tratan con sus propias políticas. Los enlaces a portales oficiales y a noticias te llevan a sitios con sus propios avisos.</p>
         </div>
       </section>
 
@@ -396,11 +412,11 @@
       <a class="apartado-volver apartado-indice" href="indice.html">🗂️ Índice general</a>
       <a class="apartado-volver" href="aviso-de-privacidad.html">🔒 Aviso de privacidad</a>
       <a class="apartado-volver" href="derecho-de-replica.html">✉️ Derecho de réplica</a>
-      <span class="apartado-pie-txt">Auditavisión · Toda cifra lleva su fuente oficial. Versión publicada: <b>20261209b</b></span>
+      <span class="apartado-pie-txt">Auditavisión · Toda cifra lleva su fuente oficial. Versión publicada: <b>20261209c</b></span>
     </div>
   </footer>
 
-  <script src="assets/auditor/js/apartados.js?v=20261209b"></script>
-  <script src="assets/auditor/js/comunidad.js?v=20261209b"></script>
+  <script src="assets/auditor/js/apartados.js?v=20261209c"></script>
+  <script src="assets/auditor/js/comunidad.js?v=20261209c"></script>
 </body>
 </html>

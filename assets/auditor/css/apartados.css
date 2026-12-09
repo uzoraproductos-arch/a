@@ -1325,3 +1325,30 @@ a.bib-nav-estante:hover, a.bib-nav-estante[aria-current] { color: #1f3a6e; text-
 .seo-faq-p > summary:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
 .seo-faq-r { padding: 0 1rem .9rem; font-size: 1rem; line-height: 1.6; overflow-wrap: anywhere; }
 .seo-faq-r p { margin: .5rem 0; max-width: 72ch; }
+
+/* Ronda 72 (09-12-2026): el recuadro de las alertas por correo (alertas.py) y el botón del Canal de WhatsApp. */
+.av-alertas { margin: 2.5rem 0 1rem; padding: 1.25rem; border: 1px solid var(--civ-gris-borde); border-radius: 12px; background: var(--tarjeta); max-width: 760px; }
+.av-al-tit { font-family: 'Playfair Display', Georgia, serif; font-size: 1.375rem; line-height: 1.25; margin: 0 0 .5rem; color: var(--civ-azul); text-wrap: balance; }
+.av-al-txt, .av-al-nota, .av-al-est { font-size: 1rem; line-height: 1.55; margin: 0 0 .75rem; }
+.av-al-nota { color: inherit; opacity: .85; margin: .75rem 0 0; }
+.av-alertas .av-al-nota a { display: inline; padding: 0; margin: 0; min-height: 0; text-align: left; font-weight: 600; text-decoration: underline; color: inherit; }
+.av-al-temas { border: 0; padding: 0; margin: 0 0 .75rem; display: flex; flex-wrap: wrap; gap: .25rem 1rem; min-width: 0; }
+.av-al-temas legend { font-weight: 700; font-size: 1rem; padding: 0; margin-bottom: .25rem; }
+.av-al-tema { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-size: 1rem; cursor: pointer; }
+.av-al-tema input { width: 22px; height: 22px; flex: none; accent-color: #0b2a63; }
+.av-al-fila { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; }
+.av-al-et { flex: 1 0 100%; font-weight: 700; font-size: 1rem; }
+.av-al-in { flex: 1 1 240px; min-width: 0; min-height: 48px; padding: .5rem .75rem; font: inherit; font-size: 1rem; border: 1px solid var(--civ-gris-borde); border-radius: 8px; background: #fff; color: #10203f; }
+.av-al-btn { min-height: 48px; padding: .5rem 1.25rem; font: inherit; font-size: 1rem; font-weight: 700; border: 0; border-radius: 8px; background: #0b2a63; color: #fff; cursor: pointer; }
+.av-al-btn:disabled { opacity: .6; cursor: default; }
+.av-al-in:focus-visible, .av-al-btn:focus-visible, .av-al-tema input:focus-visible, .av-wa:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+.av-al-est { margin: .75rem 0 0; font-weight: 600; }
+.av-al-est:empty { display: none; }
+.av-al-bien { color: #146c43; }
+.av-al-mal { color: #b3261e; }
+body.nt-papel .av-alertas { background: #fffdf7; border-color: #cfc6b4; border-radius: 0; color: #1c1a17; margin-left: auto; margin-right: auto; }
+body.nt-papel .av-al-tit { color: #1c1a17; }
+body.nt-papel .av-al-nota { color: #3d382f; opacity: 1; }
+.av-wa { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .5rem 1rem; border: 1px solid currentColor; border-radius: 999px; font-size: 1rem; font-weight: 700; text-decoration: none; color: inherit; }
+.av-wa svg { flex: none; }
+.av-wa-fila { margin: 1.25rem 0 0; }

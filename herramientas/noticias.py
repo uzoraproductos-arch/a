@@ -514,7 +514,7 @@ def portada():
     verificado a su lado y la galería de todas, antes de las tarjetas."""
     return ('<div class="nt-indice nt-portal nt-diario">\n'
             '<div class="nt-portada">\n  %s\n  <div class="nt-filete" aria-hidden="true"></div>\n%s\n</div>\n%s\n</div>') % (
-        _destacada(), ultimas(5), _galeria())
+        _destacada(), ultimas(5), _galeria() + '\n' + __import__('alertas').recuadro())
 
 
 def datos():

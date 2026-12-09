@@ -9,6 +9,10 @@
 # que solo sirve para esta corrida y la siguiente la cambia. La función tiene
 # además su tope: seis corridas del radar por día, las pida quien las pida.
 # Sin el secreto, el flujo avisa y no hace nada.
+#
+# Ronda 72: al terminar, pide a la función «alertas» el resumen diario de la
+# administración (un correo, y solo si hay borradores en «Redacción» o
+# publicaciones pendientes en «Ágora»).
 name: Radar del Noticiero
 
 on:
@@ -50,6 +54,7 @@ jobs:
           llave=$(openssl rand -hex 32)
           echo "::add-mask::$llave"
           supabase secrets set --project-ref "$PROYECTO" RADAR_TOKEN="$llave" --yes
+          echo "LLAVE_RADAR=$llave" >> "$GITHUB_ENV"
           # La llave nueva tarda unos segundos en llegar a la función: mientras conteste
           # «solo la administración» (401), se espera y se vuelve a pedir.
           for intento in 1 2 3 4 5 6 7 8; do
@@ -75,3 +80,18 @@ jobs:
           print('\n**%d borradores nuevos** en la hoja «Redacción» del panel (%d sin tema, %d fallidas). Nada se publica solo.'
                 % (j.get('borradores', 0), j.get('descartadas', 0), j.get('fallidas', 0)))
           PY
+      # Ronda 72: el resumen diario de la administración. La función «alertas» cuenta los borradores de «Redacción» y
+      # lo pendiente de «Ágora» y manda UN correo (Resend) solo si hay alguno. Aquí no viaja ningún texto: solo la
+      # llave de esta corrida. Si el radar falló, el resumen se intenta igual; si este paso falla, solo avisa.
+      - name: Resumen diario para la administración
+        if: always() && steps.hay.outputs.si == 'si' && env.LLAVE_RADAR != ''
+        run: |
+          for intento in 1 2 3 4; do
+            estado=$(curl -s -m 30 -o resumen.json -w '%{http_code}' -X POST "https://$PROYECTO.supabase.co/functions/v1/alertas" \
+              -H 'Content-Type: application/json' -H 'Origin: https://auditavision.com.mx' \
+              -d "{\"accion\":\"resumen\",\"llave\":\"$LLAVE_RADAR\"}")
+            [ "$estado" = "401" ] || break
+            sleep 10
+          done
+          head -c 600 resumen.json; echo
+          grep -q '"ok":true' resumen.json || echo "::warning::El resumen diario de la administración no salió (respuesta $estado)"
