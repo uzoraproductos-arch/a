@@ -41,3 +41,13 @@
 .cmx-niv-b { min-height: 44px; padding: 8px 14px; border: 1px solid #1c2a44; border-radius: 999px; background: #ffffff; color: #1c2a44; font-weight: 700; font-size: 15px; cursor: pointer; }
 .cmx-niv-b[aria-pressed="true"] { background: #1c2a44; color: #ffffff; }
 .cmx-cubre li { font-size: 16px; line-height: 1.55; margin-bottom: 8px; }
+/* Ronda 70 (09-12-2026): los filtros rápidos del buscador (contratos.js) y el conteo de lo que se ve. */
+.cmx-rapidos { margin-top: 12px; padding: 12px 14px; border: 1px solid #dfe5f0; border-radius: 14px; background: #f6f9fe; display: grid; gap: 8px; min-width: 0; }
+.cmx-rapidos[hidden], .cmx-limpia[hidden], .cmx-cuenta[hidden] { display: none; }
+.cmx-rapidos .cmx-filtro { margin: 0; align-items: center; }
+.cmx-rapidos .cmx-filtro > span { flex: 1 1 100%; font-size: 15px; font-weight: 700; color: #1c2a44; }
+.cmx-sat-b[aria-pressed="true"] { background: #8a5a00; border-color: #8a5a00; }
+.cmx-limpia { min-height: 44px; padding: 8px 14px; border: 0; border-radius: 999px; background: transparent; color: #1d4fa3; font-weight: 700; font-size: 15px; text-decoration: underline; cursor: pointer; }
+.cmx-rap-nota { margin: 0; font-size: 15px; line-height: 1.5; color: #3d4757; }
+.cmx-cuenta { margin: 0; font-size: 16px; font-weight: 700; color: #1c2a44; }
+.cmx-en-sat { background: #fff6e5; border-color: #dcc08a; color: #5c3c00 !important; }

@@ -652,3 +652,37 @@ a.sv-card:hover, a.sv-card:focus-visible, article.sv-card:hover, article.sv-card
 @keyframes sv-most-gira { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .sv-most-lugar-est::before { animation: none; } }
 .sv-most-herr button[aria-current="true"] { box-shadow: 0 0 0 3px rgba(255, 255, 255, .45); }
+/* Ronda 70 (09-12-2026): los filtros rápidos por perfil y las dos vías del Inspector (sv_mostrador() de apartados.py).
+   La consulta va sobre el azul del recuadro; las herramientas, en su tarjeta blanca, para que no se confundan. */
+.sv-most-perf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.sv-most-perf[hidden] { display: none; }
+.sv-most-perf > span { font-size: 15px; font-weight: 700; opacity: .9; margin-right: 2px; }
+.sv-most-perf > small { flex: 1 1 100%; font-size: 15px; opacity: .95; }
+.sv-most-perf > small:empty { display: none; }
+.sv-most-pf { min-height: 44px; display: inline-flex; align-items: center; padding: 6px 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .55);
+  background: transparent; color: #fff; font: 600 15px 'Inter', system-ui, sans-serif; cursor: pointer; }
+.sv-most-pf:hover, .sv-most-pf:focus-visible { background: rgba(255, 255, 255, .18); }
+.sv-most-pf[aria-pressed="true"] { background: #fff; color: #0b2a63; border-color: #fff; }
+.sv-most-cab select { min-width: 0; }
+.sv-most-via { display: grid; gap: 10px; min-width: 0; }
+.sv-most-via[hidden], .sv-most-o[hidden], .sv-most-app[hidden] { display: none; }
+.sv-most-via-t { margin: 0; font-size: 16px; line-height: 1.45; }
+.sv-most-via-t b { font-size: 17px; }
+.sv-most-o { margin: 0; display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; opacity: .9; }
+.sv-most-o::before, .sv-most-o::after { content: ""; flex: 1; height: 1px; background: rgba(255, 255, 255, .4); }
+.sv-most-via-h { padding: 14px 16px; border-radius: 16px; background: #fff; color: #0b2a63; }
+.sv-most-via-h .sv-most-via-t span { color: #3d4757; }
+.sv-most-via-h .sv-most-herr { padding: 0; background: transparent; border: 0; }
+.sv-most-via-h .sv-most-herr p { font-size: 15px; font-weight: 600; color: #3d4757; }
+.sv-most-via-h .sv-most-herr button { border-color: #0b2a63; color: #0b2a63; background: #fff; }
+.sv-most-via-h .sv-most-herr button small { opacity: 1; font-weight: 600; color: #3d4757; }
+.sv-most-via-h .sv-most-herr button em { font-style: normal; font-size: 13px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: #f4c542; color: #0b2a63; }
+.sv-most-via-h .sv-most-herr button:hover, .sv-most-via-h .sv-most-herr button:focus-visible { background: #eef4ff; }
+.sv-most-via-h .sv-most-herr button[aria-current="true"] { background: #0b2a63; color: #fff; border-color: #0b2a63; box-shadow: 0 0 0 3px rgba(11, 42, 99, .25); }
+.sv-most-via-h .sv-most-herr button[aria-current="true"] small { color: #dbe6fb; }
+.sv-most-appf { margin: 0; }
+.sv-most-appf:has(> [hidden]) { display: none; }
+.sv-most-via-h .sv-most-app { background: #0b2a63; color: #fff; border-color: #0b2a63; }
+.sv-most-via-h .sv-most-app:hover, .sv-most-via-h .sv-most-app:focus-visible { background: #16408f; }
+.sv-most-via-h .sv-most-suelta { border-color: #7f97c4; background: #f3f7ff; color: #0b2a63; }
+.sv-most-via-h .sv-most-suelta:focus-within, .sv-most-via-h .sv-most-suelta-sobre { background: #e3ecfd; }

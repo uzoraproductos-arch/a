@@ -437,12 +437,28 @@ def tabulador():
     return '\n'.join('            <li>%s <b>%d tokens</b></li>' % (html.escape(q), t) for _k, q, t in mo.PRECIO_FUNDADOR['consumo'])
 
 
+# Ronda 70 (09-12-2026): cada acceso dice qué abre. Sale de su destino, nunca escrito: 'h:<página>' es una herramienta
+# del portal (servicios_planes.PORTAL dice si es simulador o aplicación), un servicio es una revisión del Inspector y
+# una página es la ficha del servicio.
+TIPOS = {'sim': 'Abre un simulador', 'rev': 'Abre una herramienta', 'insp': 'Revisión del Inspector', 'ficha': 'Ficha del servicio'}
+
+
+def tipo(destino):
+    """(clave, rótulo) de lo que abre un acceso de la Mesa."""
+    import servicios_planes
+    if destino.startswith('h:'):
+        k = servicios_planes.PORTAL[destino[2:]][1]
+    else:
+        k = 'ficha' if '.html' in destino else 'insp'
+    return k, TIPOS[k]
+
+
 def _mesa():
     tarjetas = '\n'.join('''          <a class="avb-acc" href="%s">
             <span class="avb-acc-ico">%s</span>
-            <span class="avb-acc-tx"><small>%s</small><b>%s</b><span>%s</span></span>
+            <span class="avb-acc-tx"><small>%s</small><b>%s</b><span>%s</span><i class="avb-acc-tipo avb-acc-tipo-%s">%s</i></span>
             <em class="avb-et%s">%s</em>
-          </a>''' % (_e(_liga(d)), ico(i, 20), html.escape(et), html.escape(t), html.escape(tx),
+          </a>''' % (_e(_liga(d)), ico(i, 20), html.escape(et), html.escape(t), html.escape(tx), tipo(d)[0], html.escape(tipo(d)[1]),
                      ' avb-et-libre' if pr[0] == 'gratis' else '', html.escape(etiqueta(pr))) for i, et, t, tx, d, pr in ACCESOS)
     return '''<aside class="avb-mesa" id="avbMesa" aria-labelledby="avbMesaT">
       <div class="avb-mesa-cab">

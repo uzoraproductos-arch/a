@@ -172,63 +172,103 @@
   }
   function falla() { pinta('<p>No pude descargar el catálogo. Revisa tu conexión y vuelve a intentarlo.</p>'); }
 
+  /* Ronda 70 (09-12-2026): los filtros rápidos, sobre lo que la página ya carga (inst.js: las instituciones con su
+     nivel y el cruce con la lista 69-B). El nivel de gobierno filtra las instituciones; «En la lista 69-B del SAT», las
+     empresas. Sin nada escrito, cada filtro recorre el catálogo entero. El conteo se cuenta de las listas que se pintan. */
+  var F = { niv: '', sat: false }, ultima = null;
+  var rap = raiz.querySelector('#cmxRapidos'), cuenta = raiz.querySelector('#cmxCuenta'), limpiaB = raiz.querySelector('#cmxLimpia'), satB = raiz.querySelector('#cmxFSat');
+  function activo() { return !!(F.niv || F.sat); }
+  function marca() {
+    if (!rap) return;
+    Array.prototype.forEach.call(rap.querySelectorAll('.cmx-niv-b[data-niv]'), function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-niv') === F.niv ? 'true' : 'false'); });
+    if (satB) satB.setAttribute('aria-pressed', F.sat ? 'true' : 'false');
+    if (limpiaB) limpiaB.hidden = !activo();
+  }
+  function dice(t) { if (cuenta) { cuenta.textContent = t || ''; cuenta.hidden = !t; } }
+  function satDe(T) { var m = {}; T.sat.forEach(function (r) { m[r[0]] = r; }); return m; }
+  function resultados() {
+    var R = ultima;
+    if (!R) return;
+    var T = R.T, SM = satDe(T);
+    var ins = R.q || F.niv ? (F.niv ? R.ins.filter(function (k) { return T.i[k].o === F.niv; }) : R.ins) : [];
+    var ps = F.sat ? (R.q ? R.ps.filter(function (r) { return SM[r[0]]; }) : T.sat.map(function (r) { return [r[0], r[1]]; })) : R.ps;
+    var partes = [];
+    if (R.q || F.niv) partes.push(n(ins.length) + (ins.length === 1 ? ' institución' : ' instituciones') + (F.niv ? ' · ' + NIV[F.niv] : ''));
+    if (R.q || F.sat) partes.push(n(ps.length) + (ps.length === 1 ? ' empresa' : ' empresas') + (F.sat ? ' en la lista 69-B del SAT' : ''));
+    dice(partes.join(' y ') + (R.q ? ' para «' + R.q + '»' : ' en todo el catálogo') + (activo() ? ', con tus filtros.' : '.'));
+    if (!ps.length && !ins.length) {
+      pinta(activo()
+        ? '<p>◻️ Nada con esos filtros' + (R.q ? ' para «' + esc(R.q) + '»' : '') + '. Quítalos con «Limpiar filtros» o escribe otro nombre.</p>'
+        : '<p>◻️ No encontré «' + esc(R.q) + '» entre los ' + n(R.I.meta.proveedores) + ' proveedores ni las ' + n(R.I.meta.instituciones) + ' instituciones con contratos ' + rango(R.I.meta) + '. El nombre puede estar escrito distinto; con el RFC la búsqueda es exacta.</p>');
+      return;
+    }
+    pinta((ins.length ? '<h4>Instituciones (' + n(ins.length) + ')</h4>' +
+        (F.niv === 'GE' || F.niv === 'GM' ? '<p class="cmx-nota">De un estado o de un municipio solo está lo que reportó en CompraNet o ComprasMX: sus compras con recursos propios no están aquí.</p>' : '') +
+        '<ul class="cmx-lista">' + ins.slice(0, 10).map(function (k) {
+          return '<li><button type="button" class="cmx-ir" data-i="' + esc(k) + '">' + esc(T.i[k].n) + '</button> ' + (T.i[k].s ? esc(T.i[k].s) + ' · ' : '') +
+            '<span class="cmx-niv cmx-niv-' + esc(T.i[k].o) + '">' + (NIV[T.i[k].o] || esc(T.i[k].o)) + '</span> · ' + n(T.i[k].c) + ' contratos</li>';
+        }).join('') + '</ul>' + (ins.length > 10 ? '<p class="cmx-nota">Te muestro las 10 de mayor importe; filtra por nivel o escribe más del nombre.</p>' : '') : '') +
+      (ps.length ? '<h4>Empresas (' + n(ps.length) + ')</h4><ul class="cmx-lista">' + ps.slice(0, 20).map(function (r) {
+        var s = SM[r[0]], st = s && (SIT[s[2]] || ['', s[2], '']);
+        return '<li><button type="button" class="cmx-ir" data-r="' + esc(r[0]) + '">' + esc(r[1]) + '</button> <code>' + esc(r[0]) + '</code>' +
+          (s ? ' · <span class="cmx-niv cmx-en-sat">69-B: ' + esc(st[1]) + '</span> · ' + n(s[3]) + ' contrato' + (s[3] === 1 ? '' : 's') + ', ' + pesos(s[4]) : '') + '</li>';
+      }).join('') + '</ul>' + (ps.length > 20 ? '<p class="cmx-nota">Te muestro 20; escribe más del nombre o el RFC.</p>' : '') +
+        (ps.some(function (r) { return SM[r[0]]; }) ? '<p class="cmx-nota">⚖️ Estar en la lista 69-B es una señal para revisar, nunca una acusación ni una condena: «presunto» es un proceso abierto, solo «definitivo» es una determinación firme del SAT, y «desvirtuado» o «sentencia favorable» quieren decir que salió de la presunción.</p>' : '') : ''));
+  }
+
   function buscar(q) {
     q = String(q || '').trim();
-    if (!q) return;
+    marca();
+    if (!q && !activo()) { ultima = null; dice(''); pinta(''); return; }
     var up = q.toUpperCase().replace(/\s+/g, '');
-    if (RFC.test(up)) { verRfc(up); return; }
+    if (RFC.test(up)) { ultima = null; dice(''); verRfc(up); return; }
     pinta('<p class="cmx-cargando">Buscando…</p>');
-    var ws = norm(q).split(' ');
+    var ws = q ? norm(q).split(' ') : [];
     Promise.all([idx(), inst(), sanc()]).then(function (D) {
-      return nombres(ws, D[0].meta).then(function (ps) { return D.concat([ps]); });
+      return (q ? nombres(ws, D[0].meta) : Promise.resolve([])).then(function (ps) { return D.concat([ps]); });
     }).then(function (D) {
       var I = D[0], T = D[1], S = D[2], ps = D[3];
       var ins = Object.keys(T.i).filter(function (k) {
+        if (!q) return true;
         var s = norm(T.i[k].s).replace(/ /g, ''), nn = ' ' + norm(T.i[k].n) + ' ';
         return (s && s === ws.join('')) || ws.every(function (w) { return nn.indexOf(' ' + w + ' ') >= 0; });
       }).sort(function (a, b) { return T.i[b].m - T.i[a].m; });
-      if (!ps.length && S && S.n) {
+      if (q && !ps.length && S && S.n) {
         ps = Object.keys(S.n).filter(function (rfc) {
           var nn = ' ' + norm(S.n[rfc]) + ' ';
           return ws.every(function (w) { return nn.indexOf(' ' + w + ' ') >= 0; });
         }).map(function (rfc) { return [rfc, S.n[rfc]]; });
       }
-      var exacta = ins.filter(function (k) { return T.i[k].s && norm(T.i[k].s).replace(/ /g, '') === ws.join(''); });
-      if (exacta.length === 1) { verInst(exacta[0]); return; }
-      if (ps.length === 1 && !ins.length) { verRfc(ps[0][0]); return; }
-      if (ins.length === 1 && !ps.length) { verInst(ins[0]); return; }
-      if (!ps.length && !ins.length) {
-        pinta('<p>◻️ No encontré «' + esc(q) + '» entre los ' + n(I.meta.proveedores) + ' proveedores ni las ' + n(I.meta.instituciones) + ' instituciones con contratos ' + rango(I.meta) + '. El nombre puede estar escrito distinto; con el RFC la búsqueda es exacta.</p>');
-        return;
+      ultima = { q: q, I: I, T: T, ins: ins, ps: ps };
+      /* Sin filtros, una sola coincidencia abre su ficha, como siempre. */
+      if (q && !activo()) {
+        var exacta = ins.filter(function (k) { return T.i[k].s && norm(T.i[k].s).replace(/ /g, '') === ws.join(''); });
+        if (exacta.length === 1) { dice(''); verInst(exacta[0]); return; }
+        if (ps.length === 1 && !ins.length) { dice(''); verRfc(ps[0][0]); return; }
+        if (ins.length === 1 && !ps.length) { dice(''); verInst(ins[0]); return; }
       }
-      /* Las instituciones, con su nivel de gobierno y un filtro por nivel (Ronda 47). */
-      function listaInst(niv) {
-        var ver = niv ? ins.filter(function (k) { return T.i[k].o === niv; }) : ins;
-        var hay = ['APF', 'GE', 'GM', 'OT'].filter(function (x) { return ins.some(function (k) { return T.i[k].o === x; }); });
-        return '<h4>Instituciones (' + n(ver.length) + ')</h4>' +
-          (hay.length > 1 ? '<p class="cmx-filtro" role="group" aria-label="Filtrar por nivel de gobierno">' + [''].concat(hay).map(function (x) {
-            return '<button type="button" class="cmx-niv-b" data-niv="' + x + '" aria-pressed="' + (x === niv) + '">' + (x ? NIV[x] : 'Todos los niveles') + '</button>';
-          }).join('') + '</p>' : '') +
-          '<ul class="cmx-lista">' + ver.slice(0, 10).map(function (k) {
-            return '<li><button type="button" class="cmx-ir" data-i="' + esc(k) + '">' + esc(T.i[k].n) + '</button> ' + (T.i[k].s ? esc(T.i[k].s) + ' · ' : '') +
-              '<span class="cmx-niv cmx-niv-' + esc(T.i[k].o) + '">' + (NIV[T.i[k].o] || esc(T.i[k].o)) + '</span> · ' + n(T.i[k].c) + ' contratos</li>';
-          }).join('') + '</ul>' + (ver.length > 10 ? '<p class="cmx-nota">Te muestro las 10 de mayor importe; filtra por nivel o escribe más del nombre.</p>' : '');
-      }
-      filtra = function (niv) { var c = document.getElementById('cmxInstRes'); if (c) c.innerHTML = listaInst(niv); };
-      pinta((ins.length ? '<div id="cmxInstRes">' + listaInst('') + '</div>' : '') +
-        (ps.length ? '<h4>Empresas (' + n(ps.length) + ')</h4><ul class="cmx-lista">' + ps.slice(0, 20).map(function (r) {
-          return '<li><button type="button" class="cmx-ir" data-r="' + esc(r[0]) + '">' + esc(r[1]) + '</button> <code>' + esc(r[0]) + '</code></li>';
-        }).join('') + '</ul>' + (ps.length > 20 ? '<p class="cmx-nota">Te muestro 20; escribe más del nombre o el RFC.</p>' : '') : ''));
+      resultados();
     }).catch(falla);
   }
-  var filtra = function () {};
+  /* Un filtro cambia: si ya hay una búsqueda con sus listas, se vuelven a filtrar; si no, se busca con lo escrito. */
+  function refiltra() {
+    marca();
+    if (ultima && ultima.q === caja.value.trim()) {
+      if (!ultima.q && !activo()) { ultima = null; dice(''); pinta(''); return; }
+      resultados();
+    } else buscar(caja.value);
+  }
+  if (rap) rap.hidden = false;
 
   raiz.querySelector('#cmxForma').addEventListener('submit', function (e) { e.preventDefault(); buscar(caja.value); });
   raiz.addEventListener('click', function (e) {
-    var f = e.target.closest('.cmx-niv-b');
-    if (f) { filtra(f.getAttribute('data-niv')); var q = raiz.querySelector('.cmx-niv-b[data-niv="' + f.getAttribute('data-niv') + '"]'); if (q) q.focus(); return; }
+    if (e.target.closest('#cmxFSat')) { F.sat = !F.sat; refiltra(); return; }
+    var f = e.target.closest('.cmx-niv-b[data-niv]');
+    if (f) { F.niv = f.getAttribute('data-niv'); refiltra(); return; }
+    if (e.target.closest('#cmxLimpia')) { F.niv = ''; F.sat = false; refiltra(); caja.focus(); return; }
     var b = e.target.closest('.cmx-ir');
     if (!b) return;
+    dice('');
     if (b.getAttribute('data-r')) verRfc(b.getAttribute('data-r'));
     else verInst(b.getAttribute('data-i'));
     raiz.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -265,6 +305,9 @@
   });
 
   var pr = new URLSearchParams(location.search);
+  if (NIV[pr.get('niv')] && pr.get('niv') !== 'OT') F.niv = pr.get('niv');
+  if (pr.get('sat') === '1') F.sat = true;
+  marca();
   if (pr.get('i')) verInst(pr.get('i'));
-  else if (pr.get('q')) { caja.value = pr.get('q'); buscar(pr.get('q')); }
+  else if (pr.get('q') || activo()) { caja.value = pr.get('q') || ''; buscar(caja.value); }
 })();

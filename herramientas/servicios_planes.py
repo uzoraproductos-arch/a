@@ -211,6 +211,52 @@ GRUPOS_CORTO = ['Ciudadanos', 'Empresas y contadores', 'Periodistas e investigad
 # Ronda 46: el nombre corto de cada familia de LINEAS, para el filtro «Busco» y la etiqueta de cada tarjeta.
 LINEAS_CORTO = {'prevencion': 'Prevención 69-B / PLD', 'electoral': 'Electoral', 'formacion': 'Formación',
                 'investigacion': 'Investigación', 'simuladores': 'Simuladores'}
+# Ronda 70 (09-12-2026): los filtros rápidos por perfil del Inspector de Servicios (servicios-revisa.html), arriba del
+# selector. (id, rótulo, índice de su grupo en GRUPOS o None, servicios propios). Con grupo, sus servicios son los del
+# filtro «Soy» del catálogo (los perfiles de PERFILES de apartados.py): los dos filtros dicen lo mismo. **«Inmobiliarias»
+# no es un perfil de PERFILES**: es una lectura nuestra de qué servicios traen las herramientas del sector (la LFPIORPI
+# del pilar antilavado, el predial, la venta de un inmueble y el Semáforo Patrimonial, y la revisión de con quién se
+# firma); sus servicios van escritos aquí y rapidos() detiene la generación si uno no existe. «Todos» lo pone el panel.
+RAPIDOS = [
+    ('inmobiliarias', 'Inmobiliarias', None, ['gobernanza', 'simulacion', 'contrapartes', 'diligencia']),
+    ('contadores', 'Contadores', 1, []),
+    ('periodistas', 'Periodistas', 2, []),
+    ('ciudadanos', 'Ciudadanos', 0, []),
+]
+
+
+def orden_familias(servicios, lineas):
+    """Las familias de LINEAS con las de los dos pilares al frente (el mismo orden del catálogo de servicios.html)."""
+    fam = {s[0]: s[6] for s in servicios}
+    pil = [fam[x[3]] for x in PILARES]
+    return pil + [l[0] for l in lineas if l[0] not in pil]
+
+
+def familias(servicios, lineas):
+    """[(título de la familia, [ids])] para el selector del Inspector: los pilares primero y, dentro, su servicio."""
+    pil = [x[3] for x in PILARES]
+    tit = {l[0]: l[2] for l in lineas}
+    out = []
+    for lid in orden_familias(servicios, lineas):
+        ids = [s[0] for s in sorted(servicios, key=lambda x: x[0] not in pil) if s[6] == lid]
+        if ids:
+            out.append((tit[lid], ids))
+    return out
+
+
+def rapidos(servicios, perfiles):
+    """[(id, rótulo, [servicios])] de los filtros por perfil del Inspector, en el orden del selector."""
+    ids = [s[0] for s in servicios]
+    por = {p[1]: p for p in perfiles}
+    out = []
+    for rid, rot, g, propios in RAPIDOS:
+        de = {sid for n in GRUPOS[g][3] for sid in por[n][4]} if g is not None else set(propios)
+        if not de or de - set(ids):
+            raise SystemExit('servicios_planes.py: el filtro rápido «%s» no trae servicios o nombra uno que no existe' % rot)
+        out.append((rid, rot, [i for i in ids if i in de]))
+    return out
+
+
 # Ronda 46: las cuatro pestañas de servicios.html: (id de su sección, rótulo, ícono). La primera abre al entrar. **El id
 # de cada una es su ancla de siempre**: una liga a servicios.html#necesitas abre esa pestaña.
 PESTANAS = [('precio-fundador', 'Planes', 'boleto'), ('necesitas', 'Servicios', 'maletin'),
@@ -445,7 +491,7 @@ def catalogo(servicios, lineas, cobro, perfiles, sf, operan=True, titulos=None):
     # Ronda 56: los dos pilares van al frente (sus familias primero y, dentro, el servicio del pilar).
     pil = [x[3] for x in PILARES]
     fam = {s[0]: s[6] for s in servicios}
-    orden = [fam[x] for x in pil] + [l[0] for l in lineas if l[0] not in {fam[x] for x in pil}]
+    orden = orden_familias(servicios, lineas)
     titulos = titulos or {}
     tok = mo.consumo('servicio')
     falta = [s[0] for s in servicios if s[0] not in CORTA]
