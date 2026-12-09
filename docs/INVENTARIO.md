@@ -187,7 +187,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `expediente-seguro-popular.html` | Expediente: Seguro Popular: 53.5 millones de afiliados y lo que pasó después · Auditavisión | apartados.py | 69 | 0 | 6 | 2 | 3 |
 | `expediente-tren-maya.html` | Expediente: Tren Maya · Auditavisión | apartados.py | 69 | 0 | 2 | 3 | 2 |
 | `expediente-tren-toluca.html` | Expediente: Tren Interurbano México-Toluca «El Insurgente» · Auditavisión | apartados.py | 63 | 0 | 2 | 4 | 2 |
-| `expedientes-investigacion.html` | Centro de Investigaciones · Auditavisión | apartados.py | 243 | 0 | 1 | 1 | 1 |
+| `expedientes-investigacion.html` | Centro de Investigaciones · Auditavisión | apartados.py | 244 | 0 | 1 | 1 | 1 |
 | `expedientes.html` | Los casos por aclarar · Auditavisión | apartados.py | 49 | 0 | 1 | 1 | 1 |
 | `fiscal-reforma-2027.html` | Reforma fiscal 2027: RESICO, IVA y calendario SAT · Auditavisión | apartados.py | 48 | 0 | 93 | 26 | 22 |
 | `fiscal-simulador-2027.html` | Simulador RESICO 2027, IVA y declaración anual · Auditavisión | apartados.py | 53 | 0 | 40 | 16 | 24 |
@@ -293,7 +293,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `noticias-al-momento-senado-ley-de-ingresos-2027.html` | El Senado aprueba la Ley de Ingresos 2027: de sus 10.6 billones, casi 1.5 son dinero prestado · Auditavisión | apartados.py | 67 | 0 | 1 | 1 | 1 |
 | `noticias-al-momento-servidores-ia-exportaciones-contenido-nacional.html` | ¿México ya exporta más servidores que autos? Lo dice una consultora privada, no el INEGI, y el «3 a 7 % mexicano» no tiene documento · Auditavisión | apartados.py | 64 | 0 | 1 | 1 | 5 |
 | `noticias-auditavision.html` | Auditavisión Noticias · Auditavisión | apartados.py | 64 | 0 | 1 | 1 | 1 |
-| `noticias-relevantes.html` | Noticiero · Auditavisión | apartados.py | 121 | 0 | 1 | 1 | 1 |
+| `noticias-relevantes.html` | Noticiero · Auditavisión | apartados.py | 122 | 0 | 1 | 1 | 1 |
 | `noticias-seguimiento.html` | Seguimiento: el caso no se olvida · Auditavisión | apartados.py | 67 | 0 | 9 | 5 | 7 |
 | `noticias-verifica.html` | Verifica una noticia · Auditavisión | apartados.py | 98 | 0 | 1 | 1 | 1 |
 | `numeros-a-que-equivale.html` | ¿A qué equivale? · Auditavisión | apartados.py | 64 | 0 | 1 | 6 | 2 |
