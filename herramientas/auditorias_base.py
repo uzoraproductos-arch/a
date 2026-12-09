@@ -24,7 +24,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-IDS = ('antilavado-inmobiliario', 'fraude-mexico', 'contratos-69b', 'reforma-fiscal-2027', 'publicidad-oficial', 'crisis-ambiental')
+IDS = ('antilavado-inmobiliario', 'fraude-mexico', 'contratos-69b', 'reforma-fiscal-2027', 'publicidad-oficial', 'crisis-ambiental',
+       'imss-bienestar-proveedores', 'salario-recaudacion')
 NUM = re.compile(r'\d[\d,]*(?:\.\d+)?')
 FIJOS = {'69'}   # «lista 69-B» es el nombre de la lista, no una cifra
 _OK = set()
@@ -521,8 +522,173 @@ def _ambiental():
     }
 
 
+# ---------------------------------------------------------------- 7. El IMSS-Bienestar y sus proveedores (Ronda 75)
+def _chat(preg):
+    """La liga al Auditor con la pregunta escrita y sin enviar (no gasta un token hasta confirmar)."""
+    import auditorias
+    from urllib.parse import quote
+    return '%s?q=%s&listo=1' % (auditorias.CHAT, quote(preg))
+
+
+def _cmx_inst(siglas):
+    """La ficha de una institución en el catálogo de contratos, por sus siglas: debe haber una sola."""
+    ruta_i = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'auditor', 'data', 'comprasmx', 'inst.js')
+    t = open(ruta_i, encoding='utf-8').read()
+    d = json.loads(t[t.index('{'):t.rindex('}') + 1])
+    x = [v for v in d['i'].values() if v.get('s') == siglas]
+    if len(x) != 1:
+        raise SystemExit('auditorias_base.py: en el catálogo de contratos hay %d instituciones con las siglas %s' % (len(x), siglas))
+    return x[0], d['meta']
+
+
+def _imss_bienestar():
+    import integrar_al_momento as im
+    import notas_diciembre as nd
+    import pendientes
+    import troncales
+    B = troncales.Base(pendientes.db())
+    imss, iss, ib, ss, fas = B.K('fed-pef-imss'), B.K('fed-pef-issste'), B.N('ramo-56'), B.N('ramo-12'), B.N('fed-r33-c3')
+    I, meta = _cmx_inst('IMSS-BIENESTAR')
+    nota = nd.AL_MOMENTO_PAG % nd.imss_bienestar_proveedores()['id']
+    mill = lambda v: b('$%s millones' % format(v / 1e6, ',.1f'))
+    anios = sorted(I['a'])
+    rango = '%s a %s' % (b(anios[0]), b(anios[-1]))
+    recl = b('$%s millones' % format(nd.RECLAMO_IMSSB, ','))
+    pend = ['red-imss-bienestar-proveedores-adeudos-1', 'salud-imss-bienestar']
+    ult = anios[-1]
+    fu_cmx = (b(meta['fuente']), meta['url'])
+    salud = [('IMSS', imss), ('ISSSTE', iss), ('IMSS-Bienestar', ib), ('Secretaría de Salud', ss), ('Lo que baja a los estados para salud (FASSA)', fas)]
+    return {
+        'que': ('Circuló que el IMSS-Bienestar debe más de %s a contratistas que dieron mantenimiento a sus hospitales. Esa cifra es la de quienes reclaman: el organismo '
+                'no ha publicado un corte de lo que debe ni un calendario de pagos, y un monto reclamado no es un adeudo reconocido. Lo que sí está en la base: para %s '
+                'le aprobaron %s (%s). Y en el catálogo de CompraNet y ComprasMX reportó %s contratos por %s de %s; de ellos, %s fueron por adjudicación directa (%s). '
+                'Es importe contratado, antes de impuestos: no es lo pagado ni lo que se debe, y en un contrato abierto suele ser el máximo. Tener contratos no es una '
+                'irregularidad, y una adjudicación directa tampoco lo es por sí sola. A las empresas que protestaron no se les nombra: ningún documento oficial las liga '
+                'todavía a este reclamo.'
+                % (recl, b(ib['y']), b(ib['v']), b(ib['fu']['tx']), n(I['c']), mill(I['m']), rango, n(I['ad']), mill(I['mad']))),
+        'quien': ('El IMSS-Bienestar es un organismo público descentralizado: contrata, recibe los trabajos y paga con su presupuesto, que aprueba la Cámara de Diputados. '
+                  'Reporta sus contratos en CompraNet y ComprasMX, que publica la Secretaría Anticorrupción y Buen Gobierno; lo que de verdad pagó y lo que debe se lee '
+                  'en sus estados financieros, dentro de la Cuenta Pública que integra la Secretaría de Hacienda, y lo revisa la Auditoría Superior de la Federación.'),
+        'falta': _falta(pend) + ' ' + b(meta['nota']),
+        'pendiente_id': pend[0],
+        'mapaTit': 'El reclamo, paso a paso', 'mapaBtn': 'Ver las cifras',
+        'rotulos': ('Qué dicen los documentos', 'Las cifras, cada una con su estado'),
+        'cont': [
+            {'ico': '🏥', 'tit': 'Presupuesto aprobado al IMSS-Bienestar', 'txt': b(ib['v']),
+             'etq': '%s; aprobado para %s. Aprobado no es ejercido' % (b(ib['fu']['tx']), b(ib['y'])), 'est': ib['e']},
+            {'ico': '📄', 'tit': 'Lo que contrató, según el catálogo', 'txt': mill(I['m']),
+             'etq': '%s contratos de %s. Operación: suma de los importes que reportó, antes de impuestos. Contratado no es pagado' % (n(I['c']), rango), 'est': 'derivado'},
+            {'ico': '➕', 'tit': 'De eso, por adjudicación directa', 'txt': mill(I['mad']),
+             'etq': '%s de sus %s contratos. Una adjudicación directa no es una irregularidad por sí sola' % (n(I['ad']), n(I['c'])), 'est': 'derivado'},
+            {'ico': '📈', 'tit': 'Lo contratado en el año más reciente del catálogo', 'txt': mill(I['a'][ult][1]),
+             'etq': '%s contratos de %s; el catálogo se descargó el %s' % (n(I['a'][ult][0]), b(ult), b(meta['descarga'])), 'est': 'derivado'},
+            {'ico': '⏳', 'tit': 'El adeudo que circuló', 'txt': recl,
+             'etq': 'Es la cifra de quienes reclaman, no un dato de la plataforma. ' + b(_pend(pend[0])['responsable']), 'est': 'pendiente', 'pend': pend[0]},
+        ],
+        'serieTit': 'Quién tiene el dinero de la salud',
+        'serieTxt': ('Presupuesto aprobado para %s, en millones de pesos. No se suman: la cifra del IMSS y la del ISSSTE son todo el presupuesto de cada instituto, '
+                     'no solo su atención médica.' % b(ib['y'])),
+        'serie': [{'k': k, 'v': x['x'], 'tx': b(x['v']), 'sub': b(x['fu']['tx']), 'est': x['e'], 'url': x['fu']['url']} for k, x in salud],
+        'rastroTit': 'Lo que contrató el IMSS-Bienestar, año por año',
+        'rastroEst': 'derivado',
+        'rastro': [{'k': b(a), 'v': round(I['a'][a][1] / 1e6, 1), 'tx': mill(I['a'][a][1]), 'sub': '%s contratos reportados' % n(I['a'][a][0]),
+                    'url': meta['url'], 'est': 'derivado'} for a in anios],
+        'fuentes': _fu([(ib['fu']['tx'], ib['fu']['url']), fu_cmx, (imss['fu']['tx'], imss['fu']['url']), (fas['fu']['tx'], fas['fu']['url']),
+                        ('Pendiente: corte de adeudos y calendario de pagos del IMSS-Bienestar', nd.IMSSB)]),
+        'acciones': [
+            {'txt': 'Buscar al IMSS-Bienestar y a cualquier proveedor en el catálogo de contratos', 'href': im.CONTRATOS_PAG},
+            {'txt': 'Leer el cotejo completo de lo que circuló, afirmación por afirmación', 'href': nota},
+            {'txt': 'Ver la Auditoría en imágenes de los medicamentos del IMSS', 'href': 'auditoria-medicamentos-imss.html'},
+            {'txt': 'Preguntarle al Auditor: ¿Cuánto se gasta en salud?', 'href': _chat('¿Cuánto se gasta en salud?')},
+        ],
+        '_ruta': (im.CONTRATOS_PAG, 'Explora los contratos', 'El catálogo histórico de contratistas: cada institución y cada proveedor con sus contratos, por año', 'Abrir el catálogo',
+                  nota, 'El cotejo de lo que circuló: cada afirmación con su resultado y con quién debe el documento', 'Leer el cotejo'),
+    }
+
+
+# ---------------------------------------------------------------- 8. El salario mínimo y quién paga los impuestos (Ronda 75)
+def _salario():
+    import fiscal_temas as ft
+    import notas_diciembre as nd
+    import presupuesto_modulos as pm
+    nd._doc('bol', nd.CITA_173, nd.CITA_2027, nd.CITA_INC)
+    nd._doc('pob', nd.CITA_POB)
+    N0 = nd.oxfam_salario_impuestos()
+    nota = nd.AL_MOMENTO_PAG % N0['id']
+    L = pm.lif27()
+    A, D = L['articulo_1'], L['_pres'][0]['desglose']
+    ing, isr, iva, ieps = A['ingresos_presupuestarios_mdp'], D['11_isr'], D['13_01_iva'], D['13_02_ieps']
+    ley = b(L['documento'])
+    url_lif = L['fuentes']['dof_nota']['url']
+    pc = lambda v: b(format(v / ing * 100, '.1f'))
+    pesos = lambda v: b('$' + format(v, ',.2f'))
+    sm26 = nd._sm_2026()
+    pend = ['red-oxfam-salario-minimo-recaudacion-3', 'fiscal-salario-minimo-2027']
+    de_cien = 'de cada cien pesos de ingresos presupuestarios'
+
+    def barra(k, v, sub):
+        return {'k': k, 'v': float(format(v / ing * 100, '.1f')), 'tx': '$' + pc(v), 'sub': sub, 'url': url_lif, 'est': 'derivado'}
+
+    return {
+        'que': ('Dos cuentas que suelen contarse juntas y no son la misma. La primera, el salario mínimo: la CONASAMI anunció que el general pasa de %s a %s diarios, '
+                'un aumento de %s %%, y dice: «%s». Ese periodo incluye el aumento del año que viene; no es la recuperación a una fecha anterior. La propia CONASAMI '
+                'estima, con un modelo, que «%s»: es una estimación oficial, no un conteo directo. La segunda, quién paga los impuestos: circuló, con una estimación '
+                'de Oxfam México, que de cada cien pesos que recauda el gobierno federal %s vienen del consumo y el trabajo de la mayoría, y %s centavos, de los '
+                'milmillonarios. Esas dos cifras son lo que circuló: su nota metodológica no se pudo abrir y quedan sin cotejar. Lo que sí dice la ley: la %s (%s) '
+                'estima %s de ingresos presupuestarios; de ellos, %s son del impuesto sobre la renta, %s del IVA y %s del IEPS. De cada cien pesos, el ISR pone %s; '
+                'el IVA y el IEPS, que gravan el consumo, %s; los tres juntos, %s (cuenta nuestra). La ley no separa el ISR de los sueldos del de las empresas, así '
+                'que con ella no se puede decir cuánto viene del trabajo. Y lo que paga cada contribuyente no es público: el artículo 69 del Código Fiscal obliga a '
+                'la autoridad a guardar reserva. Son estimaciones de la ley, no lo recaudado.'
+                % (pesos(sm26), pesos(nd.SM_2027), b(str(nd.SM_ALZA)), b(nd.CITA_173), b(nd.CITA_POB), b(str(nd.OXFAM_CONSUMO)), b(str(nd.OXFAM_RICOS)),
+                   ley, b(ft.RIGE), _mdp(ing), _mdp(isr), _mdp(iva), _mdp(ieps), pc(isr), pc(iva + ieps), pc(isr + iva + ieps))),
+        'quien': ('La CONASAMI fija el salario mínimo y lo publica en el Diario Oficial. El Congreso de la Unión aprueba cada año la Ley de Ingresos, con lo que se '
+                  'espera recaudar de cada impuesto; el SAT cobra, y la Secretaría de Hacienda informa lo recaudado en sus informes trimestrales y en la Cuenta '
+                  'Pública. Oxfam México es una organización civil: su estimación vale lo que valga su método.'),
+        'falta': _falta(pend),
+        'pendiente_id': pend[0],
+        'mapaTit': 'Las dos cuentas, paso a paso', 'mapaBtn': 'Ver las cifras',
+        'rotulos': ('Qué dicen los documentos', 'Las cifras, cada una con su estado'),
+        'cont': [
+            {'ico': '💵', 'tit': 'Salario mínimo general, hoy', 'txt': pesos(sm26) + ' diarios',
+             'etq': 'CONASAMI, resolución vigente, en la base fiscal de la plataforma', 'est': 'oficial'},
+            {'ico': '📈', 'tit': 'Salario mínimo general anunciado', 'txt': pesos(nd.SM_2027) + ' diarios',
+             'etq': 'Boletín de la CONASAMI: aumento de %s %%. Su resolución en el Diario Oficial sigue pendiente' % b(str(nd.SM_ALZA)), 'est': 'oficial'},
+            {'ico': '🏛️', 'tit': 'Ingresos presupuestarios que estima la ley', 'txt': _mdp(ing), 'etq': '%s, artículo primero. Estimado, no recaudado' % ley, 'est': 'oficial'},
+            {'ico': '🧾', 'tit': 'Impuesto sobre la renta', 'txt': _mdp(isr),
+             'etq': '%s. Son $%s %s. Sueldos y empresas, sin separar' % (ley, pc(isr), de_cien), 'est': 'oficial'},
+            {'ico': '➕', 'tit': 'IVA e IEPS: los impuestos al consumo', 'txt': _mdp(iva + ieps),
+             'etq': 'Operación: %s del IVA más %s del IEPS. Son $%s %s' % (_mdp(iva), _mdp(ieps), pc(iva + ieps), de_cien), 'est': 'derivado'},
+            {'ico': '⏳', 'tit': 'Lo que circuló sobre quién paga', 'txt': 'Pendiente',
+             'etq': 'Los %s pesos y los %s centavos son la estimación que se coteja, no un dato de la plataforma. %s'
+                    % (b(str(nd.OXFAM_CONSUMO)), b(str(nd.OXFAM_RICOS)), b(_pend(pend[0])['responsable'])), 'est': 'pendiente', 'pend': pend[0]},
+        ],
+        'serieTit': 'Lo que la ley espera de cada impuesto',
+        'serieTxt': ('Los tres impuestos más grandes del artículo primero de la %s, en millones de pesos. Es lo que la ley prevé recaudar, no lo recaudado: '
+                     'lo que de verdad entre se sabrá con la Cuenta Pública.' % ley),
+        'serie': [{'k': k, 'v': v, 'tx': _mdp(v), 'est': 'oficial', 'url': url_lif}
+                  for k, v in (('Impuesto sobre la renta (ISR)', isr), ('Impuesto al valor agregado (IVA)', iva), ('Impuesto especial sobre producción y servicios (IEPS)', ieps))],
+        'rastroTit': 'De cada cien pesos de ingresos presupuestarios',
+        'rastroEst': 'derivado',
+        'rastro': [barra('ISR: sueldos y empresas, sin separar', isr, 'Operación: %s entre %s' % (_mdp(isr), _mdp(ing))),
+                   barra('IVA', iva, 'Operación: %s entre %s' % (_mdp(iva), _mdp(ing))),
+                   barra('IEPS', ieps, 'Operación: %s entre %s' % (_mdp(ieps), _mdp(ing))),
+                   barra('Los tres juntos', isr + iva + ieps, 'El resto son otros impuestos, cuotas, derechos y los ingresos de organismos y empresas públicas')],
+        'fuentes': _fu([(ley + ', Diario Oficial de la Federación', url_lif)] + [(f['nombre'], f['url']) for f in N0['fuentes'][:2]]
+                       + [('Código Fiscal de la Federación, artículo 69', nd.CFF), ('Punto de partida, sin verificar: Oxfam México', nd.OXFAM)]),
+        'acciones': [
+            {'txt': 'Leer la reforma fiscal completa, con cada cita de la ley', 'href': ft.ARCHIVO},
+            {'txt': 'Abrir el simulador laboral, con el salario mínimo vigente', 'href': 'herramienta-calculadora-laboral.html'},
+            {'txt': 'Leer el cotejo completo de lo que circuló, afirmación por afirmación', 'href': nota},
+            {'txt': 'Preguntarle al Auditor: ¿Qué cambia en los impuestos en 2027?', 'href': _chat('¿Qué cambia en los impuestos en 2027?')},
+        ],
+        '_ruta': (ft.ARCHIVO, 'Explora los números', 'La reforma fiscal y el calendario: cada tope, cada tasa y cada fecha con su cita de la ley', 'Leer la reforma',
+                  nota, 'El cotejo de lo que circuló: cada afirmación con su resultado y con quién debe el documento', 'Leer el cotejo'),
+    }
+
+
 _ARMA = {'antilavado-inmobiliario': _antilavado, 'fraude-mexico': _fraude, 'contratos-69b': _contratos,
-         'reforma-fiscal-2027': _reforma, 'publicidad-oficial': _publicidad, 'crisis-ambiental': _ambiental}
+         'reforma-fiscal-2027': _reforma, 'publicidad-oficial': _publicidad, 'crisis-ambiental': _ambiental,
+         'imss-bienestar-proveedores': _imss_bienestar, 'salario-recaudacion': _salario}
 
 
 def entrada(id_):

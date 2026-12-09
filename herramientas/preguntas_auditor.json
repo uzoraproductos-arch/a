@@ -4796,6 +4796,30 @@
    "ir": "expediente-crisis-ambiental.html"
   },
   {
+   "q": "¿Cuánto le aprobaron al IMSS-Bienestar, cuánto ha contratado según el catálogo y qué parte del adeudo que reclaman sus proveedores sigue sin documento?",
+   "ir": "auditoria-imss-bienestar-proveedores.html"
+  },
+  {
+   "q": "Muéstrame la auditoría en imágenes del IMSS-Bienestar y sus proveedores",
+   "ir": "auditoria-imss-bienestar-proveedores.html"
+  },
+  {
+   "q": "Expediente de imss bienestar y sus proveedores",
+   "ir": "expediente-imss-bienestar-proveedores.html"
+  },
+  {
+   "q": "¿Cuánto sube el salario mínimo según la CONASAMI, cuánto espera recaudar la Ley de Ingresos de cada impuesto y qué parte de lo que dijo Oxfam sigue sin documento?",
+   "ir": "auditoria-salario-recaudacion.html"
+  },
+  {
+   "q": "Muéstrame la auditoría en imágenes del salario mínimo y quién paga los impuestos",
+   "ir": "auditoria-salario-recaudacion.html"
+  },
+  {
+   "q": "Expediente de salario minimo y recaudacion",
+   "ir": "expediente-salario-recaudacion.html"
+  },
+  {
    "q": "¿Por qué preguntarte a ti y no a ChatGPT?",
    "modo": "ciudadano",
    "dice": [

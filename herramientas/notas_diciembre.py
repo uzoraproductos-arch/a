@@ -75,6 +75,9 @@ CITA_INC = 'incrementar en 10.5% el salario mínimo general'
 CITA_POB = ('de las 13.4 millones de personas que salieron de la pobreza en el periodo, 6.6 millones se pueden atribuir exclusivamente a los '
             'incrementos del salario mínimo')
 SM_2027, SM_ALZA, REC_2027, POB_SM, POB_TOT = 348.12, 10.5, 173, 6.6, 13.4
+# Lo que circuló (nunca dato de la plataforma): lo leen también las Auditorías en imágenes de la Ronda 75 (auditorias_base.py).
+RECLAMO_IMSSB = 800                      # millones de pesos que reclaman los contratistas
+OXFAM_CONSUMO, OXFAM_RICOS = 65, 21      # pesos y centavos de cada 100, según Oxfam México
 
 
 def _doc(k, *citas):
@@ -402,7 +405,7 @@ def oxfam_salario_impuestos():
 
 def imss_bienestar_proveedores():
     ib = _imssb()
-    if not 800 < ib['x'] * 0.01:
+    if not RECLAMO_IMSSB < ib['x'] * 0.01:
         raise SystemExit('notas_diciembre: los 800 millones reclamados ya no son menos del 1 % del presupuesto del IMSS-Bienestar')
     return {
         'id': 'imss-bienestar-proveedores-adeudos',

@@ -140,6 +140,15 @@ AUDITORIAS = [
      'Ilustración de un valle en corte: de un lado, bosque y un río sobre un acuífero lleno; del otro, tierra seca, un cerro que se quema y el subsuelo vacío',
      '🌎 Ambiente · CONAGUA, CONAFOR e INEGI', 'Agua, fuego y presupuesto ambiental',
      '¿Cuántos acuíferos ya no tienen agua disponible, cuánto se quemó y cuánto se gasta en proteger el ambiente frente a lo que cuesta el daño?'),
+    # Ronda 75 (09-12-2026): el tercer lote armado con la base (auditorias_base.py). Las ilustraciones son del autor.
+    ('imss-bienestar-proveedores', 'assets/auditor/img/showcase_imss_bienestar.jpg', 'Ilustración generada con IA',
+     'Ilustración de un hospital público con personas en fila a la entrada, junto a una mesa con contratos, facturas y una calculadora',
+     '🏥 Salud y contratos · Presupuesto de Egresos, CompraNet y ComprasMX', 'El IMSS-Bienestar y sus proveedores',
+     '¿Cuánto le aprobaron al IMSS-Bienestar, cuánto ha contratado según el catálogo y qué parte del adeudo que reclaman sus proveedores sigue sin documento?'),
+    ('salario-recaudacion', 'assets/auditor/img/showcase_salario_recaudacion.jpg', 'Ilustración generada con IA',
+     'Ilustración de una balanza: en un platillo, un sobre de nómina y monedas; en el otro, recibos, una calculadora y un edificio público al fondo',
+     '💵 Salario e impuestos · CONASAMI y Ley de Ingresos', 'Salario mínimo y quién paga los impuestos',
+     '¿Cuánto sube el salario mínimo según la CONASAMI, cuánto espera recaudar la Ley de Ingresos de cada impuesto y qué parte de lo que dijo Oxfam sigue sin documento?'),
 ]
 
 
@@ -152,6 +161,7 @@ TEMAS = [
     ('🔍', 'Contratos, salud y órganos autónomos', ['ine-contratos', 'medicamentos-imss', 'seguro-popular']),
     ('🔎', 'Antilavado, fraude y contratos con la lista 69-B', ['antilavado-inmobiliario', 'fraude-mexico', 'contratos-69b']),
     ('🧾', 'Reforma fiscal, publicidad oficial y ambiente', ['reforma-fiscal-2027', 'publicidad-oficial', 'crisis-ambiental']),
+    ('🏥', 'Salud, salario e impuestos', ['imss-bienestar-proveedores', 'salario-recaudacion']),
 ]
 
 # Ronda 62B: el lote nuevo se listaba solo al pie de sus propias páginas (candado del autor: en las 23 anteriores solo
@@ -177,8 +187,8 @@ CANALES = [
     ('ambiente', 'Ecocidios, Agua y Ambiente', 'hoja', ['guaymas-gas', 'crisis-ambiental']),
     ('contratos', 'Contratos, 69-B y Compras públicas', 'factura', ['ine-contratos', 'medicamentos-imss', 'contratos-69b', 'publicidad-oficial']),
     ('deuda', 'Deuda, Presupuesto y Salud', 'panel',
-     ['deuda-soberana', 'deuda-congreso-2027', 'ramo-33', 'lego-cienega', 'fobaproa', 'farac-carretero', 'seguro-popular']),
-    ('antilavado', 'Antilavado (LFPIORPI), Fiscal y Fraude', 'lupa', ['huachicol-fiscal', 'antilavado-inmobiliario', 'fraude-mexico', 'reforma-fiscal-2027']),
+     ['deuda-soberana', 'deuda-congreso-2027', 'ramo-33', 'lego-cienega', 'fobaproa', 'farac-carretero', 'seguro-popular', 'imss-bienestar-proveedores']),
+    ('antilavado', 'Antilavado (LFPIORPI), Fiscal y Fraude', 'lupa', ['huachicol-fiscal', 'antilavado-inmobiliario', 'fraude-mexico', 'reforma-fiscal-2027', 'salario-recaudacion']),
 ]
 CENTRO = 'expedientes-investigacion.html'
 
@@ -715,6 +725,8 @@ TEMA_BOT = {
     'reforma-fiscal-2027': ['reforma fiscal y paquete economico', 'reforma fiscal y el paquete economico', 'reforma fiscal de 2027 y la ley de ingresos'],
     'publicidad-oficial': ['publicidad oficial en los contratos', 'contratos de publicidad oficial', 'publicidad oficial en comprasmx'],
     'crisis-ambiental': ['crisis ambiental', 'agua fuego y presupuesto ambiental', 'acuiferos e incendios'],
+    'imss-bienestar-proveedores': ['imss bienestar y sus proveedores', 'proveedores del imss bienestar', 'contratos del imss bienestar'],
+    'salario-recaudacion': ['salario minimo y quien paga los impuestos', 'salario minimo y recaudacion', 'salario minimo y los impuestos'],
 }
 
 
