@@ -5300,6 +5300,52 @@
    "sigue": [
     "¿Qué me puedes decir del fraude en México?"
    ]
+  },
+  {
+   "q": "¿Es cierto que condenaron a un empresario por el delito de exhibir una mansión de Rocío Nahle?",
+   "modo": "periodista",
+   "ir": "noticias-auditavision.html#col-veracruz-dano-moral-juicio-civil-14-millones",
+   "dice": [
+    "juicio civil por daño moral"
+   ]
+  },
+  {
+   "q": "¿Qué pasó con el juicio por daño moral de Nahle y los 14 millones?",
+   "modo": "periodista",
+   "ir": "noticias-auditavision.html#col-veracruz-dano-moral-juicio-civil-14-millones"
+  },
+  {
+   "q": "¿Por qué congelaron cuentas de nómina de trabajadores del gobierno de Veracruz?",
+   "modo": "periodista",
+   "ir": "noticias-auditavision.html#col-veracruz-cuentas-nomina-sofomes",
+   "dice": [
+    "art. 112"
+   ]
+  },
+  {
+   "q": "¿Es cierto lo que dice Oxfam de que los milmillonarios pagan 21 centavos de cada 100 pesos de impuestos?",
+   "modo": "periodista",
+   "ir": "noticias-auditavision.html#col-oxfam-salario-minimo-recaudacion",
+   "dice": [
+    "CONASAMI"
+   ]
+  },
+  {
+   "q": "¿De dónde sale que el salario mínimo recuperó 173 por ciento de su poder adquisitivo?",
+   "ir": "noticias-auditavision.html#col-oxfam-salario-minimo-recaudacion"
+  },
+  {
+   "q": "¿Es cierto que el IMSS-Bienestar les debe más de 800 millones a sus proveedores?",
+   "modo": "periodista",
+   "ir": "noticias-auditavision.html#col-imss-bienestar-proveedores-adeudos",
+   "dice": [
+    "lo que ellos reclaman"
+   ]
+  },
+  {
+   "q": "¿Qué se sabe de la protesta de contratistas del IMSS-Bienestar por la impermeabilización de hospitales?",
+   "modo": "periodista",
+   "ir": "noticias-auditavision.html#col-imss-bienestar-proveedores-adeudos"
   }
  ]
 }

@@ -58,6 +58,7 @@ PERSONAJES = [
     ('raul-salinas', 'Raúl Salinas de Gortari', ['raul salinas'], False),
     ('lopez-beltran', 'Andrés López Beltrán', ['lopez beltran', 'andy lopez'], False),
     ('amilcar-olan', 'Amílcar Olán', ['amilcar olan', 'olan aparicio'], False),
+    ('rocio-nahle', 'Rocío Nahle García', ['rocio nahle', 'nahle'], False),
     ('garcia-salgado', 'Ana Daniela García Salgado', ['daniela garcia salgado', 'daniela salgado', 'danielasalgadoens'], False),
     ('ventura-cabada', 'Rodrigo Ventura de la Cabada', ['ventura de la cabada'], False),
     ('samuel-garcia', 'Samuel García Sepúlveda', ['samuel garcia'], False),

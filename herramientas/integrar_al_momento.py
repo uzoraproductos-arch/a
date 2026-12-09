@@ -2521,6 +2521,10 @@ def antilavado_inmobiliario():
 
 NOTAS = [modalidad_40, senado_lif_2027, jalisco_gasto_federal, asf_segunda_entrega_2025, portacelis_diesel, carnaval_ensenada, asf_nuevo_leon, lfd_dnr_defensa, pemex_3t_2026, servidores_exportacion, agua_guadalajara_federal, huawei_gobierno, pef27_comision_agua, publicidad_oficial_proceso, antilavado_inmobiliario]
 
+# Ronda 74 (09-12-2026): las cuatro notas de diciembre viven en notas_diciembre.py.
+import notas_diciembre
+NOTAS += notas_diciembre.NOTAS
+
 
 def main():
     raw = COLUMNAS_JS.read_bytes().decode('utf-8')
