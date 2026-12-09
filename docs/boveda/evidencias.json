@@ -954,9 +954,9 @@
    "usos": [
     "fuente:huawei-gobierno-codigo-magenta"
    ],
-   "consultado": "2026-12-03",
+   "consultado": "2026-12-09",
    "estado": "no abrió",
-   "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)"
+   "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1035)"
   },
   "https://iecoah.org.mx/archivos/procesos-electorales-locales/2026-2027/acuerdos-ine/1.%20INE.CG480.2026%20Acuerdo%20PyCIPEL%202026-2027.pdf": {
    "primera_vez": "2026-11-09",
@@ -1090,6 +1090,16 @@
    "http": 200,
    "copiado": "2026-10-28"
   },
+  "https://larevista.com.mx/nota/contratistas-del-imss-bienestar-protestan-por-adeudos-superiores-a-800-millones--1796745147857": {
+   "primera_vez": "2026-12-09",
+   "historial": [],
+   "usos": [
+    "fuente:imss-bienestar-proveedores-adeudos"
+   ],
+   "consultado": "2026-12-09",
+   "estado": "no abrió",
+   "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
+  },
   "https://latinus.us/mexico/2026/10/12/en-dos-horas-diputados-de-la-4t-asignan-18-mil-millones-de-pesos-mas-para-tren-maya-aifa-en-2027-186856.html": {
    "primera_vez": "2026-11-02",
    "historial": [],
@@ -1153,7 +1163,7 @@
    "usos": [
     "biblioteca:ref-conapo-proyecciones"
    ],
-   "consultado": "2026-12-03",
+   "consultado": "2026-12-09",
    "estado": "no abrió",
    "error": "Forbidden"
   },
@@ -1163,7 +1173,7 @@
    "usos": [
     "biblioteca:ref-sat-padron-rfc"
    ],
-   "consultado": "2026-12-03",
+   "consultado": "2026-12-09",
    "estado": "no abrió",
    "error": "Forbidden"
   },
@@ -1271,6 +1281,16 @@
    "tipo": "application/pdf",
    "http": 200,
    "copiado": "2026-11-17"
+  },
+  "https://www.am.com.mx/nacional/2026/12/09/exhibe-empresario-bienes-de-rocio-nahle-lo-demandan-y-ahora-le-exigen-14-mdp-1875461.html": {
+   "primera_vez": "2026-12-09",
+   "historial": [],
+   "usos": [
+    "fuente:veracruz-dano-moral-juicio-civil-14-millones"
+   ],
+   "consultado": "2026-12-09",
+   "estado": "no abrió",
+   "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
   },
   "https://www.asf.gob.mx/": {
    "primera_vez": "2026-10-27",
@@ -2311,9 +2331,9 @@
    "usos": [
     "biblioteca:ref-oaj-trimestre2026"
    ],
-   "consultado": "2026-12-03",
+   "consultado": "2026-12-09",
    "estado": "no abrió",
-   "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1011)"
+   "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1035)"
   },
   "https://www.comunicacionpef.hacienda.gob.mx/work/models/COMUNICACION_DEL_PEF/Documentos/2026/distribucion_gasto_UR/r03_apurog.pdf": {
    "primera_vez": "2026-10-27",
@@ -3880,6 +3900,50 @@
    "http": 200,
    "copiado": "2026-11-02"
   },
+  "https://www.gob.mx/cnbv": {
+   "primera_vez": "2026-12-09",
+   "historial": [],
+   "usos": [
+    "fuente:veracruz-cuentas-nomina-sofomes"
+   ],
+   "consultado": "2026-12-09",
+   "estado": "copiado",
+   "sha256": "0359f41f41cf50111fbcdba090da2e97ab162c5de4be76c3d24cd3c2ac20b97c",
+   "bytes": 62735,
+   "tipo": "text/html",
+   "http": 200,
+   "copiado": "2026-12-09"
+  },
+  "https://www.gob.mx/conasami/es/articulos/el-impacto-del-salario-minimo-en-la-pobreza-durante-el-periodo-2018-2024": {
+   "primera_vez": "2026-12-09",
+   "historial": [],
+   "usos": [
+    "cotejo:oxfam-salario-minimo-recaudacion:1",
+    "fuente:oxfam-salario-minimo-recaudacion"
+   ],
+   "consultado": "2026-12-09",
+   "estado": "copiado",
+   "sha256": "0c7011bfc4008b6dea20c5ea4188781f75648a02891bdce694c7d47512e11c7c",
+   "bytes": 54984,
+   "tipo": "text/html",
+   "http": 200,
+   "copiado": "2026-12-09"
+  },
+  "https://www.gob.mx/conasami/prensa/salario-minimo-aumenta-10-5-en-2027-y-alcanza-10-588-pesos-mensuales-avanza-la-recuperacion-del-poder-adquisitivo-442558": {
+   "primera_vez": "2026-12-09",
+   "historial": [],
+   "usos": [
+    "cotejo:oxfam-salario-minimo-recaudacion:0",
+    "fuente:oxfam-salario-minimo-recaudacion"
+   ],
+   "consultado": "2026-12-09",
+   "estado": "copiado",
+   "sha256": "77a3d8960a4b0720bfafba59d06e9c960821ff34d4b9fbfc112f2c02629af540",
+   "bytes": 58693,
+   "tipo": "text/html",
+   "http": 200,
+   "copiado": "2026-12-09"
+  },
   "https://www.gob.mx/defensa/documentos/la-intervencion-francesa": {
    "primera_vez": "2026-10-27",
    "historial": [],
@@ -3988,7 +4052,7 @@
    "usos": [
     "auditoria:inversion-megaobras"
    ],
-   "consultado": "2026-12-03",
+   "consultado": "2026-12-09",
    "estado": "no abrió",
    "error": "Not Found"
   },
@@ -4359,6 +4423,20 @@
    "tipo": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
    "http": 200,
    "copiado": "2026-10-28"
+  },
+  "https://www.imssbienestar.gob.mx/": {
+   "primera_vez": "2026-12-09",
+   "historial": [],
+   "usos": [
+    "fuente:imss-bienestar-proveedores-adeudos"
+   ],
+   "consultado": "2026-12-09",
+   "estado": "copiado",
+   "sha256": "3d7737d945d3663de91855d6d39ef803cb7842d6738e419914904a58c688571d",
+   "bytes": 331085,
+   "tipo": "text/html",
+   "http": 200,
+   "copiado": "2026-12-09"
   },
   "https://www.inegi.org.mx/app/tabulados/interactivos/?pxq=Mortalidad_Mortalidad_09_b87a4bf1-9b47-442a-a5fc-ee5c65e37648": {
    "primera_vez": "2026-10-27",
@@ -4788,9 +4866,9 @@
    "usos": [
     "fuente:imss-modalidad-40-gestores"
    ],
-   "consultado": "2026-12-03",
+   "consultado": "2026-12-09",
    "estado": "no abrió",
-   "error": "Forbidden"
+   "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
   },
   "https://www.jornada.com.mx/2026/10/31/estados/021n1est": {
    "primera_vez": "2026-11-02",
@@ -4805,6 +4883,16 @@
    "tipo": "text/html",
    "http": 200,
    "copiado": "2026-11-02"
+  },
+  "https://www.jornada.com.mx/2026/12/09/economia/019n1eco": {
+   "primera_vez": "2026-12-09",
+   "historial": [],
+   "usos": [
+    "fuente:oxfam-salario-minimo-recaudacion"
+   ],
+   "consultado": "2026-12-09",
+   "estado": "no abrió",
+   "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
   },
   "https://www.justice.gov/usao-edny/pr/ex-mexican-secretary-public-security-genaro-garcia-luna-sentenced-over-38-years": {
    "primera_vez": "2026-10-27",
@@ -4940,6 +5028,16 @@
    "http": 200,
    "copiado": "2026-11-02"
   },
+  "https://www.pjeveracruz.gob.mx/": {
+   "primera_vez": "2026-12-09",
+   "historial": [],
+   "usos": [
+    "fuente:veracruz-dano-moral-juicio-civil-14-millones"
+   ],
+   "consultado": "2026-12-09",
+   "estado": "no abrió",
+   "error": "[Errno 104] Connection reset by peer"
+  },
   "https://www.plataformadetransparencia.org.mx/": {
    "primera_vez": "2026-10-27",
    "historial": [],
@@ -4955,13 +5053,23 @@
    "http": 200,
    "copiado": "2026-11-09"
   },
+  "https://www.proceso.com.mx/nacional/estados/2026/12/7/congelan-cuentas-de-la-secretaria-de-finanzas-y-de-miles-de-trabajadores-del-gobierno-de-veracruz-385011.html": {
+   "primera_vez": "2026-12-09",
+   "historial": [],
+   "usos": [
+    "fuente:veracruz-cuentas-nomina-sofomes"
+   ],
+   "consultado": "2026-12-09",
+   "estado": "no abrió",
+   "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
+  },
   "https://www.sat.gob.mx/aplicacion/operacion/50409/denuncias-sat": {
    "primera_vez": "2026-10-27",
    "historial": [],
    "usos": [
     "biblioteca:ref-sat-denuncias"
    ],
-   "consultado": "2026-12-03",
+   "consultado": "2026-12-09",
    "estado": "no abrió",
    "error": "Forbidden"
   },
@@ -5070,7 +5178,7 @@
    "usos": [
     "biblioteca:ref-presidencia-2ig"
    ],
-   "consultado": "2026-12-03",
+   "consultado": "2026-12-09",
    "estado": "no abrió",
    "error": "Forbidden"
   },

@@ -7,7 +7,7 @@ La Enciclopedia queda fuera porque está congelada.
 
 | Concepto | Cantidad |
 |---|---|
-| Páginas revisadas | 861 |
+| Páginas revisadas | 865 |
 | Páginas que solo redirigen | 30 |
 | Enlaces internos a archivos que no existen | 0 |
 | Módulos del motor que se abren desde páginas (`?ir=`) | 1 destinos |
@@ -178,7 +178,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `expediente-ine-contratos.html` | Expediente: El INE: su presupuesto, lo auditado y los contratos en revisión · Auditavisión | apartados.py | 86 | 0 | 4 | 1 | 4 |
 | `expediente-inversion-megaobras.html` | Expediente: Inversión en megaobras y rescates: 11 obras, 2 rescates y 6 sexenios · Auditavisión | apartados.py | 76 | 0 | 1 | 5 | 16 |
 | `expediente-lego-cienega.html` | Expediente: Ciénega de Flores: el dinero público alrededor de LEGO · Auditavisión | apartados.py | 62 | 0 | 2 | 3 | 1 |
-| `expediente-medicamentos-imss.html` | Expediente: Compras de medicamentos y contratos del sector salud · Auditavisión | apartados.py | 69 | 0 | 4 | 2 | 3 |
+| `expediente-medicamentos-imss.html` | Expediente: Compras de medicamentos y contratos del sector salud · Auditavisión | apartados.py | 74 | 0 | 4 | 2 | 3 |
 | `expediente-megafarmacia.html` | Expediente: Megafarmacia del Bienestar (Huehuetoca) · Auditavisión | apartados.py | 64 | 0 | 4 | 2 | 2 |
 | `expediente-publicidad-oficial.html` | Expediente: Publicidad oficial en los contratos públicos · Auditavisión | apartados.py | 63 | 0 | 1 | 5 | 3 |
 | `expediente-ramo-33.html` | Expediente: Ramo 33: el dinero para estados y municipios · Auditavisión | apartados.py | 77 | 0 | 4 | 1 | 1 |
@@ -283,15 +283,19 @@ La Enciclopedia queda fuera porque está congelada.
 | `noticias-al-momento-asf-segunda-entrega-cp2025.html` | La ASF y los 9 mil millones «por aclarar» de 2025: lo que dice la Matriz oficial, lo que falta y lo que nadie te explica · Auditavisión | apartados.py | 69 | 0 | 1 | 1 | 2 |
 | `noticias-al-momento-carnaval-ensenada-2026-imcudhe.html` | El Carnaval de Ensenada costó más de 22 millones y recuperó 1.2: lo que se dijo ante el Cabildo y lo que falta publicar · Auditavisión | apartados.py | 64 | 0 | 1 | 1 | 3 |
 | `noticias-al-momento-huawei-gobierno-codigo-magenta.html` | ¿Huawei «digitaliza» al gobierno con acceso total al IMSS, al SAT y a Aduanas? En los contratos federales de 2025 y 2026, Huawei no aparece como proveedor · Auditavisión | apartados.py | 66 | 0 | 1 | 1 | 3 |
+| `noticias-al-momento-imss-bienestar-proveedores-adeudos.html` | IMSS-Bienestar: la protesta de contratistas es un hecho; los «más de 800 millones» son lo que ellos reclaman, y el organismo no ha publicado cuánto debe · Auditavisión | apartados.py | 65 | 0 | 1 | 1 | 2 |
 | `noticias-al-momento-imss-modalidad-40-gestores.html` | El IMSS acota la Modalidad 40: lo que dice el Diario Oficial y lo que falta probar · Auditavisión | apartados.py | 66 | 0 | 1 | 1 | 4 |
 | `noticias-al-momento-jalisco-gasto-federal-pef-2027.html` | Jalisco y el gasto federal: aporta el 7.5 % del PIB y recibe el 6.1 % de lo que la Federación reparte a los estados · Auditavisión | apartados.py | 69 | 0 | 1 | 1 | 3 |
 | `noticias-al-momento-lfd-2027-dnr-defensa-tren-maya-aifa.html` | ¿18 mil millones «en subsidios» para el Tren Maya y el AIFA? Es el cobro a los turistas extranjeros, y el 57 % es la parte de la Defensa, no un aumento · Auditavisión | apartados.py | 68 | 0 | 1 | 1 | 3 |
+| `noticias-al-momento-oxfam-salario-minimo-recaudacion.html` | Oxfam, el salario mínimo y quién paga los impuestos: el 173 % y los 6.6 millones son cifras de la CONASAMI; el «65 de cada 100 pesos» es una estimación sin documento a la vista · Auditavisión | apartados.py | 64 | 0 | 1 | 1 | 2 |
 | `noticias-al-momento-pef-2027-comision-agua-jalisco-6500.html` | Los 6,500 millones para el agua de Jalisco: es menos de la mitad de lo prometido, va en un dictamen de comisión y todavía no es el Presupuesto aprobado · Auditavisión | apartados.py | 66 | 0 | 1 | 1 | 3 |
 | `noticias-al-momento-pemex-3t-2026-perdida-neta.html` | Pemex vuelve a perder en el tercer trimestre: lo que dice su Boletín 86, el punto ciego de la pérdida neta y su deuda de 77.6 mil mdd · Auditavisión | apartados.py | 67 | 0 | 1 | 1 | 1 |
 | `noticias-al-momento-portacelis-permiso-diesel-sener.html` | Portacelis y el permiso para importar 52 millones de litros de diésel: lo que dice MCCI, lo que consta y lo que es puro adjetivo · Auditavisión | apartados.py | 65 | 0 | 1 | 1 | 3 |
 | `noticias-al-momento-publicidad-oficial-televisa-multimedios-jornada.html` | ¿5 mil 233 millones en publicidad oficial, y 1,184 para Televisa, Multimedios y La Jornada? En los contratos de 2025 y 2026 esos tres grupos suman $1,314.0 millones, todo por adjudicación directa · Auditavisión | apartados.py | 65 | 0 | 1 | 1 | 3 |
 | `noticias-al-momento-senado-ley-de-ingresos-2027.html` | El Senado aprueba la Ley de Ingresos 2027: de sus 10.6 billones, casi 1.5 son dinero prestado · Auditavisión | apartados.py | 68 | 0 | 1 | 1 | 1 |
 | `noticias-al-momento-servidores-ia-exportaciones-contenido-nacional.html` | ¿México ya exporta más servidores que autos? Lo dice una consultora privada, no el INEGI, y el «3 a 7 % mexicano» no tiene documento · Auditavisión | apartados.py | 65 | 0 | 1 | 1 | 5 |
+| `noticias-al-momento-veracruz-cuentas-nomina-sofomes.html` | Veracruz: las cuentas congeladas de trabajadores del estado vienen de un pleito con una financiera; el expediente y el número de afectados siguen sin documento · Auditavisión | apartados.py | 65 | 0 | 1 | 1 | 3 |
+| `noticias-al-momento-veracruz-dano-moral-juicio-civil-14-millones.html` | Veracruz: la condena de 14 millones no es por un «delito»; es un juicio civil por daño moral, y su sentencia no es pública · Auditavisión | apartados.py | 65 | 0 | 1 | 1 | 3 |
 | `noticias-auditavision.html` | Auditavisión Noticias · Auditavisión | apartados.py | 65 | 0 | 1 | 1 | 1 |
 | `noticias-relevantes.html` | Noticiero · Auditavisión | apartados.py | 123 | 0 | 1 | 1 | 1 |
 | `noticias-seguimiento.html` | Seguimiento: el caso no se olvida · Auditavisión | apartados.py | 68 | 0 | 9 | 5 | 7 |
@@ -364,7 +368,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `numeros-trivia-presidentes.html` | El examen de los presidentes · Auditavisión | apartados.py | 46 | 0 | 1 | 1 | 1 |
 | `participa.html` | Comunidad · Auditavisión | apartados.py | 58 | 0 | 1 | 1 | 1 |
 | `pase-del-auditor.html` | Pase del Auditor Cívico · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
-| `pendientes.html` | Registro de pendientes · Auditavisión | apartados.py | 297 | 0 | 1 | 1 | 149 |
+| `pendientes.html` | Registro de pendientes · Auditavisión | apartados.py | 303 | 0 | 1 | 1 | 155 |
 | `periodismo-en-riesgo.html` | Periodismo en riesgo · Auditavisión | apartados.py | 46 | 0 | 12 | 6 | 1 |
 | `pilares.html` | Nuestros pilares · Auditavisión | apartados.py | 59 | 0 | 2 | 1 | 1 |
 | `planisferio-ags-administracion.html` | Su administración pública · Auditavisión | apartados.py | 67 | 0 | 15 | 6 | 1 |
@@ -929,10 +933,10 @@ Se abren con `index.html?ir=…`. Cada uno es candidato a mudarse a su propia p�
 
 ## Registro de pendientes
 
-147 fichas, cada una con su porqué, su responsable y su enlace oficial.
+153 fichas, cada una con su porqué, su responsable y su enlace oficial.
 
 ## Bóveda de evidencias
 
-Documentos en `docs/boveda/evidencias.json`: 342 copiado, 9 no abrió, 8 sin copia, 1 sustituida.
+Documentos en `docs/boveda/evidencias.json`: 346 copiado, 14 no abrió, 8 sin copia, 1 sustituida.
 
 Todos los cotejos «consta» y «matiz» tienen su evidencia.
