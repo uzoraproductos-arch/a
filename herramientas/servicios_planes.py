@@ -262,7 +262,7 @@ def rapidos(servicios, perfiles):
 PESTANAS = [('precio-fundador', 'Planes', 'boleto'), ('necesitas', 'Servicios', 'maletin'),
             ('arriesgas', 'Lo que arriesgas', 'escudo'), ('preguntas-f', 'Preguntas', 'ayuda')]
 # Las anclas que viven dentro de una pestaña (o que vivieron en un bloque que ya no está): a cuál llevan.
-ANCLAS = {'codigo-promocional': 'precio-fundador', 'comparativa': 'precio-fundador', 'nuevo': 'necesitas',
+ANCLAS = {'codigo-promocional': 'precio-fundador', 'comparativa': 'precio-fundador', 'nuevo': 'necesitas', 'abierto': 'necesitas', 'pilares': 'necesitas',
           'para-quien': 'necesitas', 'que-haces': 'necesitas', 'propuesta': 'precio-fundador'}
 ICO_LINEA = {'prevencion': 'escudo', 'electoral': 'edificio', 'formacion': 'pluma', 'investigacion': 'lupa', 'simuladores': 'casa'}
 
@@ -361,13 +361,23 @@ def comparativa():
     if masivo is None or vigia(pro) == no or vigia(pyme) == no or not any('Soporte dedicado' in x for x in med['incluye']):
         raise SystemExit('servicios_planes.py: la tabla comparativa ya no coincide con lo que incluye cada plan en PRECIO_FUNDADOR')
     con = 'Con tus tokens'
+    # Ronda 73 (encargo del autor): la tabla dice también lo que la plataforma ya ofrece y es de lectura abierta (el Centro
+    # de Investigaciones, el Ágora y las alertas por correo, que no son los avisos del Vigía) y nombra los dos pilares y el
+    # catálogo de contratistas, que se revisan en el Modo Inspector con tokens. Los nombres de los pilares salen de PILARES.
+    import alertas
+    al = 'Gratis' if alertas.ENVIOS else 'Gratis (envíos próximamente)'
     filas = [
         ('El Auditor, en sus cuatro modos', si, si, si, si),
         ('Planisferio, Noticiero y Biblioteca', si, si, si, si),
+        ('Centro de Investigaciones: Auditorías en imágenes, expedientes y tu portafolio', si, si, si, si),
+        ('El Ágora: el muro cívico, con moderación previa', si, si, si, si),
+        ('Alertas por correo, por tema', al, al, al, al),
         ('Servicios y herramientas en el Modo Inspector', con, con, con, am),
+    ] + [('Pilar · %s' % x[1], con, con, con, am) for x in PILARES] + [
+        ('Catálogo de contratistas del gobierno, en el Modo Inspector', con, con, con, am),
         ('Tokens al mes', n(L['bienvenida']), n(pro['tokens_mes']), n(pyme['tokens_mes']), am),
         ('Lotes XML / CSV · Cero CIEC', con, con, 'Masivo', am),
-        ('Avisos del Vigía por correo', no, vigia(pro), vigia(pyme), am),
+        ('Avisos del Vigía por correo, por RFC', no, vigia(pro), vigia(pyme), am),
         ('Dictámenes con huella SHA-256', 'Hasta %s al mes' % n(L['bienvenida'] // dic), 'Hasta %s al mes' % n(pro['tokens_mes'] // dic),
          'Hasta %s al mes' % n(pyme['tokens_mes'] // dic), am),
         ('Soporte dedicado', no, no, no, si),
@@ -462,6 +472,32 @@ CORTA = {
     'simulacion': 'Tu caso pasado por los simuladores de la plataforma, con tus números.',
     'escenarios': 'Qué pasa si…: el presupuesto repartido de otra forma y las megaobras en el tiempo.',
 }
+
+
+# Ronda 73 (encargo del autor): lo que la plataforma ya ofrece y no gasta tokens, a la vista en la pestaña Servicios:
+# (ícono, nombre, una línea, página). Sin cifras. Las ligas a otra pestaña pasan solas por el Auditor (apartados.pagina()).
+ABIERTO = [
+    ('carpeta', 'Centro de Investigaciones', 'Las Auditorías en imágenes, sus expedientes y tu portafolio, en un solo lugar.', 'expedientes-investigacion.html'),
+    ('personas', 'El Ágora, en vivo', 'El muro cívico de Comunidad: cada publicación pasa por revisión antes de verse.', 'participa.html'),
+    ('campana', 'Alertas por correo, por tema', 'Suscripción gratuita, con confirmación y baja en un clic. No son los avisos del Vigía por RFC.', 'noticias-relevantes.html#alertas'),
+    ('edificio', 'Catálogo de contratistas', 'Leer su página es gratis; revisarlo en el Modo Inspector gasta lo de su servicio.', 'contratos-publicos.html'),
+]
+
+
+def abierto(raiz):
+    """La franja «También en la plataforma, de lectura abierta» de la pestaña Servicios. Una página o un ancla que ya no
+    exista detiene la generación."""
+    import alertas
+    for _i, n, _t, u in ABIERTO:
+        arch, _s, ancla = u.partition('#')
+        ruta = os.path.join(raiz, arch)
+        if not os.path.exists(ruta) or (ancla and 'id="%s"' % ancla not in open(ruta, encoding='utf-8').read()):
+            raise SystemExit('servicios_planes.py: «%s» de ABIERTO apunta a una página o a un ancla que no existe (%s)' % (n, u))
+    cards = ''.join('<li><a href="%s"><span class="svp-ico">%s</span><span><b>%s</b><small>%s%s</small></span></a></li>' % (
+        _e(u), ico(i, 20), html.escape(n), html.escape(t),
+        ' Los envíos todavía no empiezan.' if u.startswith('noticias-relevantes') and not alertas.ENVIOS else '') for i, n, t, u in ABIERTO)
+    return ('<div class="svp-abierto" id="abierto"><p class="svp-pilares-t">También en la plataforma, de lectura abierta</p>'
+            '<ul class="svp-abierto-l">%s</ul></div>' % cards)
 
 
 def pilares(titulos):

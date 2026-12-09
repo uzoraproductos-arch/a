@@ -818,3 +818,22 @@ html[data-theme="dark"] .fis-uni { color: #a9b8d0; }
 .pa-portal-tk { padding: 3px 10px; border-radius: 999px; background: #fdf6e3; border: 1px solid #ecd9a0; color: #5c4605; font-size: 16px; font-weight: 700; white-space: nowrap; }
 /* Ronda 59: el encargo del servicio de la tarjeta, en un renglón discreto (antes vivía en «Ya revisamos esto por ti», que repetía el servicio). */
 .pa-portal-enc { margin: 10px 0 0; padding-top: 10px; border-top: 1px dashed #ecd9a0; font-size: 16px; color: #4a5568; }
+
+/* Ronda 73 (encargo del autor): la respuesta del chat, más fácil de recorrer. Solo dentro del hilo (#paHilo): el
+   dictamen no cambia. No toca datos ni la huella: es espaciado y ancho de lectura. */
+#paHilo .pa-clave { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 6px 0 18px; }
+#paHilo .pa-clave-i { justify-content: space-between; gap: 6px; padding: 14px 16px; }
+#paHilo .pa-clave-v { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; }
+#paHilo .pa-clave-i .est-chip { align-self: flex-start; margin-top: 2px; }
+/* El ancho cómodo de lectura es solo para los párrafos y las viñetas: las tablas y los mosaicos usan todo el ancho. */
+#paHilo .pa-resp p, #paHilo .pa-resp ul.pa-lista > li, #paHilo .pa-resp ol.pa-lista > li, #paHilo .pa-ia-li > li { max-width: 72ch; }
+#paHilo .pa-resp ul.pa-lista, #paHilo .pa-resp ol.pa-lista { gap: 10px; margin: 6px 0 16px; }
+#paHilo .pa-resp ul.pa-lista > li::marker { color: #1d5fd6; }
+#paHilo .pa-ojo { max-width: 72ch; margin: 12px 0; padding: 10px 14px; border-left: 4px solid #d99a2b; border-radius: 4px 10px 10px 4px; line-height: 1.55; }
+#paHilo .pa-ia-rot { margin: 1rem 0 .3rem; padding-top: .7rem; border-top: 1px solid #e3e8f1; }
+#paHilo .pa-ia-rot:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+#paHilo ul.pa-ia-li { gap: .45rem; margin-bottom: .8rem; }
+@media (max-width: 600px) {
+  #paHilo .pa-clave { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #paHilo .pa-clave-i { padding: 10px 12px; }
+}

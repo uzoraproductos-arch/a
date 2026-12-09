@@ -160,6 +160,26 @@
       });
       window.addEventListener('pageshow', function (ev) { if (ev.persisted && lado.classList.contains('avb-lado-abierto')) menu(false); });
     }
+    /* Ronda 73: la barra compacta (72 px, solo logo e íconos) y la abierta (268 px), desde 981 px. acceso.js ya dejó
+       puesta la clase antes de pintar; aquí vive el botón que la cambia y recuerda la elección (av-lado-abierto). */
+    var plega = document.getElementById('avbLadoPlega');
+    function ladoPinta() {
+      var min = raiz.classList.contains('avb-lado-min'), tx = min ? 'Expandir la barra lateral' : 'Contraer la barra lateral';
+      if (plega) { plega.setAttribute('aria-expanded', min ? 'false' : 'true'); plega.title = tx; plega.setAttribute('aria-label', tx); }
+    }
+    function ladoPon(min) {
+      raiz.classList.toggle('avb-lado-min', min);
+      try { localStorage.setItem('av-lado-abierto', min ? '0' : '1'); } catch (e) { /* sin almacenamiento */ }
+      ladoPinta();
+    }
+    ladoPinta();
+    if (plega) plega.addEventListener('click', function () { ladoPon(!raiz.classList.contains('avb-lado-min')); });
+    var miniPort = document.getElementById('avbMiniPort');
+    if (miniPort) miniPort.addEventListener('click', function () {
+      ladoPon(false);
+      var d = document.getElementById('avbPort');
+      if (d) { d.open = true; var su = d.querySelector('summary'); if (su) try { su.focus(); } catch (e) { /* nada */ } }
+    });
     var angosta = window.matchMedia && window.matchMedia('(max-width: 980px)').matches;
     var pd = document.getElementById('avbPort');
     if (pd && angosta) pd.open = false;

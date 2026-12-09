@@ -12,7 +12,7 @@ Ronda 24 (25-11-2026, decisión del autor): **la Estación de Auditoría en tres
   «¿Quiénes somos?» de acceso.QUIENES_ENTRADA y las preguntas de acceso.PREGUNTAS_ENTRADA, una cada 4 s: **se cambian
   allá, nunca aquí**), la única caja (con «Probar XML de muestra», que arma en el navegador un CFDI ficticio con RFC
   genéricos del SAT), los ejemplos, la plática y el lector local.
-- **Derecha, la Mesa de Trabajo**: «Herramientas» (los accesos a Servicios, con los dos pilares al frente y su etiqueta, leída de
+- **Derecha, la Mesa de Trabajo**: «Herramientas» (los accesos destacados y, desde la Ronda 73, todos los servicios por familia, _todos(); los accesos van con los dos pilares al frente y su etiqueta, leída de
   monetizacion.PRECIO_FUNDADOR, y el resumen de planes) y «Expediente vivo» (auditor-bento.js lee las fuentes de la
   última respuesta del chat: no escribe ninguna).
 - **El pie** trae los cinco conteos de monetizacion.contadores() (**ninguna cifra escrita a mano**).
@@ -60,6 +60,8 @@ TRAZOS = {
     'refresca': '<path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.3L20 15.5"/><path d="M20 20v-4.5h-4.5"/>',
     'carpeta': '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
     'marcador': '<path d="M6 3h12v18l-6-4-6 4z"/>',
+    'barra': '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
+    'moneda': '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.2c0-1 1.1-1.7 2.5-1.7s2.5.7 2.5 1.7-1.1 1.5-2.5 1.8-2.5.8-2.5 1.8 1.1 1.7 2.5 1.7 2.5-.7 2.5-1.7"/>',
     'liga': '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
     'herramientas': '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
     'pausa': '<path d="M9 5v14M15 5v14"/>',
@@ -248,7 +250,9 @@ def lado(actual, n_serv, en_auditor=False, pestana=''):
     for u, i_, t in NAV:
         # Ronda 56: la pastilla sigue contando los servicios (las herramientas se reúnen dentro de ellos: servicios_planes.PORTAL).
         pastilla = ' <span class="avb-pastilla" title="%d servicios">%d</span>' % (n_serv, n_serv) if u == 'servicios.html' else ''
-        nav.append('        <a href="%s"%s>%s<span>%s</span>%s</a>' % (u, ' aria-current="page"' if u == actual else '', ico(i_), t, pastilla))
+        # Ronda 73: con la barra compacta solo se ve el ícono; el nombre queda en title y aria-label.
+        nav.append('        <a href="%s" title="%s" aria-label="%s"%s>%s<span>%s</span>%s</a>' % (
+            u, _e(t), _e(t), ' aria-current="page"' if u == actual else '', ico(i_), t, pastilla))
     ley = '\n'.join('          <li><span class="est-chip est-%s">%s</span> %s</li>' % (c, n, html.escape(x)) for c, n, x in LEYENDA)
     if en_auditor:
         nueva = '<button type="button" class="avb-nueva" id="avbNueva">%s Nueva investigación</button>' % ico('mas', 16)
@@ -261,7 +265,8 @@ def lado(actual, n_serv, en_auditor=False, pestana=''):
         nueva = '<a class="avb-nueva" href="%s">%s Nueva investigación</a>' % (AUDITOR, ico('mas', 16))
         tour = '<a class="avb-tour-btn" href="%s?tour=1">%s Cómo funciona (3 pasos)</a>' % (AUDITOR, ico('ayuda'))
         movil = ''
-    return LADO % (_e(pestana or ('Auditor' if en_auditor else '')), AUDITOR, ico('panel'), '\n'.join(nav), ley, ico('flecha', 14), nueva, tour, CANJE, ico('llave'), movil)
+    return LADO % (_e(pestana or ('Auditor' if en_auditor else '')), AUDITOR, ico('barra', 20), ico('panel'), '\n'.join(nav), ley, ico('flecha', 14),
+                   nueva, tour, ico('marcador', 20), CANJE, ico('moneda', 20), CANJE, ico('llave'), movil)
 
 
 LADO = '''<aside class="avb-lado" id="avbLado" data-pestana="%s" aria-label="Navegación de Auditavisión">
@@ -270,6 +275,7 @@ LADO = '''<aside class="avb-lado" id="avbLado" data-pestana="%s" aria-label="Nav
           <button type="button" class="avb-logo-btn" id="apartadoPresentacion" title="Quiénes somos: abrir la presentación de Auditavisión" aria-label="Quiénes somos: abrir la presentación de Auditavisión"><img src="assets/auditor/img/logo-auditavision.svg" alt="" width="64" height="50"></button>
           <a class="avb-marca-tx" href="%s"><b>Auditavisión</b></a>
         </div>
+        <button type="button" class="avb-lado-plega" id="avbLadoPlega" aria-controls="avbLadoCuerpo" aria-expanded="true" title="Contraer la barra lateral" aria-label="Contraer la barra lateral">%s</button>
         <button type="button" class="avb-lado-menu" id="avbLadoMenu" aria-controls="avbLadoCuerpo" aria-expanded="false">%s<span>Menú</span></button>
       </div>
       <div class="avb-lado-cuerpo" id="avbLadoCuerpo">
@@ -290,6 +296,10 @@ LADO = '''<aside class="avb-lado" id="avbLado" data-pestana="%s" aria-label="Nav
         <p class="avb-port-vacio" id="avbPortVacio">Aún no guardas investigaciones. «Guardar en mi portafolio», bajo cada respuesta del Auditor, en una Auditoría en imágenes o en el Inspector de Servicios, las deja aquí, solo en tu navegador.</p>
       </details>
       %s
+      <div class="avb-mini" id="avbMini">
+        <button type="button" class="avb-mini-b" id="avbMiniPort" title="Tu portafolio" aria-label="Abrir tu portafolio">%s</button>
+        <a class="avb-mini-b avb-mini-tk" id="avbMiniTk" href="%s" title="Tu cuenta y tus tokens" aria-label="Tu cuenta y tus tokens">%s<b data-av-saldo></b></a>
+      </div>
       <div class="avb-acceso" id="avbAcceso">
         <a class="avb-ingresa" href="%s">%s Ingresar / Canjear código</a>
       </div>
@@ -453,7 +463,38 @@ def tipo(destino):
     return k, TIPOS[k]
 
 
-def _mesa():
+def _todos(servicios, lineas):
+    """Ronda 73 (encargo del autor): **todos los servicios, dentro de la Mesa**, por familia y con los pilares al frente
+    (servicios_planes.familias(), el mismo orden del selector del Inspector). Cada uno abre su revisión en el Inspector
+    (servicios-revisa.html?s=<id>) y dice lo que gasta, leído de la tabla del Precio Fundador: ningún número se escribe
+    aquí, ni el de la cuenta. El buscador filtra en el navegador (auditor-bento.js); sin JavaScript se ven todos."""
+    import servicios_planes as sp
+    import servicios_fichas as sf
+    nom = {s[0]: s[2] for s in servicios}
+    fams = sp.familias(servicios, lineas)
+    if sorted(i for _t, ids in fams for i in ids) != sorted(nom):
+        raise SystemExit('auditor_bento.py: la Mesa de Trabajo no trae todos los servicios de SERVICIOS')
+    pil = {x[3] for x in sp.PILARES}
+    grupos = '\n'.join(
+        '          <section class="avb-srvs-g" data-avb-g><h4>%s</h4><ul>%s</ul></section>' % (
+            html.escape(t), ''.join(
+                '<li data-avb-s="%s"><a href="%s"><span><b>%s</b>%s<small>%s</small></span><em class="avb-et">%s</em></a></li>' % (
+                    _e((nom[i] + ' ' + sp.CORTA[i]).lower()), _e(sf.revisa_liga(i)), html.escape(nom[i]),
+                    ' <i class="avb-srv-pilar">Pilar</i>' if i in pil else '', html.escape(sp.CORTA[i]), html.escape(sp.etiqueta_de(i)))
+                for i in ids))
+        for t, ids in fams)
+    return '''<div class="avb-srvs" id="avbSrvs">
+          <h3 id="avbSrvsT">Todos los servicios <span class="avb-srvs-n">%d</span></h3>
+          <label class="avb-srvs-b">%s<input type="search" id="avbSrvsQ" aria-label="Buscar un servicio" placeholder="Buscar un servicio" autocomplete="off" aria-controls="avbSrvsL"></label>
+          <div id="avbSrvsL" aria-labelledby="avbSrvsT">
+%s
+          </div>
+          <p class="avb-srvs-vacio" id="avbSrvsVacio" hidden>Ningún servicio con esas palabras.</p>
+          <p class="avb-srvs-nota">Cada uno abre su revisión en el Inspector, que dice lo que gasta antes de empezar.</p>
+        </div>''' % (len(nom), ico('lupa', 16), grupos)
+
+
+def _mesa(servicios, lineas):
     tarjetas = '\n'.join('''          <a class="avb-acc" href="%s">
             <span class="avb-acc-ico">%s</span>
             <span class="avb-acc-tx"><small>%s</small><b>%s</b><span>%s</span><i class="avb-acc-tipo avb-acc-tipo-%s">%s</i></span>
@@ -474,7 +515,7 @@ def _mesa():
 %s
         </div>
         %s
-        <a class="avb-catal" href="servicios.html#necesitas">Ver los servicios %s</a>
+        %s
       </div>
       <div class="avb-tabpanel" role="tabpanel" id="avbPanE" aria-labelledby="avbTabE" hidden>
         <div class="avb-exp-vacio" id="avbExpVacio">%s<p>Haz una pregunta al centro para ver aquí sus fuentes oficiales y generar tu dictamen.</p></div>
@@ -496,8 +537,8 @@ def _mesa():
         </div>
       </div>
     </aside>
-    <div class="avb-velo" id="avbVelo" hidden></div>''' % (ico('cerrar'), ico('herramientas', 16), ico('carpeta', 16), tarjetas, _planes(),
-                                                       ico('flecha', 14), ico('documento', 28), ico('documento', 16), ico('liga', 16), ico('marcador', 16))
+    <div class="avb-velo" id="avbVelo" hidden></div>''' % (ico('cerrar'), ico('herramientas', 16), ico('carpeta', 16), tarjetas, _todos(servicios, lineas),
+                                                       _planes(), ico('documento', 28), ico('documento', 16), ico('liga', 16), ico('marcador', 16))
 
 
 def _tour():
@@ -546,8 +587,9 @@ def pie(sello):
   </footer>''' % (ico('info', 18), li, ico('flecha', 14), sello)
 
 
-def bloque(chat, servicios):
-    """La Estación completa alrededor del chat del Auditor. `servicios`: los id de SERVICIOS de apartados.py."""
+def bloque(chat, servicios, todos, lineas):
+    """La Estación completa alrededor del chat del Auditor. `servicios`: los id de SERVICIOS de apartados.py; `todos` y
+    `lineas`: SERVICIOS y LINEAS enteros, para la lista de la Mesa de Trabajo (Ronda 73)."""
     revisa(servicios)
     return '''<div class="avb avb-sin-mesa" id="avb">
     %s
@@ -565,4 +607,4 @@ def bloque(chat, servicios):
     </div>
     %s
     %s
-  </div>''' % (_lado(len(servicios)), _barra(), _cab(), _caja(), _chat(chat), _mesa(), _tour())
+  </div>''' % (_lado(len(servicios)), _barra(), _cab(), _caja(), _chat(chat), _mesa(todos, lineas), _tour())
