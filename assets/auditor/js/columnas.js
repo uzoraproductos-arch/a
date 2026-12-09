@@ -188,6 +188,7 @@
    "cuentas de nomina",
    "sofom",
    "sofomes",
+   "cuentas de trabajadores",
    "descuento via nomina",
    "descuentos via nomina"
   ],
@@ -516,6 +517,8 @@
    "adeudos del imss bienestar",
    "deuda del imss bienestar",
    "imss bienestar debe",
+   "imss bienestar les debe",
+   "debe mas de 800 millones",
    "impermeabilizacion",
    "le debe a proveedores",
    "les debe a sus proveedores"

@@ -207,7 +207,7 @@ def veracruz_cuentas_nomina():
         'seccion': 'Al momento',
         'icono': '🏦',
         'temas': ['cuentas congeladas', 'congelaron cuentas', 'congelan cuentas', 'congelamiento de cuentas', 'bloqueo de cuentas', 'cuentas de nomina',
-                  'sofom', 'sofomes', 'descuento via nomina', 'descuentos via nomina'],
+                  'sofom', 'sofomes', 'cuentas de trabajadores', 'descuento via nomina', 'descuentos via nomina'],
         'fecha': '09-12-2026',
         'titulo': ('Veracruz: las cuentas congeladas de trabajadores del estado vienen de un pleito con una financiera; el expediente y el '
                    'número de afectados siguen sin documento'),
@@ -409,7 +409,7 @@ def imss_bienestar_proveedores():
         'seccion': 'Al momento',
         'icono': '🏥',
         'temas': ['proveedores del imss bienestar', 'contratistas del imss bienestar', 'adeudo del imss bienestar', 'adeudos del imss bienestar',
-                  'deuda del imss bienestar', 'imss bienestar debe', 'impermeabilizacion', 'le debe a proveedores', 'les debe a sus proveedores'],
+                  'deuda del imss bienestar', 'imss bienestar debe', 'imss bienestar les debe', 'debe mas de 800 millones', 'impermeabilizacion', 'le debe a proveedores', 'les debe a sus proveedores'],
         'fecha': '09-12-2026',
         'titulo': ('IMSS-Bienestar: la protesta de contratistas es un hecho; los «más de 800 millones» son lo que ellos reclaman, y el '
                    'organismo no ha publicado cuánto debe'),
