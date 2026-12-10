@@ -5370,6 +5370,22 @@
    "q": "¿Qué se sabe de la protesta de contratistas del IMSS-Bienestar por la impermeabilización de hospitales?",
    "modo": "periodista",
    "ir": "noticias-auditavision.html#col-imss-bienestar-proveedores-adeudos"
+  },
+  {
+   "q": "¿Es cierto que la nueva ley catastral no modifica la tasa del predial ni el valor catastral?",
+   "modo": "periodista",
+   "ir": "noticias-auditavision.html#col-ley-catastral-predial-valor-catastral",
+   "dice": [
+    "cartografía"
+   ]
+  },
+  {
+   "q": "¿Va a subir mi predial con la nueva ley de catastro?",
+   "ir": "noticias-auditavision.html#col-ley-catastral-predial-valor-catastral"
+  },
+  {
+   "q": "¿Qué es la Clave Única Catastral?",
+   "ir": "noticias-auditavision.html#col-ley-catastral-predial-valor-catastral"
   }
  ]
 }

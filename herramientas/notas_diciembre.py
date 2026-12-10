@@ -68,6 +68,8 @@ FALTA_IMSSB = ('El IMSS-Bienestar no ha publicado un corte de lo que debe a sus 
 _DOC = {
     'bol': ('conasami-boletin-09-2026.txt', '794c6f569e7cb2acf07aa033a59f8e7ae1203b595984689ad9c3d68f04561404'),
     'pob': ('conasami-salario-minimo-pobreza-2018-2024.txt', 'b9d97f297ca819bdb941dbb7b1a6201bba7b9d651b512ddc9926971d9f872e15'),
+    # Ronda 76: el texto de la ley catastral (pdftotext de investigaciones/leyes/LGFACR.pdf, con los espacios en uno).
+    'cat': ('lgfacr-dof-23-10-2026.txt', '32ffd63a41758814151ebcb3ad2826194b5e5f183ee7fed8981a867589f8858f'),
 }
 CITA_173 = 'Con este incremento se acumulará una recuperación del poder adquisitivo de 173% de 2018 a la fecha'
 CITA_2027 = 'el salario mínimo general pasa de 315.04 a 348.12 pesos diarios'
@@ -494,7 +496,143 @@ def imss_bienestar_proveedores():
     }
 
 
-NOTAS = [veracruz_dano_moral, veracruz_cuentas_nomina, oxfam_salario_impuestos, imss_bienestar_proveedores]
+# ---- Ronda 76 (10-12-2026): la ley catastral y el predial ----
+LGFACR = 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LGFACR.pdf'
+DOF = 'https://dof.gob.mx/'
+CAT_OBJ = 'fortalecer, modernizar, homologar, actualizar e interoperar los catastros y los registros públicos de la propiedad'
+CAT_115 = 'con pleno respeto al ámbito competencial de los municipios en términos del artículo 115 de la Constitución'
+CAT_MOD = 'Módulo de gestión del impuesto predial'
+CAT_ACT = 'Impulsar la actualización permanente de la información catastral'
+CAT_CART = 'Mantener actualizada su cartografía catastral'
+CAT_SUP = 'Supervisar que las Autoridades Catastrales mantengan actualizada su cartografía catastral'
+CAT_REC = 'medidas recaudatorias'
+CAT_28 = 'no constituirá, por sí misma, prueba plena de propiedad, posesión, superficie o colindancias'
+CAT_2027 = 'a más tardar el 31 de diciembre de 2026, a fin de que entren en operación el 1 de enero de 2027'
+CAT_CAL = 'conforme al calendario que dé a conocer la Agencia'
+CAT_180 = 'a más tardar dentro de los ciento ochenta días posteriores a la entrada en vigor'
+CAT_30 = 'En un plazo no mayor a treinta días hábiles'
+CAT_OCT = 'no se autorizarán recursos adicionales'
+CAT_LLAVE = 'será con Llave MX'
+# Palabras que la ley NO trae: si una reforma las mete, la nota se vuelve a cotejar.
+CAT_AUSENTES = [r'\bvalor(es)?\b', r'\btasas?\b', r'\btarifas?\b', r'\bcuotas?\b', r'aval[uú]o']
+FALTA_CAT = ('Falta de la plataforma: todavía no cotejamos en el Diario Oficial si ya salieron los lineamientos y el calendario. A quien le '
+             'toca publicarlos es a la Agencia de Transformación Digital y Telecomunicaciones, y los de la clave única, junto con la SEDATU.')
+
+
+def _cat():
+    import re
+    t = _doc('cat', CAT_OBJ, CAT_115, CAT_MOD, CAT_ACT, CAT_CART, CAT_SUP, CAT_REC, CAT_28, CAT_2027, CAT_CAL, CAT_180, CAT_30, CAT_OCT, CAT_LLAVE)
+    for rx in CAT_AUSENTES:
+        if re.search(rx, t.lower()):
+            raise SystemExit('notas_diciembre: la ley catastral ya trae «%s»: vuelve a cotejar la nota' % rx)
+    return t
+
+
+def ley_catastral_predial():
+    _cat()
+    return {
+        'id': 'ley-catastral-predial-valor-catastral',
+        'seccion': 'Al momento',
+        'icono': '🏠',
+        'temas': ['ley catastral', 'ley de catastro', 'ley general de catastro', 'armonizacion catastral', 'clave unica catastral',
+                  'cedula unica catastral', 'plataforma catastral'],
+        'fecha': '10-12-2026',
+        'titulo': 'Ley catastral: no toca la tasa del predial ni la fórmula del valor catastral, pero sí manda poner al día el catastro',
+        'balazo': ('Circula que la nueva ley catastral «no modifica la forma del cálculo del valor catastral» ni «la tasa o tarifas del '
+                   'impuesto predial». Es cierto: la ley ni siquiera trae esas palabras. El punto ciego es otro: ordena mantener al día la '
+                   'cartografía y la información de cada predio, y de esos datos sale la base sobre la que tu municipio cobra.'),
+        'nota': {'medio': 'Telediario', 'titulo': '¿Subirá el predial? Esto dice la nueva Ley Catastral; aquí TODOS los cambios que implica',
+                 'fecha': '', 'url': 'https://www.telediario.mx/comunidad/subira-el-predial-por-la-ley-catastral-2026'},
+        'circula': {'red': 'Video en redes sociales', 'cuenta': 'Video en redes sociales (nos llegó su texto, sin la liga)', 'fecha': 'diciembre de 2026',
+                    'texto': ('«El valor catastral se determina partiendo de lo que es la superficie del suelo y las construcciones adheridas a '
+                              'él. Es importante señalar que esta nueva ley no propone modificar la forma del cálculo del valor catastral, ni '
+                              'siquiera modifica la tasa o tarifas del impuesto predial. […] su objetivo es modernizar las plataformas '
+                              'digitales para que se permitan homologar todos los registros y tener bases consistentes de los valores de los '
+                              'inmuebles.»')},
+        'cuerpo': [
+            ('De qué ley se habla. La Ley General para el Fortalecimiento y Armonización Catastral y Registral se publicó en el Diario '
+             'Oficial el 23 de octubre de 2026 y entró en vigor al día siguiente. Su objeto, en sus palabras, es «%s» (art. 1). Crea dos '
+             'plataformas digitales, una Clave Única Catastral para cada predio y una cédula que la une con su folio del Registro Público.' % CAT_OBJ),
+            ('Lo que el video dice bien. La ley no fija tasas, tarifas ni cuotas, y no dice cómo se calcula el valor de un inmueble: esas '
+             'palabras no aparecen en su texto. Además manda aplicar su plan «%s» (art. 12). Ese artículo de la Constitución deja a cada '
+             'ayuntamiento proponer a su congreso local las cuotas, las tarifas y las tablas de valores de suelo y construcción con las que '
+             'se cobra el predial. Por eso cada municipio tiene su propia cuenta, y esta ley no la cambia.' % CAT_115),
+            ('El punto ciego: la tasa no es todo el recibo. El predial sale de aplicar la tarifa de tu municipio al valor que el catastro '
+             'tiene anotado de tu predio. La ley no mueve la tarifa, pero sí obliga a las autoridades catastrales a «%s» (art. 8), encarga '
+             'a una agencia federal «%s» (art. 7) y pone entre sus metas «%s» (art. 11). Si el catastro tenía tu terreno con menos metros '
+             'o sin una construcción que sí existe, al ponerse al día cambia la base, y con la misma tarifa el recibo puede subir. La ley '
+             'no lo ordena ni dice cuánto: lo abre.' % (CAT_CART, CAT_SUP, CAT_ACT)),
+            ('El predial sí está en la ley. Decir que solo «moderniza plataformas» se queda corto: la plataforma de los municipios trae un '
+             '«%s» (art. 17) y otro de pagos digitales, y el primer principio de la ley habla de «%s» (art. 3). Los trámites se harán con '
+             'Llave MX, la identificación digital ligada a la CURP (art. 18).' % (CAT_MOD, CAT_REC)),
+            ('Lo que tampoco consta: que vaya a subir al doble. Algunos medios lo publicaron así. En el texto de la ley no hay un aumento, '
+             'un porcentaje ni una orden de igualar el valor catastral al comercial. Cuánto cambie un recibo, si cambia, lo decidirán el '
+             'catastro de cada municipio y las tablas de valores que apruebe su congreso.'),
+            ('Lo que falta por verse. Las plataformas deben adoptarse «%s», pero «%s» (transitorio Quinto); los lineamientos de la clave '
+             'única tenían treinta días hábiles para salir (transitorio Tercero) y los congresos locales, ciento ochenta días para adecuar '
+             'sus leyes (transitorio Sexto). Todo, sin dinero federal nuevo: «%s» (transitorio Octavo). Y una advertencia de la propia ley: '
+             'la clave única «%s» (art. 28).' % (CAT_2027, CAT_CAL, CAT_OCT, CAT_28)),
+            ('Qué puedes hacer tú. Revisa en tu recibo o en tu catastro qué superficie de terreno y de construcción tienen anotada: si '
+             'coincide con la realidad, la puesta al día no debería moverte la base. La cuenta de tu municipio, con su ley de este año, '
+             'está en el simulador del predial de la plataforma. Esto no es una asesoría.'),
+        ],
+        'cotejo': [
+            {'dice': 'La nueva ley no modifica la forma del cálculo del valor catastral', 'res': 'consta',
+             'explica': ('La ley no define el valor catastral ni cómo se calcula: la palabra «valor» no aparece en su texto. Eso sigue en las '
+                         'leyes locales y en las tablas de valores de cada municipio (Constitución, art. 115, fracción IV).'),
+             'fuente': 'Ley General para el Fortalecimiento y Armonización Catastral y Registral (DOF 23-10-2026)', 'url': LGFACR},
+            {'dice': 'Ni siquiera modifica la tasa o tarifas del impuesto predial', 'res': 'consta',
+             'explica': ('No trae tasas, tarifas ni cuotas, y su art. 12 manda respetar la competencia de los municipios conforme al art. 115 '
+                         'de la Constitución. Pero la tasa no es todo el recibo: también cuenta la base, que sale de los datos del catastro.'),
+             'fuente': 'Ley General para el Fortalecimiento y Armonización Catastral y Registral, art. 12', 'url': LGFACR},
+            {'dice': 'Su objetivo es modernizar las plataformas digitales para homologar los registros', 'res': 'matiz',
+             'explica': ('Es parte de su objeto, no todo: el art. 1 también dice «actualizar» los catastros; los arts. 7, 8 y 11 mandan '
+                         'mantener al día la cartografía y la información catastral, y la plataforma municipal incluye un módulo de gestión '
+                         'del impuesto predial (art. 17).'),
+             'fuente': 'Ley General para el Fortalecimiento y Armonización Catastral y Registral, arts. 1, 7, 8, 11 y 17', 'url': LGFACR},
+            {'dice': 'Con la nueva ley el predial puede subir al doble (lo que también circula)', 'res': 'no consta',
+             'explica': ('La ley no trae un aumento, un porcentaje ni la orden de igualar el valor catastral al comercial. Que un recibo '
+                         'cambie depende de lo que el catastro de cada municipio actualice y de sus tablas de valores.'),
+             'fuente': 'Ley General para el Fortalecimiento y Armonización Catastral y Registral', 'url': LGFACR},
+            {'dice': 'Las plataformas y la clave única operan desde el 1 de enero de 2027', 'res': 'pendiente',
+             'explica': ('La ley lo ordena (transitorio Quinto), pero conforme a un calendario que debe publicar la Agencia de Transformación '
+                         'Digital y Telecomunicaciones, y con lineamientos que tenían treinta días hábiles para salir (transitorio Tercero).'),
+             'fuente': 'Diario Oficial de la Federación', 'url': DOF, 'quien': FALTA_CAT, 'donde': DOF},
+        ],
+        'medios': [
+            {'medio': 'Telediario', 'titulo': '¿Subirá el predial? Esto dice la nueva Ley Catastral; aquí TODOS los cambios que implica', 'fecha': '',
+             'url': 'https://www.telediario.mx/comunidad/subira-el-predial-por-la-ley-catastral-2026'},
+            {'medio': 'Xataka México', 'titulo': 'Es oficial: México tiene una nueva Ley Catastral. Esto sucederá con las casas y terrenos en 2027',
+             'fecha': '', 'url': 'https://www.xataka.com.mx/legislacion-y-derechos/oficial-mexico-tiene-nueva-ley-catastral-esto-sucedera-casas-terrenos-2027'},
+            {'medio': 'IDC Online', 'titulo': 'Nueva Ley Catastral: Trámites digitales y Clave Única', 'fecha': '26-10-2026',
+             'url': 'https://idconline.mx/corporativo/2026/10/26/nueva-ley-catastral-tramites-digitales-y-clave-unica'},
+            {'medio': 'Ruptura 360', 'titulo': 'Nueva Ley Catastral en México: por qué tu pago de predial podría subir al doble', 'fecha': '',
+             'url': 'https://ruptura360.mx/periodismo-de-servicio/ley-armonizacion-catastral-registral-mexico-predial/'},
+        ],
+        'datos': [
+            {'ico': '🏠', 'tx': 'Simulador del predial', 'url': 'herramienta-calculadora-predial.html',
+             'de': 'La cuenta de tu municipio con su Ley de Ingresos de este año, artículo por artículo.'},
+            {'ico': '⚖️', 'tx': 'Las leyes del dinero en los tres niveles', 'url': 'marco-legal-tres-niveles.html',
+             'de': 'Qué ley rige el dinero federal, el estatal y el municipal, y quién la aprueba.'},
+        ],
+        'glosario': [_g('Impuesto Predial')],
+        'red': 'Ley General Fortalecimiento Armonización Catastral Registral predial valor catastral Clave Única',
+        'sigue': [
+            {'que': 'Los lineamientos de la Clave Única Catastral y de los planes nacionales (treinta días hábiles desde el 24-10-2026)', 'url': DOF},
+            {'que': 'El calendario de la Agencia para que cada catastro adopte las plataformas', 'url': DOF},
+            {'que': 'Las reformas de cada congreso local (ciento ochenta días) y las tablas de valores de 2027 de cada municipio', 'url': 'marco-legal-tres-niveles.html'},
+        ],
+        'fuentes': [
+            {'nombre': 'Ley General para el Fortalecimiento y Armonización Catastral y Registral (DOF 23-10-2026; texto vigente, Cámara de Diputados)', 'url': LGFACR},
+            {'nombre': 'Constitución, art. 115, fracción IV (texto vigente, Cámara de Diputados)', 'url': CPEUM},
+            {'nombre': 'Pendiente: lineamientos y calendario de la Agencia de Transformación Digital y Telecomunicaciones (Diario Oficial)', 'url': DOF},
+            {'nombre': 'Punto de partida: el texto de un video que circula en redes, y Telediario', 'url': 'https://www.telediario.mx/comunidad/subira-el-predial-por-la-ley-catastral-2026'},
+        ],
+        'actualizado': '10-12-2026',
+    }
+
+
+NOTAS = [veracruz_dano_moral, veracruz_cuentas_nomina, oxfam_salario_impuestos, imss_bienestar_proveedores, ley_catastral_predial]
 
 
 if __name__ == '__main__':
