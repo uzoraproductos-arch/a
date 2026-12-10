@@ -5386,6 +5386,22 @@
   {
    "q": "¿Qué es la Clave Única Catastral?",
    "ir": "noticias-auditavision.html#col-ley-catastral-predial-valor-catastral"
+  },
+  {
+   "q": "¿Es cierto que el IMSS tiene viabilidad financiera hasta 2035?",
+   "modo": "periodista",
+   "ir": "noticias-auditavision.html#col-imss-viabilidad-2035-reservas-pasivo-laboral",
+   "dice": [
+    "Fondo Laboral"
+   ]
+  },
+  {
+   "q": "¿Cuánto tiene el IMSS en reservas y en su Fondo Laboral?",
+   "ir": "noticias-auditavision.html#col-imss-viabilidad-2035-reservas-pasivo-laboral"
+  },
+  {
+   "q": "¿Cuánto es el pasivo laboral del IMSS?",
+   "ir": "noticias-auditavision.html#col-imss-viabilidad-2035-reservas-pasivo-laboral"
   }
  ]
 }

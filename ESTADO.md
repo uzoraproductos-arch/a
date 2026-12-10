@@ -41,6 +41,7 @@ que necesita navegador.
 
 ## Lo último que entró
 
+- **10-12-2026, sello 20261210f.** **Ronda 79: nota «Al momento» de la viabilidad del IMSS «hasta 2035»** (encargo del autor): cotejada contra el Comunicado 631/2026 y los capítulos VIII y X del Informe 2025-2026; el horizonte se acortó, los 635 mil millones incluyen el Fondo Laboral y el pasivo laboral es de 2.51 billones. 21 notas.
 - **10-12-2026, sello 20261210e.** **Ronda 78: las «Ideas para preguntar» del Auditor, plegadas tras su vínculo** (encargo del autor): al tocar el título se despliegan las preguntas junto con «Refrescar»; al elegir una se pliegan de nuevo.
 - **10-12-2026, sello 20261210d.** **Ronda 77: el Auditor sin la insignia «Plataforma abierta · Cero CIEC · Datos oficiales»** (encargo del autor): se quitó de la franja de escritorio y del menú del celular; el botón de la Mesa queda a la derecha.
 - **10-12-2026, sello 20261210a.** **Ronda 76: la nota «Al momento» de la ley catastral y el predial** (encargo del autor): coteja lo que circula contra la ley publicada en el DOF el 23-10-2026 (guardada con su huella): no toca tasas ni la fórmula del valor catastral, pero manda poner al día el catastro, de donde sale la base del cobro. Cinco cotejos con su `ClaimReview`, tres preguntas en el banco y la ley en el vigía legislativo. Pendiente: los lineamientos y el calendario de la Agencia de Transformación Digital, por cotejar en el DOF; falta la liga del video.

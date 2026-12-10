@@ -47,6 +47,214 @@
   var RES = { 'consta': ['✅', 'Consta'], 'matiz': ['⚠️', 'Consta, con matices'], 'no consta': ['❌', 'Sin documento oficial'], 'pendiente': ['⏳', 'Pendiente'] };
   var COLUMNAS = [
  {
+  "id": "imss-viabilidad-2035-reservas-pasivo-laboral",
+  "seccion": "Al momento",
+  "icono": "🏥",
+  "temas": [
+   "viabilidad financiera del imss",
+   "suficiencia financiera del imss",
+   "reservas del imss",
+   "fondo laboral",
+   "pasivo laboral del imss",
+   "asamblea general del imss",
+   "imss hasta 2035",
+   "imss 2035"
+  ],
+  "fecha": "10-12-2026",
+  "titulo": "IMSS «viable hasta 2035»: consta, pero su horizonte se acortó y las reservas incluyen el fondo de pensiones de su personal",
+  "balazo": "El director del IMSS dijo en su 117 Asamblea General que la suficiencia financiera llega hasta 2035 y que hay 635 mil millones de pesos. Las dos cifras están en su comunicado. Lo que casi nadie contó está en el Informe del propio Instituto: el horizonte venía de más de 13 años y hoy es de 10, la cifra suma el Fondo Laboral y del otro lado hay un pasivo laboral de 2.51 billones.",
+  "nota": {
+   "medio": "La Jornada",
+   "titulo": "El IMSS aseguró que mantiene su viabilidad financiera hasta 2035, con reservas superiores a 635 mil millones de pesos",
+   "fecha": "10-12-2026",
+   "url": "https://www.instagram.com/lajornadaonline/"
+  },
+  "circula": {
+   "red": "Instagram",
+   "cuenta": "@lajornadaonline",
+   "fecha": "10-12-2026",
+   "texto": "«El IMSS aseguró que mantiene su viabilidad financiera hasta 2035, con reservas superiores a 635 mil millones de pesos, informó su director, Zoé Robledo, durante la 117 Asamblea General Ordinaria. Reconoció que este año hubo protestas, errores y casos que generaron indignación. Destacó que se han entregado 660 millones de piezas de medicamentos y se avanza en la basificación de más de 10 mil trabajadores de la salud, además de la compra de equipo médico de alta especialidad. Claudia Sheinbaum defendió el fortalecimiento del instituto y la recuperación de los servicios públicos de salud.»"
+  },
+  "cuerpo": [
+   "Lo que se dijo. El 9 de diciembre de 2026 el IMSS celebró su 117 Asamblea General Ordinaria en Palacio Nacional. Su Comunicado 631/2026 recoge la frase del director general: «En 2012, la suficiencia financiera del IMSS alcanzaba para tres años; hoy llega hasta 2035». Y sobre el dinero guardado: «hace siete años recibió un Instituto con reservas por 268 mil millones de pesos; en 2026, entre reservas y Fondo Laboral, suman 635 mil millones».",
+   "Primer punto ciego: el horizonte se acortó. La comparación con 2012 es cierta, pero no es la más cercana. El Informe que el propio IMSS manda al Ejecutivo y al Congreso (2025-2026, capítulo X) dice que en los últimos años sus horizontes de suficiencia, «en promedio, superaron los 13 años», y que hoy «el horizonte de suficiencia financiera estimado en 10 años ya considera el impacto de la inversión estratégica que se encuentra en marcha». El Instituto lo explica por lo que decidió invertir en hospitales, equipo y personal. «Viable hasta 2035» quiere decir que, con su propio modelo, hasta ese año los ingresos y las reservas alcanzan para el gasto; no es una garantía ni dice qué pasa después.",
+   "Segundo punto ciego: no todo son reservas. La nota dice «reservas superiores a 635 mil millones»; el comunicado dice que «entre reservas y Fondo Laboral» suman esa cifra, aunque su propio balazo la resume como «cuenta con reservas por 635 mil millones de pesos». El Fondo Laboral es el dinero apartado para las jubilaciones y pensiones de las y los trabajadores del propio IMSS: su Subcuenta 1 «es una reserva constituida por el IMSS para financiar el plan de pensiones del Régimen de Jubilaciones y Pensiones» y los recursos de su Subcuenta 2, al cierre de 2025, «incrementaron a 173,498 millones de pesos» (Informe, capítulo VIII). Ese dinero ya tiene destino.",
+   "Tercer punto ciego: el otro lado de la balanza. El mismo capítulo VIII dice que el valor presente de las obligaciones laborales del IMSS como patrón «pasó de 2.06 billones de pesos en diciembre de 2024 a 2.51 billones de pesos al 31 de diciembre de 2025, lo que significa un aumento del 45 %»; de ese total, 2.36 billones son del Régimen de Jubilaciones y Pensiones. Dos precisiones. Una: con esas dos cifras el aumento es de 21.8 % (cuenta nuestra); el 45 % que imprime el Informe no sale de ellas. Dos: el Informe aclara que el salto se debe a la tasa con la que se trae a valor de hoy la obligación, y que «esto no implica que el pago anual futuro que realizará el IMSS correspondiente al pasivo laboral disminuya o aumente en función de la tasa». Lo que sí crece es el pago de cada año: el Informe estima que «en 2040 se alcanzará un gasto anual máximo de 182,607 millones de pesos de 2025».",
+   "Lo que el Informe pone como riesgo. Entre los riesgos de financiamiento, el capítulo X destaca el «déficit estructural del Seguro de Enfermedades y Maternidad», que es el seguro que paga la atención médica.",
+   "Medicamentos, plazas y equipo: constan como anuncio. El comunicado dice que «en lo que va del año se han entregado 660 millones de piezas de medicamentos» y que «diariamente se surten 615 mil recetas en mil 527 farmacias», sin fecha de corte y sin decir cuántas recetas se surtieron completas: piezas entregadas no es abasto. Sobre las plazas, la nota dice que «se avanza»; el comunicado lo da por hecho: «se ha basificado a 10 mil 939 trabajadoras y trabajadores adicionales a los 8 mil 200 que recibieron su plaza este año». Y del equipo da la lista de 2026 (68 tomógrafos, 12 resonancias magnéticas, 3 aceleradores lineales, 17 angiógrafos, 67 mastógrafos), sin montos.",
+   "Lo que reconoció. El comunicado dice que el director reconoció que el IMSS estuvo en las noticias por «marchas, protestas, errores que se corrigieron y casos que indignaron», sin detallar cuáles. Del mensaje de la Presidenta, el comunicado solo dice que la Asamblea fue «encabezada por la Presidenta de México, Claudia Sheinbaum Pardo, en Palacio Nacional»; su discurso no lo hemos cotejado."
+  ],
+  "ejemplo": {
+   "tit": "Lo guardado frente a lo que el IMSS debe a su personal",
+   "txt": "Con las dos cifras que da el propio IMSS: la del comunicado y la del capítulo VIII de su Informe 2025-2026.",
+   "filas": [
+    [
+     "Reservas más Fondo Laboral (comunicado, 2026)",
+     "635 mil millones de pesos",
+     "Cifra del Comunicado 631/2026"
+    ],
+    [
+     "Obligaciones laborales a valor de hoy (cierre de 2025)",
+     "2.51 billones de pesos",
+     "Cifra del Informe, capítulo VIII"
+    ],
+    [
+     "Por cada peso de esas obligaciones hay guardados",
+     "25 centavos",
+     "635 ÷ 2,510 × 100"
+    ],
+    [
+     "Aumento del pasivo de 2024 a 2025",
+     "21.8 %",
+     "(2.51 ÷ 2.06 − 1) × 100"
+    ]
+   ],
+   "nota": "Es una cuenta derivada y mezcla dos fechas (2026 y cierre de 2025). No quiere decir que hoy falte el resto: esas obligaciones se pagan año con año, durante décadas, sobre todo con las cuotas; y de los 635 mil millones, una parte son reservas de los seguros, que tienen otro destino."
+  },
+  "cotejo": [
+   {
+    "dice": "El IMSS mantiene su viabilidad financiera hasta 2035",
+    "res": "matiz",
+    "explica": "Consta en el comunicado y en el Informe 2025-2026 (horizonte de 10 años). El matiz: el propio Informe dice que en los últimos años el horizonte superó en promedio los 13 años; hoy es menor, por la inversión en marcha.",
+    "fuente": "IMSS, Comunicado 631/2026 e Informe al Ejecutivo y al Congreso 2025-2026, capítulo X",
+    "url": "https://www.imss.gob.mx/sites/all/statics/pdf/informes/20252026/14-Cap10.pdf"
+   },
+   {
+    "dice": "Tiene reservas superiores a 635 mil millones de pesos",
+    "res": "matiz",
+    "explica": "El comunicado dice que «entre reservas y Fondo Laboral, suman 635 mil millones»: no son solo reservas ni dice «superiores». El Fondo Laboral respalda las pensiones del personal del propio IMSS.",
+    "fuente": "IMSS, Comunicado 631/2026",
+    "url": "https://www.imss.gob.mx/prensa/archivo/202612/631"
+   },
+   {
+    "dice": "Cuánto de los 635 mil millones es cada reserva y cuánto el Fondo Laboral",
+    "res": "pendiente",
+    "explica": "El comunicado da solo la suma. El capítulo VIII del Informe da la Subcuenta 2 del Fondo Laboral al cierre de 2025: 173,498 millones de pesos.",
+    "fuente": "IMSS, informes y estadísticas",
+    "url": "https://www.imss.gob.mx/conoce-al-imss/informes-estadisticas",
+    "quien": "Falta de la plataforma: el IMSS publica el detalle de sus reservas y del Fondo Laboral en su Informe al Ejecutivo y al Congreso y en sus informes de inversiones, pero todavía no cotejamos ese desglose contra los 635 mil millones.",
+    "donde": "https://www.imss.gob.mx/conoce-al-imss/informes-estadisticas"
+   },
+   {
+    "dice": "Se han entregado 660 millones de piezas de medicamentos",
+    "res": "pendiente",
+    "explica": "Consta que el IMSS lo dijo («en lo que va del año»). No hay todavía una estadística publicada para comprobarlo, ni el porcentaje de recetas surtidas completas.",
+    "fuente": "IMSS, Comunicado 631/2026",
+    "url": "https://www.imss.gob.mx/prensa/archivo/202612/631",
+    "quien": "El IMSS no acompañó la cifra con su fecha de corte ni con el porcentaje de recetas surtidas completas; su Memoria Estadística de 2026 todavía no se publica.",
+    "donde": "https://www.imss.gob.mx/conoce-al-imss/informes-estadisticas"
+   },
+   {
+    "dice": "Se avanza en la basificación de más de 10 mil trabajadores de la salud",
+    "res": "matiz",
+    "explica": "El comunicado lo da como hecho y con otra cuenta: 10 mil 939 basificados, adicionales a los 8 mil 200 que recibieron su plaza este año.",
+    "fuente": "IMSS, Comunicado 631/2026",
+    "url": "https://www.imss.gob.mx/prensa/archivo/202612/631"
+   },
+   {
+    "dice": "Se compró equipo médico de alta especialidad",
+    "res": "consta",
+    "explica": "El comunicado da la lista de lo adquirido en 2026 (tomógrafos, resonancias, aceleradores lineales, angiógrafos y mastógrafos), sin montos.",
+    "fuente": "IMSS, Comunicado 631/2026",
+    "url": "https://www.imss.gob.mx/prensa/archivo/202612/631"
+   },
+   {
+    "dice": "El director reconoció protestas, errores y casos que generaron indignación",
+    "res": "consta",
+    "explica": "El comunicado lo dice casi con esas palabras, sin detallar cuáles errores ni cuáles casos.",
+    "fuente": "IMSS, Comunicado 631/2026",
+    "url": "https://www.imss.gob.mx/prensa/archivo/202612/631"
+   },
+   {
+    "dice": "Claudia Sheinbaum defendió el fortalecimiento del instituto",
+    "res": "pendiente",
+    "explica": "El comunicado del IMSS solo dice que la Presidenta encabezó la Asamblea en Palacio Nacional; no recoge su mensaje.",
+    "fuente": "Presidencia de la República",
+    "url": "https://www.gob.mx/presidencia",
+    "quien": "Falta de la plataforma: la versión estenográfica del mensaje de la Presidenta la publica la Presidencia, y su página no abre desde nuestra sesión.",
+    "donde": "https://www.gob.mx/presidencia"
+   }
+  ],
+  "medios": [
+   {
+    "medio": "Milenio",
+    "titulo": "IMSS proyecta suficiencia financiera para 2035; Sheinbaum da respaldo",
+    "fecha": "",
+    "url": "https://www.milenio.com/politica/imss-proyecta-suficiencia-financiera-2035-sheinbaum-da-respaldo"
+   },
+   {
+    "medio": "La Crónica de Hoy",
+    "titulo": "CSP: el IMSS es la institución de salud más importante del continente americano",
+    "fecha": "09-12-2026",
+    "url": "https://www.cronica.com.mx/nacional/2026/12/09/csp-el-imss-es-la-institucion-de-salud-mas-importante-del-continente-americano/"
+   }
+  ],
+  "datos": [
+   {
+    "ico": "🩺",
+    "tx": "El IMSS: lo que cuesta y lo que resuelve",
+    "url": "datos-salud-imss.html",
+    "de": "Su gasto en salud, sus consultas y cirugías, y lo que anuncia contra lo que registra su propia estadística."
+   },
+   {
+    "ico": "📖",
+    "tx": "Auditoría en imágenes: los medicamentos del IMSS",
+    "url": "auditoria-medicamentos-imss.html",
+    "de": "La investigación de la plataforma sobre la compra y el abasto de medicamentos."
+   },
+   {
+    "ico": "📖",
+    "tx": "Auditoría en imágenes: el IMSS-Bienestar y sus proveedores",
+    "url": "auditoria-imss-bienestar-proveedores.html",
+    "de": "Lo que reclaman los proveedores, rotulado como lo que circuló, junto a su presupuesto y sus contratos."
+   }
+  ],
+  "glosario": [
+   {
+    "t": "Instituto Mexicano del Seguro Social",
+    "url": "glosario.html#Instituto-Mexicano-del-Seguro-Social"
+   },
+   {
+    "t": "Pasivo Contingente",
+    "url": "glosario.html#Pasivo-Contingente"
+   }
+  ],
+  "red": "IMSS suficiencia financiera 2035 reservas Fondo Laboral pasivo laboral Asamblea General",
+  "sigue": [
+   {
+    "que": "El desglose de los 635 mil millones: cada reserva y cada subcuenta del Fondo Laboral",
+    "url": "https://www.imss.gob.mx/conoce-al-imss/informes-estadisticas"
+   },
+   {
+    "que": "La Memoria Estadística 2026 del IMSS, para comprobar las piezas de medicamentos y las recetas surtidas",
+    "url": "https://www.imss.gob.mx/conoce-al-imss/informes-estadisticas"
+   },
+   {
+    "que": "El horizonte de suficiencia del Informe 2026-2027 (se entrega al Congreso a mitad de año): si sigue en 2035 o se mueve",
+    "url": "https://www.imss.gob.mx/conoce-al-imss/informes-estadisticas"
+   }
+  ],
+  "fuentes": [
+   {
+    "nombre": "IMSS, Comunicado 631/2026 (09-12-2026)",
+    "url": "https://www.imss.gob.mx/prensa/archivo/202612/631"
+   },
+   {
+    "nombre": "IMSS, Informe al Ejecutivo Federal y al Congreso de la Unión 2025-2026, capítulo X: Principales riesgos identificados y conclusiones",
+    "url": "https://www.imss.gob.mx/sites/all/statics/pdf/informes/20252026/14-Cap10.pdf"
+   },
+   {
+    "nombre": "IMSS, Informe al Ejecutivo Federal y al Congreso de la Unión 2025-2026, capítulo VIII: Pasivos laborales y otros pasivos contingentes",
+    "url": "https://www.imss.gob.mx/sites/all/statics/pdf/informes/20252026/12-Cap08.pdf"
+   },
+   {
+    "nombre": "Punto de partida: publicación de La Jornada en Instagram (10-12-2026)",
+    "url": "https://www.instagram.com/lajornadaonline/"
+   }
+  ],
+  "actualizado": "10-12-2026"
+ },
+ {
   "id": "ley-catastral-predial-valor-catastral",
   "seccion": "Al momento",
   "icono": "🏠",
