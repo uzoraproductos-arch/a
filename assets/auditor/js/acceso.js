@@ -7,13 +7,13 @@
   var C = /*config*/{"candado":false,"funciones":"https://nuqiyzcilbrrlezmesnf.supabase.co/functions/v1","supabase":"https://nuqiyzcilbrrlezmesnf.supabase.co","anon":"sb_publishable_gf28FUrT1zcoaGl4C2f_aQ_exkzAQ9g","canje":"canjea-tu-codigo.html","panel":"administracion-codigos.html","libres":["canjea-tu-codigo.html","administracion-codigos.html","aviso-de-privacidad.html","derecho-de-replica.html","servicios.html","servicios-por-que.html","servicios-fraude-y-lavado.html","servicios-catalogo.html","servicios-tu-perfil.html","servicios-empieza-gratis.html","servicios-como-se-cobra.html","servicios-calendario.html","servicios-preguntas.html","servicios-cotiza.html"],"privadas":["enciclopedia-auditavision.html","sigue-el-dinero.html","descarga-los-datos.html","aprende.html"],"fuera":"planisferio.html"}/*fin-config*/;
   var CLAVE = 'av-pase';
   /* Ronda 73: la barra lateral compacta (solo logo e íconos, desde 981 px). Se decide aquí, antes de pintar, para que la
-     página no brinque: lo que el lector eligió (av-lado-abierto: «1» abierta, «0» compacta) o, la primera vez, compacta
-     en el Auditor y abierta en las demás páginas. El botón que la cambia vive en volver-auditor.js. */
+     página no brinque: el Auditor abre siempre compacto (Ronda 81: ahí expandirla vale solo para esa visita); en las demás
+     páginas, lo que el lector eligió (av-lado-abierto: «1» abierta, «0» compacta) o, la primera vez, abierta. El botón que la cambia vive en volver-auditor.js. */
   try {
     var ladoV = null;
     try { ladoV = localStorage.getItem('av-lado-abierto'); } catch (e) { /* sin almacenamiento */ }
     var enAud = /(^|\/)herramienta-inspector-pregunta\.html$/.test(location.pathname);
-    if (ladoV === '0' || (ladoV !== '1' && enAud)) document.documentElement.classList.add('avb-lado-min');
+    if (enAud || ladoV === '0') document.documentElement.classList.add('avb-lado-min');
   } catch (e) { /* nada */ }
   var DIA = 12 * 3600 * 1000;  // cada cuánto se vuelve a preguntar a la base (por si se revocó)
 
