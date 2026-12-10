@@ -147,14 +147,14 @@
   "fuente": "OFAC, Specially Designated Nationals and Blocked Persons List (sdn.csv, alt.csv y add.csv)",
   "url": "https://www.treasury.gov/ofac/downloads/sdn.csv",
   "pagina": "https://sanctionslist.ofac.treas.gov/Home/SdnList",
-  "sha256": "f97466c0c602c0924a403d139887fd76aa636c352ad9863f45e5823e47ad8a08",
-  "sha256_alt": "006a629ea4195a80e11a883745129fba643a85f9994a37da1ca09092cbeb9cee",
-  "sha256_add": "57ea3ad5e87e8c2111dad4738244b420925ad6d41aee33675fd05b031357d5e5",
+  "sha256": "318431aca44ef537b82f5269aa87585f26532648d59a3fa21e5169756b29c066",
+  "sha256_alt": "1866db08cfbdd5718b75ada040bbe2eaa101f9ad9b47eca8f89f9722c304b880",
+  "sha256_add": "f14ee6ba43b913b9135262939030888350b65cbefb64f698e05c188dbec92e64",
   "archivo": "sdn.csv",
-  "corte": "2026-12-03",
-  "registros": 17718,
-  "mexico": 1228,
-  "conRfc": 253
+  "corte": "2026-12-10",
+  "registros": 17727,
+  "mexico": 1250,
+  "conRfc": 256
  },
  "onu": {
   "n": "Lista consolidada del Consejo de Seguridad de la ONU",
@@ -163,9 +163,9 @@
   "fuente": "ONU, Lista consolidada del Consejo de Seguridad (XML en español)",
   "url": "https://scsanctions.un.org/resources/xml/sp/consolidated.xml",
   "pagina": "https://www.un.org/securitycouncil/es/content/un-sc-consolidated-list",
-  "sha256": "1533aded858d91f3562438a2efa9a29e68f7cc2fcbd46d092dec3833fc10341b",
+  "sha256": "0ebc082c269aa34d2eebf5d95bf07a55d422376a319b64cb29fa695466da1994",
   "archivo": "consolidated.xml",
-  "corte": "2026-12-03",
+  "corte": "2026-12-10",
   "registros": 1008,
   "personas": 733,
   "entidades": 275

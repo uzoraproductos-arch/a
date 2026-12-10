@@ -1,22 +1,22 @@
 {
  "que": "Valor de la unidad de inversión (UDI), pesos por UDI",
- "fecha": "2026-12-10",
- "valor": 8.980803,
+ "fecha": "2026-12-25",
+ "valor": 8.988807,
  "serie": [
   [
-   "2026-12-08",
-   8.974344
+   "2026-12-23",
+   8.987739
   ],
   [
-   "2026-12-09",
-   8.977573
+   "2026-12-24",
+   8.988273
   ],
   [
-   "2026-12-10",
-   8.980803
+   "2026-12-25",
+   8.988807
   ]
  ],
  "fuente": "Banco de México, Sistema de Información Económica, cuadro CP150 «Valores de UDIS» (serie SP68257)",
  "url": "https://www.banxico.org.mx/SieInternet/consultarDirectorioInternetAction.do?sector=8&accion=consultarCuadro&idCuadro=CP150&locale=es",
- "consulta": "2026-11-25"
+ "consulta": "2026-12-10"
 }

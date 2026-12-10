@@ -1,6 +1,6 @@
 {
  "que_es": "Lo que toca revisar de la base de datos. La escribe herramientas/fuentes.py --agenda en el flujo «Base al día».",
- "revisado": "2026-12-03",
+ "revisado": "2026-12-10",
  "toca": [
   "asociaciones-religiosas",
   "pef",
@@ -61,7 +61,7 @@
    "quien": "SAT",
    "modo": "sola",
    "cada": "mensual",
-   "corte": "septiembre de 2026",
+   "corte": "octubre de 2026",
    "revisar": "",
    "toca": false,
    "script": "anclar_padron_sat.py",
@@ -73,7 +73,7 @@
    "quien": "Banco de México",
    "modo": "sola",
    "cada": "semanal",
-   "corte": "al 10-12-2026",
+   "corte": "al 25-12-2026",
    "revisar": "",
    "toca": false,
    "script": "anclar_udi.py",
