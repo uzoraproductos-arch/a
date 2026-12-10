@@ -83,7 +83,7 @@ def meta(archivo):
     if archivo == PLD:
         t = 'Simulador antilavado LFPIORPI para inmobiliarias · ' + MARCA
         d = ('Calcula si tu renta o venta de inmuebles es Actividad Vulnerable: umbrales LFPIORPI en UMA y pesos, '
-             'calendario del DOF y organigrama de cumplimiento. Cero CIEC.')
+             'calendario del DOF y organigrama. Cero Contraseña.')
     elif archivo == FSIM:
         import fiscal_simulador as fs
         y = _anio(fs.TITULO)

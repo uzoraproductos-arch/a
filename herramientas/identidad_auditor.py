@@ -196,7 +196,7 @@ def guia():
         '<li><b>Primero, elige el modo.</b> Arriba de la caja están %s. Si dudas, quédate en Ciudadano: contesta en corto. '
         'El Inspector es la revisión más completa y gasta más tokens (%s por pregunta, contra %s de los otros modos).</li>'
         '<li><b>Después, pregunta o adjunta.</b> Escribe como le preguntarías a un amigo: «¿cuánto debe mi estado?», «revisa este RFC». '
-        'Para tus facturas usa «Adjuntar XML / CSV · Cero CIEC»: se leen en tu navegador y nada se sube. '
+        'Para tus facturas usa «Adjuntar XML / CSV · Cero Contraseña»: se leen en tu navegador y nada se sube. '
         'Si no tienes una a la mano, «Probar XML de muestra» es gratis.</li>'
         '<li><b>Luego, revisa las fuentes.</b> Cada cifra trae su etiqueta (oficial, auditada o pendiente) y su documento. '
         'En las pestañas de la respuesta están «Documentos» y «Para seguir»; lo pendiente te lleva al <a href="pendientes.html">Registro de pendientes</a>, con quién lo debe.</li>'
@@ -255,9 +255,9 @@ def independencia():
 
 def privacidad():
     return (
-        '<p><b>No. Nunca te pido la Contraseña del SAT (CIEC) ni la e.firma, y tus archivos no se suben.</b> Si una página con nuestro nombre te las pide, no es Auditavisión.</p>'
+        '<p><b>No. Nunca te pido la Contraseña del SAT (antes CIEC) ni la e.firma, y tus archivos no se suben.</b> Si una página con nuestro nombre te las pide, no es Auditavisión.</p>'
         '<div class="pd-tiempo"><p><b>Lo que se queda en tu navegador</b></p><ul class="pa-lista">'
-        '<li><b>Tus facturas XML, tus listas CSV y tus estados de resultados.</b> Las herramientas Cero CIEC los leen ahí mismo; ningún archivo viaja a un servidor.</li>'
+        '<li><b>Tus facturas XML, tus listas CSV y tus estados de resultados.</b> Las herramientas Cero Contraseña los leen ahí mismo; ningún archivo viaja a un servidor.</li>'
         '<li><b>Lo que escribes en los simuladores</b> (ingresos, gastos, montos): la cuenta se hace en tu navegador y no se envía ni se guarda.</li>'
         '<li><b>Tu portafolio, tus tokens y tu plática</b>: viven en tu navegador. El portafolio guarda la pregunta y su enlace, nunca la respuesta. Si borras los datos del sitio, se borran.</li></ul></div>'
         '<div class="pd-tiempo"><p><b>Lo que sí sale, y solo si tú lo pides</b></p><ul class="pa-lista">'
@@ -284,7 +284,7 @@ CLAVES = {'dif': 'por que auditavision y no chatgpt gemini claude copilot otra i
           'negocio': 'modelo de negocio que venden precios cuanto cuesta tokens planes paquetes precio fundador gratis por que cobran contratar',
           'guia': 'como usar la plataforma aplicacion ayuda guia paso a paso por donde empiezo modos pestanas xml dictamen ficha portafolio',
           'independencia': 'quien financia sostiene partido gobierno independencia imparcial inventa datos legal asesoria contador abogado pendiente',
-          'privacidad': 'privacidad datos personales contrasena del sat ciec e.firma facturas xml archivos navegador cero ciec seguridad'}
+          'privacidad': 'privacidad datos personales contrasena del sat ciec e.firma facturas xml archivos navegador cero contrasena cero ciec seguridad'}
 
 
 def chat():
@@ -349,7 +349,7 @@ def prueba():
             raise SystemExit('identidad_auditor.py --prueba: la expresión de %s no debe llevar lookbehind ni grupos con nombre' % k)
     H = {t['id']: t['h'] for t in temas}
     debe = {'negocio': ('Hoy no hay pagos en línea', 'tokens', 'se cotiza por escrito', 'SHA-256'),
-            'guia': ('Cero CIEC', 'Registro de pendientes', 'portafolio', 'Planisferio', 'Biblioteca'),
+            'guia': ('Cero Contraseña', 'Registro de pendientes', 'portafolio', 'Planisferio', 'Biblioteca'),
             'independencia': ('al mismo precio que cualquiera', 'Registro de pendientes', 'derecho de réplica', 'No sustituyo a tu contador ni a tu abogado', 'nunca una acusación'),
             'privacidad': ('Contraseña del SAT', 'e.firma', 'no se suben', 'RFC, la CURP, el correo y el teléfono', 'aviso de privacidad')}
     for k, frases in debe.items():

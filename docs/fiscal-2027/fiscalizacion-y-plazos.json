@@ -194,6 +194,104 @@
    ]
   },
   {
+   "id": "contrasena-sat-que-es",
+   "concepto": "Contraseña del SAT (antes conocida como CIEC): qué es y cuánto dura",
+   "estado": "oficial",
+   "valor": {
+    "anios": "cuatro"
+   },
+   "en_letra": [
+    "cuatro años"
+   ],
+   "nota": "La Resolución Miscelánea Fiscal la llama solo «Contraseña»; «CIEC» es el nombre con el que se le conoció antes.",
+   "citas": [
+    {
+     "fuente": "rmf26",
+     "articulo": "Regla 2.2.1.",
+     "cita": "2.2.1. Para los efectos del artículo 17-D del CFF, la Contraseña se considera una firma electrónica que funciona como mecanismo de acceso en los servicios que brinda el SAT a través de medios electrónicos, conformada por la clave en el RFC del contribuyente, así como por una contraseña que él mismo elige"
+    },
+    {
+     "fuente": "rmf26",
+     "articulo": "Regla 2.2.1.",
+     "cita": "La Contraseña sustituye la firma autógrafa y produce los mismos efectos que las leyes otorgan a los documentos correspondientes, teniendo igual valor probatorio. La Contraseña tendrá una vigencia de cuatro años, contados a partir de la generación o la última actualización que se realice, la cual se deberá renovar por cualquiera de los medios que el SAT ponga a disposición."
+    }
+   ]
+  },
+  {
+   "id": "contrasena-sat-id",
+   "concepto": "Contraseña del SAT: generación, actualización o renovación en SAT ID",
+   "estado": "oficial",
+   "valor": {
+    "tramite": "ficha 12/CFF"
+   },
+   "en_letra": [
+    "12/CFF"
+   ],
+   "citas": [
+    {
+     "fuente": "rmf26",
+     "articulo": "Regla 2.2.1.",
+     "cita": "Las personas físicas mexicanas mayores de edad inscritos en el RFC, podrán presentar la solicitud de generación, actualización o renovación de la Contraseña a través del servicio SAT ID, de conformidad con la ficha de trámite 12/CFF \"Solicitud de generación, actualización o renovación de la Contraseña para personas físicas\", contenida en el Anexo 2."
+    }
+   ]
+  },
+  {
+   "id": "efirma-vigencia",
+   "concepto": "e.firma (firma electrónica avanzada, antes FIEL): vigencia máxima de su certificado",
+   "estado": "oficial",
+   "valor": {
+    "anios": "cuatro"
+   },
+   "en_letra": [
+    "cuatro años"
+   ],
+   "citas": [
+    {
+     "fuente": "CFF",
+     "articulo": "Art. 17-D",
+     "cita": "Para los efectos fiscales, los certificados tendrán una vigencia máxima de cuatro años, contados a partir de la fecha en que se hayan expedido."
+    },
+    {
+     "fuente": "CFF",
+     "articulo": "Art. 17-D",
+     "cita": "Cuando las disposiciones fiscales obliguen a presentar documentos, éstos deberán ser digitales y contener una firma electrónica avanzada del autor, salvo los casos que establezcan una regla diferente. Las autoridades fiscales, mediante reglas de carácter general, podrán autorizar el uso de otras firmas electrónicas."
+    }
+   ]
+  },
+  {
+   "id": "devolucion-anual-contrasena",
+   "concepto": "Declaración anual de personas físicas: saldo a favor que puede pedirse en devolución automática con la Contraseña",
+   "estado": "oficial",
+   "valor": {
+    "pesos": 10000
+   },
+   "unidad": "pesos de saldo a favor del ISR",
+   "citas": [
+    {
+     "fuente": "rmf26",
+     "articulo": "Regla 2.3.2., fracción I",
+     "cita": "Asimismo, los contribuyentes podrán utilizar la Contraseña para presentar la declaración del ejercicio inmediato anterior al que se refiere la presente Resolución, cuando el importe del saldo a favor sea igual o menor a $10,000.00 (diez mil pesos 00/100 M.N.)."
+    }
+   ]
+  },
+  {
+   "id": "devolucion-anual-efirma",
+   "concepto": "Declaración anual de personas físicas: saldo a favor que pide e.firma o e.firma portable para la devolución automática",
+   "estado": "oficial",
+   "valor": {
+    "minima": 10001,
+    "maxima": 150000
+   },
+   "unidad": "pesos de saldo a favor del ISR",
+   "citas": [
+    {
+     "fuente": "rmf26",
+     "articulo": "Regla 2.3.2., fracción I",
+     "cita": "utilizando la e.firma o la e.firma portable cuando soliciten la devolución del saldo a favor, por un importe de $10,001.00 (diez mil un pesos 00/100 M.N.) a $150,000.00 (ciento cincuenta mil pesos 00/100 M.N.)."
+    }
+   ]
+  },
+  {
    "id": "recargos-prorroga-2026",
    "concepto": "Recargos por prórroga, 2026",
    "estado": "oficial",

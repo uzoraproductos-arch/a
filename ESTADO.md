@@ -41,6 +41,7 @@ que necesita navegador.
 
 ## Lo último que entró
 
+- **10-12-2026, sello 20261210i.** **Ronda 80: la Contraseña del SAT ya no se llama CIEC** (encargo del autor): la Contraseña, la e.firma y la devolución automática entran a la base fiscal con su cita (RMF 2.2.1 y 2.3.2; CFF 17-D), con su tema del chat y dos términos del glosario; la ficha 12/CFF queda pendiente. El sello «Cero CIEC» pasa a llamarse «Cero Contraseña».
 - **10-12-2026, sello 20261210f.** **Ronda 79: nota «Al momento» de la viabilidad del IMSS «hasta 2035»** (encargo del autor): cotejada contra el Comunicado 631/2026 y los capítulos VIII y X del Informe 2025-2026; el horizonte se acortó, los 635 mil millones incluyen el Fondo Laboral y el pasivo laboral es de 2.51 billones. 21 notas.
 - **10-12-2026, sello 20261210e.** **Ronda 78: las «Ideas para preguntar» del Auditor, plegadas tras su vínculo** (encargo del autor): al tocar el título se despliegan las preguntas junto con «Refrescar»; al elegir una se pliegan de nuevo.
 - **10-12-2026, sello 20261210d.** **Ronda 77: el Auditor sin la insignia «Plataforma abierta · Cero CIEC · Datos oficiales»** (encargo del autor): se quitó de la franja de escritorio y del menú del celular; el botón de la Mesa queda a la derecha.

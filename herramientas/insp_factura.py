@@ -26,7 +26,7 @@ from presupuesto_modulos import chip
 
 ESTILOS = ['insp-efos.css', 'insp-factura.css']
 
-# Ronda 26 (Plan Maestro del autor, 26-11-2026): el sello «Cero CIEC». Lo llevan esta página y el panel de
+# Ronda 26 (Plan Maestro del autor, 26-11-2026): el sello «Cero Contraseña». Lo llevan esta página y el panel de
 # servicios-revisa.html en los servicios que reciben archivos (SV_SUELTA de apartados.py). Ícono de trazo en SVG,
 # sin emojis; su estilo vive en civico.css (.cero-ciec), que cargan todas las páginas. **Nunca se pide la Contraseña
 # del SAT (CIEC) ni la e.firma, y ningún XML se sube.**
@@ -36,9 +36,9 @@ CERO_CIEC_SVG = ('<svg class="cero-ciec-ico" viewBox="0 0 24 24" width="28" heig
 
 
 def cero_ciec(id_='', oculto=False):
-    """El sello «Cero CIEC · 100 % en tu navegador»."""
-    return ('<p class="cero-ciec"%s%s>%s<span><b>Cero CIEC · 100 %% en tu navegador</b>'
-            '<small>No te pedimos la Contraseña del SAT (CIEC) ni tu e.firma. Tus XML se leen aquí y no se suben a ningún servidor.</small></span></p>'
+    """El sello «Cero Contraseña · 100 % en tu navegador»."""
+    return ('<p class="cero-ciec"%s%s>%s<span><b>Cero Contraseña · 100 %% en tu navegador</b>'
+            '<small>No te pedimos la Contraseña del SAT (antes CIEC) ni tu e.firma. Tus XML se leen aquí y no se suben a ningún servidor.</small></span></p>'
             % (' id="%s"' % id_ if id_ else '', ' hidden' if oculto else '', CERO_CIEC_SVG))
 SCRIPTS = ['insp-factura.js']
 

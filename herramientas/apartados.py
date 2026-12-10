@@ -1375,7 +1375,7 @@ def herramienta_asistente(bloque):
         # Ronda 26B (26-11-2026): la raíz del sitio abre aquí; el título y la descripción dicen qué es la plataforma hoy.
         'titulo_doc': 'Auditavisión · Auditor del gasto público con documentos oficiales',
         'descripcion': ('Pregúntale al Auditor del gasto público en México: revisa a tu proveedor contra la lista 69-B del SAT sin '
-                        'Contraseña del SAT (Cero CIEC), consulta el Semáforo Patrimonial Inmobiliario antes de comprar o rentar, '
+                        'Contraseña del SAT (Cero Contraseña), consulta el Semáforo Patrimonial Inmobiliario antes de comprar o rentar, '
                         'y genera un dictamen con sus documentos oficiales.'),
         'estilos': ['asistente.css', 'auditor-bento.css', 'fiscal-calculo.css'], 'scripts': ['auditor-bento.js', 'municipios-efipem.js', 'municipios-inversion.js', 'municipios-deuda.js', 'municipios-poblacion.js', 'municipios-fraude.js', 'asistente-base.js', 'verificador.js', 'fiscal-simulador.js', 'fiscal-calculo.js', 'asistente-charla.js', 'insp-visual.js', 'asistente.js'],
         # Ronda 23 (25-11-2026, decisión del autor): sin la franja «Volver al índice / La otra división» del Modo

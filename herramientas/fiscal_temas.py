@@ -492,6 +492,30 @@ def temas():
         ['discrepancia-fiscal', 'depositos-efectivo-informe'],
         ['¿El SAT cobra impuesto por depósitos de 15 mil pesos?', '¿Cuánto tiempo tengo para un recurso de revocación?'],
         [], cita_de='discrepancia-fiscal')
+    # Ronda 80: la Contraseña del SAT ya no se llama CIEC; qué es, cuánto dura y en qué se distingue de la e.firma.
+    t['contrasena'] = _tema(
+        'La Contraseña del SAT (antes CIEC) y la e.firma', 'fiscalizacion',
+        r'(que es|que era|como se llama|vigencia|caduc|vence|cuanto dura|renov|recuper|gener|tramit|olvid|para que sirve|diferencia).*(contrasena del sat|\bciec\b|e\.? ?firma|\bfiel\b)'
+        r'|(contrasena del sat|\bciec\b|e\.? ?firma|\bfiel\b).*(vigencia|caduc|vence|cuanto dura|renov|que es|diferencia|todavia|sigue llam|se llama)|\bsat id\b|saldo a favor.*(contrasena|e\.? ?firma)',
+        ['<b>Ya no se llama CIEC.</b> La Resolución Miscelánea Fiscal la nombra solo «Contraseña»: una firma electrónica que sirve de acceso a los servicios del SAT, formada por tu clave del RFC '
+         'y una contraseña que tú eliges (%s). «CIEC» es el nombre con el que se le conoció antes, y con el que mucha gente la sigue buscando.' % liga('contrasena-sat-que-es'),
+         '<b>Sí vence:</b> tiene una vigencia de <b>%s años</b>, contados desde que la generas o desde su última actualización, y se renueva por los medios del SAT. '
+         'Tampoco es una clave «básica»: la misma regla dice que sustituye a la firma autógrafa y tiene igual valor probatorio (%s).' % (N('contrasena-sat-que-es'), liga('contrasena-sat-que-es', 1)),
+         '<b>La e.firma</b> (antes FIEL) es la firma electrónica avanzada del Código Fiscal. Va amparada por un certificado, y los certificados tienen una vigencia máxima de <b>%s años</b> '
+         'desde que se expiden (%s).' % (N('efirma-vigencia'), liga('efirma-vigencia')),
+         '<b>En la declaración anual:</b> con la Contraseña puedes pedir la devolución automática de un saldo a favor de hasta <b>%s</b>; de <b>%s</b> a <b>%s</b>, la regla pide e.firma o e.firma portable (%s). '
+         'Circula que con la Contraseña se llega a ese tope si la cuenta CLABE ya está precargada: la regla vigente no lo dice así.'
+         % (P('devolucion-anual-contrasena'), P('devolucion-anual-efirma', 'minima'), P('devolucion-anual-efirma', 'maxima'), liga('devolucion-anual-efirma')),
+         '<b>Cómo se tramita:</b> las personas físicas mayores de edad pueden generarla, actualizarla o renovarla en el servicio SAT ID, con la %s del Anexo de trámites (%s).'
+         % (N('contrasena-sat-id'), liga('contrasena-sat-id')),
+         'En Auditavisión, el sello «Cero Contraseña» (antes «Cero CIEC») quiere decir que ningún servicio te pide esa Contraseña ni tu e.firma, y que tus archivos se leen en tu navegador.'],
+        ['contrasena-sat-que-es', 'efirma-vigencia', 'devolucion-anual-contrasena', 'devolucion-anual-efirma', 'contrasena-sat-id'],
+        ['¿Quién presenta declaración anual?', '¿Se quedan con mi contraseña del SAT?'],
+        [_ci('contrasena-sat-que-es', N('contrasena-sat-que-es') + ' años', 'vigencia de la Contraseña del SAT'),
+         _ci('efirma-vigencia', N('efirma-vigencia') + ' años', 'vigencia máxima del certificado de la e.firma'),
+         _ci('devolucion-anual-contrasena', P('devolucion-anual-contrasena'), 'saldo a favor que se pide con la Contraseña'),
+         _ci('devolucion-anual-efirma', P('devolucion-anual-efirma', 'maxima'), 'tope de la devolución automática, con e.firma')],
+        pendientes=['contrasena-ficha-12-cff'], cita_de=['contrasena-sat-que-es', 'devolucion-anual-efirma'])
     t['buzon'] = _tema(
         'Buzón tributario: la multa se aplica desde el %s' % F('multa-buzon-desde'), 'fiscalizacion',
         r'buzon tributario|multa.*buzon|buzon.*(sat|multa|habilit|activar|obligatorio)|medios de contacto.*sat',
@@ -702,7 +726,7 @@ def temas():
 
 
 # El orden en que el chat prueba los temas: de lo particular a lo general.
-ORDEN = ['iva_devolucion', 'sim_iva', 'sim_anual', 'sim_reg', 'sim_blindaje', 'iva7', 'resico_pm', 'resico_pf', 'intereses', 'estimulo', 'grandes', 'pendientes', 'nocambia', 'depositos', 'discrepancia', 'buzon', 'visita49', 'plazo69b', 'sellos',
+ORDEN = ['iva_devolucion', 'sim_iva', 'sim_anual', 'sim_reg', 'sim_blindaje', 'iva7', 'resico_pm', 'resico_pf', 'intereses', 'estimulo', 'grandes', 'pendientes', 'nocambia', 'depositos', 'discrepancia', 'contrasena', 'buzon', 'visita49', 'plazo69b', 'sellos',
          'plataformas', 'arrendamiento', 'recargos', 'caducidad', 'defensa', 'aguinaldo', 'subsidio', 'deducciones', 'anual', 'calendario', 'reforma']
 
 
@@ -1078,6 +1102,19 @@ def glosario():
                        'que se aplica desde el %s. Los asalariados con ingresos menores a %s en el año anterior pueden optar por no habilitarlo.'
                        % (N('buzon-tributario-que-es'), P('multa-buzon-tributario', 'minima'), P('multa-buzon-tributario', 'maxima'), F('multa-buzon-desde'), P('buzon-opcion-asalariados')),
          'ley': _ley(('buzon-tributario-que-es', 0), ('multa-buzon-tributario', 0), ('multa-buzon-desde', 0), ('buzon-opcion-asalariados', 0))},
+        {'termino': 'Contraseña del SAT (antes CIEC)',
+         'definicion': 'El mecanismo de acceso a los servicios electrónicos del SAT: tu clave del RFC más una contraseña que tú eliges. La Resolución Miscelánea Fiscal la llama solo «Contraseña» '
+                       'y la considera una firma electrónica que sustituye a la firma autógrafa, con igual valor probatorio; «CIEC» (Clave de Identificación Electrónica Confidencial) es el nombre con el que '
+                       'se le conoció antes. Tiene una vigencia de %s años desde que se genera o se actualiza por última vez, y las personas físicas mayores de edad pueden generarla o renovarla en el servicio SAT ID. '
+                       'En la declaración anual sirve para pedir la devolución automática de un saldo a favor de hasta %s; arriba de eso se pide e.firma. No es lo mismo que la e.firma.'
+                       % (N('contrasena-sat-que-es'), P('devolucion-anual-contrasena')),
+         'ley': _ley(('contrasena-sat-que-es', 0), ('contrasena-sat-id', 0), ('devolucion-anual-contrasena', 0))},
+        {'termino': 'e.firma (antes FIEL)',
+         'definicion': 'La firma electrónica avanzada del Código Fiscal de la Federación; el SAT la llama e.firma y antes se le conoció como FIEL. Los documentos digitales que las leyes fiscales obligan a presentar '
+                       'deben llevarla, salvo que una regla permita otra firma electrónica, como la Contraseña. Va amparada por un certificado con una vigencia máxima de %s años desde que se expide. '
+                       'En la declaración anual de personas físicas se pide para la devolución automática de saldos a favor de %s a %s.'
+                       % (N('efirma-vigencia'), P('devolucion-anual-efirma', 'minima'), P('devolucion-anual-efirma', 'maxima')),
+         'ley': _ley(('efirma-vigencia', 1), ('efirma-vigencia', 0), ('devolucion-anual-efirma', 0))},
         {'termino': 'Constancia de Situación Fiscal',
          'definicion': 'El documento del SAT que acompaña a tu cédula de identificación fiscal, con la que la autoridad entrega la clave del RFC. Su formato oficial está en el Anexo 1 de la '
                        'Resolución Miscelánea Fiscal y se genera en el Portal del SAT, con el trámite de la ficha %s.' % N('constancia-situacion-fiscal'),

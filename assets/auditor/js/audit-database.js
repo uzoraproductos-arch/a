@@ -8297,6 +8297,18 @@ window.AUDIT_DB = {
       "categoria": "💰 Hacendario & Deuda"
     },
     {
+      "termino": "Contraseña del SAT (antes CIEC)",
+      "definicion": "El mecanismo de acceso a los servicios electrónicos del SAT: tu clave del RFC más una contraseña que tú eliges. La Resolución Miscelánea Fiscal la llama solo «Contraseña» y la considera una firma electrónica que sustituye a la firma autógrafa, con igual valor probatorio; «CIEC» (Clave de Identificación Electrónica Confidencial) es el nombre con el que se le conoció antes. Tiene una vigencia de cuatro años desde que se genera o se actualiza por última vez, y las personas físicas mayores de edad pueden generarla o renovarla en el servicio SAT ID. En la declaración anual sirve para pedir la devolución automática de un saldo a favor de hasta $10,000; arriba de eso se pide e.firma. No es lo mismo que la e.firma.",
+      "ley": "RMF 2026, regla 2.2.1 · RMF 2026, regla 2.2.1 · RMF 2026, regla 2.3.2., fracción I",
+      "categoria": "💰 Hacendario & Deuda"
+    },
+    {
+      "termino": "e.firma (antes FIEL)",
+      "definicion": "La firma electrónica avanzada del Código Fiscal de la Federación; el SAT la llama e.firma y antes se le conoció como FIEL. Los documentos digitales que las leyes fiscales obligan a presentar deben llevarla, salvo que una regla permita otra firma electrónica, como la Contraseña. Va amparada por un certificado con una vigencia máxima de cuatro años desde que se expide. En la declaración anual de personas físicas se pide para la devolución automática de saldos a favor de $10,001 a $150,000.",
+      "ley": "CFF, art. 17-D · CFF, art. 17-D · RMF 2026, regla 2.3.2., fracción I",
+      "categoria": "💰 Hacendario & Deuda"
+    },
+    {
       "termino": "Constancia de Situación Fiscal",
       "definicion": "El documento del SAT que acompaña a tu cédula de identificación fiscal, con la que la autoridad entrega la clave del RFC. Su formato oficial está en el Anexo 1 de la Resolución Miscelánea Fiscal y se genera en el Portal del SAT, con el trámite de la ficha ficha 22/CFF.",
       "ley": "CFF, art. 27, apartado C, fracción VIII · RMF 2026, regla 2.4.9",

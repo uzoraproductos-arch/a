@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""El Simulador y Blindaje Fiscal 2027 · Cero CIEC (Ola 3, Ronda 40).
+"""El Simulador y Blindaje Fiscal 2027 · Cero Contraseña (Ola 3, Ronda 40).
 
 La página `fiscal-simulador-2027.html` (Planisferio › Financiera) hace cuatro
 cuentas en el navegador, sin subir nada: el decisor del RESICO (IVA opcional
@@ -334,12 +334,12 @@ def pagina():
          'titulo': 'Lista de blindaje ante el SAT 2027 y calendario',
          'texto': 'Lo que conviene tener en orden en 2027, con su artículo, y las fechas del año.', 'tarjetas': [], 'bloque': _m_blindaje()},
     ]
-    cero = ('<div class="fsim-cero">%s<p><b>Cero CIEC.</b> Todo se calcula en tu navegador: no pedimos tu Contraseña del SAT ni tu e.firma, y tus montos no se envían ni se guardan.</p></div>') % ico('escudo', 30)
+    cero = ('<div class="fsim-cero">%s<p><b>Cero Contraseña.</b> Todo se calcula en tu navegador: no pedimos tu Contraseña del SAT ni tu e.firma, y tus montos no se envían ni se guardan.</p></div>') % ico('escudo', 30)
     entrada = ('El IVA opcional del RESICO, tu declaración anual, qué régimen te cuesta menos ISR y lo que conviene tener en orden ante el SAT. '
                'Cada tasa, tarifa y fecha sale de la base fiscal, con su artículo y su cita; lo que aún no se publica va como pendiente.')
     return {
         'archivo': ARCHIVO, 'menu': TITULO, 'menu_archivo': 'aprende.html', 'padre': ('aprende.html', 'Aprende'), 'padre2': (ft.ARCHIVO, 'Reforma fiscal 2026 → 2027'),
-        'icono': '', 'sin_icono_lema': True, 'titulo': TITULO + ' · Cero CIEC', 'lema': 'Cuatro cuentas con las cifras oficiales de 2026 y de 2027, hechas en tu navegador',
+        'icono': '', 'sin_icono_lema': True, 'titulo': TITULO + ' · Cero Contraseña', 'lema': 'Cuatro cuentas con las cifras oficiales de 2026 y de 2027, hechas en tu navegador',
         'estilos': ['asistente.css', 'fiscal-simulador.css'], 'scripts': ['fiscal-simulador.js'], 'pestanas': True, 'primera': True,
         'pista': 'Elige un módulo.',
         'entrada': entrada,

@@ -357,7 +357,7 @@ def comparativa():
             if m:
                 return 'Hasta %s RFC%s' % (m.group(1), m.group(2) or '')
         return no
-    masivo = si if any('Cero CIEC masivo' in x for x in pyme['incluye']) else None
+    masivo = si if any('Cero Contraseña masivo' in x for x in pyme['incluye']) else None
     if masivo is None or vigia(pro) == no or vigia(pyme) == no or not any('Soporte dedicado' in x for x in med['incluye']):
         raise SystemExit('servicios_planes.py: la tabla comparativa ya no coincide con lo que incluye cada plan en PRECIO_FUNDADOR')
     con = 'Con tus tokens'
@@ -376,7 +376,7 @@ def comparativa():
     ] + [('Pilar · %s' % x[1], con, con, con, am) for x in PILARES] + [
         ('Catálogo de contratistas del gobierno, en el Modo Inspector', con, con, con, am),
         ('Tokens al mes', n(L['bienvenida']), n(pro['tokens_mes']), n(pyme['tokens_mes']), am),
-        ('Lotes XML / CSV · Cero CIEC', con, con, 'Masivo', am),
+        ('Lotes XML / CSV · Cero Contraseña', con, con, 'Masivo', am),
         ('Avisos del Vigía por correo, por RFC', no, vigia(pro), vigia(pyme), am),
         ('Dictámenes con huella SHA-256', 'Hasta %s al mes' % n(L['bienvenida'] // dic), 'Hasta %s al mes' % n(pro['tokens_mes'] // dic),
          'Hasta %s al mes' % n(pyme['tokens_mes'] // dic), am),

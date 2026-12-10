@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""El Simulador y Proyector de Cumplimiento Antilavado (LFPIORPI) · Cero CIEC (Ronda 55).
+"""El Simulador y Proyector de Cumplimiento Antilavado (LFPIORPI) · Cero Contraseña (Ronda 55).
 
 La página `pld-simulador-antilavado.html` (Planisferio › Financiera) tiene cuatro módulos que corren en el navegador,
 sin subir nada: el simulador de umbrales (¿caigo en Actividad Vulnerable?), el proyector del organigrama de cumplimiento
@@ -452,14 +452,14 @@ def pagina():
          'titulo': 'Lista de blindaje antilavado y calendario 2026–2028',
          'texto': 'Lo que conviene tener en orden, con su artículo, y las fechas oficiales.', 'tarjetas': [], 'bloque': _m_blindaje()},
     ]
-    cero = ('<div class="fsim-cero">%s<p><b>Cero CIEC.</b> Todo se calcula en tu navegador: no pedimos tu Contraseña del SAT ni tu e.firma, '
+    cero = ('<div class="fsim-cero">%s<p><b>Cero Contraseña.</b> Todo se calcula en tu navegador: no pedimos tu Contraseña del SAT ni tu e.firma, '
             'y tus montos y los datos de tus clientes no se envían ni se guardan.</p></div>') % ico('escudo', 30)
     entrada = ('Si rentas, vendes, construyes o intermedias inmuebles, o haces otra Actividad Vulnerable: desde qué monto aplica la ley antilavado, '
                'qué estructura de cumplimiento te pide, qué puede pasar si omites algo y qué fechas vienen. '
                'Cada umbral, plazo y multa sale de la base, con su artículo y su cita; lo que falta va como pendiente.')
     return {
         'archivo': ARCHIVO, 'menu': TITULO, 'menu_archivo': 'aprende.html', 'padre': ('aprende.html', 'Aprende'), 'padre2': ('aprende-auditoria.html', 'Metodología de auditoría'),
-        'icono': '', 'sin_icono_lema': True, 'titulo': TITULO + ' · Cero CIEC', 'lema': 'La ley antilavado (LFPIORPI) aplicada a tu caso, en tu navegador',
+        'icono': '', 'sin_icono_lema': True, 'titulo': TITULO + ' · Cero Contraseña', 'lema': 'La ley antilavado (LFPIORPI) aplicada a tu caso, en tu navegador',
         'estilos': ['asistente.css', 'fiscal-simulador.css', 'pld-simulador.css'], 'scripts': ['pld-simulador.js'], 'pestanas': True, 'primera': True,
         'pista': 'Elige un módulo.',
         'entrada': entrada,
