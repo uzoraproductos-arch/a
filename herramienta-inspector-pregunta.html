@@ -29,17 +29,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261210d">
-  <script src="assets/auditor/js/iconos.js?v=20261210d"></script>
-  <script src="assets/auditor/js/acceso.js?v=20261210d"></script>
-  <script src="assets/auditor/js/tokens.js?v=20261210d"></script>
-  <script src="assets/auditor/js/volver-auditor.js?v=20261210d" defer></script>
-  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261210d">
-  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261210d">
-  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261210d">
-  <link rel="stylesheet" href="assets/auditor/css/asistente.css?v=20261210d">
-  <link rel="stylesheet" href="assets/auditor/css/auditor-bento.css?v=20261210d">
-  <link rel="stylesheet" href="assets/auditor/css/fiscal-calculo.css?v=20261210d">
+  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261210f">
+  <script src="assets/auditor/js/iconos.js?v=20261210f"></script>
+  <script src="assets/auditor/js/acceso.js?v=20261210f"></script>
+  <script src="assets/auditor/js/tokens.js?v=20261210f"></script>
+  <script src="assets/auditor/js/volver-auditor.js?v=20261210f" defer></script>
+  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261210f">
+  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261210f">
+  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261210f">
+  <link rel="stylesheet" href="assets/auditor/css/asistente.css?v=20261210f">
+  <link rel="stylesheet" href="assets/auditor/css/auditor-bento.css?v=20261210f">
+  <link rel="stylesheet" href="assets/auditor/css/fiscal-calculo.css?v=20261210f">
   <meta name="google-site-verification" content="XJa6-446Q-XP9XEG1tD4fW64zEuskBF8VoTn3JnF6oE">
   <script type="application/ld+json" id="avMarca">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://auditavision.com.mx/#organizacion", "name": "Auditavisión", "url": "https://auditavision.com.mx/", "logo": {"@type": "ImageObject", "url": "https://auditavision.com.mx/assets/auditor/img/favicon-512.png", "width": 512, "height": 512}, "image": "https://auditavision.com.mx/assets/auditor/img/og-auditavision.png", "description": "Fiscalización ciudadana del gasto público en México, con documentos oficiales"}, {"@type": "WebSite", "@id": "https://auditavision.com.mx/#sitio", "name": "Auditavisión", "url": "https://auditavision.com.mx/", "inLanguage": "es-MX", "publisher": {"@id": "https://auditavision.com.mx/#organizacion"}}]}</script>
 </head>
@@ -262,7 +262,7 @@
         <p class="avb-costo" id="avbCosto" aria-live="polite"></p>
         <div class="avb-ideas" id="avbIdeas" data-lote="4">
           <div class="avb-ideas-cab">
-            <p id="avbIdeasT">Ideas para preguntar</p>
+            <button type="button" class="avb-ideas-abre" id="avbIdeasBtn" aria-expanded="true" aria-controls="avbIdeasL"><span id="avbIdeasT">Ideas para preguntar</span><svg class="avb-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
             <button type="button" class="avb-ideas-ref" id="avbIdeasRef" title="Ver otras cuatro preguntas de este modo"><svg class="avb-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.3L20 15.5"/><path d="M20 20v-4.5h-4.5"/></svg><span>Refrescar</span></button>
           </div>
           <ul class="avb-ideas-l" id="avbIdeasL" aria-labelledby="avbIdeasT">
@@ -424,7 +424,7 @@
               <button type="button" class="pa-ej" data-pa-pregunta="Dame mi estado de cuenta cívico" data-modo="ciudadano"><span aria-hidden="true">🧾</span> Dame mi estado de cuenta cívico</button>
               <button type="button" class="pa-ej" data-pa-pregunta="¿Cuánto debe Jalisco?" data-modo="ciudadano"><span aria-hidden="true">🗺️</span> ¿Cuánto debe Jalisco?</button>
               <button type="button" class="pa-ej" data-pa-pregunta="Mi estado de cuenta ambiental" data-modo="ambientalista"><span aria-hidden="true">🌎</span> Mi estado de cuenta ambiental</button>
-              <button type="button" class="pa-ej pa-ej-sabias" data-pa-pregunta="Ley catastral: no toca la tasa del predial ni la fórmula del valor catastral, pero sí manda poner al día el catastro" data-modo="periodista"><small class="pa-ej-sena">🆕 ¿Sabías esto?</small><span aria-hidden="true">🏠</span> Ley catastral: no toca la tasa del predial ni la fórmula del valor catastral,…</button>
+              <button type="button" class="pa-ej pa-ej-sabias" data-pa-pregunta="IMSS «viable hasta 2035»: consta, pero su horizonte se acortó y las reservas incluyen el fondo de pensiones de su personal" data-modo="periodista"><small class="pa-ej-sena">🆕 ¿Sabías esto?</small><span aria-hidden="true">🏥</span> IMSS «viable hasta 2035»: consta, pero su horizonte se acortó y las reservas…</button>
               <button type="button" class="pa-ej" data-pa-pregunta="¿Es cierto que con el Seguro Popular se atendieron más de 51 millones?" data-modo="periodista"><span aria-hidden="true">🔎</span> ¿Es cierto que con el Seguro Popular se atendieron más de 51 millones?</button>
               <button type="button" class="pa-ej" data-pa-pregunta="Estado de cuenta de AMLO" data-modo="inspector"><span aria-hidden="true">🏛️</span> Estado de cuenta de AMLO</button>
               <button type="button" class="pa-ej" data-pa-pregunta="¿Cuánta lana le llega a Zapopan?" data-modo="ciudadano"><span aria-hidden="true">🏙️</span> ¿Cuánta lana le llega a Zapopan?</button>
@@ -440,7 +440,7 @@
               <button type="button" class="pa-ej" data-pa-pregunta="¿Cuánto se recauda de IVA?" data-modo="ciudadano"><span aria-hidden="true">🧾</span> ¿Cuánto se recauda de IVA?</button>
               <button type="button" class="pa-ej" data-pa-pregunta="El reloj de la deuda" data-modo="ciudadano"><span aria-hidden="true">⏱️</span> El reloj de la deuda</button>
               <button type="button" class="pa-ej" data-pa-pregunta="¿Cuánto costó el Tren Maya?" data-modo="inspector"><span aria-hidden="true">🚆</span> ¿Cuánto costó el Tren Maya?</button>
-              <button type="button" class="pa-ej pa-ej-sabias" data-pa-pregunta="Veracruz: la condena de 14 millones no es por un «delito»; es un juicio civil por daño moral, y su sentencia no es pública" data-modo="periodista"><small class="pa-ej-sena">🆕 ¿Sabías esto?</small><span aria-hidden="true">⚖️</span> Veracruz: la condena de 14 millones no es por un «delito»; es un juicio civil…</button>
+              <button type="button" class="pa-ej pa-ej-sabias" data-pa-pregunta="Ley catastral: no toca la tasa del predial ni la fórmula del valor catastral, pero sí manda poner al día el catastro" data-modo="periodista"><small class="pa-ej-sena">🆕 ¿Sabías esto?</small><span aria-hidden="true">🏠</span> Ley catastral: no toca la tasa del predial ni la fórmula del valor catastral,…</button>
               <button type="button" class="pa-ej" data-pa-pregunta="¿Qué le observó la ASF al Seguro Popular?" data-modo="periodista"><span aria-hidden="true">🏥</span> ¿Qué le observó la ASF al Seguro Popular?</button>
               <button type="button" class="pa-ej" data-pa-pregunta="¿Qué es un pliego de observaciones?" data-modo="ciudadano"><span aria-hidden="true">📘</span> ¿Qué es un pliego de observaciones?</button>
               <button type="button" class="pa-ej" data-pa-pregunta="Estado de cuenta de un senador" data-modo="inspector"><span aria-hidden="true">🏛️</span> Estado de cuenta de un senador</button>
@@ -453,7 +453,7 @@
               <button type="button" class="pa-ej" data-pa-pregunta="¿Cuántos diputados hay?" data-modo="ciudadano"><span aria-hidden="true">🏛️</span> ¿Cuántos diputados hay?</button>
               <button type="button" class="pa-ej" data-pa-pregunta="¿Cuánto vale hoy el dólar?" data-modo="ciudadano"><span aria-hidden="true">💱</span> ¿Cuánto vale hoy el dólar?</button>
               <button type="button" class="pa-ej" data-pa-pregunta="¿En qué obras invirtió AMLO?" data-modo="inspector"><span aria-hidden="true">🏗️</span> ¿En qué obras invirtió AMLO?</button>
-              <button type="button" class="pa-ej pa-ej-sabias" data-pa-pregunta="Veracruz: las cuentas congeladas de trabajadores del estado vienen de un pleito con una financiera; el expediente y el número de afectados siguen sin documento" data-modo="periodista"><small class="pa-ej-sena">🆕 ¿Sabías esto?</small><span aria-hidden="true">🏦</span> Veracruz: las cuentas congeladas de trabajadores del estado vienen de un…</button>
+              <button type="button" class="pa-ej pa-ej-sabias" data-pa-pregunta="Veracruz: la condena de 14 millones no es por un «delito»; es un juicio civil por daño moral, y su sentencia no es pública" data-modo="periodista"><small class="pa-ej-sena">🆕 ¿Sabías esto?</small><span aria-hidden="true">⚖️</span> Veracruz: la condena de 14 millones no es por un «delito»; es un juicio civil…</button>
               <button type="button" class="pa-ej" data-pa-pregunta="¿Cuánto dejó por aclarar la ASF?" data-modo="periodista"><span aria-hidden="true">🔎</span> ¿Cuánto dejó por aclarar la ASF?</button>
               <button type="button" class="pa-ej" data-pa-pregunta="¿Auditarán las oficinas de los consejeros del INE?" data-modo="periodista"><span aria-hidden="true">🗳️</span> ¿Auditarán las oficinas de los consejeros del INE?</button>
               <button type="button" class="pa-ej" data-pa-pregunta="Estado de cuenta de Zapopan" data-modo="inspector"><span aria-hidden="true">🏙️</span> Estado de cuenta de Zapopan</button>
@@ -557,7 +557,7 @@
             </p>
             <p class="pa-chico" id="paSinRespNota">La lista se guarda solo en tu navegador: nadie más la ve y no se envía sola. Para hacérnosla llegar, cópiala y pégala en <a href="comunidad-tema.html" data-puerta="tema">📢 Cuéntanos lo que viste › Un tema que deberíamos investigar</a>, el botón de arriba a la izquierda.</p>
           </section>
-          <p class="pa-aviso"><b>Platico como chat, pero no invento.</b> No soy una inteligencia artificial que redacta: entiendo tu pregunta y contesto solo con cifras que la plataforma ya publicó con su documento (2,523 fichas y 2,479 municipios). Si no lo tengo, te lo digo. Tu pregunta no sale de tu navegador.</p>
+          <p class="pa-aviso"><b>Platico como chat, pero no invento.</b> No soy una inteligencia artificial que redacta: entiendo tu pregunta y contesto solo con cifras que la plataforma ya publicó con su documento (2,527 fichas y 2,479 municipios). Si no lo tengo, te lo digo. Tu pregunta no sale de tu navegador.</p>
           </div>
         </aside>
       </div>
@@ -702,7 +702,7 @@
           <li><b>1,491,009</b> <span>contratos públicos de CompraNet y ComprasMX, 2018 a 2026</span></li>
           <li><b>2,478</b> <span>municipios y alcaldías con su ficha: su cuenta, su gente y sus carpetas por fraude</span></li>
           <li><b>234</b> <span>municipios y alcaldías con su predial cotejado contra su ley, en 11 entidades</span></li>
-          <li><b>351</b> <span>documentos oficiales guardados con su huella SHA-256</span></li>
+          <li><b>354</b> <span>documentos oficiales guardados con su huella SHA-256</span></li>
         </ul>
         <span class="avb-con-nota">Conteos de los archivos de la plataforma <span class="est-chip est-derivado">auditada</span> · cada uno con su fuente en La base al día <svg class="avb-i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
@@ -710,27 +710,27 @@
         <a href="indice.html">Índice general</a>
         <a href="aviso-de-privacidad.html">Aviso de privacidad</a>
         <a href="derecho-de-replica.html">Derecho de réplica</a>
-        <span>Auditavisión · Toda cifra lleva su fuente oficial · Versión publicada: <b>20261210d</b></span>
+        <span>Auditavisión · Toda cifra lleva su fuente oficial · Versión publicada: <b>20261210f</b></span>
       </nav>
       </div>
       </details>
     </div>
   </footer>
 
-  <script src="assets/auditor/js/apartados.js?v=20261210d"></script>
-  <script src="assets/auditor/js/comunidad.js?v=20261210d"></script>
-  <script src="assets/auditor/js/auditor-bento.js?v=20261210d"></script>
-  <script src="assets/auditor/js/municipios-efipem.js?v=20261210d"></script>
-  <script src="assets/auditor/js/municipios-inversion.js?v=20261210d"></script>
-  <script src="assets/auditor/js/municipios-deuda.js?v=20261210d"></script>
-  <script src="assets/auditor/js/municipios-poblacion.js?v=20261210d"></script>
-  <script src="assets/auditor/js/municipios-fraude.js?v=20261210d"></script>
-  <script src="assets/auditor/js/asistente-base.js?v=20261210d"></script>
-  <script src="assets/auditor/js/verificador.js?v=20261210d"></script>
-  <script src="assets/auditor/js/fiscal-simulador.js?v=20261210d"></script>
-  <script src="assets/auditor/js/fiscal-calculo.js?v=20261210d"></script>
-  <script src="assets/auditor/js/asistente-charla.js?v=20261210d"></script>
-  <script src="assets/auditor/js/insp-visual.js?v=20261210d"></script>
-  <script src="assets/auditor/js/asistente.js?v=20261210d"></script>
+  <script src="assets/auditor/js/apartados.js?v=20261210f"></script>
+  <script src="assets/auditor/js/comunidad.js?v=20261210f"></script>
+  <script src="assets/auditor/js/auditor-bento.js?v=20261210f"></script>
+  <script src="assets/auditor/js/municipios-efipem.js?v=20261210f"></script>
+  <script src="assets/auditor/js/municipios-inversion.js?v=20261210f"></script>
+  <script src="assets/auditor/js/municipios-deuda.js?v=20261210f"></script>
+  <script src="assets/auditor/js/municipios-poblacion.js?v=20261210f"></script>
+  <script src="assets/auditor/js/municipios-fraude.js?v=20261210f"></script>
+  <script src="assets/auditor/js/asistente-base.js?v=20261210f"></script>
+  <script src="assets/auditor/js/verificador.js?v=20261210f"></script>
+  <script src="assets/auditor/js/fiscal-simulador.js?v=20261210f"></script>
+  <script src="assets/auditor/js/fiscal-calculo.js?v=20261210f"></script>
+  <script src="assets/auditor/js/asistente-charla.js?v=20261210f"></script>
+  <script src="assets/auditor/js/insp-visual.js?v=20261210f"></script>
+  <script src="assets/auditor/js/asistente.js?v=20261210f"></script>
 </body>
 </html>

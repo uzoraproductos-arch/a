@@ -956,7 +956,7 @@
    ],
    "consultado": "2026-12-10",
    "estado": "no abrió",
-   "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)"
+   "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1035)"
   },
   "https://iecoah.org.mx/archivos/procesos-electorales-locales/2026-2027/acuerdos-ine/1.%20INE.CG480.2026%20Acuerdo%20PyCIPEL%202026-2027.pdf": {
    "primera_vez": "2026-11-09",
@@ -2341,7 +2341,7 @@
    ],
    "consultado": "2026-12-10",
    "estado": "no abrió",
-   "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1011)"
+   "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1035)"
   },
   "https://www.comunicacionpef.hacienda.gob.mx/work/models/COMUNICACION_DEL_PEF/Documentos/2026/distribucion_gasto_UR/r03_apurog.pdf": {
    "primera_vez": "2026-10-27",
@@ -4435,6 +4435,24 @@
    "http": 200,
    "copiado": "2026-10-27"
   },
+  "https://www.imss.gob.mx/prensa/archivo/202612/631": {
+   "primera_vez": "2026-12-10",
+   "historial": [],
+   "usos": [
+    "cotejo:imss-viabilidad-2035-reservas-pasivo-laboral:1",
+    "cotejo:imss-viabilidad-2035-reservas-pasivo-laboral:4",
+    "cotejo:imss-viabilidad-2035-reservas-pasivo-laboral:5",
+    "cotejo:imss-viabilidad-2035-reservas-pasivo-laboral:6",
+    "fuente:imss-viabilidad-2035-reservas-pasivo-laboral"
+   ],
+   "consultado": "2026-12-10",
+   "estado": "copiado",
+   "sha256": "452d14d43e4e4a500751b1393071ee78e6533e965f5bbc0bc5bade272aaf36c6",
+   "bytes": 113367,
+   "tipo": "text/html",
+   "http": 200,
+   "copiado": "2026-12-10"
+  },
   "https://www.imss.gob.mx/sites/all/statics/pdf/estadisticas/memoria/2025/13-RecursosHumanosMaterialesFinancieros.xlsx": {
    "primera_vez": "2026-10-28",
    "historial": [],
@@ -4448,6 +4466,35 @@
    "tipo": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
    "http": 200,
    "copiado": "2026-10-28"
+  },
+  "https://www.imss.gob.mx/sites/all/statics/pdf/informes/20252026/12-Cap08.pdf": {
+   "primera_vez": "2026-12-10",
+   "historial": [],
+   "usos": [
+    "fuente:imss-viabilidad-2035-reservas-pasivo-laboral"
+   ],
+   "consultado": "2026-12-10",
+   "estado": "copiado",
+   "sha256": "66f063f3263d22d4a000f6833d889ce16516cc63159e3a1b1a754cb42102e1ba",
+   "bytes": 9045581,
+   "tipo": "application/pdf",
+   "http": 200,
+   "copiado": "2026-12-10"
+  },
+  "https://www.imss.gob.mx/sites/all/statics/pdf/informes/20252026/14-Cap10.pdf": {
+   "primera_vez": "2026-12-10",
+   "historial": [],
+   "usos": [
+    "cotejo:imss-viabilidad-2035-reservas-pasivo-laboral:0",
+    "fuente:imss-viabilidad-2035-reservas-pasivo-laboral"
+   ],
+   "consultado": "2026-12-10",
+   "estado": "copiado",
+   "sha256": "1476b990bde5858b3601f9d82a96f7059476255b05ca8d070e1bab53cbd07827",
+   "bytes": 8494659,
+   "tipo": "application/pdf",
+   "http": 200,
+   "copiado": "2026-12-10"
   },
   "https://www.imssbienestar.gob.mx/": {
    "primera_vez": "2026-12-09",
@@ -4801,6 +4848,16 @@
    "http": 200,
    "copiado": "2026-11-04"
   },
+  "https://www.instagram.com/lajornadaonline/": {
+   "primera_vez": "2026-12-10",
+   "historial": [],
+   "usos": [
+    "fuente:imss-viabilidad-2035-reservas-pasivo-laboral"
+   ],
+   "consultado": "2026-12-10",
+   "estado": "no abrió",
+   "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
+  },
   "https://www.instagram.com/p/DfAF4OKsLkv/": {
    "primera_vez": "2026-11-02",
    "historial": [],
@@ -4893,7 +4950,7 @@
    ],
    "consultado": "2026-12-10",
    "estado": "no abrió",
-   "error": "Forbidden"
+   "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
   },
   "https://www.jornada.com.mx/2026/10/31/estados/021n1est": {
    "primera_vez": "2026-11-02",
@@ -4917,7 +4974,7 @@
    ],
    "consultado": "2026-12-10",
    "estado": "no abrió",
-   "error": "Forbidden"
+   "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
   },
   "https://www.justice.gov/usao-edny/pr/ex-mexican-secretary-public-security-genaro-garcia-luna-sentenced-over-38-years": {
    "primera_vez": "2026-10-27",
@@ -5061,7 +5118,7 @@
    ],
    "consultado": "2026-12-10",
    "estado": "no abrió",
-   "error": "timed out"
+   "error": "[Errno 104] Connection reset by peer"
   },
   "https://www.plataformadetransparencia.org.mx/": {
    "primera_vez": "2026-10-27",

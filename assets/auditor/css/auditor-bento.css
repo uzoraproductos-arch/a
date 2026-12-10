@@ -464,7 +464,16 @@
    una columna hasta 640 px. Con una plática siguen ahí, compactas: una tira de pastillas que se desliza. */
 .avb-ideas { display: grid; gap: 10px; margin: 2px 6px 0; padding-top: 14px; border-top: 1px solid var(--avb-borde); min-width: 0; }
 .avb-ideas-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.avb-ideas-cab p { margin: 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--avb-gris); }
+/* Ronda 78: el título es un vínculo que abre y cierra la lista junto con «Refrescar». */
+.avb-ideas-abre {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px 6px 0; border: 0; background: transparent;
+  font: inherit; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--avb-azul); cursor: pointer;
+}
+.avb-ideas-abre:hover span, .avb-ideas-abre:focus-visible span { text-decoration: underline; }
+.avb-ideas-abre svg { transition: transform .15s ease; }
+.avb-ideas-abre[aria-expanded="true"] svg { transform: rotate(180deg); }
+.avb-ideas-cerrada { gap: 0; }
+.avb-ideas-cerrada .avb-ideas-l, .avb-ideas-cerrada .avb-ideas-ref { display: none; }
 .avb-ideas-ref {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px; border: 0; border-radius: 10px;
   background: transparent; color: var(--avb-azul); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
@@ -478,9 +487,7 @@
   transition: border-color .15s, background .15s;
 }
 .avb-ideas-l button:hover, .avb-ideas-l button:focus-visible { border-color: var(--avb-azul); background: #ffffff; }
-.avb-hay .avb-ideas { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; margin-top: 0; padding-top: 8px; }
-.avb-hay .avb-ideas-cab p, .avb-hay .avb-ideas-ref span { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.avb-hay .avb-ideas-ref { min-width: 44px; justify-content: center; padding: 6px; }
+.avb-hay .avb-ideas { gap: 4px; margin-top: 0; padding-top: 4px; }
 .avb-hay .avb-ideas-l { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
 .avb-hay .avb-ideas-l li { flex: none; }
 .avb-hay .avb-ideas-l button { min-height: 44px; padding: 6px 14px; border-radius: 999px; font-size: 14px; white-space: nowrap; }
@@ -489,10 +496,10 @@
 .avb-lista .avb-i { flex: none; margin-top: 2px; }
 .avb-box textarea.avb-q-lista { box-shadow: 0 0 0 3px #f5b301; border-radius: 10px; }
 @media (max-width: 980px) {
-  .avb-ideas-ref, .avb-ideas-l button, .avb-hay .avb-ideas-l button, .avb-lista { font-size: 16px; }
+  .avb-ideas-abre, .avb-ideas-ref, .avb-ideas-l button, .avb-hay .avb-ideas-l button, .avb-lista { font-size: 16px; }
 }
 @media (max-width: 640px) {
   .avb:not(.avb-hay) .avb-ideas-l { grid-template-columns: minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) { .avb-ideas-l button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .avb-ideas-l button, .avb-ideas-abre svg { transition: none; } }
 .avb-ideas[hidden], .avb-ideas-ref[hidden], .avb-lista[hidden] { display: none; }

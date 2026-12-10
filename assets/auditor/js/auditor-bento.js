@@ -59,6 +59,19 @@
       if (idRef) idRef.hidden = lotes < 2;
     }
     if (idRef) idRef.addEventListener('click', function () { if (idModo) ideas(idModo, true); });
+    /* Ronda 78: «Ideas para preguntar» es un vínculo: plegado al entrar, y al tocarlo abre la lista con «Refrescar».
+       Tras elegir una idea se vuelve a plegar. Sin JavaScript la lista queda a la vista. */
+    var idBtn = document.getElementById('avbIdeasBtn');
+    function ideasAbre(si) {
+      if (!idCaja || !idBtn) return;
+      idCaja.classList.toggle('avb-ideas-cerrada', !si);
+      idBtn.setAttribute('aria-expanded', si ? 'true' : 'false');
+    }
+    if (idBtn) {
+      ideasAbre(false);
+      idBtn.addEventListener('click', function () { ideasAbre(idCaja.classList.contains('avb-ideas-cerrada')); });
+      idCaja.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-avb-q]')) ideasAbre(false); });
+    }
 
     /* La Mesa de Trabajo: a la derecha en escritorio; cajón en pantallas angostas. */
     var mesa = document.getElementById('avbMesa'), mBtn = document.getElementById('avbMesaBtn'), mX = document.getElementById('avbMesaX'),
