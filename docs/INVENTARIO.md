@@ -7,7 +7,7 @@ La Enciclopedia queda fuera porque está congelada.
 
 | Concepto | Cantidad |
 |---|---|
-| Páginas revisadas | 872 |
+| Páginas revisadas | 873 |
 | Páginas que solo redirigen | 30 |
 | Enlaces internos a archivos que no existen | 0 |
 | Módulos del motor que se abren desde páginas (`?ir=`) | 1 destinos |
@@ -177,11 +177,11 @@ La Enciclopedia queda fuera porque está congelada.
 | `expediente-fraude-mexico.html` | Expediente: El fraude en México: víctimas y carpetas · Auditavisión | apartados.py | 66 | 0 | 5 | 2 | 6 |
 | `expediente-guaymas-gas.html` | Expediente: Guaymas y la Gaceta Parlamentaria: el proyecto de gas y su revisión ambiental · Auditavisión | apartados.py | 73 | 0 | 4 | 2 | 3 |
 | `expediente-huachicol-fiscal.html` | Expediente: Huachicol fiscal: el impuesto que no entra · Auditavisión | apartados.py | 77 | 0 | 2 | 2 | 5 |
-| `expediente-imss-bienestar-proveedores.html` | Expediente: El IMSS-Bienestar y sus proveedores · Auditavisión | apartados.py | 68 | 0 | 2 | 4 | 3 |
+| `expediente-imss-bienestar-proveedores.html` | Expediente: El IMSS-Bienestar y sus proveedores · Auditavisión | apartados.py | 73 | 0 | 2 | 4 | 3 |
 | `expediente-ine-contratos.html` | Expediente: El INE: su presupuesto, lo auditado y los contratos en revisión · Auditavisión | apartados.py | 86 | 0 | 4 | 1 | 4 |
 | `expediente-inversion-megaobras.html` | Expediente: Inversión en megaobras y rescates: 11 obras, 2 rescates y 6 sexenios · Auditavisión | apartados.py | 76 | 0 | 1 | 5 | 16 |
 | `expediente-lego-cienega.html` | Expediente: Ciénega de Flores: el dinero público alrededor de LEGO · Auditavisión | apartados.py | 62 | 0 | 2 | 3 | 1 |
-| `expediente-medicamentos-imss.html` | Expediente: Compras de medicamentos y contratos del sector salud · Auditavisión | apartados.py | 74 | 0 | 4 | 2 | 3 |
+| `expediente-medicamentos-imss.html` | Expediente: Compras de medicamentos y contratos del sector salud · Auditavisión | apartados.py | 79 | 0 | 4 | 2 | 3 |
 | `expediente-megafarmacia.html` | Expediente: Megafarmacia del Bienestar (Huehuetoca) · Auditavisión | apartados.py | 64 | 0 | 4 | 2 | 2 |
 | `expediente-publicidad-oficial.html` | Expediente: Publicidad oficial en los contratos públicos · Auditavisión | apartados.py | 63 | 0 | 1 | 5 | 3 |
 | `expediente-ramo-33.html` | Expediente: Ramo 33: el dinero para estados y municipios · Auditavisión | apartados.py | 77 | 0 | 4 | 1 | 1 |
@@ -289,6 +289,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `noticias-al-momento-huawei-gobierno-codigo-magenta.html` | ¿Huawei «digitaliza» al gobierno con acceso total al IMSS, al SAT y a Aduanas? En los contratos federales de 2025 y 2026, Huawei no aparece como proveedor · Auditavisión | apartados.py | 66 | 0 | 1 | 1 | 3 |
 | `noticias-al-momento-imss-bienestar-proveedores-adeudos.html` | IMSS-Bienestar: la protesta de contratistas es un hecho; los «más de 800 millones» son lo que ellos reclaman, y el organismo no ha publicado cuánto debe · Auditavisión | apartados.py | 65 | 0 | 1 | 1 | 2 |
 | `noticias-al-momento-imss-modalidad-40-gestores.html` | El IMSS acota la Modalidad 40: lo que dice el Diario Oficial y lo que falta probar · Auditavisión | apartados.py | 66 | 0 | 1 | 1 | 4 |
+| `noticias-al-momento-imss-viabilidad-2035-reservas-pasivo-laboral.html` | IMSS «viable hasta 2035»: consta, pero su horizonte se acortó y las reservas incluyen el fondo de pensiones de su personal · Auditavisión | apartados.py | 65 | 0 | 1 | 1 | 4 |
 | `noticias-al-momento-jalisco-gasto-federal-pef-2027.html` | Jalisco y el gasto federal: aporta el 7.5 % del PIB y recibe el 6.1 % de lo que la Federación reparte a los estados · Auditavisión | apartados.py | 69 | 0 | 1 | 1 | 3 |
 | `noticias-al-momento-ley-catastral-predial-valor-catastral.html` | Ley catastral: no toca la tasa del predial ni la fórmula del valor catastral, pero sí manda poner al día el catastro · Auditavisión | apartados.py | 65 | 0 | 1 | 1 | 2 |
 | `noticias-al-momento-lfd-2027-dnr-defensa-tren-maya-aifa.html` | ¿18 mil millones «en subsidios» para el Tren Maya y el AIFA? Es el cobro a los turistas extranjeros, y el 57 % es la parte de la Defensa, no un aumento · Auditavisión | apartados.py | 68 | 0 | 1 | 1 | 3 |
@@ -373,7 +374,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `numeros-trivia-presidentes.html` | El examen de los presidentes · Auditavisión | apartados.py | 46 | 0 | 1 | 1 | 1 |
 | `participa.html` | Comunidad · Auditavisión | apartados.py | 58 | 0 | 1 | 1 | 1 |
 | `pase-del-auditor.html` | Pase del Auditor Cívico · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
-| `pendientes.html` | Registro de pendientes · Auditavisión | apartados.py | 304 | 0 | 1 | 1 | 156 |
+| `pendientes.html` | Registro de pendientes · Auditavisión | apartados.py | 307 | 0 | 1 | 1 | 159 |
 | `periodismo-en-riesgo.html` | Periodismo en riesgo · Auditavisión | apartados.py | 46 | 0 | 12 | 6 | 1 |
 | `pilares.html` | Nuestros pilares · Auditavisión | apartados.py | 59 | 0 | 2 | 1 | 1 |
 | `planisferio-ags-administracion.html` | Su administración pública · Auditavisión | apartados.py | 67 | 0 | 15 | 6 | 1 |
@@ -940,10 +941,10 @@ Se abren con `index.html?ir=…`. Cada uno es candidato a mudarse a su propia p�
 
 ## Registro de pendientes
 
-154 fichas, cada una con su porqué, su responsable y su enlace oficial.
+157 fichas, cada una con su porqué, su responsable y su enlace oficial.
 
 ## Bóveda de evidencias
 
-Documentos en `docs/boveda/evidencias.json`: 351 copiado, 11 no abrió, 8 sin copia, 1 sustituida.
+Documentos en `docs/boveda/evidencias.json`: 354 copiado, 12 no abrió, 8 sin copia, 1 sustituida.
 
 Todos los cotejos «consta» y «matiz» tienen su evidencia.
