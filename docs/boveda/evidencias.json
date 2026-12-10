@@ -954,7 +954,7 @@
    "usos": [
     "fuente:huawei-gobierno-codigo-magenta"
    ],
-   "consultado": "2026-12-09",
+   "consultado": "2026-12-10",
    "estado": "no abrió",
    "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1035)"
   },
@@ -1096,7 +1096,7 @@
    "usos": [
     "fuente:imss-bienestar-proveedores-adeudos"
    ],
-   "consultado": "2026-12-09",
+   "consultado": "2026-12-10",
    "estado": "no abrió",
    "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
   },
@@ -1163,7 +1163,7 @@
    "usos": [
     "biblioteca:ref-conapo-proyecciones"
    ],
-   "consultado": "2026-12-09",
+   "consultado": "2026-12-10",
    "estado": "no abrió",
    "error": "Forbidden"
   },
@@ -1173,7 +1173,7 @@
    "usos": [
     "biblioteca:ref-sat-padron-rfc"
    ],
-   "consultado": "2026-12-09",
+   "consultado": "2026-12-10",
    "estado": "no abrió",
    "error": "Forbidden"
   },
@@ -1288,7 +1288,7 @@
    "usos": [
     "fuente:veracruz-dano-moral-juicio-civil-14-millones"
    ],
-   "consultado": "2026-12-09",
+   "consultado": "2026-12-10",
    "estado": "no abrió",
    "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
   },
@@ -2331,7 +2331,7 @@
    "usos": [
     "biblioteca:ref-oaj-trimestre2026"
    ],
-   "consultado": "2026-12-09",
+   "consultado": "2026-12-10",
    "estado": "no abrió",
    "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1035)"
   },
@@ -3113,6 +3113,23 @@
    "tipo": "application/pdf",
    "http": 200,
    "copiado": "2026-10-27"
+  },
+  "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGFACR.pdf": {
+   "primera_vez": "2026-12-10",
+   "historial": [],
+   "usos": [
+    "cotejo:ley-catastral-predial-valor-catastral:0",
+    "cotejo:ley-catastral-predial-valor-catastral:1",
+    "cotejo:ley-catastral-predial-valor-catastral:2",
+    "fuente:ley-catastral-predial-valor-catastral"
+   ],
+   "consultado": "2026-12-10",
+   "estado": "copiado",
+   "sha256": "782ee47c5341d70f7c07ca48480c1538b5f363eefaaa2326d88a67cb01c9bbaf",
+   "bytes": 244937,
+   "tipo": "application/pdf",
+   "http": 200,
+   "copiado": "2026-12-10"
   },
   "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGIPE.pdf": {
    "primera_vez": "2026-10-27",
@@ -4052,7 +4069,7 @@
    "usos": [
     "auditoria:inversion-megaobras"
    ],
-   "consultado": "2026-12-09",
+   "consultado": "2026-12-10",
    "estado": "no abrió",
    "error": "Not Found"
   },
@@ -4866,7 +4883,7 @@
    "usos": [
     "fuente:imss-modalidad-40-gestores"
    ],
-   "consultado": "2026-12-09",
+   "consultado": "2026-12-10",
    "estado": "no abrió",
    "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
   },
@@ -4890,7 +4907,7 @@
    "usos": [
     "fuente:oxfam-salario-minimo-recaudacion"
    ],
-   "consultado": "2026-12-09",
+   "consultado": "2026-12-10",
    "estado": "no abrió",
    "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
   },
@@ -5034,7 +5051,7 @@
    "usos": [
     "fuente:veracruz-dano-moral-juicio-civil-14-millones"
    ],
-   "consultado": "2026-12-09",
+   "consultado": "2026-12-10",
    "estado": "no abrió",
    "error": "[Errno 104] Connection reset by peer"
   },
@@ -5059,7 +5076,7 @@
    "usos": [
     "fuente:veracruz-cuentas-nomina-sofomes"
    ],
-   "consultado": "2026-12-09",
+   "consultado": "2026-12-10",
    "estado": "no abrió",
    "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
   },
@@ -5069,7 +5086,7 @@
    "usos": [
     "biblioteca:ref-sat-denuncias"
    ],
-   "consultado": "2026-12-09",
+   "consultado": "2026-12-10",
    "estado": "no abrió",
    "error": "Forbidden"
   },
@@ -5178,7 +5195,7 @@
    "usos": [
     "biblioteca:ref-presidencia-2ig"
    ],
-   "consultado": "2026-12-09",
+   "consultado": "2026-12-10",
    "estado": "no abrió",
    "error": "Forbidden"
   },
@@ -5195,6 +5212,16 @@
    "tipo": "application/pdf",
    "http": 200,
    "copiado": "2026-10-27"
+  },
+  "https://www.telediario.mx/comunidad/subira-el-predial-por-la-ley-catastral-2026": {
+   "primera_vez": "2026-12-10",
+   "historial": [],
+   "usos": [
+    "fuente:ley-catastral-predial-valor-catastral"
+   ],
+   "consultado": "2026-12-10",
+   "estado": "no abrió",
+   "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
   },
   "https://www.transparenciapresupuestaria.gob.mx/": {
    "primera_vez": "2026-10-27",

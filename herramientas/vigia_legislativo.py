@@ -99,6 +99,7 @@ LEYES = [
     ('lgpp', 'Ley General de Partidos Políticos', 'lgpp', [r'partidos politicos', r'\blgpp\b']),
     ('lss', 'Ley del Seguro Social', 'lss', [r'ley del seguro social', r'\blss\b']),
     ('lgs', 'Ley General de Salud', 'lgs', [r'ley general de salud', r'\blgs\b']),
+    ('lgfacr', 'Ley General para el Fortalecimiento y Armonización Catastral y Registral', 'lgfacr', [r'armonizacion catastral y registral', r'\blgfacr\b']),
     ('lft', 'Ley Federal del Trabajo', 'lft', [r'ley federal del trabajo', r'\blft\b']),
     ('loapf', 'Ley Orgánica de la Administración Pública Federal', 'loapf', [r'organica de la administracion publica federal', r'\bloapf\b']),
     ('lgeepa', 'Ley General del Equilibrio Ecológico y la Protección al Ambiente', 'lgeepa', [r'equilibrio ecologico', r'\blgeepa\b']),
