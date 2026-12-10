@@ -342,19 +342,21 @@ def _cab():
 
 def _ideas(ini):
     """Ronda 48: las «Ideas para preguntar», dentro de la caja. Van todas en el HTML, con su modo; se ven las cuatro
-    primeras del modo con el que abre y auditor-bento.js enseña las del modo elegido y las rota con «Refrescar»."""
+    primeras del modo con el que abre y auditor-bento.js enseña las del modo elegido y las rota con «Refrescar».
+    Ronda 78: el título es un vínculo (#avbIdeasBtn) que abre y cierra la lista junto con «Refrescar»; con JavaScript
+    abre plegado (auditor-bento.js pone avb-ideas-cerrada) y sin él la lista queda a la vista."""
     lis = '\n'.join('            <li data-avb-idea="%s"%s><button type="button" data-avb-q="%s">%s</button></li>' % (
         m, '' if m == ini and k < IDEAS_LOTE else ' hidden', _e(q), html.escape(q))
         for m in [x[0] for x in SEGMENTOS if x[0] in IDEAS] for k, q in enumerate(IDEAS[m]))
     return '''        <div class="avb-ideas" id="avbIdeas" data-lote="%d"%s>
           <div class="avb-ideas-cab">
-            <p id="avbIdeasT">Ideas para preguntar</p>
+            <button type="button" class="avb-ideas-abre" id="avbIdeasBtn" aria-expanded="true" aria-controls="avbIdeasL"><span id="avbIdeasT">Ideas para preguntar</span>%s</button>
             <button type="button" class="avb-ideas-ref" id="avbIdeasRef" title="Ver otras cuatro preguntas de este modo">%s<span>Refrescar</span></button>
           </div>
           <ul class="avb-ideas-l" id="avbIdeasL" aria-labelledby="avbIdeasT">
 %s
           </ul>
-        </div>''' % (IDEAS_LOTE, '' if ini in IDEAS else ' hidden', ico('refresca', 16), lis)
+        </div>''' % (IDEAS_LOTE, '' if ini in IDEAS else ' hidden', ico('abajo', 16), ico('refresca', 16), lis)
 
 
 def _caja():

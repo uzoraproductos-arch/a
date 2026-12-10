@@ -310,6 +310,8 @@ portada para las viejas), `acceso.js` solo las abre en el navegador de la admini
 
 **Ronda 77 (10-12-2026): el Auditor sin la insignia de la franja** (encargo del autor; matiza las Rondas 23, 24 y 34). La leyenda «Plataforma abierta · Cero CIEC · Datos oficiales» ya no va en la franja del Auditor (`_barra()` de `auditor_bento.py`) ni en su menú del celular (`.avb-lado-movil`): **no se vuelve a poner**. La franja lleva en escritorio solo «Mostrar mesa derecha», a la derecha, y en celular, la billetera. El aviso «Cero CIEC» sigue junto a «Adjuntar XML / CSV», donde hace falta. Nada más cambió.
 
+**Ronda 78 (10-12-2026): las «Ideas para preguntar», plegadas tras su vínculo** (encargo del autor, «para ir limpiando el chat»; matiza la Ronda 48). El título «Ideas para preguntar» es un vínculo (`#avbIdeasBtn`, con `aria-expanded`): **al entrar, la caja enseña solo ese renglón**; al tocarlo se despliegan abajo las cuatro preguntas del modo junto con «Refrescar», y al elegir una se vuelve a plegar. Vale igual con una plática (la tira que se desliza) y en celular. `auditor-bento.js` pone `avb-ideas-cerrada` al cargar: **sin JavaScript la lista queda a la vista**. Las preguntas, sus doce por modo y su validación contra el banco no cambian, y en el Inspector el bloque sigue oculto.
+
 **Decisión del autor, 02-11-2026.** El menú (`MENU` de `apartados.py` y su
 copia a mano en `index.html`) queda: **Auditor** (antes «Auditor Virtual»),
 **Servicios** (segunda desde el 21-11-2026, pedido del autor), **Planisferio**, **Comunidad** (con la Enciclopedia como cuarta tarjeta, tras
