@@ -257,10 +257,9 @@ def lado(actual, n_serv, en_auditor=False, pestana=''):
     if en_auditor:
         nueva = '<button type="button" class="avb-nueva" id="avbNueva">%s Nueva investigación</button>' % ico('mas', 16)
         tour = '<button type="button" class="avb-tour-btn" id="avbTourBtn">%s Cómo funciona (3 pasos)</button>' % ico('ayuda')
-        # Ronda 34: en celular, la franja del Auditor enseña la billetera, y la Mesa y la insignia viven en el menú.
+        # Ronda 34: en celular, la franja del Auditor enseña la billetera, y la Mesa vive en el menú (la insignia se quitó en la Ronda 77).
         movil = ('<div class="avb-lado-movil">\n        <button type="button" class="avb-mesa-btn-m" id="avbMesaBtnM" aria-controls="avbMesa">'
-                 '%s<span>Mostrar mesa derecha</span><i class="avb-aviso" id="avbAvisoM" hidden></i></button>\n'
-                 '        <p class="avb-insignia">%s Plataforma abierta · Cero CIEC · Datos oficiales</p>\n      </div>' % (ico('panel'), ico('check', 16)))
+                 '%s<span>Mostrar mesa derecha</span><i class="avb-aviso" id="avbAvisoM" hidden></i></button>\n      </div>' % ico('panel'))
     else:
         nueva = '<a class="avb-nueva" href="%s">%s Nueva investigación</a>' % (AUDITOR, ico('mas', 16))
         tour = '<a class="avb-tour-btn" href="%s?tour=1">%s Cómo funciona (3 pasos)</a>' % (AUDITOR, ico('ayuda'))
@@ -315,9 +314,8 @@ def _lado(n_serv):
 def _barra():
     return '''<div class="avb-barra">
         <p class="avb-barra-tk" id="avbBarraTk"><b class="avb-barra-saldo" id="avbBarraSaldo"></b><a href="%s">Canjear / Solicitar código</a></p>
-        <p class="avb-insignia">%s Plataforma abierta · Cero CIEC · Datos oficiales</p>
         <button type="button" class="avb-mesa-btn" id="avbMesaBtn" aria-controls="avbMesa" aria-expanded="false">%s<span>Mostrar mesa derecha</span><i class="avb-aviso" id="avbAviso" hidden></i></button>
-      </div>''' % (CANJE, ico('check', 16), ico('panel'))
+      </div>''' % (CANJE, ico('panel'))
 
 
 def _cab():

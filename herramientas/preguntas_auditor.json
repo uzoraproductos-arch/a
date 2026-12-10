@@ -2953,28 +2953,28 @@
    "q": "¿Cuántos contribuyentes hay en el SAT?",
    "ir": "datos-padron-sat-contribuyentes.html#pad-cuantos",
    "dice": [
-    "88,857,058"
+    "89,073,033"
    ]
   },
   {
    "q": "¿Cuántas personas morales hay registradas en el SAT?",
    "ir": "datos-padron-sat-contribuyentes.html#pad-tipos",
    "dice": [
-    "2,660,233"
+    "2,667,805"
    ]
   },
   {
    "q": "¿Cuántos contribuyentes hay en RESICO?",
    "ir": "datos-padron-sat-regimenes.html#pad-regimenes",
    "dice": [
-    "4,504,292"
+    "4,543,098"
    ]
   },
   {
    "q": "¿Cuántos contribuyentes hay en Jalisco?",
    "ir": "datos-padron-sat-estados.html#pad-estados",
    "dice": [
-    "6,453,159"
+    "6,469,910"
    ]
   },
   {

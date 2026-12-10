@@ -363,7 +363,8 @@
   .avb:not(.avb-hay) .avb-box.avb-plegada { padding-top: 8px; padding-bottom: 8px; }
   .avb:not(.avb-hay) .avb-box.avb-plegada .avb-box-cuerpo { display: none; }
 }
-@media (min-width: 981px) { .avb-barra-tk { display: none; } }
+/* Ronda 77: sin la insignia, el botón de la Mesa se queda a la derecha de la franja. */
+@media (min-width: 981px) { .avb-barra-tk { display: none; } .avb-barra .avb-mesa-btn { margin-left: auto; } }
 @media (max-width: 700px) {
   .avb-lienzo { gap: 14px; padding-top: 14px; }
   .avb-cab { gap: 10px; }
