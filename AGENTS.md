@@ -318,6 +318,8 @@ portada para las viejas), `acceso.js` solo las abre en el navegador de la admini
 
 **Ronda 81 (10-12-2026): el Auditor abre siempre limpio** (encargo del autor; matiza las Rondas 73 y 78). **En el Auditor la barra lateral abre siempre compacta (solo íconos) desde 981 px, sin importar lo que el lector haya elegido antes**: `acceso.js` pone `avb-lado-min` ahí en cada carga; el lector la expande con su botón y eso vale para esa visita, **sin dejar recuerdo** (`volver-auditor.js` no escribe `av-lado-abierto` en el Auditor). En las demás páginas sigue como en la Ronda 73: abierta la primera vez y luego como el lector la dejó. Las «Ideas para preguntar» siguen abriendo plegadas en cada carga (Ronda 78). **Nada del Auditor debe abrir desplegado solo**: la barra, las ideas y la Mesa los abre el lector.
 
+**Ronda 82 (10-12-2026): el botón de la Mesa dice «Mostrar mesa de trabajo»** (encargo del autor; matiza las Rondas 24, 34 y 52). El botón que abre la Mesa de Trabajo del Auditor (`#avbMesaBtn` y su gemelo del menú del celular) dice «Mostrar mesa de trabajo» y «Ocultar mesa de trabajo»; donde las rondas anteriores dicen «Mostrar mesa derecha», léase así.
+
 **Decisión del autor, 02-11-2026.** El menú (`MENU` de `apartados.py` y su
 copia a mano en `index.html`) queda: **Auditor** (antes «Auditor Virtual»),
 **Servicios** (segunda desde el 21-11-2026, pedido del autor), **Planisferio**, **Comunidad** (con la Enciclopedia como cuarta tarjeta, tras
