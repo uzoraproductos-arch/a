@@ -267,6 +267,14 @@
    "motivo": "La regla de la Resolución Miscelánea Fiscal que lo define no está cotejada en la base: el simulador no compara RESICO para ese perfil. Falta de integración de la plataforma.",
    "quien": "Auditavisión",
    "url": "https://www.sat.gob.mx/"
+  },
+  {
+   "id": "contrasena-ficha-12-cff",
+   "concepto": "Contraseña del SAT: cuántos caracteres lleva y en cuánto tiempo responde SAT ID (ficha de trámite 12/CFF)",
+   "estado": "pendiente",
+   "motivo": "Esos requisitos están en la ficha de trámite 12/CFF del Anexo 2 de la Resolución Miscelánea Fiscal, que aún no está cotejado en la base: no se repiten de memoria ni de una guía. Falta de integración de la plataforma.",
+   "quien": "Auditavisión",
+   "url": "https://www.sat.gob.mx/"
   }
  ]
 }

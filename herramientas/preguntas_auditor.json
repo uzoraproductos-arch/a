@@ -5402,6 +5402,32 @@
   {
    "q": "¿Cuánto es el pasivo laboral del IMSS?",
    "ir": "noticias-auditavision.html#col-imss-viabilidad-2035-reservas-pasivo-laboral"
+  },
+  {
+   "q": "¿Qué es la CIEC del SAT?",
+   "ir": "fiscal-reforma-2027.html#fiscalizacion",
+   "dice": [
+    "Ya no se llama CIEC",
+    "Sí vence",
+    "e.firma"
+   ]
+  },
+  {
+   "q": "¿Cuál es la vigencia de la Contraseña del SAT?",
+   "ir": "fiscal-reforma-2027.html#fiscalizacion",
+   "dice": [
+    "cuatro años",
+    "igual valor probatorio"
+   ]
+  },
+  {
+   "q": "¿Cuál es la diferencia entre la Contraseña del SAT y la e.firma?",
+   "ir": "fiscal-reforma-2027.html#fiscalizacion",
+   "dice": [
+    "firma electrónica avanzada",
+    "saldo a favor",
+    "SAT ID"
+   ]
   }
  ]
 }
