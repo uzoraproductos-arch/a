@@ -169,7 +169,10 @@
     }
     function ladoPon(min) {
       raiz.classList.toggle('avb-lado-min', min);
-      try { localStorage.setItem('av-lado-abierto', min ? '0' : '1'); } catch (e) { /* sin almacenamiento */ }
+      /* Ronda 81: en el Auditor la barra abre siempre compacta; ahí el botón no deja recuerdo. */
+      if (!/(^|\/)herramienta-inspector-pregunta\.html$/.test(location.pathname)) {
+        try { localStorage.setItem('av-lado-abierto', min ? '0' : '1'); } catch (e) { /* sin almacenamiento */ }
+      }
       ladoPinta();
     }
     ladoPinta();

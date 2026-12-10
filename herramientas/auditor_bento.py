@@ -8,7 +8,7 @@ Ronda 24 (25-11-2026, decisión del autor): **la Estación de Auditoría en tres
 - **Izquierda**: la barra lateral de la Ronda 23 (marca, los seis destinos, con la Biblioteca al final, «Tu portafolio»,
   «Cómo funciona (3 pasos)» y la cuenta que llena acceso.js).
 - **Centro**: el Auditor, con la imagen de la entrada de fondo bajo un velo claro (su huella es la de
-  acceso.FOTO_ENTRADA), una barra fina (insignia y «Mostrar / Ocultar mesa derecha»), el encabezado editorial (logo,
+  acceso.FOTO_ENTRADA), una barra fina (insignia y «Mostrar / Ocultar mesa de trabajo»), el encabezado editorial (logo,
   «¿Quiénes somos?» de acceso.QUIENES_ENTRADA y las preguntas de acceso.PREGUNTAS_ENTRADA, una cada 4 s: **se cambian
   allá, nunca aquí**), la única caja (con «Probar XML de muestra», que arma en el navegador un CFDI ficticio con RFC
   genéricos del SAT), los ejemplos, la plática y el lector local.
@@ -159,7 +159,7 @@ TOUR = [('avbForm', 'La caja del Auditor y sus cuatro modos',
          'Adjunta tus XML o un CSV de RFC, o prueba con el XML de muestra. Se leen en este navegador: nada se sube.'),
         ('avbMesa', 'La Mesa de Trabajo',
          'Aquí están las Herramientas y el Expediente vivo: las fuentes de cada respuesta, tu dictamen y tu portafolio. '
-         'En pantallas angostas se abre con «Mostrar mesa derecha».')]
+         'En pantallas angostas se abre con «Mostrar mesa de trabajo».')]
 # Los conteos del pie (claves de monetizacion.contadores()).
 CONTEOS = ('69b', 'contratos', 'municipios', 'predial', 'boveda')
 ACEPTA = '.xml,.csv,.txt,text/xml,application/xml,text/csv,text/plain'
@@ -259,7 +259,7 @@ def lado(actual, n_serv, en_auditor=False, pestana=''):
         tour = '<button type="button" class="avb-tour-btn" id="avbTourBtn">%s Cómo funciona (3 pasos)</button>' % ico('ayuda')
         # Ronda 34: en celular, la franja del Auditor enseña la billetera, y la Mesa vive en el menú (la insignia se quitó en la Ronda 77).
         movil = ('<div class="avb-lado-movil">\n        <button type="button" class="avb-mesa-btn-m" id="avbMesaBtnM" aria-controls="avbMesa">'
-                 '%s<span>Mostrar mesa derecha</span><i class="avb-aviso" id="avbAvisoM" hidden></i></button>\n      </div>' % ico('panel'))
+                 '%s<span>Mostrar mesa de trabajo</span><i class="avb-aviso" id="avbAvisoM" hidden></i></button>\n      </div>' % ico('panel'))
     else:
         nueva = '<a class="avb-nueva" href="%s">%s Nueva investigación</a>' % (AUDITOR, ico('mas', 16))
         tour = '<a class="avb-tour-btn" href="%s?tour=1">%s Cómo funciona (3 pasos)</a>' % (AUDITOR, ico('ayuda'))
@@ -314,7 +314,7 @@ def _lado(n_serv):
 def _barra():
     return '''<div class="avb-barra">
         <p class="avb-barra-tk" id="avbBarraTk"><b class="avb-barra-saldo" id="avbBarraSaldo"></b><a href="%s">Canjear / Solicitar código</a></p>
-        <button type="button" class="avb-mesa-btn" id="avbMesaBtn" aria-controls="avbMesa" aria-expanded="false">%s<span>Mostrar mesa derecha</span><i class="avb-aviso" id="avbAviso" hidden></i></button>
+        <button type="button" class="avb-mesa-btn" id="avbMesaBtn" aria-controls="avbMesa" aria-expanded="false">%s<span>Mostrar mesa de trabajo</span><i class="avb-aviso" id="avbAviso" hidden></i></button>
       </div>''' % (CANJE, ico('panel'))
 
 
