@@ -956,7 +956,7 @@
    ],
    "consultado": "2026-12-10",
    "estado": "no abrió",
-   "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1035)"
+   "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)"
   },
   "https://iecoah.org.mx/archivos/procesos-electorales-locales/2026-2027/acuerdos-ine/1.%20INE.CG480.2026%20Acuerdo%20PyCIPEL%202026-2027.pdf": {
    "primera_vez": "2026-11-09",
@@ -1097,8 +1097,12 @@
     "fuente:imss-bienestar-proveedores-adeudos"
    ],
    "consultado": "2026-12-10",
-   "estado": "no abrió",
-   "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
+   "estado": "copiado",
+   "sha256": "2e85d2f134efc798aa81f1d7e54276ab5df76ce339b060ede21f1aeca1ab0574",
+   "bytes": 72933,
+   "tipo": "text/html",
+   "http": 200,
+   "copiado": "2026-12-10"
   },
   "https://latinus.us/mexico/2026/10/12/en-dos-horas-diputados-de-la-4t-asignan-18-mil-millones-de-pesos-mas-para-tren-maya-aifa-en-2027-186856.html": {
    "primera_vez": "2026-11-02",
@@ -1289,8 +1293,12 @@
     "fuente:veracruz-dano-moral-juicio-civil-14-millones"
    ],
    "consultado": "2026-12-10",
-   "estado": "no abrió",
-   "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
+   "estado": "copiado",
+   "sha256": "377108ca210452e553a104749445e9ba57d4f94e4314f03d4c33535a24fa83c4",
+   "bytes": 377628,
+   "tipo": "text/html",
+   "http": 200,
+   "copiado": "2026-12-10"
   },
   "https://www.asf.gob.mx/": {
    "primera_vez": "2026-10-27",
@@ -2333,7 +2341,7 @@
    ],
    "consultado": "2026-12-10",
    "estado": "no abrió",
-   "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1035)"
+   "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1011)"
   },
   "https://www.comunicacionpef.hacienda.gob.mx/work/models/COMUNICACION_DEL_PEF/Documentos/2026/distribucion_gasto_UR/r03_apurog.pdf": {
    "primera_vez": "2026-10-27",
@@ -4885,7 +4893,7 @@
    ],
    "consultado": "2026-12-10",
    "estado": "no abrió",
-   "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
+   "error": "Forbidden"
   },
   "https://www.jornada.com.mx/2026/10/31/estados/021n1est": {
    "primera_vez": "2026-11-02",
@@ -4909,7 +4917,7 @@
    ],
    "consultado": "2026-12-10",
    "estado": "no abrió",
-   "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
+   "error": "Forbidden"
   },
   "https://www.justice.gov/usao-edny/pr/ex-mexican-secretary-public-security-genaro-garcia-luna-sentenced-over-38-years": {
    "primera_vez": "2026-10-27",
@@ -5053,7 +5061,7 @@
    ],
    "consultado": "2026-12-10",
    "estado": "no abrió",
-   "error": "[Errno 104] Connection reset by peer"
+   "error": "timed out"
   },
   "https://www.plataformadetransparencia.org.mx/": {
    "primera_vez": "2026-10-27",
@@ -5077,8 +5085,12 @@
     "fuente:veracruz-cuentas-nomina-sofomes"
    ],
    "consultado": "2026-12-10",
-   "estado": "no abrió",
-   "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
+   "estado": "copiado",
+   "sha256": "31143a579b4bdf31a4cd0d11ffa88c393e85289cba0322a574558808f7967e74",
+   "bytes": 260892,
+   "tipo": "text/html",
+   "http": 200,
+   "copiado": "2026-12-10"
   },
   "https://www.sat.gob.mx/aplicacion/operacion/50409/denuncias-sat": {
    "primera_vez": "2026-10-27",
@@ -5220,8 +5232,12 @@
     "fuente:ley-catastral-predial-valor-catastral"
    ],
    "consultado": "2026-12-10",
-   "estado": "no abrió",
-   "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
+   "estado": "copiado",
+   "sha256": "f6c9227b2aa40155d86fcf000218ed554e7f29dd54f2aedca82643347583f026",
+   "bytes": 116549,
+   "tipo": "text/html",
+   "http": 200,
+   "copiado": "2026-12-10"
   },
   "https://www.transparenciapresupuestaria.gob.mx/": {
    "primera_vez": "2026-10-27",
