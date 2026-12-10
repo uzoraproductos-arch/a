@@ -1,5 +1,5 @@
 {
- "actualizado": "09-12-2026",
+ "actualizado": "10-12-2026",
  "nota": "Lo que junta herramientas/vigia_legislativo.py del sumario del DOF y del índice de Leyes Federales Vigentes de la Cámara de Diputados, sin verificar: solo título, fecha y liga, nunca el texto de la reforma. Cada hallazgo queda «por cotejar» hasta que una persona lo revisa; los avisos dicen qué módulo de Auditavisión cita una reforma anterior a la vigente.",
  "fuentes": {
   "dof": "https://dof.gob.mx/sumario.xml",
@@ -308,6 +308,13 @@
    "reforma": "15-01-2026",
    "liga": "https://www.diputados.gob.mx/LeyesBiblio/ref/lgs.htm",
    "pdf": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGS.pdf"
+  },
+  "lgfacr": {
+   "nombre": "LEY General para el Fortalecimiento y Armonización Catastral y Registral",
+   "publicada": "23-10-2026",
+   "reforma": "23-10-2026",
+   "liga": "https://www.diputados.gob.mx/LeyesBiblio/ref/lgfacr.htm",
+   "pdf": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGFACR.pdf"
   },
   "lft": {
    "nombre": "LEY Federal del Trabajo",
