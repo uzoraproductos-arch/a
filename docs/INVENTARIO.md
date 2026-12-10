@@ -944,6 +944,6 @@ Se abren con `index.html?ir=…`. Cada uno es candidato a mudarse a su propia p�
 
 ## Bóveda de evidencias
 
-Documentos en `docs/boveda/evidencias.json`: 347 copiado, 15 no abrió, 8 sin copia, 1 sustituida.
+Documentos en `docs/boveda/evidencias.json`: 351 copiado, 11 no abrió, 8 sin copia, 1 sustituida.
 
 Todos los cotejos «consta» y «matiz» tienen su evidencia.
