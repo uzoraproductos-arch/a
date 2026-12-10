@@ -114,7 +114,7 @@ en lo publicado. Los cuatro candados no cambian; cambia quién busca.
 - **Tope de costo:** tres rondas de herramientas, tres llamadas por ronda; a la
   cuarta vuelta va `tool_choice: none`. Pasados 75 segundos ya no abre otra ronda.
   Además del tope general, el agente tiene el suyo: 4 consultas por minuto y 40 por día.
-- **Cero CIEC:** la pregunta llega al modelo sin correo, CURP, RFC ni teléfono
+- **Cero Contraseña:** la pregunta llega al modelo sin correo, CURP, RFC ni teléfono
   (`sinIdentidad()`), y en `consultas_ia` se guarda además sin montos (`anonimo()`),
   con `agente`, `herramientas` (solo sus nombres), `datos` y `rondas`
   (migración `20261128000002_agente_lector.sql`).

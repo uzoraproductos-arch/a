@@ -55,7 +55,7 @@
     if (lugar) lugar.hidden = !d.lugar;
     if (rfcCaja) rfcCaja.hidden = !d.patri;
     var ciec = $('svMostCiec');
-    if (ciec) ciec.hidden = !d.suelta;  // Ronda 26: el sello «Cero CIEC» va con los servicios que reciben archivos
+    if (ciec) ciec.hidden = !d.suelta;  // Ronda 26: el sello «Cero Contraseña» va con los servicios que reciben archivos
     if (suelta) {
       suelta.hidden = !d.suelta;
       if (d.suelta) { sueltaTx.textContent = d.suelta.tx; arch.setAttribute('accept', d.suelta.acepta); }
@@ -294,7 +294,7 @@
   function recibe(fs) {
     var d = D[sel.value];
     if (!d || !d.suelta || !fs || !fs.length) return;
-    /* Ronda 27A: tus archivos son un lote Cero CIEC (tokens.js); el mismo lote no se cobra dos veces. */
+    /* Ronda 27A: tus archivos son un lote Cero Contraseña (tokens.js); el mismo lote no se cobra dos veces. */
     var firma = Array.prototype.map.call(fs, function (f) { return f.name + ':' + (f.size || 0); }).sort().join('|');
     if (window.AvTokens && !window.AvTokens.cobra('lote', firma)) { if (arch) arch.value = ''; return; }
     archivos = fs;

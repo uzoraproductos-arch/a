@@ -1,4 +1,4 @@
-/* Simulador y Proyector de Cumplimiento Antilavado (LFPIORPI) · Cero CIEC (Ronda 55).
+/* Simulador y Proyector de Cumplimiento Antilavado (LFPIORPI) · Cero Contraseña (Ronda 55).
    Todo se calcula en el navegador: nada de lo que el lector escribe se envía ni se guarda.
    Aquí no hay ninguna cifra de la ley: umbrales, multas, plazos y fechas llegan en #psDatos, que
    herramientas/pld_simulador.py arma desde docs/pld-2027/ y la UMA de docs/fiscal-2027/. Las fórmulas son

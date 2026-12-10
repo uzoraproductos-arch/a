@@ -142,7 +142,7 @@ ACCESOS = [
      'Antes de comprar o rentar: el predial de su ley, el Índice SHF y con quién firmas.', 'simulacion', ('consumo', 'semaforo')),
     ('escudo', 'Prevención', 'Contrapartes y 69-B',
      'Tu cartera contra las listas del SAT, Sancionados, la OFAC y la ONU.', 'contrapartes', ('consumo', 'servicio')),
-    ('factura', 'Facturas', 'Facturas XML · Cero CIEC',
+    ('factura', 'Facturas', 'Facturas XML · Cero Contraseña',
      'Tus CFDI y recibos revisados por proveedor, con su cruce con la 69-B.', 'facturas', ('consumo', 'lote')),
     ('edificio', 'Proveedores', 'Catálogo de contratistas',
      'Los contratos de una empresa con el gobierno, la 69-B, Sancionados y la ASF.', 'h:contratos-publicos.html', ('consumo', 'servicio')),
@@ -380,7 +380,7 @@ def _caja():
         <div class="avb-box-abajo">
           <div class="avb-adjuntos" id="avbAdjuntos">
             <label class="avb-adjunta" id="avbSuelta" for="avbArch" title="Se leen en tu navegador: nada se sube y nunca te pedimos la Contraseña del SAT">
-              %s<span>Adjuntar XML / CSV <small>· Cero CIEC</small></span>
+              %s<span>Adjuntar XML / CSV <small>· Cero Contraseña</small></span>
               <input type="file" id="avbArch" multiple accept="%s">
             </label>
             <button type="button" class="avb-muestra" id="avbMuestra" title="Una factura ficticia, armada en tu navegador con RFC genéricos de prueba del SAT">%s<span>Probar XML de muestra</span></button>

@@ -74,7 +74,7 @@ PRECIO_FUNDADOR = {
                 ('inspector', 'Pregunta en el Modo Inspector · Pro', 17),
                 ('servicio', 'Revisión de un servicio o de una de sus herramientas (simulador, lector o calculadora) en el Modo Inspector', 17),
                 ('semaforo', 'Semáforo Patrimonial completo', 17),
-                ('lote', 'Lote XML / CSV · Cero CIEC, con tus archivos', 17)],
+                ('lote', 'Lote XML / CSV · Cero Contraseña, con tus archivos', 17)],
     # Lo que nunca gasta tokens: la lectura abierta (y lo que Google indexa).
     'gratis': ['Probar el XML de muestra', 'El Planisferio', 'El Noticiero', 'Las Auditorías en imágenes', 'La Biblioteca',
                'Abrir una página de la plataforma desde el Auditor'],
@@ -84,7 +84,7 @@ PRECIO_FUNDADOR = {
          'incluye': ['150 tokens al mes', 'Avisos del Vigía por correo, hasta 25 RFC (próximamente)', 'Portafolio ampliado en la nube (próximamente)']},
         {'id': 'pyme', 'nombre': 'Plan PyME / Despacho', 'precio': 699, 'regular': 999, 'anual': 6990, 'tokens_mes': 1000,
          'para': 'Empresas, despachos contables y áreas de cumplimiento.',
-         'incluye': ['1,000 tokens al mes', 'Escudo Cero CIEC masivo', 'Avisos del Vigía por correo, hasta 250 RFC (próximamente)',
+         'incluye': ['1,000 tokens al mes', 'Escudo Cero Contraseña masivo', 'Avisos del Vigía por correo, hasta 250 RFC (próximamente)',
                      'Hasta 100 dictámenes al mes con tus 1,000 tokens']},
     ],
     'medida': {'nombre': 'Gobierno / Corporativo', 'desde': 2500,

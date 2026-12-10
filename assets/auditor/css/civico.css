@@ -1394,7 +1394,7 @@ table.sa-rangos tbody th { font-weight: 600; }
 .nav-menu-ingresar .mega-menu-trigger { font-weight: 700; }
 .av-inf { color: #c8a032; font-weight: 800; }
 
-/* Ronda 26 (26-11-2026): el sello «Cero CIEC · 100 % en tu navegador» (cero_ciec() de insp_factura.py).
+/* Ronda 26 (26-11-2026): el sello «Cero Contraseña · 100 % en tu navegador» (cero_ciec() de insp_factura.py).
    Lo llevan el Lector de facturas y el panel de servicios-revisa.html en facturas, nómina y contrapartes. */
 .cero-ciec { display: flex; align-items: center; gap: 12px; margin: 12px 0; padding: 12px 14px; border-radius: 12px;
   background: #eef6f0; border: 1px solid #9fcfae; color: #17432a; line-height: 1.45; text-align: left; }

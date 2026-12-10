@@ -508,7 +508,7 @@ def temas():
          % (P('devolucion-anual-contrasena'), P('devolucion-anual-efirma', 'minima'), P('devolucion-anual-efirma', 'maxima'), liga('devolucion-anual-efirma')),
          '<b>Cómo se tramita:</b> las personas físicas mayores de edad pueden generarla, actualizarla o renovarla en el servicio SAT ID, con la %s del Anexo de trámites (%s).'
          % (N('contrasena-sat-id'), liga('contrasena-sat-id')),
-         'En Auditavisión, «Cero CIEC» quiere decir que ningún servicio te pide esa Contraseña ni tu e.firma, y que tus archivos se leen en tu navegador.'],
+         'En Auditavisión, el sello «Cero Contraseña» (antes «Cero CIEC») quiere decir que ningún servicio te pide esa Contraseña ni tu e.firma, y que tus archivos se leen en tu navegador.'],
         ['contrasena-sat-que-es', 'efirma-vigencia', 'devolucion-anual-contrasena', 'devolucion-anual-efirma', 'contrasena-sat-id'],
         ['¿Quién presenta declaración anual?', '¿Se quedan con mi contraseña del SAT?'],
         [_ci('contrasena-sat-que-es', N('contrasena-sat-que-es') + ' años', 'vigencia de la Contraseña del SAT'),

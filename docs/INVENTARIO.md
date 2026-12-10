@@ -193,8 +193,8 @@ La Enciclopedia queda fuera porque está congelada.
 | `expediente-tren-toluca.html` | Expediente: Tren Interurbano México-Toluca «El Insurgente» · Auditavisión | apartados.py | 64 | 0 | 2 | 4 | 2 |
 | `expedientes-investigacion.html` | Centro de Investigaciones · Auditavisión | apartados.py | 259 | 0 | 1 | 1 | 1 |
 | `expedientes.html` | Los casos por aclarar · Auditavisión | apartados.py | 50 | 0 | 1 | 1 | 1 |
-| `fiscal-reforma-2027.html` | Reforma fiscal 2027: RESICO, IVA y calendario SAT · Auditavisión | apartados.py | 49 | 0 | 93 | 26 | 22 |
-| `fiscal-simulador-2027.html` | Simulador RESICO 2027, IVA y declaración anual · Auditavisión | apartados.py | 54 | 0 | 40 | 16 | 24 |
+| `fiscal-reforma-2027.html` | Reforma fiscal 2027: RESICO, IVA y calendario SAT · Auditavisión | apartados.py | 49 | 0 | 93 | 26 | 23 |
+| `fiscal-simulador-2027.html` | Simulador RESICO 2027, IVA y declaración anual · Auditavisión | apartados.py | 54 | 0 | 40 | 16 | 25 |
 | `fuentes-del-auditor.html` | Fuentes del auditor · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
 | `fuentes-oficiales.html` | Referencias · Auditavisión | apartados.py | 53 | 0 | 1 | 1 | 1 |
 | `garantias-brujula.html` | La brújula: ¿a qué puerta toco? · Auditavisión | apartados.py | 56 | 0 | 1 | 1 | 1 |
@@ -374,7 +374,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `numeros-trivia-presidentes.html` | El examen de los presidentes · Auditavisión | apartados.py | 46 | 0 | 1 | 1 | 1 |
 | `participa.html` | Comunidad · Auditavisión | apartados.py | 58 | 0 | 1 | 1 | 1 |
 | `pase-del-auditor.html` | Pase del Auditor Cívico · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
-| `pendientes.html` | Registro de pendientes · Auditavisión | apartados.py | 307 | 0 | 1 | 1 | 159 |
+| `pendientes.html` | Registro de pendientes · Auditavisión | apartados.py | 310 | 0 | 1 | 1 | 160 |
 | `periodismo-en-riesgo.html` | Periodismo en riesgo · Auditavisión | apartados.py | 46 | 0 | 12 | 6 | 1 |
 | `pilares.html` | Nuestros pilares · Auditavisión | apartados.py | 59 | 0 | 2 | 1 | 1 |
 | `planisferio-ags-administracion.html` | Su administración pública · Auditavisión | apartados.py | 67 | 0 | 15 | 6 | 1 |
@@ -941,7 +941,7 @@ Se abren con `index.html?ir=…`. Cada uno es candidato a mudarse a su propia p�
 
 ## Registro de pendientes
 
-157 fichas, cada una con su porqué, su responsable y su enlace oficial.
+158 fichas, cada una con su porqué, su responsable y su enlace oficial.
 
 ## Bóveda de evidencias
 

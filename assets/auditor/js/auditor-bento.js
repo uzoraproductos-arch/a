@@ -1,6 +1,6 @@
 /* La página del Auditor: lo que se mueve en la Estación (herramientas/auditor_bento.py).
    Ronda 21 (25-11-2026): los cuatro modos, el portafolio y el lector local. Ronda 22: una sola caja.
-   Ronda 23: la caja con los modos arriba y «Adjuntar XML / CSV · Cero CIEC» abajo; sin emojis.
+   Ronda 23: la caja con los modos arriba y «Adjuntar XML / CSV · Cero Contraseña» abajo; sin emojis.
    Ronda 24 (25-11-2026, decisión del autor): la Estación de Auditoría en tres paneles.
    - La Mesa de Trabajo (derecha) se oculta y se muestra; en pantallas de menos de 1100 px va oculta y abre como cajón.
    - «Expediente vivo»: al contestar el Auditor, lee de la última respuesta del chat sus ligas a documentos, su
@@ -621,7 +621,7 @@
       window.addEventListener('storage', function (ev) { if (ev.key === 'av-portafolio') marcaRespuestas(); });
     }
 
-    /* Adjuntar XML / CSV · Cero CIEC: el botón de la caja, soltarlos sobre la caja o el XML de muestra. */
+    /* Adjuntar XML / CSV · Cero Contraseña: el botón de la caja, soltarlos sobre la caja o el XML de muestra. */
     var arch = document.getElementById('avbArch'), caja = document.getElementById('avbLector'), marco = document.getElementById('avbMarco'),
       pend = null, campoId = null;
     var APPS = { xml: ['herramienta-inspector-factura.html', 'cfArchivos'], csv: ['herramienta-inspector-padron.html#lote', 'pdArch'] };
@@ -640,7 +640,7 @@
     }
     function recibe(fs, muestra) {
       if (!fs || !fs.length) return;
-      /* Ronda 27A: tus propios archivos son un lote Cero CIEC (tokens.js); el XML de muestra es gratis. El mismo lote dos
+      /* Ronda 27A: tus propios archivos son un lote Cero Contraseña (tokens.js); el XML de muestra es gratis. El mismo lote dos
          veces no se cobra dos veces (la huella es de los nombres y tamaños, nunca del contenido). */
       var firma = Array.prototype.map.call(fs, function (f) { return f.name + ':' + (f.size || 0); }).sort().join('|');
       if (!muestra && window.AvTokens && !window.AvTokens.cobra('lote', firma)) { if (arch) arch.value = ''; return; }

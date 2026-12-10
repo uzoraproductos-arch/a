@@ -1,4 +1,4 @@
-/* Simulador y Blindaje Fiscal 2027 · Cero CIEC (Ola 3, Ronda 40).
+/* Simulador y Blindaje Fiscal 2027 · Cero Contraseña (Ola 3, Ronda 40).
    Todo se calcula en el navegador: nada de lo que el lector escribe se envía ni se guarda.
    Aquí no hay ninguna cifra fiscal: tasas, tarifas, topes y fechas llegan en #fsDatos, que
    herramientas/fiscal_simulador.py arma desde docs/fiscal-2027/. Las fórmulas son gemelas de

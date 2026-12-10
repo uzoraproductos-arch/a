@@ -102,7 +102,7 @@ def chat():
         '<div class="pd-tiempo"><p><b>Cuatro diferencias que puedes verificar</b></p><ul class="pa-lista">'
         '<li><b>Cada cifra trae su documento y su estado.</b> %s es la que se tomó tal cual de su documento oficial; %s, la que calculamos con cifras oficiales, '
         'con la operación a la vista; %s, la que nadie ha publicado, con el nombre de quien la debe.%s</li>'
-        '<li><b>Tus archivos no salen de tu navegador.</b> Las herramientas Cero CIEC leen tus facturas XML y tus listas ahí mismo: nada se sube, '
+        '<li><b>Tus archivos no salen de tu navegador.</b> Las herramientas Cero Contraseña leen tus facturas XML y tus listas ahí mismo: nada se sube, '
         'y nunca te pedimos la Contraseña del SAT ni la e.firma. Si pides la redacción con IA, tu pregunta viaja sin RFC, CURP, correo ni teléfono; '
         'lo explica el <a href="aviso-de-privacidad.html#ia">aviso de privacidad</a>.</li>'
         '<li><b>Te llevas una ficha o un dictamen que se puede comprobar.</b> Cada uno lleva folio y huella SHA-256: quien abra su enlace lo vuelve a armar con la misma base, '
@@ -153,7 +153,7 @@ def prueba():
     for mala in ('alucina', 'miente', 'mentir', 'no sirve', 'inútil', 'peor que', 'Ficha técnica de un ente', 'herramienta-calculadora'):
         if mala.lower() in d['h'].lower():
             raise SystemExit('diferencia.py --prueba: la respuesta no debe decir «%s»' % mala)
-    for debe in ('ChatGPT, Gemini, Claude o Copilot', 'una IA general es mejor', 'SHA-256', 'Cero CIEC', 'carpetas de investigación', 'est-pendiente'):
+    for debe in ('ChatGPT, Gemini, Claude o Copilot', 'una IA general es mejor', 'SHA-256', 'Cero Contraseña', 'carpetas de investigación', 'est-pendiente'):
         if debe not in d['h']:
             raise SystemExit('diferencia.py --prueba: la respuesta dejó de decir «%s»' % debe)
     # 4. Las ligas existen y los chips están en el banco.
