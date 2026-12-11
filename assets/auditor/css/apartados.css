@@ -1352,3 +1352,26 @@ body.nt-papel .av-al-nota { color: #3d382f; opacity: 1; }
 .av-wa { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .5rem 1rem; border: 1px solid currentColor; border-radius: 999px; font-size: 1rem; font-weight: 700; text-decoration: none; color: inherit; }
 .av-wa svg { flex: none; }
 .av-wa-fila { margin: 1.25rem 0 0; }
+
+/* Ronda 83 (11-12-2026): Megaobras y Costo Ambiental llevan el encabezado limpio de las páginas recientes
+   (apartados.CAB_LIMPIA): el fondo claro de siempre, sin ilustración ni insignia, y un filete del color de su rubro. */
+.apartado-cab.herr-limpia { border-bottom: 3px solid var(--tarjeta, var(--civ-gris-borde)); }
+.apartado-cab.herr-limpia.rubro-obras { --tarjeta: var(--rubro-obras-raya); }
+.apartado-cab.herr-limpia.rubro-ambiente { --tarjeta: var(--rubro-ambiente); }
+.apartado-cab.herr-limpia .apartado-lema { color: var(--civ-azul); }
+
+/* Ronda 83: lo que se toca mide al menos 44 px y lo que se escribe va a 16 px (para que el celular no acerque la
+   pantalla) en los simuladores del presupuesto y del Paquete, y en Crisis ambientales; una tabla ancha se desliza
+   dentro de su marco, nunca empuja la página. */
+.sz .sz-btn, .sz .sz-ejemplo select, .sz .sz-nombre, .sz .sz-caja input { min-height: 44px; box-sizing: border-box; }
+.sz .sz-ejemplo select, .sz .sz-nombre, .sz .sz-caja input { font-size: 16px; }
+.sz .sz-quitar { min-width: 44px; min-height: 44px; }
+.pm-escs .pm-esc { min-height: 44px; }
+.pm-pal input[type=range] { min-height: 44px; margin: 0; }
+.np-saltos-arriba { min-height: 44px; line-height: 44px; }
+button.cr-ej { min-height: 44px; }
+.mc-marco { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 700px) {
+  /* En celular, el primer bloque no se pega al filete del encabezado. */
+  .apartado-cab.herr-limpia + .apartado-cuerpo, .apartado-cuerpo:has(> .apartado-seccion > .sz) { padding-top: 16px; }
+}

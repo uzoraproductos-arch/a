@@ -10,7 +10,7 @@ La Enciclopedia queda fuera porque está congelada.
 | Páginas revisadas | 873 |
 | Páginas que solo redirigen | 30 |
 | Enlaces internos a archivos que no existen | 0 |
-| Módulos del motor que se abren desde páginas (`?ir=`) | 1 destinos |
+| Módulos del motor que se abren desde páginas (`?ir=`) | 0 destinos |
 
 ## Páginas
 
@@ -937,7 +937,6 @@ Se abren con `index.html?ir=…`. Cada uno es candidato a mudarse a su propia p�
 
 | Destino | Veces enlazado |
 |---|---:|
-| `nota` | 1 |
 
 ## Registro de pendientes
 

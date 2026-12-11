@@ -1,5 +1,8 @@
 # Auditavisión: el mapa del sitio, para los buscadores.
 User-agent: *
 Disallow: /administracion-codigos.html
+# Ronda 83: respaldos de documentos y pruebas internas, que no son páginas de la plataforma.
+Disallow: /investigaciones/
+Disallow: /brand/
 
 Sitemap: https://auditavision.com.mx/sitemap.xml

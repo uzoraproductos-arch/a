@@ -1276,6 +1276,11 @@ def megaobras_pulso(h, n, base, ref):
     return out
 
 
+def _sin_emoji(nombre):
+    """El nombre de una aplicación sin el emoji con que empieza (Ronda 83)."""
+    return re.sub(r'^[^\w¿¡«(]+', '', nombre)
+
+
 def nav_compacta(h, i, padre=None):
     """Navegacion de una sola fila para el pie de una aplicacion (pedido del
     autor, 21-10-2026: la grande «absorbe mucha parte de la pagina»; el
@@ -1291,8 +1296,9 @@ def nav_compacta(h, i, padre=None):
     # Los rotulos de Inversion y Megaobras (21-10-2026): «Aplicacion
     # anterior», «Las N aplicaciones», «Aplicacion siguiente».
     def boton(t, clase, rotulo):
-        return ('        <a class="herr-min %s" href="%s"><span>%s</span><small>%s %s</small></a>'
-                % (clase, modulo_archivo(archivo, t[0]), rotulo, t[1], t[2]))
+        # Ronda 83: el nombre va sin su emoji (la navegación del pie, en tipografía limpia).
+        return ('        <a class="herr-min %s" href="%s"><span>%s</span><small>%s</small></a>'
+                % (clase, modulo_archivo(archivo, t[0]), rotulo, _sin_emoji(t[2])))
     filas = ['        <a class="herr-min ant" href="%s"><span>← Volver</span><small>%s</small></a>' % padre if padre else '',
              boton(ant, 'ant', '← %s anterior' % pal[0].capitalize()) if ant else '',
              '        <a class="herr-min" href="%s"><span>%s %d %s</span><small>%s</small></a>' % (
@@ -1313,9 +1319,9 @@ def nav_capitulos(padre, cap, palabra=('Capítulo', 'capítulos')):
     if len(cap) > 3:
         palabra = cap[3]
     art = 'Las' if palabra[1].endswith(('ones', 'as')) else 'Los'
-    filas = ['        <a class="herr-min ant" href="%s"><span>← %s anterior</span><small>%s</small></a>' % (ant[0], palabra[0], ant[1]) if ant else '',
+    filas = ['        <a class="herr-min ant" href="%s"><span>← %s anterior</span><small>%s</small></a>' % (ant[0], palabra[0], _sin_emoji(ant[1])) if ant else '',
              '        <a class="herr-min" href="%s"><span>%s %d %s</span><small>%s</small></a>' % (padre[0], art, total, palabra[1], padre[1]),
-             '        <a class="herr-min sig" href="%s"><span>%s siguiente →</span><small>%s</small></a>' % (sig[0], palabra[0], sig[1]) if sig else '',
+             '        <a class="herr-min sig" href="%s"><span>%s siguiente →</span><small>%s</small></a>' % (sig[0], palabra[0], _sin_emoji(sig[1])) if sig else '',
              '        <a class="herr-min" href="indice.html"><span>Índice</span><small>Todo Auditavisión</small></a>']
     return ('<nav class="herr-nav-min" aria-label="Moverte entre %s">\n%s\n      </nav>'
             % (palabra[1], '\n'.join(f for f in filas if f)))
@@ -7882,7 +7888,7 @@ def _pagina(a, sello):
     if a.get('en_pagina'):
         # Ronda 33: una página puede traer su propio índice de secciones (el Noticiero, en columnas de diario).
         en_pagina = a['en_pagina']
-    nota = ('<a class="apartado-nota" href="index.html?ir=nota">📖 Qué son las finanzas públicas y qué encontrarás aquí</a>'
+    nota = ('<a class="apartado-nota" data-finanzas href="planisferio-dim-financiera.html">📖 Qué son las finanzas públicas y qué encontrarás aquí</a>'
             if a.get('nota') else '')
     guia = GUIA if a.get('guia') else ''
     guia_abajo = ''
@@ -7936,7 +7942,11 @@ def _pagina(a, sello):
     # Ronda 7 (22-11-2026): la Enciclopedia se volvió Planisferio. Las migas y la pestaña salen del traslado.
     padre, marca = _traslado_migas(a, padre)
     cab_clase, cab_estilo = 'apartado-cab', ''
-    if a.get('fondo'):
+    if a.get('fondo') and a.get('rubro') in CAB_LIMPIA:
+        # Ronda 83: Megaobras y Costo Ambiental llevan el encabezado limpio de las páginas recientes (sin foto ni insignia).
+        cab_clase += ' herr-limpia rubro-%s' % a['rubro']
+        a = dict(a, icono_cab='')
+    elif a.get('fondo'):
         cab_clase += ' herr-cab herr-foto rubro-%s' % a['rubro'] + (' ' + a['foto_clase'] if a.get('foto_clase') else '')
         nota = '<span class="herr-cab-credito">Imagen ilustrativa</span>' + nota
     if a.get('cab_extra'):
@@ -8444,7 +8454,32 @@ def redireccion(destino, nombre, texto):
 '''.format(csp=seguridad.meta(), nombre=nombre, destino=destino, favicon=FAVICON, url=destino.replace('&amp;', '&'), texto=texto)
 
 
+# Ronda 83 (11-12-2026): las familias de herramientas que ya llevan el encabezado limpio (el de los simuladores recientes):
+# fondo claro, título en azul marino y un filete del color de su rubro; sin ilustración ni insignia. Las demás (la
+# Calculadora Cívica y el Modo Inspector) conservan su foto hasta su propia ronda.
+CAB_LIMPIA = {'obras', 'ambiente'}
+
+
+def revisa_ir_portada():
+    """Ronda 83 (11-12-2026): quien entra directo a index.html?ir=… (una liga vieja, un resultado de buscador) ya no ve la
+    portada antigua: el guion del <head> de index.html lo manda a la página de hoy con el mapa /*ir-mapa*/. Aquí se revisa
+    que cada página de ese mapa exista y no sea una portada privada, y que cada entidad tenga su portal del Planisferio."""
+    import traslado
+    d = open(os.path.join(RAIZ, 'index.html'), 'rb').read().decode('utf-8')
+    m = re.search(r'/\*ir-mapa\*/(\{.*?\})/\*fin-ir-mapa\*/', d)
+    e = re.search(r'/\*ir-entidades\*/(\[.*?\])/\*fin-ir-entidades\*/', d)
+    if not m or not e:
+        raise SystemExit('ERROR: index.html perdió el mapa de las ligas viejas (?ir=): /*ir-mapa*/ o /*ir-entidades*/.')
+    for k, v in json.loads(m.group(1)).items():
+        if v in traslado.PRIVADAS or not os.path.exists(os.path.join(RAIZ, v)):
+            raise SystemExit('ERROR: index.html manda la liga vieja «?ir=%s» a %s, que no existe o es una portada privada.' % (k, v))
+    for c in json.loads(e.group(1)):
+        if not os.path.exists(os.path.join(RAIZ, 'planisferio-%s.html' % c)):
+            raise SystemExit('ERROR: index.html nombra la entidad «%s» y no existe planisferio-%s.html.' % (c, c))
+
+
 def generar(sello=None):
+    revisa_ir_portada()
     # Los expedientes de investigación (16-11-2026): su módulo lee auditorias.py,
     # que importa este; por eso entra aquí y no arriba.
     import expedientes_inv

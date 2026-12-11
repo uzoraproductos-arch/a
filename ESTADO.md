@@ -41,6 +41,7 @@ que necesita navegador.
 
 ## Lo último que entró
 
+- **11-12-2026, sello 20261211a.** **Ronda 83**: `index.html?ir=…` ya no enseña la portada antigua (cada destino va a su página de hoy; lo demás, al Auditor), las siete ligas viejas de Auditoría en imágenes van a su página real, `robots.txt` cierra `/investigaciones/` y `/brand/`, y Megaobras, Costo Ambiental y los simuladores del presupuesto llevan el encabezado limpio, controles de 44 px y su pregunta al Auditor en el banco (842 preguntas).
 - **10-12-2026, sello 20261210k.** **Ronda 82**: el botón de la Mesa del Auditor dice «Mostrar mesa de trabajo» (antes «mesa derecha»).
 - **10-12-2026, sello 20261210j.** **Ronda 81: el Auditor abre siempre limpio** (encargo del autor): la barra lateral abre siempre compacta en el Auditor, sin recordar si se expandió, y las «Ideas para preguntar» siguen plegadas al entrar.
 - **10-12-2026, sello 20261210i.** **Ronda 80: la Contraseña del SAT ya no se llama CIEC** (encargo del autor): la Contraseña, la e.firma y la devolución automática entran a la base fiscal con su cita (RMF 2.2.1 y 2.3.2; CFF 17-D), con su tema del chat y dos términos del glosario; la ficha 12/CFF queda pendiente. El sello «Cero CIEC» pasa a llamarse «Cero Contraseña».

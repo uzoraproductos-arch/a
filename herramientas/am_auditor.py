@@ -39,7 +39,7 @@ SECTOR_ASF = 'Medio Ambiente y Recursos Naturales'
 # Siglas para el selector y la ficha.
 SIGLAS = {'B00': 'Conagua', 'RHQ': 'CONAFOR', 'F00': 'CONANP', 'E00': 'PROFEPA', 'G00': 'ASEA', 'RJJ': 'INECC',
           'RESTO': 'SEMARNAT central'}
-ICONOS = {'RAMO': '🌎', 'B00': '💧', 'RHQ': '🌲', 'F00': '🦋', 'E00': '⚖️', 'G00': '🛢️', 'RJJ': '🌡️', 'RESTO': '🏛️'}
+ICONOS = {'RAMO': '🌎', 'B00': '💧', 'RHQ': '🌲', 'F00': '🌿', 'E00': '⚖️', 'G00': '🛢️', 'RJJ': '🌡️', 'RESTO': '🏛️'}
 
 
 def esc(t):
