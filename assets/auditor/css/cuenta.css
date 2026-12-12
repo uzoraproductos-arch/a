@@ -1,0 +1,33 @@
+/* La página de la cuenta por correo, mi-cuenta.html (Ronda 86). Todo bajo .mc: nada alcanza a otra página. */
+.mc { max-width: 760px; display: grid; gap: 18px; }
+.mc-caja { background: var(--tarjeta, #ffffff); border: 1px solid var(--linea, #d6deeb); border-radius: 14px; padding: 20px 22px; }
+.mc-suave { background: transparent; }
+.mc-caja h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 1.25rem; }
+.mc-caja h3 { margin: 18px 0 8px; font-size: 1.05rem; }
+.mc-caja p { margin: 0 0 12px; font-size: 16px; line-height: 1.55; max-width: 66ch; }
+.mc-form label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 16px; }
+.mc-fila { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.mc-campo { flex: 1 1 240px; min-width: 0; min-height: 48px; padding: 10px 14px; font: inherit; font-size: 16px; border: 1px solid #8a97b1; border-radius: 10px; background: #ffffff; color: #14213d; }
+.mc-campo:focus-visible { outline: 3px solid #f5b301; outline-offset: 2px; }
+.mc .sz-btn { min-height: 48px; }
+.mc-nota { font-size: 15px; color: var(--texto-suave, #4a5773); }
+.mc-estado { margin: 0; min-height: 1.5em; font-size: 16px; font-weight: 600; }
+.mc-estado:empty { display: none; }
+.mc-puntos { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.mc-puntos li { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.5; }
+.mc-puntos svg { flex: 0 0 auto; margin-top: 3px; }
+.mc-datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 0 0 14px; }
+.mc-datos div { border: 1px solid var(--linea, #d6deeb); border-radius: 10px; padding: 10px 14px; min-width: 0; }
+.mc-datos dt { font-size: 14px; color: var(--texto-suave, #4a5773); }
+.mc-datos dd { margin: 2px 0 0; font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.mc-acc { display: flex; flex-wrap: wrap; gap: 10px; }
+.mc-movs { list-style: none; margin: 0 0 12px; padding: 0; border-top: 1px solid var(--linea, #d6deeb); }
+.mc-movs li { display: grid; grid-template-columns: 64px 1fr auto; gap: 10px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--linea, #d6deeb); font-size: 16px; }
+.mc-movs b { font-variant-numeric: tabular-nums; }
+.mc-movs small { font-size: 14px; color: var(--texto-suave, #4a5773); white-space: nowrap; }
+@media (max-width: 520px) {
+  .mc-caja { padding: 16px; }
+  .mc-movs li { grid-template-columns: 52px 1fr; }
+  .mc-movs small { grid-column: 2; }
+  .mc-fila .sz-btn { flex: 1 1 100%; }
+}

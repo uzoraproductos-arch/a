@@ -29,7 +29,9 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # El interruptor. Solo el autor lo enciende («ya»).
 MONETIZACION = False
 # La dirección de la pasarela de pago (o de la página de pago), cuando exista.
-CANAL_PAGO = ''
+# Ronda 86 (12-12-2026): el autor eligió Mercado Pago México. Está programado en modo pruebas (supabase/functions/mp-checkout
+# y mp-webhook); MONETIZACION sigue apagado hasta que el autor ponga las llaves de producción y diga «ya».
+CANAL_PAGO = 'Mercado Pago México'
 
 # Los planes (docs/CATALOGO-SERVICIOS.md §3). precio: pesos sin IVA, o None
 # mientras no haya pilotos (§2: no se inventa). periodo: 'mes', 'año' o
@@ -156,7 +158,7 @@ def tokens_config():
     F = PRECIO_FUNDADOR
     return {'bienvenida': F['libre']['bienvenida'], 'renueva': F['libre']['renueva'], 'costo': {k: t for k, _q, t in F['consumo']},
             'nombre': {k: q for k, q, _t in F['consumo']}, 'gratis': F['gratis'],
-            'canje': 'canjea-tu-codigo.html', 'planes': 'servicios.html#precio-fundador'}
+            'canje': 'canjea-tu-codigo.html', 'planes': 'servicios.html#precio-fundador', 'cuenta': 'mi-cuenta.html'}
 
 
 def escribir_tokens():
@@ -168,6 +170,43 @@ def escribir_tokens():
         raise SystemExit('monetizacion.py: no encontré las marcas /*tokens*/ … /*fin-tokens*/ en tokens.js')
     if t2 != t:
         open(TOKENS_JS, 'w', encoding='utf-8', newline='').write(t2)
+
+
+# Ronda 86 (12-12-2026, decisión del autor): Mercado Pago México, en modo pruebas. Lo que se puede pagar sale de esta
+# misma tabla: catalogo_mp() la arma y escribir_catalogo_mp() la pone en la función de Supabase, entre sus marcas, junto
+# con el interruptor. El servidor nunca acepta un monto del navegador; herramientas/prueba_pagos_mp.py compara las dos.
+CATALOGO_MP_TS = os.path.join(RAIZ, 'supabase', 'functions', '_comun', 'catalogo_mp.ts')
+
+
+def catalogo_mp():
+    """{id: {tipo, precio, tokens, titulo}}: los paquetes de tokens (pago único) y los planes (suscripción mensual)."""
+    revisa_fundador()
+    F = PRECIO_FUNDADOR
+    c = {}
+    for x in F['paquetes']:
+        c[x['id']] = {'tipo': 'paquete', 'precio': x['precio'], 'tokens': x['tokens'],
+                      'titulo': 'Auditavisión · Paquete de %s tokens' % format(x['tokens'], ',')}
+    for p in F['planes']:
+        c[p['id']] = {'tipo': 'plan', 'precio': p['precio'], 'tokens': p['tokens_mes'],
+                      'titulo': 'Auditavisión · %s (mensual)' % p['nombre']}
+    if len(c) != len(F['paquetes']) + len(F['planes']) or not all(re.fullmatch(r'[a-z0-9]{2,12}', k) for k in c):
+        raise SystemExit('monetizacion.py: un paquete y un plan repiten su id, o un id no sirve para Mercado Pago')
+    return c
+
+
+def escribir_catalogo_mp():
+    """Pone el catálogo y el interruptor en supabase/functions/_comun/catalogo_mp.ts, entre sus marcas."""
+    t = open(CATALOGO_MP_TS, encoding='utf-8').read()
+    t2 = t
+    for marca, valor in (('catalogo', json.dumps(catalogo_mp(), ensure_ascii=False, separators=(',', ':'))),
+                         ('monetizacion', 'true' if MONETIZACION else 'false')):
+        nuevo = '/*%s*/%s/*fin-%s*/' % (marca, valor, marca)
+        t3 = re.sub(r'/\*%s\*/.*?/\*fin-%s\*/' % (marca, marca), lambda m: nuevo, t2, count=1, flags=re.S)
+        if t3 == t2 and nuevo not in t2:
+            raise SystemExit('monetizacion.py: no encontré las marcas /*%s*/ en catalogo_mp.ts' % marca)
+        t2 = t3
+    if t2 != t:
+        open(CATALOGO_MP_TS, 'w', encoding='utf-8', newline='').write(t2)
 
 
 # Los montos en MXN solo viven dentro de estos bloques (apartados.pagina() lo revisa).

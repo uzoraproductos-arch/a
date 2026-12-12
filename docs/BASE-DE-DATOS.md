@@ -277,6 +277,39 @@ Las duraciones van de 1 hora a 5 años, o **ilimitado** (`interval '100 years'`)
 | `uso_tablero(p_dias)` | Lo que pinta el Tablero de uso: resumen, por día, temas, páginas, clics, modos y destinos del chat, horas y códigos. Solo cuentas |
 | `codigo_uso` | Suma `minutos`, `vistas` y `renovado` por persona |
 
+## Cuentas, billetera en la nube y pagos con Mercado Pago (Ronda 86, 12-12-2026)
+
+Migración `20261212000001_cuentas_pagos.sql`. **`MONETIZACION` sigue apagado: nadie paga todavía.**
+
+| Tabla | Qué guarda | Quién la lee | Quién la escribe |
+|---|---|---|---|
+| `cuentas_billetera` | El saldo, el plan y si ya se concilió el saldo del navegador | Cada quien, lo suyo | Solo las funciones de la base |
+| `movimientos_tokens` | El libro mayor: tipo, tokens, saldo después, acción y huella (nunca la pregunta) | Cada quien, lo suyo | Solo las funciones; no se cambia ni se borra un renglón |
+| `pagos_mp` | Cada intento de pago: producto, monto, estado y tokens acreditados (nunca una tarjeta) | Cada quien, lo suyo | La llave de servicio (`mp-checkout`, `mp-webhook`) |
+| `canjes_acreditados` | Qué canje de un código piloto ya pasó a una cuenta | Nadie desde la página | Las funciones |
+| `billetera_tabla` | La bienvenida y lo que gasta cada acción (espejo de `PRECIO_FUNDADOR`) | Nadie desde la página | Una migración |
+
+Funciones: `billetera_abre()` (abre, concilia una vez y renueva el mes), `billetera_cobra()` y `billetera_devuelve()` (con sesión),
+`billetera_acredita_pago()` y `pago_mp_estado()` (solo la llave de servicio) y `pagos_resumen()` (administración, dos factores).
+
+**El camino de un pago:** la página manda solo el id del producto a `mp-checkout`, que toma el precio de `_comun/catalogo_mp.ts`
+(escrito desde `PRECIO_FUNDADOR`), anota el intento y devuelve la dirección de Mercado Pago. Cuando Mercado Pago avisa, `mp-webhook`
+valida la firma, le pregunta el pago y solo acredita si está aprobado, en MXN y por el monto exacto, una vez.
+
+**Lo que le toca al autor para probar en Sandbox** (nada de esto se escribe en el repositorio):
+
+1. En Mercado Pago, crear la aplicación y copiar sus credenciales de prueba.
+2. En los secretos de Supabase: `MP_ACCESS_TOKEN` (la de prueba, `TEST-…`), `MP_WEBHOOK_SECRET` (la clave secreta de las
+   notificaciones) y, para probar un plan, `MP_TEST_PAYER_EMAIL` (el correo de un comprador de prueba).
+3. En Mercado Pago, apuntar las notificaciones (pagos y suscripciones) a `https://<proyecto>.supabase.co/functions/v1/mp-webhook`.
+4. En el panel, hoja «Pagos»: debe decir «Modo pruebas»; cada botón abre el producto en Mercado Pago.
+
+**Para las cuentas por correo:** en Supabase Auth, permitir el registro por correo, agregar la dirección de `mi-cuenta.html` a las
+direcciones de regreso permitidas y poner un remitente propio (el de fábrica manda muy pocos correos por hora).
+
+**Para cobrar de verdad** hace falta además: las llaves de producción, el CFDI, encender `MONETIZACION` (la generación se detiene hasta
+reescribir los textos que dicen que no hay pagos) y el «ya» del autor.
+
 ## Respaldos (27-10-2026)
 
 ```bash

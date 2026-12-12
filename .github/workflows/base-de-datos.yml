@@ -75,6 +75,14 @@ jobs:
           supabase functions deploy agora --project-ref "$PROYECTO" --no-verify-jwt --yes
           # Las alertas por correo (Ronda 72): alta con doble confirmación, baja en un clic y el resumen diario de la administración.
           supabase functions deploy alertas --project-ref "$PROYECTO" --no-verify-jwt --yes
+      # Ronda 86: las cuentas y los pagos con Mercado Pago, en modo pruebas. Las llaves (MP_ACCESS_TOKEN y
+      # MP_WEBHOOK_SECRET) viven solo en los secretos de Supabase: sin ellas, las dos funciones contestan
+      # «pendiente» y no hacen nada. Con MONETIZACION apagado solo prueba la administración, con llaves TEST-.
+      - name: Sube las funciones de los pagos
+        if: steps.hay.outputs.si == 'si'
+        run: |
+          supabase functions deploy mp-checkout --project-ref "$PROYECTO" --no-verify-jwt --yes
+          supabase functions deploy mp-webhook --project-ref "$PROYECTO" --no-verify-jwt --yes
       # La IA del Auditor (02-11-2026): la llave ANTHROPIC_API_KEY vive solo en
       # los secretos de Supabase (la puso el autor); aquí solo se suben las
       # funciones. Sin la llave, contestan «pendiente» y el chat sigue igual.
