@@ -3,15 +3,15 @@
    Ronda 23: la caja con los modos arriba y «Adjuntar XML / CSV · Cero Contraseña» abajo; sin emojis.
    Ronda 24 (25-11-2026, decisión del autor): la Estación de Auditoría en tres paneles.
    - La Mesa de Trabajo (derecha) se oculta y se muestra; en pantallas de menos de 1100 px va oculta y abre como cajón.
-   - «Expediente vivo»: al contestar el Auditor, lee de la última respuesta del chat sus ligas a documentos, su
-     «Generar dictamen» y su «Saber más». No escribe cifras ni documentos: solo enseña lo que el chat ya citó.
+   - Ronda 90 (12-12-2026): la Mesa es una sola vista, «Herramientas» (accesos y todos los servicios). El «Expediente
+     vivo» se retiró: las fuentes, el dictamen y «Guardar en mi portafolio» viven bajo cada respuesta del chat.
    - Las preguntas de la entrada (acceso.PREGUNTAS_ENTRADA) rotan cada 4 s; se pausan con el cursor o el foco y, si
      el navegador pide menos movimiento, se ven todas. Al tocar una, el Auditor la contesta.
    - «Probar XML de muestra»: arma en el navegador un CFDI 4.0 ficticio con RFC genéricos de prueba del SAT
      (EKU9003173C9 y XAXX010101000) y lo abre en el Lector de facturas. Nada se sube.
    - «Cómo funciona (3 pasos)»: un recorrido que solo abre con su botón; deja av-tour-visto en este navegador.
    - El selector de modos usa los mismos botones del chat (poneModo de asistente.js): el modo se recuerda (av-modo).
-   - «Tu portafolio» lee av-portafolio (lo escriben sv-mostrador.js, el Expediente vivo, el botón de cada respuesta y las
+   - «Tu portafolio» lee av-portafolio (lo escriben sv-mostrador.js, el botón de cada respuesta y las
      Auditorías en imágenes, Ronda 26E): solo este navegador.
    Se carga antes que asistente.js y espera al DOM. */
 (function () {
@@ -75,21 +75,14 @@
 
     /* La Mesa de Trabajo: a la derecha en escritorio; cajón en pantallas angostas. */
     var mesa = document.getElementById('avbMesa'), mBtn = document.getElementById('avbMesaBtn'), mX = document.getElementById('avbMesaX'),
-      velo = document.getElementById('avbVelo'), aviso = document.getElementById('avbAviso'),
-      mBtnM = document.getElementById('avbMesaBtnM'), avisoM = document.getElementById('avbAvisoM'), menu = document.getElementById('avbLadoMenu');
-    /* Ronda 34: en celular el botón de la Mesa vive en el menú; su punto dorado se repite ahí y en «Menú». */
-    function avisa(si) {
-      if (aviso) aviso.hidden = !si;
-      if (avisoM) avisoM.hidden = !si;
-      if (menu) menu.classList.toggle('avb-con-aviso', !!si);
-    }
+      velo = document.getElementById('avbVelo'),
+      mBtnM = document.getElementById('avbMesaBtnM'), menu = document.getElementById('avbLadoMenu');
     function mesaVista() { return !avb.classList.contains('avb-sin-mesa') && (ancho() || avb.classList.contains('avb-mesa-abierta')); }
     function pintaBtn() {
       var v = mesaVista();
       if (!mBtn) return;
       mBtn.setAttribute('aria-expanded', v ? 'true' : 'false');
       mBtn.querySelector('span').textContent = v ? 'Ocultar herramientas' : 'Herramientas';
-      if (v) avisa(false);
       if (velo) velo.hidden = !(v && !ancho());
     }
     function abreMesa(si, foco) {
@@ -101,7 +94,7 @@
         if (si && mesa) mesa.scrollTop = 0;
       }
       pintaBtn();
-      if (si && foco && mesa) { var t = mesa.querySelector('[aria-selected="true"]'); if (t) t.focus({ preventScroll: true }); }
+      if (si && foco && mesa) { var t = mX && mX.offsetParent ? mX : mesa.querySelector('.avb-acc'); if (t) t.focus({ preventScroll: true }); }
       if (!si && foco) {
         var vuelve = mBtn && mBtn.offsetParent ? mBtn : menu;
         if (vuelve) { try { vuelve.focus({ preventScroll: true }); } catch (e) { /* nada */ } }
@@ -141,26 +134,6 @@
         g.hidden = !n; hay += n;
       });
       if (srvVacio) srvVacio.hidden = hay > 0;
-    });
-
-    /* Las dos pestañas de la Mesa. */
-    var tabs = [document.getElementById('avbTabH'), document.getElementById('avbTabE')];
-    function pestana(i, foco) {
-      tabs.forEach(function (t, j) {
-        if (!t) return;
-        t.setAttribute('aria-selected', i === j ? 'true' : 'false');
-        t.tabIndex = i === j ? 0 : -1;
-        var p = document.getElementById(t.getAttribute('aria-controls'));
-        if (p) p.hidden = i !== j;
-      });
-      if (foco && tabs[i]) tabs[i].focus();
-    }
-    tabs.forEach(function (t, i) {
-      if (!t) return;
-      t.addEventListener('click', function () { pestana(i); });
-      t.addEventListener('keydown', function (ev) {
-        if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); pestana(1 - i, true); }
-      });
     });
 
     /* La caja y sus ejemplos preguntan en la plática de abajo (Ronda 22: es la única caja). La tarjeta de la plática
@@ -314,97 +287,26 @@
       });
     }
 
-    /* Expediente vivo: lo que la última respuesta ya citó. */
-    var exp = { vacio: document.getElementById('avbExpVacio'), caja: document.getElementById('avbExp'), q: document.getElementById('avbExpQ'),
-      chips: document.getElementById('avbExpChips'), fu: document.getElementById('avbExpFu'), sin: document.getElementById('avbExpSin'),
-      dic: document.getElementById('avbExpDic'), ver: document.getElementById('avbExpVer'), guarda: document.getElementById('avbExpGuarda') };
-    exp.vis = document.getElementById('avbExpVis');
-    exp.por = document.getElementById('avbExpPor');
-    exp.porT = document.getElementById('avbExpPorT');
-    /* Ronda 26B: las páginas de la plataforma que la respuesta ya liga, como portales para ir a fondo (y volver con
-       «Volver al Auditor»). Se reconoce su sección por el nombre del archivo; no se agrega ninguna liga nueva. */
-    var PORTALES = [[/^planisferio/, 'Planisferio'], [/^(herramienta-calculadora|cc-|calculadora)/, 'Simulador'], [/^auditoria-/, 'Auditoría en imágenes'],
-      [/^expedientes?(-|\.)/, 'Expediente'], [/^servicio/, 'Servicio'], [/^noticias/, 'Noticiero'], [/^herramienta-/, 'Aplicación'],
-      [/^(diccionario|glosario|fuentes-oficiales|marco-legal)/, 'Biblioteca']];
-    var MAPA = SVG('<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>');
-    function portales(bot) {
-      var vistos = {}, out = [], aqui = location.pathname.split('/').pop();
-      Array.prototype.forEach.call(bot.querySelectorAll('a[href]'), function (a) {
-        var h = a.getAttribute('href') || '';
-        if (/^(https?:|mailto:|#|javascript:)/i.test(h) || a.matches('.pa-genera, .pa-ver') || out.length >= 6) return;
-        var arch = h.split('#')[0].split('?')[0].split('/').pop();
-        if (!/\.html$/.test(arch) || arch === aqui || arch === 'herramienta-inspector-dictamen.html' || vistos[arch]) return;
-        vistos[arch] = 1;
-        var tipo = 'Página de la plataforma';
-        PORTALES.some(function (p) { if (p[0].test(arch)) { tipo = p[1]; return true; } return false; });
-        var t = texto(a).slice(0, 90) || arch;
-        out.push('<li><a href="' + esc(h) + '">' + MAPA + '<span><small>' + esc(tipo) + '</small><b>' + esc(t) + '</b></span></a></li>');
-      });
-      return out;
-    }
-    var ultimo = null, visto = '';
+    /* Ronda 90: el «Expediente vivo» se retiró de la Mesa (las fuentes, el dictamen y el guardado ya viven bajo cada
+       respuesta). De aquello queda solo avisar a la pestaña «En gráficas» cuando llega la respuesta de una pregunta nueva. */
+    var visto = '';
     function texto(el) { return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
-    function leeExpediente() {
-      if (!hilo || !exp.caja) return;
+    function leeRespuesta() {
+      if (!hilo) return;
       var yo = hilo.querySelectorAll('.pa-yo'), bots = hilo.querySelectorAll('.pa-bot:not(.pa-escribe):not(.pa-modo-aviso)');
-      if (!yo.length || !bots.length) { exp.caja.hidden = true; exp.vacio.hidden = false; ultimo = null; visto = ''; return; }
+      if (!yo.length || !bots.length) { visto = ''; return; }
       var bot = bots[bots.length - 1], q = texto(yo[yo.length - 1]);
-      /* Ronda 29: mientras la respuesta de la última pregunta no llega, el expediente espera (no lee la anterior). */
+      /* Mientras la respuesta de la última pregunta no llega, se espera (no se lee la anterior). */
       if (!(yo[yo.length - 1].compareDocumentPosition(bot) & 4)) return;
-      var firma = q + '|' + bot.innerHTML.length;
-      if (firma === visto) return;
-      var nueva = visto.split('|')[0] !== q;
-      visto = firma;
-      var vistos = {}, fu = [];
-      Array.prototype.forEach.call(bot.querySelectorAll('a[href^="http"]'), function (a) {
-        var h = a.href.split('#')[0];
-        if (vistos[h] || fu.length >= 8) return;
-        vistos[h] = 1;
-        var host = '';
-        try { host = new URL(h).hostname.replace(/^www\./, ''); } catch (e) { host = ''; }
-        fu.push('<li><a href="' + esc(a.href) + '" target="_blank" rel="noopener">' + LIGA + '<span><b>' + esc(texto(a).slice(0, 110) || host) + '</b><small>' + esc(host) + '</small></span></a></li>');
-      });
-      var cuenta = { oficial: 0, derivado: 0, pendiente: 0 };
-      Array.prototype.forEach.call(bot.querySelectorAll('.est-chip'), function (c) {
-        var m = /est-(oficial|derivado|pendiente)/.exec(c.className);
-        if (m) cuenta[m[1]]++;
-      });
-      var chips = [];
-      if (cuenta.oficial) chips.push('<span class="est-chip est-oficial">oficial</span> ' + cuenta.oficial);
-      if (cuenta.derivado) chips.push('<span class="est-chip est-derivado">auditada</span> ' + cuenta.derivado);
-      if (cuenta.pendiente) chips.push('<span class="est-chip est-pendiente">pendiente</span> ' + cuenta.pendiente);
-      var dic = bot.querySelector('a.pa-genera'), ver = bot.querySelector('a.pa-ver');
-      exp.q.textContent = '«' + q + '»';
-      exp.chips.innerHTML = chips.length ? 'Datos en la respuesta: ' + chips.join(' · ') : '';
-      exp.fu.innerHTML = fu.join('');
-      exp.fu.hidden = !fu.length;
-      exp.sin.hidden = !!fu.length;
-      exp.dic.hidden = !dic;
-      if (dic) { exp.dic.href = dic.getAttribute('href'); exp.dic.querySelector('span').textContent = /ficha/i.test(texto(dic)) ? 'Generar ficha' : 'Generar dictamen'; }
-      exp.ver.hidden = !ver;
-      if (ver) exp.ver.href = ver.getAttribute('href');
-      if (exp.por) {
-        var pt = portales(bot);
-        exp.por.innerHTML = pt.join('');
-        exp.por.hidden = exp.porT.hidden = !pt.length;
-      }
-      /* Ronda 29: el mapa y las gráficas del lugar ya no van aquí, angostos: viven en la pestaña «En gráficas» de la respuesta. */
-      if (exp.vis) { exp.vis.innerHTML = ''; exp.vis.hidden = true; }
-      if (nueva) graficas(bot, q);
-      if (nueva) { exp.guarda.disabled = false; exp.guarda.querySelector('span').textContent = 'Guardar en mi portafolio'; }
-      ultimo = { q: q, dic: dic ? dic.getAttribute('href') : '' };
-      exp.vacio.hidden = true;
-      exp.caja.hidden = false;
-      if (nueva) {
-        pestana(1);
-        if (!mesaVista()) avisa(true);
-      }
+      if (visto === q) return;
+      visto = q;
+      graficas(bot, q);
     }
     var espera = 0;
-    function cambioHilo() { verChat(); clearTimeout(espera); espera = setTimeout(leeExpediente, 250); }
+    function cambioHilo() { verChat(); clearTimeout(espera); espera = setTimeout(leeRespuesta, 250); }
     if (hilo && window.MutationObserver) new MutationObserver(cambioHilo).observe(hilo, { childList: true, subtree: true });
     verChat();
-    setTimeout(function () { verChat(); leeExpediente(); }, 0);
+    setTimeout(function () { verChat(); leeRespuesta(); }, 0);
 
     function pregunta(q) {
       q = (q || '').trim();
@@ -451,7 +353,7 @@
     if (otra) otra.addEventListener('click', function () { aLaCaja(false); });
     /* «Nueva revisión»: regresa arriba, a la caja vacía y a «Herramientas» (la plática queda guardada hasta «Limpiar»). */
     var nueva = document.getElementById('avbNueva');
-    if (nueva) nueva.addEventListener('click', function () { if (hq) hq.value = ''; pestana(0); aLaCaja(true); });
+    if (nueva) nueva.addEventListener('click', function () { if (hq) hq.value = ''; aLaCaja(true); });
     if (hf) hf.addEventListener('submit', function (ev) { ev.preventDefault(); pregunta(hq.value); hq.value = ''; hq.classList.remove('avb-q-lista'); listaAviso(false); });
     /* Ronda 27A: sin saldo para la pregunta, vuelve a la caja tal como se escribió (asistente.js la deja en su campo). */
     document.addEventListener('av-tokens-falta', function (ev) {
@@ -549,19 +451,6 @@
     /* En el celular, el portafolio va plegado. */
     var pd = document.getElementById('avbPort');
     if (pd && window.matchMedia && window.matchMedia('(max-width: 980px)').matches) pd.open = false;
-    /* «Guardar en mi portafolio» del Expediente vivo: la pregunta, la fecha y el enlace de su dictamen; nunca la respuesta. */
-    if (exp.guarda) exp.guarda.addEventListener('click', function () {
-      if (!ultimo) return;
-      var l = leePort().filter(function (x) { return !(x.o === 'auditor' && x.q === ultimo.q); });
-      l.unshift({ s: 'revision', o: 'auditor', q: ultimo.q, t: '', dic: ultimo.dic, f: new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' }) });
-      var ok = true;
-      try { localStorage.setItem('av-portafolio', JSON.stringify(l.slice(0, 60))); } catch (e) { ok = false; }
-      exp.guarda.querySelector('span').textContent = ok ? 'Guardado en tu portafolio' : 'Tu navegador no deja guardar aquí';
-      exp.guarda.disabled = true;
-      if (lista) port();
-      if (typeof marcaRespuestas === 'function') marcaRespuestas();
-    });
-
     /* Ronda 26E: «Guardar en mi portafolio» bajo cada respuesta del hilo. Guarda la pregunta, la fecha y el enlace de su
        dictamen (nunca la respuesta) y pone al día «Tu portafolio» de la barra al instante. Al tocarlo dice «Guardado». */
     var MARCA = SVG('<path d="M6 3h12v18l-6-4-6 4z"/>'), MARCA_LLENA = SVG('<path d="M6 3h12v18l-6-4-6 4z" fill="currentColor"/>');
@@ -613,7 +502,6 @@
         if (ok) pintaGuarda(b, true);
         else b.querySelector('span').textContent = 'Tu navegador no deja guardar aquí';
         if (lista) port();
-        if (ok && ultimo && ultimo.q === q && exp.guarda) { exp.guarda.querySelector('span').textContent = 'Guardado en tu portafolio'; exp.guarda.disabled = true; }
       });
       var esperaM = 0;
       if (window.MutationObserver) new MutationObserver(function () { if (marcando) return; clearTimeout(esperaM); esperaM = setTimeout(marcaRespuestas, 120); }).observe(hilo, { childList: true, subtree: true });

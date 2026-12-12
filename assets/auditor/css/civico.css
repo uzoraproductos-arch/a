@@ -1579,10 +1579,6 @@ table.sa-rangos tbody th { font-weight: 600; }
   .avb-lado-movil { display: grid; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .12); }
   .avb-mesa-btn-m { position: relative; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; border: 1px solid rgba(255, 255, 255, .28);
     border-radius: 10px; background: rgba(255, 255, 255, .06); color: #ffffff; font: inherit; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; }
-  .avb-mesa-btn-m .avb-aviso, .avb-lado-menu.avb-con-aviso::after { width: 9px; height: 9px; border-radius: 50%; background: #d4a826; }
-  .avb-mesa-btn-m .avb-aviso { position: static; margin-left: auto; }
-  .avb-mesa-btn-m .avb-aviso[hidden] { display: none; }
-  .avb-lado-menu.avb-con-aviso::after { content: ""; flex: none; }
   .avb-lado-movil .avb-insignia { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 12px; border-radius: 10px;
     border: 1px solid #cfe6d8; background: #f1faf4; color: #1d6a3d; font-size: 16px; font-weight: 600; }
   .avb-tour-btn { margin-top: 0; }
