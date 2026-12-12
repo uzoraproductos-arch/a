@@ -688,7 +688,9 @@ def _apps_de(clave):
     for a in apps:
         if not os.path.exists(os.path.join(RAIZ, a['url'])):
             raise SystemExit('asistente.py: la aplicacion %s no tiene pagina (%s)' % (a['id'], a['url']))
-    return {'apps': apps, 'pagina': h[0], 'nombre': h[3], 'ico': h[2]}
+    # Ronda 87: el nombre de hoy de su portada (el Observatorio Ambiental, la Estación Ciudadana y Patrimonial), para
+    # que el chat la abra también por ese nombre. Sale de apartados.herr_titulos(): nunca escrito aquí.
+    return {'apps': apps, 'pagina': h[0], 'nombre': h[3], 'ico': h[2], 'tit': apartados.herr_titulos().get(h[0], '')}
 
 
 OFICIAL = re.compile(r'https?://([\w-]+\.)*(gob\.mx|inegi\.org\.mx|banxico\.org\.mx|ine\.mx|scjn\.gob\.mx|coneval\.org\.mx)/')

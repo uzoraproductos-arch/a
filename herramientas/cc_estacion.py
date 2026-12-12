@@ -60,15 +60,6 @@ PL_DEUDA = 'planisferio.html?d=deuda'
 PL_FINANCIERA = 'planisferio.html?d=financiera'
 
 
-def _solo_oficiales(h):
-    """Los escenarios de un toque del ticket: en la Estación quedan solo los que son cifra oficial de la base (el
-    salario mínimo de la CONASAMI y el tope del subsidio al empleo). Los ingresos de ejemplo siguen en su página."""
-    h, n = re.subn(r'\n?<button type="button" class="ct-preset" data-monto="[^"]*"><b>[^<]*</b><small>[^<]*</small></button>', '', h)
-    if not n or 'ct-preset-of' not in h:
-        raise SystemExit('cc_estacion.py: no encontré los escenarios rápidos del ticket (cambió cc_ticket.py)')
-    return h
-
-
 def _tarjetas(ligas, ident=''):
     """Accesos a una página propia: (href, trazo, nombre, frase)."""
     return ('<div class="mob-mapas"%s>%s</div>'
@@ -90,7 +81,7 @@ def temprano():
 def construir(base, ref, reparte):
     """reparte: el bloque del simulador «Reparte el presupuesto» (apartados.simulador(), el mismo de su página)."""
     import am_observatorio
-    ticket = _solo_oficiales(cc_ticket._completo(base, ref))
+    ticket = cc_ticket._completo(base, ref)
     laboral = cc_laboral.construir(base, ref)
     predial = cc_predial.construir(base, ref)
     inmueble = cc_inmueble.construir(base, ref)

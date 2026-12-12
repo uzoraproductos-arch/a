@@ -1361,6 +1361,7 @@ body.nt-papel .av-al-nota { color: #3d382f; opacity: 1; }
 .apartado-cab.herr-limpia.rubro-obras { --tarjeta: var(--rubro-obras-raya); }
 .apartado-cab.herr-limpia.rubro-ambiente { --tarjeta: var(--rubro-ambiente); }
 .apartado-cab.herr-limpia.rubro-calculadora { --tarjeta: var(--rubro-calculadora); }
+.apartado-cab.herr-limpia.rubro-inspector { --tarjeta: var(--rubro-inspector); }
 .apartado-cab.herr-limpia .apartado-lema { color: var(--civ-azul); }
 
 /* Ronda 83: lo que se toca mide al menos 44 px y lo que se escribe va a 16 px (para que el celular no acerque la

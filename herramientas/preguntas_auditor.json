@@ -692,6 +692,18 @@
    "ir": "herramienta-megaobras.html"
   },
   {
+   "q": "Observatorio de Megaobras",
+   "ir": "herramienta-megaobras.html"
+  },
+  {
+   "q": "Observatorio Ambiental",
+   "ir": "herramienta-ambiente.html"
+  },
+  {
+   "q": "Estación Ciudadana y Patrimonial",
+   "ir": "herramienta-calculadora.html"
+  },
+  {
    "q": "Modo Inspector",
    "ir": "herramienta-inspector.html"
   },

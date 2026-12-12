@@ -687,3 +687,9 @@ a.sv-card:hover, a.sv-card:focus-visible, article.sv-card:hover, article.sv-card
 .sv-most-via-h .sv-most-app:hover, .sv-most-via-h .sv-most-app:focus-visible { background: #16408f; }
 .sv-most-via-h .sv-most-suelta { border-color: #7f97c4; background: #f3f7ff; color: #0b2a63; }
 .sv-most-via-h .sv-most-suelta:focus-within, .sv-most-via-h .sv-most-suelta-sobre { background: #e3ecfd; }
+
+/* Ronda 87 · la ficha de cada servicio: sus dimensiones del Planisferio y su modo del Auditor (servicios_planes.EXPLORA) */
+.sv-fx-exp { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.sv-fx-exp li { min-width: 0; max-width: 100%; }
+.sv-fx-exp a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 1px solid #1d4fa3; border-radius: 999px; background: #fff; color: #1d4fa3; font-size: 16px; font-weight: 700; text-decoration: none; }
+.sv-fx-exp a:hover, .sv-fx-exp a:focus-visible { background: #1d4fa3; color: #fff; }

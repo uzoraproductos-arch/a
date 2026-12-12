@@ -149,7 +149,53 @@ INSIGNIA = {
     'financiera': ('herramienta-calculadora.html', 'La estación interactiva de la dimensión: tu sueldo y tus impuestos, tu predial y tu patrimonio, el reloj de la deuda y el presupuesto que repartes tú.'),
     'deuda': ('herramienta-calculadora.html#deuda', 'El reloj de la deuda pública, en la Estación Ciudadana y Patrimonial: lo que el país debe y paga, por segundo, con su operación a la vista.'),
     'ambiental': ('herramienta-ambiente.html', 'El observatorio interactivo de la dimensión: el reloj del daño, tu factura ambiental, el presupuesto y las crisis, y el auditor del sector con los proyectos en el mapa.'),
+    # Ronda 87 (12-12-2026): las diez dimensiones tienen su destino insignia. Donde no hay un observatorio, es el portal
+    # ya cotejado de la dimensión. **Una dimensión nueva de planisferio.DIMENSIONES necesita aquí su renglón**
+    # (revisa_insignia(), que corre en --prueba y al generar): con una página que exista y sea del Planisferio, y sin cifras.
+    'administracion': ('herramienta-inspector.html', 'La estación de investigación de la dimensión: los expedientes de la Auditoría Superior, el auditor de entes de los tres niveles, las listas del SAT y los contratos, por familia y con filtros.'),
+    'penal': ('aprende-fraude-en-numeros.html', 'La puerta de la dimensión: lo que mide la encuesta de victimización, las carpetas de investigación por fraude y lo que nadie ha publicado, sin mezclar una medición con otra.'),
+    'judicial': ('datos-poder-judicial.html', 'El portal de la dimensión: la estructura del Poder Judicial, su presupuesto, sus sueldos, la elección judicial y lo que resuelve con su dinero.'),
+    'legislativa': ('datos-poder-legislativo.html', 'El portal de la dimensión: quiénes legislan, cómo se eligen, cuándo sesionan y lo que gastan los congresos de los estados.'),
+    'salud': ('datos-salud-publica.html', 'El portal de la dimensión: lo que gasta el sistema público de salud y lo que resuelve con ese dinero, institución por institución.'),
+    'social': ('contexto-dimensional-social.html', 'El contexto de la dimensión: a dónde llegan los programas sociales y qué se sabe de sus resultados.'),
 }
+
+
+# Ronda 87: las Auditorías en imágenes que tocan cada dimensión, para la banda al pie de planisferio-dim-<id>.html.
+# **Solo sus ids** (lectura nuestra de a qué dimensión toca cada investigación): el título, la página, el expediente y la
+# miniatura salen del catálogo único (mo_observatorio.relacionadas()). Una investigación que no exista detiene la
+# generación; una dimensión sin investigaciones que le toquen de verdad (la judicial) se queda sin banda, no se rellena.
+DIM_AUDITORIAS = {
+    'financiera': ['reforma-fiscal-2027', 'salario-recaudacion', 'ramo-33', 'huachicol-fiscal'],
+    'deuda': ['deuda-soberana', 'deuda-congreso-2027', 'fobaproa', 'farac-carretero'],
+    'inversion': ['inversion-megaobras', 'tren-maya', 'dos-bocas', 'aifa', 'tren-toluca', 'refineria-tula'],
+    'ambiental': ['crisis-ambiental', 'guaymas-gas'],
+    'legislativa': ['deuda-congreso-2027'],
+    'salud': ['medicamentos-imss', 'megafarmacia', 'imss-bienestar-proveedores', 'seguro-popular'],
+    'social': ['ramo-33', 'salario-recaudacion'],
+    'administracion': ['contratos-69b', 'publicidad-oficial', 'ine-contratos'],
+    'penal': ['fraude-mexico', 'antilavado-inmobiliario', 'huachicol-fiscal'],
+}
+
+
+def revisa_insignia():
+    """Ronda 87: ninguna dimensión del Planisferio se queda sin destino insignia. Devuelve la lista de lo que falla:
+    una dimensión sin renglón, un renglón de una dimensión que no existe, una página que no existe o que no es de una
+    dimensión del Planisferio, una frase vacía o con una cifra."""
+    import planisferio
+    dims = [d[0] for d in planisferio.DIMENSIONES]
+    mal = ['la dimensión %s no tiene destino insignia' % d for d in dims if d not in INSIGNIA]
+    mal += ['INSIGNIA nombra una dimensión que no existe (%s)' % d for d in INSIGNIA if d not in dims]
+    mal += ['DIM_AUDITORIAS nombra una dimensión que no existe (%s)' % d for d in DIM_AUDITORIAS if d not in dims]
+    for d, (f, texto) in sorted(INSIGNIA.items()):
+        pag = f.split('#')[0]
+        if not os.path.exists(os.path.join(RAIZ, pag)):
+            mal.append('el destino insignia de %s (%s) no existe' % (d, pag))
+        elif not dim_de(pag):
+            mal.append('el destino insignia de %s (%s) no es una página de una dimensión del Planisferio' % (d, pag))
+        if not texto.strip() or re.search(r'\d', texto):
+            mal.append('la frase del destino insignia de %s va vacía o trae una cifra' % d)
+    return mal
 
 
 def paginas_dim():
@@ -175,11 +221,15 @@ def paginas_dim():
         desc = _txt(_h.unescape(de.group(1))) if de else ''
         por.setdefault(d, {}).setdefault(grupo, []).append((tit, _corta(desc), b))
     out = []
+    mal = revisa_insignia()
+    if mal:
+        raise SystemExit('traslado.py: ' + '; '.join(mal))
     todas = {b: (t, x) for G in por.values() for v in G.values() for t, x, b in v}
     for d, ico, nom, que, *_ in planisferio.DIMENSIONES:
         G = por.get(d, {})
         n = sum(len(v) for v in G.values())
         secs = []
+        ins = INSIGNIA[d][0].split('#')[0] if d in INSIGNIA else ''
         if d in INSIGNIA:
             # Ronda 83: el destino insignia de la dimensión va primero, con el título y la entrada de su propia página.
             f, texto = INSIGNIA[d]
@@ -189,16 +239,25 @@ def paginas_dim():
             secs.append({'id': 'insignia', 'titulo': 'Empieza por aquí', 'texto': texto,
                          'tarjetas': [('', _h.escape(t), _h.escape(x), f, '', '')]})
         for g in sorted(G, key=lambda g: (g != '', -len(G[g]), g)):
+            if [x[2] for x in G[g]] == [ins]:
+                continue  # Ronda 87: el grupo que solo trae el destino insignia ya está arriba, en «Empieza por aquí»
             secs.append({'id': 'g-' + (re.sub(r'[^a-z0-9]+', '-', g.lower()).strip('-') or 'principal'),
                          'titulo': g or 'Lo principal', 'texto': '%d %s' % (len(G[g]), 'página' if len(G[g]) == 1 else 'páginas'),
                          'tarjetas': [('', _h.escape(t), _h.escape(x), f, '', '') for t, x, f in G[g]]})
+        if DIM_AUDITORIAS.get(d):
+            import mo_observatorio
+            secs.append({'id': 'auditorias', 'titulo': 'Auditorías en imágenes relacionadas', 'texto': '', 'sin_cab': True, 'tarjetas': [],
+                         'bloque': '<div class="mob">%s</div>' % mo_observatorio.relacionadas(
+                             DIM_AUDITORIAS[d], 'Auditorías en imágenes relacionadas',
+                             'Investigaciones de la plataforma que tocan esta dimensión, paso a paso y con su expediente. '
+                             'Guárdalas en tu portafolio para seguirlas.')})
         out.append({
             'archivo': DIM_PAG % d, 'menu': '%s · todo lo de esta dimensión' % nom, 'menu_archivo': 'planisferio.html',
             'padre': ('planisferio.html', 'Planisferio'), 'icono': ico, 'sin_icono_lema': True, 'lema': 'Planisferio · dimensión %s' % nom.lower(),
             'titulo': 'Dimensión %s: todo lo que trae' % nom.lower(),
             'entrada': '%s %d %s, cada una con sus fuentes.' % (_h.escape(que), n, 'página' if n == 1 else 'páginas'),
             'secciones': secs or [{'id': 'g-vacia', 'titulo': 'Por ahora, solo el mapa', 'texto': 'Esta dimensión aún no tiene páginas propias fuera del mapa y los portales.', 'tarjetas': []}],
-            'sin_saltos': True})
+            'estilos': ['mo-observatorio.css'], 'sin_saltos': True})
     return out
 
 
@@ -225,6 +284,12 @@ def prueba():
             cuenta[d] = cuenta.get(d, 0) + 1
     if mal:
         return 1
+    ins = revisa_insignia()
+    for x in ins:
+        print('✗ traslado: ' + x)
+    if ins:
+        return 1
+    print('✓ traslado: las %d dimensiones del Planisferio tienen su destino insignia' % len(INSIGNIA))
     print('✓ traslado: %d páginas al Planisferio (%s), la misma regla en Python y en el navegador'
           % (sum(cuenta.values()), ', '.join('%s %d' % kv for kv in sorted(cuenta.items()))))
     return 0

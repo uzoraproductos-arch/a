@@ -115,7 +115,8 @@
     if (!expCaja) return;
     var L = (d && d.exp) || [];
     expCaja.hidden = !L.length;
-    expL.innerHTML = L.map(function (x) { return '<li><a href="' + esc(x[1]) + '">' + esc(x[0]) + '</a></li>'; }).join('');
+    /* Ronda 87 (decisión del autor): las del Planisferio abren directo, en un clic (data-directa; servicios_fichas.DIRECTAS). */
+    expL.innerHTML = L.map(function (x) { return '<li><a' + (x[1].indexOf('planisferio.html') === 0 ? ' data-directa="seo"' : '') + ' href="' + esc(x[1]) + '">' + esc(x[0]) + '</a></li>'; }).join('');
   }
 
   /* Ronda 56 (01-12-2026): las herramientas del servicio (servicios_planes.PORTAL), cada una con lo que gasta abrirla

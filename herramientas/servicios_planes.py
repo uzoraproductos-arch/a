@@ -103,26 +103,34 @@ PORTAL = {
     'herramienta-ambiente-crisis.html': ('escenarios', 'rev'),
 }
 # Ronda 66 (05-12-2026): el mapa único que liga cada servicio del Inspector con el resto de la plataforma, para la barra
-# «Explora este tema en la plataforma» de servicios-revisa.html: (dimensión del Planisferio, o '' para el mapa entero;
-# modo del Auditor que le toca). La pregunta del Auditor es el primer ejemplo de SV_ENTRADA del servicio (que el chat ya
-# contesta) y va con &listo=1: no gasta un token hasta confirmar. **Un servicio nuevo necesita aquí su renglón**:
-# revisa_explora() detiene la generación si falta uno, si la dimensión no existe o si el modo no es de los cuatro.
+# «Explora este tema en la plataforma» de servicios-revisa.html. Ronda 87 (12-12-2026): cada servicio declara **todas**
+# las dimensiones del Planisferio que toca: (dimensiones, modo del Auditor que le toca). Las dimensiones van en el orden
+# en que se enseñan (la primera es la principal); () solo si el servicio es de verdad transversal al mapa entero (los
+# talleres y la licencia de las herramientas). La pregunta del Auditor es el primer ejemplo de SV_ENTRADA del servicio
+# (que el chat ya contesta) y va con &listo=1: no gasta un token hasta confirmar. **Un servicio nuevo necesita aquí su
+# renglón**: revisa_explora() detiene la generación si falta uno, si una dimensión no existe o se repite, o si el modo
+# no es de los cuatro.
 EXPLORA = {
-    'diligencia': ('administracion', 'inspector'),
-    'contrapartes': ('financiera', 'inspector'),
-    'seguimiento': ('financiera', 'inspector'),
-    'facturas': ('financiera', 'inspector'),
-    'nomina': ('', 'ciudadano'),
-    'gobernanza': ('penal', 'inspector'),
-    'radiografia': ('financiera', 'ciudadano'),
-    'temporada': ('legislativa', 'periodista'),
-    'entrega': ('deuda', 'inspector'),
-    'revision': ('inversion', 'periodista'),
-    'expediente': ('inversion', 'periodista'),
-    'capacitacion': ('', 'ciudadano'),
-    'licencia': ('', 'inspector'),
-    'simulacion': ('financiera', 'ciudadano'),
-    'escenarios': ('ambiental', 'ambientalista'),
+    # Con quién tratas: las listas, los sancionados y sus contratos con el gobierno.
+    'diligencia': (('administracion', 'financiera'), 'inspector'),
+    'contrapartes': (('financiera', 'administracion'), 'inspector'),
+    'seguimiento': (('financiera',), 'inspector'),
+    'facturas': (('financiera',), 'inspector'),
+    'nomina': (('financiera',), 'ciudadano'),
+    # La ley antilavado, el fraude y los papeles que piden las leyes fiscales.
+    'gobernanza': (('penal', 'financiera'), 'inspector'),
+    # Un municipio o un estado: sus presupuestos, lo que debe y cómo lo administra.
+    # (Ronda 87: con lo que baja para salud y para lo social, el Ramo 33 de cada entidad.)
+    'radiografia': (('financiera', 'deuda', 'administracion', 'salud', 'social'), 'ciudadano'),
+    'temporada': (('legislativa', 'judicial'), 'periodista'),
+    'entrega': (('deuda', 'financiera', 'administracion'), 'inspector'),
+    'revision': (('inversion', 'administracion'), 'periodista'),
+    # Los expedientes de investigación ya cubren casos de salud y de gasto social (auditorias.CANALES).
+    'expediente': (('inversion', 'administracion', 'salud', 'social'), 'periodista'),
+    'capacitacion': ((), 'ciudadano'),
+    'licencia': ((), 'inspector'),
+    'simulacion': (('financiera',), 'ciudadano'),
+    'escenarios': (('inversion', 'ambiental', 'financiera'), 'ambientalista'),
 }
 
 
@@ -131,28 +139,48 @@ def revisa_explora(servicios, dimensiones, modos):
     ids = [x[0] for x in servicios]
     if sorted(ids) != sorted(EXPLORA):
         raise SystemExit('Servicios: EXPLORA no coincide con SERVICIOS (%s)' % ', '.join(sorted(set(ids) ^ set(EXPLORA))))
-    for sid, (dim, modo) in EXPLORA.items():
-        if dim and dim not in dimensiones:
-            raise SystemExit('Servicios: EXPLORA de %s nombra una dimensión del Planisferio que no existe (%s)' % (sid, dim))
+    for sid, (dims, modo) in EXPLORA.items():
+        if not isinstance(dims, tuple):
+            raise SystemExit('Servicios: EXPLORA de %s debe declarar sus dimensiones como tupla' % sid)
+        for dim in dims:
+            if dim not in dimensiones:
+                raise SystemExit('Servicios: EXPLORA de %s nombra una dimensión del Planisferio que no existe (%s)' % (sid, dim))
+        if len(set(dims)) != len(dims):
+            raise SystemExit('Servicios: EXPLORA de %s repite una dimensión' % sid)
         if modo not in modos:
             raise SystemExit('Servicios: EXPLORA de %s nombra un modo del Auditor que no existe (%s)' % (sid, modo))
+    # Ronda 87: las dimensiones del Planisferio, todas, quedan cubiertas por algún servicio que ya existe.
+    sin = [d for d in dimensiones if not any(d in dims for dims, _m in EXPLORA.values())]
+    if sin:
+        raise SystemExit('Servicios: ningún servicio de EXPLORA declara la dimensión %s del Planisferio' % ', '.join(sin))
+
+
+def explora_dims(sid, dimensiones):
+    """[[texto, liga]] al Planisferio: una por cada dimensión que declara el servicio (o el mapa entero si no declara
+    ninguna). Ronda 87 (decisión del autor): van directas, en un clic (servicios_fichas.DIRECTAS; quien las pinta les
+    pone data-directa="seo")."""
+    dims = EXPLORA[sid][0]
+    if not dims:
+        return [['Planisferio · el mapa de México', 'planisferio.html']]
+    return [['Planisferio · ' + dimensiones[d], 'planisferio.html?d=' + d] for d in dims]
+
+
+def explora_auditor(sid, ejemplo, modos, chat):
+    """[texto, liga] al Auditor: el modo del servicio, su primer ejemplo y &listo=1 (no gasta hasta confirmar)."""
+    from urllib.parse import quote
+    modo = EXPLORA[sid][1]
+    return ['Preguntar en el Auditor · Modo %s' % modos[modo], '%s?modo=%s&q=%s&listo=1' % (chat, modo, quote(ejemplo))]
 
 
 def explora(sid, nombre, ejemplo, dimensiones, modos, por_auditor, chat):
-    """Las cuatro ligas de la barra de un servicio: [[texto, liga]]. La del Planisferio pasa por el chat de Servicios
-    (todo cruce de pestaña pasa por el Auditor); la del Auditor lleva el modo, la pregunta y &listo=1."""
-    from urllib.parse import quote
-    import html as _h
-    dim, modo = EXPLORA[sid]
+    """Las ligas de la barra de un servicio: [[texto, liga]]. Las del Planisferio (una por dimensión declarada) van
+    directas; la del Auditor lleva el modo, la pregunta y &listo=1."""
     if not os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'servicio-%s.html' % sid)):
         raise SystemExit('Servicios: EXPLORA liga a una ficha que no existe (servicio-%s.html)' % sid)
-    pl = 'planisferio.html' + ('?d=' + dim if dim else '')
-    pl_tx = 'Planisferio · ' + (dimensiones[dim] if dim else 'el mapa de México')
-    pl_q = ('Dimensión %s del Planisferio' % dimensiones[dim].lower()) if dim else 'Planisferio'
-    return [[pl_tx, _h.unescape(por_auditor(pl, pl_q, modo, 'Servicios'))],
-            ['Ficha del servicio', 'servicio-%s.html' % sid],
-            ['Catálogo de Servicios', 'servicios.html#necesitas'],
-            ['Preguntar en el Auditor · Modo %s' % modos[modo], '%s?modo=%s&q=%s&listo=1' % (chat, modo, quote(ejemplo))]]
+    return (explora_dims(sid, dimensiones) +
+            [['Ficha del servicio', 'servicio-%s.html' % sid],
+             ['Catálogo de Servicios', 'servicios.html#necesitas'],
+             explora_auditor(sid, ejemplo, modos, chat)])
 
 
 # Lo que está en HERRAMIENTAS y no es una herramienta: la pestaña de Servicios misma.
