@@ -55,7 +55,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `auditoria-tren-maya.html` | Tren Maya · Auditoría en imágenes · Auditavisión | auditorias.py | 116 | 0 | 3 | 4 | 2 |
 | `auditoria-tren-toluca.html` | Tren Interurbano México-Toluca «El Insurgente» · Auditavisión | auditorias.py | 116 | 0 | 3 | 5 | 2 |
 | `aviso-de-privacidad.html` | Aviso de privacidad · Auditavisión | apartados.py | 47 | 0 | 2 | 1 | 1 |
-| `base-al-dia.html` | La base al día · Auditavisión | apartados.py | 45 | 0 | 1 | 1 | 1 |
+| `base-al-dia.html` | La base al día · Auditavisión | apartados.py | 45 | 0 | 1 | 2 | 1 |
 | `biblioteca-base.html` | La base en números · Biblioteca del Erario Público · Auditavisión | apartados.py | 66 | 0 | 2 | 2 | 1 |
 | `biblioteca-colecciones.html` | Las colecciones · Biblioteca del Erario Público · Auditavisión | apartados.py | 57 | 0 | 1 | 1 | 1 |
 | `biblioteca-encargo.html` | De la consulta al encargo · Biblioteca del Erario Público · Auditavisión | apartados.py | 67 | 0 | 1 | 1 | 1 |
@@ -253,7 +253,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `herramienta-inspector-nota-veredicto.html` | Contrasta una nota · el veredicto · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
 | `herramienta-inspector-nota.html` | Contrasta una nota · Auditavisión | apartados.py | 61 | 0 | 1 | 1 | 1 |
 | `herramienta-inspector-padron.html` | Revisa a tu contraparte · Auditavisión | apartados.py | 55 | 0 | 13 | 1 | 1 |
-| `herramienta-inspector-pregunta.html` | Auditavisión · Auditor del gasto público con documentos oficiales | apartados.py | 73 | 0 | 2 | 3 | 2 |
+| `herramienta-inspector-pregunta.html` | Auditavisión · Auditor del gasto público con documentos oficiales | apartados.py | 76 | 0 | 2 | 3 | 2 |
 | `herramienta-inspector-radar.html` | Radar por entidad · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
 | `herramienta-inspector-resultados.html` | Revisa tu estado de resultados · Auditavisión | apartados.py | 54 | 0 | 1 | 3 | 1 |
 | `herramienta-inspector-riesgos.html` | Tu matriz de riesgos documentales · Auditavisión | apartados.py | 60 | 0 | 3 | 2 | 1 |
