@@ -13,8 +13,8 @@ Ronda 24 (25-11-2026, decisión del autor): **la Estación de Auditoría en tres
   allá, nunca aquí**), la única caja (con «Probar XML de muestra», que arma en el navegador un CFDI ficticio con RFC
   genéricos del SAT), los ejemplos, la plática y el lector local.
 - **Derecha, la Mesa de Trabajo**: «Herramientas» (los accesos destacados y, desde la Ronda 73, todos los servicios por familia, _todos(); los accesos van con los dos pilares al frente y su etiqueta, leída de
-  monetizacion.PRECIO_FUNDADOR, y el resumen de planes) y «Expediente vivo» (auditor-bento.js lee las fuentes de la
-  última respuesta del chat: no escribe ninguna).
+  monetizacion.PRECIO_FUNDADOR, y el resumen de planes). Ronda 90: es una sola vista, con el título «Herramientas»; el
+  «Expediente vivo» se retiró (las fuentes, el dictamen y el guardado viven bajo cada respuesta del chat).
 - **El pie** trae los cinco conteos de monetizacion.contadores() (**ninguna cifra escrita a mano**).
 
 Los únicos montos van dentro de <!--precio-fundador--> y salen de monetizacion.PRECIO_FUNDADOR. No trae datos propios ni
@@ -157,9 +157,9 @@ TOUR = [('avbForm', 'La caja del Auditor y sus cuatro modos',
          'El modo cambia la forma de contestar, nunca los datos.'),
         ('avbAdjuntos', 'Tus archivos, sin Contraseña del SAT',
          'Adjunta tus XML o un CSV de RFC, o prueba con el XML de muestra. Se leen en este navegador: nada se sube.'),
-        ('avbMesa', 'La Mesa de Trabajo',
-         'Aquí están las Herramientas y el Expediente vivo: las fuentes de cada respuesta, tu dictamen y tu portafolio. '
-         'En pantallas angostas se abre con «Herramientas».')]
+        ('avbMesa', 'Las Herramientas',
+         'Aquí están los accesos directos y todos los servicios, por familia, con lo que gasta cada uno. Las fuentes, el documento '
+         'sellado y «Guardar en mi portafolio» van bajo cada respuesta. Se abre con el botón «Herramientas».')]
 # Los conteos del pie (claves de monetizacion.contadores()).
 CONTEOS = ('69b', 'contratos', 'municipios', 'predial', 'boveda')
 ACEPTA = '.xml,.csv,.txt,text/xml,application/xml,text/csv,text/plain'
@@ -259,7 +259,7 @@ def lado(actual, n_serv, en_auditor=False, pestana=''):
         tour = '<button type="button" class="avb-tour-btn" id="avbTourBtn">%s Cómo funciona (3 pasos)</button>' % ico('ayuda')
         # Ronda 34: en celular, la franja del Auditor enseña la billetera, y la Mesa vive en el menú (la insignia se quitó en la Ronda 77).
         movil = ('<div class="avb-lado-movil">\n        <button type="button" class="avb-mesa-btn-m" id="avbMesaBtnM" aria-controls="avbMesa">'
-                 '%s<span>Herramientas</span><i class="avb-aviso" id="avbAvisoM" hidden></i></button>\n      </div>' % ico('panel'))
+                 '%s<span>Herramientas</span></button>\n      </div>' % ico('panel'))
     else:
         nueva = '<a class="avb-nueva" href="%s">%s Nueva investigación</a>' % (AUDITOR, ico('mas', 16))
         tour = '<a class="avb-tour-btn" href="%s?tour=1">%s Cómo funciona (3 pasos)</a>' % (AUDITOR, ico('ayuda'))
@@ -314,7 +314,7 @@ def _lado(n_serv):
 def _barra():
     return '''<div class="avb-barra">
         <p class="avb-barra-tk" id="avbBarraTk"><b class="avb-barra-saldo" id="avbBarraSaldo"></b><a href="%s">Canjear / Solicitar código</a></p>
-        <button type="button" class="avb-mesa-btn" id="avbMesaBtn" aria-controls="avbMesa" aria-expanded="false">%s<span>Herramientas</span><i class="avb-aviso" id="avbAviso" hidden></i></button>
+        <button type="button" class="avb-mesa-btn" id="avbMesaBtn" aria-controls="avbMesa" aria-expanded="false">%s<span>Herramientas</span></button>
       </div>''' % (CANJE, ico('panel'))
 
 
@@ -503,42 +503,18 @@ def _mesa(servicios, lineas):
                      ' avb-et-libre' if pr[0] == 'gratis' else '', html.escape(etiqueta(pr))) for i, et, t, tx, d, pr in ACCESOS)
     return '''<aside class="avb-mesa" id="avbMesa" aria-labelledby="avbMesaT">
       <div class="avb-mesa-cab">
-        <h2 id="avbMesaT">Mesa de Trabajo</h2>
-        <button type="button" class="avb-mesa-x" id="avbMesaX" aria-label="Cerrar la mesa">%s<span class="avb-mesa-x-tx">Cerrar</span></button>
+        <h2 id="avbMesaT">Herramientas</h2>
+        <button type="button" class="avb-mesa-x" id="avbMesaX" aria-label="Cerrar las herramientas">%s<span class="avb-mesa-x-tx">Cerrar</span></button>
       </div>
-      <div class="avb-tabs" role="tablist" aria-label="Mesa de Trabajo">
-        <button type="button" role="tab" id="avbTabH" aria-controls="avbPanH" aria-selected="true">%s Herramientas</button>
-        <button type="button" role="tab" id="avbTabE" aria-controls="avbPanE" aria-selected="false" tabindex="-1">%s Expediente vivo</button>
-      </div>
-      <div class="avb-tabpanel" role="tabpanel" id="avbPanH" aria-labelledby="avbTabH">
+      <div class="avb-tabpanel" id="avbPanH">
         <div class="avb-accs">
 %s
         </div>
         %s
         %s
       </div>
-      <div class="avb-tabpanel" role="tabpanel" id="avbPanE" aria-labelledby="avbTabE" hidden>
-        <div class="avb-exp-vacio" id="avbExpVacio">%s<p>Haz una pregunta al centro para ver aquí sus fuentes oficiales y generar tu dictamen.</p></div>
-        <div class="avb-exp" id="avbExp" hidden>
-          <p class="avb-exp-q" id="avbExpQ"></p>
-          <p class="avb-exp-chips" id="avbExpChips"></p>
-          <div class="avb-exp-vis" id="avbExpVis" hidden></div>
-          <h3 id="avbExpPorT" hidden>Portales para profundizar</h3>
-          <ul class="avb-exp-por" id="avbExpPor" hidden></ul>
-          <h3>Fuentes y documentos de la respuesta</h3>
-          <ol class="avb-exp-fu" id="avbExpFu"></ol>
-          <p class="avb-exp-sin" id="avbExpSin" hidden>Esta respuesta no cita un documento externo; ábrela con «Saber más» para ver sus fuentes.</p>
-          <div class="avb-exp-acc">
-            <a class="avb-exp-dic" id="avbExpDic" href="#" target="_blank" rel="noopener" hidden>%s<span>Generar dictamen</span></a>
-            <a class="avb-exp-ver" id="avbExpVer" href="#" hidden>%s<span>Saber más</span></a>
-            <button type="button" class="avb-exp-guarda" id="avbExpGuarda">%s<span>Guardar en mi portafolio</span></button>
-          </div>
-          <p class="avb-exp-nota">Lo que ves aquí es lo que citó la respuesta del chat, y el lugar que toca dibujado con lo que la base ya trae: no agregamos cifras ni documentos.</p>
-        </div>
-      </div>
     </aside>
-    <div class="avb-velo" id="avbVelo" hidden></div>''' % (ico('cerrar'), ico('herramientas', 16), ico('carpeta', 16), tarjetas, _todos(servicios, lineas),
-                                                       _planes(), ico('documento', 28), ico('documento', 16), ico('liga', 16), ico('marcador', 16))
+    <div class="avb-velo" id="avbVelo" hidden></div>''' % (ico('cerrar'), tarjetas, _todos(servicios, lineas), _planes())
 
 
 def _tour():

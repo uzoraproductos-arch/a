@@ -149,6 +149,11 @@ AUDITORIAS = [
      'Ilustración de una balanza: en un platillo, un sobre de nómina y monedas; en el otro, recibos, una calculadora y un edificio público al fondo',
      '💵 Salario e impuestos · CONASAMI y Ley de Ingresos', 'Salario mínimo y quién paga los impuestos',
      '¿Cuánto sube el salario mínimo según la CONASAMI, cuánto espera recaudar la Ley de Ingresos de cada impuesto y qué parte de lo que dijo Oxfam sigue sin documento?'),
+    # Ronda 90 (12-12-2026): la viabilidad del IMSS, armada con las citas ya cotejadas de su comunicado y de su Informe. Ilustración del autor.
+    ('imss-viabilidad-2035', 'assets/auditor/img/showcase_imss_viabilidad_2035.jpg', 'Ilustración generada con IA',
+     'Ilustración de un hospital público junto a una balanza: en un platillo, un reloj de arena y una caja fuerte con monedas; en el otro, una pila de expedientes',
+     '🏥 Salud y pensiones · Comunicado e Informe del IMSS', 'El IMSS y su viabilidad: lo guardado frente al pasivo laboral',
+     '¿Hasta cuándo alcanza el dinero del IMSS, qué parte de lo guardado ya tiene destino y cuánto debe a su propio personal?'),
 ]
 
 
@@ -161,7 +166,7 @@ TEMAS = [
     ('🔍', 'Contratos, salud y órganos autónomos', ['ine-contratos', 'medicamentos-imss', 'seguro-popular']),
     ('🔎', 'Antilavado, fraude y contratos con la lista 69-B', ['antilavado-inmobiliario', 'fraude-mexico', 'contratos-69b']),
     ('🧾', 'Reforma fiscal, publicidad oficial y ambiente', ['reforma-fiscal-2027', 'publicidad-oficial', 'crisis-ambiental']),
-    ('🏥', 'Salud, salario e impuestos', ['imss-bienestar-proveedores', 'salario-recaudacion']),
+    ('🏥', 'Salud, salario e impuestos', ['imss-bienestar-proveedores', 'salario-recaudacion', 'imss-viabilidad-2035']),
 ]
 
 # Ronda 62B: el lote nuevo se listaba solo al pie de sus propias páginas (candado del autor: en las 23 anteriores solo
@@ -187,7 +192,7 @@ CANALES = [
     ('ambiente', 'Ecocidios, Agua y Ambiente', 'hoja', ['guaymas-gas', 'crisis-ambiental']),
     ('contratos', 'Contratos, 69-B y Compras públicas', 'factura', ['ine-contratos', 'medicamentos-imss', 'contratos-69b', 'publicidad-oficial']),
     ('deuda', 'Deuda, Presupuesto y Salud', 'panel',
-     ['deuda-soberana', 'deuda-congreso-2027', 'ramo-33', 'lego-cienega', 'fobaproa', 'farac-carretero', 'seguro-popular', 'imss-bienestar-proveedores']),
+     ['deuda-soberana', 'deuda-congreso-2027', 'ramo-33', 'lego-cienega', 'fobaproa', 'farac-carretero', 'seguro-popular', 'imss-bienestar-proveedores', 'imss-viabilidad-2035']),
     ('antilavado', 'Antilavado (LFPIORPI), Fiscal y Fraude', 'lupa', ['huachicol-fiscal', 'antilavado-inmobiliario', 'fraude-mexico', 'reforma-fiscal-2027', 'salario-recaudacion']),
 ]
 CENTRO = 'expedientes-investigacion.html'
@@ -685,6 +690,7 @@ AUDITORIA_SERVICIO = {
     'reforma-fiscal-2027': ('simulacion', 'Simula tu caso con las reglas de hoy y con las que rigen desde el año que viene.',
                             '¿Me conviene el RESICO o actividad empresarial?', False),
     'salario-recaudacion': ('simulacion', 'Haz la cuenta de tu sueldo: lo que te retienen y a dónde va.', 'Dame mi estado de cuenta cívico', False),
+    'imss-viabilidad-2035': ('simulacion', 'Haz la cuenta de tu nómina: lo que tú y tu patrón aportan al IMSS.', 'Dame mi estado de cuenta cívico', False),
 }
 AVISO_SENAL = ('Una coincidencia en una lista oficial es una señal para revisar, nunca una acusación ni una sentencia; '
                'tener contratos con el gobierno no es una irregularidad.')
@@ -894,6 +900,7 @@ TEMA_BOT = {
     'crisis-ambiental': ['crisis ambiental', 'agua fuego y presupuesto ambiental', 'acuiferos e incendios'],
     'imss-bienestar-proveedores': ['imss bienestar y sus proveedores', 'proveedores del imss bienestar', 'contratos del imss bienestar'],
     'salario-recaudacion': ['salario minimo y quien paga los impuestos', 'salario minimo y recaudacion', 'salario minimo y los impuestos'],
+    'imss-viabilidad-2035': ['viabilidad financiera del imss', 'suficiencia financiera del imss', 'pasivo laboral del imss', 'reservas del imss y el fondo laboral'],
 }
 
 

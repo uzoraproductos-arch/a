@@ -41,8 +41,6 @@
   border: 1px solid var(--avb-borde); border-radius: 10px; background: #ffffff; color: #0b2a63; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
 }
 .avb-mesa-btn:hover, .avb-mesa-btn:focus-visible { border-color: var(--avb-azul); }
-.avb-aviso { position: absolute; top: 6px; right: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--avb-oro); }
-.avb-aviso[hidden] { display: none; }
 .avb-lienzo { display: grid; gap: 28px; max-width: 1240px; margin: 0 auto; padding: 28px 24px 64px; box-sizing: border-box; min-width: 0; }
 .avb-cab { display: grid; gap: 18px; color: #ffffff; }
 .avb-cab-tit { display: flex; align-items: center; justify-content: center; gap: 14px; text-align: left; }
@@ -144,7 +142,7 @@
 .avb-chatcard .pa-chat { box-shadow: none; border: 0; }
 .avb-lector iframe { width: 100%; min-height: 720px; border: 0; border-radius: 12px; background: #ffffff; }
 
-/* La Mesa de Trabajo (derecha): Herramientas y Expediente vivo. */
+/* La Mesa de Trabajo (derecha): una sola vista, «Herramientas» (Ronda 90: sin pestañas ni Expediente vivo). */
 .avb-mesa { display: flex; flex-direction: column; gap: 12px; padding: 16px 14px 24px; box-sizing: border-box; background: #f8fafc; border-left: 1px solid var(--avb-borde); min-width: 0; }
 .avb-mesa-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .avb-mesa-cab h2 { margin: 0; font-size: 18px; color: var(--avb-tinta); }
@@ -152,12 +150,6 @@
   display: none; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--avb-borde);
   border-radius: 10px; background: #ffffff; color: var(--avb-tinta); cursor: pointer;
 }
-.avb-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px; border-radius: 12px; background: #e9eef6; }
-.avb-tabs button {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 6px 8px; border: 0; border-radius: 9px;
-  background: transparent; color: var(--avb-gris); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
-}
-.avb-tabs button[aria-selected="true"] { background: #ffffff; color: #0b2a63; box-shadow: 0 1px 4px rgba(9, 28, 66, .14); }
 .avb-tabpanel { display: grid; gap: 12px; }
 .avb-tabpanel[hidden] { display: none; }
 .avb-accs { display: grid; gap: 8px; }
@@ -208,34 +200,7 @@
 .avb-srv-pilar { justify-self: start; padding: 1px 7px; border-radius: 999px; background: #0b2a63; color: #ffffff; font-style: normal; font-size: 11px; font-weight: 700; vertical-align: middle; }
 .avb-srvs-vacio, .avb-srvs-nota { margin: 0; font-size: 14px; line-height: 1.45; color: var(--avb-gris); }
 .avb-srvs-vacio[hidden] { display: none; }
-.avb-exp-vacio { display: grid; justify-items: center; gap: 8px; padding: 28px 12px; border: 1px dashed #c9d3e4; border-radius: 12px; text-align: center; color: var(--avb-gris); }
-.avb-exp-vacio p { margin: 0; font-size: 15px; line-height: 1.5; }
-.avb-exp[hidden], .avb-exp-vacio[hidden] { display: none; }
-.avb-exp { display: grid; gap: 10px; }
-.avb-exp-q { margin: 0; font-weight: 700; color: var(--avb-tinta); line-height: 1.45; }
-.avb-exp-chips { margin: 0; font-size: 14px; color: var(--avb-gris); }
-.avb-exp h3 { margin: 4px 0 0; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--avb-gris); }
-.avb-exp-fu { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.avb-exp-fu[hidden] { display: none; }
-.avb-exp-fu a { display: flex; gap: 8px; align-items: flex-start; min-height: 44px; padding: 8px 10px; border: 1px solid var(--avb-borde); border-radius: 10px; background: #ffffff; color: var(--avb-tinta); text-decoration: none; }
-.avb-exp-fu a .avb-i { margin-top: 3px; color: var(--avb-azul); }
-.avb-exp-fu span { display: grid; min-width: 0; }
-.avb-exp-fu b { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
-.avb-exp-fu small { font-size: 13px; color: var(--avb-gris); }
-.avb-exp-fu a:hover, .avb-exp-fu a:focus-visible { border-color: #9db6e6; }
-.avb-exp-por { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.avb-exp-por[hidden], .avb-exp-vis[hidden], .avb-exp h3[hidden] { display: none; }
-.avb-exp-por a { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; padding: 10px 12px; border-radius: 12px; background: #eef3fc; border: 1px solid #cfdcf3; color: var(--avb-tinta); text-decoration: none; }
-.avb-exp-por a .avb-i { margin-top: 3px; color: #0b2a63; }
-.avb-exp-por span { display: grid; min-width: 0; }
-.avb-exp-por small { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: #8a6d10; font-weight: 700; }
-.avb-exp-por b { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
-.avb-exp-por a:hover, .avb-exp-por a:focus-visible { background: #e2ebfa; border-color: #9db6e6; }
 /* El expediente visual (insp-visual.js) dentro de la mesa: una sola columna. */
-.avb-exp-vis .pv { margin: 0; padding: 12px; }
-.avb-exp-vis .pv h3 { font-size: 15px; letter-spacing: 0; text-transform: none; color: #0b2a63; }
-.avb-exp-vis .pv-rejilla { grid-template-columns: minmax(0, 1fr) !important; }
-.avb-exp-vis .pv-mapa svg { max-height: 220px; }
 /* La plática respira (Ronda 26B): bloques, cifras, chips y tablas con aire, sin muros de texto. */
 .avb-chatcard #paHilo .pa-bot { line-height: 1.6; }
 .avb-chatcard #paHilo .pa-bot p { margin: 0 0 .75em; }
@@ -253,17 +218,6 @@
 }
 .avb-rguarda:hover, .avb-rguarda:focus-visible { border-color: var(--avb-azul); }
 .avb-rguarda:disabled { border-color: #cfe6d8; background: #f1faf4; color: #1d6a3d; cursor: default; }
-.avb-exp-sin, .avb-exp-nota { margin: 0; font-size: 13px; line-height: 1.45; color: var(--avb-gris); }
-.avb-exp-acc { display: grid; gap: 6px; }
-.avb-exp-acc a, .avb-exp-guarda {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 12px; border-radius: 10px;
-  font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer;
-}
-.avb-exp-acc a[hidden] { display: none; }
-.avb-exp-dic { background: #0b2a63; color: #ffffff; }
-.avb-exp-dic:hover, .avb-exp-dic:focus-visible { background: var(--avb-azul); }
-.avb-exp-ver, .avb-exp-guarda { border: 1px solid var(--avb-borde); background: #ffffff; color: #0b2a63; }
-.avb-exp-guarda:disabled { color: #1d6a3d; cursor: default; }
 .avb-velo { position: fixed; inset: 0; z-index: 39; background: rgba(9, 28, 66, .35); }
 .avb-velo[hidden] { display: none; }
 
@@ -372,9 +326,9 @@
 @media (max-width: 600px) {
   .avb-tit { font-size: 26px; }
   .avb-cab-tit img { width: 76px; height: 60px; }
-  .avb-insignia, .avb-mesa-btn, .avb-muestra, .avb-tabs button { font-size: 16px; }
+  .avb-insignia, .avb-mesa-btn, .avb-muestra { font-size: 16px; }
   .avb-adjuntos { width: 100%; }
-  .avb-acc-tx > span, .avb-exp-fu b, .avb-exp-fu small, .avb-exp-chips, .avb-mplan ul, .avb-exp-sin, .avb-exp-nota, .avb-mplan-n { font-size: 16px; }
+  .avb-acc-tx > span, .avb-mplan ul, .avb-mplan-n { font-size: 16px; }
   .avb-seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
   .avb-seg button { justify-content: center; font-size: 16px; }
   .avb-pista { width: 100%; text-align: left; margin: 0 4px; }

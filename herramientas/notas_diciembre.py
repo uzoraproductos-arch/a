@@ -678,6 +678,35 @@ def _imss_2035():
     return round((2.51 / 2.06 - 1) * 100, 1)
 
 
+def imss_cifras():
+    """Ronda 90: las cifras del IMSS para su Auditoría en imágenes (auditorias_base.py), leídas de las mismas citas que
+    _imss_2035() comprueba contra los documentos guardados. Ninguna se escribe: si una cita cambia, deja de leerse y se detiene."""
+    import re
+    sube = _imss_2035()
+
+    def lee(rx, cita):
+        m = re.search(rx, cita)
+        if not m:
+            raise SystemExit('notas_diciembre: la cita «%s» ya no trae la cifra que se lee de ella' % cita[:50])
+        return m.groups() if len(m.groups()) > 1 else m.group(1)
+
+    p24, p25, impreso = lee(r'de ([\d.]+) billones de pesos en diciembre de 2024 a ([\d.]+) billones .* aumento del (\d+) %', V_PAS)
+    antes, suma = lee(r'reservas por (\d+) mil millones de pesos; en 2026, entre reservas y Fondo Laboral, suman (\d+) mil millones', I_RES)
+    rjp = lee(r'([\d.]+) billones', '2.36 billones de pesos')
+    anio_max, gasto_max = lee(r'en (\d{4}) se alcanzará un gasto anual máximo de ([\d,]+) millones', V_MAX)
+    if float(p25) != 2.51 or float(p24) != 2.06 or int(suma) != 635:
+        raise SystemExit('notas_diciembre: las cifras del IMSS ya no son las de la nota: vuelve a cotejarla')
+    return {
+        'hasta': lee(r'hoy llega hasta (\d{4})', I_SUF), 'anio_antes': lee(r'En (\d{4}),', I_SUF),
+        'horizonte': lee(r'estimado en (\d+) años', X_10), 'promedio': lee(r'superaron los (\d+) años', X_13),
+        'suma': suma, 'reservas_antes': antes, 'sub2': lee(r'a ([\d,]+) millones', V_SUB2),
+        'pasivo24': p24, 'pasivo25': p25, 'impreso': impreso, 'rjp': rjp, 'sube': sube,
+        'centavos': round(int(suma) / (float(p25) * 1000) * 100),
+        'anio_max': anio_max, 'gasto_max': gasto_max, 'piezas': lee(r'entregado (\d+) millones de piezas', I_MED),
+        'recetas': lee(r'surten (\d+) mil recetas', I_REC),
+    }
+
+
 def imss_viabilidad_2035():
     sube = _imss_2035()
     return {
@@ -778,6 +807,8 @@ def imss_viabilidad_2035():
         'datos': [
             {'ico': '🩺', 'tx': 'El IMSS: lo que cuesta y lo que resuelve', 'url': 'datos-salud-imss.html',
              'de': 'Su gasto en salud, sus consultas y cirugías, y lo que anuncia contra lo que registra su propia estadística.'},
+            {'ico': '📖', 'tx': 'Auditoría en imágenes: el IMSS y su viabilidad', 'url': 'auditoria-imss-viabilidad-2035.html',
+             'de': 'Este cotejo en imágenes: lo guardado frente al pasivo laboral, con cada cifra y su documento.'},
             {'ico': '📖', 'tx': 'Auditoría en imágenes: los medicamentos del IMSS', 'url': 'auditoria-medicamentos-imss.html',
              'de': 'La investigación de la plataforma sobre la compra y el abasto de medicamentos.'},
             {'ico': '📖', 'tx': 'Auditoría en imágenes: el IMSS-Bienestar y sus proveedores', 'url': 'auditoria-imss-bienestar-proveedores.html',

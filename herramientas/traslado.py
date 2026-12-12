@@ -171,7 +171,7 @@ DIM_AUDITORIAS = {
     'inversion': ['inversion-megaobras', 'tren-maya', 'dos-bocas', 'aifa', 'tren-toluca', 'refineria-tula'],
     'ambiental': ['crisis-ambiental', 'guaymas-gas'],
     'legislativa': ['deuda-congreso-2027'],
-    'salud': ['medicamentos-imss', 'megafarmacia', 'imss-bienestar-proveedores', 'seguro-popular'],
+    'salud': ['medicamentos-imss', 'megafarmacia', 'imss-bienestar-proveedores', 'imss-viabilidad-2035', 'seguro-popular'],
     'social': ['ramo-33', 'salario-recaudacion'],
     'administracion': ['contratos-69b', 'publicidad-oficial', 'ine-contratos'],
     'penal': ['fraude-mexico', 'antilavado-inmobiliario', 'huachicol-fiscal'],

@@ -4836,6 +4836,18 @@
    "ir": "expediente-salario-recaudacion.html"
   },
   {
+   "q": "¿Hasta cuándo alcanza el dinero del IMSS, qué parte de lo guardado ya tiene destino y cuánto debe a su propio personal?",
+   "ir": "auditoria-imss-viabilidad-2035.html"
+  },
+  {
+   "q": "Muéstrame la auditoría en imágenes de la viabilidad del IMSS",
+   "ir": "auditoria-imss-viabilidad-2035.html"
+  },
+  {
+   "q": "Expediente de viabilidad financiera del imss",
+   "ir": "expediente-imss-viabilidad-2035.html"
+  },
+  {
    "q": "¿Por qué preguntarte a ti y no a ChatGPT?",
    "modo": "ciudadano",
    "dice": [

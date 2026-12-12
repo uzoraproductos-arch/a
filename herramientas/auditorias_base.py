@@ -8,6 +8,7 @@ vez que se genera el sitio, de los módulos que ya cotejan esas cifras:
   antilavado-inmobiliario   antilavado.py  (docs/pld-2027/ y la UMA de docs/fiscal-2027/)
   fraude-mexico             fraude.py      (ENVIPE, SESNSP, el art. 386 del CPF anclado y las rutas de denuncia)
   contratos-69b             cruce_contratos.py y monetizacion.contadores() (catálogo de contratos y lista 69-B del SAT)
+  imss-viabilidad-2035      notas_diciembre.imss_cifras() (Ronda 90: el Comunicado y el Informe del IMSS, con sus citas)
 
 Ninguna cifra, fecha ni artículo se escribe aquí: se piden a su módulo, y todo texto que llega de la base pasa por b(),
 que anota sus números. `--prueba` (corre en revision.py) detiene la revisión si en una entrada aparece un número que no
@@ -25,7 +26,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 IDS = ('antilavado-inmobiliario', 'fraude-mexico', 'contratos-69b', 'reforma-fiscal-2027', 'publicidad-oficial', 'crisis-ambiental',
-       'imss-bienestar-proveedores', 'salario-recaudacion')
+       'imss-bienestar-proveedores', 'salario-recaudacion', 'imss-viabilidad-2035')
 NUM = re.compile(r'\d[\d,]*(?:\.\d+)?')
 FIJOS = {'69'}   # «lista 69-B» es el nombre de la lista, no una cifra
 _OK = set()
@@ -686,9 +687,98 @@ def _salario():
     }
 
 
+# ---------------------------------------------------------------- 9. El IMSS rumbo a 2035: lo guardado frente al pasivo laboral (Ronda 90)
+def _imss_viabilidad():
+    import notas_diciembre as nd
+    import pendientes
+    import troncales
+    C = nd.imss_cifras()            # cada cifra, leída de la cita que _imss_2035() comprueba en el documento guardado
+    N0 = nd.imss_viabilidad_2035()
+    nota = nd.AL_MOMENTO_PAG % N0['id']
+    pres = troncales.Base(pendientes.db()).K('fed-pef-imss')
+    c = lambda k: b(str(C[k]))
+    com, cap10, cap8 = [b(f['nombre']) for f in N0['fuentes'][:3]]
+    mmd = lambda k: '$%s mil millones' % c(k)
+    bill = lambda k: '$%s billones' % c(k)
+    pend = [p['id'] for p in pendientes.recolectar() if p['id'].startswith('red-%s-' % N0['id'])]
+    desglose, piezas = [i for i in pend if nd.FALTA_IMSS_RES == _pend(i)['responsable']], [i for i in pend if nd.FALTA_IMSS_MED == _pend(i)['responsable']]
+    if len(desglose) != 1 or len(piezas) != 1:
+        raise SystemExit('auditorias_base.py: los pendientes del cotejo del IMSS ya no son los de la nota: vuelve a cotejarla')
+    desglose, piezas = desglose[0], piezas[0]
+    return {
+        'que': ('El IMSS dijo en su Asamblea General que su suficiencia financiera llega hasta %s y que, entre reservas y Fondo Laboral, tiene %s. Las dos cifras '
+                'constan en su comunicado. Lo que casi nadie contó está en el Informe que el propio Instituto manda al Ejecutivo y al Congreso. Uno: el horizonte se '
+                'acortó. Sus horizontes recientes, «%s»; hoy es de %s años, y el Instituto lo explica por lo que decidió invertir. Dos: no todo son reservas. La suma '
+                'incluye el Fondo Laboral, que respalda las jubilaciones y pensiones del personal del propio IMSS; solo los recursos de su Subcuenta 2 «%s». Ese '
+                'dinero ya tiene destino. Tres: del otro lado de la balanza, el valor de hoy de sus obligaciones laborales «%s»; de ese total, %s son del Régimen de '
+                'Jubilaciones y Pensiones. Con esas dos cifras el aumento es de %s %% (cuenta nuestra); el %s %% que imprime el Informe no sale de ellas, y se dice '
+                'sin elegir. El propio Informe aclara que el salto se debe a la tasa de descuento, no a pagos mayores: «%s». Lo que sí crece es el pago de cada año: '
+                '«%s». «Viable hasta %s» quiere decir que, con el modelo del Instituto, hasta ese año los ingresos y las reservas alcanzan para el gasto: no es una '
+                'garantía ni dice qué pasa después. Los medicamentos, las plazas y el equipo constan como anuncio, sin estadística publicada: piezas entregadas no es abasto.'
+                % (c('hasta'), mmd('suma'), b(nd.X_13), c('horizonte'), b(nd.V_SUB2), b(nd.V_PAS), bill('rjp'), c('sube'), c('impreso'), b(nd.V_NOPAGO),
+                   b(nd.V_MAX), c('hasta'))),
+        'quien': ('El IMSS administra sus reservas y el Fondo Laboral, y cada año entrega al Ejecutivo Federal y al Congreso de la Unión un Informe con su situación '
+                  'financiera y sus riesgos, que dictamina un auditor externo. Su Consejo Técnico aprueba el uso de las reservas; su presupuesto lo aprueba la Cámara de '
+                  'Diputados, y la Auditoría Superior de la Federación revisa su Cuenta Pública. El pasivo laboral es lo que el Instituto debe, como patrón, a su propio '
+                  'personal: no son las pensiones de las y los asegurados.'),
+        'falta': _falta([desglose, piezas]),
+        'pendiente_id': desglose,
+        'mapaTit': 'La balanza del IMSS, paso a paso', 'mapaBtn': 'Ver las cifras',
+        'rotulos': ('Qué dicen los documentos', 'Las cifras, cada una con su estado'),
+        'cont': [
+            {'ico': '⏳', 'tit': 'Horizonte de suficiencia financiera', 'txt': '%s años: hasta %s' % (c('horizonte'), c('hasta')),
+             'etq': '%s. En promedio, los horizontes recientes superaron los %s años: hoy es más corto' % (cap10, c('promedio')), 'est': 'oficial'},
+            {'ico': '🏦', 'tit': 'Reservas más Fondo Laboral', 'txt': mmd('suma'),
+             'etq': '%s. Es la suma de las dos cosas, no solo reservas; el comunicado no da su desglose' % com, 'est': 'oficial'},
+            {'ico': '👥', 'tit': 'Fondo Laboral, Subcuenta 2', 'txt': '$%s millones' % c('sub2'),
+             'etq': '%s. Dinero apartado para las pensiones del personal del propio IMSS: ya tiene destino' % cap8, 'est': 'oficial'},
+            {'ico': '⚖️', 'tit': 'Pasivo laboral, a valor de hoy', 'txt': bill('pasivo25'),
+             'etq': '%s. Un año antes era de %s; %s son del Régimen de Jubilaciones y Pensiones. El salto es por la tasa de descuento, no por pagos mayores'
+                    % (cap8, bill('pasivo24'), bill('rjp')), 'est': 'oficial'},
+            {'ico': '📈', 'tit': 'Cuánto subió el pasivo laboral', 'txt': '%s %%' % c('sube'),
+             'etq': 'Operación: (%s ÷ %s − 1) × 100. El Informe imprime %s %%, que no sale de sus dos cifras' % (c('pasivo25'), c('pasivo24'), c('impreso')), 'est': 'derivado'},
+            {'ico': '➗', 'tit': 'Por cada peso de ese pasivo hay guardados', 'txt': '%s centavos' % c('centavos'),
+             'etq': ('Operación: %s mil millones ÷ %s billones × 100. Mezcla dos fechas y no quiere decir que hoy falte el resto: esas obligaciones se pagan año con año, '
+                     'sobre todo con las cuotas' % (c('suma'), c('pasivo25'))), 'est': 'derivado'},
+            {'ico': '🏥', 'tit': 'Presupuesto aprobado al IMSS', 'txt': b(pres['v']),
+             'etq': '%s; aprobado para %s. Es todo su presupuesto, no solo la atención médica' % (b(pres['fu']['tx']), b(pres['y'])), 'est': pres['e']},
+            {'ico': '⏳', 'tit': 'El desglose de lo guardado', 'txt': 'Pendiente',
+             'etq': 'Cuánto de los %s es cada reserva y cuánto el Fondo Laboral. %s' % (mmd('suma'), b(_pend(desglose)['responsable'])), 'est': 'pendiente', 'pend': desglose},
+            {'ico': '💊', 'tit': 'Medicamentos: anuncio, sin estadística', 'txt': 'Pendiente',
+             'etq': 'El comunicado dice que se entregaron %s millones de piezas, sin fecha de corte. %s' % (c('piezas'), b(_pend(piezas)['responsable'])),
+             'est': 'pendiente', 'pend': piezas},
+        ],
+        'serieTit': 'Lo guardado frente a lo que el IMSS debe a su personal',
+        'serieTxt': ('En miles de millones de pesos, con las cifras del propio Instituto. No se restan: lo guardado es de %s y el pasivo, del cierre del año anterior; '
+                     'y de lo guardado, una parte son reservas de los seguros, que tienen otro destino.' % b(pres['y'])),
+        'serie': [
+            {'k': 'Reservas más Fondo Laboral', 'v': float(C['suma']), 'tx': mmd('suma'), 'sub': com, 'est': 'oficial', 'url': nd.IMSS_631},
+            {'k': 'Pasivo laboral, un año antes', 'v': float(C['pasivo24']) * 1000, 'tx': bill('pasivo24'), 'sub': cap8, 'est': 'oficial', 'url': nd.IMSS_C08},
+            {'k': 'Pasivo laboral, último cierre', 'v': float(C['pasivo25']) * 1000, 'tx': bill('pasivo25'), 'sub': cap8, 'est': 'oficial', 'url': nd.IMSS_C08},
+        ],
+        'rastroTit': 'El horizonte de suficiencia, en años, según el propio IMSS',
+        'rastroEst': 'oficial',
+        'rastro': [
+            {'k': 'Promedio de los horizontes recientes: más de', 'v': float(C['promedio']), 'tx': '%s años' % c('promedio'), 'sub': cap10, 'url': nd.IMSS_C10, 'est': 'oficial'},
+            {'k': 'Hoy: hasta %s' % c('hasta'), 'v': float(C['horizonte']), 'tx': '%s años' % c('horizonte'),
+             'sub': 'Ya considera la inversión en hospitales, equipo y personal que está en marcha', 'url': nd.IMSS_C10, 'est': 'oficial'},
+        ],
+        'fuentes': _fu([(f['nombre'], f['url']) for f in N0['fuentes'][:3]] + [(pres['fu']['tx'], pres['fu']['url']),
+                       ('Pendiente: el desglose de las reservas y del Fondo Laboral, en los informes del IMSS', nd.IMSS_INF)]),
+        'acciones': [
+            {'txt': 'Leer el cotejo completo de lo que se dijo en la Asamblea, afirmación por afirmación', 'href': nota},
+            {'txt': 'Ver lo que cuesta y lo que resuelve el IMSS, con su propia estadística', 'href': 'datos-salud-imss.html'},
+            {'txt': 'Ver la Auditoría en imágenes del IMSS-Bienestar y sus proveedores', 'href': 'auditoria-imss-bienestar-proveedores.html'},
+            {'txt': 'Preguntarle al Auditor: ¿Cuánto se gasta en salud?', 'href': _chat('¿Cuánto se gasta en salud?')},
+        ],
+        '_ruta': ('datos-salud-imss.html', 'Explora los números', 'El IMSS: su gasto, sus consultas y cirugías, y lo que anuncia contra lo que registra su propia estadística',
+                  'Ver las cifras', nota, 'El cotejo de lo que se dijo: cada afirmación con su resultado y con quién debe el documento', 'Leer el cotejo'),
+    }
+
+
 _ARMA = {'antilavado-inmobiliario': _antilavado, 'fraude-mexico': _fraude, 'contratos-69b': _contratos,
          'reforma-fiscal-2027': _reforma, 'publicidad-oficial': _publicidad, 'crisis-ambiental': _ambiental,
-         'imss-bienestar-proveedores': _imss_bienestar, 'salario-recaudacion': _salario}
+         'imss-bienestar-proveedores': _imss_bienestar, 'salario-recaudacion': _salario, 'imss-viabilidad-2035': _imss_viabilidad}
 
 
 def entrada(id_):
