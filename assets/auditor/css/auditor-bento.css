@@ -16,7 +16,9 @@
   color: var(--avb-tinta);
 }
 .avb-i { flex: none; display: block; }
-.avb-pagina .apartado-cuerpo { max-width: none; padding-left: 0; padding-right: 0; padding-top: 0; }
+.avb-pagina .apartado-cuerpo { max-width: none; padding: 0; }
+/* Ronda 92: nada bajo el centro (ni relleno ni márgenes de la plantilla): la imagen y el pie llegan al borde inferior. */
+.avb-pagina .apartado-cuerpo > .apartado-seccion, .avb-pagina .apartado-cuerpo > .apartado-seccion > .apartado-bloque { margin-bottom: 0; }
 .avb-pagina .apartado { background: #ffffff; }
 
 /* La barra lateral vive en civico.css desde la Ronda 26B: es la misma en todas las páginas. */
@@ -25,7 +27,9 @@
    todo el fondo, con el mismo degradado diagonal de canjea-tu-codigo.html (acceso.css, .ac-hero-foto::after) y sin
    corte a blanco: la caja, los ejemplos, la plática y el lector flotan encima en tarjetas blancas. En escritorio la
    imagen se queda quieta al desplazarse; en el celular se desplaza con la página. */
-.avb-centro { position: relative; isolation: isolate; min-width: 0; min-height: 100vh; background: #0b2a63; }
+/* Ronda 92: el centro es una columna y el pie va dentro, al fondo: la imagen llega hasta el borde inferior. */
+.avb-centro { position: relative; isolation: isolate; display: flex; flex-direction: column; min-width: 0; min-height: 100vh; min-height: 100dvh; background: #0b2a63; }
+.avb-centro > .avb-lienzo { width: 100%; box-sizing: border-box; }
 .avb-centro::before {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(100deg, rgba(7, 25, 62, .84) 0%, rgba(11, 42, 99, .56) 46%, rgba(11, 42, 99, .14) 100%),
@@ -269,23 +273,25 @@
 .avb-tour-acc #avbTourSig { border-color: #0b2a63; background: #0b2a63; color: #ffffff; }
 
 /* El pie: los conteos de la base en una tira y las ligas. */
-.avb-pie { background: var(--avb-suave); border-top: 1px solid var(--avb-borde); }
+/* Ronda 92: el pie va sobre la imagen, con velo marino y texto claro (un solo modo, también con el tema oscuro). */
+.avb-pie { margin-top: auto; background: rgba(9, 28, 66, .72); border-top: 1px solid rgba(255, 255, 255, .16); color: rgba(255, 255, 255, .9); }
 .avb-pie .apartado-ancho { display: grid; gap: 14px; }
 .avb-pie.apartado-pie { padding-top: 8px; padding-bottom: 8px; }
-.avb-pie-ligas { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; font-size: 14px; color: var(--avb-gris); }
-.avb-pie-ligas a { display: inline-flex; align-items: center; min-height: 44px; color: var(--avb-tinta); }
+.avb-pie-ligas { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; font-size: 14px; color: rgba(255, 255, 255, .9); }
+.avb-pie-ligas a { display: inline-flex; align-items: center; min-height: 44px; color: #ffffff; }
+.avb-pie-ligas a:focus-visible, .avb-pie-det > summary:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; border-radius: 6px; }
+.avb-pie-ligas b { color: #ffffff; }
 /* Ronda 37: el pie va en un desplegable que solo se pliega en celular; en escritorio no se ve su barra. */
 .avb-pie-det > summary { display: none; }
 .avb-pie-cuerpo { display: grid; gap: 14px; }
 @media (max-width: 980px) {
   .avb-pie.apartado-pie { padding-top: 10px; padding-bottom: 10px; }
-  .avb-pie-det > summary { display: flex; align-items: center; gap: 10px; min-height: 44px; list-style: none; cursor: pointer; font-size: 16px; font-weight: 600; color: var(--avb-tinta); }
+  .avb-pie-det > summary { display: flex; align-items: center; gap: 10px; min-height: 44px; list-style: none; cursor: pointer; font-size: 16px; font-weight: 600; color: #ffffff; }
   .avb-pie-det > summary::-webkit-details-marker { display: none; }
-  .avb-pie-det > summary svg { flex: none; color: var(--avb-azul); }
+  .avb-pie-det > summary svg { flex: none; color: #f3d77a; }
   .avb-pie-det > summary span { flex: 1; min-width: 0; }
-  .avb-pie-det > summary::after { content: ""; flex: none; width: 9px; height: 9px; border-right: 2px solid var(--avb-gris); border-bottom: 2px solid var(--avb-gris); transform: rotate(45deg); margin: 0 6px 4px 0; }
+  .avb-pie-det > summary::after { content: ""; flex: none; width: 9px; height: 9px; border-right: 2px solid #ffffff; border-bottom: 2px solid #ffffff; transform: rotate(45deg); margin: 0 6px 4px 0; }
   .avb-pie-det[open] > summary::after { transform: rotate(225deg); margin-bottom: -4px; }
-  .avb-pie-det > summary:focus-visible { outline: 2px solid var(--avb-azul); outline-offset: 2px; border-radius: 8px; }
   .avb-pie-cuerpo { padding: 8px 0 6px; min-width: 0; }
   .avb-pie-cuerpo .avb-pie-ligas { font-size: 16px; }
   .avb-pie-cuerpo .avb-pie-ligas span { overflow-wrap: anywhere; }

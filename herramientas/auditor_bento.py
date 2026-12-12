@@ -566,8 +566,9 @@ def _tour():
 
 def pie(sello):
     """El pie de esta página, en una línea (Ronda 91): las ligas obligadas y la versión, sin «Volver al auditor». Los conteos
-    de la base se mudaron a «Cómo clasificamos los datos» y a base-al-dia.html. En celular va plegado (Ronda 37)."""
-    return '''<footer class="apartado-pie avb-pie">
+    de la base se mudaron a «Cómo clasificamos los datos» y a base-al-dia.html. En celular va plegado (Ronda 37).
+    Ronda 92: va dentro de .avb-centro (la marca <!--avb-pie--> de bloque()), sobre la imagen de fondo, pegado abajo."""
+    return '''<footer class="apartado-pie avb-pie" role="contentinfo">
     <div class="apartado-ancho">
       <details class="avb-pie-det" id="avbPieDet" open>
       <summary>%s<span>Información de la base y avisos</span></summary>
@@ -602,6 +603,7 @@ def bloque(chat, servicios, todos, lineas):
         <iframe id="avbMarco" class="av-en-chat" title="Lector de tus archivos"></iframe>
       </section>
       </div>
+      <!--avb-pie-->
     </div>
     %s
     %s

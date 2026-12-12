@@ -7779,7 +7779,11 @@ def pagina(a, sello):
         import auditor_bento
         texto = re.sub(r'\n  <!--carcasa-->.*?<!--/carcasa-->\n', '\n', texto, count=1, flags=re.S)
         texto = texto.replace('</head>', marca_google.identidad() + '</head>', 1)
-        texto = re.sub(r'  <footer class="apartado-pie">.*?</footer>', lambda m: auditor_bento.pie(sello), texto, count=1, flags=re.S)
+        # Ronda 92: el pie va dentro del centro, sobre la imagen de fondo (la marca <!--avb-pie--> de auditor_bento.bloque()).
+        texto, n_pie = re.subn(r'  <footer class="apartado-pie">.*?</footer>\n?', '', texto, count=1, flags=re.S)
+        if n_pie != 1 or texto.count('<!--avb-pie-->') != 1:
+            raise SystemExit('apartados.py: el Auditor no trae su pie o la marca <!--avb-pie--> donde colocarlo')
+        texto = texto.replace('<!--avb-pie-->', auditor_bento.pie(sello).replace('\n', '\n    '), 1)
     if a['archivo'] not in traslado.PRIVADAS and a['archivo'] != 'administracion-codigos.html':
         # Ninguna liga pública a esas portadas: cada una va a su sustituta.
         texto = traslado.sin_privadas(texto)
