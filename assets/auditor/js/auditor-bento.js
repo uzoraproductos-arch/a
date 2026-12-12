@@ -88,7 +88,7 @@
       var v = mesaVista();
       if (!mBtn) return;
       mBtn.setAttribute('aria-expanded', v ? 'true' : 'false');
-      mBtn.querySelector('span').textContent = v ? 'Ocultar mesa de trabajo' : 'Mostrar mesa de trabajo';
+      mBtn.querySelector('span').textContent = v ? 'Ocultar herramientas' : 'Herramientas';
       if (v) avisa(false);
       if (velo) velo.hidden = !(v && !ancho());
     }
