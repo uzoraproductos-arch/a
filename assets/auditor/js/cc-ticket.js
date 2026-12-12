@@ -412,8 +412,11 @@
 
     $('ctResumen').innerHTML =
       caja('ct-r-bruto', 'Ingreso bruto ' + per, v.bruto, 'Antes de cualquier descuento', 'ctRB') +
-      caja('ct-r-isr', 'Impuesto sobre la renta', v.isr, 'Tasa efectiva sobre el bruto: <b>' + m.pctIsr.toFixed(2) + '%</b>', 'ctRI') +
+      /* Ronda 93: con un salario mínimo el cero no es un error de la cuenta: lo dice la ley, y la tarjeta lo dice. */
+      caja('ct-r-isr', 'Impuesto sobre la renta', v.isr, m.salarioMinimo ? 'Sin retención por percibir un salario mínimo (art. 96, último párrafo, LISR)'
+        : 'Tasa efectiva sobre el bruto: <b>' + m.pctIsr.toFixed(2) + '%</b>', 'ctRI') +
       (m.cuotas && m.cuotas.issste ? caja('ct-r-imss', 'Cuotas al ISSSTE', v.cuotasTotal, '10.625% de tu sueldo básico, entre uno y diez salarios mínimos', 'ctRS') :
+       m.cuotas && m.cuotas.exenta ? caja('ct-r-imss', 'Cuotas al Seguro Social', v.cuotasTotal, 'No se te descuenta: tu cuota la paga íntegra el patrón (art. 36 LSS)', 'ctRS') :
        m.cuotas ? caja('ct-r-imss', 'Cuotas al Seguro Social', v.cuotasTotal, 'Cuota obrera: 2.375% del salario base más 0.40% del excedente de tres UMA', 'ctRS')
                 : caja('ct-r-imss ct-r-nula', 'Cuotas al Seguro Social', 0, 'Este régimen no cotiza por sí mismo', 'ctRS')) +
       caja('ct-r-neto', 'Te queda ' + per, v.neto, 'Se te va el <b>' + m.pctRetenido.toFixed(2) + '%</b> de lo que ganas', 'ctRN');
@@ -466,7 +469,8 @@
     if (m.renglon) {
       esca = '<p><b>Así se calcula tu ISR del mes:</b> cuota fija ' + pesos2(m.renglon.cf) + ' + ' + m.renglon.pct + '% × (' + pesos2(m.base) +
         ' − ' + pesos2(m.renglon.li) + ') = <b>' + pesos2(m.isrTarifa) + '</b>' +
-        (m.subsidio > 0 ? '; menos el subsidio de ' + pesos2(m.subsidio) + ' = <b>' + pesos2(m.isr) + '</b>' : '') + '.</p>';
+        (m.subsidio > 0 ? '; menos el subsidio de ' + pesos2(m.subsidio) + ' = <b>' + pesos2(m.isr) + '</b>' : '') +
+        (m.salarioMinimo ? '; sin retención por percibir un salario mínimo (art. 96, último párrafo, LISR) = <b>' + pesos2(m.isr) + '</b>' : '') + '.</p>';
     } else if (m.tasa !== null) {
       esca = '<p><b>Así se calcula tu ISR del mes:</b> ' + pesos2(m.bruto) + ' × ' + m.tasa + '% = <b>' + pesos2(m.isr) + '</b>.</p>';
     }

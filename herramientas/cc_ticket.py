@@ -251,6 +251,7 @@ def _completo(base, ref):
       <div class="ct-presets" role="group" aria-label="Cifras para probar">
 {presets}
       </div>
+      <p class="ct-pista ct-pista-sm">Con un salario mínimo la retención sale en cero por ley: no se retiene ISR (art. 96, último párrafo, LISR) y, si cotizas al IMSS, tu cuota la paga el patrón (art. 36 LSS). Con «Tope del subsidio al empleo» o cualquier ingreso mayor se calcula la retención completa.</p>
     </div>
 
     <div class="ct-campos">

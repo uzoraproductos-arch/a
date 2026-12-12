@@ -202,7 +202,9 @@
       lista.hidden = !l.length;
       vacio.hidden = !!l.length;
       lista.innerHTML = l.map(function (x) {
-        var u = x.u ? x.u : x.o === 'auditor' ? 'herramienta-inspector-pregunta.html?q=' + encodeURIComponent(x.q)
+        /* Ronda 93: una respuesta del Auditor se reabre en su modo y lista para confirmar (no gasta tokens sola). */
+        var u = x.u ? x.u : x.o === 'auditor' ? 'herramienta-inspector-pregunta.html?q=' + encodeURIComponent(x.q) +
+          (/^(inspector|ciudadano|periodista|ambientalista)$/.test(x.m || '') ? '&modo=' + x.m : '') + '&listo=1'
           : 'servicios-revisa.html?s=' + encodeURIComponent(x.s || '') + '&q=' + encodeURIComponent(x.q);
         return '<li><a href="' + esc(u) + '" title="' + esc((x.t || x.q) + (x.f ? ' · ' + x.f : '')) + '">' + DOC + '<span>' + esc(x.t || x.q) + '</span></a></li>';
       }).join('');
