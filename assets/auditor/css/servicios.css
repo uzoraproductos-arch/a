@@ -531,6 +531,7 @@ a.sv-card:hover, a.sv-card:focus-visible, article.sv-card:hover, article.sv-card
   background: rgba(255,255,255,.12); color: #fff; font: 15px 'Inter', system-ui, sans-serif; cursor: pointer; text-decoration: none; }
 .sv-most-app { background: #fff; color: #0b2a63; font-weight: 700; border-color: #fff; }
 .sv-most-chip:hover, .sv-most-chip:focus-visible { background: rgba(255,255,255,.25); }
+.sv-most-otro { border-style: dashed; }
 .sv-most-res { border: 1px solid #c9d6ee; border-radius: 18px; background: #fff; overflow: hidden; }
 .sv-most-res iframe { display: block; width: 100%; min-height: 420px; border: 0; background: #fff; }
 .sv-most-carga { margin: 0; padding: 14px 18px; color: #24324d; font-weight: 700; }

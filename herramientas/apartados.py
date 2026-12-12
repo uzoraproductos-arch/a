@@ -1246,7 +1246,7 @@ def megaobras_portada(hp, base, ref):
     hp['entrada'] = ('<b>Lo que se prometió, lo que se pagó y la diferencia.</b> Las megaobras de cada sexenio y los rescates que se volvieron '
                      'deuda, en cuatro vistas: el pulso en vivo, los sexenios, tu propia investigación y la huella ambiental. '
                      'Cada cifra remite al documento que la sostiene.')
-    hp['secciones'][0].update({'id': 'observatorio', 'titulo': ob.TITULO, 'texto': '', 'sin_cab': True, 'bloque': ob.construir(base, ref)})
+    hp['secciones'][0].update({'id': 'observatorio', 'titulo': 'Las cuatro vistas', 'texto': '', 'sin_cab': True, 'bloque': ob.construir(base, ref)})
     hp['estilos'] = list(ob.ESTILOS)
     hp['scripts'] = list(ob.SCRIPTS)
     # Las anclas de las pestañas (#pulso, #sexenios, #simulador, #ambiental) son de esta página: no se mandan a otra.
@@ -1255,6 +1255,26 @@ def megaobras_portada(hp, base, ref):
         viejas.pop(pid, None)
     hp['hash_a_pagina'] = viejas
     hp['redirige'] = ob.temprano()
+    return hp
+
+
+def ambiente_portada(hp, base, ref):
+    """Ronda 84 (12-12-2026): la portada de Costo Ambiental es el Observatorio Ambiental, una estación en cuatro pestañas
+    (herramientas/am_observatorio.py) con el bloque entero de cada una de sus aplicaciones, que siguen vivas."""
+    import am_observatorio as ao
+    hp['titulo'] = ao.TITULO
+    hp['lema'] = 'Costo Ambiental · observatorio interactivo'
+    hp['entrada'] = ('<b>El gasto que no aparece en el recibo.</b> El deterioro del ambiente también es gasto: lo pagamos en agua, aire, suelo y '
+                     'basura. En cuatro vistas: el reloj del daño, tu factura ambiental, el presupuesto frente al crecimiento y las crisis, y el '
+                     'auditor del sector con los proyectos en el mapa. Cada cifra remite al documento que la sostiene.')
+    hp['secciones'][0].update({'id': 'observatorio', 'titulo': 'Las cuatro vistas', 'texto': '', 'sin_cab': True, 'bloque': ao.construir(base, ref)})
+    hp['estilos'] = list(ao.ESTILOS)
+    hp['scripts'] = list(ao.SCRIPTS)
+    viejas = dict(hp.get('hash_a_pagina') or {})
+    for pid, *_ in ao.PESTANAS:
+        viejas.pop(pid, None)
+    hp['hash_a_pagina'] = viejas
+    hp['redirige'] = ao.temprano()
     return hp
 
 
@@ -3227,7 +3247,7 @@ def herr_titulos():
     """{página: nombre} de cada aplicación de las cuatro herramientas (Ronda 56): el nombre de HERRAMIENTAS, nunca otro."""
     import mo_observatorio
     # Ronda 83: el Observatorio (la portada de Inversión y Megaobras) también es una herramienta del portal.
-    return dict({modulo_archivo(h[0], t[0]): t[2] for h in HERRAMIENTAS for t in h[7]}, **{mo_observatorio.ARCHIVO: mo_observatorio.TITULO})
+    return dict({modulo_archivo(h[0], t[0]): t[2] for h in HERRAMIENTAS for t in h[7]}, **{mo_observatorio.ARCHIVO: mo_observatorio.TITULO, 'herramienta-ambiente.html': 'Observatorio Ambiental'})
 
 
 def herr_servicio(archivo):
@@ -3241,7 +3261,7 @@ def herr_servicio(archivo):
     nom = next(x[2] for x in SERVICIOS if x[0] == sid)
     return ('<a class="apartado-servicio" href="herramienta-inspector-pregunta.html?modo=inspector&amp;q=%s&amp;listo=1" data-servicio="%s">'
             '%s<span>Servicio: <b>%s</b> · %s en el Modo Inspector</span></a>' % (
-                quote(herr_titulos()[archivo]), sid, auditor_bento.ico('lupa', 16), html.escape(nom), sp.etiqueta_de(sid)))
+                quote(__import__('modos').PREGUNTA.get(archivo, herr_titulos()[archivo])), sid, auditor_bento.ico('lupa', 16), html.escape(nom), sp.etiqueta_de(sid)))
 
 
 def sv_mostrador(sf):
@@ -4549,7 +4569,7 @@ AGORA_COLORES = ['#1a56b8', '#0f7b4f', '#b45309', '#b3261e', '#6d28d9', '#be185d
 # Ronda 26D: páginas rediseñadas sin un solo emoji dentro de <main> (pagina() los limpia).
 SIN_EMOJI = tuple(b[0] for b in BIB_PARTES) + ('participa.html', 'agora.html', 'diccionario.html', 'administracion-codigos.html', 'noticias-relevantes.html', 'fiscal-simulador-2027.html', 'pld-simulador-antilavado.html',
              # Ronda 83: el Observatorio de Megaobras va sin emojis dentro de <main>.
-             'herramienta-megaobras.html')
+             'herramienta-megaobras.html', 'herramienta-ambiente.html')
 EMOJI_RE = '(?:[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u2300-\u23FF][\uFE0F\u200D]*)+'
 
 
@@ -8512,6 +8532,8 @@ def generar(sello=None):
         return nota_ref(rid, r['num'], re.sub('<[^>]+>', '', r['cita_apa'])[:160].replace('"', '&quot;'))
     for n, h in enumerate(HERRAMIENTAS, 1):
         hp = herramienta(h, n)
+        if h[1] == 'ambiente':
+            ambiente_portada(hp, base_nat, ref_nat)
         if h[1] == 'obras':
             megaobras_portada(hp, base_nat, ref_nat)
             for sp in megaobras_pulso(h, n, base_nat, ref_nat):

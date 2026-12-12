@@ -7,7 +7,7 @@ La Enciclopedia queda fuera porque está congelada.
 
 | Concepto | Cantidad |
 |---|---|
-| Páginas revisadas | 873 |
+| Páginas revisadas | 890 |
 | Páginas que solo redirigen | 30 |
 | Enlaces internos a archivos que no existen | 0 |
 | Módulos del motor que se abren desde páginas (`?ir=`) | 0 destinos |
@@ -210,7 +210,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `herramienta-ambiente-pib.html` | ¿Cuánto del crecimiento es real? · Auditavisión | apartados.py | 58 | 0 | 4 | 1 | 1 |
 | `herramienta-ambiente-reloj.html` | El reloj y el año · Auditavisión | apartados.py | 66 | 0 | 39 | 58 | 9 |
 | `herramienta-ambiente-ticket.html` | Tu estado de cuenta ambiental · Auditavisión | apartados.py | 64 | 0 | 10 | 13 | 1 |
-| `herramienta-ambiente.html` | Costo Ambiental · Auditavisión | apartados.py | 57 | 0 | 1 | 1 | 1 |
+| `herramienta-ambiente.html` | Costo Ambiental · Auditavisión | apartados.py | 193 | 0 | 152 | 124 | 42 |
 | `herramienta-calculadora-bolsa.html` | Inviertes en la bolsa · Auditavisión | apartados.py | 54 | 0 | 2 | 2 | 1 |
 | `herramienta-calculadora-compara.html` | Tú contra ellos · Auditavisión | apartados.py | 62 | 0 | 47 | 20 | 10 |
 | `herramienta-calculadora-inmueble.html` | Vendes una casa o un terreno · Auditavisión | apartados.py | 54 | 0 | 4 | 3 | 1 |
@@ -268,7 +268,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `herramienta-megaobras-sector.html` | Obra por obra, por industria · Auditavisión | apartados.py | 100 | 0 | 113 | 49 | 30 |
 | `herramienta-megaobras-sexenios.html` | Los seis sexenios · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
 | `herramienta-megaobras-tabla.html` | En qué invirtió cada presidente · Auditavisión | apartados.py | 102 | 0 | 20 | 39 | 7 |
-| `herramienta-megaobras.html` | Inversión y Megaobras · Auditavisión | apartados.py | 195 | 0 | 81 | 141 | 37 |
+| `herramienta-megaobras.html` | Inversión y Megaobras · Auditavisión | apartados.py | 238 | 0 | 81 | 141 | 37 |
 | `herramientas.html` | Herramientas · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
 | `index.html` | Auditavisión — Sistema Cívico de Fiscalización y Geopolítica del Gasto Público en México | a mano | 80 | 0 | 3 | 6 | 1 |
 | `indice.html` | Índice general · Auditavisión | apartados.py | 428 | 0 | 2 | 2 | 2 |
@@ -555,6 +555,23 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-ficha-derecho-de-replica.html` | Derecho de réplica · Auditavisión | apartados.py | 50 | 0 | 2 | 1 | 1 |
 | `planisferio-ficha-donaciones.html` | Donaciones · Auditavisión | apartados.py | 50 | 0 | 1 | 1 | 1 |
 | `planisferio-ficha-estado-de-cuenta.html` | Contexto dimensional · Auditavisión | apartados.py | 57 | 0 | 1 | 1 | 1 |
+| `planisferio-ficha-expediente-agronitrogenados.html` | Expediente: Plantas de fertilizantes Agronitrogenados · Auditavisión | apartados.py | 65 | 0 | 4 | 2 | 3 |
+| `planisferio-ficha-expediente-aifa.html` | Expediente: Aeropuerto Internacional Felipe Ángeles (AIFA) · Auditavisión | apartados.py | 72 | 0 | 2 | 4 | 4 |
+| `planisferio-ficha-expediente-bunker-garcia-luna.html` | Expediente: El Búnker de Seguridad de García Luna (SSPC) · Auditavisión | apartados.py | 64 | 0 | 4 | 2 | 4 |
+| `planisferio-ficha-expediente-crisis-ambiental.html` | Expediente: Agua, fuego y presupuesto ambiental · Auditavisión | apartados.py | 63 | 0 | 7 | 2 | 3 |
+| `planisferio-ficha-expediente-dos-bocas.html` | Expediente: Refinería Olmeca (Dos Bocas) · Auditavisión | apartados.py | 73 | 0 | 2 | 4 | 4 |
+| `planisferio-ficha-expediente-enciclomedia.html` | Expediente: Programa Enciclomedia · Auditavisión | apartados.py | 61 | 0 | 5 | 2 | 1 |
+| `planisferio-ficha-expediente-estela-luz.html` | Expediente: Estela de Luz (Bicentenario) · Auditavisión | apartados.py | 63 | 0 | 4 | 2 | 3 |
+| `planisferio-ficha-expediente-farac-carretero.html` | Expediente: FARAC (Rescate Carretero de 1997) · Auditavisión | apartados.py | 61 | 0 | 4 | 3 | 1 |
+| `planisferio-ficha-expediente-fertinal.html` | Expediente: Compra de Grupo Fertinal · Auditavisión | apartados.py | 61 | 0 | 6 | 1 | 1 |
+| `planisferio-ficha-expediente-fobaproa.html` | Expediente: FOBAPROA / IPAB (Rescate Bancario de 1998) · Auditavisión | apartados.py | 63 | 0 | 4 | 3 | 1 |
+| `planisferio-ficha-expediente-guaymas-gas.html` | Expediente: Guaymas y la Gaceta Parlamentaria: el proyecto de gas y su revisión ambiental · Auditavisión | apartados.py | 73 | 0 | 4 | 2 | 3 |
+| `planisferio-ficha-expediente-inversion-megaobras.html` | Expediente: Inversión en megaobras y rescates: 11 obras, 2 rescates y 6 sexenios · Auditavisión | apartados.py | 76 | 0 | 1 | 5 | 16 |
+| `planisferio-ficha-expediente-megafarmacia.html` | Expediente: Megafarmacia del Bienestar (Huehuetoca) · Auditavisión | apartados.py | 64 | 0 | 4 | 2 | 2 |
+| `planisferio-ficha-expediente-refineria-tula.html` | Expediente: Refinería Bicentenario en Tula (Barda Perimetral) · Auditavisión | apartados.py | 61 | 0 | 4 | 3 | 1 |
+| `planisferio-ficha-expediente-tren-maya.html` | Expediente: Tren Maya · Auditavisión | apartados.py | 70 | 0 | 2 | 3 | 2 |
+| `planisferio-ficha-expediente-tren-toluca.html` | Expediente: Tren Interurbano México-Toluca «El Insurgente» · Auditavisión | apartados.py | 64 | 0 | 2 | 4 | 2 |
+| `planisferio-ficha-expedientes-investigacion.html` | Centro de Investigaciones · Auditavisión | apartados.py | 260 | 0 | 1 | 1 | 1 |
 | `planisferio-ficha-fuentes-oficiales.html` | Referencias · Auditavisión | apartados.py | 54 | 0 | 1 | 1 | 1 |
 | `planisferio-ficha-glosario.html` | Diccionario · Auditavisión | apartados.py | 54 | 0 | 1 | 1 | 1 |
 | `planisferio-ficha-marco-legal.html` | Marco Legal Hacendario · Auditavisión | apartados.py | 57 | 0 | 31 | 4 | 1 |
@@ -886,7 +903,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `servicios-respuesta.html` | La respuesta completa · Auditavisión | apartados.py | 48 | 0 | 1 | 1 | 1 |
 | `servicios-revisa.html` | El Inspector de tu servicio · Auditavisión | apartados.py | 48 | 0 | 1 | 1 | 1 |
 | `servicios-tu-perfil.html` | Tu perfil · Auditavisión | apartados.py | 125 | 0 | 1 | 1 | 1 |
-| `servicios.html` | Servicios de investigación · Auditavisión | apartados.py | 158 | 0 | 7 | 2 | 1 |
+| `servicios.html` | Servicios de investigación · Auditavisión | apartados.py | 159 | 0 | 7 | 2 | 1 |
 | `sigue-el-dinero.html` | Números · Auditavisión | apartados.py | 50 | 0 | 1 | 1 | 1 |
 | `simulador-presupuesto.html` | Reparte el presupuesto · Auditavisión | apartados.py | 51 | 0 | 1 | 1 | 1 |
 
