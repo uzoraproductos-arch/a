@@ -56,10 +56,19 @@
     return '<div class="fsim-mos' + (clase ? ' ' + clase : '') + '"><span class="fsim-mos-etq">' + etq + '</span><b class="fsim-mos-val">' + valor + '</b>' +
       (nota ? '<span class="fsim-mos-nota">' + nota + '</span>' : '') + '</div>';
   }
-  function pinta(id, h) {
+  function pinta(id, h, pie) {
     var c = $(id);
-    c.innerHTML = h ? '<h3 class="fsim-h3">Tu resultado ' + AUD + '</h3>' + h : '';
+    c.innerHTML = h ? '<h3 class="fsim-h3">Tu resultado ' + AUD + '</h3>' + h + (pie || '') : '';
     if (h && c.scrollIntoView) c.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  /* Ronda 94: lo que no es la cuenta (citas y notas) va plegado bajo el resultado. */
+  function mas(titulo, h) {
+    return h ? '<details class="fis-notas fsim-reglas"><summary>' + titulo + '</summary><div class="fsim-fund-c">' + h + '</div></details>' : '';
+  }
+  /* El puente al Auditor: la liga ya viene escrita en la página (una pregunta del banco, sin montos ni datos del lector). */
+  function puente(id, clave) {
+    var c = $(id), a = c && ((clave && c.querySelector('[data-puente="' + clave + '"]')) || c.querySelector('[data-puente=""]'));
+    return a ? '<p class="fsim-puente-p">' + a.outerHTML + '</p>' : '';
   }
   function aviso(tx, clase) { return '<p class="fsim-aviso' + (clase ? ' ' + clase : '') + '">' + tx + '</p>'; }
   function cita(art, texto) { return '<p class="fis-cita">La ley lo dice así: «' + esc(texto) + '» (' + esc(art) + ') ' + OFI + '</p>'; }
@@ -90,22 +99,32 @@
       '</div>';
     h += aviso(veredicto, 'fsim-veredicto');
     if (G.mensual) h += aviso('La medida del arrendamiento es <b>la renta de cada mes</b>: no se multiplica por los meses del año. En copropiedad cuenta el monto total de la renta mensual pactada.');
+    var d = '';
     if (ac) {
       h += aviso(x.acumula
         ? '<b>Ojo con la acumulación:</b> tu suma de ' + K.meses + ' meses (' + pesos(ac) + ', ' + miles(x.vecesAcum) + ' veces la UMA) supera el monto de Aviso (' + pesos(x.pAviso) + '). La ley dice que «podrá ser considerada» sujeta a presentarlo; no dice que siempre lo sea. Revísalo con el texto en la mano.'
         : 'Tu suma de ' + K.meses + ' meses (' + pesos(ac) + ') no supera el monto de Aviso (' + pesos(x.pAviso) + ').', x.acumula ? 'fsim-alerta' : '');
-      h += cita(K.acum.art, K.acum.cita);
+      d += cita(K.acum.art, K.acum.cita);
     }
-    if (x.identifica && G.ident !== null) h += cita(G.artIdent, G.citaIdent);
-    h += cita(G.artAviso, G.citaAviso);
-    h += aviso('Las veces de la UMA son de la ley ' + OFI + '; los pesos, veces por el valor diario de la UMA ' + AUD + '. No es una asesoría.');
-    pinta('psR1', h);
+    if (x.identifica && G.ident !== null) d += cita(G.artIdent, G.citaIdent);
+    d += cita(G.artAviso, G.citaAviso);
+    d += aviso('Las veces de la UMA son de la ley ' + OFI + '; los pesos, veces por el valor diario de la UMA ' + AUD + '. No es una asesoría.');
+    pinta('psR1', h + mas('Fundamento legal y citas textuales de este resultado', d), puente('psP1', g));
   }
 
   /* ---- Módulo 2: el organigrama del perfil elegido */
   function perfil() {
     var p = $('ps2p').value;
     Array.prototype.forEach.call(document.querySelectorAll('[data-pld-perfil]'), function (d) { d.hidden = d.getAttribute('data-pld-perfil') !== p; });
+    var caja = $('psP2'), propio = caja && caja.querySelector('[data-puente="' + p + '"]');
+    if (caja) Array.prototype.forEach.call(caja.querySelectorAll('[data-puente]'), function (a) {
+      a.hidden = propio ? a !== propio : a.getAttribute('data-puente') !== '';
+    });
+  }
+  /* Cada bloque del organigrama abre su detalle, que va plegado (Ronda 94). */
+  function abreBloque(id) {
+    var li = id && $(id), d = li && li.querySelector('details');
+    if (d) d.open = true;
   }
 
   /* ---- Módulo 3: los escenarios */
@@ -117,7 +136,7 @@
   }
   function modulo3() {
     var E = escenario(), v = E.valor ? num('ps3v') : 0;
-    if (!E.multa) return pinta('psR3', aviso('Este escenario no es una multa administrativa: es un delito. Su pena está abajo, con su artículo.', 'fsim-alerta'));
+    if (!E.multa) return pinta('psR3', aviso('Este escenario no es una multa administrativa: es un delito. Su pena está abajo, con su artículo.', 'fsim-alerta'), puente('psP3', $('ps3e').value));
     var M = K.multas[E.multa], x = multa(K, E.multa, v);
     var h = '<div class="fsim-mosaicos">' +
       mosaico('Multa mínima de la ley', pesos(x.min), miles(M.min) + ' veces la UMA diaria') +
@@ -132,9 +151,8 @@
       var y = multa(K, E.remite, 0);
       h += aviso('Si el Aviso se presenta después del plazo que da la ley, su texto remite a otra multa: de ' + pesos(y.min) + ' a ' + pesos(y.max) + '. Lee abajo cómo está escrito.', 'fsim-pend');
     }
-    h += cita(M.art, M.cita);
     h += aviso('Es el rango que fija la ley ' + OFI + ', en pesos con la UMA de la base ' + AUD + '. <b>No es un pronóstico</b>: la multa de cada caso la fija la autoridad, y la ley prevé no sancionar o reducirla a quien se regulariza por su cuenta.');
-    pinta('psR3', h);
+    pinta('psR3', h + mas('Cita textual de la multa', cita(M.art, M.cita)), puente('psP3', $('ps3e').value));
   }
 
   /* ---- Módulo 4: la lista de blindaje (solo en este navegador) y la próxima fecha */
@@ -189,10 +207,15 @@
     $('psF2').addEventListener('submit', function (e) { e.preventDefault(); });
     $('ps2p').addEventListener('change', perfil);
     perfil();
+    $('psPerfiles').addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#pldo-"]');
+      if (a) abreBloque(a.getAttribute('href').slice(1));
+    });
+    if (/^#pldo-/.test(location.hash)) abreBloque(location.hash.slice(1));
   }
   if ($('ps3e')) {
     formulario('psF3', 'psR3', modulo3, escenario);
-    $('ps3e').addEventListener('change', function () { escenario(); pinta('psR3', ''); });
+    $('ps3e').addEventListener('change', modulo3);   /* Ronda 94: elegir el escenario ya enseña su rango, a un toque */
     escenario();
   }
   blindaje();

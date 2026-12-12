@@ -8032,7 +8032,14 @@ def _pagina(a, sello):
     if a['archivo'] != ENCICLOPEDIA and (ENCICLOPEDIA in padre or a['archivo'] in modos.ENCICLOPEDIA_EXTRA
                                          or __import__('traslado').dim_de(a['archivo'])):
         migas = re.sub(r'<[^>]+>', '', padre + a['menu'])
-        nota = (nota + ' ' if nota else '') + modos.enlace(a['archivo'], migas, re.sub('<[^>]+>', '', a['menu']))
+        enl_auditor = modos.enlace(a['archivo'], migas, re.sub('<[^>]+>', '', a['menu']))
+        if a.get('auditor_pie'):
+            # Ronda 94: en los simuladores el botón al Auditor va al pie, en la marca <!--auditor-pie-->; arriba queda la cuenta.
+            if '<!--auditor-pie-->' not in a.get('pie_extra', ''):
+                raise SystemExit('%s pide el botón del Auditor al pie y su pie no trae la marca <!--auditor-pie-->' % a['archivo'])
+            a = dict(a, pie_extra=a['pie_extra'].replace('<!--auditor-pie-->', enl_auditor))
+        else:
+            nota = (nota + ' ' if nota else '') + enl_auditor
     # Ronda 56 (01-12-2026, decisión del autor): toda herramienta interactiva dice de qué servicio es y lo que gasta
     # revisarla en el Modo Inspector (servicios_planes.PORTAL y la tabla del Precio Fundador: ningún número aquí). La
     # liga pasa por el Auditor, en modo Inspector y con la pregunta lista: no gasta un token hasta confirmarla.

@@ -196,7 +196,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `expedientes-investigacion.html` | Centro de Investigaciones · Auditavisión | apartados.py | 266 | 0 | 1 | 1 | 1 |
 | `expedientes.html` | Los casos por aclarar · Auditavisión | apartados.py | 50 | 0 | 1 | 1 | 1 |
 | `fiscal-reforma-2027.html` | Reforma fiscal 2027: RESICO, IVA y calendario SAT · Auditavisión | apartados.py | 49 | 0 | 93 | 26 | 23 |
-| `fiscal-simulador-2027.html` | Simulador RESICO 2027, IVA y declaración anual · Auditavisión | apartados.py | 54 | 0 | 40 | 16 | 25 |
+| `fiscal-simulador-2027.html` | Simulador RESICO 2027, IVA y declaración anual · Auditavisión | apartados.py | 57 | 0 | 40 | 16 | 25 |
 | `fuentes-del-auditor.html` | Fuentes del auditor · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
 | `fuentes-oficiales.html` | Referencias · Auditavisión | apartados.py | 53 | 0 | 1 | 1 | 1 |
 | `garantias-brujula.html` | La brújula: ¿a qué puerta toco? · Auditavisión | apartados.py | 56 | 0 | 1 | 1 | 1 |
@@ -881,7 +881,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-zac-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 70 | 0 | 11 | 5 | 1 |
 | `planisferio-zac.html` | Zacatecas · Auditavisión | apartados.py | 64 | 0 | 3 | 3 | 2 |
 | `planisferio.html` | Planisferio · Auditavisión | apartados.py | 204 | 0 | 114 | 74 | 9 |
-| `pld-simulador-antilavado.html` | Simulador antilavado LFPIORPI para inmobiliarias · Auditavisión | apartados.py | 76 | 0 | 95 | 14 | 6 |
+| `pld-simulador-antilavado.html` | Simulador antilavado LFPIORPI para inmobiliarias · Auditavisión | apartados.py | 87 | 0 | 95 | 14 | 6 |
 | `preguntas-frecuentes.html` | Preguntas Frecuentes · Auditavisión | apartados.py | 53 | 0 | 1 | 1 | 1 |
 | `radar-como-leer.html` | Cómo leer estos números · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
 | `radar-duelo.html` | Duelo de administraciones · Auditavisión | apartados.py | 53 | 0 | 1 | 1 | 1 |

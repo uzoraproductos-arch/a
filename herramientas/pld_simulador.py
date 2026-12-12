@@ -30,6 +30,7 @@ import tokenize
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import antilavado as al   # noqa: E402
+import fiscal_simulador as fs   # noqa: E402  (Ronda 94: el puente al Auditor y los plegables, compartidos)
 
 ARCHIVO = 'pld-simulador-antilavado.html'
 TITULO = 'Simulador y Proyector de Cumplimiento Antilavado'
@@ -175,16 +176,30 @@ def selector(i, etq, opciones):
             % (i, etq, i, ''.join('<option value="%s">%s</option>' % (k, e(t)) for k, t in opciones)))
 
 
-def botones(ej=None, verbo='Calcular'):
-    b = '<button type="submit" class="fsim-pri">%s</button> ' % verbo
-    if ej:
-        b += '<button type="button" class="fsim-sec" data-ps-ej="%s">Cargar el ejemplo que circula</button> ' % e(json.dumps(ej), quote=True)
-    return '<p class="fsim-botones">%s<button type="reset" class="fsim-sec">Limpiar</button></p>' % b
+def botones(verbo='Calcular'):
+    return '<p class="fsim-botones"><button type="submit" class="fsim-pri">%s</button> <button type="reset" class="fsim-sec">Limpiar</button></p>' % verbo
+
+
+# Ronda 94: el puente de cada módulo al Auditor, en Modo Inspector: (pregunta del banco). Sin montos: el tema, no el caso del lector.
+PUENTE_GIRO = {'arrendamiento': '¿Desde qué renta mensual tengo que dar aviso por arrendamiento?',
+               'compraventa': '¿Desde qué monto la compraventa de un inmueble es Actividad Vulnerable?',
+               'desarrollo': 'Soy desarrollador inmobiliario, ¿qué obligaciones antilavado tengo?'}
+PUENTE_GIRO_OTRO = '¿Qué es una actividad vulnerable?'
+PUENTE_ESC = {'omitir': '¿Qué multa hay por no presentar un aviso antilavado?', 'tarde': '¿Qué pasa si presento tarde un aviso de la LFPIORPI?',
+              'efectivo': '¿Puedo recibir efectivo por la venta de una casa?',
+              'conservar': '¿Cuánto tiempo se guarda el expediente de un cliente en una actividad vulnerable?'}
+PUENTE_ESC_OTRO = '¿Qué multa hay por no presentar un aviso antilavado?'
+PUENTE_PERFIL = '¿Qué estructura de cumplimiento antilavado necesita una inmobiliaria?'
+PUENTE_PERFIL_OTRO = 'organigrama de cumplimiento antilavado'
+PUENTE_BLINDAJE = '¿Cuál es el calendario antilavado?'
+
+
+def puente(pregunta, clave=''):
+    return fs.puente('inspector', pregunta, clave)
 
 
 def reglas(*partes):
-    return ('<details class="fis-notas fsim-reglas"><summary>Reglas, tablas y fundamento legal</summary><div class="fsim-fund-c">%s</div></details>'
-            % ''.join(partes))
+    return fs.mas('Fundamento legal, citas textuales y reglas', *partes)
 
 
 def tabla(caption, cols, filas):
@@ -205,19 +220,21 @@ def _veces_pesos(i):
 
 def _m_umbrales():
     renta, meses, seis = al.CIRCULA['renta'], al.CIRCULA['meses'], _n('acumulacion-ley', 'meses')
-    form = '<form class="fsim-form" id="psF1" novalidate><div class="fsim-campos">%s%s%s</div>%s</form>' % (
+    form = '<form class="fsim-form" id="psF1" novalidate>%s<div class="fsim-campos">%s%s%s</div>%s</form>' % (
+        fs.rapido({'ps1g': 'arrendamiento', 'ps1m': str(renta), 'ps1a': str(renta * seis)}, 'data-ps-ej', 'Cargar el ejemplo que circula'),
         selector('ps1g', '¿Qué haces?', [(g[0], g[1]) for g in GIROS]),
         campo('ps1m', 'Renta mensual pactada', 'En arrendamiento, la renta de un mes; en lo demás, el monto del acto u operación.'),
         campo('ps1a', 'Suma con ese cliente en los últimos %s meses (opcional)' % N('acumulacion-ley', 'meses'), 'Solo si quieres ver la regla de la acumulación.'),
-        botones({'ps1g': 'arrendamiento', 'ps1m': str(renta), 'ps1a': str(renta * seis)}))
+        botones())
     filas = []
     for gid, nom, ident, aviso in GIROS:
         filas.append([e(nom), _veces_pesos(ident) if ident else 'La fracción no fija monto: la actividad ya lo es', _veces_pesos(aviso),
                       D(aviso)['periodo'], ' · '.join(liga(x) for x in (ident, aviso) if x)])
     um = al._base()['uma']
-    return ('<p>Elige tu actividad y escribe el monto. El simulador lo pasa a veces el valor diario de la UMA (%s %s) y te dice si toca '
-            '<b>identificar</b> a tu cliente, presentar <b>Aviso</b> o las dos cosas, con su artículo.</p>' % (al.UMA(), OFI) + form +
-            '<div class="fsim-res" id="psR1" aria-live="polite"></div>' + reglas(
+    pts = [puente(q, g) for g, q in PUENTE_GIRO.items()] + [puente(PUENTE_GIRO_OTRO)]
+    return (form + '<div class="fsim-res" id="psR1" aria-live="polite"></div>' + fs.puentes('psP1', pts) + reglas(
+            '<p>Elige tu actividad y escribe el monto. El simulador lo pasa a veces el valor diario de la UMA (%s %s) y te dice si toca '
+            '<b>identificar</b> a tu cliente, presentar <b>Aviso</b> o las dos cosas, con su artículo.</p>' % (al.UMA(), OFI),
             '<p class="fis-op"><b>El ejemplo que circula, rotulado.</b> En redes se repite una renta de %s multiplicada por %s meses (%s). No es un dato de la plataforma: '
             'es lo que cotejamos en <a href="%s">la nota del Noticiero</a>. La ley mide la renta de cada mes.</p>'
             % (al._pesos(renta), al.n_(meses), al._pesos(renta * meses), NOTA),
@@ -300,7 +317,8 @@ def _perfil(pid, nombre, moral, giros):
         h += '<p class="pa-chico"><b>Fundamento:</b> %s</p>' % ' · '.join(liga(o) for o in obs + fechas)
         if herr:
             h += '<p class="pldo-herr">%s</p>' % ' '.join('<a class="fsim-sec" href="%s">%s</a>' % (u, e(t)) for u, t in herr)
-        items.append('<li class="pldo-item" id="pldo-%s-%d"><h4 class="fsim-h4"><span class="pldo-n">%d</span> %s</h4>%s</li>' % (pid, n + 1, n + 1, e(' '.join(tit)), h))
+        items.append('<li class="pldo-item" id="pldo-%s-%d"><details><summary><span class="pldo-n">%d</span> <b>%s</b></summary><div class="pldo-c">%s</div></details></li>'
+                     % (pid, n + 1, n + 1, e(' '.join(tit)), h))
     um = []
     for g in GIROS:
         if g[0] in giros:
@@ -313,9 +331,9 @@ def _perfil(pid, nombre, moral, giros):
 def _m_organigrama():
     form = ('<form class="fsim-form" id="psF2" novalidate><div class="fsim-campos">%s</div></form>'
             % selector('ps2p', '¿Cuál es tu perfil?', [(p[0], p[1]) for p in PERFILES]))
-    return ('<p>Elige tu perfil y el proyector dibuja la estructura que la ley te pide, bloque por bloque: quién responde, qué documentos necesitas, '
-            'desde cuándo y qué herramienta de la plataforma te ayuda. Toca un bloque para ir a su detalle.</p>' + form +
-            '<div id="psPerfiles">%s</div>' % ''.join(_perfil(*p) for p in PERFILES) + reglas(
+    pts = fs.puentes('psP2', [puente(PUENTE_PERFIL, 'inmobiliaria'), puente(PUENTE_PERFIL_OTRO)], True)
+    return (form + '<p class="fsim-guia">Toca un bloque para abrir sus documentos, sus fechas y la herramienta que te ayuda.</p>' +
+            '<div id="psPerfiles">%s</div>' % ''.join(_perfil(*p) for p in PERFILES) + pts + reglas(
             '<p class="pa-chico">Los documentos de cada bloque salen de los artículos de la ley que se citan abajo y del calendario del DOF. '
             'El perfil es una guía: si eres persona física o moral lo dice tu propia situación, no el nombre de tu negocio.</p>',
             ''.join(textual(i) for i in ('ob-representante', 'ob-sin-representante', 'ob-persona-fisica', 'ob-padron', 'ob-identificar', 'ob-beneficiario-moral',
@@ -332,32 +350,35 @@ def _rango(i):
 
 def _escenario(eid, titulo, inf, clave, obs, con_valor):
     mid = dict(MULTAS).get(clave)
-    h = '<h3 class="fsim-h3">%s</h3>' % e(titulo)
+    h, citas = '<h3 class="fsim-h3">%s</h3>' % e(titulo), []
     if inf:
-        h += '<p><b>La infracción.</b> %s.</p>%s' % (e(D(inf)['concepto']), textual(inf))
+        h += '<p><b>La infracción.</b> %s.</p>' % e(D(inf)['concepto'])
+        citas.append(textual(inf))
         h += '<p><b>La multa.</b> %s.</p>' % (_rango(mid)[0].upper() + _rango(mid)[1:])
         if 'pct_min' in D(mid)['valor']:
             h += ('<p>O del <b>%s</b> al <b>%s</b> por ciento del valor del acto u operación, cuando se puede medir en dinero: <b>la que resulte mayor</b>. '
                   'Escribe arriba el valor de la operación para ver las dos.</p>' % (N(mid, 'pct_min'), N(mid, 'pct_max')))
-        h += textual(mid)
+        citas.append(textual(mid))
     if eid == 'tarde':
         h += ('<p class="fsim-aviso fsim-pend"><b>Ojo con los %s días.</b> Esa multa vale si presentas el Aviso a más tardar dentro de los %s días siguientes a su fecha. '
               'Si te pasas, la ley remite, al pie de la letra, a «la sanción prevista para el caso de omisión en el artículo 54, fracción II»: %s. '
-              'Pero la fracción que el propio artículo 54 asigna a omitir un Aviso es la III: %s. Aquí están las dos, tal como están escritas; no elegimos por ti.</p>%s%s'
-              % (N('inf-aviso-tarde', 'dias'), N('inf-aviso-tarde', 'dias'), _rango('multa-ii'), _rango('multa-iii'), textual('multa-ii'), textual('multa-iii')))
+              'Pero la fracción que el propio artículo 54 asigna a omitir un Aviso es la III: %s. Aquí están las dos, tal como están escritas; no elegimos por ti.</p>'
+              % (N('inf-aviso-tarde', 'dias'), N('inf-aviso-tarde', 'dias'), _rango('multa-ii'), _rango('multa-iii')))
+        citas += [textual('multa-ii'), textual('multa-iii')]
     if eid == 'efectivo':
-        h += ('<p><b>El límite del efectivo en inmuebles.</b> Está prohibido pagar o aceptar el pago en efectivo desde %s veces el valor diario de la UMA: %s %s.</p>%s%s'
-              % (V('efectivo-inmuebles'), P('efectivo-inmuebles'), AUD, textual('efectivo-inmuebles', 0), textual('efectivo-inmuebles', 1)))
+        h += ('<p><b>El límite del efectivo en inmuebles.</b> Está prohibido pagar o aceptar el pago en efectivo desde %s veces el valor diario de la UMA: %s %s.</p>'
+              % (V('efectivo-inmuebles'), P('efectivo-inmuebles'), AUD))
+        citas += [textual('efectivo-inmuebles', 0), textual('efectivo-inmuebles', 1)]
     if eid == 'falso':
         d = D('delito-falsedad')['valor']
         h += ('<p><b>No es una multa administrativa: es un delito.</b> Prisión de <b>%s a %s años</b> y de <b>%s a %s días multa</b> %s. Los días multa se fijan conforme al '
-              'Código Penal Federal, con el ingreso de la persona sentenciada: por eso aquí no se pasan a pesos. La ley admite la comisión culposa.</p>%s%s%s'
-              % (al.n_(d['prision'][0]), al.n_(d['prision'][1]), al.n_(d['dias_multa'][0]), al.n_(d['dias_multa'][1]), OFI,
-                 textual('delito-falsedad', 0), textual('delito-falsedad', 1), textual('delito-falsedad', 2)))
+              'Código Penal Federal, con el ingreso de la persona sentenciada: por eso aquí no se pasan a pesos. La ley admite la comisión culposa.</p>'
+              % (al.n_(d['prision'][0]), al.n_(d['prision'][1]), al.n_(d['dias_multa'][0]), al.n_(d['dias_multa'][1]), OFI))
+        citas += [textual('delito-falsedad', 0), textual('delito-falsedad', 1), textual('delito-falsedad', 2)]
     extra = [o for o in obs if o not in ('efectivo-inmuebles', 'delito-falsedad')]
     if extra:
-        h += '<p><b>La obligación que se incumple:</b></p>' + ''.join(textual(o) for o in extra)
-    return '<div class="plde" data-pld-esc="%s">%s</div>' % (eid, h)
+        citas.append('<p><b>La obligación que se incumple:</b></p>' + ''.join(textual(o) for o in extra))
+    return '<div class="plde" data-pld-esc="%s">%s%s</div>' % (eid, h, fs.mas('Citas textuales de este escenario', *citas))
 
 
 def _m_escenarios():
@@ -370,9 +391,10 @@ def _m_escenarios():
              % (e(D('abstencion')['concepto']), liga('abstencion'), e(D('credito-fiscal')['concepto']), liga('credito-fiscal'),
                 e(D('reduccion')['concepto']), liga('reduccion'), N('reduccion', 'pct'), e(D('criterios')['concepto']), liga('criterios'),
                 e(D('suspension')['concepto']), liga('suspension')))
-    return ('<p>Elige lo que pasó y el simulador te enseña la infracción, el rango de la multa que fija la ley y su cita. <b>Es el rango de la ley, no un pronóstico</b>: '
-            'la multa de cada caso la fija la autoridad.</p>' + form + '<div class="fsim-res" id="psR3" aria-live="polite"></div>' +
-            '<div id="psEscenarios">%s</div>' % ''.join(_escenario(*x) for x in ESCENARIOS) + comun + reglas(
+    pts = [puente(q, k) for k, q in PUENTE_ESC.items()] + [puente(PUENTE_ESC_OTRO)]
+    return (form + '<p class="fsim-guia"><b>Es el rango de la ley, no un pronóstico</b>: la multa de cada caso la fija la autoridad.</p>' +
+            '<div class="fsim-res" id="psR3" aria-live="polite"></div>' + fs.puentes('psP3', pts) +
+            '<div id="psEscenarios">%s</div>' % ''.join(_escenario(*x) for x in ESCENARIOS) + reglas(comun,
             tabla('Las multas del artículo 54, con la UMA de la base', ['Multa', 'Aplica a las fracciones del artículo 53', 'Veces la UMA diaria %s' % OFI, 'En pesos %s' % AUD],
                   [[liga(i), ', '.join(D(i)['fracciones_53']), '%s a %s' % (N(i, 'veces_min'), N(i, 'veces_max')), '%s a %s' % (PX(i, 'veces_min'), PX(i, 'veces_max'))]
                    for _k, i in MULTAS]),
@@ -382,7 +404,7 @@ def _m_escenarios():
 # ---- Módulo 4: la lista de blindaje y el calendario
 def _punto(i, titulo, cuerpo, ids):
     return ('<li class="fsim-punto"><label class="fsim-casilla"><input type="checkbox" data-ps-punto="%s"><span><b>%s</b></span></label>'
-            '<div class="fsim-punto-c"><p>%s</p><p class="pa-chico">%s</p></div></li>') % (i, titulo, cuerpo, ' · '.join(liga(x) for x in ids))
+            '<details class="fsim-punto-d"><summary>Detalle y fundamento</summary><div class="fsim-punto-c"><p>%s</p><p class="pa-chico">%s</p></div></details></li>') % (i, titulo, cuerpo, ' · '.join(liga(x) for x in ids))
 
 
 def _m_blindaje():
@@ -430,14 +452,14 @@ def _m_blindaje():
     return ('<p>Marca lo que ya tienes resuelto. La lista se guarda solo en este navegador, sin montos ni datos tuyos ni de tus clientes.</p>'
             '<p class="fsim-avance" id="psAvance" aria-live="polite"></p><ul class="fsim-lista">%s</ul>'
             '<p class="fsim-botones"><button type="button" class="fsim-sec" id="psBorra">Borrar mi lista de este navegador</button></p>'
-            '<h3 class="fsim-h3">Calendario antilavado 2026–2028</h3><p class="fsim-prox" id="psProx" aria-live="polite"></p>%s'
-            '<h3 class="fsim-h3">Lo que falta (pendiente)</h3><p>Cada renglón dice quién lo debe y por qué.</p><ul class="pa-lista">%s</ul>') % (
-        ''.join(puntos), tabla('Las fechas del Acuerdo y de las Resoluciones de formatos, cada una con su transitorio', ['Fecha', 'Qué pasa', 'Fundamento'], filas), pendientes)
+            '<h3 class="fsim-h3">Calendario antilavado 2026–2028</h3><p class="fsim-prox" id="psProx" aria-live="polite"></p>%s%s%s') % (
+        ''.join(puntos),
+        fs.mas('Ver el calendario antilavado completo', tabla('Las fechas del Acuerdo y de las Resoluciones de formatos, cada una con su transitorio', ['Fecha', 'Qué pasa', 'Fundamento'], filas)),
+        fs.mas('Lo que falta (pendiente)', '<p>Cada renglón dice quién lo debe y por qué.</p><ul class="pa-lista">%s</ul>' % pendientes),
+        fs.puentes('psP4', [puente(PUENTE_BLINDAJE)], True))
 
 
 def pagina():
-    aud = 'herramienta-inspector-pregunta.html?q=%s&listo=1'
-    from urllib.parse import quote
     secc = [
         {'id': 'umbrales', 'pestana': (ico('lupa'), 'Simulador de umbrales', '¿Caigo en Actividad Vulnerable? Identificación y Aviso'),
          'titulo': 'Simulador de umbrales: ¿caigo en Actividad Vulnerable?',
@@ -452,20 +474,22 @@ def pagina():
          'titulo': 'Lista de blindaje antilavado y calendario 2026–2028',
          'texto': 'Lo que conviene tener en orden, con su artículo, y las fechas oficiales.', 'tarjetas': [], 'bloque': _m_blindaje()},
     ]
-    cero = ('<div class="fsim-cero">%s<p><b>Cero Contraseña.</b> Todo se calcula en tu navegador: no pedimos tu Contraseña del SAT ni tu e.firma, '
-            'y tus montos y los datos de tus clientes no se envían ni se guardan.</p></div>') % ico('escudo', 30)
-    entrada = ('Si rentas, vendes, construyes o intermedias inmuebles, o haces otra Actividad Vulnerable: desde qué monto aplica la ley antilavado, '
+    cero = ('Todo se calcula en tu navegador: no pedimos tu Contraseña del SAT ni tu e.firma, '
+            'y tus montos y los datos de tus clientes no se envían ni se guardan.')
+    # Ronda 94: la descripción completa sigue en los datos estructurados y, plegada, al pie; arriba va una sola frase.
+    entrada = 'Calcula si tu operación es Actividad Vulnerable, qué estructura te pide la ley y el rango de cada multa, con su artículo.'
+    descripcion = ('Si rentas, vendes, construyes o intermedias inmuebles, o haces otra Actividad Vulnerable: desde qué monto aplica la ley antilavado, '
                'qué estructura de cumplimiento te pide, qué puede pasar si omites algo y qué fechas vienen. '
                'Cada umbral, plazo y multa sale de la base, con su artículo y su cita; lo que falta va como pendiente.')
     return {
         'archivo': ARCHIVO, 'menu': TITULO, 'menu_archivo': 'aprende.html', 'padre': ('aprende.html', 'Aprende'), 'padre2': ('aprende-auditoria.html', 'Metodología de auditoría'),
-        'icono': '', 'sin_icono_lema': True, 'titulo': TITULO + ' · Cero Contraseña', 'lema': 'La ley antilavado (LFPIORPI) aplicada a tu caso, en tu navegador',
+        'icono': '', 'sin_icono_lema': True, 'titulo': TITULO + ' · Cero Contraseña', 'lema': '', 'body_clase': 'sim-pag', 'auditor_pie': True,
         'estilos': ['asistente.css', 'fiscal-simulador.css', 'pld-simulador.css'], 'scripts': ['pld-simulador.js'], 'pestanas': True, 'primera': True,
         'pista': 'Elige un módulo.',
         'entrada': entrada,
-        'cab_bloque': jsonld(secc, entrada) + cero + '<script type="application/json" id="psDatos">%s</script>' % json.dumps(datos(), ensure_ascii=False).replace('</', '<\\/'),
-        'pie_extra': (oficial_auditada() + '<p class="fsim-pie"><a class="fsim-sec" href="%s">Leer el cotejo en el Noticiero</a> '
-                      '<a class="fsim-sec" href="%s">Pregúntale al Auditor por tu caso</a></p>') % (NOTA, e(aud % quote(al.PREGUNTA), quote=True)),
+        'cab_bloque': jsonld(secc, descripcion) + fs.linea_aviso() + '<script type="application/json" id="psDatos">%s</script>' % json.dumps(datos(), ensure_ascii=False).replace('</', '<\\/'),
+        'pie_extra': (oficial_auditada() + fs.mas('Qué hace este simulador y de dónde salen sus cifras', '<p>%s</p><p><b>Cero Contraseña.</b> %s</p>' % (descripcion, cero)) +
+                      '<p class="fsim-pie"><a class="fsim-sec" href="%s">Leer el cotejo en el Noticiero</a> <!--auditor-pie--></p>' % NOTA),
         'secciones': secc}
 
 

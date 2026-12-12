@@ -77,3 +77,57 @@ html[data-theme="dark"] .fsim-pri { background: #2f6fb5; border-color: #2f6fb5; 
 html[data-theme="dark"] .fsim-sec { background: #121c30; color: #9cc3f0; border-color: #4a78b0; }
 html[data-theme="dark"] .fsim-alerta { background: #2c1414; color: #f6d5d2; border-color: #a04545; }
 html[data-theme="dark"] .fsim-punto:has(input:checked) { background: #10261a; border-color: #2e8b57; }
+
+/* Ronda 94: «primero actúas, luego lees la teoría». Solo los dos simuladores pilar (body.sim-pag): encabezado de una
+   frase, pestañas compactas (en celular, una tira que se desliza), el aviso legal en una línea, el escenario de un toque
+   arriba de los campos, el detalle plegado y el puente al Auditor bajo cada resultado. Ninguna cifra vive aquí. */
+.sim-pag .apartado-cab { padding: 14px 0 14px; }
+.sim-pag .apartado-migas { margin-bottom: 6px; }
+.sim-pag .apartado-titulo { font-size: clamp(24px, 2.5vw, 34px); margin: 4px 0 6px; }
+.sim-pag .apartado-entrada { font-size: 16px; line-height: 1.5; max-width: none; }
+.sim-pag .apartado-servicio { margin-top: 10px; }
+.sim-linea { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 0; font-size: 15px; line-height: 1.45; color: #44526b; }
+.sim-linea .fsim-ico { color: #7c5c16; margin-top: 2px; }
+.sim-linea b { color: #1d2a44; }
+.sim-pag .apartado-cuerpo { padding-top: 14px; }
+.sim-pag .apartado-pestanas { gap: 10px; margin: 0 0 4px; }
+.sim-pag .apartado-pestana { padding: 9px 12px; gap: 10px; min-height: 48px; border-bottom-width: 3px; }
+.sim-pag .apartado-pestana-tx small { display: none; }
+.sim-pag .apartado-pestanas-pista { display: none; }
+.sim-pag .apartado-panel { margin-top: 14px; }
+.sim-pag .apartado-seccion-cab { margin-bottom: 8px; }
+.sim-pag .apartado-seccion-titulo { font-size: 20px; line-height: 1.25; }
+.sim-pag .apartado-seccion-texto { font-size: 16px; }
+.sim-pag .fsim-form { margin-top: 10px; }
+.fsim-rapido { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 14px; font-size: 16px; color: #44526b; }
+.fsim-guia { margin: 10px 0; font-size: 16px; line-height: 1.5; color: #1d2a44; }
+.fsim-puente-p { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
+.fsim-puente-p[hidden] { display: none; }
+.fsim-puente { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid #0b3a6e; border-radius: 999px; background: #ffffff; color: #0b3a6e; font-size: 16px; font-weight: 600; line-height: 1.3; text-decoration: none; box-sizing: border-box; }
+.fsim-puente[hidden] { display: none; }
+.fsim-puente .fsim-ico { color: inherit; }
+.fsim-puente:hover { background: #eef3fa; }
+.fsim-puente:focus-visible { outline: 3px solid #4a90d9; outline-offset: 2px; }
+.fsim-res .fsim-reglas { margin-top: 12px; }
+.fsim-punto-d > summary { min-height: 44px; display: flex; align-items: center; padding-left: 36px; font-size: 16px; font-weight: 600; color: #0b3a6e; cursor: pointer; }
+.fsim-punto-d > summary:focus-visible { outline: 3px solid #4a90d9; outline-offset: 2px; }
+.sim-pag .fsim-pie { align-items: center; }
+.sim-pag .fsim-pie .apartado-auditor { margin: 0; }
+@media (max-width: 760px) {
+  .sim-pag .apartado-cab { padding: 10px 0 12px; }
+  .sim-pag .apartado-migas { white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .sim-pag .apartado-migas::-webkit-scrollbar { display: none; }
+  .sim-pag .apartado-titulo { font-size: 22px; line-height: 1.2; }
+  .sim-linea { font-size: 16px; }
+  .sim-pag .apartado-pestanas { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; padding-bottom: 6px; scroll-snap-type: x proximity; }
+  .sim-pag .apartado-pestana { flex: none; scroll-snap-align: start; white-space: nowrap; }
+  .sim-pag .apartado-pestana-ico svg { width: 20px; height: 20px; }
+  .sim-pag .apartado-seccion-texto { display: none; }
+  .fsim-punto-d > summary { padding-left: 0; }
+}
+html[data-theme="dark"] .sim-linea { color: #a9b8d0; }
+html[data-theme="dark"] .sim-linea b, html[data-theme="dark"] .fsim-guia { color: #e6edf7; }
+html[data-theme="dark"] .sim-linea .fsim-ico { color: #e8c86a; }
+html[data-theme="dark"] .fsim-rapido { color: #a9b8d0; }
+html[data-theme="dark"] .fsim-puente { background: #121c30; color: #9cc3f0; border-color: #4a78b0; }
+html[data-theme="dark"] .fsim-punto-d > summary { color: #9cc3f0; }
