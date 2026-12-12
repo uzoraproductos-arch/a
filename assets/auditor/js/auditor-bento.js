@@ -106,6 +106,8 @@
       if (lado && lado.classList.contains('avb-lado-abierto') && menu) menu.click();
       abreMesa(true, true);
     });
+    var pBtnM = document.getElementById('avbPortBtnM');
+    if (pBtnM) pBtnM.addEventListener('click', function () { document.dispatchEvent(new CustomEvent('avb-portafolio')); });
     if (mX) mX.addEventListener('click', function () { abreMesa(false, true); });
     if (velo) velo.addEventListener('click', function () { abreMesa(false, true); });
     document.addEventListener('keydown', function (ev) {
@@ -490,10 +492,14 @@
        que ya está en el navegador: no guarda respuestas ni cifras. */
     var pf = document.getElementById('avbPf'), pfVacio = document.getElementById('avbPfVacio'), pfN = document.getElementById('avbPortN'),
       pfNota = document.getElementById('avbPfNota');
+    var MODOS_OK = /^(inspector|ciudadano|periodista|ambientalista)$/;
     var DE = { auditor: 'Respuesta del Auditor', auditoria: 'Auditoría en imágenes', expediente: 'Expediente' };
     function propia(u) { return /^[a-z0-9-]+\.html([?#]|$)/i.test(String(u || '')); }
+    /* Ronda 93: una respuesta del Auditor se reabre en el modo en que se guardó y con la pregunta lista para confirmar
+       (&listo=1): no gasta tokens hasta enviarla. */
     function dirDe(x) {
-      return x.u && propia(x.u) ? x.u : x.o === 'auditor' ? 'herramienta-inspector-pregunta.html?q=' + encodeURIComponent(x.q)
+      return x.u && propia(x.u) ? x.u : x.o === 'auditor' ? 'herramienta-inspector-pregunta.html?q=' + encodeURIComponent(x.q) +
+        (MODOS_OK.test(x.m || '') ? '&modo=' + x.m : '') + '&listo=1'
         : 'servicios-revisa.html?s=' + encodeURIComponent(x.s || '') + '&q=' + encodeURIComponent(x.q);
     }
     function portTodo() {
@@ -544,6 +550,13 @@
       b.disabled = si;
       b.setAttribute('aria-pressed', si ? 'true' : 'false');
       b.innerHTML = (si ? MARCA_LLENA : MARCA) + '<span>' + (si ? 'Guardado' : 'Guardar en mi portafolio') + '</span>';
+      /* Ronda 93: ya guardada, al lado va «Ver en Mi portafolio», que abre el panel derecho en esa pestaña. */
+      var ver = b.nextElementSibling && b.nextElementSibling.classList.contains('avb-rver') ? b.nextElementSibling : null;
+      if (si && !ver) {
+        ver = document.createElement('button');
+        ver.type = 'button'; ver.className = 'avb-rver'; ver.textContent = 'Ver en Mi portafolio';
+        b.parentNode.insertBefore(ver, b.nextSibling);
+      } else if (!si && ver) ver.parentNode.removeChild(ver);
     }
     var marcando = false;
     function marcaRespuestas() {
@@ -569,13 +582,15 @@
     }
     if (hilo) {
       hilo.addEventListener('click', function (ev) {
+        if (ev.target.closest && ev.target.closest('.avb-rver')) { document.dispatchEvent(new CustomEvent('avb-portafolio')); return; }
         var b = ev.target.closest ? ev.target.closest('.avb-rguarda') : null;
         if (!b || b.disabled) return;
         var li = b.closest('.pa-bot'), q = li ? preguntaDe(li) : '';
         if (!q) return;
         var dic = li.querySelector('a.pa-genera');
         var l = leePort().filter(function (x) { return !(x.o === 'auditor' && x.q === q); });
-        l.unshift({ s: 'revision', o: 'auditor', q: q, t: '', dic: dic ? dic.getAttribute('href') : '', f: new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' }) });
+        var md = (/[?&]modo=([a-z]+)/.exec(dic ? dic.getAttribute('href') || '' : '') || [])[1] || (app && app.getAttribute('data-modo')) || '';
+        l.unshift({ s: 'revision', o: 'auditor', q: q, m: MODOS_OK.test(md) ? md : '', t: '', dic: dic ? dic.getAttribute('href') : '', f: new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' }) });
         var ok = true;
         try { localStorage.setItem('av-portafolio', JSON.stringify(l.slice(0, 60))); } catch (e) { ok = false; }
         if (ok) pintaGuarda(b, true);

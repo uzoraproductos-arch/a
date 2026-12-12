@@ -254,6 +254,8 @@
 }
 .avb-rguarda:hover, .avb-rguarda:focus-visible { border-color: var(--avb-azul); }
 .avb-rguarda:disabled { border-color: #cfe6d8; background: #f1faf4; color: #1d6a3d; cursor: default; }
+.avb-rver { display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 0 4px; padding: 0 8px; border: 0; background: none; color: var(--avb-azul); font: inherit; font-size: 15px; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.avb-rver:focus-visible { outline: 2px solid var(--avb-azul); outline-offset: 2px; border-radius: 6px; }
 .avb-velo { position: fixed; inset: 0; z-index: 39; background: rgba(9, 28, 66, .35); }
 .avb-velo[hidden] { display: none; }
 
@@ -367,7 +369,7 @@
   .avb-pista { width: 100%; text-align: left; margin: 0 4px; }
   .avb-adjunta, .avb-adjunta small { font-size: 16px; }
   #avbEnvia { flex: 1 1 auto; justify-content: center; }
-  .avb-rguarda, .avb-costo, .avb-tabu li { font-size: 16px; }
+  .avb-rguarda, .avb-rver, .avb-costo, .avb-tabu li { font-size: 16px; }
   .avb-pie-ligas { font-size: 16px; }
   .avb-chatcard, .avb-lector { padding: 16px; }
 }
