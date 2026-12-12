@@ -15,7 +15,8 @@ Ronda 24 (25-11-2026, decisión del autor): **la Estación de Auditoría en tres
 - **Derecha, la Mesa de Trabajo**: «Herramientas» (los accesos destacados y, desde la Ronda 73, todos los servicios por familia, _todos(); los accesos van con los dos pilares al frente y su etiqueta, leída de
   monetizacion.PRECIO_FUNDADOR, y el resumen de planes). Ronda 90: es una sola vista, con el título «Herramientas»; el
   «Expediente vivo» se retiró (las fuentes, el dictamen y el guardado viven bajo cada respuesta del chat).
-- **El pie** trae los cinco conteos de monetizacion.contadores() (**ninguna cifra escrita a mano**).
+- **El pie** va en una línea (Ronda 91): las ligas obligadas y la versión. Los cinco conteos de monetizacion.contadores()
+  (**ninguna cifra escrita a mano**) viven en «Cómo clasificamos los datos» de la barra lateral y en base-al-dia.html.
 
 Los únicos montos van dentro de <!--precio-fundador--> y salen de monetizacion.PRECIO_FUNDADOR. No trae datos propios ni
 entra a la huella del dictamen. Sin emojis: íconos SVG de trazo, sin librerías.
@@ -157,10 +158,12 @@ TOUR = [('avbForm', 'La caja del Auditor y sus cuatro modos',
          'El modo cambia la forma de contestar, nunca los datos.'),
         ('avbAdjuntos', 'Tus archivos, sin Contraseña del SAT',
          'Adjunta tus XML o un CSV de RFC, o prueba con el XML de muestra. Se leen en este navegador: nada se sube.'),
-        ('avbMesa', 'Las Herramientas',
-         'Aquí están los accesos directos y todos los servicios, por familia, con lo que gasta cada uno. Las fuentes, el documento '
-         'sellado y «Guardar en mi portafolio» van bajo cada respuesta. Se abre con el botón «Herramientas».')]
-# Los conteos del pie (claves de monetizacion.contadores()).
+        ('avbMesa', 'Herramientas y Mi portafolio',
+         'En «Herramientas» están los accesos directos y todos los servicios, por familia, con lo que gasta cada uno. «Guardar en '
+         'mi portafolio», bajo cada respuesta, deja la investigación en la pestaña «Mi portafolio», solo en este navegador. '
+         'Se abre con el botón «Herramientas».')]
+# Los conteos de la base que enseña el Auditor (claves de monetizacion.contadores()). Ronda 91: ya no van en el pie, sino en
+# «Cómo clasificamos los datos» de su barra lateral y, destacados, en base-al-dia.html (fuentes.py los pide a conteos()).
 CONTEOS = ('69b', 'contratos', 'municipios', 'predial', 'boveda')
 ACEPTA = '.xml,.csv,.txt,text/xml,application/xml,text/csv,text/plain'
 
@@ -242,6 +245,23 @@ LEYENDA = [('oficial', 'oficial', 'Cifra textual de un documento público: DOF, 
            ('pendiente', 'pendiente', 'La autoridad no lo ha publicado o la ley aún no está cotejada: nunca lo inventamos.')]
 
 
+def conteos():
+    """Los conteos de CONTEOS, tal como los cuenta monetizacion.contadores(): [(cifra con comas, etiqueta, operación, fuente)].
+    Ninguna cifra se escribe aquí; si falta uno, la generación se detiene."""
+    import monetizacion
+    c = {x[0]: x for x in monetizacion.contadores()}
+    falta = [k for k in CONTEOS if k not in c]
+    if falta:
+        raise SystemExit('auditor_bento.py: monetizacion.contadores() ya no trae %s' % ', '.join(falta))
+    return [(format(c[k][1], ','), c[k][2], c[k][3], c[k][4]) for k in CONTEOS]
+
+
+def _ley_conteos():
+    """Ronda 91: los conteos de la base dentro de «Cómo clasificamos los datos», solo en el Auditor (antes iban en su pie)."""
+    li = '\n'.join('            <li><b>%s</b> <span>%s</span></li>' % (v, html.escape(et)) for v, et, _op, _fu in conteos())
+    return ('<div class="avb-ley-con">\n          <p>La base, contada <span class="est-chip est-derivado">auditada</span></p>\n          <ul>\n%s\n          </ul>\n        </div>\n        ' % li)
+
+
 def lado(actual, n_serv, en_auditor=False, pestana=''):
     """La barra lateral: en el Auditor, con sus botones («Nueva investigación», «Cómo funciona»); en las demás páginas,
     esos dos son ligas al Auditor. Ronda 26E: la barra arranca con la marca y los seis destinos, y «+ Nueva
@@ -264,7 +284,8 @@ def lado(actual, n_serv, en_auditor=False, pestana=''):
         nueva = '<a class="avb-nueva" href="%s">%s Nueva investigación</a>' % (AUDITOR, ico('mas', 16))
         tour = '<a class="avb-tour-btn" href="%s?tour=1">%s Cómo funciona (3 pasos)</a>' % (AUDITOR, ico('ayuda'))
         movil = ''
-    return LADO % (_e(pestana or ('Auditor' if en_auditor else '')), AUDITOR, ico('barra', 20), ico('panel'), '\n'.join(nav), ley, ico('flecha', 14),
+    return LADO % (_e(pestana or ('Auditor' if en_auditor else '')), AUDITOR, ico('barra', 20), ico('panel'), '\n'.join(nav), ley,
+                   _ley_conteos() if en_auditor else '', ico('flecha', 14),
                    nueva, tour, ico('marcador', 20), CANJE, ico('moneda', 20), CANJE, ico('llave'), movil)
 
 
@@ -286,7 +307,7 @@ LADO = '''<aside class="avb-lado" id="avbLado" data-pestana="%s" aria-label="Nav
         <ul>
 %s
         </ul>
-        <a href="base-al-dia.html">Cómo se alimenta la base %s</a>
+        %s<a href="base-al-dia.html">Cómo se alimenta la base %s</a>
       </details>
       <details class="avb-port" id="avbPort" open>
         <summary>Tu portafolio</summary>
@@ -506,7 +527,18 @@ def _mesa(servicios, lineas):
         <h2 id="avbMesaT">Herramientas</h2>
         <button type="button" class="avb-mesa-x" id="avbMesaX" aria-label="Cerrar las herramientas">%s<span class="avb-mesa-x-tx">Cerrar</span></button>
       </div>
-      <div class="avb-tabpanel" id="avbPanH">
+      <div class="avb-mesa-tabs" role="tablist" aria-label="Lo que trae este panel">
+        <button type="button" role="tab" id="avbTabH" aria-controls="avbPanH" aria-selected="true">Herramientas</button>
+        <button type="button" role="tab" id="avbTabP" aria-controls="avbPanP" aria-selected="false">Mi portafolio <span id="avbPortN"></span></button>
+      </div>
+      <div class="avb-tabpanel" id="avbPanP" role="tabpanel" aria-labelledby="avbTabP">
+        <button type="button" class="avb-pf-nueva" id="avbNuevaP">%s Nueva investigación</button>
+        <ol class="avb-pf" id="avbPf" hidden></ol>
+        <p class="avb-pf-vacio" id="avbPfVacio">Aún no guardas investigaciones. «Guardar en mi portafolio», bajo cada respuesta del Auditor, en una Auditoría en imágenes, en un expediente o en el Inspector de Servicios, las deja aquí.</p>
+        <a class="avb-pf-todo" href="expedientes-investigacion.html#portafolio">Abrir mi portafolio en el Centro de Investigaciones %s</a>
+        <p class="avb-pf-nota" id="avbPfNota">Guardado solo en este navegador. <a href="%s">Canjea un código</a> o <a href="mi-cuenta.html">inicia sesión</a> para ampliar tus tokens y llevar tu acceso a otros dispositivos.</p>
+      </div>
+      <div class="avb-tabpanel" id="avbPanH" role="tabpanel" aria-labelledby="avbTabH">
         <div class="avb-accs">
 %s
         </div>
@@ -514,7 +546,7 @@ def _mesa(servicios, lineas):
         %s
       </div>
     </aside>
-    <div class="avb-velo" id="avbVelo" hidden></div>''' % (ico('cerrar'), tarjetas, _todos(servicios, lineas), _planes())
+    <div class="avb-velo" id="avbVelo" hidden></div>''' % (ico('cerrar'), ico('mas', 16), ico('flecha', 14), CANJE, tarjetas, _todos(servicios, lineas), _planes())
 
 
 def _tour():
@@ -533,34 +565,24 @@ def _tour():
 
 
 def pie(sello):
-    """El pie de esta página: los cinco conteos de la base y las ligas, sin «Volver al auditor». En celular va plegado (Ronda 37)."""
-    import monetizacion
-    c = {x[0]: x for x in monetizacion.contadores()}
-    falta = [k for k in CONTEOS if k not in c]
-    if falta:
-        raise SystemExit('auditor_bento.py: monetizacion.contadores() ya no trae %s' % ', '.join(falta))
-    li = '\n'.join('          <li><b>%s</b> <span>%s</span></li>' % (format(c[k][1], ','), html.escape(c[k][2])) for k in CONTEOS)
+    """El pie de esta página, en una línea (Ronda 91): las ligas obligadas y la versión, sin «Volver al auditor». Los conteos
+    de la base se mudaron a «Cómo clasificamos los datos» y a base-al-dia.html. En celular va plegado (Ronda 37)."""
     return '''<footer class="apartado-pie avb-pie">
     <div class="apartado-ancho">
       <details class="avb-pie-det" id="avbPieDet" open>
       <summary>%s<span>Información de la base y avisos</span></summary>
       <div class="avb-pie-cuerpo">
-      <a class="avb-conteos" href="base-al-dia.html">
-        <ul>
-%s
-        </ul>
-        <span class="avb-con-nota">Conteos de los archivos de la plataforma <span class="est-chip est-derivado">auditada</span> · cada uno con su fuente en La base al día %s</span>
-      </a>
       <nav class="avb-pie-ligas" aria-label="Pie de página">
-        <a href="indice.html">Índice general</a>
         <a href="aviso-de-privacidad.html">Aviso de privacidad</a>
         <a href="derecho-de-replica.html">Derecho de réplica</a>
-        <span>Auditavisión · Toda cifra lleva su fuente oficial · Versión publicada: <b>%s</b></span>
+        <a href="indice.html">Índice general</a>
+        <a href="base-al-dia.html">La base al día</a>
+        <span>Auditavisión · Versión publicada: <b>%s</b></span>
       </nav>
       </div>
       </details>
     </div>
-  </footer>''' % (ico('info', 18), li, ico('flecha', 14), sello)
+  </footer>''' % (ico('info', 18), sello)
 
 
 def bloque(chat, servicios, todos, lineas):

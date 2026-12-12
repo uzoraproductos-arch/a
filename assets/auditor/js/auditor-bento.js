@@ -118,6 +118,33 @@
       if (mq.addEventListener) mq.addEventListener('change', cambia); else if (mq.addListener) mq.addListener(cambia);
     }
     pintaBtn();
+    /* Ronda 91: el panel tiene dos pestañas, «Herramientas» y «Mi portafolio». Sin JavaScript se ven las dos, una tras otra. */
+    var tabH = document.getElementById('avbTabH'), tabP = document.getElementById('avbTabP'),
+      panH = document.getElementById('avbPanH'), panP = document.getElementById('avbPanP');
+    function tabMesa(cual, foco) {
+      if (!tabH || !tabP || !panH || !panP) return;
+      var p = cual === 'P';
+      tabH.setAttribute('aria-selected', p ? 'false' : 'true'); tabP.setAttribute('aria-selected', p ? 'true' : 'false');
+      tabH.tabIndex = p ? -1 : 0; tabP.tabIndex = p ? 0 : -1;
+      panH.hidden = p; panP.hidden = !p;
+      if (foco) { try { (p ? tabP : tabH).focus({ preventScroll: true }); } catch (e) { /* nada */ } }
+    }
+    if (tabH && tabP) {
+      tabH.addEventListener('click', function () { tabMesa('H'); });
+      tabP.addEventListener('click', function () { tabMesa('P'); });
+      [tabH, tabP].forEach(function (t) {
+        t.addEventListener('keydown', function (ev) {
+          if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); tabMesa(t === tabH ? 'P' : 'H', true); }
+        });
+      });
+      tabMesa('H');
+    }
+    /* El marcador de la barra lateral compacta (volver-auditor.js) abre el panel en «Mi portafolio». */
+    document.addEventListener('avb-portafolio', function () {
+      var lado = document.getElementById('avbLado');
+      if (lado && lado.classList.contains('avb-lado-abierto') && menu) menu.click();
+      abreMesa(true, false); tabMesa('P', true);
+    });
 
     /* Ronda 73: el buscador de «Todos los servicios» de la Mesa. Filtra por el nombre y la línea de cada servicio (sin
        acentos); una familia sin resultados se oculta. */
@@ -354,6 +381,16 @@
     /* «Nueva revisión»: regresa arriba, a la caja vacía y a «Herramientas» (la plática queda guardada hasta «Limpiar»). */
     var nueva = document.getElementById('avbNueva');
     if (nueva) nueva.addEventListener('click', function () { if (hq) hq.value = ''; aLaCaja(true); });
+    /* Ronda 91: «+ Nueva investigación» de la pestaña «Mi portafolio» empieza de cero: limpia la plática (como «Limpiar»),
+       cierra el panel donde tapa la caja y deja el cursor en ella. Lo guardado en el portafolio no se toca. */
+    var nuevaP = document.getElementById('avbNuevaP');
+    if (nuevaP) nuevaP.addEventListener('click', function () {
+      var lim = document.getElementById('paLimpia');
+      if (lim && !lim.disabled) lim.click();
+      if (!ancho()) abreMesa(false, false);
+      if (hq) hq.value = '';
+      aLaCaja(true);
+    });
     if (hf) hf.addEventListener('submit', function (ev) { ev.preventDefault(); pregunta(hq.value); hq.value = ''; hq.classList.remove('avb-q-lista'); listaAviso(false); });
     /* Ronda 27A: sin saldo para la pregunta, vuelve a la caja tal como se escribió (asistente.js la deja en su campo). */
     document.addEventListener('av-tokens-falta', function (ev) {
@@ -448,6 +485,48 @@
       }).join('');
     }
     if (lista) { port(); window.addEventListener('storage', function (ev) { if (ev.key === 'av-portafolio') port(); }); }
+    /* Ronda 91: «Mi portafolio», la segunda pestaña del panel: todo av-portafolio (respuestas del Auditor, Auditorías en
+       imágenes, expedientes y revisiones del Inspector), con Abrir, su documento sellado y Quitar. Solo lee y borra lo
+       que ya está en el navegador: no guarda respuestas ni cifras. */
+    var pf = document.getElementById('avbPf'), pfVacio = document.getElementById('avbPfVacio'), pfN = document.getElementById('avbPortN'),
+      pfNota = document.getElementById('avbPfNota');
+    var DE = { auditor: 'Respuesta del Auditor', auditoria: 'Auditoría en imágenes', expediente: 'Expediente' };
+    function propia(u) { return /^[a-z0-9-]+\.html([?#]|$)/i.test(String(u || '')); }
+    function dirDe(x) {
+      return x.u && propia(x.u) ? x.u : x.o === 'auditor' ? 'herramienta-inspector-pregunta.html?q=' + encodeURIComponent(x.q)
+        : 'servicios-revisa.html?s=' + encodeURIComponent(x.s || '') + '&q=' + encodeURIComponent(x.q);
+    }
+    function portTodo() {
+      if (!pf) return;
+      var l = leePort().filter(function (x) { return x && x.q; });
+      pf.hidden = !l.length;
+      if (pfVacio) pfVacio.hidden = !!l.length;
+      if (pfN) pfN.textContent = '(' + l.length + ')';
+      pf.innerHTML = l.map(function (x, i) {
+        var doc = x.dic && propia(x.dic) ? '<a href="' + esc(x.dic) + '" target="_blank" rel="noopener">Generar ' +
+          (/[?&]modo=(ciudadano|periodista|ambientalista)/.test(x.dic) ? 'ficha' : 'dictamen') + '</a>' : '';
+        return '<li><b>' + esc(x.t || x.q) + '</b><small>' + esc(DE[x.o] || 'Revisión del Inspector') + (x.f ? ' · ' + esc(x.f) : '') + '</small>' +
+          '<span class="avb-pf-acc"><a href="' + esc(dirDe(x)) + '">Abrir</a>' + doc +
+          '<button type="button" data-avb-quita="' + i + '" aria-label="Quitar de mi portafolio: ' + esc(x.t || x.q) + '">Quitar</button></span></li>';
+      }).join('');
+    }
+    if (pf) {
+      portTodo();
+      window.addEventListener('storage', function (ev) { if (ev.key === 'av-portafolio') portTodo(); });
+      pf.addEventListener('click', function (ev) {
+        var b = ev.target.closest ? ev.target.closest('[data-avb-quita]') : null;
+        if (!b) return;
+        var visibles = leePort().filter(function (x) { return x && x.q; }), fuera = visibles[+b.getAttribute('data-avb-quita')];
+        if (!fuera) return;
+        var l = leePort().filter(function (x) { return x !== fuera && !(x && x.q === fuera.q && x.o === fuera.o && (x.u || '') === (fuera.u || '') && (x.s || '') === (fuera.s || '')); });
+        try { localStorage.setItem('av-portafolio', JSON.stringify(l)); } catch (e) { return; }
+        portTodo(); if (lista) port(); marcaRespuestas();
+        if (tabP) { try { tabP.focus({ preventScroll: true }); } catch (e) { /* nada */ } }
+      });
+    }
+    /* La línea de la cuenta solo va sin sesión iniciada. */
+    function pfCuenta() { var hay = false; try { hay = !!localStorage.getItem('av-cuenta'); } catch (e) { hay = false; } if (pfNota) pfNota.hidden = hay; }
+    pfCuenta(); document.addEventListener('av-cuenta', pfCuenta);
     /* En el celular, el portafolio va plegado. */
     var pd = document.getElementById('avbPort');
     if (pd && window.matchMedia && window.matchMedia('(max-width: 980px)').matches) pd.open = false;
@@ -502,6 +581,7 @@
         if (ok) pintaGuarda(b, true);
         else b.querySelector('span').textContent = 'Tu navegador no deja guardar aquí';
         if (lista) port();
+        portTodo();
       });
       var esperaM = 0;
       if (window.MutationObserver) new MutationObserver(function () { if (marcando) return; clearTimeout(esperaM); esperaM = setTimeout(marcaRespuestas, 120); }).observe(hilo, { childList: true, subtree: true });

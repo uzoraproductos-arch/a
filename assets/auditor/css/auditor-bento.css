@@ -142,7 +142,7 @@
 .avb-chatcard .pa-chat { box-shadow: none; border: 0; }
 .avb-lector iframe { width: 100%; min-height: 720px; border: 0; border-radius: 12px; background: #ffffff; }
 
-/* La Mesa de Trabajo (derecha): una sola vista, «Herramientas» (Ronda 90: sin pestañas ni Expediente vivo). */
+/* La Mesa de Trabajo (derecha). Ronda 91: dos pestañas, «Herramientas» y «Mi portafolio» (sin Expediente vivo ni punto de aviso). */
 .avb-mesa { display: flex; flex-direction: column; gap: 12px; padding: 16px 14px 24px; box-sizing: border-box; background: #f8fafc; border-left: 1px solid var(--avb-borde); min-width: 0; }
 .avb-mesa-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .avb-mesa-cab h2 { margin: 0; font-size: 18px; color: var(--avb-tinta); }
@@ -151,6 +151,38 @@
   border-radius: 10px; background: #ffffff; color: var(--avb-tinta); cursor: pointer;
 }
 .avb-tabpanel { display: grid; gap: 12px; }
+.avb-mesa-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: #e9eef6; }
+.avb-mesa-tabs button {
+  min-height: 44px; padding: 6px 8px; border: 0; border-radius: 9px; background: transparent; color: var(--avb-gris);
+  font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+.avb-mesa-tabs button[aria-selected="true"] { background: #ffffff; color: var(--avb-tinta); box-shadow: 0 1px 3px rgba(11, 42, 99, .14); }
+.avb-mesa-tabs button:focus-visible { outline: 2px solid var(--avb-azul); outline-offset: 2px; }
+.avb-mesa-tabs button span { font-variant-numeric: tabular-nums; font-weight: 500; }
+.avb-pf-nueva {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 0;
+  border-radius: 10px; background: var(--avb-azul); color: #ffffff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+}
+.avb-pf-nueva:hover, .avb-pf-nueva:focus-visible { filter: brightness(1.1); }
+.avb-pf-nueva:focus-visible { outline: 2px solid var(--avb-tinta); outline-offset: 2px; }
+.avb-pf { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.avb-pf[hidden] { display: none; }
+.avb-pf li { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid var(--avb-borde); border-radius: 12px; background: #ffffff; min-width: 0; }
+.avb-pf li b { font-size: 15px; line-height: 1.4; color: var(--avb-tinta); overflow-wrap: anywhere; }
+.avb-pf li small { font-size: 14px; color: var(--avb-gris); }
+.avb-pf-acc { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.avb-pf-acc a, .avb-pf-acc button {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font: inherit;
+  font-size: 15px; font-weight: 600; color: var(--avb-azul); text-decoration: none; cursor: pointer;
+}
+.avb-pf-acc button { color: var(--avb-gris); margin-left: auto; }
+.avb-pf-acc a:hover, .avb-pf-acc a:focus-visible, .avb-pf-acc button:hover, .avb-pf-acc button:focus-visible { text-decoration: underline; }
+.avb-pf-vacio, .avb-pf-nota { margin: 0; font-size: 15px; line-height: 1.55; color: var(--avb-gris); }
+.avb-pf-nota { padding-top: 10px; border-top: 1px solid var(--avb-borde); }
+.avb-pf-nota[hidden], .avb-pf-vacio[hidden] { display: none; }
+.avb-pf-nota a { color: var(--avb-azul); font-weight: 600; }
+.avb-pf-todo { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--avb-azul); text-decoration: none; }
+.avb-pf-todo:hover, .avb-pf-todo:focus-visible { text-decoration: underline; }
 .avb-tabpanel[hidden] { display: none; }
 .avb-accs { display: grid; gap: 8px; }
 .avb-acc {
@@ -239,12 +271,7 @@
 /* El pie: los conteos de la base en una tira y las ligas. */
 .avb-pie { background: var(--avb-suave); border-top: 1px solid var(--avb-borde); }
 .avb-pie .apartado-ancho { display: grid; gap: 14px; }
-.avb-conteos { display: grid; gap: 8px; color: var(--avb-tinta); text-decoration: none; }
-.avb-conteos ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
-.avb-conteos li { font-size: 14px; color: var(--avb-gris); }
-.avb-conteos li b { font-family: 'JetBrains Mono', monospace; font-size: 15px; color: var(--avb-tinta); }
-.avb-con-nota { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 14px; color: var(--avb-azul); }
-.avb-conteos:hover .avb-con-nota, .avb-conteos:focus-visible .avb-con-nota { text-decoration: underline; }
+.avb-pie.apartado-pie { padding-top: 8px; padding-bottom: 8px; }
 .avb-pie-ligas { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; font-size: 14px; color: var(--avb-gris); }
 .avb-pie-ligas a { display: inline-flex; align-items: center; min-height: 44px; color: var(--avb-tinta); }
 /* Ronda 37: el pie va en un desplegable que solo se pliega en celular; en escritorio no se ve su barra. */
@@ -260,7 +287,7 @@
   .avb-pie-det[open] > summary::after { transform: rotate(225deg); margin-bottom: -4px; }
   .avb-pie-det > summary:focus-visible { outline: 2px solid var(--avb-azul); outline-offset: 2px; border-radius: 8px; }
   .avb-pie-cuerpo { padding: 8px 0 6px; min-width: 0; }
-  .avb-pie-cuerpo .avb-conteos li, .avb-pie-cuerpo .avb-pie-ligas, .avb-pie-cuerpo .avb-con-nota { font-size: 16px; }
+  .avb-pie-cuerpo .avb-pie-ligas { font-size: 16px; }
   .avb-pie-cuerpo .avb-pie-ligas span { overflow-wrap: anywhere; }
 }
 
@@ -335,7 +362,7 @@
   .avb-adjunta, .avb-adjunta small { font-size: 16px; }
   #avbEnvia { flex: 1 1 auto; justify-content: center; }
   .avb-rguarda, .avb-costo, .avb-tabu li { font-size: 16px; }
-  .avb-conteos li, .avb-pie-ligas { font-size: 16px; }
+  .avb-pie-ligas { font-size: 16px; }
   .avb-chatcard, .avb-lector { padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .avb-box, .avb-acc, .avb-mesa, .avb-tour-luz, .avb-caja-flecha svg { transition: none; } .avb-rota-viva li.avb-rota-on { animation: none; } }

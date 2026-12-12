@@ -29,6 +29,7 @@ Al integrar una fuente a mano: corre su script, cambia aquí su `corte` (si no s
 lee solo del archivo) y su `revisar` por la fecha del periodo que sigue.
 """
 import datetime
+import html
 import json
 import os
 import re
@@ -386,7 +387,16 @@ def construir():
         grupos.append({'id': 'modo-' + modo, 'titulo': '%s %s' % (ico, nombre), 'texto': expl, 'tarjetas': [],
                        'bloque': '<div class="pe-lista">\n          ' + '\n          '.join(tarjetas) + '\n        </div>'})
     n = {m: sum(1 for f in FUENTES if f['modo'] == m) for m in MODOS}
-    cab = ('<div class="pe-resumen">\n'
+    # Ronda 91: los conteos que tuvo el pie del Auditor, destacados aquí. Se cuentan de los archivos al generar
+    # (auditor_bento.conteos(), de monetizacion.contadores()): ninguno se escribe.
+    import auditor_bento
+    cont = ('<div class="pe-conteos" id="conteos">\n%s\n        </div>\n'
+            '        <p class="pe-conteos-nota">Conteos de los archivos de la plataforma al generar esta página '
+            '<span class="est-chip est-derivado">auditada</span>: cada uno dice de qué documento sale.</p>\n        ') % '\n'.join(
+        '          <div><b>%s</b><span>%s</span><small>%s. Fuente: %s</small></div>' % (
+            v, html.escape(et[0].upper() + et[1:]), html.escape(op[0].upper() + op[1:]), html.escape(fu))
+        for v, et, op, fu in auditor_bento.conteos())
+    cab = (cont + '<div class="pe-resumen">\n'
            '          <div><b>%d</b><span>fuentes de la base</span></div>\n'
            '          <div class="pe-r-d"><b>%d</b><span>🤖 se actualizan solas cada semana</span></div>\n'
            '          <div class="pe-r-p"><b>%d</b><span>🔔 avisan y se cotejan</span></div>\n'

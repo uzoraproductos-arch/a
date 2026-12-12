@@ -1215,6 +1215,13 @@ body[data-pagina="apartado"] a.radar-stat-item, body[data-pagina="apartado"] a.r
 .pe-resumen b { font-size: 28px; color: #0b2a63; font-variant-numeric: tabular-nums; }
 .pe-resumen span { font-size: 13.5px; color: #44526b; }
 .pe-resumen .pe-r-d { border-top-color: #c0392b; } .pe-resumen .pe-r-p { border-top-color: #1f5fa8; } .pe-resumen .pe-r-h { border-top-color: #a1a1aa; }
+/* Ronda 91: los conteos de la base, destacados en La base al dia. */
+.pe-conteos { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 0 0 10px; }
+.pe-conteos > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 14px 16px; border-radius: 14px; background: #0b2a63; color: #ffffff; }
+.pe-conteos b { font-size: 28px; font-variant-numeric: tabular-nums; color: #f3d77a; overflow-wrap: anywhere; }
+.pe-conteos span { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.pe-conteos small { font-size: 14px; line-height: 1.45; color: #d9e2f5; }
+.pe-conteos-nota { margin: 0 0 18px; font-size: 15px; color: #44526b; }
 .pe-regla { padding: 12px 14px; border-radius: 12px; background: #fffbea; border: 1px solid #f1dfa0; line-height: 1.6; }
 .pe-lista { display: grid; gap: 12px; }
 .pe-item { padding: 16px 18px; border-radius: 14px; background: #ffffff; border: 1px solid var(--civ-gris-borde); border-left: 6px solid #71717a; scroll-margin-top: 140px; }
