@@ -3,7 +3,9 @@
    assets/auditor/js/mo-observatorio.js y los filtros, filtros3.js. Lo usa también el Observatorio Ambiental (am_observatorio.py). Sin emojis: trazos de auditor_bento. Prefijo de clases e ids: mob-. */
 .mob { padding-top: 8px; --mt: #1d4f91; --mt-osc: #0b2140; --mt-tinta: #1c2a44; --mt-gris: #5a6782; --mt-borde: #dbe2ee; --mt-fondo: #ffffff; --mt-suave: #f6f8fc; }
 [data-theme="dark"] .mob { --mt: #8fb8f2; --mt-osc: #dbe8fb; --mt-tinta: #ece9e2; --mt-gris: #b5b9c4; --mt-borde: #36404f; --mt-fondo: #15171e; --mt-suave: #1c1f28; }
-.mob a { color: var(--mt); }
+/* En la Estación (.mob-cc-raiz) cada aplicación embebida conserva el color de sus ligas: la regla vale solo para lo propio del molde. */
+.mob:where(:not(.mob-cc-raiz)) a { color: var(--mt); }
+.mob-cc-raiz :where(.mob-fondo, .mob-mapas, .mob-idx, .mob-rels, .mob-puente) a { color: var(--mt); }
 .mob-i { flex: 0 0 auto; }
 
 /* Las cuatro pestañas */
@@ -20,7 +22,8 @@
 /* El guion del <head> deja en <html data-mob> la pestaña elegida: solo se ve su panel. Sin JavaScript se ven las cuatro. */
 html[data-mob] [data-mob-panel] { display: none; }
 html[data-mob="pulso"] #pulso, html[data-mob="sexenios"] #sexenios, html[data-mob="simulador"] #simulador, html[data-mob="ambiental"] #ambiental,
-html[data-mob="factura"] #factura, html[data-mob="presupuesto"] #presupuesto, html[data-mob="mapa"] #mapa { display: block; }
+html[data-mob="factura"] #factura, html[data-mob="presupuesto"] #presupuesto, html[data-mob="mapa"] #mapa,
+html[data-mob="sueldo"] #sueldo, html[data-mob="patrimonio"] #patrimonio, html[data-mob="deuda"] #deuda { display: block; }
 [data-mob-panel] { scroll-margin-top: 78px; margin: 0 0 30px; }
 [data-mob-panel]:focus { outline: none; }
 .mob-panel-tit { margin: 0 0 14px; font-family: 'Playfair Display', Georgia, serif; font-size: 26px; line-height: 1.2; color: var(--mt-osc); }
@@ -123,3 +126,11 @@ html[data-mob] .mob-panel-tit { position: absolute; width: 1px; height: 1px; ove
   .mob .mt-marco, .mob .mp-marco { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   [data-mob-panel] { scroll-margin-top: 150px; }
 }
+
+/* Ronda 85 · la Estación Ciudadana y Patrimonial: el índice de cada pestaña larga y el simulador del presupuesto */
+.mob-idx { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+.mob-idx-et { margin: 0 4px 0 0; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mt-gris); }
+.mob .mob-idx a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border: 1px solid var(--mt-borde); border-radius: 999px; background: var(--mt-suave); font-size: 16px; font-weight: 600; color: var(--mt-osc); text-decoration: none; }
+.mob .mob-idx a:hover, .mob .mob-idx a:focus-visible { border-color: var(--mt); }
+.mob [id$="Raiz"], .mob .sz { scroll-margin-top: 150px; }
+.mob .sz summary { display: flex; align-items: center; gap: 8px; min-height: 44px; }

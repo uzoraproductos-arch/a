@@ -60,4 +60,15 @@
   // Una liga de la página (o «atrás») que cambia el #ancla: se abre su pestaña y se llega a ella.
   window.addEventListener('hashchange', function () { llega(true); });
   if (!llega(true)) abre(raiz.getAttribute('data-mob') || paneles[0].id);
+  /* Al entrar con un #ancla de adentro, las aplicaciones de arriba terminan de pintarse después y la empujan: se vuelve a
+     llegar a ella una vez, salvo que el lector ya haya movido la página. */
+  (function () {
+    var h = ancla(), el = h ? document.getElementById(h) : null, movio = false;
+    if (!el || el.hasAttribute('data-mob-panel')) return;
+    function suyo() { movio = true; }
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (e) { window.addEventListener(e, suyo, { passive: true, once: true }); });
+    setTimeout(function () {
+      if (!movio && ancla() === h && Math.abs(el.getBoundingClientRect().top) > 220) el.scrollIntoView({ behavior: 'instant' });
+    }, 1200);
+  })();
 })();

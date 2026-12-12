@@ -94,6 +94,8 @@ PORTAL = {
     'herramienta-megaobras-pulso-cuenta.html': ('escenarios', 'rev'),
     # Ronda 84: el Observatorio Ambiental (la portada de Costo Ambiental).
     'herramienta-ambiente.html': ('escenarios', 'sim'),
+    # Ronda 85: la Estación Ciudadana y Patrimonial (la portada de la Calculadora Cívica).
+    'herramienta-calculadora.html': ('simulacion', 'sim'),
     'herramienta-ambiente-reloj.html': ('escenarios', 'sim'),
     'herramienta-ambiente-pib.html': ('escenarios', 'sim'),
     'herramienta-ambiente-inversion.html': ('escenarios', 'sim'),

@@ -7,7 +7,7 @@ La Enciclopedia queda fuera porque está congelada.
 
 | Concepto | Cantidad |
 |---|---|
-| Páginas revisadas | 890 |
+| Páginas revisadas | 896 |
 | Páginas que solo redirigen | 30 |
 | Enlaces internos a archivos que no existen | 0 |
 | Módulos del motor que se abren desde páginas (`?ir=`) | 0 destinos |
@@ -222,7 +222,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `herramienta-calculadora-ticket-reparto.html` | A dónde va cada peso · Auditavisión | apartados.py | 82 | 0 | 20 | 23 | 1 |
 | `herramienta-calculadora-ticket-retienen.html` | Lo que te retienen · Auditavisión | apartados.py | 82 | 0 | 20 | 23 | 1 |
 | `herramienta-calculadora-ticket.html` | Tu estado de cuenta · Auditavisión | apartados.py | 64 | 0 | 1 | 1 | 1 |
-| `herramienta-calculadora.html` | Calculadora Cívica · Auditavisión | apartados.py | 59 | 0 | 1 | 1 | 1 |
+| `herramienta-calculadora.html` | Calculadora Cívica · Auditavisión | apartados.py | 147 | 0 | 33 | 40 | 5 |
 | `herramienta-inspector-asf-2025.html` | La Cuenta Pública 2025 · Auditavisión | apartados.py | 52 | 0 | 13 | 1 | 1 |
 | `herramienta-inspector-asf-acciones.html` | Qué significa cada acción · Auditavisión | apartados.py | 52 | 0 | 2 | 1 | 1 |
 | `herramienta-inspector-asf-autoridades.html` | Quién fiscaliza · Auditavisión | apartados.py | 63 | 0 | 1 | 1 | 1 |
@@ -509,8 +509,8 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-dgo.html` | Durango · Auditavisión | apartados.py | 64 | 0 | 3 | 3 | 2 |
 | `planisferio-dim-administracion.html` | Administración pública · todo lo de esta dimensión · Auditavisión | apartados.py | 81 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-ambiental.html` | Ambiental · todo lo de esta dimensión · Auditavisión | apartados.py | 67 | 0 | 1 | 1 | 1 |
-| `planisferio-dim-deuda.html` | Deuda · todo lo de esta dimensión · Auditavisión | apartados.py | 46 | 0 | 1 | 1 | 1 |
-| `planisferio-dim-financiera.html` | Financiera · todo lo de esta dimensión · Auditavisión | apartados.py | 138 | 0 | 1 | 1 | 1 |
+| `planisferio-dim-deuda.html` | Deuda · todo lo de esta dimensión · Auditavisión | apartados.py | 47 | 0 | 1 | 1 | 1 |
+| `planisferio-dim-financiera.html` | Financiera · todo lo de esta dimensión · Auditavisión | apartados.py | 139 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-inversion.html` | Inversión · todo lo de esta dimensión · Auditavisión | apartados.py | 52 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-judicial.html` | Judicial · todo lo de esta dimensión · Auditavisión | apartados.py | 89 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-legislativa.html` | Legislativa · todo lo de esta dimensión · Auditavisión | apartados.py | 50 | 0 | 1 | 1 | 1 |
@@ -557,8 +557,11 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-ficha-estado-de-cuenta.html` | Contexto dimensional · Auditavisión | apartados.py | 57 | 0 | 1 | 1 | 1 |
 | `planisferio-ficha-expediente-agronitrogenados.html` | Expediente: Plantas de fertilizantes Agronitrogenados · Auditavisión | apartados.py | 65 | 0 | 4 | 2 | 3 |
 | `planisferio-ficha-expediente-aifa.html` | Expediente: Aeropuerto Internacional Felipe Ángeles (AIFA) · Auditavisión | apartados.py | 72 | 0 | 2 | 4 | 4 |
+| `planisferio-ficha-expediente-antilavado-inmobiliario.html` | Expediente: Ley antilavado en inmuebles: umbrales, calendario y multas · Auditavisión | apartados.py | 68 | 0 | 1 | 7 | 4 |
 | `planisferio-ficha-expediente-bunker-garcia-luna.html` | Expediente: El Búnker de Seguridad de García Luna (SSPC) · Auditavisión | apartados.py | 64 | 0 | 4 | 2 | 4 |
 | `planisferio-ficha-expediente-crisis-ambiental.html` | Expediente: Agua, fuego y presupuesto ambiental · Auditavisión | apartados.py | 63 | 0 | 7 | 2 | 3 |
+| `planisferio-ficha-expediente-deuda-congreso-2027.html` | Expediente: Diputados aprobó la deuda de 2027: Ley de Ingresos y nota soberana · Auditavisión | apartados.py | 74 | 0 | 6 | 1 | 1 |
+| `planisferio-ficha-expediente-deuda-soberana.html` | Expediente: Los intereses de la deuda pública · Auditavisión | apartados.py | 63 | 0 | 2 | 3 | 2 |
 | `planisferio-ficha-expediente-dos-bocas.html` | Expediente: Refinería Olmeca (Dos Bocas) · Auditavisión | apartados.py | 73 | 0 | 2 | 4 | 4 |
 | `planisferio-ficha-expediente-enciclomedia.html` | Expediente: Programa Enciclomedia · Auditavisión | apartados.py | 61 | 0 | 5 | 2 | 1 |
 | `planisferio-ficha-expediente-estela-luz.html` | Expediente: Estela de Luz (Bicentenario) · Auditavisión | apartados.py | 63 | 0 | 4 | 2 | 3 |
@@ -568,7 +571,10 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-ficha-expediente-guaymas-gas.html` | Expediente: Guaymas y la Gaceta Parlamentaria: el proyecto de gas y su revisión ambiental · Auditavisión | apartados.py | 73 | 0 | 4 | 2 | 3 |
 | `planisferio-ficha-expediente-inversion-megaobras.html` | Expediente: Inversión en megaobras y rescates: 11 obras, 2 rescates y 6 sexenios · Auditavisión | apartados.py | 76 | 0 | 1 | 5 | 16 |
 | `planisferio-ficha-expediente-megafarmacia.html` | Expediente: Megafarmacia del Bienestar (Huehuetoca) · Auditavisión | apartados.py | 64 | 0 | 4 | 2 | 2 |
+| `planisferio-ficha-expediente-ramo-33.html` | Expediente: Ramo 33: el dinero para estados y municipios · Auditavisión | apartados.py | 77 | 0 | 4 | 1 | 1 |
 | `planisferio-ficha-expediente-refineria-tula.html` | Expediente: Refinería Bicentenario en Tula (Barda Perimetral) · Auditavisión | apartados.py | 61 | 0 | 4 | 3 | 1 |
+| `planisferio-ficha-expediente-reforma-fiscal-2027.html` | Expediente: Reforma fiscal y Paquete Económico 2027 · Auditavisión | apartados.py | 63 | 0 | 7 | 1 | 3 |
+| `planisferio-ficha-expediente-salario-recaudacion.html` | Expediente: Salario mínimo y quién paga los impuestos · Auditavisión | apartados.py | 68 | 0 | 5 | 2 | 3 |
 | `planisferio-ficha-expediente-tren-maya.html` | Expediente: Tren Maya · Auditavisión | apartados.py | 70 | 0 | 2 | 3 | 2 |
 | `planisferio-ficha-expediente-tren-toluca.html` | Expediente: Tren Interurbano México-Toluca «El Insurgente» · Auditavisión | apartados.py | 64 | 0 | 2 | 4 | 2 |
 | `planisferio-ficha-expedientes-investigacion.html` | Centro de Investigaciones · Auditavisión | apartados.py | 260 | 0 | 1 | 1 | 1 |
@@ -861,7 +867,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-zac-salud.html` | Su salud pública · Auditavisión | apartados.py | 67 | 0 | 20 | 12 | 4 |
 | `planisferio-zac-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 70 | 0 | 11 | 5 | 1 |
 | `planisferio-zac.html` | Zacatecas · Auditavisión | apartados.py | 64 | 0 | 3 | 3 | 2 |
-| `planisferio.html` | Planisferio · Auditavisión | apartados.py | 204 | 0 | 114 | 74 | 9 |
+| `planisferio.html` | Planisferio · Auditavisión | apartados.py | 206 | 0 | 114 | 74 | 9 |
 | `pld-simulador-antilavado.html` | Simulador antilavado LFPIORPI para inmobiliarias · Auditavisión | apartados.py | 76 | 0 | 95 | 14 | 6 |
 | `preguntas-frecuentes.html` | Preguntas Frecuentes · Auditavisión | apartados.py | 53 | 0 | 1 | 1 | 1 |
 | `radar-como-leer.html` | Cómo leer estos números · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
@@ -903,7 +909,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `servicios-respuesta.html` | La respuesta completa · Auditavisión | apartados.py | 48 | 0 | 1 | 1 | 1 |
 | `servicios-revisa.html` | El Inspector de tu servicio · Auditavisión | apartados.py | 48 | 0 | 1 | 1 | 1 |
 | `servicios-tu-perfil.html` | Tu perfil · Auditavisión | apartados.py | 125 | 0 | 1 | 1 | 1 |
-| `servicios.html` | Servicios de investigación · Auditavisión | apartados.py | 159 | 0 | 7 | 2 | 1 |
+| `servicios.html` | Servicios de investigación · Auditavisión | apartados.py | 160 | 0 | 7 | 2 | 1 |
 | `sigue-el-dinero.html` | Números · Auditavisión | apartados.py | 50 | 0 | 1 | 1 | 1 |
 | `simulador-presupuesto.html` | Reparte el presupuesto · Auditavisión | apartados.py | 51 | 0 | 1 | 1 | 1 |
 

@@ -1278,6 +1278,27 @@ def ambiente_portada(hp, base, ref):
     return hp
 
 
+def calculadora_portada(hp, base, ref):
+    """Ronda 85 (12-12-2026): la portada de la Calculadora Cívica es la Estación Ciudadana y Patrimonial, una estación en
+    cuatro pestañas (herramientas/cc_estacion.py) con el bloque entero de sus aplicaciones, que siguen vivas."""
+    import cc_estacion as ce
+    hp['titulo'] = ce.TITULO
+    hp['lema'] = 'Calculadora Cívica · estación interactiva'
+    hp['entrada'] = ('<b>Tu dinero y el de todos, con la ley a la vista.</b> En cuatro vistas: lo que te retienen de tu sueldo y a dónde va, '
+                     'tu predial y tu patrimonio, el reloj de la deuda pública y el presupuesto que repartes tú. Lo que escribes no sale de tu '
+                     'navegador, y cada cifra remite al documento que la sostiene.')
+    hp['secciones'][0].update({'id': 'estacion', 'titulo': 'Las cuatro vistas', 'texto': '', 'sin_cab': True,
+                               'bloque': ce.construir(base, ref, simulador()['secciones'][0]['bloque'])})
+    hp['estilos'] = list(ce.ESTILOS)
+    hp['scripts'] = list(ce.SCRIPTS)
+    viejas = dict(hp.get('hash_a_pagina') or {})
+    for pid, *_ in ce.PESTANAS:
+        viejas.pop(pid, None)
+    hp['hash_a_pagina'] = viejas
+    hp['redirige'] = ce.temprano()
+    return hp
+
+
 def megaobras_pulso(h, n, base, ref):
     """Las partes de «El pulso del gasto», que desde el 21-10-2026 son
     capitulos de Inversion y Megaobras: se generan con mo_pulso.subpaginas()
@@ -3247,7 +3268,8 @@ def herr_titulos():
     """{página: nombre} de cada aplicación de las cuatro herramientas (Ronda 56): el nombre de HERRAMIENTAS, nunca otro."""
     import mo_observatorio
     # Ronda 83: el Observatorio (la portada de Inversión y Megaobras) también es una herramienta del portal.
-    return dict({modulo_archivo(h[0], t[0]): t[2] for h in HERRAMIENTAS for t in h[7]}, **{mo_observatorio.ARCHIVO: mo_observatorio.TITULO, 'herramienta-ambiente.html': 'Observatorio Ambiental'})
+    return dict({modulo_archivo(h[0], t[0]): t[2] for h in HERRAMIENTAS for t in h[7]}, **{mo_observatorio.ARCHIVO: mo_observatorio.TITULO, 'herramienta-ambiente.html': 'Observatorio Ambiental',
+                   'herramienta-calculadora.html': 'Estación Ciudadana y Patrimonial'})
 
 
 def herr_servicio(archivo):
@@ -4569,7 +4591,9 @@ AGORA_COLORES = ['#1a56b8', '#0f7b4f', '#b45309', '#b3261e', '#6d28d9', '#be185d
 # Ronda 26D: páginas rediseñadas sin un solo emoji dentro de <main> (pagina() los limpia).
 SIN_EMOJI = tuple(b[0] for b in BIB_PARTES) + ('participa.html', 'agora.html', 'diccionario.html', 'administracion-codigos.html', 'noticias-relevantes.html', 'fiscal-simulador-2027.html', 'pld-simulador-antilavado.html',
              # Ronda 83: el Observatorio de Megaobras va sin emojis dentro de <main>.
-             'herramienta-megaobras.html', 'herramienta-ambiente.html')
+             'herramienta-megaobras.html', 'herramienta-ambiente.html',
+             # Ronda 85: la Estación Ciudadana y Patrimonial, igual.
+             'herramienta-calculadora.html')
 EMOJI_RE = '(?:[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u2300-\u23FF][\uFE0F\u200D]*)+'
 
 
@@ -8484,7 +8508,7 @@ def redireccion(destino, nombre, texto):
 # Ronda 83 (11-12-2026): las familias de herramientas que ya llevan el encabezado limpio (el de los simuladores recientes):
 # fondo claro, título en azul marino y un filete del color de su rubro; sin ilustración ni insignia. Las demás (la
 # Calculadora Cívica y el Modo Inspector) conservan su foto hasta su propia ronda.
-CAB_LIMPIA = {'obras', 'ambiente'}
+CAB_LIMPIA = {'obras', 'ambiente', 'calculadora'}
 
 
 def revisa_ir_portada():
@@ -8534,6 +8558,8 @@ def generar(sello=None):
         hp = herramienta(h, n)
         if h[1] == 'ambiente':
             ambiente_portada(hp, base_nat, ref_nat)
+        if h[1] == 'calculadora':
+            calculadora_portada(hp, base_nat, ref_nat)
         if h[1] == 'obras':
             megaobras_portada(hp, base_nat, ref_nat)
             for sp in megaobras_pulso(h, n, base_nat, ref_nat):
