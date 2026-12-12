@@ -85,6 +85,8 @@ PORTAL = {
     # Escenarios del presupuesto, de las obras y del ambiente.
     'simulador-presupuesto.html': ('escenarios', 'sim'),
     'herramienta-calculadora-reloj.html': ('escenarios', 'sim'),
+    # Ronda 83: el Observatorio (la portada de Inversión y Megaobras) reúne sus aplicaciones en cuatro pestañas.
+    'herramienta-megaobras.html': ('escenarios', 'rev'),
     'herramienta-megaobras-investiga.html': ('escenarios', 'sim'),
     'herramienta-megaobras-tabla.html': ('escenarios', 'rev'),
     'herramienta-megaobras-sector.html': ('escenarios', 'rev'),

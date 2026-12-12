@@ -1237,21 +1237,24 @@ def herramienta_modulo(h, n, i, bloque=None):
 
 
 def megaobras_portada(hp, base, ref):
-    """Inversion y Megaobras en cinco aplicaciones (pedidos del autor,
-    21-10-2026): la portada lleva la lista de sus aplicaciones, numerada y
-    en vertical (22-10-2026), y el boton de «¿Como se calcula?». El cuadro «Haz tu
-    propia investigacion» es ahora la aplicacion 1 (mo_investiga.py)."""
-    import mo_pulso
-    h = next(x for x in HERRAMIENTAS if x[1] == 'obras')
-    liga_au = ('<p class="herr-nota-pie"><span aria-hidden="true">🖼️</span> '
-               '<b>¿Prefieres empezar con el recorrido visual?</b> Abre '
-               '<a href="auditoria-inversion-megaobras.html"><b>Inversión en megaobras y rescates en Auditoría en imágenes ➔</b></a> '
-               '(las 11 obras, los 2 rescates y los 6 sexenios paso a paso).</p>')
-    hp['secciones'][0]['bloque'] = mo_pulso.cajon_calculo(base, ref) + apps_rejilla(h) + '\n      ' + liga_au
-    hp['estilos'] = ['mo-pulso.css']
-    # La aplicacion «El pulso del gasto» ya no tiene pagina: su pestana vieja
-    # lleva a sus cuatro cifras.
-    hp['hash_a_pagina'] = dict(hp.get('hash_a_pagina') or {}, pulso='herramienta-megaobras-cero.html#mpCifras')
+    """Ronda 83 (11-12-2026): la portada de Inversión y Megaobras es el Observatorio, una estación en cuatro pestañas
+    (herramientas/mo_observatorio.py) armada con los bloques de sus aplicaciones, que siguen vivas. Ya no es la lista
+    numerada de «las 5 aplicaciones»: cada pestaña lleva a las suyas en «A fondo»."""
+    import mo_observatorio as ob
+    hp['titulo'] = ob.TITULO
+    hp['lema'] = 'Inversión y Megaobras · observatorio interactivo'
+    hp['entrada'] = ('<b>Lo que se prometió, lo que se pagó y la diferencia.</b> Las megaobras de cada sexenio y los rescates que se volvieron '
+                     'deuda, en cuatro vistas: el pulso en vivo, los sexenios, tu propia investigación y la huella ambiental. '
+                     'Cada cifra remite al documento que la sostiene.')
+    hp['secciones'][0].update({'id': 'observatorio', 'titulo': ob.TITULO, 'texto': '', 'sin_cab': True, 'bloque': ob.construir(base, ref)})
+    hp['estilos'] = list(ob.ESTILOS)
+    hp['scripts'] = list(ob.SCRIPTS)
+    # Las anclas de las pestañas (#pulso, #sexenios, #simulador, #ambiental) son de esta página: no se mandan a otra.
+    viejas = dict(hp.get('hash_a_pagina') or {})
+    for pid, *_ in ob.PESTANAS:
+        viejas.pop(pid, None)
+    hp['hash_a_pagina'] = viejas
+    hp['redirige'] = ob.temprano()
     return hp
 
 
@@ -3222,7 +3225,9 @@ def sv_most_boton(sid):
 
 def herr_titulos():
     """{página: nombre} de cada aplicación de las cuatro herramientas (Ronda 56): el nombre de HERRAMIENTAS, nunca otro."""
-    return {modulo_archivo(h[0], t[0]): t[2] for h in HERRAMIENTAS for t in h[7]}
+    import mo_observatorio
+    # Ronda 83: el Observatorio (la portada de Inversión y Megaobras) también es una herramienta del portal.
+    return dict({modulo_archivo(h[0], t[0]): t[2] for h in HERRAMIENTAS for t in h[7]}, **{mo_observatorio.ARCHIVO: mo_observatorio.TITULO})
 
 
 def herr_servicio(archivo):
@@ -4542,7 +4547,9 @@ AGORA_COLORES = ['#1a56b8', '#0f7b4f', '#b45309', '#b3261e', '#6d28d9', '#be185d
 
 
 # Ronda 26D: páginas rediseñadas sin un solo emoji dentro de <main> (pagina() los limpia).
-SIN_EMOJI = tuple(b[0] for b in BIB_PARTES) + ('participa.html', 'agora.html', 'diccionario.html', 'administracion-codigos.html', 'noticias-relevantes.html', 'fiscal-simulador-2027.html', 'pld-simulador-antilavado.html')
+SIN_EMOJI = tuple(b[0] for b in BIB_PARTES) + ('participa.html', 'agora.html', 'diccionario.html', 'administracion-codigos.html', 'noticias-relevantes.html', 'fiscal-simulador-2027.html', 'pld-simulador-antilavado.html',
+             # Ronda 83: el Observatorio de Megaobras va sin emojis dentro de <main>.
+             'herramienta-megaobras.html')
 EMOJI_RE = '(?:[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u2300-\u23FF][\uFE0F\u200D]*)+'
 
 

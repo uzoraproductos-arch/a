@@ -106,7 +106,7 @@ def _fila_obra(o, sectores, r):
         como = ('<details class="mt-como"><summary>De dónde sale</summary><p>%s%s</p><p>Fuente: %s</p></details>'
                 % (esc(r['op']), (' ' + esc(r['nota'])) if r['nota'] else '', mo_pulso._fuentes_fila(r)))
     return (
-        '<li class="mt-obra%s" id="mt-%s">'
+        '<li class="mt-obra%s" id="mt-%s" data-sector="%s" data-res="%s">'
         '<div class="mt-obra-cab"><span class="mt-obra-ico" aria-hidden="true">%s</span>'
         '<div><h4 class="mt-obra-tit">%s</h4><p class="mt-obra-sub">%s%s · %s</p></div></div>'
         '<dl class="mt-dl">'
@@ -117,7 +117,10 @@ def _fila_obra(o, sectores, r):
         '<div class="mt-res-caja">%s%s</div>'
         '<p class="mt-obra-pie"><a href="%s#cuenta-%s">Su cuenta completa</a> · <a href="%s#obra-%s">Su ficha</a> · <a href="%s">Su Auditoría en imágenes</a></p>'
         '</li>'
-        % (' mt-rescate' if resc else '', o['id'], o['icono'], esc(o['nombre']),
+        % (' mt-rescate' if resc else '', o['id'], esc(o['sector_id']),
+           # Ronda 83: el filtro del Observatorio lee de aquí si la obra gana, pierde, no publica su resultado o no opera.
+           ('gana' if r['v'] > 0 else 'pierde') if r['tipo'] == 'dato' else r['tipo'],
+           o['icono'], esc(o['nombre']),
            ('<b class="mt-etq">Rescate: deuda, no obra</b> ' if resc else ''),
            esc(sec.get('nombre', '')), esc(o.get('estatus') or ''),
            esc(o.get('presupuesto_etiqueta') or ('Presentado en su momento' if resc else 'Aprobado')), _cifra(o, 'inversion_presupuestada_mdp', mdp),
