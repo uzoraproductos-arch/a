@@ -120,11 +120,13 @@ EXPLORA = {
     # La ley antilavado, el fraude y los papeles que piden las leyes fiscales.
     'gobernanza': (('penal', 'financiera'), 'inspector'),
     # Un municipio o un estado: sus presupuestos, lo que debe y cómo lo administra.
-    'radiografia': (('financiera', 'deuda', 'administracion'), 'ciudadano'),
+    # (Ronda 87: con lo que baja para salud y para lo social, el Ramo 33 de cada entidad.)
+    'radiografia': (('financiera', 'deuda', 'administracion', 'salud', 'social'), 'ciudadano'),
     'temporada': (('legislativa', 'judicial'), 'periodista'),
     'entrega': (('deuda', 'financiera', 'administracion'), 'inspector'),
     'revision': (('inversion', 'administracion'), 'periodista'),
-    'expediente': (('inversion', 'administracion'), 'periodista'),
+    # Los expedientes de investigación ya cubren casos de salud y de gasto social (auditorias.CANALES).
+    'expediente': (('inversion', 'administracion', 'salud', 'social'), 'periodista'),
     'capacitacion': ((), 'ciudadano'),
     'licencia': ((), 'inspector'),
     'simulacion': (('financiera',), 'ciudadano'),
@@ -147,18 +149,20 @@ def revisa_explora(servicios, dimensiones, modos):
             raise SystemExit('Servicios: EXPLORA de %s repite una dimensión' % sid)
         if modo not in modos:
             raise SystemExit('Servicios: EXPLORA de %s nombra un modo del Auditor que no existe (%s)' % (sid, modo))
+    # Ronda 87: las dimensiones del Planisferio, todas, quedan cubiertas por algún servicio que ya existe.
+    sin = [d for d in dimensiones if not any(d in dims for dims, _m in EXPLORA.values())]
+    if sin:
+        raise SystemExit('Servicios: ningún servicio de EXPLORA declara la dimensión %s del Planisferio' % ', '.join(sin))
 
 
-def explora_dims(sid, dimensiones, modos, por_auditor):
+def explora_dims(sid, dimensiones):
     """[[texto, liga]] al Planisferio: una por cada dimensión que declara el servicio (o el mapa entero si no declara
-    ninguna). Cada liga pasa por el chat de Servicios: todo cruce de pestaña pasa por el Auditor."""
-    import html as _h
-    dims, modo = EXPLORA[sid]
+    ninguna). Ronda 87 (decisión del autor): van directas, en un clic (servicios_fichas.DIRECTAS; quien las pinta les
+    pone data-directa="seo")."""
+    dims = EXPLORA[sid][0]
     if not dims:
-        return [['Planisferio · el mapa de México', _h.unescape(por_auditor('planisferio.html', 'Planisferio', modo, 'Servicios'))]]
-    return [['Planisferio · ' + dimensiones[d],
-             _h.unescape(por_auditor('planisferio.html?d=' + d, 'Dimensión %s del Planisferio' % dimensiones[d].lower(), modo, 'Servicios'))]
-            for d in dims]
+        return [['Planisferio · el mapa de México', 'planisferio.html']]
+    return [['Planisferio · ' + dimensiones[d], 'planisferio.html?d=' + d] for d in dims]
 
 
 def explora_auditor(sid, ejemplo, modos, chat):
@@ -169,11 +173,11 @@ def explora_auditor(sid, ejemplo, modos, chat):
 
 
 def explora(sid, nombre, ejemplo, dimensiones, modos, por_auditor, chat):
-    """Las ligas de la barra de un servicio: [[texto, liga]]. Las del Planisferio (una por dimensión declarada) pasan
-    por el chat de Servicios; la del Auditor lleva el modo, la pregunta y &listo=1."""
+    """Las ligas de la barra de un servicio: [[texto, liga]]. Las del Planisferio (una por dimensión declarada) van
+    directas; la del Auditor lleva el modo, la pregunta y &listo=1."""
     if not os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'servicio-%s.html' % sid)):
         raise SystemExit('Servicios: EXPLORA liga a una ficha que no existe (servicio-%s.html)' % sid)
-    return (explora_dims(sid, dimensiones, modos, por_auditor) +
+    return (explora_dims(sid, dimensiones) +
             [['Ficha del servicio', 'servicio-%s.html' % sid],
              ['Catálogo de Servicios', 'servicios.html#necesitas'],
              explora_auditor(sid, ejemplo, modos, chat)])

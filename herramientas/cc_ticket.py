@@ -165,13 +165,10 @@ def _completo(base, ref):
                          % (esc(x['id']), esc(x['nombre']), x['pct']) for x in (plat or {}).get('tasas', []))
     nose = next((r for r in c['regimenes'] if r['id'] == 'nose'), None)
 
-    # Presets del deslizador. Solo dos son cifras oficiales; los demas son
-    # ejemplos para probar y lo dicen.
+    # Presets del deslizador: solo las dos cifras oficiales de la base (Ronda 87: los ingresos de ejemplo se quitaron).
     presets = [
         (sm['mensual_general'], 'Salario mínimo', 'oficial', 'CONASAMI: $%s diarios × 30' % format(sm['general'], ',.2f'), True),
         (sub['tope_ingreso_mensual'], 'Tope del subsidio al empleo', 'oficial', 'Decreto del 31-12-2025', False),
-        (15000, '$15,000', '', 'ejemplo', False), (25000, '$25,000', '', 'ejemplo', False),
-        (50000, '$50,000', '', 'ejemplo', False), (100000, '$100,000', '', 'ejemplo', False),
     ]
     pre_html = '\n'.join(
         '<button type="button" class="ct-preset%s" data-monto="%s"%s><b>%s</b><small>%s%s</small></button>'

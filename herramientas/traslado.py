@@ -161,6 +161,23 @@ INSIGNIA = {
 }
 
 
+# Ronda 87: las Auditorías en imágenes que tocan cada dimensión, para la banda al pie de planisferio-dim-<id>.html.
+# **Solo sus ids** (lectura nuestra de a qué dimensión toca cada investigación): el título, la página, el expediente y la
+# miniatura salen del catálogo único (mo_observatorio.relacionadas()). Una investigación que no exista detiene la
+# generación; una dimensión sin investigaciones que le toquen de verdad (la judicial) se queda sin banda, no se rellena.
+DIM_AUDITORIAS = {
+    'financiera': ['reforma-fiscal-2027', 'salario-recaudacion', 'ramo-33', 'huachicol-fiscal'],
+    'deuda': ['deuda-soberana', 'deuda-congreso-2027', 'fobaproa', 'farac-carretero'],
+    'inversion': ['inversion-megaobras', 'tren-maya', 'dos-bocas', 'aifa', 'tren-toluca', 'refineria-tula'],
+    'ambiental': ['crisis-ambiental', 'guaymas-gas'],
+    'legislativa': ['deuda-congreso-2027'],
+    'salud': ['medicamentos-imss', 'megafarmacia', 'imss-bienestar-proveedores', 'seguro-popular'],
+    'social': ['ramo-33', 'salario-recaudacion'],
+    'administracion': ['contratos-69b', 'publicidad-oficial', 'ine-contratos'],
+    'penal': ['fraude-mexico', 'antilavado-inmobiliario', 'huachicol-fiscal'],
+}
+
+
 def revisa_insignia():
     """Ronda 87: ninguna dimensión del Planisferio se queda sin destino insignia. Devuelve la lista de lo que falla:
     una dimensión sin renglón, un renglón de una dimensión que no existe, una página que no existe o que no es de una
@@ -169,6 +186,7 @@ def revisa_insignia():
     dims = [d[0] for d in planisferio.DIMENSIONES]
     mal = ['la dimensión %s no tiene destino insignia' % d for d in dims if d not in INSIGNIA]
     mal += ['INSIGNIA nombra una dimensión que no existe (%s)' % d for d in INSIGNIA if d not in dims]
+    mal += ['DIM_AUDITORIAS nombra una dimensión que no existe (%s)' % d for d in DIM_AUDITORIAS if d not in dims]
     for d, (f, texto) in sorted(INSIGNIA.items()):
         pag = f.split('#')[0]
         if not os.path.exists(os.path.join(RAIZ, pag)):
@@ -226,13 +244,20 @@ def paginas_dim():
             secs.append({'id': 'g-' + (re.sub(r'[^a-z0-9]+', '-', g.lower()).strip('-') or 'principal'),
                          'titulo': g or 'Lo principal', 'texto': '%d %s' % (len(G[g]), 'página' if len(G[g]) == 1 else 'páginas'),
                          'tarjetas': [('', _h.escape(t), _h.escape(x), f, '', '') for t, x, f in G[g]]})
+        if DIM_AUDITORIAS.get(d):
+            import mo_observatorio
+            secs.append({'id': 'auditorias', 'titulo': 'Auditorías en imágenes relacionadas', 'texto': '', 'sin_cab': True, 'tarjetas': [],
+                         'bloque': '<div class="mob">%s</div>' % mo_observatorio.relacionadas(
+                             DIM_AUDITORIAS[d], 'Auditorías en imágenes relacionadas',
+                             'Investigaciones de la plataforma que tocan esta dimensión, paso a paso y con su expediente. '
+                             'Guárdalas en tu portafolio para seguirlas.')})
         out.append({
             'archivo': DIM_PAG % d, 'menu': '%s · todo lo de esta dimensión' % nom, 'menu_archivo': 'planisferio.html',
             'padre': ('planisferio.html', 'Planisferio'), 'icono': ico, 'sin_icono_lema': True, 'lema': 'Planisferio · dimensión %s' % nom.lower(),
             'titulo': 'Dimensión %s: todo lo que trae' % nom.lower(),
             'entrada': '%s %d %s, cada una con sus fuentes.' % (_h.escape(que), n, 'página' if n == 1 else 'páginas'),
             'secciones': secs or [{'id': 'g-vacia', 'titulo': 'Por ahora, solo el mapa', 'texto': 'Esta dimensión aún no tiene páginas propias fuera del mapa y los portales.', 'tarjetas': []}],
-            'sin_saltos': True})
+            'estilos': ['mo-observatorio.css'], 'sin_saltos': True})
     return out
 
 

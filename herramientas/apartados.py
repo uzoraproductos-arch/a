@@ -4220,14 +4220,14 @@ def servicio_paginas(comun):
             '        </div>',
             '        ' + DIC_ENLACE])
         # Ronda 87: las dimensiones del Planisferio que toca el servicio (servicios_planes.EXPLORA), las mismas de la barra
-        # de servicios-revisa.html: cada una pasa por el chat de Servicios, y la del Auditor queda lista, sin enviarse.
+        # de servicios-revisa.html: cada una abre directo (decisión del autor: servicios_fichas.DIRECTAS), y la del Auditor queda lista, sin enviarse.
         import planisferio as _plx, modos as _mdx
         _spx = __import__('servicios_planes')
         _dims = {d[0]: d[2] for d in _plx.DIMENSIONES}
         _spx.revisa_explora(SERVICIOS, _dims, _mdx.MODOS_NOMBRE)
         explora = '<ul class="sv-fx-exp">%s</ul>' % ''.join(
-            '<li><a href="%s">%s</a></li>' % (esc_attr(lg), html.escape(t))
-            for t, lg in _spx.explora_dims(sid, _dims, _mdx.MODOS_NOMBRE, sf.por_auditor) +
+            '<li><a%s href="%s">%s</a></li>' % (' data-directa="seo"' if lg.startswith('planisferio.html') else '', esc_attr(lg), html.escape(t))
+            for t, lg in _spx.explora_dims(sid, _dims) +
             [_spx.explora_auditor(sid, SV_ENTRADA[sid][3][0], _mdx.MODOS_NOMBRE, sf.CHAT)])
         usa = [p for p in PERFILES if sid in p[4]]
         riesgos = [r for r in RIESGOS if sid in r[4]]

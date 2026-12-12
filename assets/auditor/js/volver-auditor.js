@@ -77,7 +77,7 @@
       var a = ev.target.closest ? ev.target.closest('a[href]') : null;
       if (!a || a.origin !== location.origin || !a.closest('main') || a.closest('.pt-cajon, .apartado-migas, .site-top-nav')) return;
       var f = a.pathname.split('/').pop(), t = pestana(f);
-      if (!/\.html$/.test(f) || !t || t === mia || t === 'Auditor') return;
+      if (!/\.html$/.test(f) || !t || t === mia || t === 'Auditor' || a.hasAttribute('data-directa')) return;
       /* Una página propia del Planisferio que liga a su original se queda en ella
          (planisferio_espejo.py, 19-11-2026). */
       if (aqui === 'planisferio-ficha-' + f) { a.href = aqui + a.search + a.hash; return; }

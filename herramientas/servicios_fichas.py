@@ -520,7 +520,10 @@ def _titulo(archivo):
 # Va marcada con data-directa="seo"; vinculos_auditor.py acepta solo esa marca y solo hacia auditoria-*.html.
 # Ronda 24 (25-11-2026, decisión del autor): «Canjear código / Solicitar acceso» y «Canjear mi código promocional» de
 # servicios.html van directo a la entrada (canjea-tu-codigo.html), con data-directa="seo" como la del Noticiero.
-DIRECTAS = {('Noticiero', 'auditoria-'), ('Servicios', 'canjea-tu-codigo.html')}
+# Ronda 87 (12-12-2026, decisión del autor): la barra «Explora este tema en la plataforma» de servicios-revisa.html y la
+# sección #explora de cada servicio-<id>.html abren la dimensión del Planisferio en un clic (planisferio.html?d=<dim>),
+# con data-directa="seo". Solo esas ligas: cualquier otra de Servicios al Planisferio sigue pasando por el chat.
+DIRECTAS = {('Noticiero', 'auditoria-'), ('Servicios', 'canjea-tu-codigo.html'), ('Servicios', 'planisferio.html')}
 
 
 def directa(origen, liga, atributos):

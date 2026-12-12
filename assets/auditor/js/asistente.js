@@ -2091,6 +2091,7 @@
   [(B.dat && B.dat.amb), (B.dat && B.dat.calc)].forEach(function (h) {
     if (!h) return;
     h._p = plano(h.nombre);
+    h._t = h.tit ? plano(h.tit) : '';
     h.apps.forEach(function (a) { a.grupo = h.nombre; a.tot = h.apps.length; a.h = h; a._al = [plano(a.n)].concat((a.al || []).map(plano)); a._base = sinParam(a.url).replace(/\.html$/, ''); APP[a.id] = a; HA.apps.push(a); });
     HA.de[h.pagina] = h;
   });
@@ -2224,7 +2225,7 @@
     if (hit) return respApp(hit.id, hit.url, '<p><span aria-hidden="true">' + hit.ico + '</span> <b>' + esc(hit.n) + '</b> es la aplicación ' + hit.k + ' de ' + esc(hit.grupo) + '. ' + esc(hit.desc) + '</p><p>Úsala aquí abajo, sin salir del chat, o abre su página con «Saber más».</p>',
       { sug: hit.h.apps.filter(function (a) { return a !== hit; }).slice(0, 3).map(function (a) { return a.n; }) });
     var h = null;
-    Object.keys(HA.de).forEach(function (k) { if (!h && p.indexOf(HA.de[k]._p) >= 0) h = HA.de[k]; });
+    Object.keys(HA.de).forEach(function (k) { if (!h && (p.indexOf(HA.de[k]._p) >= 0 || (HA.de[k]._t && p.indexOf(HA.de[k]._t) >= 0))) h = HA.de[k]; });
     /* «La calculadora», a secas, es la Calculadora Cívica: no hay otra en la plataforma. */
     if (!h && CR.apps && /(^| )calculadora( |$)/.test(p)) h = CR;
     return h ? respHerr(h) : null;
