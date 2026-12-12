@@ -67,7 +67,11 @@ def es_enciclopedia(archivo, migas):
 # basta para que el chat la encuentre: una sola palabra que dice mucho
 # («Datos») o mayusculas que el chat lee como nombre propio.
 PREGUNTA = {'descarga-los-datos.html': 'Descarga los datos',
-            'preguntas-frecuentes.html': 'Preguntas frecuentes'}
+            # Ronda 83: el Observatorio conserva la pregunta de su herramienta (está en el banco).
+            'herramienta-megaobras.html': 'Inversión y Megaobras',
+            'preguntas-frecuentes.html': 'Preguntas frecuentes',
+            # Ronda 83: «Simulador» a secas llevaba a otra página; esta pregunta sí abre el simulador del Paquete (está en el banco).
+            'numeros-paquete-2027-simulador.html': '¿A dónde va el déficit si fallan los supuestos del Paquete 2027?'}
 
 
 def enlace(archivo, migas, titulo):

@@ -1,0 +1,90 @@
+/* Auditavisión · Inversión y Megaobras › el Observatorio (Ronda 83, 11-12-2026). La página la escribe
+   herramientas/mo_observatorio.py con los bloques de mo_tabla, mo_pulso y mo_investiga; las pestañas y los filtros,
+   assets/auditor/js/mo-observatorio.js. Sin emojis: trazos de auditor_bento. Prefijo de clases e ids: mob-. */
+.mob { padding-top: 8px; }
+.mob-i { flex: 0 0 auto; }
+
+/* Las cuatro pestañas */
+.mob-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 0 22px; padding: 6px; border: 1px solid var(--mt-borde); border-radius: 14px; background: var(--mt-suave); }
+.mob-tab { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: var(--mt-tinta); }
+.mob a.mob-tab { color: var(--mt-tinta); }
+.mob-tab span { display: flex; flex-direction: column; min-width: 0; }
+.mob-tab b { font-size: 16px; line-height: 1.25; }
+.mob-tab small { font-size: 13px; line-height: 1.35; color: var(--mt-gris); }
+.mob-tab:hover, .mob-tab:focus-visible { background: var(--mt-fondo); }
+.mob-tab[aria-selected="true"] { background: var(--mt-fondo); box-shadow: inset 0 -3px 0 var(--mt), 0 1px 3px rgba(11, 33, 64, .12); }
+.mob a.mob-tab[aria-selected="true"] { color: var(--mt-osc); }
+
+/* El guion del <head> deja en <html data-mob> la pestaña elegida: solo se ve su panel. Sin JavaScript se ven las cuatro. */
+html[data-mob] [data-mob-panel] { display: none; }
+html[data-mob="pulso"] #pulso, html[data-mob="sexenios"] #sexenios, html[data-mob="simulador"] #simulador, html[data-mob="ambiental"] #ambiental { display: block; }
+[data-mob-panel] { scroll-margin-top: 78px; margin: 0 0 30px; }
+[data-mob-panel]:focus { outline: none; }
+.mob-panel-tit { margin: 0 0 14px; font-family: 'Playfair Display', Georgia, serif; font-size: 26px; line-height: 1.2; color: var(--mt-osc); }
+html[data-mob] .mob-panel-tit { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mob .mp { padding-top: 0; }
+.mob .mi-pasos { margin-top: 0; }
+
+.mob-lead { margin: 0 0 16px; max-width: 820px; font-size: 17px; line-height: 1.6; color: var(--mt-tinta); }
+.mob-nota { margin: 16px 0; padding: 12px 14px; border-left: 3px solid var(--mt); border-radius: 0 10px 10px 0; background: var(--mt-suave); font-size: 16px; line-height: 1.55; color: var(--mt-tinta); }
+
+/* Los filtros de la tabla */
+.mob-filtros { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin: 0 0 18px; padding: 14px; border: 1px solid var(--mt-borde); border-radius: 12px; background: var(--mt-suave); }
+.mob-filtros[hidden] { display: none; }
+.mob-f { display: flex; flex-direction: column; gap: 4px; flex: 1 1 200px; min-width: 0; font-size: 14px; font-weight: 700; color: var(--mt-gris); }
+.mob-f select { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--mt-borde); border-radius: 10px; background: var(--mt-fondo); color: var(--mt-tinta); font: inherit; font-size: 16px; font-weight: 400; }
+.mob-quitar { min-height: 44px; padding: 8px 16px; border: 1px solid var(--mt-borde); border-radius: 10px; background: var(--mt-fondo); color: var(--mt); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.mob-quitar:hover, .mob-quitar:focus-visible { border-color: var(--mt); }
+.mob-cuenta { flex: 1 1 100%; margin: 0; font-size: 16px; color: var(--mt-tinta); }
+.mob .mt-obra[hidden], .mob .mt-sx[hidden] { display: none; }
+
+/* «A fondo»: las aplicaciones de cada pestaña */
+.mob-fondo { margin: 22px 0 0; padding-top: 16px; border-top: 1px solid var(--mt-borde); }
+.mob-fondo-tit { margin: 0 0 10px; font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--mt-gris); }
+.mob-fondo ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.mob-fondo a { position: relative; display: flex; flex-direction: column; gap: 4px; min-height: 64px; height: 100%; padding: 12px 40px 12px 14px; border: 1px solid var(--mt-borde); border-radius: 12px; background: var(--mt-fondo); text-decoration: none; }
+.mob-fondo a b { font-size: 16px; line-height: 1.3; color: var(--mt-osc); }
+.mob-fondo a span { font-size: 15px; line-height: 1.45; color: var(--mt-gris); }
+.mob-fondo a .mob-i { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--mt); }
+.mob-fondo a:hover, .mob-fondo a:focus-visible { border-color: var(--mt); }
+
+/* La pestaña ambiental */
+.mob-mapas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 0 0 18px; }
+.mob-mapa { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 2px; align-items: center; min-height: 64px; padding: 14px; border: 1px solid var(--mt-borde); border-radius: 12px; background: var(--mt-suave); text-decoration: none; }
+.mob-mapa .mob-i { grid-row: span 2; color: var(--mt); }
+.mob-mapa b { font-size: 17px; line-height: 1.3; color: var(--mt-osc); }
+.mob-mapa span { font-size: 15px; line-height: 1.45; color: var(--mt-gris); }
+.mob-mapa:hover, .mob-mapa:focus-visible { border-color: var(--mt); }
+.mob-ambs { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.mob-amb { padding: 16px; border: 1px solid var(--mt-borde); border-left: 4px solid #2f7d4f; border-radius: 12px; background: var(--mt-fondo); }
+.mob-amb-tit { margin: 0 0 10px; font-size: 19px; line-height: 1.3; color: var(--mt-osc); }
+.mob-amb-dl { display: grid; gap: 8px; margin: 0; }
+.mob-amb-dl div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 10px; }
+.mob-amb-dl dt { font-size: 15px; font-weight: 700; color: var(--mt-gris); }
+.mob-amb-dl dd { margin: 0; font-size: 16px; line-height: 1.55; color: var(--mt-tinta); overflow-wrap: anywhere; }
+.mob-amb-edos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.mob-edo { display: inline-flex; align-items: center; justify-content: center; min-width: 56px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--mt-borde); border-radius: 999px; background: var(--mt-suave); font-size: 15px; font-weight: 700; text-decoration: none; }
+.mob-edo:hover, .mob-edo:focus-visible { border-color: var(--mt); }
+.mob-amb-pie { margin: 12px 0 0; font-size: 16px; line-height: 2.2; }
+
+/* Los dos botones al Auditor */
+.mob-puente { margin: 6px 0 0; padding: 18px; border-radius: 14px; background: var(--mt-suave); border: 1px solid var(--mt-borde); }
+.mob-puente-tit { margin: 0 0 12px; font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--mt-gris); }
+.mob-puente-bs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.mob-puente-b { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--mt); background: var(--mt-fondo); text-decoration: none; }
+.mob-puente-b[data-modo="inspector"] { background: #0b2a63; border-color: #0b2a63; }
+.mob a.mob-puente-b[data-modo="inspector"], .mob-puente-b[data-modo="inspector"] b, .mob-puente-b[data-modo="inspector"] small { color: #ffffff; }
+.mob-puente-b span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mob-puente-b b { font-size: 16px; line-height: 1.3; color: var(--mt-osc); }
+.mob-puente-b small { font-size: 14px; line-height: 1.4; color: var(--mt-gris); }
+.mob-puente-b:hover, .mob-puente-b:focus-visible { box-shadow: 0 2px 8px rgba(11, 33, 64, .18); }
+.mob-puente-nota { margin: 10px 0 0; font-size: 14px; color: var(--mt-gris); }
+
+@media (max-width: 760px) {
+  .mob-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mob-tab small { display: none; }
+  .mob-tab { min-height: 48px; }
+  .mob-amb-dl div { grid-template-columns: 1fr; gap: 2px; }
+  .mob .mt-marco, .mob .mp-marco { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  [data-mob-panel] { scroll-margin-top: 150px; }
+}

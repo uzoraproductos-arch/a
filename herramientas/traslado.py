@@ -141,6 +141,14 @@ def _corta(t, tope=110):
     return c.rstrip(' ,;:(«—-') + '…'
 
 
+# Ronda 83 (11-12-2026): el destino insignia de una dimensión, la página interactiva por la que conviene empezar.
+# (página o página#pestaña, frase). Sale primero en planisferio-dim-<id>.html; si la página no existe, se detiene.
+INSIGNIA = {
+    'inversion': ('herramienta-megaobras.html', 'El observatorio interactivo de la dimensión: el pulso en vivo, los sexenios, tu propia investigación y la huella ambiental.'),
+    'ambiental': ('herramienta-megaobras.html#ambiental', 'La huella ambiental de las megaobras, obra por obra, con su entidad en el mapa.'),
+}
+
+
 def paginas_dim():
     """Las diez páginas del Planisferio con todo lo que trae cada dimensión (planisferio-dim-<id>.html). Se arman con las
     páginas ya generadas: su título, su entrada y su sección (la miga que va antes de ella). No traen cifras."""
@@ -164,10 +172,19 @@ def paginas_dim():
         desc = _txt(_h.unescape(de.group(1))) if de else ''
         por.setdefault(d, {}).setdefault(grupo, []).append((tit, _corta(desc), b))
     out = []
+    todas = {b: (t, x) for G in por.values() for v in G.values() for t, x, b in v}
     for d, ico, nom, que, *_ in planisferio.DIMENSIONES:
         G = por.get(d, {})
         n = sum(len(v) for v in G.values())
         secs = []
+        if d in INSIGNIA:
+            # Ronda 83: el destino insignia de la dimensión va primero, con el título y la entrada de su propia página.
+            f, texto = INSIGNIA[d]
+            if f.split('#')[0] not in todas:
+                raise SystemExit('traslado.py: el destino insignia de la dimensión %s (%s) no existe' % (d, f))
+            t, x = todas[f.split('#')[0]]
+            secs.append({'id': 'insignia', 'titulo': 'Empieza por aquí', 'texto': texto,
+                         'tarjetas': [('', _h.escape(t), _h.escape(x), f, '', '')]})
         for g in sorted(G, key=lambda g: (g != '', -len(G[g]), g)):
             secs.append({'id': 'g-' + (re.sub(r'[^a-z0-9]+', '-', g.lower()).strip('-') or 'principal'),
                          'titulo': g or 'Lo principal', 'texto': '%d %s' % (len(G[g]), 'página' if len(G[g]) == 1 else 'páginas'),

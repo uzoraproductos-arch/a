@@ -144,8 +144,8 @@
       hallazgo: e.queCubre + ' La Ley Federal de Presupuesto (art. 2º, fracc. XXV) deja fuera del gasto neto total las amortizaciones: este renglón paga el precio de lo prestado, no devuelve el capital.',
       fuente: 'Presupuesto de Egresos de la Federación 2026, ' + e.clave + '. ' + e.ley + '.',
       acciones: [
-        { txt: '📉 Ver el costo financiero en el Panorama del Erario', href: 'index.html?ir=flujo&ancla=egr-costofin' },
-        { txt: '🧮 Calcular tu parte de los intereses en la Calculadora Cívica', href: 'index.html?ir=calculadora&ancla=cc-b4' }
+        { txt: '📉 Ver el costo financiero de la deuda, renglón por renglón', href: 'numeros-egreso-costo-financiero.html' },
+        { txt: '🧮 Calcular tu parte de los intereses en la Calculadora Cívica', href: 'herramienta-calculadora.html' }
       ]
     };
   }
@@ -170,8 +170,8 @@
       hallazgo: r.queEs + ' Las cifras de la ASF son de la Cuenta Pública 2024, la última revisada completa; las del presupuesto, de 2026. Son años distintos y se muestran juntas sólo para dar escala.',
       fuente: 'PEF 2026, ' + r.clave + ' (' + r.ley + '); ' + (mdb ? mdb.doc : 'ASF, Matriz de Datos Básicos CP 2024') + ', p. ' + cp.pagina + '.',
       acciones: [
-        { txt: '🏘️ Comparar lo que recibe tu municipio en el padrón municipal', href: 'index.html?ir=municipios&ancla=munBloqueLista' },
-        { txt: '🎯 Ver los ocho fondos en el Panorama del Erario', href: 'index.html?ir=flujo&ancla=fed-r33' }
+        { txt: '🏘️ Comparar lo que recibe tu municipio en el padrón municipal', href: 'numeros-los-municipios.html' },
+        { txt: '🎯 Ver los ocho fondos, estado por estado', href: 'numeros-las-32-entidades.html' }
       ]
     };
   }
@@ -207,7 +207,7 @@
       pendiente: 'Inversión anunciada por LEGO en Ciénega de Flores: no consta en un documento oficial público. Lo tendría que transparentar el Gobierno de Nuevo León, que la anunció, junto con los apoyos que haya dado.',
       fuente: f.fuente + '. Padrón municipal: INEGI, Estadística de Finanzas Públicas Estatales y Municipales, 2024.',
       acciones: [
-        { txt: '🏘️ Ver Ciénega de Flores en el padrón municipal', href: 'index.html?ir=municipio&ancla=NL-19012' },
+        { txt: '🏘️ Ver Ciénega de Flores en el Planisferio de Nuevo León', href: 'planisferio-nl.html?mun=012#mapa-municipios' },
         { txt: '📂 Abrir el expediente de El Cuchillo II', href: 'expedientes.html#exp-cuchillo-ii' }
       ]
     };
@@ -279,8 +279,8 @@
       pendiente: 'Ni el SAT ni Hacienda han publicado cuánto se pierde: el dato sigue pendiente por falta de transparencia de esas dependencias. ' + (H.estudios ? H.estudios.texto + ' ' : '') + 'Las barras con chip pendiente son cifras que otros han dado y que aún no cotejamos en un documento oficial: se muestran para dar escala, no como dato.',
       fuente: 'Iniciativa de Ley de Ingresos de la Federación 2027 (Gaceta Parlamentaria, 8-09-2026), pp. ' + R.paginas + ' y ' + J.pagina + '; Ley del IEPS, art. 2o., fr. I, inciso D, texto vigente; Segundo Informe de Gobierno, pp. 46 y 260; estimación del Observatorio Ciudadano de Energía, pendiente de cotejo.',
       acciones: [
-        { txt: '📂 Abrir el expediente completo del huachicol fiscal', href: 'index.html?ir=radar&ancla=huachicol' },
-        { txt: '🧮 Ver cuánto IEPS pagas en la Calculadora Cívica', href: 'index.html?ir=calculadora' },
+        { txt: '📂 Abrir el expediente completo del huachicol fiscal', href: 'expediente-huachicol-fiscal.html' },
+        { txt: '🧮 Ver cuánto IEPS pagas en la Calculadora Cívica', href: 'herramienta-calculadora.html' },
         { txt: '📖 Qué es el huachicol fiscal, en el glosario', href: 'glosario.html#Huachicol-Fiscal' },
         { txt: '📜 Leer la Iniciativa de Ley de Ingresos 2027', url: ilif.url }
       ]

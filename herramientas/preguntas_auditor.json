@@ -688,6 +688,10 @@
    "ir": "herramienta-megaobras.html"
   },
   {
+   "q": "Observatorio de Megaobras y Rescates",
+   "ir": "herramienta-megaobras.html"
+  },
+  {
    "q": "Modo Inspector",
    "ir": "herramienta-inspector.html"
   },
@@ -5428,6 +5432,54 @@
     "saldo a favor",
     "SAT ID"
    ]
+  },
+  {
+   "q": "Las cuatro cifras y los rescates",
+   "ir": "herramienta-megaobras-cero.html"
+  },
+  {
+   "q": "Haz tu propia investigación",
+   "ir": "herramienta-megaobras-investiga.html"
+  },
+  {
+   "q": "La cuenta de cada obra y el ritmo de la pérdida",
+   "ir": "herramienta-megaobras-pulso-cuenta.html"
+  },
+  {
+   "q": "Obra por obra, por industria",
+   "ir": "herramienta-megaobras-sector.html"
+  },
+  {
+   "q": "En qué invirtió cada presidente",
+   "ir": "herramienta-megaobras-tabla.html"
+  },
+  {
+   "q": "Auditor ambiental",
+   "ir": "herramienta-ambiente-auditor.html"
+  },
+  {
+   "q": "Crisis ambientales",
+   "ir": "herramienta-ambiente-crisis.html"
+  },
+  {
+   "q": "Simulador de inversión ambiental",
+   "ir": "herramienta-ambiente-inversion.html"
+  },
+  {
+   "q": "¿Cuánto del crecimiento es real?",
+   "ir": "herramienta-ambiente-pib.html"
+  },
+  {
+   "q": "El reloj y el año",
+   "ir": "herramienta-ambiente-reloj.html"
+  },
+  {
+   "q": "Reparte el presupuesto",
+   "ir": "simulador-presupuesto.html"
+  },
+  {
+   "q": "¿A dónde va el déficit si fallan los supuestos del Paquete 2027?",
+   "ir": "numeros-paquete-2027-simulador.html"
   }
  ]
 }

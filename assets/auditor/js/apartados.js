@@ -454,12 +454,12 @@
     var cp = DB.cuenta_publica_asf && DB.cuenta_publica_asf.cp2024 ? DB.cuenta_publica_asf.cp2024 : null;
     var mdp = function (v) { return '$' + Number(v).toLocaleString('es-MX', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' millones'; };
     var lugares = [
-      ['⚖️', 'Números', 'sigue-el-dinero.html', 'de dónde sale cada peso (Ley de Ingresos), en qué se gasta (Presupuesto de Egresos), cómo llega a estados y municipios y cuánto se debe.'],
+      ['⚖️', 'Números', 'planisferio-dim-financiera.html', 'de dónde sale cada peso (Ley de Ingresos), en qué se gasta (Presupuesto de Egresos), cómo llega a estados y municipios y cuánto se debe.'],
       ['🏗️', 'Inversión y Megaobras', 'herramienta-megaobras.html', 'cuánto costaron las grandes obras y cuánto cuesta mantenerlas.'],
       ['💳', 'Calculadora Cívica', 'herramienta-calculadora.html', 'lo que pagas de impuestos según tu ingreso y a qué rubros equivale.'],
       ['🔍', 'Modo Inspector', 'herramienta-inspector.html', 'lo que la Auditoría Superior revisó y lo que quedó por aclarar.'],
       ['🌎', 'Costo Ambiental', 'herramienta-ambiente.html', 'lo que el deterioro del ambiente cuesta y lo que se destina a protegerlo.'],
-      ['📊', 'Datos', 'descarga-los-datos.html', 'las bases para descargar, el radar hacendario y los informes oficiales.']
+      ['📊', 'Datos', 'planisferio.html', 'las diez dimensiones del Planisferio, con sus mapas, sus bases y los informes oficiales.']
     ];
     var dr = cajon(cabCajon('📖', 'Qué significa', 'Cerrar la nota') +
       '<div class="glos-drawer-cuerpo">' +
@@ -534,7 +534,7 @@
     b.addEventListener('click', abrir);
     if (location.hash === '#' + b.getAttribute('data-cajon-hash')) abrir();
   });
-  Array.prototype.forEach.call(document.querySelectorAll('a.apartado-nota[href="index.html?ir=nota"]'), function (a) {
+  Array.prototype.forEach.call(document.querySelectorAll('a.apartado-nota[data-finanzas]'), function (a) {
     a.addEventListener('click', function (e) {
       if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       abrirFinanzas(e);
