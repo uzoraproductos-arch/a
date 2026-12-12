@@ -7,7 +7,7 @@ La Enciclopedia queda fuera porque está congelada.
 
 | Concepto | Cantidad |
 |---|---|
-| Páginas revisadas | 896 |
+| Páginas revisadas | 897 |
 | Páginas que solo redirigen | 30 |
 | Enlaces internos a archivos que no existen | 0 |
 | Módulos del motor que se abren desde páginas (`?ir=`) | 0 destinos |
@@ -53,7 +53,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `auditoria-seguro-popular.html` | Seguro Popular: 53.5 millones de afiliados y lo que pasó después · Auditavisión | auditorias.py | 112 | 0 | 7 | 3 | 3 |
 | `auditoria-tren-maya.html` | Tren Maya · Auditoría en imágenes · Auditavisión | auditorias.py | 112 | 0 | 3 | 4 | 2 |
 | `auditoria-tren-toluca.html` | Tren Interurbano México-Toluca «El Insurgente» · Auditavisión | auditorias.py | 112 | 0 | 3 | 5 | 2 |
-| `aviso-de-privacidad.html` | Aviso de privacidad · Auditavisión | apartados.py | 46 | 0 | 2 | 1 | 1 |
+| `aviso-de-privacidad.html` | Aviso de privacidad · Auditavisión | apartados.py | 47 | 0 | 2 | 1 | 1 |
 | `base-al-dia.html` | La base al día · Auditavisión | apartados.py | 45 | 0 | 1 | 1 | 1 |
 | `biblioteca-base.html` | La base en números · Biblioteca del Erario Público · Auditavisión | apartados.py | 66 | 0 | 2 | 2 | 1 |
 | `biblioteca-colecciones.html` | Las colecciones · Biblioteca del Erario Público · Auditavisión | apartados.py | 57 | 0 | 1 | 1 | 1 |
@@ -271,7 +271,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `herramienta-megaobras.html` | Inversión y Megaobras · Auditavisión | apartados.py | 238 | 0 | 81 | 141 | 37 |
 | `herramientas.html` | Herramientas · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
 | `index.html` | Auditavisión — Sistema Cívico de Fiscalización y Geopolítica del Gasto Público en México | a mano | 80 | 0 | 3 | 6 | 1 |
-| `indice.html` | Índice general · Auditavisión | apartados.py | 428 | 0 | 2 | 2 | 2 |
+| `indice.html` | Índice general · Auditavisión | apartados.py | 429 | 0 | 2 | 2 | 2 |
 | `informes-cuenta-publica.html` | Informes de la Cuenta Pública (ASF) · Auditavisión | apartados.py | 52 | 0 | 1 | 1 | 1 |
 | `informes-diccionario.html` | Diccionario de Datos · Auditavisión | apartados.py | 52 | 0 | 1 | 1 | 1 |
 | `informes-documentar-para-sancionar.html` | Informe especial: Documentar para sancionar · Auditavisión | apartados.py | 61 | 0 | 41 | 9 | 3 |
@@ -279,6 +279,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `informes-semestral-asf.html` | Informe semestral de la ASF · Auditavisión | apartados.py | 60 | 0 | 33 | 7 | 5 |
 | `marco-legal-tres-niveles.html` | Las leyes del dinero en los tres niveles · Auditavisión | apartados.py | 50 | 0 | 1 | 1 | 3 |
 | `marco-legal.html` | Marco Legal Hacendario · Auditavisión | apartados.py | 56 | 0 | 31 | 4 | 1 |
+| `mi-cuenta.html` | Mi cuenta · Auditavisión | apartados.py | 50 | 0 | 1 | 1 | 1 |
 | `mis-respuestas.html` | Tus respuestas · Auditavisión | apartados.py | 46 | 0 | 1 | 1 | 1 |
 | `nepotismo-y-cargos-publicos.html` | Nepotismo y cargos públicos · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
 | `noticias-al-momento-agua-guadalajara-14500-federal.html` | El agua de Guadalajara: la Federación anuncia 14,500 millones «sin deuda», pero el dinero todavía no aparece en el Presupuesto 2027 · Auditavisión | apartados.py | 70 | 0 | 1 | 1 | 3 |
@@ -549,7 +550,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-ficha-auditoria-seguro-popular.html` | Seguro Popular: 53.5 millones de afiliados y lo que pasó después · Auditavisión | auditorias.py | 114 | 0 | 7 | 3 | 3 |
 | `planisferio-ficha-auditoria-tren-maya.html` | Tren Maya · Auditoría en imágenes · Auditavisión | auditorias.py | 114 | 0 | 3 | 4 | 2 |
 | `planisferio-ficha-auditoria-tren-toluca.html` | Tren Interurbano México-Toluca «El Insurgente» · Auditavisión | auditorias.py | 114 | 0 | 3 | 5 | 2 |
-| `planisferio-ficha-aviso-de-privacidad.html` | Aviso de privacidad · Auditavisión | apartados.py | 48 | 0 | 2 | 1 | 1 |
+| `planisferio-ficha-aviso-de-privacidad.html` | Aviso de privacidad · Auditavisión | apartados.py | 49 | 0 | 2 | 1 | 1 |
 | `planisferio-ficha-comunidad-erratas.html` | Fe de erratas · Auditavisión | apartados.py | 59 | 0 | 1 | 1 | 1 |
 | `planisferio-ficha-comunidad-tema.html` | Un tema que deberíamos investigar · Auditavisión | apartados.py | 55 | 0 | 1 | 1 | 1 |
 | `planisferio-ficha-derecho-de-replica.html` | Derecho de réplica · Auditavisión | apartados.py | 50 | 0 | 2 | 1 | 1 |

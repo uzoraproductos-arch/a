@@ -33,6 +33,7 @@ navegador. Detiene a quien entra por la puerta, no a quien lee el código de
 la página. Para cerrar de verdad, el sitio necesita un servidor que revise el
 pase antes de entregar la página (Vercel, fase 1 de docs/LANZAMIENTO.md).
 """
+import html
 import json
 import os
 import re
@@ -53,6 +54,7 @@ SUPABASE_ANON = 'sb_publishable_gf28FUrT1zcoaGl4C2f_aQ_exkzAQ9g'
 
 CANJE = 'canjea-tu-codigo.html'
 PANEL = 'administracion-codigos.html'
+CUENTA = 'mi-cuenta.html'
 # Las páginas que abren sin código: la del canje, el panel y lo que la ley
 # obliga a tener siempre a la vista.
 LIBRES = [CANJE, PANEL, 'aviso-de-privacidad.html', 'derecho-de-replica.html', 'servicios.html', 'servicios-por-que.html',
@@ -103,6 +105,8 @@ def config():
         'libres': LIBRES,
         'privadas': list(__import__('traslado').PRIVADAS),
         'fuera': 'planisferio.html',
+        # Ronda 86: la página de la cuenta por correo (billetera en la nube).
+        'cuenta': CUENTA,
     }
 
 
@@ -384,6 +388,8 @@ HOJAS = [
     ('redaccion', 'periodico', 'Redacción'),
     # Ronda 63: la moderación previa de El Ágora (la cola de hilos y réplicas, los reportes y el fijado).
     ('agora', 'personas', 'Ágora'),
+    # Ronda 86: las cuentas, la billetera en la nube y los pagos con Mercado Pago, en modo pruebas.
+    ('pagos', 'moneda', 'Pagos'),
     ('bitacora', 'documento', 'Bitácora'),
     ('acceso', 'escudo', 'Mi acceso'),
     # Ronda 7 (22-11-2026): la antigua Enciclopedia, solo para la administración (traslado.py).
@@ -567,6 +573,29 @@ def _agora():
             '      <div class="ac-nt-lista" id="acAgLista"></div>\n') % (ops, motivos)
 
 
+def _pagos():
+    """Ronda 86: el estado de los pagos con Mercado Pago y la prueba en modo Sandbox, solo para la administración.
+    Los productos salen de monetizacion.catalogo_mp(): aquí no se escribe un monto."""
+    import monetizacion
+    cat = monetizacion.catalogo_mp()
+    botones = ''.join('<button class="sz-btn ac-chico ac-claro" type="button" data-ac-mp="%s">Probar: %s</button> '
+                      % (k, html.escape(v['titulo'].split(' · ', 1)[-1])) for k, v in cat.items())
+    return ('      <h3>Cuentas y pagos <span class="ac-chip ac-sin_usar" id="acMpModo"></span></h3>\n'
+            '      <details class="ac-nota"><summary>Cómo funciona y qué falta para cobrar de verdad</summary>\n'
+            '      <p class="ac-ayuda">Los pagos con Mercado Pago están programados y <b>cerrados al público</b>: ningún botón de la plataforma dice «comprar» ni «pagar». '
+            'Aquí solo pruebas tú, y solo con credenciales de prueba de Mercado Pago (las que empiezan con <code>TEST-</code>): nadie paga de verdad.</p>\n'
+            '      <p class="ac-ayuda">Las llaves viven solo en los secretos de Supabase: <code>MP_ACCESS_TOKEN</code> y <code>MP_WEBHOOK_SECRET</code> (la clave secreta de las notificaciones, '
+            'que se configuran en Mercado Pago hacia la función <code>mp-webhook</code>). Para probar una suscripción, <code>MP_TEST_PAYER_EMAIL</code> con el correo de un comprador de prueba. '
+            'Nunca se pegan en el código ni en el chat.</p>\n'
+            '      <p class="ac-ayuda">El monto nunca sale del navegador: la función solo recibe el producto y toma su precio y sus tokens de la tabla del Precio Fundador. '
+            'Los tokens se acreditan cuando Mercado Pago confirma el pago aprobado, en pesos y por el monto exacto, y una sola vez aunque la notificación se repita. '
+            'La plataforma nunca ve ni guarda un número de tarjeta. La emisión de CFDI entra al abrir los cobros reales: hoy no se promete factura.</p></details>\n'
+            '      <p class="ac-estado" id="acMpEstado" role="status" aria-live="polite"></p>\n'
+            '      <div class="ac-orden" id="acMpPrueba">%s<button class="sz-btn ac-chico ac-claro" type="button" id="acMpRecargar">Actualizar</button></div>\n'
+            '      <p class="ac-estado" id="acMpAviso" role="status" aria-live="polite"></p>\n'
+            '      <div class="ac-nt-lista" id="acMpResumen"></div>\n') % botones
+
+
 def pagina_panel():
     import auditor_bento
     opciones = ''.join('<option value="%s"%s>%s</option>' % (v, ' selected' if v == '7 days' else '', t) for v, t in DURACIONES)
@@ -624,6 +653,9 @@ def pagina_panel():
               '    </section>\n'
               '    <section class="ac-hoja" id="ac-hoja-agora" role="tabpanel" aria-labelledby="ac-tab-agora" hidden>\n'
               + _agora() +
+              '    </section>\n'
+              '    <section class="ac-hoja" id="ac-hoja-pagos" role="tabpanel" aria-labelledby="ac-tab-pagos" hidden>\n'
+              + _pagos() +
               '    </section>\n'
               '    <section class="ac-hoja" id="ac-hoja-bitacora" role="tabpanel" aria-labelledby="ac-tab-bitacora" hidden>\n'
               + _bitacora() +
@@ -727,4 +759,5 @@ def paginas():
     suyo (escribir_entrada)."""
     escribir_config()
     __import__('monetizacion').escribir_tokens()
+    __import__('monetizacion').escribir_catalogo_mp()
     return [pagina_panel()]

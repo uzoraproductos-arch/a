@@ -884,4 +884,143 @@ select pg_temp.igual((public.pendientes_admin() ->> 'redaccion')::int, (select c
 select pg_temp.igual((public.pendientes_admin() ->> 'agora')::int, (select count(*)::int from public.agora_hilos where estado = 'pendiente') + (select count(*)::int from public.agora_replicas where estado = 'pendiente'), 'y lo pendiente del Ágora');
 reset role;
 
+-- ---------------------------------------------------------------------------
+-- Ronda 86: cuentas, billetera en la nube y pagos con Mercado Pago (modo pruebas).
+-- ---------------------------------------------------------------------------
+insert into auth.users values
+  ('00000000-0000-0000-0000-0000000000b1', 'ana@ejemplo.mx'),
+  ('00000000-0000-0000-0000-0000000000b2', 'luis@ejemplo.mx'),
+  ('00000000-0000-0000-0000-0000000000b3', 'eva@ejemplo.mx');
+select valor as bien from public.billetera_tabla where clave = 'bienvenida' \gset
+select valor as cpreg from public.billetera_tabla where clave = 'pregunta' \gset
+select valor as cinsp from public.billetera_tabla where clave = 'inspector' \gset
+-- Un código piloto con 100 tokens y dos usos, y el pase de quien lo canjeó sin cuenta.
+insert into public.codigos (codigo, duracion, usos_max, tokens) values ('PAGS2345', interval '30 days', 2, 100);
+set role service_role;
+select (public.canjear_codigo('PAGS2345')) ->> 'pase' as bpase \gset
+reset role;
+
+set role anon;
+select pg_temp.debe_fallar($$select * from public.cuentas_billetera$$, 'que el público lea las billeteras');
+select pg_temp.debe_fallar($$select * from public.movimientos_tokens$$, 'ni los movimientos');
+select pg_temp.debe_fallar($$select * from public.pagos_mp$$, 'ni los pagos');
+select pg_temp.debe_fallar($$select * from public.billetera_tabla$$, 'ni la tabla de costos');
+select pg_temp.debe_fallar($$select public.billetera_abre(500, null)$$, 'ni abra una billetera sin sesión');
+select pg_temp.debe_fallar($$select public.billetera_cobra('pregunta', 'pregunta:abc')$$, 'ni cobre');
+select pg_temp.debe_fallar($$select public.billetera_acredita_pago(gen_random_uuid(), '123', 100)$$, 'ni acredite un pago');
+reset role;
+
+-- Ana abre su cuenta: su navegador decía 5,000 tokens, pero su pase solo canjeó un código de 100.
+set role authenticated;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000b1';
+select pg_temp.igual((public.billetera_abre(5000, :'bpase') ->> 'saldo')::int, :bien + 100, 'la conciliación llega a la bienvenida más su código, no a lo que diga el navegador');
+select pg_temp.igual((public.billetera_abre(5000, :'bpase') ->> 'saldo')::int, :bien + 100, 'y es una sola vez: abrir de nuevo no suma nada');
+select pg_temp.igual((select count(*) from public.movimientos_tokens where tipo = 'conciliacion_local'), 1, 'con un solo movimiento de conciliación');
+select pg_temp.igual((select count(*) from public.cuentas_billetera where conciliado_local), 1, 'y la cuenta queda marcada como conciliada');
+-- No puede escribir su saldo ni sus movimientos.
+select pg_temp.debe_fallar($$update public.cuentas_billetera set saldo_tokens = 99999$$, 'que una cuenta se ponga saldo');
+select pg_temp.debe_fallar($$insert into public.cuentas_billetera (user_id, saldo_tokens) values ('00000000-0000-0000-0000-0000000000b1', 5)$$, 'ni cree un renglón de saldo');
+select pg_temp.debe_fallar($$delete from public.cuentas_billetera$$, 'ni lo borre');
+select pg_temp.debe_fallar($$insert into public.movimientos_tokens (user_id, tipo, delta, saldo_despues) values ('00000000-0000-0000-0000-0000000000b1', 'recarga_mp', 1000, 1000)$$, 'ni se apunte una recarga');
+select pg_temp.debe_fallar($$update public.movimientos_tokens set delta = 1$$, 'ni cambie un movimiento');
+select pg_temp.debe_fallar($$delete from public.movimientos_tokens$$, 'ni borre un movimiento');
+select pg_temp.debe_fallar($$insert into public.pagos_mp (user_id, producto_id, tipo_flujo, monto_mxn, modo_prueba) values ('00000000-0000-0000-0000-0000000000b1', 't100', 'preference', 1, true)$$, 'ni se invente un pago');
+select pg_temp.debe_fallar($$select public.billetera_apunta('00000000-0000-0000-0000-0000000000b1', 'recarga_mp', 500)$$, 'ni llame a la función interna que apunta');
+select pg_temp.debe_fallar($$select public.billetera_acredita_pago(gen_random_uuid(), '123', 100)$$, 'ni acredite un pago');
+select pg_temp.debe_fallar($$select public.pagos_resumen()$$, 'ni vea el resumen de la administración');
+-- Cobrar: el costo sale de la tabla, la misma huella no se cobra dos veces y sin saldo no se descuenta.
+select pg_temp.igual((public.billetera_cobra('pregunta', 'pregunta:abc') ->> 'saldo')::int, :bien + 100 - :cpreg, 'una pregunta gasta lo de la tabla');
+select pg_temp.igual((public.billetera_cobra('pregunta', 'pregunta:abc') ->> 'saldo')::int, :bien + 100 - :cpreg, 'la misma pregunta no se cobra dos veces');
+select pg_temp.igual((public.billetera_devuelve('pregunta', 'pregunta:abc') ->> 'saldo')::int, :bien + 100, 'lo que no se contestó se devuelve');
+select pg_temp.igual((public.billetera_devuelve('pregunta', 'pregunta:abc') ->> 'ok' = 'false')::int, 1, 'una sola vez');
+select pg_temp.igual((public.billetera_devuelve('pregunta', 'pregunta:nunca') ->> 'ok' = 'false')::int, 1, 'y nunca lo que no se pagó');
+select pg_temp.debe_fallar($$select public.billetera_cobra('regalo', null)$$, 'una acción que no está en la tabla');
+select pg_temp.debe_fallar($$select public.billetera_cobra('bienvenida', null)$$, 'ni la bienvenida como si fuera una acción');
+reset role;
+reset request.jwt.claim.sub;
+
+-- Luis abre otra cuenta con el MISMO pase (el navegador de Ana): el código ya pasó a una cuenta y no se duplica.
+set role authenticated;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000b2';
+select pg_temp.igual((public.billetera_abre(5000, :'bpase') ->> 'saldo')::int, :bien, 'el mismo pase no da el código a una segunda cuenta');
+select pg_temp.igual((public.billetera_abre(null, null) ->> 'saldo')::int, :bien, 'sin pase ni saldo local nace con la bienvenida');
+select pg_temp.igual((select count(*) from public.cuentas_billetera), 1, 'cada quien ve solo su billetera');
+select pg_temp.igual((select count(*) from public.movimientos_tokens where user_id <> '00000000-0000-0000-0000-0000000000b2'), 0, 'y solo sus movimientos');
+-- Sin saldo no se cobra: Luis gasta hasta que no alcanza.
+select public.billetera_cobra('inspector', 'inspector:a') \g /dev/null
+select public.billetera_cobra('inspector', 'inspector:b') \g /dev/null
+select pg_temp.igual((public.billetera_cobra('inspector', 'inspector:c') ->> 'motivo' = 'saldo')::int, 1, 'sin saldo suficiente no se cobra');
+select pg_temp.igual((select saldo_tokens from public.cuentas_billetera), :bien - 2 * :cinsp, 'y el saldo no baja de lo que tenía');
+reset role;
+reset request.jwt.claim.sub;
+
+-- Un código canjeado después, con la sesión abierta, pasa entero y una sola vez.
+set role service_role;
+select public.canjear_codigo('PAGS2345', :'bpase') \g /dev/null
+select (public.canjear_codigo('PAGS2345')) ->> 'pase' as bpase2 \gset
+reset role;
+set role authenticated;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000b2';
+select pg_temp.igual((public.billetera_abre(null, :'bpase2') ->> 'saldo')::int, :bien - 2 * :cinsp + 100, 'el código canjeado con sesión pasa entero a la cuenta');
+select pg_temp.igual((public.billetera_abre(null, :'bpase2') ->> 'saldo')::int, :bien - 2 * :cinsp + 100, 'una sola vez');
+reset role;
+reset request.jwt.claim.sub;
+
+-- La renovación del plan Libre: al cambiar el mes, quien tiene menos vuelve a la bienvenida; a nadie se le resta.
+update public.cuentas_billetera set libre_renovado_mes = '2026-01', saldo_tokens = 3 where user_id = '00000000-0000-0000-0000-0000000000b2';
+set role authenticated;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000b2';
+select pg_temp.igual((public.billetera_abre(null, null) ->> 'saldo')::int, :bien, 'al cambiar el mes vuelve a la bienvenida');
+reset request.jwt.claim.sub;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000b1';
+reset role;
+update public.cuentas_billetera set libre_renovado_mes = '2026-01' where user_id = '00000000-0000-0000-0000-0000000000b1';
+set role authenticated;
+select pg_temp.igual((public.billetera_abre(null, null) ->> 'saldo')::int, :bien + 100, 'y a quien tiene más no se le resta');
+reset role;
+reset request.jwt.claim.sub;
+
+-- Los pagos: solo la llave de servicio los anota y los acredita, y el mismo pago reenviado acredita una vez.
+set role service_role;
+insert into public.pagos_mp (user_id, producto_id, tipo_flujo, monto_mxn, modo_prueba)
+  values ('00000000-0000-0000-0000-0000000000b3', 't100', 'preference', 149, true) returning id as bint \gset
+select pg_temp.igual((public.billetera_acredita_pago(:'bint', '900100', 100) ->> 'saldo')::int, 100, 'un pago aprobado acredita sus tokens, aunque la cuenta no se hubiera abierto');
+select pg_temp.igual((public.billetera_acredita_pago(:'bint', '900100', 100) ->> 'repetido' = 'true')::int, 1, 'el mismo pago reenviado no acredita otra vez');
+select pg_temp.igual((public.billetera_acredita_pago(:'bint', '900100', 100) ->> 'repetido' = 'true')::int, 1, 'ni a la tercera');
+select pg_temp.igual((select saldo_tokens from public.cuentas_billetera where user_id = '00000000-0000-0000-0000-0000000000b3'), 100, 'el saldo quedó con una sola acreditación');
+select pg_temp.igual((select tokens_acreditados from public.pagos_mp where id = :'bint'), 100, 'y el pago dice lo que acreditó');
+select pg_temp.igual((public.billetera_acredita_pago(gen_random_uuid(), '900200', 100) ->> 'motivo' = 'sin_intento')::int, 1, 'un pago sin intento registrado no acredita nada');
+select pg_temp.debe_fallar($$select public.billetera_acredita_pago(gen_random_uuid(), '900300', 0)$$, 'un pago sin tokens');
+select pg_temp.debe_fallar($$select public.billetera_acredita_pago(gen_random_uuid(), 'x; drop', 10)$$, 'un identificador mal formado');
+insert into public.pagos_mp (user_id, producto_id, tipo_flujo, monto_mxn, modo_prueba)
+  values ('00000000-0000-0000-0000-0000000000b3', 'pro', 'preapproval', 149, true) returning id as bsus \gset
+select public.billetera_acredita_pago(:'bsus', '900400', 150) \g /dev/null
+select pg_temp.igual((select count(*) from public.cuentas_billetera where user_id = '00000000-0000-0000-0000-0000000000b3' and plan_activo = 'pro' and plan_vence_en > now() + interval '27 days'), 1, 'el cobro de un plan lo deja activo por un mes');
+select pg_temp.igual((select count(*) from public.movimientos_tokens where tipo = 'suscripcion_mp' and pago_externo_id = 'mp:900400'), 1, 'con su movimiento de suscripción');
+select pg_temp.debe_fallar($$update public.movimientos_tokens set delta = 1$$, 'ni la llave de servicio cambia el libro');
+select pg_temp.debe_fallar($$delete from public.movimientos_tokens$$, 'ni lo borra');
+reset role;
+-- Eva abre su cuenta después de pagar: recibe su bienvenida encima de lo que compró.
+set role authenticated;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000b3';
+select pg_temp.igual((public.billetera_abre(null, null) ->> 'saldo')::int, 250 + :bien, 'quien pagó antes de abrir su cuenta recibe además la bienvenida');
+select pg_temp.igual((select count(*) from public.pagos_mp), 2, 'y ve solo sus pagos');
+reset role;
+reset request.jwt.claim.sub;
+-- La administración ve el resumen, sin correos.
+set role authenticated;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000ad';
+set request.jwt.claims = '{"aal":"aal2"}';
+select pg_temp.igual((public.pagos_resumen() ->> 'cuentas')::int, 3, 'la administración ve cuántas cuentas hay');
+select pg_temp.igual((public.pagos_resumen()::text !~ '@')::int, 1, 'y ningún correo');
+set request.jwt.claims = '{"aal":"aal1"}';
+select pg_temp.debe_fallar($$select public.pagos_resumen()$$, 'sin el segundo factor no hay resumen');
+reset role;
+reset request.jwt.claim.sub;
+reset request.jwt.claims;
+-- La baja: al borrarse la cuenta se van su saldo y su libro; el pago se queda sin dueño.
+delete from auth.users where id = '00000000-0000-0000-0000-0000000000b3';
+select pg_temp.igual((select count(*) from public.movimientos_tokens where user_id = '00000000-0000-0000-0000-0000000000b3'), 0, 'la baja de la cuenta borra su libro');
+select pg_temp.igual((select count(*) from public.pagos_mp where user_id is null), 2, 'y el registro del pago se queda, sin la cuenta');
+
 \echo 'Todas las pruebas de permisos pasaron.'

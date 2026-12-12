@@ -334,7 +334,7 @@ PLANISFERIO = 'planisferio.html'
 MENU = [
     # El índice general cuelga del Auditor (decisión del autor, 19-11-2026).
     # Con él, la página automatizada de tus respuestas (mis_respuestas.py, 19-11-2026).
-    (AUDITOR_VIRTUAL, 'Auditor', ('herramientas.html', 'indice.html', 'mis-respuestas.html')),
+    (AUDITOR_VIRTUAL, 'Auditor', ('herramientas.html', 'indice.html', 'mis-respuestas.html', 'mi-cuenta.html')),
     # Servicios, segunda desde el 21-11-2026 (pedido del autor: «quedaría ya […] en
     # segunda posición después del auditor en el encabezado y planisferio»).
     ('servicios.html', 'Servicios', ('servicios.html',)),
@@ -1763,7 +1763,8 @@ _AV_NAVEGADOR = [
     ('No medir este navegador', 'av-sin-medir', 'Solo si apagas la medición de uso (abajo): recuerda que no quieres que se mida.'),
     ('Tus respuestas', 'av-caso', 'Lo que le preguntaste al Auditor, hasta 60: la pregunta, la fecha, el modo, la respuesta en corto, su página y los servicios que vienen al caso, para armar «Tus respuestas» (mis-respuestas.html). Nunca sale del navegador; la borras ahí mismo, o una por una.'),
     ('Tus dictámenes de cada expediente', 'av-dics', 'La pregunta, el folio y el enlace de los dictámenes que generas y tocan una investigación, hasta 60, para listarlos en su expediente. Los borras ahí mismo.'),
-    ('Tu billetera de tokens', 'av-tokens', 'Tu saldo de tokens (empieza con los gratis del mes y, si tienes menos, vuelve a esa cantidad cada mes), el mes de la última renovación, los últimos 30 movimientos (cuánto y por qué acción), las huellas de lo que ya pagaste (un número sacado de la pregunta o del enlace, para no cobrarte dos veces lo mismo: nunca la pregunta escrita), los números de los códigos de recarga que canjeaste y, si uno te dio tokens ilimitados, hasta cuándo. Es una medida de uso, no una cuenta ni dinero; nunca sale del navegador y se borra con los datos del sitio (con ello vuelves a la bienvenida, y lo que ya canjeaste no se vuelve a sumar).'),
+    ('Tu billetera de tokens', 'av-tokens', 'Tu saldo de tokens (empieza con los gratis del mes y, si tienes menos, vuelve a esa cantidad cada mes), el mes de la última renovación, los últimos 30 movimientos (cuánto y por qué acción), las huellas de lo que ya pagaste (un número sacado de la pregunta o del enlace, para no cobrarte dos veces lo mismo: nunca la pregunta escrita), los números de los códigos de recarga que canjeaste y, si uno te dio tokens ilimitados, hasta cuándo. Es una medida de uso, no dinero; sin cuenta nunca sale del navegador y se borra con los datos del sitio (con ello vuelves a la bienvenida, y lo que ya canjeaste no se vuelve a sumar). Si inicias sesión con tu correo, el saldo que vale es el de tu cuenta y aquí solo queda su reflejo.'),
+] + list(__import__('cuenta').NAVEGADOR) + [
     ('Tu portafolio de investigaciones', 'av-portafolio', 'Las revisiones que guardas en el Inspector de Servicios, en el Expediente vivo o bajo cada respuesta del Auditor, y las Auditorías en imágenes y los expedientes que guardas, hasta 60: el servicio, la pregunta, la fecha, su título, el enlace de su dictamen y, de una investigación, su dirección, para reabrirlas desde el Auditor, Servicios o el Centro de Investigaciones. Nunca guarda la respuesta. Nunca sale del navegador; las borras ahí mismo, una por una o todas.'),
     ('«Volver al Auditor»', 'av-volver y av-volver-oculto', 'Viven en la pestaña (sessionStorage): si llegaste desde una respuesta del Auditor y si ocultaste su botón flotante. Son un «1» y se borran al cerrarla.'),
     ('La barra lateral, abierta o compacta', 'av-lado-abierto', 'Solo si usas el botón que contrae o expande la barra lateral en una computadora, fuera del Auditor (que abre siempre con la barra compacta): recuerda cómo la dejaste. Es un «1» (abierta) o un «0» (compacta) y nada más.'),
@@ -1860,6 +1861,8 @@ AVISO = {
                     '<b>Lo rechazado y lo oculto se borra solo a los 6 meses</b>, igual que los reportes ya atendidos. '
                     'Tu navegador recuerda lo que enviaste para enseñarte en qué va; esa lista la borras ahí mismo.</p>')},
         __import__('alertas').privacidad(),
+        # Ronda 86: la cuenta por correo, la billetera en la nube y los pagos (todavía cerrados).
+        __import__('cuenta').privacidad(),
         {'id': 'uso', 'titulo': 'Cómo medimos el uso de la plataforma', 'texto': 'Para mejorarla, sin saber quién eres (18-11-2026).', 'tarjetas': [],
          'bloque': ('<p>Para saber qué temas interesan, qué páginas sirven y dónde falta información, la plataforma anota en nuestra base '
                     '(Supabase) <b>qué página abres, cuánto tiempo la tienes a la vista y qué liga o botón tocas</b> (la página a la que lleva o el '
@@ -4593,7 +4596,9 @@ SIN_EMOJI = tuple(b[0] for b in BIB_PARTES) + ('participa.html', 'agora.html', '
              # Ronda 83: el Observatorio de Megaobras va sin emojis dentro de <main>.
              'herramienta-megaobras.html', 'herramienta-ambiente.html',
              # Ronda 85: la Estación Ciudadana y Patrimonial, igual.
-             'herramienta-calculadora.html')
+             'herramienta-calculadora.html',
+             # Ronda 86: la página de la cuenta por correo.
+             'mi-cuenta.html')
 EMOJI_RE = '(?:[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u2300-\u23FF][\uFE0F\u200D]*)+'
 
 
@@ -8301,7 +8306,8 @@ def indice(base, ref):
     import asistente, noticias
     auditor = _rejilla([
         grupo('💬', ASISTENTE[1], [(ASISTENTE[0], ASISTENTE[1], ASISTENTE[2]),
-                                  ('mis-respuestas.html', 'Tus respuestas', 'Lo que le pediste al Auditor y los servicios que vienen a tu caso')], ASISTENTE[0]),
+                                  ('mis-respuestas.html', 'Tus respuestas', 'Lo que le pediste al Auditor y los servicios que vienen a tu caso'),
+                                  ('mi-cuenta.html', 'Mi cuenta', 'Tu billetera de tokens, en cualquier dispositivo')], ASISTENTE[0]),
         _grupo('🎛️', 'Los cuatro modos', [('%s?modo=%s' % (ASISTENTE[0], m[0]), '%s Modo %s' % (m[1], m[2]), m[3])
                                           for m in asistente.MODOS])])
     # Ronda 7 (22-11-2026): la Enciclopedia se volvió Planisferio; cada dimensión, con su página (traslado.py).
@@ -8603,7 +8609,7 @@ def generar(sello=None):
     import leyes_niveles
     import presupuesto_modulos
     import mis_respuestas
-    for extra in [mis_respuestas.pagina(SERVICIOS, COBRO, __import__('asistente').MODOS, AUDITOR_VIRTUAL)] + planisferio.paginas(base, ref, numeros_datos(base), numeros_tres(numeros_datos(base)), presupuesto_modulos.cuanto(base, ref, '', ('', [], '')), numeros_renglones(base, numeros_datos(base), lleno=True)) + [leyes_niveles.pagina(base, planisferio._padron()), __import__('fiscal_temas').pagina(), __import__('fiscal_simulador').pagina(), __import__('pld_simulador').pagina(), DICCIONARIO, *BIB_PAGINAS, metodologia_auditoria.pagina(), fraude.pagina(), recursos_naturales.pagina(), *noticias(base, ref), PILARES, AVISO, REPLICA, periodistas.pagina(), *acceso.paginas(), contratos_publicos(), GLOSARIO, indice(base, ref), simulador(), *servicios(), agora(), donaciones()] + datos_paginas() + poderes_paginas(base) + garantias() + comunidad() + radar() + datos_ambiente.paginas(base, ref) + NUMEROS_PAGINAS + PAGINAS_BIBLIOTECA + [dict(x, pie_extra=(x.get('pie_extra') or '') + bib_nav(expedientes_inv.INDICE)) for x in expedientes_inv.paginas()]:
+    for extra in [mis_respuestas.pagina(SERVICIOS, COBRO, __import__('asistente').MODOS, AUDITOR_VIRTUAL), __import__('cuenta').pagina(AUDITOR_VIRTUAL)] + planisferio.paginas(base, ref, numeros_datos(base), numeros_tres(numeros_datos(base)), presupuesto_modulos.cuanto(base, ref, '', ('', [], '')), numeros_renglones(base, numeros_datos(base), lleno=True)) + [leyes_niveles.pagina(base, planisferio._padron()), __import__('fiscal_temas').pagina(), __import__('fiscal_simulador').pagina(), __import__('pld_simulador').pagina(), DICCIONARIO, *BIB_PAGINAS, metodologia_auditoria.pagina(), fraude.pagina(), recursos_naturales.pagina(), *noticias(base, ref), PILARES, AVISO, REPLICA, periodistas.pagina(), *acceso.paginas(), contratos_publicos(), GLOSARIO, indice(base, ref), simulador(), *servicios(), agora(), donaciones()] + datos_paginas() + poderes_paginas(base) + garantias() + comunidad() + radar() + datos_ambiente.paginas(base, ref) + NUMEROS_PAGINAS + PAGINAS_BIBLIOTECA + [dict(x, pie_extra=(x.get('pie_extra') or '') + bib_nav(expedientes_inv.INDICE)) for x in expedientes_inv.paginas()]:
         texto = pagina(extra, sello).replace('\r\n', '\n').replace('\n', '\r\n')
         open(os.path.join(RAIZ, extra['archivo']), 'wb').write(texto.encode('utf-8'))
     # Ronda 7 (22-11-2026): la Enciclopedia se volvió Planisferio; cada dimensión, con todo lo que trae (traslado.py).
