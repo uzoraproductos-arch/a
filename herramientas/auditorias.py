@@ -736,7 +736,8 @@ def servicio(titulo, id_=None):
     el servicio que le toca, por el Auditor en Modo Inspector y con la pregunta lista para confirmar (&listo=1: nada se
     gasta hasta que el lector la envía, y la herramienta de su tarjeta va incluida); el documento sellado de esta
     investigación; y la investigación por encargo, que se cotiza (la liga de siempre). Ningún número se escribe:
-    lo que gasta cada acción sale de monetizacion.consumo(). Leer la investigación y sus fuentes es siempre gratis."""
+    lo que gasta cada acción sale de monetizacion.consumo(). Leer la investigación y sus fuentes es siempre gratis.
+    Su título va sin id a propósito: el chat indexa como sección todo <h2 id>, y este bloque no es parte de la investigación."""
     from urllib.parse import quote
     from auditor_bento import ico
     import apartados
@@ -749,8 +750,8 @@ def servicio(titulo, id_=None):
     insp = '%s?modo=inspector&amp;q=%s&amp;listo=1' % (CHAT, quote(q))
     sello = '%s?modo=%s&amp;q=%s&amp;listo=1' % (CHAT, MODO_PORTADA, quote(html.unescape(a[6])))
     aviso = ('\n            <p class="au-cierre-aviso">%s<span>%s</span></p>' % (ico('info', 16), html.escape(AVISO_SENAL))) if senal else ''
-    return ('      <section class="au-cierre" data-servicio="{sid}" aria-labelledby="auCierreTit">\n'
-            '        <h2 class="au-cierre-tit" id="auCierreTit">{tit}</h2>\n'
+    return ('      <section class="au-cierre" data-servicio="{sid}" aria-label="{tit}">\n'
+            '        <h2 class="au-cierre-tit">{tit}</h2>\n'
             '        <p class="au-cierre-libre">Leer esta investigación y sus fuentes oficiales es siempre abierto y gratuito. '
             'Los tokens corresponden al trabajo de revisar tu caso o de sellar un documento, nunca al dato público.</p>\n'
             '        <div class="au-cierre-ops">\n'
