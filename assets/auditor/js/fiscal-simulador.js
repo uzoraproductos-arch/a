@@ -106,10 +106,19 @@
       filas.map(function (f) { return '<tr><th scope="row">' + f[0] + '</th>' + f.slice(1).map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>'; }).join('') +
       '</tbody></table></div>';
   }
-  function pinta(id, h) {
+  function pinta(id, h, pie) {
     var c = $(id);
-    c.innerHTML = h ? '<h3 class="fsim-h3">Tu resultado ' + AUD + '</h3>' + h : '';
+    c.innerHTML = h ? '<h3 class="fsim-h3">Tu resultado ' + AUD + '</h3>' + h + (pie || '') : '';
     if (h && c.scrollIntoView) c.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  /* Ronda 94: el paso a paso y las notas van plegados bajo el resultado. */
+  function mas(titulo, h) {
+    return h ? '<details class="fis-notas fsim-reglas"><summary>' + titulo + '</summary><div class="fsim-fund-c">' + h + '</div></details>' : '';
+  }
+  /* El puente al Auditor: la liga ya viene escrita en la página (una pregunta del banco, sin montos ni datos del lector). */
+  function puente(id) {
+    var c = $(id), a = c && c.querySelector('[data-puente]');
+    return a ? '<p class="fsim-puente-p">' + a.outerHTML + '</p>' : '';
   }
   function aviso(tx, clase) { return '<p class="fsim-aviso' + (clase ? ' ' + clase : '') + '">' + tx + '</p>'; }
 
@@ -132,8 +141,8 @@
       mosaico('ISR del RESICO, al mes', a.isr === null ? 'Fuera de la tabla' : pesos(a.isr), a.isr === null ? 'pasas del último renglón de la tabla mensual' : 'tasa de ' + pct(a.tasa) + ' sobre lo cobrado') +
       '</div>';
     h += aviso(veredicto + ' La opción ' + esc(K.rige) + '.', 'fsim-veredicto');
-    h += aviso('Tu IVA acreditable es el <b>' + pct(v.prop) + '</b> del que trasladas. El punto de equilibrio es <b>' + pct(v.eq) + '</b>: por debajo conviene la opción; por arriba, el régimen general.');
-    h += tabla('El IVA del mes, paso a paso', ['Concepto', 'Monto'], [
+    var d = aviso('Tu IVA acreditable es el <b>' + pct(v.prop) + '</b> del que trasladas. El punto de equilibrio es <b>' + pct(v.eq) + '</b>: por debajo conviene la opción; por arriba, el régimen general.');
+    d += tabla('El IVA del mes, paso a paso', ['Concepto', 'Monto'], [
       ['IVA que trasladas (' + pct(K.iva.gen) + ' de lo cobrado)', pesos(v.tras)],
       ['IVA acreditable de tus gastos', pesos(v.acred)],
       ['Régimen general: trasladado menos acreditable', pesos(v.general)],
@@ -145,15 +154,16 @@
       return x.isr === null ? ['Fuera de la tabla', '—', '—', x.isrA === null ? 'Fuera de la tabla' : pesos(x.isrA)]
         : [pct(x.tasa), pesos(x.isr), pesos(x.pagar), x.isrA === null ? 'Fuera de la tabla' : pesos(x.isrA) + ' (' + pct(x.tasaA) + ')'];
     }
-    h += tabla('Tu ISR del RESICO ' + OFI + ' las tasas', ['Año', 'Tasa del mes', 'ISR del mes', 'A pagar tras la retención', 'ISR del año'],
+    d += tabla('Tu ISR del RESICO ' + OFI + ' las tasas', ['Año', 'Tasa del mes', 'ISR del mes', 'A pagar tras la retención', 'ISR del año'],
       [['2026'].concat(fila(a)), ['2027'].concat(fila(b))]);
-    if (pm) h += aviso('Las personas morales te retienen el ' + pct(K.retPm) + ' de lo que te pagan: <b>' + pesos(a.ret) + '</b> al mes, que restas de tu pago mensual.');
+    if (pm) d += aviso('Las personas morales te retienen el ' + pct(K.retPm) + ' de lo que te pagan: <b>' + pesos(a.ret) + '</b> al mes, que restas de tu pago mensual.');
     var tope;
     if (a.dentro) tope = 'Con ' + pesos(a.ing) + ' al año cabes en el tope del RESICO de 2026 (' + pesos(a.tope) + ') y en el de 2027 (' + pesos(b.tope) + ').';
     else if (b.dentro) tope = '<b>Atención:</b> con ' + pesos(a.ing) + ' al año rebasas el tope de 2026 (' + pesos(a.tope) + '). Sí cabes en el de ' + pesos(b.tope) + ', pero ese tope ' + esc(K.rige) + '.';
     else tope = '<b>Atención:</b> con ' + pesos(a.ing) + ' al año rebasas el tope del RESICO, tanto el de 2026 (' + pesos(a.tope) + ') como el de 2027 (' + pesos(b.tope) + '): quien lo rebasa sale del régimen.';
-    h += aviso(tope + ' La ley mide el tope con los ingresos del ejercicio anterior y con los que llevas en el año.', a.dentro ? '' : 'fsim-alerta');
-    pinta('fsR1', h);
+    tope = aviso(tope + ' La ley mide el tope con los ingresos del ejercicio anterior y con los que llevas en el año.', a.dentro ? '' : 'fsim-alerta');
+    if (a.dentro) d += tope; else h += tope;
+    pinta('fsR1', h + mas('Ver la cuenta paso a paso', d), puente('fsP1'));
   }
 
   /* ---- Módulo 2: la declaración anual de quien tiene sueldo */
@@ -188,17 +198,17 @@
       mosaico(x.saldo < 0 ? 'Saldo a favor' : (x.saldo > 0 ? 'Saldo a cargo' : 'Sin diferencia'), pesos(Math.abs(x.saldo)), x.saldo < 0 ? 'te retuvieron de más' : (x.saldo > 0 ? 'te falta por pagar' : 'lo retenido es igual al impuesto'), x.saldo > 0 ? 'fsim-mos-b' : 'fsim-mos-a') +
       '</div>';
     var pedidas = r2(g + x.fun);
-    h += tabla('Tus deducciones, paso a paso', ['Concepto', 'Lo que escribiste', 'Lo que se deduce'], [
+    var d = tabla('Tus deducciones, paso a paso', ['Concepto', 'Lo que escribiste', 'Lo que se deduce'], [
       ['Deducciones que entran al tope global (con los gastos funerarios)', pesos(pedidas), pesos(x.glob)],
       ['Tope global: lo menor entre ' + K.ded.veces + (K.ded.veces === 1 ? ' vez' : ' veces') + ' la UMA anual y el ' + pct(K.ded.pct) + ' de tu ingreso', '—', pesos(x.tope)],
       ['Aportaciones complementarias de retiro (aparte del tope)', pesos(ap), pesos(x.ret)],
       ['Colegiaturas (aparte del tope, con el límite de cada nivel)', pesos(cols.reduce(function (s, c) { return s + c[1]; }, 0)), pesos(x.col)],
       ['Base gravable: tu ingreso menos lo que se deduce', pesos(i), pesos(x.base)]]);
-    if (pedidas > x.glob) h += aviso('De tus deducciones generales quedan fuera <b>' + pesos(r2(pedidas - x.glob)) + '</b> por el tope global.');
-    if (f > x.fun) h += aviso('De tus gastos funerarios solo cuentan <b>' + pesos(x.fun) + '</b>: su límite es ' + K.ded.funVeces + ' vez la UMA anual.');
-    if (ap > x.ret) h += aviso('De tus aportaciones de retiro solo se deducen <b>' + pesos(x.ret) + '</b>: su límite es el ' + pct(K.ded.retPct) + ' de tu ingreso, sin pasar de ' + K.ded.retVeces + ' veces la UMA anual.');
+    if (pedidas > x.glob) d += aviso('De tus deducciones generales quedan fuera <b>' + pesos(r2(pedidas - x.glob)) + '</b> por el tope global.');
+    if (f > x.fun) d += aviso('De tus gastos funerarios solo cuentan <b>' + pesos(x.fun) + '</b>: su límite es ' + K.ded.funVeces + ' vez la UMA anual.');
+    if (ap > x.ret) d += aviso('De tus aportaciones de retiro solo se deducen <b>' + pesos(x.ret) + '</b>: su límite es el ' + pct(K.ded.retPct) + ' de tu ingreso, sin pasar de ' + K.ded.retVeces + ' veces la UMA anual.');
     h += aviso('Se usa la tarifa anual de 2026. Las tarifas de 2027 siguen <b>pendientes</b>: no se usa ninguna hasta que se publiquen.', 'fsim-pend');
-    pinta('fsR2', h);
+    pinta('fsR2', h + mas('Ver tus deducciones paso a paso', d), puente('fsP2'));
   }
 
   /* ---- Módulo 3: el comparador de regímenes */
@@ -236,10 +246,15 @@
       h += aviso('Con estos números, el menor ISR del año es el de <b>' + esc(opciones[0][0]) + '</b>: ' + pesos(opciones[0][1]) +
         (opciones.length > 1 ? ', ' + pesos(r2(opciones[opciones.length - 1][1] - opciones[0][1])) + ' menos que la opción más cara.' : '.'), 'fsim-veredicto');
     }
-    h += tabla('El ISR de un año con ' + pesos(x.ing) + ' de ingresos', ['Régimen', 'ISR del año', 'Al mes, en promedio', 'Cómo se calcula'], filas);
+    if (opciones.length) {
+      h += '<div class="fsim-mosaicos">' + opciones.map(function (o, n) {
+        return mosaico(esc(o[0]), pesos(o[1]), 'ISR del año; ' + pesos(r2(o[1] / MESES)) + ' al mes, en promedio', n ? '' : 'fsim-mos-a');
+      }).join('') + '</div>';
+    }
+    var d = tabla('El ISR de un año con ' + pesos(x.ing) + ' de ingresos', ['Régimen', 'ISR del año', 'Al mes, en promedio', 'Cómo se calcula'], filas);
     if (p === 'plataformas') h += aviso('Si quien cobra por plataformas puede tributar en el RESICO por esos ingresos sigue <b>pendiente</b> de cotejo en la base: por eso aquí no se compara.', 'fsim-pend');
-    h += aviso('Las tasas, las tarifas y los topes son ' + OFI + '; cada monto de esta tabla es una estimación aritmética del simulador ' + AUD + ', no tu impuesto definitivo.');
-    pinta('fsR3', h);
+    d += aviso('Las tasas, las tarifas y los topes son ' + OFI + '; cada monto de esta tabla es una estimación aritmética del simulador ' + AUD + ', no tu impuesto definitivo.');
+    pinta('fsR3', h + mas('Ver cómo se calcula cada régimen', d), puente('fsP3'));
   }
 
   /* ---- Módulo 4: la lista de blindaje (solo en este navegador) y el próximo vencimiento */

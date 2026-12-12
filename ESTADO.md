@@ -5,7 +5,7 @@ historia completa de cada decisión en [CONTEXT.md](CONTEXT.md), que pasa de
 7,000 renglones: aquí va solo lo que necesitas para no repetir trabajo ni
 pisar el de otro. **Se actualiza en el mismo commit que cambia lo que dice.**
 
-Última actualización: 12-12-2026 · sello `20261212l` · rama `claude/funny-turing-imtm54`.
+Última actualización: 12-12-2026 · sello `20261212n` · rama `claude/funny-turing-imtm54`.
 
 ## Antes de empezar y antes de empujar
 
@@ -41,6 +41,7 @@ que necesita navegador.
 
 ## Lo último que entró
 
+- **12-12-2026, sello 20261212n.** **Ronda 94**: los dos simuladores pilar (antilavado y fiscal 2027) van «primero actúas, luego lees la teoría»: encabezado de una frase, pestañas compactas, el primer control a la vista a 1440 y 390 px, resultados en tarjetas con el paso a paso y las citas plegados, y un puente por módulo al Auditor con una pregunta del banco (sin montos). Ninguna fórmula, cifra, cita ni dato estructurado cambió (AGENTS.md, Ronda 94).
 - **12-12-2026, sello 20261212l.** **Ronda 93**: en el Auditor el portafolio vive solo en la pestaña «Mi portafolio» (sin duplicado en la barra), cada respuesta guardada lleva «Ver en Mi portafolio» y se reabre en su modo, lista para confirmar; **la Calculadora Cívica explica el cero del salario mínimo** en sus tarjetas (art. 96 LISR y art. 36 LSS), sin tocar fórmulas.
 - **12-12-2026, sello 20261212k.** **Ronda 92**: la imagen de fondo del Auditor cubre hasta el borde inferior; **el pie va dentro del centro**, sobre la imagen, con velo marino y texto blanco, pegado abajo con el chat vacío.
 - **12-12-2026, sello 20261212j.** **Ronda 91**: el panel del Auditor tiene dos pestañas, **«Herramientas» y «Mi portafolio»** (contador vivo, «+ Nueva investigación», y cada guardado con Abrir, su documento sellado y Quitar; el marcador de la barra compacta lo abre ahí); **el pie del Auditor va en una línea** y los cinco conteos de la base se mudaron a «Cómo clasificamos los datos» (solo en el Auditor) y a `base-al-dia.html#conteos`. Sin cifras escritas ni datos nuevos en el navegador.
