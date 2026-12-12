@@ -900,7 +900,7 @@ TEMA_BOT = {
     'crisis-ambiental': ['crisis ambiental', 'agua fuego y presupuesto ambiental', 'acuiferos e incendios'],
     'imss-bienestar-proveedores': ['imss bienestar y sus proveedores', 'proveedores del imss bienestar', 'contratos del imss bienestar'],
     'salario-recaudacion': ['salario minimo y quien paga los impuestos', 'salario minimo y recaudacion', 'salario minimo y los impuestos'],
-    'imss-viabilidad-2035': ['viabilidad financiera del imss', 'suficiencia financiera del imss', 'pasivo laboral del imss', 'reservas del imss y el fondo laboral'],
+    'imss-viabilidad-2035': ['viabilidad del imss', 'viabilidad financiera del imss', 'suficiencia financiera del imss', 'pasivo laboral del imss', 'reservas del imss y el fondo laboral'],
 }
 
 
