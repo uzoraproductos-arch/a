@@ -7,7 +7,7 @@ La Enciclopedia queda fuera porque está congelada.
 
 | Concepto | Cantidad |
 |---|---|
-| Páginas revisadas | 908 |
+| Páginas revisadas | 909 |
 | Páginas que solo redirigen | 30 |
 | Enlaces internos a archivos que no existen | 0 |
 | Módulos del motor que se abren desde páginas (`?ir=`) | 0 destinos |
@@ -539,6 +539,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-ficha-auditoria-guaymas-gas.html` | Guaymas y la Gaceta Parlamentaria: el proyecto de gas y su revisión ambiental · Auditavisión | auditorias.py | 118 | 0 | 5 | 3 | 3 |
 | `planisferio-ficha-auditoria-huachicol-fiscal.html` | Huachicol fiscal: el impuesto que no entra · Auditavisión | auditorias.py | 118 | 0 | 3 | 3 | 3 |
 | `planisferio-ficha-auditoria-imss-bienestar-proveedores.html` | El IMSS-Bienestar y sus proveedores · Auditavisión | auditorias.py | 118 | 0 | 3 | 5 | 3 |
+| `planisferio-ficha-auditoria-imss-viabilidad-2035.html` | El IMSS y su viabilidad: lo guardado frente al pasivo laboral · Auditavisión | auditorias.py | 118 | 0 | 7 | 4 | 4 |
 | `planisferio-ficha-auditoria-ine-contratos.html` | El INE: su presupuesto, lo auditado y los contratos en revisión · Auditavisión | auditorias.py | 118 | 0 | 5 | 2 | 3 |
 | `planisferio-ficha-auditoria-inversion-megaobras.html` | Inversión en megaobras y rescates: 11 obras, 2 rescates y 6 sexenios · Auditavisión | auditorias.py | 118 | 0 | 2 | 6 | 3 |
 | `planisferio-ficha-auditoria-lego-cienega.html` | Ciénega de Flores: el dinero público alrededor de LEGO · Auditavisión | auditorias.py | 118 | 0 | 3 | 4 | 2 |
