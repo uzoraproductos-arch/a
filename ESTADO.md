@@ -5,7 +5,7 @@ historia completa de cada decisión en [CONTEXT.md](CONTEXT.md), que pasa de
 7,000 renglones: aquí va solo lo que necesitas para no repetir trabajo ni
 pisar el de otro. **Se actualiza en el mismo commit que cambia lo que dice.**
 
-Última actualización: 12-12-2026 · sello `20261212j` · rama `claude/funny-turing-imtm54`.
+Última actualización: 12-12-2026 · sello `20261212k` · rama `claude/funny-turing-imtm54`.
 
 ## Antes de empezar y antes de empujar
 
@@ -41,6 +41,7 @@ que necesita navegador.
 
 ## Lo último que entró
 
+- **12-12-2026, sello 20261212k.** **Ronda 92**: la imagen de fondo del Auditor cubre hasta el borde inferior; **el pie va dentro del centro**, sobre la imagen, con velo marino y texto blanco, pegado abajo con el chat vacío.
 - **12-12-2026, sello 20261212j.** **Ronda 91**: el panel del Auditor tiene dos pestañas, **«Herramientas» y «Mi portafolio»** (contador vivo, «+ Nueva investigación», y cada guardado con Abrir, su documento sellado y Quitar; el marcador de la barra compacta lo abre ahí); **el pie del Auditor va en una línea** y los cinco conteos de la base se mudaron a «Cómo clasificamos los datos» (solo en el Auditor) y a `base-al-dia.html#conteos`. Sin cifras escritas ni datos nuevos en el navegador.
 - **12-12-2026, sello 20261212i.** **Ronda 90**: **Auditoría en imágenes de la viabilidad del IMSS** (`imss-viabilidad-2035`, la número 32; `_imss_viabilidad()` de `auditorias_base.py`, con las cifras leídas de las citas ya cotejadas por `imss_cifras()` de `notas_diciembre.py`), con su expediente, su miniatura, su diapositiva, su canal, su dimensión (salud), su bloque de cierre y sus preguntas en el banco. **La Mesa de Trabajo del Auditor queda en una sola vista, «Herramientas»**: sin la pestaña «Expediente vivo», sin barra de pestañas y sin el punto dorado.
 - **12-12-2026, sello 20261212h.** **Rondas 88 y 89**: cada Auditoría en imágenes cierra con **«¿Quieres revisar tu propio caso?»** (`servicio()` y el mapa `AUDITORIA_SERVICIO` de `auditorias.py`): el servicio que le toca, por el Auditor en Modo Inspector con la pregunta lista para confirmar; su documento sellado; y la investigación por encargo. Leerlas sigue siendo gratis; lo que gasta cada acción se lee de la tabla del Precio Fundador, y `auditorias.py --prueba` lo revisa. En las Auditorías cambió solo ese bloque. Además, el botón de la Mesa de Trabajo del Auditor dice «Herramientas» (y «Ocultar herramientas»).
