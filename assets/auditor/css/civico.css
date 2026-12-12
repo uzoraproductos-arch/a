@@ -1466,6 +1466,12 @@ table.sa-rangos tbody th { font-weight: 600; }
 .avb-leyenda li .est-pendiente { color: #4a5568; border-color: #8a94a6; }
 .avb-leyenda > a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 6px; color: #f3d77a; font-size: 14px; text-decoration: none; }
 .avb-leyenda > a:hover, .avb-leyenda > a:focus-visible { text-decoration: underline; }
+/* Ronda 91: los conteos de la base (antes en el pie del Auditor), dentro de «Cómo clasificamos los datos». */
+.avb-ley-con { margin: 10px 0 0; padding: 10px 6px 0; border-top: 1px solid rgba(255, 255, 255, .12); }
+.avb-ley-con p { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: #ffffff; }
+.avb-ley-con p .est-chip { margin-left: 4px; background: #ffffff; }
+.avb-ley-con ul { padding: 0; margin: 0; gap: 6px; }
+.avb-ley-con li b { display: block; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; font-variant-numeric: tabular-nums; color: #f3d77a; }
 /* Ronda 26E: «+ Nueva investigación» vive dentro de «Tu portafolio», compacto. */
 .avb-port .avb-nueva { margin: 8px 0 0; padding: 6px 10px; font-size: 15px; justify-content: flex-start; }
 .avb-port ol { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; }
@@ -1583,7 +1589,7 @@ table.sa-rangos tbody th { font-weight: 600; }
     border: 1px solid #cfe6d8; background: #f1faf4; color: #1d6a3d; font-size: 16px; font-weight: 600; }
   .avb-tour-btn { margin-top: 0; }
   .avb-acceso { padding-top: 10px; }
-  .avb-leyenda li, .avb-leyenda > a, .avb-port li a, .avb-port-vacio, .avb-tour-btn { font-size: 16px; }
+  .avb-leyenda li, .avb-leyenda > a, .avb-ley-con p, .avb-port li a, .avb-port-vacio, .avb-tour-btn { font-size: 16px; }
 }
 /* Dentro de un marco (el chat o la vista del panel de Servicios) y al imprimir, sin barra lateral. */
 html.av-en-chat .avb-lado, html.pa-en-vista .avb-lado, html.modo-visor .avb-lado { display: none !important; }

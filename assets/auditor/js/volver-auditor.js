@@ -179,6 +179,8 @@
     if (plega) plega.addEventListener('click', function () { ladoPon(!raiz.classList.contains('avb-lado-min')); });
     var miniPort = document.getElementById('avbMiniPort');
     if (miniPort) miniPort.addEventListener('click', function () {
+      /* Ronda 91: en el Auditor, el marcador abre el panel derecho en «Mi portafolio» (auditor-bento.js). */
+      if (document.getElementById('avbPanP')) { try { document.dispatchEvent(new CustomEvent('avb-portafolio')); return; } catch (e) { /* sigue como antes */ } }
       ladoPon(false);
       var d = document.getElementById('avbPort');
       if (d) { d.open = true; var su = d.querySelector('summary'); if (su) try { su.focus(); } catch (e) { /* nada */ } }

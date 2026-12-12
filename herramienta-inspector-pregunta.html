@@ -29,17 +29,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261212i">
-  <script src="assets/auditor/js/iconos.js?v=20261212i"></script>
-  <script src="assets/auditor/js/acceso.js?v=20261212i"></script>
-  <script src="assets/auditor/js/tokens.js?v=20261212i"></script>
-  <script src="assets/auditor/js/volver-auditor.js?v=20261212i" defer></script>
-  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261212i">
-  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261212i">
-  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261212i">
-  <link rel="stylesheet" href="assets/auditor/css/asistente.css?v=20261212i">
-  <link rel="stylesheet" href="assets/auditor/css/auditor-bento.css?v=20261212i">
-  <link rel="stylesheet" href="assets/auditor/css/fiscal-calculo.css?v=20261212i">
+  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261212j">
+  <script src="assets/auditor/js/iconos.js?v=20261212j"></script>
+  <script src="assets/auditor/js/acceso.js?v=20261212j"></script>
+  <script src="assets/auditor/js/tokens.js?v=20261212j"></script>
+  <script src="assets/auditor/js/volver-auditor.js?v=20261212j" defer></script>
+  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261212j">
+  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261212j">
+  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261212j">
+  <link rel="stylesheet" href="assets/auditor/css/asistente.css?v=20261212j">
+  <link rel="stylesheet" href="assets/auditor/css/auditor-bento.css?v=20261212j">
+  <link rel="stylesheet" href="assets/auditor/css/fiscal-calculo.css?v=20261212j">
   <meta name="google-site-verification" content="XJa6-446Q-XP9XEG1tD4fW64zEuskBF8VoTn3JnF6oE">
   <script type="application/ld+json" id="avMarca">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://auditavision.com.mx/#organizacion", "name": "Auditavisión", "url": "https://auditavision.com.mx/", "logo": {"@type": "ImageObject", "url": "https://auditavision.com.mx/assets/auditor/img/favicon-512.png", "width": 512, "height": 512}, "image": "https://auditavision.com.mx/assets/auditor/img/og-auditavision.png", "description": "Fiscalización ciudadana del gasto público en México, con documentos oficiales"}, {"@type": "WebSite", "@id": "https://auditavision.com.mx/#sitio", "name": "Auditavisión", "url": "https://auditavision.com.mx/", "inLanguage": "es-MX", "publisher": {"@id": "https://auditavision.com.mx/#organizacion"}}]}</script>
 </head>
@@ -176,6 +176,16 @@
           <li><span class="est-chip est-derivado">auditada</span> Cruce o cálculo verificable que hacemos sobre documentos oficiales, con su operación.</li>
           <li><span class="est-chip est-pendiente">pendiente</span> La autoridad no lo ha publicado o la ley aún no está cotejada: nunca lo inventamos.</li>
         </ul>
+        <div class="avb-ley-con">
+          <p>La base, contada <span class="est-chip est-derivado">auditada</span></p>
+          <ul>
+            <li><b>15,126</b> <span>RFC de la lista 69-B del SAT, con su situación</span></li>
+            <li><b>1,491,009</b> <span>contratos públicos de CompraNet y ComprasMX, 2018 a 2026</span></li>
+            <li><b>2,478</b> <span>municipios y alcaldías con su ficha: su cuenta, su gente y sus carpetas por fraude</span></li>
+            <li><b>234</b> <span>municipios y alcaldías con su predial cotejado contra su ley, en 11 entidades</span></li>
+            <li><b>354</b> <span>documentos oficiales guardados con su huella SHA-256</span></li>
+          </ul>
+        </div>
         <a href="base-al-dia.html">Cómo se alimenta la base <svg class="avb-i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </details>
       <details class="avb-port" id="avbPort" open>
@@ -573,7 +583,18 @@
         <h2 id="avbMesaT">Herramientas</h2>
         <button type="button" class="avb-mesa-x" id="avbMesaX" aria-label="Cerrar las herramientas"><svg class="avb-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="avb-mesa-x-tx">Cerrar</span></button>
       </div>
-      <div class="avb-tabpanel" id="avbPanH">
+      <div class="avb-mesa-tabs" role="tablist" aria-label="Lo que trae este panel">
+        <button type="button" role="tab" id="avbTabH" aria-controls="avbPanH" aria-selected="true">Herramientas</button>
+        <button type="button" role="tab" id="avbTabP" aria-controls="avbPanP" aria-selected="false">Mi portafolio <span id="avbPortN"></span></button>
+      </div>
+      <div class="avb-tabpanel" id="avbPanP" role="tabpanel" aria-labelledby="avbTabP">
+        <button type="button" class="avb-pf-nueva" id="avbNuevaP"><svg class="avb-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg> Nueva investigación</button>
+        <ol class="avb-pf" id="avbPf" hidden></ol>
+        <p class="avb-pf-vacio" id="avbPfVacio">Aún no guardas investigaciones. «Guardar en mi portafolio», bajo cada respuesta del Auditor, en una Auditoría en imágenes, en un expediente o en el Inspector de Servicios, las deja aquí.</p>
+        <a class="avb-pf-todo" href="expedientes-investigacion.html#portafolio">Abrir mi portafolio en el Centro de Investigaciones <svg class="avb-i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="avb-pf-nota" id="avbPfNota">Guardado solo en este navegador. <a href="canjea-tu-codigo.html">Canjea un código</a> o <a href="mi-cuenta.html">inicia sesión</a> para ampliar tus tokens y llevar tu acceso a otros dispositivos.</p>
+      </div>
+      <div class="avb-tabpanel" id="avbPanH" role="tabpanel" aria-labelledby="avbTabH">
         <div class="avb-accs">
           <a class="avb-acc" href="servicios-revisa.html?s=gobernanza&amp;h=pld-simulador-antilavado.html">
             <span class="avb-acc-ico"><svg class="avb-i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
@@ -660,7 +681,7 @@
         <p id="avbTourX"></p>
         <p class="avb-tour-acc"><button type="button" id="avbTourCierra">Cerrar</button><button type="button" id="avbTourSig">Siguiente</button></p>
       </div>
-      <script type="application/json" id="avbTourDatos">[{"id": "avbForm", "t": "La caja del Auditor y sus cuatro modos", "x": "Escribe tu pregunta en tus palabras. Arriba eliges el modo: Inspector, Ciudadano, Periodista o Ambientalista. El modo cambia la forma de contestar, nunca los datos."}, {"id": "avbAdjuntos", "t": "Tus archivos, sin Contraseña del SAT", "x": "Adjunta tus XML o un CSV de RFC, o prueba con el XML de muestra. Se leen en este navegador: nada se sube."}, {"id": "avbMesa", "t": "Las Herramientas", "x": "Aquí están los accesos directos y todos los servicios, por familia, con lo que gasta cada uno. Las fuentes, el documento sellado y «Guardar en mi portafolio» van bajo cada respuesta. Se abre con el botón «Herramientas»."}]</script>
+      <script type="application/json" id="avbTourDatos">[{"id": "avbForm", "t": "La caja del Auditor y sus cuatro modos", "x": "Escribe tu pregunta en tus palabras. Arriba eliges el modo: Inspector, Ciudadano, Periodista o Ambientalista. El modo cambia la forma de contestar, nunca los datos."}, {"id": "avbAdjuntos", "t": "Tus archivos, sin Contraseña del SAT", "x": "Adjunta tus XML o un CSV de RFC, o prueba con el XML de muestra. Se leen en este navegador: nada se sube."}, {"id": "avbMesa", "t": "Herramientas y Mi portafolio", "x": "En «Herramientas» están los accesos directos y todos los servicios, por familia, con lo que gasta cada uno. «Guardar en mi portafolio», bajo cada respuesta, deja la investigación en la pestaña «Mi portafolio», solo en este navegador. Se abre con el botón «Herramientas»."}]</script>
     </div>
   </div>
         </div>
@@ -673,41 +694,32 @@
       <details class="avb-pie-det" id="avbPieDet" open>
       <summary><svg class="avb-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5h.01"/></svg><span>Información de la base y avisos</span></summary>
       <div class="avb-pie-cuerpo">
-      <a class="avb-conteos" href="base-al-dia.html">
-        <ul>
-          <li><b>15,126</b> <span>RFC de la lista 69-B del SAT, con su situación</span></li>
-          <li><b>1,491,009</b> <span>contratos públicos de CompraNet y ComprasMX, 2018 a 2026</span></li>
-          <li><b>2,478</b> <span>municipios y alcaldías con su ficha: su cuenta, su gente y sus carpetas por fraude</span></li>
-          <li><b>234</b> <span>municipios y alcaldías con su predial cotejado contra su ley, en 11 entidades</span></li>
-          <li><b>354</b> <span>documentos oficiales guardados con su huella SHA-256</span></li>
-        </ul>
-        <span class="avb-con-nota">Conteos de los archivos de la plataforma <span class="est-chip est-derivado">auditada</span> · cada uno con su fuente en La base al día <svg class="avb-i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
       <nav class="avb-pie-ligas" aria-label="Pie de página">
-        <a href="indice.html">Índice general</a>
         <a href="aviso-de-privacidad.html">Aviso de privacidad</a>
         <a href="derecho-de-replica.html">Derecho de réplica</a>
-        <span>Auditavisión · Toda cifra lleva su fuente oficial · Versión publicada: <b>20261212i</b></span>
+        <a href="indice.html">Índice general</a>
+        <a href="base-al-dia.html">La base al día</a>
+        <span>Auditavisión · Versión publicada: <b>20261212j</b></span>
       </nav>
       </div>
       </details>
     </div>
   </footer>
 
-  <script src="assets/auditor/js/apartados.js?v=20261212i"></script>
-  <script src="assets/auditor/js/comunidad.js?v=20261212i"></script>
-  <script src="assets/auditor/js/auditor-bento.js?v=20261212i"></script>
-  <script src="assets/auditor/js/municipios-efipem.js?v=20261212i"></script>
-  <script src="assets/auditor/js/municipios-inversion.js?v=20261212i"></script>
-  <script src="assets/auditor/js/municipios-deuda.js?v=20261212i"></script>
-  <script src="assets/auditor/js/municipios-poblacion.js?v=20261212i"></script>
-  <script src="assets/auditor/js/municipios-fraude.js?v=20261212i"></script>
-  <script src="assets/auditor/js/asistente-base.js?v=20261212i"></script>
-  <script src="assets/auditor/js/verificador.js?v=20261212i"></script>
-  <script src="assets/auditor/js/fiscal-simulador.js?v=20261212i"></script>
-  <script src="assets/auditor/js/fiscal-calculo.js?v=20261212i"></script>
-  <script src="assets/auditor/js/asistente-charla.js?v=20261212i"></script>
-  <script src="assets/auditor/js/insp-visual.js?v=20261212i"></script>
-  <script src="assets/auditor/js/asistente.js?v=20261212i"></script>
+  <script src="assets/auditor/js/apartados.js?v=20261212j"></script>
+  <script src="assets/auditor/js/comunidad.js?v=20261212j"></script>
+  <script src="assets/auditor/js/auditor-bento.js?v=20261212j"></script>
+  <script src="assets/auditor/js/municipios-efipem.js?v=20261212j"></script>
+  <script src="assets/auditor/js/municipios-inversion.js?v=20261212j"></script>
+  <script src="assets/auditor/js/municipios-deuda.js?v=20261212j"></script>
+  <script src="assets/auditor/js/municipios-poblacion.js?v=20261212j"></script>
+  <script src="assets/auditor/js/municipios-fraude.js?v=20261212j"></script>
+  <script src="assets/auditor/js/asistente-base.js?v=20261212j"></script>
+  <script src="assets/auditor/js/verificador.js?v=20261212j"></script>
+  <script src="assets/auditor/js/fiscal-simulador.js?v=20261212j"></script>
+  <script src="assets/auditor/js/fiscal-calculo.js?v=20261212j"></script>
+  <script src="assets/auditor/js/asistente-charla.js?v=20261212j"></script>
+  <script src="assets/auditor/js/insp-visual.js?v=20261212j"></script>
+  <script src="assets/auditor/js/asistente.js?v=20261212j"></script>
 </body>
 </html>
