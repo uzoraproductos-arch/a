@@ -1236,6 +1236,8 @@ a.bib-nav-estante:hover, a.bib-nav-estante[aria-current] { color: #1f3a6e; text-
 .sz-et { display: inline-block; margin-right: 6px; padding: 1px 9px; border-radius: 999px; background: #7a4b00; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; vertical-align: 1px; }
 .sz-barra { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .sz-btn { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 13px; border-radius: 10px; border: 1px solid #c9d3e6; background: #fff; color: #0b2a63; cursor: pointer; }
+/* Ronda 85: los botones del Estado de cuenta administrativo, al tamaño que se toca */
+.ex-btns .sz-btn { min-height: 44px; }
 .sz-btn:hover, .sz-btn:focus-visible { background: #eef3fc; border-color: #0b2a63; }
 .sz-btn-of { background: #0b2a63; color: #fff; border-color: #0b2a63; }
 .sz-btn-of:hover, .sz-btn-of:focus-visible { background: #16408f; color: #fff; }
@@ -1358,6 +1360,7 @@ body.nt-papel .av-al-nota { color: #3d382f; opacity: 1; }
 .apartado-cab.herr-limpia { border-bottom: 3px solid var(--tarjeta, var(--civ-gris-borde)); }
 .apartado-cab.herr-limpia.rubro-obras { --tarjeta: var(--rubro-obras-raya); }
 .apartado-cab.herr-limpia.rubro-ambiente { --tarjeta: var(--rubro-ambiente); }
+.apartado-cab.herr-limpia.rubro-calculadora { --tarjeta: var(--rubro-calculadora); }
 .apartado-cab.herr-limpia .apartado-lema { color: var(--civ-azul); }
 
 /* Ronda 83: lo que se toca mide al menos 44 px y lo que se escribe va a 16 px (para que el celular no acerque la

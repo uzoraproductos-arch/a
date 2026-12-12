@@ -145,6 +145,9 @@ def _corta(t, tope=110):
 # (página o página#pestaña, frase). Sale primero en planisferio-dim-<id>.html; si la página no existe, se detiene.
 INSIGNIA = {
     'inversion': ('herramienta-megaobras.html', 'El observatorio interactivo de la dimensión: el pulso en vivo, los sexenios, tu propia investigación y la huella ambiental.'),
+    # Ronda 85: la Estación Ciudadana y Patrimonial, en la dimensión financiera y, por su pestaña, en la de deuda.
+    'financiera': ('herramienta-calculadora.html', 'La estación interactiva de la dimensión: tu sueldo y tus impuestos, tu predial y tu patrimonio, el reloj de la deuda y el presupuesto que repartes tú.'),
+    'deuda': ('herramienta-calculadora.html#deuda', 'El reloj de la deuda pública, en la Estación Ciudadana y Patrimonial: lo que el país debe y paga, por segundo, con su operación a la vista.'),
     'ambiental': ('herramienta-ambiente.html', 'El observatorio interactivo de la dimensión: el reloj del daño, tu factura ambiental, el presupuesto y las crisis, y el auditor del sector con los proyectos en el mapa.'),
 }
 

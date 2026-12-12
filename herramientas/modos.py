@@ -71,6 +71,8 @@ PREGUNTA = {'descarga-los-datos.html': 'Descarga los datos',
             'herramienta-megaobras.html': 'Inversión y Megaobras',
             # Ronda 84: igual el Observatorio Ambiental.
             'herramienta-ambiente.html': 'Costo ambiental',
+            # Ronda 85: la Estación conserva la pregunta de la Calculadora Cívica (está en el banco).
+            'herramienta-calculadora.html': 'Abre la calculadora cívica',
             'preguntas-frecuentes.html': 'Preguntas frecuentes',
             # Ronda 83: «Simulador» a secas llevaba a otra página; esta pregunta sí abre el simulador del Paquete (está en el banco).
             'numeros-paquete-2027-simulador.html': '¿A dónde va el déficit si fallan los supuestos del Paquete 2027?'}
