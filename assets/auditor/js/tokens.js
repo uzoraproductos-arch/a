@@ -15,7 +15,8 @@
 (function () {
   'use strict';
   if (window.AvTokens) return;
-  var T = /*tokens*/{"bienvenida":35,"renueva":"mes","costo":{"pregunta":2,"dictamen":10,"inspector":17,"servicio":17,"semaforo":17,"lote":17},"nombre":{"pregunta":"Pregunta al Auditor en modo Ciudadano, Periodista o Ambientalista","dictamen":"Ficha o dictamen sellado con huella SHA-256","inspector":"Pregunta en el Modo Inspector · Pro","servicio":"Revisión de un servicio o de una de sus herramientas (simulador, lector o calculadora) en el Modo Inspector","semaforo":"Semáforo Patrimonial completo","lote":"Lote XML / CSV · Cero Contraseña, con tus archivos"},"gratis":["Probar el XML de muestra","El Planisferio","El Noticiero","Las Auditorías en imágenes","La Biblioteca","Abrir una página de la plataforma desde el Auditor"],"canje":"canjea-tu-codigo.html","planes":"servicios.html#precio-fundador"}/*fin-tokens*/;
+  var YO = (document.currentScript && document.currentScript.src) || '';
+  var T = /*tokens*/{"bienvenida":35,"renueva":"mes","costo":{"pregunta":2,"dictamen":10,"inspector":17,"servicio":17,"semaforo":17,"lote":17},"nombre":{"pregunta":"Pregunta al Auditor en modo Ciudadano, Periodista o Ambientalista","dictamen":"Ficha o dictamen sellado con huella SHA-256","inspector":"Pregunta en el Modo Inspector · Pro","servicio":"Revisión de un servicio o de una de sus herramientas (simulador, lector o calculadora) en el Modo Inspector","semaforo":"Semáforo Patrimonial completo","lote":"Lote XML / CSV · Cero Contraseña, con tus archivos"},"gratis":["Probar el XML de muestra","El Planisferio","El Noticiero","Las Auditorías en imágenes","La Biblioteca","Abrir una página de la plataforma desde el Auditor"],"canje":"canjea-tu-codigo.html","planes":"servicios.html#precio-fundador","cuenta":"mi-cuenta.html"}/*fin-tokens*/;
   var CLAVE = 'av-tokens', MOVS = 30, PAGOS = 150;
 
   function ahora() { return Date.now(); }
@@ -35,7 +36,7 @@
      más (canjeó un código) nunca se le resta. b.m es el mes de la última renovación (AAAA-MM, hora del navegador). */
   function mes(t) { var d = new Date(t || ahora()); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); }
   function renueva(b) {
-    if (T.renueva !== 'mes') return b;
+    if (T.renueva !== 'mes' || b.nube) return b;  // con cuenta (Ronda 86), la renovación la hace la base
     if (!b.m) b.m = mes(b.d);
     if (b.m === mes()) return b;
     b.m = mes();
@@ -105,7 +106,30 @@
     }
     guarda(b);
     avisa();
+    nube('cobra', c, k);
     return true;
+  }
+  /* Ronda 86: con la sesión de una cuenta por correo (cuenta.js), el saldo que manda es el de la base. Aquí se descuenta
+     al momento, para no hacer esperar, y la base hace el descuento de verdad y devuelve el saldo, que fija() refleja. */
+  function nube(que, c, k) {
+    var N = window.AvCuenta;
+    if (N && N.activa && N.activa() && N[que]) N[que](c, k);
+  }
+  function fija(n) {
+    var b = billetera();
+    n = Math.max(0, Math.floor(+n || 0));
+    if (b.nube && b.s === n) return;
+    b.s = n; b.nube = true;
+    guarda(b);
+    avisa();
+  }
+  /* Al cerrar la sesión, el navegador vuelve a su billetera Libre: nunca se queda con el saldo de la cuenta. */
+  function suelta() {
+    var b = billetera();
+    if (!b.nube) return;
+    b.nube = false; b.s = Math.min(b.s, T.bienvenida); b.m = mes();
+    guarda(b);
+    avisa();
   }
   /* Ronda 57: deja pagada una acción sin descontar saldo, porque ya va incluida en otra que sí se pagó (la herramienta que abre
      la tarjeta de una pregunta del Modo Inspector). Solo guarda la huella, como cualquier pago. */
@@ -128,6 +152,7 @@
     apunta(b, costo(c), 'devolucion');
     guarda(b);
     avisa();
+    nube('devuelve', c, k);
   }
   /* Suma los tokens de un código canjeado (una sola vez por código en este navegador). */
   function suma(n, origen, id) {
@@ -140,6 +165,7 @@
     if (id != null) { b.k.push(String(id)); if (b.k.length > 200) b.k.shift(); }
     guarda(b);
     avisa();
+    nube('sincroniza', true);  // con cuenta, el código pasa a la base (una vez por canje) y de ahí vuelve el saldo
     return true;
   }
   /* Un código de tokens ilimitados: abre sin gastar hasta su vigencia (nunca acorta una más larga). */
@@ -160,6 +186,7 @@
       'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + d + '</svg>';
   }
   var MONEDA = '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.2c0-1 1.1-1.7 2.5-1.7s2.5.7 2.5 1.7-1.1 1.5-2.5 1.8-2.5.8-2.5 1.8 1.1 1.7 2.5 1.7 2.5-.7 2.5-1.7"/>';
+  var USUARIO = '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>';
   var LLAVE = '<circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 9.2-9.2"/><path d="m17 6 3 3"/><path d="m14.5 8.5 2 2"/>';
   function aqui() { return (location.pathname.split('/').pop() || 'index.html') + location.search; }
   function volver() { var v = aqui(); return /^[\w.-]+\.html([?#][^\s]*)?$/.test(v) ? v : 'herramienta-inspector-pregunta.html'; }
@@ -184,6 +211,7 @@
     caja.innerHTML = '<p class="avb-saldo">' + svg(MONEDA, 20) + '<span><b>' + (il ? 'Tokens ilimitados' : esc(tokens(s))) + '</b>' +
       '<small>' + (il ? 'hasta el ' + esc(new Date(b.ilim).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' })) : 'disponibles') + '</small></span></p>' +
       '<a class="avb-ingresa" href="' + esc(T.canje) + '?volver=' + encodeURIComponent(volver()) + '">' + svg(LLAVE) + ' Canjear / Solicitar código</a>' +
+      '<a class="avb-ingresa avb-cuenta" href="' + esc(T.cuenta) + '">' + svg(USUARIO) + ' ' + (b.nube ? 'Mi cuenta' : 'Ingresar con mi correo') + '</a>' +
       (pase ? '<small class="avb-vence">Tu código abre los Servicios hasta el ' + esc(new Date(p.hasta).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' })) + '.</small>' : '');
   }
 
@@ -225,7 +253,16 @@
 
   window.addEventListener('storage', function (ev) { if (ev.key === CLAVE) avisa(); });
   window.AvTokens = { tabla: T, saldo: saldo, costo: costo, ilimitado: ilimitado, admin: admin, cobra: cobra, incluye: incluye, pagado: pagado, devuelve: devuelve,
-    suma: suma, ilimitadoHasta: ilimitadoHasta, aviso: aviso, pinta: pinta, movimientos: function () { return billetera().h.slice(); } };
+    suma: suma, ilimitadoHasta: ilimitadoHasta, fija: fija, suelta: suelta, enNube: function () { return !!billetera().nube; }, aviso: aviso, pinta: pinta, movimientos: function () { return billetera().h.slice(); } };
   billetera();
+  /* Ronda 86: cuenta.js solo se baja si este navegador ya inició sesión con su correo o está en la página de la cuenta. */
+  (function () {
+    var hay = false;
+    try { hay = !!localStorage.getItem('av-cuenta'); } catch (e) { hay = false; }
+    if (!hay && (location.pathname.split('/').pop() || '') !== T.cuenta) return;
+    var sc = document.createElement('script');
+    sc.src = YO ? YO.replace(/tokens\.js(\?|$)/, 'cuenta.js$1') : 'assets/auditor/js/cuenta.js';
+    document.head.appendChild(sc);
+  })();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', avisa); else avisa();
 })();

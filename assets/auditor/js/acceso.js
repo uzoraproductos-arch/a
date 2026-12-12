@@ -4,7 +4,7 @@
    La configuración la escribe herramientas/acceso.py entre sus marcas: no la
    edites a mano. Las páginas del canje y del panel usan acceso-paginas.js. */
 (function () {
-  var C = /*config*/{"candado":false,"funciones":"https://nuqiyzcilbrrlezmesnf.supabase.co/functions/v1","supabase":"https://nuqiyzcilbrrlezmesnf.supabase.co","anon":"sb_publishable_gf28FUrT1zcoaGl4C2f_aQ_exkzAQ9g","canje":"canjea-tu-codigo.html","panel":"administracion-codigos.html","libres":["canjea-tu-codigo.html","administracion-codigos.html","aviso-de-privacidad.html","derecho-de-replica.html","servicios.html","servicios-por-que.html","servicios-fraude-y-lavado.html","servicios-catalogo.html","servicios-tu-perfil.html","servicios-empieza-gratis.html","servicios-como-se-cobra.html","servicios-calendario.html","servicios-preguntas.html","servicios-cotiza.html"],"privadas":["enciclopedia-auditavision.html","sigue-el-dinero.html","descarga-los-datos.html","aprende.html"],"fuera":"planisferio.html"}/*fin-config*/;
+  var C = /*config*/{"candado":false,"funciones":"https://nuqiyzcilbrrlezmesnf.supabase.co/functions/v1","supabase":"https://nuqiyzcilbrrlezmesnf.supabase.co","anon":"sb_publishable_gf28FUrT1zcoaGl4C2f_aQ_exkzAQ9g","canje":"canjea-tu-codigo.html","panel":"administracion-codigos.html","libres":["canjea-tu-codigo.html","administracion-codigos.html","aviso-de-privacidad.html","derecho-de-replica.html","servicios.html","servicios-por-que.html","servicios-fraude-y-lavado.html","servicios-catalogo.html","servicios-tu-perfil.html","servicios-empieza-gratis.html","servicios-como-se-cobra.html","servicios-calendario.html","servicios-preguntas.html","servicios-cotiza.html"],"privadas":["enciclopedia-auditavision.html","sigue-el-dinero.html","descarga-los-datos.html","aprende.html"],"fuera":"planisferio.html","cuenta":"mi-cuenta.html"}/*fin-config*/;
   var CLAVE = 'av-pase';
   /* Ronda 73: la barra lateral compacta (solo logo e íconos, desde 981 px). Se decide aquí, antes de pintar, para que la
      página no brinque: el Auditor abre siempre compacto (Ronda 81: ahí expandirla vale solo para esa visita); en las demás
@@ -238,7 +238,15 @@
   // (#access_token=…). Si Supabase lo manda a otra página (la portada o la entrada),
   // el candado lo perdía al redirigir y el autor quedaba en «Canjea tu código».
   // Se lleva al panel tal cual, antes que cualquier otra regla.
-  if (pagina !== C.panel && /(^#|&)(access_token|error_description)=/.test(location.hash)) {
+  // Ronda 86: si en este navegador alguien pidió hace menos de una hora el enlace de su cuenta por correo
+  // (av-cuenta-espera, que pone cuenta.js), la sesión que llega es de esa cuenta y va a su página, no al panel.
+  var esperaCuenta = 0;
+  try { esperaCuenta = +localStorage.getItem('av-cuenta-espera') || 0; } catch (e) { /* sin almacenamiento */ }
+  if (C.cuenta && Date.now() - esperaCuenta < 3600000 && /(^#|&)(access_token|error_description)=/.test(location.hash)) {
+    window.AvAcceso.paraCuenta = true;
+    if (pagina !== C.cuenta) { location.replace(C.cuenta + location.hash); return; }
+  }
+  if (pagina !== C.panel && !window.AvAcceso.paraCuenta && /(^#|&)(access_token|error_description)=/.test(location.hash)) {
     location.replace(C.panel + location.hash);
     return;
   }

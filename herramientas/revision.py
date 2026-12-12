@@ -146,6 +146,8 @@ def main():
     revisiones.append(('El Ágora en vivo', lambda: corre('prueba_agora.py')))
     # Ronda 72: las alertas por correo (doble confirmación, baja en un clic, solo conteos a la administración) y el Canal de WhatsApp.
     revisiones.append(('las alertas por correo', lambda: corre('prueba_alertas.py')))
+    # Ronda 86: cuentas, billetera en la nube y pagos con Mercado Pago (firma, montos, idempotencia y paridad con el Precio Fundador).
+    revisiones.append(('cuentas y pagos con Mercado Pago', lambda: corre('prueba_pagos_mp.py')))
     if not a.rapida:
         revisiones.append(('preguntas del Auditor', lambda: corre('prueba_auditor.py')))
         # Ronda 57: el Inspector no cobra dos veces la herramienta de su tarjeta; los otros modos sí la cobran.

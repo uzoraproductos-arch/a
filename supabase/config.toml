@@ -29,3 +29,11 @@ verify_jwt = false
 # factores o el flujo diario con su llave (RADAR_TOKEN).
 [functions.noticiero-agente]
 verify_jwt = false
+
+# Ronda 86: los pagos con Mercado Pago, en modo pruebas. mp-checkout revisa sola la sesión de quien llama (su JWT de
+# Supabase Auth); mp-webhook la llama Mercado Pago y valida su firma (x-signature) con MP_WEBHOOK_SECRET.
+[functions.mp-checkout]
+verify_jwt = false
+
+[functions.mp-webhook]
+verify_jwt = false

@@ -29,14 +29,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261212c">
-  <script src="assets/auditor/js/iconos.js?v=20261212c"></script>
-  <script src="assets/auditor/js/acceso.js?v=20261212c"></script>
-  <script src="assets/auditor/js/tokens.js?v=20261212c"></script>
-  <script src="assets/auditor/js/volver-auditor.js?v=20261212c" defer></script>
-  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261212c">
-  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261212c">
-  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261212c">
+  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261212d">
+  <script src="assets/auditor/js/iconos.js?v=20261212d"></script>
+  <script src="assets/auditor/js/acceso.js?v=20261212d"></script>
+  <script src="assets/auditor/js/tokens.js?v=20261212d"></script>
+  <script src="assets/auditor/js/volver-auditor.js?v=20261212d" defer></script>
+  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261212d">
+  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261212d">
+  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261212d">
 </head>
 <body data-pagina="apartado">
   <!--carcasa-->
@@ -204,6 +204,7 @@
           <a href="#buzon">Las cuentas del Auditor y el buzón de aprendizaje</a>
           <a href="#agora">El Ágora: qué se guarda y cómo pedir el retiro</a>
           <a href="#alertas">Las alertas por correo: qué se guarda y cómo darte de baja</a>
+          <a href="#cuentas-pagos">Tu cuenta por correo, tu billetera en la nube y los pagos</a>
           <a href="#uso">Cómo medimos el uso de la plataforma</a>
           <a href="#terceros">Servicios de terceros</a>
           <a href="#seguridad">Cómo protegemos la información</a>
@@ -245,7 +246,9 @@
 <li><b>No medir este navegador</b> (<code>av-sin-medir</code>): Solo si apagas la medición de uso (abajo): recuerda que no quieres que se mida.</li>
 <li><b>Tus respuestas</b> (<code>av-caso</code>): Lo que le preguntaste al Auditor, hasta 60: la pregunta, la fecha, el modo, la respuesta en corto, su página y los servicios que vienen al caso, para armar «Tus respuestas» (mis-respuestas.html). Nunca sale del navegador; la borras ahí mismo, o una por una.</li>
 <li><b>Tus dictámenes de cada expediente</b> (<code>av-dics</code>): La pregunta, el folio y el enlace de los dictámenes que generas y tocan una investigación, hasta 60, para listarlos en su expediente. Los borras ahí mismo.</li>
-<li><b>Tu billetera de tokens</b> (<code>av-tokens</code>): Tu saldo de tokens (empieza con los gratis del mes y, si tienes menos, vuelve a esa cantidad cada mes), el mes de la última renovación, los últimos 30 movimientos (cuánto y por qué acción), las huellas de lo que ya pagaste (un número sacado de la pregunta o del enlace, para no cobrarte dos veces lo mismo: nunca la pregunta escrita), los números de los códigos de recarga que canjeaste y, si uno te dio tokens ilimitados, hasta cuándo. Es una medida de uso, no una cuenta ni dinero; nunca sale del navegador y se borra con los datos del sitio (con ello vuelves a la bienvenida, y lo que ya canjeaste no se vuelve a sumar).</li>
+<li><b>Tu billetera de tokens</b> (<code>av-tokens</code>): Tu saldo de tokens (empieza con los gratis del mes y, si tienes menos, vuelve a esa cantidad cada mes), el mes de la última renovación, los últimos 30 movimientos (cuánto y por qué acción), las huellas de lo que ya pagaste (un número sacado de la pregunta o del enlace, para no cobrarte dos veces lo mismo: nunca la pregunta escrita), los números de los códigos de recarga que canjeaste y, si uno te dio tokens ilimitados, hasta cuándo. Es una medida de uso, no dinero; sin cuenta nunca sale del navegador y se borra con los datos del sitio (con ello vuelves a la bienvenida, y lo que ya canjeaste no se vuelve a sumar). Si inicias sesión con tu correo, el saldo que vale es el de tu cuenta y aquí solo queda su reflejo.</li>
+<li><b>Tu sesión de la cuenta por correo</b> (<code>av-cuenta</code>): Solo si inicias sesión con tu correo en «Mi cuenta»: las dos llaves de tu sesión (las da nuestra base y se renuevan solas), cuándo vence y tu correo, para que no tengas que pedir el enlace en cada visita. «Cerrar sesión» las borra de este navegador.</li>
+<li><b>El enlace de tu cuenta, en camino</b> (<code>av-cuenta-espera</code>): Solo la hora en que pediste el enlace de tu cuenta, para que al abrirlo llegues a «Mi cuenta». Se borra al entrar.</li>
 <li><b>Tu portafolio de investigaciones</b> (<code>av-portafolio</code>): Las revisiones que guardas en el Inspector de Servicios, en el Expediente vivo o bajo cada respuesta del Auditor, y las Auditorías en imágenes y los expedientes que guardas, hasta 60: el servicio, la pregunta, la fecha, su título, el enlace de su dictamen y, de una investigación, su dirección, para reabrirlas desde el Auditor, Servicios o el Centro de Investigaciones. Nunca guarda la respuesta. Nunca sale del navegador; las borras ahí mismo, una por una o todas.</li>
 <li><b>«Volver al Auditor»</b> (<code>av-volver y av-volver-oculto</code>): Viven en la pestaña (sessionStorage): si llegaste desde una respuesta del Auditor y si ocultaste su botón flotante. Son un «1» y se borran al cerrarla.</li>
 <li><b>La barra lateral, abierta o compacta</b> (<code>av-lado-abierto</code>): Solo si usas el botón que contrae o expande la barra lateral en una computadora, fuera del Auditor (que abre siempre con la barra compacta): recuerda cómo la dejaste. Es un «1» (abierta) o un «0» (compacta) y nada más.</li>
@@ -324,6 +327,21 @@
 <p><b>Para qué:</b> solo para avisarte de las investigaciones y las notas verificadas de los temas que elegiste. No mandamos publicidad, no compartimos ni vendemos la lista, y no la usamos para nada más. Las alertas todavía no se envían: por ahora solo se guarda tu lugar en la lista.</p>
 <p><b>Baja en un clic.</b> El correo de confirmación y cada alerta traen una liga de baja: al abrirla, <b>tu renglón se borra entero</b>, sin iniciar sesión y sin preguntas. Si ya no tienes ese correo, escríbenos y lo borramos.</p>
 <p><b>Quién lo ve:</b> nadie desde la página. La administración, con sesión de dos factores, solo puede ver cuántas suscripciones hay por tema, no los correos; los correos solo los lee el programa que envía.</p>
+        </div>
+      </section>
+
+      <section class="apartado-seccion" id="cuentas-pagos" aria-labelledby="cuentas-pagos-tit">
+        <div class="apartado-seccion-cab">
+          <h2 class="apartado-seccion-titulo" id="cuentas-pagos-tit"><span class="sr-only"></span>Tu cuenta por correo, tu billetera en la nube y los pagos</h2>
+          <p class="apartado-seccion-texto">La cuenta es opcional; los pagos en línea todavía no están abiertos (12-12-2026).</p>
+        </div>
+        <div class="apartado-bloque">
+        <p><b>La cuenta es opcional.</b> Sin cuenta, la plataforma funciona igual y tu billetera de tokens vive solo en tu navegador. Si quieres que tu saldo te siga a otro dispositivo, en <a href="mi-cuenta.html">Mi cuenta</a> inicias sesión con tu correo, <b>sin contraseña</b>: nuestra base (Supabase) te manda un enlace de un solo uso y, al abrirlo, quedas dentro.</p>
+<p><b>Qué se guarda de tu cuenta:</b> tu correo (para mandarte el enlace y reconocer tu cuenta), tu saldo de tokens, tu plan y hasta cuándo abre, y el historial de tus movimientos: de cada uno, su tipo (bienvenida, renovación del mes, un código, una recarga, un gasto o una devolución), los tokens, la fecha y, en un gasto, la acción y una huella (un número sacado de la pregunta o del enlace, para no cobrarte dos veces lo mismo en otro dispositivo). <b>Nunca se guarda la pregunta que hiciste ni un archivo tuyo.</b> No pedimos nombre, teléfono ni domicilio.</p>
+<p><b>Al entrar por primera vez</b>, tu navegador le dice a la base el saldo que traía y el número de tu código de acceso (si canjeaste uno), para pasar a tu cuenta, una sola vez, los tokens de ese código. Desde entonces el saldo que vale es el de tu cuenta.</p>
+<p><b>Los pagos en línea todavía no están abiertos.</b> Cuando se abran, los procesará <b>Mercado Pago</b>: el número de tu tarjeta se escribe en la página de Mercado Pago, y <b>Auditavisión nunca lo ve ni lo guarda</b>. A Mercado Pago le mandaríamos el producto que elegiste, su precio y una referencia de la operación (el número de tu cuenta, no tu nombre); en una suscripción, además tu correo, porque Mercado Pago lo pide para cobrarla. De cada operación guardaríamos esa referencia, el producto, el monto, su estado y los tokens que acreditó. Mercado Pago trata tus datos de pago con su propio aviso de privacidad. La factura (CFDI) entrará cuando se abran los cobros: hoy no se emite ni se promete.</p>
+<p><b>Quién lo ve.</b> Tú ves solo tu cuenta y tus movimientos. La administración, con sesión de dos factores, ve conteos (cuántas cuentas, cuántos tokens, cuántos pagos por estado), no tu correo junto a lo que preguntas: las preguntas no se guardan con la cuenta.</p>
+<p><b>Cómo darte de baja.</b> «Cerrar sesión» borra la sesión de ese navegador y deja tu cuenta guardada. Para <b>borrar la cuenta</b>, escribe al responsable desde el correo de la cuenta (abajo, en «Tus derechos»): se borran tu correo, tu saldo y tu historial de movimientos. Del registro de un pago se conserva la operación sin tu cuenta, por el plazo que piden las leyes fiscales. En tu navegador quedan las llaves de la sesión mientras esté abierta (abajo, en lo que guarda tu navegador).</p>
         </div>
       </section>
 
@@ -418,11 +436,11 @@
       <a class="apartado-volver apartado-indice" href="indice.html">🗂️ Índice general</a>
       <a class="apartado-volver" href="aviso-de-privacidad.html">🔒 Aviso de privacidad</a>
       <a class="apartado-volver" href="derecho-de-replica.html">✉️ Derecho de réplica</a>
-      <span class="apartado-pie-txt">Auditavisión · Toda cifra lleva su fuente oficial. Versión publicada: <b>20261212c</b></span>
+      <span class="apartado-pie-txt">Auditavisión · Toda cifra lleva su fuente oficial. Versión publicada: <b>20261212d</b></span>
     </div>
   </footer>
 
-  <script src="assets/auditor/js/apartados.js?v=20261212c"></script>
-  <script src="assets/auditor/js/comunidad.js?v=20261212c"></script>
+  <script src="assets/auditor/js/apartados.js?v=20261212d"></script>
+  <script src="assets/auditor/js/comunidad.js?v=20261212d"></script>
 </body>
 </html>

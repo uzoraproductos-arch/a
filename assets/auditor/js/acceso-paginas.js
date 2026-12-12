@@ -267,7 +267,7 @@
 
     // Al volver del enlace mágico, la sesión llega en la dirección (#access_token=…).
     var h = new URLSearchParams(location.hash.slice(1));
-    if (h.get('access_token')) {
+    if (h.get('access_token') && !(window.AvAcceso && window.AvAcceso.paraCuenta)) {
       pon({ token: h.get('access_token'), refresh: h.get('refresh_token'), vence: Date.now() + (+h.get('expires_in') || 3600) * 1000 });
       history.replaceState(null, '', location.pathname);
     } else {
@@ -294,6 +294,7 @@
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) { est.textContent = 'Escribe un correo válido.'; return; }
       est.textContent = 'Mandando el enlace…';
       // Sin «?volver=»: la dirección de regreso debe ser idéntica a la que Supabase permite (Ronda 18).
+      try { localStorage.removeItem('av-cuenta-espera'); } catch (e2) { /* Ronda 86: este enlace es del panel, no de una cuenta */ }
       auth('/auth/v1/otp?redirect_to=' + encodeURIComponent(location.origin + location.pathname), { email: correo, create_user: false })
         .then(function () { est.textContent = 'Listo: revisa tu correo y abre el enlace desde este mismo navegador.'; })
         .catch(function (e) {
@@ -610,7 +611,7 @@
       });
       try { sessionStorage.setItem('av-admin-hoja', id); } catch (e) {}
       if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
-      if (s && !admin.hidden) { if (id === 'tablero' && !cargado.tablero) tablero(); if (id === 'bitacora' && !cargado.bitacora) bitacora(); if (id === 'aprendizaje' && !cargado.aprendizaje) aprendizaje(); if (id === 'redaccion' && !cargado.redaccion) redaccion(); if (id === 'agora' && !cargado.agora) agoraHoja(); }
+      if (s && !admin.hidden) { if (id === 'tablero' && !cargado.tablero) tablero(); if (id === 'bitacora' && !cargado.bitacora) bitacora(); if (id === 'aprendizaje' && !cargado.aprendizaje) aprendizaje(); if (id === 'redaccion' && !cargado.redaccion) redaccion(); if (id === 'agora' && !cargado.agora) agoraHoja(); if (id === 'pagos' && !cargado.pagos) pagosHoja(); }
     }
     raiz.querySelectorAll('[data-hoja]').forEach(function (b, i, todas) {
       b.addEventListener('click', function () { hoja(b.dataset.hoja); });
@@ -1027,6 +1028,50 @@
       $('acAgLista').innerHTML = ver.map(function (p) { return tarjetaAg(p[0], p[1]); }).join('') ||
         '<p class="ac-ayuda">' + (todo.length ? 'Nada coincide con el filtro.' : 'Todavía no llega ninguna publicación al Ágora.') + '</p>';
     }
+    /* Ronda 86: la hoja «Pagos». Dice si están las llaves de Mercado Pago y en qué modo, enseña el resumen (conteos, sin
+       correos) y deja probar cada producto en modo Sandbox. El monto nunca sale de aquí: la función solo recibe el producto. */
+    function pagosHoja() {
+      if (!$('acMpEstado')) return Promise.resolve();
+      cargado.pagos = true;
+      $('acMpEstado').textContent = 'Leyendo el estado de los pagos…';
+      var uno = token().then(function (t) { return auth('/functions/v1/mp-checkout', { accion: 'estado' }, t); }).then(function (j) {
+        var m = $('acMpModo');
+        m.textContent = !j.llaves ? 'Sin llaves' : j.modo_prueba ? 'Modo pruebas' : 'Producción';
+        $('acMpEstado').textContent = !j.llaves
+          ? 'Faltan MP_ACCESS_TOKEN o MP_WEBHOOK_SECRET en los secretos de Supabase: todavía no se puede probar.'
+          : (j.modo_prueba ? 'Llaves de prueba activas: puedes probar cada producto.' : 'Hay llaves de producción.') +
+            (j.publico ? ' Los pagos están abiertos al público.' : ' Los pagos siguen cerrados al público.');
+        raiz.querySelectorAll('[data-ac-mp]').forEach(function (b) { b.disabled = !j.llaves || (!j.modo_prueba && !j.publico); });
+      }).catch(function (e) {
+        cargado.pagos = false;
+        raiz.querySelectorAll('[data-ac-mp]').forEach(function (b) { b.disabled = true; });
+        $('acMpEstado').textContent = 'No se pudo leer el estado de los pagos' + motivo(e) + '. Si la función mp-checkout todavía no llega a Supabase, se sube sola con el flujo «Sube la base de datos».';
+      });
+      var dos = rpc('pagos_resumen').then(function (j) {
+        j = j || {};
+        var caja = $('acMpResumen'); caja.textContent = '';
+        function renglon(a, b) { var p = document.createElement('p'); p.className = 'ac-ayuda'; var s = document.createElement('b'); s.textContent = a + ': '; p.appendChild(s); p.appendChild(document.createTextNode(b)); caja.appendChild(p); }
+        renglon('Cuentas con billetera en la nube', String(j.cuentas || 0));
+        renglon('Tokens en esas billeteras', String(j.tokens || 0));
+        var pl = j.planes || {}; renglon('Por plan', Object.keys(pl).map(function (k) { return k + ' ' + pl[k]; }).join(' · ') || 'ninguna');
+        (j.pagos || []).forEach(function (x) { renglon((x.prueba ? 'Prueba' : 'Real') + ' · ' + x.estado, x.n + ' intento' + (x.n === 1 ? '' : 's') + ', ' + (x.tokens || 0) + ' tokens acreditados'); });
+        if (!(j.pagos || []).length) renglon('Pagos', 'ningún intento todavía');
+      }).catch(function (e) {
+        $('acMpAviso').textContent = 'No se pudo leer el resumen' + motivo(e) + '. Si la migración de cuentas y pagos (20261212000001) todavía no llega a Supabase, se sube sola con el flujo «Sube la base de datos».';
+      });
+      return Promise.all([uno, dos]);
+    }
+    raiz.addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('[data-ac-mp]');
+      if (ev.target.id === 'acMpRecargar') { $('acMpAviso').textContent = ''; pagosHoja(); return; }
+      if (!b) return;
+      b.disabled = true; $('acMpAviso').textContent = 'Abriendo la prueba en Mercado Pago…';
+      token().then(function (t) { return auth('/functions/v1/mp-checkout', { producto_id: b.dataset.acMp }, t); }).then(function (j) {
+        if (j && j.ok && /^https:\/\/([\w-]+\.)*mercadopago\.com(\.mx)?\//.test(j.ir)) { $('acMpAviso').textContent = 'Listo: se abre Mercado Pago en modo pruebas.'; window.open(j.ir, '_blank', 'noopener'); }
+        else $('acMpAviso').textContent = (j && j.error) || 'Mercado Pago no devolvió a dónde ir.';
+      }).catch(function (e) { $('acMpAviso').textContent = (e && e.error) || ('No se pudo abrir la prueba' + motivo(e) + '.'); })
+        .then(function () { b.disabled = false; });
+    });
     function agoraHoja() {
       cargado.agora = true;
       $('acAgAviso').textContent = 'Leyendo la cola del Ágora…';
