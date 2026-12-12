@@ -145,7 +145,7 @@ def _corta(t, tope=110):
 # (página o página#pestaña, frase). Sale primero en planisferio-dim-<id>.html; si la página no existe, se detiene.
 INSIGNIA = {
     'inversion': ('herramienta-megaobras.html', 'El observatorio interactivo de la dimensión: el pulso en vivo, los sexenios, tu propia investigación y la huella ambiental.'),
-    'ambiental': ('herramienta-megaobras.html#ambiental', 'La huella ambiental de las megaobras, obra por obra, con su entidad en el mapa.'),
+    'ambiental': ('herramienta-ambiente.html', 'El observatorio interactivo de la dimensión: el reloj del daño, tu factura ambiental, el presupuesto y las crisis, y el auditor del sector con los proyectos en el mapa.'),
 }
 
 

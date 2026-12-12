@@ -92,6 +92,8 @@ PORTAL = {
     'herramienta-megaobras-sector.html': ('escenarios', 'rev'),
     'herramienta-megaobras-cero.html': ('escenarios', 'rev'),
     'herramienta-megaobras-pulso-cuenta.html': ('escenarios', 'rev'),
+    # Ronda 84: el Observatorio Ambiental (la portada de Costo Ambiental).
+    'herramienta-ambiente.html': ('escenarios', 'sim'),
     'herramienta-ambiente-reloj.html': ('escenarios', 'sim'),
     'herramienta-ambiente-pib.html': ('escenarios', 'sim'),
     'herramienta-ambiente-inversion.html': ('escenarios', 'sim'),

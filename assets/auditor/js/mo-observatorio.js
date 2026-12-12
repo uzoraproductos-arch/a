@@ -1,7 +1,7 @@
 /* Auditavisión · Inversión y Megaobras › el Observatorio (Ronda 83, 11-12-2026; herramientas/mo_observatorio.py).
-   Las cuatro pestañas (una a la vez; el guion del <head> ya dejó elegida la de la dirección en <html data-mob>) y los
-   tres filtros de la tabla de obras. Una liga con #ancla abre la pestaña donde vive esa ancla. Aquí no se calcula
-   ninguna cifra: el conteo de los filtros se cuenta de los renglones que quedan a la vista. No guarda nada.
+   Las cuatro pestañas de un Observatorio (una a la vez; el guion del <head> ya dejó elegida la de la dirección en
+   <html data-mob>). Los filtros son de filtros3.js. Una liga con #ancla abre la pestaña donde vive esa ancla. Aquí no se calcula
+   ninguna cifra. No guarda nada.
    Prefijo: mob-. */
 (function () {
   'use strict';
@@ -60,40 +60,4 @@
   // Una liga de la página (o «atrás») que cambia el #ancla: se abre su pestaña y se llega a ella.
   window.addEventListener('hashchange', function () { llega(true); });
   if (!llega(true)) abre(raiz.getAttribute('data-mob') || paneles[0].id);
-
-  /* Los filtros de «Sexenios y obras»: presidente, sector y resultado. */
-  var caja = document.getElementById('mobFiltros');
-  var zona = document.getElementById('sexenios');
-  if (!caja || !zona) return;
-  var fSx = document.getElementById('mobFSx'), fSec = document.getElementById('mobFSec'), fRes = document.getElementById('mobFRes');
-  var cuenta = document.getElementById('mobCuenta');
-  var filas = Array.prototype.slice.call(zona.querySelectorAll('li.mt-obra'));
-  var grupos = Array.prototype.slice.call(zona.querySelectorAll('section.mt-sx'));
-  if (!fSx || !fSec || !fRes || !filas.length) return;
-  filas.forEach(function (li) {
-    var s = li.closest ? li.closest('section.mt-sx') : null;
-    li._sx = s ? s.id.replace(/^mt-sx-/, '') : '';
-  });
-  function filtra() {
-    var a = fSx.value, b = fSec.value, c = fRes.value, activo = !!(a || b || c), n = 0;
-    filas.forEach(function (li) {
-      var si = (!a || li._sx === a) && (!b || li.getAttribute('data-sector') === b) && (!c || li.getAttribute('data-res') === c);
-      li.hidden = !si;
-      if (si) n += 1;
-    });
-    grupos.forEach(function (g) {
-      var propio = g.id.replace(/^mt-sx-/, '');
-      var vivas = g.querySelectorAll('li.mt-obra:not([hidden])').length;
-      g.hidden = activo && !vivas && !(a === propio && !b && !c);
-    });
-    if (cuenta) {
-      cuenta.textContent = !activo ? 'Se muestran las ' + filas.length + ' obras y rescates.' :
-        n ? 'Se muestran ' + n + ' de ' + filas.length + ' obras y rescates.' : 'Ninguna obra cumple esos filtros.';
-    }
-  }
-  [fSx, fSec, fRes].forEach(function (s) { s.addEventListener('change', filtra); });
-  var quitar = document.getElementById('mobQuitar');
-  if (quitar) quitar.addEventListener('click', function () { fSx.value = fSec.value = fRes.value = ''; filtra(); });
-  caja.hidden = false;
-  filtra();
 })();

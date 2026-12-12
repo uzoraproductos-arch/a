@@ -45,7 +45,9 @@
     sel.value = sid;
     q.placeholder = d.ph;
     ay.textContent = d.ay;
-    ej.innerHTML = d.ej.map(function (x) { return '<button type="button" class="sv-most-chip" data-q="' + esc(x) + '">' + esc(x) + '</button>'; }).join(' ');
+    // Ronda 84: junto a las consultas listas, «Otro» deja la caja limpia y con el cursor para el caso propio.
+    ej.innerHTML = d.ej.map(function (x) { return '<button type="button" class="sv-most-chip" data-q="' + esc(x) + '">' + esc(x) + '</button>'; }).join(' ') +
+      ' <button type="button" class="sv-most-chip sv-most-otro" data-otro>Otro (escribir caso propio)</button>';
     if (d.app) { app.hidden = false; app.textContent = d.bt; app.setAttribute('data-app', d.app); } else app.hidden = true;
     pintaHerr(d);
     /* Ronda 70: las dos vías van separadas. La de las herramientas solo sale si el servicio trae una, su aplicación o archivos. */
@@ -413,6 +415,7 @@
   form.addEventListener('submit', function (ev) { ev.preventDefault(); revisa(q.value); });
   caja.addEventListener('click', function (ev) {
     var c = ev.target.closest('.sv-most-chip');
+    if (c && c.hasAttribute('data-otro')) { q.value = ''; q.focus(); return; }
     if (c) { revisa(c.getAttribute('data-q')); return; }
     var h = ev.target.closest('[data-herr]');
     if (h) { abreHerr(h.getAttribute('data-herr')); return; }

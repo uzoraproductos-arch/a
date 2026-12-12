@@ -35,7 +35,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARCHIVO = 'herramienta-megaobras.html'
 TITULO = 'Observatorio de Megaobras y Rescates'
 ESTILOS = ['mo-tabla.css', 'mo-sexenios.css', 'mo-investiga.css', 'mo-pulso.css', 'mo-observatorio.css']
-SCRIPTS = ['mo-tabla.js', 'mo-sexenios.js', 'mo-investiga.js', 'mo-pulso.js', 'mo-observatorio.js']
+SCRIPTS = ['mo-tabla.js', 'mo-sexenios.js', 'mo-investiga.js', 'mo-pulso.js', 'mo-observatorio.js', 'filtros3.js']
 
 # (ancla, nombre, trazo de auditor_bento.TRAZOS, frase)
 PESTANAS = [
@@ -54,7 +54,9 @@ PL_INVERSION = 'planisferio.html?d=inversion'
 PL_AMBIENTAL = 'planisferio.html?d=ambiental&amp;l=obr'
 PL_DEUDA = 'planisferio.html?d=deuda'
 
-RESULTADO = [('gana', 'Gana'), ('pierde', 'Pierde'), ('pendiente', 'Sin resultado publicado'), ('no_aplica', 'No opera')]
+# Ronda 84: el corte de la vista lista «Sobrecosto mayor a N %». Es un corte nuestro para explorar, no una cifra de la
+# base: el sobrecosto de cada obra sí sale de ella, y una obra con esa cifra pendiente queda fuera.
+UMBRAL_SOBRE = 100
 
 
 def esc(t):
@@ -95,20 +97,101 @@ def _fondo(ligas):
             % ''.join('<li><a href="%s"><b>%s</b><span>%s</span>%s</a></li>' % (h, esc(n), esc(f), ico('flecha', 16)) for h, n, f in ligas))
 
 
-def _filtros(sm, sectores, grupos):
-    """Los tres filtros de la tabla: presidente, sector y resultado. Sus opciones salen de la base; el conteo lo
-    cuenta mo-observatorio.js de los renglones que quedan a la vista (nunca se escribe)."""
-    usados = [s for s in sm['sectores'] if any(o['sector_id'] == s['id'] for o in sm['obras'])]
+def filtro3(zona, que, vistas, grupos, busca, nota='', art='los'):
+    """El filtro en 3 vías (Ronda 84; assets/auditor/js/filtros3.js): vistas listas a un toque, selección múltiple que
+    se combina y búsqueda libre. vistas: [(clave, rótulo)]; grupos: [(clave del atributo, rótulo, [(valor, texto)])].
+    El conteo lo cuenta el navegador de los renglones que quedan a la vista (nunca se escribe). Sin JavaScript no se ve."""
+    v = ''.join('<button type="button" class="f3-b f3-pre" data-f3-pre="%s" aria-pressed="%s">%s</button>'
+                % (esc(k), 'true' if not k else 'false', esc(t)) for k, t in [('', 'Todos')] + list(vistas))
+    g = ''.join('<div class="f3-via"><p class="f3-et">Combina · %s</p><div class="f3-bs" role="group" aria-label="%s">%s</div></div>'
+                % (esc(et), esc(et), ''.join('<button type="button" class="f3-b" data-f3-k="%s" data-f3-v="%s" aria-pressed="false">%s</button>'
+                                               % (esc(k), esc(val), esc(t)) for val, t in ops)) for k, et, ops in grupos)
+    return ('<div class="f3" data-f3="%s" data-f3-que="%s" data-f3-art="%s" hidden>'
+            '<div class="f3-via"><p class="f3-et">Vistas listas</p><div class="f3-bs" role="group" aria-label="Vistas listas">%s</div></div>%s'
+            '<div class="f3-via"><label class="f3-et" for="%s-q">Otro · %s</label>'
+            '<input type="search" class="f3-q" id="%s-q" data-f3-q autocomplete="off" placeholder="Escribe aquí"></div>'
+            '<p class="f3-pie"><span data-f3-cuenta aria-live="polite"></span> '
+            '<button type="button" class="f3-limpiar" data-f3-limpiar hidden>Limpiar filtros</button></p>%s</div>'
+            % (zona, esc(que), art, v, g, zona, esc(busca), zona, ('<p class="f3-nota">%s</p>' % nota) if nota else ''))
 
-    def sel(id_, et, ops):
-        return ('<label class="mob-f"><span>%s</span><select id="%s"><option value="">Todos</option>%s</select></label>'
-                % (et, id_, ''.join('<option value="%s">%s</option>' % (esc(v), esc(t)) for v, t in ops)))
-    return ('<div class="mob-filtros" id="mobFiltros" hidden>%s%s%s'
-            '<button type="button" class="mob-quitar" id="mobQuitar">Quitar filtros</button>'
-            '<p class="mob-cuenta" id="mobCuenta" aria-live="polite"></p></div>'
-            % (sel('mobFSx', 'Presidente', [(g['clave'], g['corto']) for g in grupos]),
-               sel('mobFSec', 'Sector', [(s['id'], s['nombre']) for s in usados]),
-               sel('mobFRes', 'Operación y resultado', RESULTADO)))
+
+def _marca_obras(obras, sm, res, grupos):
+    """Pone en cada renglón de la tabla lo que lee el filtro: su sexenio y las vistas listas que cumple."""
+    mapa = {x['id'] for x in am_basura.OBRAS_MAPA}
+    sx = {o['id']: g['clave'] for g in grupos for o in g['obras']}
+    for o in sm['obras']:
+        p = []
+        resc = o.get('tipo') == 'rescate'
+        est = (o.get('estado_campos') or {}).get('sobrecosto_pct') or 'pendiente'
+        if not resc and est != 'pendiente' and o.get('sobrecosto_pct') is not None and o['sobrecosto_pct'] > UMBRAL_SOBRE:
+            p.append('sobre')
+        if resc:
+            p.append('rescate')
+        r = res[o['id']]
+        if r['tipo'] == 'dato' and r['v'] < 0:
+            p.append('pierde')
+        if o['id'] in am_basura.OBRAS_FISICAS and o['id'] in mapa:
+            p.append('amb')
+        a = ' id="mt-%s" ' % o['id']
+        if obras.count(a) != 1:
+            raise SystemExit('mo_observatorio.py: no encontré el renglón de %s en la tabla' % o['id'])
+        obras = obras.replace(a, '%sdata-f3-item data-sx="%s" data-p="%s" ' % (a, sx.get(o['id'], ''), ' '.join(p)))
+    return obras.replace('<section class="mt-sx" ', '<section class="mt-sx" data-f3-grupo ')
+
+
+def _filtros(sm, sectores, grupos):
+    usados = [s for s in sm['sectores'] if any(o['sector_id'] == s['id'] for o in sm['obras'])]
+    return filtro3(
+        'sexenios', 'obras y rescates',
+        [('sobre', 'Sobrecosto mayor a %d %%' % UMBRAL_SOBRE), ('rescate', 'Solo rescates'), ('pierde', 'Publican pérdida'),
+         ('amb', 'Con alerta ambiental')],
+        [('sx', 'Sexenio', [(g['clave'], g['corto']) for g in grupos if g['obras']]),
+         ('sector', 'Sector', [(s['id'], s['nombre']) for s in usados])],
+        'busca una obra, un presidente o un sector',
+        '«Sobrecosto mayor a %d %%» es un corte nuestro para explorar: usa el sobrecosto de cada obra tal como está en la base, sin los '
+        'rescates. «Con alerta ambiental» son las obras de la pestaña de la huella ambiental.' % UMBRAL_SOBRE, 'las')
+
+
+def relacionadas(ids, titulo, texto):
+    """Ronda 84: la banda de Auditorías en imágenes relacionadas. Todo sale del catálogo único (auditorias.vinculo()):
+    el título, la página, su expediente y su miniatura ligera (miniaturas.py); «Guardar en mi portafolio» es el mismo
+    botón de cada investigación (auditorias.guarda()). Ni un título, cifra o ruta escritos aquí."""
+    import auditorias
+    hay = {a[0] for a in auditorias.AUDITORIAS}
+    tarjetas = []
+    for i in ids:
+        if i not in hay:
+            raise SystemExit('mo_observatorio.py: la investigación %s no está en el catálogo de Auditorías en imágenes' % i)
+        mini = 'assets/auditor/img/mini/%s.webp' % i
+        if not os.path.exists(os.path.join(RAIZ, mini)):
+            raise SystemExit('mo_observatorio.py: falta la miniatura de %s (corre herramientas/miniaturas.py)' % i)
+        v = auditorias.vinculo(i)
+        tarjetas.append(
+            '<li class="mob-rel"><a class="mob-rel-img" href="%s" tabindex="-1" aria-hidden="true"><img src="%s" alt="" loading="lazy" width="320" height="180"></a>'
+            '<div class="mob-rel-tx"><h3><a href="%s">%s</a></h3>'
+            '<p><a href="%s">Su expediente</a></p>%s</div></li>'
+            % (v['au'], mini, v['au'], esc(v['tit']), v['ex'], auditorias.guarda(i, v['tit'], 'mob-guarda')))
+    return ('<section class="mob-rels" aria-labelledby="mobRelTit"><h2 class="mob-rels-tit" id="mobRelTit">%s</h2>'
+            '<p class="mob-lead">%s</p><ul class="mob-rel-lista">%s</ul>'
+            '<p class="mob-rels-pie"><a href="%s">Todas las investigaciones, en el Centro de Investigaciones</a></p></section>'
+            % (esc(titulo), texto, ''.join(tarjetas), auditorias.CENTRO))
+
+
+def amb_ficha(x, nombre, extra=''):
+    """La ficha ambiental de un proyecto, tal como está en el mapa ambiental (am_basura.OBRAS_MAPA)."""
+    edos = ''.join('<a class="mob-edo" href="%s">%s</a>' % (_clave_pl(e), esc(e)) for e in x['edos'])
+    return ('<li class="mob-amb"%s><h3 class="mob-amb-tit">%s</h3>'
+            '<dl class="mob-amb-dl">'
+            '<div><dt>Ecosistema</dt><dd>%s</dd></div>'
+            '<div><dt>Alerta ambiental</dt><dd>%s</dd></div>'
+            '<div><dt>Permiso ambiental</dt><dd>%s %s</dd></div>'
+            '<div><dt>Quién paga</dt><dd>%s</dd></div>'
+            '<div><dt>Dónde está</dt><dd>%s <span class="mob-amb-edos">%s</span></dd></div>'
+            '</dl>'
+            '<p class="mob-amb-pie"><a href="%s">Su ficha</a> · <a href="%s?e=%s#abMapaObras">Verla en el mapa ambiental</a></p></li>'
+            % (extra, esc(nombre), esc(x['ecosistema']), esc(x['alerta']), esc(x['miaTxt']),
+               chip(x['miaEst'], x.get('miaPend')), esc(x['pagaTxt']), esc(x['sede']), edos,
+               esc(x['ficha']), AMBIENTE, quote(x['edos'][0])))
 
 
 def _ambiental(sm, sectores):
@@ -120,22 +203,7 @@ def _ambiental(sm, sectores):
     if not fis:
         raise SystemExit('mo_observatorio.py: ninguna megaobra está en el mapa ambiental')
     nom = {o['id']: o['nombre'] for o in sm['obras']}
-    filas = []
-    for x in fis:
-        edos = ''.join('<a class="mob-edo" href="%s">%s</a>' % (_clave_pl(e), esc(e)) for e in x['edos'])
-        filas.append(
-            '<li class="mob-amb"><h3 class="mob-amb-tit">%s</h3>'
-            '<dl class="mob-amb-dl">'
-            '<div><dt>Ecosistema</dt><dd>%s</dd></div>'
-            '<div><dt>Alerta ambiental</dt><dd>%s</dd></div>'
-            '<div><dt>Permiso ambiental</dt><dd>%s %s</dd></div>'
-            '<div><dt>Quién paga</dt><dd>%s</dd></div>'
-            '<div><dt>Dónde está</dt><dd>%s <span class="mob-amb-edos">%s</span></dd></div>'
-            '</dl>'
-            '<p class="mob-amb-pie"><a href="%s">Su ficha</a> · <a href="%s?e=%s#abMapaObras">Verla en el mapa ambiental</a></p></li>'
-            % (esc(nom[x['id']]), esc(x['ecosistema']), esc(x['alerta']), esc(x['miaTxt']),
-               chip(x['miaEst'], x.get('miaPend')), esc(x['pagaTxt']), esc(x['sede']), edos,
-               esc(x['ficha']), AMBIENTE, quote(x['edos'][0])))
+    filas = [amb_ficha(x, nom[x['id']]) for x in fis]
     resto = len(ids) - len(fis)
     return (
         '<p class="mob-lead">Estas son las %d megaobras que son obra de construcción. Cada una necesitaba una Manifestación de Impacto '
@@ -152,24 +220,50 @@ def _ambiental(sm, sectores):
         % (len(fis), resto, PL_AMBIENTAL, ico('mapa', 22), PL_INVERSION, ico('mapa', 22), ''.join(filas)))
 
 
-def _puente():
-    """Los dos botones al Auditor (la pregunta queda escrita y sin enviar: &listo=1) y el camino al Planisferio."""
-    def boton(modo, nombre, q, frase, trazo):
-        return ('<a class="mob-puente-b" href="herramienta-inspector-pregunta.html?modo=%s&amp;q=%s&amp;listo=1" data-modo="%s">%s'
-                '<span><b>Pregúntale al Auditor · Modo %s</b><small>%s</small></span></a>' % (modo, quote(q), modo, ico(trazo, 22), nombre, esc(frase)))
+def puente(botones):
+    """Los botones al Auditor (la pregunta queda escrita y sin enviar: &listo=1). botones: [(modo, nombre, pregunta,
+    frase, trazo)]; el primero es el principal."""
+    bs = ''.join('<a class="mob-puente-b%s" href="herramienta-inspector-pregunta.html?modo=%s&amp;q=%s&amp;listo=1" data-modo="%s">%s'
+                 '<span><b>Pregúntale al Auditor · Modo %s</b><small>%s</small></span></a>'
+                 % (' mob-puente-1' if k == 0 else '', modo, quote(q), modo, ico(trazo, 22), nombre, esc(frase))
+                 for k, (modo, nombre, q, frase, trazo) in enumerate(botones))
     return ('<aside class="mob-puente" aria-label="Sigue con el Auditor">'
-            '<p class="mob-puente-tit">Sigue con el Auditor</p><div class="mob-puente-bs">%s%s</div>'
-            '<p class="mob-puente-nota">La pregunta queda escrita y no se envía hasta que la confirmas.</p></aside>'
-            % (boton('inspector', 'Inspector', PREGUNTA_INSPECTOR, 'Costos, sobrecostos y rescates, con sus documentos', 'lupa'),
-               boton('ambientalista', 'Ambientalista', PREGUNTA_AMBIENTAL, 'La huella ambiental de las megaobras, por estado', 'hoja')))
+            '<p class="mob-puente-tit">Sigue con el Auditor</p><div class="mob-puente-bs">%s</div>'
+            '<p class="mob-puente-nota">La pregunta queda escrita y no se envía hasta que la confirmas.</p></aside>' % bs)
+
+
+def tabs(pestanas):
+    return ''.join(
+        '<a class="mob-tab" role="tab" id="mobTab-%s" href="#%s" aria-controls="%s" aria-selected="%s">%s<span><b>%s</b><small>%s</small></span></a>'
+        % (pid, pid, pid, 'true' if j == 0 else 'false', ico(tr, 20), esc(n), esc(f)) for j, (pid, n, tr, f) in enumerate(pestanas))
+
+
+def panel(pestanas, pid, cuerpo):
+    n = next(p[1] for p in pestanas if p[0] == pid)
+    return ('<section class="mob-panel" id="%s" role="tabpanel" data-mob-panel tabindex="-1" aria-labelledby="mobTab-%s">'
+            '<h2 class="mob-panel-tit">%s</h2>\n%s\n</section>' % (pid, pid, esc(n), cuerpo))
+
+
+def temprano_de(pestanas, prefijos):
+    """El guion del <head>: deja elegida la pestaña de la dirección (o la primera) antes de pintar. prefijos: las anclas
+    que arma una aplicación de adentro ({prefijo: pestaña}); lo demás lo resuelve mo-observatorio.js."""
+    return ('<script>(function () { var p = %s, x = %s, h = location.hash.slice(1), e = p.indexOf(h) >= 0 ? h : \'\'; '
+            'for (var k in x) if (!e && h.indexOf(k) === 0) e = x[k]; '
+            'document.documentElement.setAttribute(\'data-mob\', e || p[0]); })();</script>') % (
+        json.dumps([p[0] for p in pestanas]), json.dumps(prefijos, sort_keys=True))
 
 
 def temprano():
-    """El guion del <head>: deja elegida la pestaña de la dirección (o la primera) antes de pintar. Las respuestas del
-    simulador (#inv-…) abren su pestaña; lo demás lo resuelve mo-observatorio.js buscando dónde vive el ancla."""
-    ids = [p[0] for p in PESTANAS]
-    return ('<script>(function () { var p = %s, h = location.hash.slice(1), e = p.indexOf(h) >= 0 ? h : (h.indexOf(\'inv-\') === 0 ? \'simulador\' : p[0]); '
-            'document.documentElement.setAttribute(\'data-mob\', e); })();</script>') % json.dumps(ids)
+    return temprano_de(PESTANAS, {'inv-': 'simulador'})
+
+
+def auditorias_obras(sm):
+    """Las Auditorías en imágenes de las obras y los rescates del Observatorio, más el panorama: por el id de cada obra,
+    con la misma regla de la tabla (mo_tabla: el AIFA se llama «aifa»)."""
+    import auditorias
+    hay = {a[0] for a in auditorias.AUDITORIAS}
+    ids = ['inversion-megaobras'] + ['aifa' if o['id'] == 'aifa-texcoco' else o['id'] for o in sm['obras']]
+    return [i for i in ids if i in hay]
 
 
 def construir(base, ref):
@@ -197,14 +291,7 @@ def construir(base, ref):
 
     pulso = mo_pulso.bloque(base, ref, ['cifras', 'ritmo'], c)
 
-    tabs = ''.join(
-        '<a class="mob-tab" role="tab" id="mobTab-%s" href="#%s" aria-controls="%s" aria-selected="%s">%s<span><b>%s</b><small>%s</small></span></a>'
-        % (pid, pid, pid, 'true' if j == 0 else 'false', ico(tr, 20), esc(n), esc(f)) for j, (pid, n, tr, f) in enumerate(PESTANAS))
-
-    def panel(pid, cuerpo):
-        n = next(p[1] for p in PESTANAS if p[0] == pid)
-        return ('<section class="mob-panel" id="%s" role="tabpanel" data-mob-panel tabindex="-1" aria-labelledby="mobTab-%s">'
-                '<h2 class="mob-panel-tit">%s</h2>\n%s\n</section>' % (pid, pid, esc(n), cuerpo))
+    obras = _marca_obras(obras, sm, res, grupos)
 
     p1 = (cajon + arranque + '\n' + pulso +
           '<p class="mob-nota">Los dos rescates son deuda que el Estado asumió, no obras. La deuda pública de la Federación, de cada estado y de sus '
@@ -222,8 +309,13 @@ def construir(base, ref):
           _fondo([(AMBIENTE, 'La huella de las megaobras', 'El mapa ambiental, proyecto por proyecto, y quién lo paga'),
                   ('herramienta-ambiente.html', 'Costo Ambiental', 'Lo que el daño ambiental le cuesta al país')]))
 
+    P = PESTANAS
     cuerpo = ('<div class="mt mi mob" id="mtRaiz">\n'
               '<div class="mob-tabs" id="mobTabs" role="tablist" aria-label="Las cuatro vistas del Observatorio">%s</div>\n'
-              '%s\n%s\n%s\n%s\n%s\n</div>'
-              % (tabs, panel('pulso', p1), panel('sexenios', p2), panel('simulador', p3), panel('ambiental', p4), _puente()))
+              '%s\n%s\n%s\n%s\n%s\n%s\n</div>'
+              % (tabs(P), panel(P, 'pulso', p1), panel(P, 'sexenios', p2), panel(P, 'simulador', p3), panel(P, 'ambiental', p4),
+                 relacionadas(auditorias_obras(sm), 'Auditorías en imágenes relacionadas',
+                              'Cada obra y cada rescate tiene su investigación paso a paso, con su expediente. Guárdala en tu portafolio para seguirla.'),
+                 puente([('inspector', 'Inspector', PREGUNTA_INSPECTOR, 'Costos, sobrecostos y rescates, con sus documentos', 'lupa'),
+                         ('ambientalista', 'Ambientalista', PREGUNTA_AMBIENTAL, 'La huella ambiental de las megaobras, por estado', 'hoja')])))
     return _aqui(cuerpo)

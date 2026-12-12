@@ -69,6 +69,8 @@ def es_enciclopedia(archivo, migas):
 PREGUNTA = {'descarga-los-datos.html': 'Descarga los datos',
             # Ronda 83: el Observatorio conserva la pregunta de su herramienta (está en el banco).
             'herramienta-megaobras.html': 'Inversión y Megaobras',
+            # Ronda 84: igual el Observatorio Ambiental.
+            'herramienta-ambiente.html': 'Costo ambiental',
             'preguntas-frecuentes.html': 'Preguntas frecuentes',
             # Ronda 83: «Simulador» a secas llevaba a otra página; esta pregunta sí abre el simulador del Paquete (está en el banco).
             'numeros-paquete-2027-simulador.html': '¿A dónde va el déficit si fallan los supuestos del Paquete 2027?'}

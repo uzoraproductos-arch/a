@@ -15,6 +15,7 @@
   var fichas = Array.prototype.slice.call(raiz.querySelectorAll('.aa-ficha'));
   var actual = 'RAMO';
 
+  var listo = false;
   function ver(ur, foco) {
     if (!D[ur]) return;
     actual = ur;
@@ -25,7 +26,8 @@
     });
     fichas.forEach(function (f) { f.hidden = f.getAttribute('data-ur') !== ur; });
     $('aaCopiado').textContent = '';
-    try { history.replaceState(null, '', location.pathname + location.search + '#aa-' + ur); } catch (e) { /* sin historial */ }
+    // Ronda 84: la dirección solo cambia cuando el lector elige un órgano, no al cargar (el Observatorio Ambiental trae su propia ancla).
+    if (listo) { try { history.replaceState(null, '', location.pathname + location.search + '#aa-' + ur); } catch (e) { /* sin historial */ } }
     if (foco) {
       var f = $('aa-' + ur);
       if (f && f.scrollIntoView) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -71,4 +73,5 @@
 
   var m = /^#aa-([A-Z0-9]+)$/.exec(location.hash || '');
   ver(m && D[m[1]] ? m[1] : 'RAMO', false);
+  listo = true;
 })();
