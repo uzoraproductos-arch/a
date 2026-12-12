@@ -592,7 +592,7 @@ def pagina(a, sello):
 </html>
 '''.format(csp=seguridad.meta(), titulo_doc=seo.titulo_auditoria(titulo), articulo=seo.articulo(archivo(id_), titulo, pregunta, img), pregunta_attr=esc_attr(pregunta), favicon=FAVICON,
            sello=sello, cabecera=cabecera(archivo(id_), sello, archivo(id_)), img=img, alt=esc_attr(alt), nota_img=nota_img,
-           titulo=titulo, badge=badge, pregunta=pregunta, id=id_, otras=otras(id_), temas=temas(id_), extra=extra, ruta=ruta(id_), lectura=lectura(id_), guarda=unido(id_, titulo), servicio=expediente_puerta(id_, titulo) + '\n' + servicio(titulo) + _canal(),
+           titulo=titulo, badge=badge, pregunta=pregunta, id=id_, otras=otras(id_), temas=temas(id_), extra=extra, ruta=ruta(id_), lectura=lectura(id_), guarda=unido(id_, titulo), servicio=expediente_puerta(id_, titulo) + '\n' + servicio(titulo, id_) + _canal(),
            sociales=sociales(archivo(id_), re.sub('<[^>]+>', '', titulo) + ' · Auditavisión', pregunta, img))
 
 
@@ -641,16 +641,182 @@ def expediente_puerta(id_, titulo=''):
                                  centro_liga(v['canal'][0]), ico(v['canal'][2], 18), v['canal'][1])
 
 
-def servicio(titulo):
-    """El servicio pertinente de cada investigacion (propuesta de Astra,
-    punto 8): lleva al formulario de servicios.html con el tema escrito."""
+# Ronda 88: de la lectura a la acción. El mapa único de cada investigación al servicio que le toca:
+# id: (servicio de SERVICIOS, frase de acción, pregunta del banco del Auditor, ¿lleva el aviso de «señal, no acusación»?).
+# La pregunta debe estar en preguntas_auditor.json y abrir una herramienta de ESE servicio (o su ficha): así la respuesta
+# trae la tarjeta de su portal y, en el Modo Inspector, la herramienta va incluida (Ronda 57). Aquí no va ni un número:
+# lo que gasta cada acción se lee de monetizacion.consumo(). Leer la investigación nunca gasta.
+_ESC = 'Arma tu propio escenario con las obras y los rescates de la base: es un escenario, nunca un pronóstico.'
+_PROV = 'Revisa a una empresa en el catálogo de contratos y en las listas oficiales, con su documento.'
+_LUGAR = 'Revisa lo que le entra, lo que gasta y lo que debe tu estado o tu municipio.'
+_EXP = 'Conoce qué entrega un expediente de investigación antes de pedir el tuyo.'
+AUDITORIA_SERVICIO = {
+    'tren-maya': ('escenarios', 'Compara lo que costó esta obra con lo aprobado y con las demás megaobras.', '¿Cuánto costó el Tren Maya?', False),
+    'dos-bocas': ('escenarios', 'Compara lo que costó esta obra con lo aprobado y con las demás megaobras.', '¿Cuánto costó Dos Bocas?', False),
+    'aifa': ('escenarios', 'Compara lo que costó esta obra con lo aprobado y con las demás megaobras.', '¿Cuánto costó el AIFA?', False),
+    'tren-toluca': ('escenarios', 'Compara lo que costó esta obra con lo aprobado y con las demás megaobras.', '¿Cuánto cuesta el Tren Interurbano México-Toluca?', False),
+    'fobaproa': ('escenarios', 'Mira lo que cuesta este rescate junto a las obras y los demás rescates de la base.', '¿Cuánto nos cuesta el FOBAPROA?', False),
+    'farac-carretero': ('escenarios', _ESC, 'Haz tu propia investigación', False),
+    'megafarmacia': ('escenarios', _ESC, 'Haz tu propia investigación', False),
+    'agronitrogenados': ('escenarios', _ESC, 'Haz tu propia investigación', False),
+    'fertinal': ('escenarios', _ESC, 'Haz tu propia investigación', False),
+    'estela-luz': ('escenarios', _ESC, 'Haz tu propia investigación', False),
+    'refineria-tula': ('escenarios', _ESC, 'Haz tu propia investigación', False),
+    'enciclomedia': ('escenarios', _ESC, 'Haz tu propia investigación', False),
+    'inversion-megaobras': ('escenarios', _ESC, 'Haz tu propia investigación', False),
+    'crisis-ambiental': ('escenarios', 'Revisa las crisis ambientales de tu entidad y lo que se gasta frente a lo que cuesta el daño.', 'Crisis ambientales', False),
+    'guaymas-gas': ('escenarios', 'Revisa los proyectos con alerta ambiental y de dónde sale su dinero.', 'Auditor ambiental', False),
+    'deuda-soberana': ('radiografia', _LUGAR, '¿Cuánto debe Jalisco?', False),
+    'deuda-congreso-2027': ('radiografia', _LUGAR, '¿Cuánto debe Jalisco?', False),
+    'lego-cienega': ('radiografia', _LUGAR, '¿Cuánto debe Nuevo León?', False),
+    'ramo-33': ('radiografia', _LUGAR, '¿Cuánto le llega a Oaxaca de la Federación?', False),
+    'seguro-popular': ('radiografia', _LUGAR, '¿Cuánto le llega a Oaxaca de la Federación?', False),
+    'ine-contratos': ('diligencia', _PROV, 'Catálogo histórico de contratistas', True),
+    'medicamentos-imss': ('diligencia', _PROV, 'Catálogo histórico de contratistas', True),
+    'publicidad-oficial': ('diligencia', _PROV, 'Catálogo histórico de contratistas', True),
+    'contratos-69b': ('diligencia', 'Revisa si tu proveedor está en la lista del SAT y qué contratos públicos tiene.', '¿Mi proveedor está en la lista negra del SAT?', True),
+    'bunker-garcia-luna': ('expediente', _EXP, '¿Qué me entregan si contrato el expediente de investigación?', False),
+    'huachicol-fiscal': ('expediente', _EXP, '¿Qué me entregan si contrato el expediente de investigación?', True),
+    'imss-bienestar-proveedores': ('expediente', _EXP, '¿Qué me entregan si contrato el expediente de investigación?', True),
+    'antilavado-inmobiliario': ('gobernanza', 'Simula tu operación y mira la estructura de cumplimiento que te pide la ley antilavado.',
+                                '¿Qué estructura de cumplimiento antilavado necesita una inmobiliaria?', False),
+    'fraude-mexico': ('simulacion', 'Antes de firmar por una casa, revisa con quién firmas, su predial y el contexto del lugar.',
+                      'Voy a comprar casa en Zapopan, ¿qué reviso?', True),
+    'reforma-fiscal-2027': ('simulacion', 'Simula tu caso con las reglas de hoy y con las que rigen desde el año que viene.',
+                            '¿Me conviene el RESICO o actividad empresarial?', False),
+    'salario-recaudacion': ('simulacion', 'Haz la cuenta de tu sueldo: lo que te retienen y a dónde va.', 'Dame mi estado de cuenta cívico', False),
+}
+AVISO_SENAL = ('Una coincidencia en una lista oficial es una señal para revisar, nunca una acusación ni una sentencia; '
+               'tener contratos con el gobierno no es una irregularidad.')
+CIERRE_TIT = '¿Quieres revisar tu propio caso?'
+_VENTA = re.compile(r'\b(compra(r|s|lo)?|paga(r|s|lo)?|pago|precio|vende(r|mos)?|venta)\b', re.I)
+
+
+def _banco():
+    return {p['q']: p for p in json.load(open(os.path.join(RAIZ, 'herramientas', 'preguntas_auditor.json'), encoding='utf-8'))['preguntas']}
+
+
+def _valida_cierre():
+    """Detiene la generación si el mapa no cubre a las investigaciones, si un servicio no existe, si la pregunta no está en
+    el banco o no abre una herramienta de ese servicio, o si alguien escribió un número o una palabra de venta."""
+    import apartados
+    import servicios_planes as sp
+    ids = [a[0] for a in AUDITORIAS]
+    if sorted(AUDITORIA_SERVICIO) != sorted(ids):
+        raise SystemExit('auditorias.py: AUDITORIA_SERVICIO no trae a las mismas investigaciones. Revisa: %s' % ', '.join(sorted(set(ids) ^ set(AUDITORIA_SERVICIO))))
+    srv = {x[0] for x in apartados.SERVICIOS}
+    banco = _banco()
+    for i, (sid, frase, q, senal) in sorted(AUDITORIA_SERVICIO.items()):
+        if sid not in srv:
+            raise SystemExit('auditorias.py: el servicio «%s» de %s no existe en SERVICIOS' % (sid, i))
+        if q not in banco:
+            raise SystemExit('auditorias.py: la pregunta de %s no está en preguntas_auditor.json: %s' % (i, q))
+        ir = banco[q].get('ir')
+        ir = ir[0] if isinstance(ir, list) else (ir or '')
+        pg = re.split('[#?]', ir)[0]
+        toca = (sp.PORTAL.get(pg, ('',))[0] == sid or pg == 'servicio-%s.html' % sid
+                or (pg == sp.SV_REVISA and re.search(r'[?&]s=%s\b' % sid, ir)))
+        if not toca:
+            raise SystemExit('auditorias.py: la pregunta de %s abre %s, que no es del servicio «%s»' % (i, ir, sid))
+        for t in (frase, q):
+            if re.search(r'\d', t):
+                raise SystemExit('auditorias.py: el cierre de %s trae un número escrito a mano: %s' % (i, t))
+        if _VENTA.search(frase):
+            raise SystemExit('auditorias.py: la frase de %s habla de comprar o pagar: %s' % (i, frase))
+    if re.search(r'\d', AVISO_SENAL + CIERRE_TIT):
+        raise SystemExit('auditorias.py: el aviso del cierre trae un número')
+
+
+def _tk(n):
+    return '%d token%s' % (n, '' if n == 1 else 's')
+
+
+def servicio(titulo, id_=None):
+    """Ronda 88: el bloque de cierre «¿Quieres revisar tu propio caso?», al pie de cada investigación. Tres salidas:
+    el servicio que le toca, por el Auditor en Modo Inspector y con la pregunta lista para confirmar (&listo=1: nada se
+    gasta hasta que el lector la envía, y la herramienta de su tarjeta va incluida); el documento sellado de esta
+    investigación; y la investigación por encargo, que se cotiza (la liga de siempre). Ningún número se escribe:
+    lo que gasta cada acción sale de monetizacion.consumo(). Leer la investigación y sus fuentes es siempre gratis."""
     from urllib.parse import quote
+    from auditor_bento import ico
+    import apartados
+    import monetizacion as mo
     tema = re.sub('<[^>]+>', '', titulo)
-    return ('      <aside class="au-servicio" aria-label="Servicio de investigación">\n'
-            '        <p><b>🔎 ¿Necesitas ir más a fondo en este caso?</b> Podemos hacer por encargo una investigación documental '
-            'con la misma regla de esta página: cada cifra con su documento. La consulta sigue siendo gratuita.</p>\n'
-            '        <a class="camino-ir" href="servicios-cotiza.html?tema=%s#solicitud">Solicita una investigación ➔</a>\n'
-            '      </aside>') % quote(tema)
+    a = next(x for x in AUDITORIAS if x[0] == id_)
+    sid, frase, q, senal = AUDITORIA_SERVICIO[id_]
+    nom = next(x[2] for x in apartados.SERVICIOS if x[0] == sid)
+    doc = next(t for k, t, _n in mo.PRECIO_FUNDADOR['consumo'] if k == 'dictamen')
+    insp = '%s?modo=inspector&amp;q=%s&amp;listo=1' % (CHAT, quote(q))
+    sello = '%s?modo=%s&amp;q=%s&amp;listo=1' % (CHAT, MODO_PORTADA, quote(html.unescape(a[6])))
+    aviso = ('\n            <p class="au-cierre-aviso">%s<span>%s</span></p>' % (ico('info', 16), html.escape(AVISO_SENAL))) if senal else ''
+    return ('      <section class="au-cierre" data-servicio="{sid}" aria-labelledby="auCierreTit">\n'
+            '        <h2 class="au-cierre-tit" id="auCierreTit">{tit}</h2>\n'
+            '        <p class="au-cierre-libre">Leer esta investigación y sus fuentes oficiales es siempre abierto y gratuito. '
+            'Los tokens corresponden al trabajo de revisar tu caso o de sellar un documento, nunca al dato público.</p>\n'
+            '        <div class="au-cierre-ops">\n'
+            '          <article class="au-cierre-op au-cierre-uno">\n'
+            '            <h3>{i1}<span>{nom}</span></h3>\n'
+            '            <p>{frase}</p>\n'
+            '            <a class="au-cierre-ir" href="{insp}">Revisarlo en el Modo Inspector</a>\n'
+            '            <p class="au-cierre-tk"><b>{tk_i}</b> · incluye la herramienta de su tarjeta, sin gastar otra vez</p>\n'
+            '            <p class="au-cierre-nota">La pregunta llega escrita como ejemplo y no se envía sola: cámbiala por tu caso; nada se gasta hasta que la confirmas.</p>{aviso}\n'
+            '          </article>\n'
+            '          <article class="au-cierre-op">\n'
+            '            <h3>{i2}<span>{doc}</span></h3>\n'
+            '            <p>Lleva esta investigación al Auditor y genera su documento con folio y huella, para citarlo. No es un documento oficial.</p>\n'
+            '            <a class="au-cierre-ir au-cierre-ir2" href="{sello}">Llevarla al Auditor</a>\n'
+            '            <p class="au-cierre-tk"><b>{tk_d}</b> por el documento · {tk_p} por la pregunta</p>\n'
+            '          </article>\n'
+            '          <article class="au-cierre-op">\n'
+            '            <h3>{i3}<span>Investigación a la medida</span></h3>\n'
+            '            <p>Una investigación documental por encargo, con la misma regla de esta página: cada cifra con su documento.</p>\n'
+            '            <a class="au-cierre-ir au-cierre-ir2" href="servicios-cotiza.html?tema={tema}#solicitud">Solicitar una investigación</a>\n'
+            '            <p class="au-cierre-tk">Se cotiza por escrito antes de empezar</p>\n'
+            '          </article>\n'
+            '        </div>\n'
+            '      </section>').format(sid=sid, tit=CIERRE_TIT, i1=ico('lupa', 20), nom=html.escape(nom), frase=html.escape(frase), insp=insp,
+                                      tk_i=_tk(mo.consumo('inspector')), aviso=aviso, i2=ico('documento', 20), doc=html.escape(doc),
+                                      sello=sello, tk_d=_tk(mo.consumo('dictamen')), tk_p=_tk(mo.consumo('pregunta')),
+                                      i3=ico('carpeta', 20), tema=quote(tema))
+
+
+def prueba():
+    """Ronda 88: el mapa cuadra y cada página generada trae su bloque de cierre una sola vez, con lo que gasta cada acción
+    leído de la tabla del Precio Fundador, sin palabras de venta y sin emojis."""
+    import monetizacion as mo
+    from urllib.parse import quote
+    _valida_cierre()
+    mal = []
+    emoji = re.compile('[\U0001F000-\U0001FAFF☀-➿⬀-⯿️]')
+    for a in AUDITORIAS:
+        d = open(os.path.join(RAIZ, archivo(a[0])), 'rb').read().decode('utf-8')
+        m = re.findall(r'<section class="au-cierre".*?</section>', d, re.S)
+        if len(m) != 1:
+            mal.append('%s: el bloque de cierre aparece %d veces' % (archivo(a[0]), len(m)))
+            continue
+        b = m[0]
+        sid, _f, q, senal = AUDITORIA_SERVICIO[a[0]]
+        tx = html.unescape(re.sub('<[^>]+>', ' ', b))
+        nums = sorted(set(re.findall(r'\d+', tx)))
+        ok = sorted({str(mo.consumo(k)) for k in ('inspector', 'dictamen', 'pregunta')} | {'256'})
+        if [n for n in nums if n not in ok]:
+            mal.append('%s: el cierre trae un número que no sale de la tabla: %s' % (archivo(a[0]), nums))
+        for k in ('inspector', 'dictamen', 'pregunta'):
+            if _tk(mo.consumo(k)) not in tx:
+                mal.append('%s: el cierre no dice lo que gasta «%s»' % (archivo(a[0]), k))
+        if _VENTA.search(tx) or '$' in tx:
+            mal.append('%s: el cierre habla de comprar, pagar o trae un monto' % archivo(a[0]))
+        if emoji.search(b):
+            mal.append('%s: el cierre trae un emoji' % archivo(a[0]))
+        if 'modo=inspector&amp;q=%s&amp;listo=1' % quote(q) not in b or b.count('listo=1') != 2:
+            mal.append('%s: las ligas al Auditor no llevan la pregunta lista para confirmar' % archivo(a[0]))
+        if 'data-servicio="%s"' % sid not in b or ('siempre abierto y gratuito' not in tx) or (senal != (AVISO_SENAL in tx)):
+            mal.append('%s: el cierre no trae su servicio, su línea de lectura gratuita o su aviso' % archivo(a[0]))
+    for x in mal:
+        print('ERROR: ' + x)
+    print('cierre de las Auditorías en imágenes: %d páginas, %d fallas' % (len(AUDITORIAS), len(mal)))
+    return 1 if mal else 0
+
 
 # Desde el 23-10-2026 (pedido del autor) cada imagen de la portada abre el
 # chat del Auditor con la pregunta de la diapositiva escrita: el lector la
@@ -811,9 +977,15 @@ def portada():
 
 def generar(sello):
     _valida_canales()
+    _valida_cierre()
     for a in AUDITORIAS:
         texto = pagina(a, sello).replace('\r\n', '\n').replace('\n', '\r\n')
         texto = __import__('traslado').sin_privadas(texto)
         open(os.path.join(RAIZ, archivo(a[0])), 'wb').write(texto.encode('utf-8'))
     print('auditorías en imágenes: %d páginas generadas con el sello %s' % (len(AUDITORIAS), sello))
     return portada()
+
+
+if __name__ == '__main__':
+    import sys
+    sys.exit(prueba() if '--prueba' in sys.argv else 0)

@@ -136,6 +136,8 @@ def main():
     revisiones.append(('lo que leen los buscadores', lambda: corre('prueba_seo.py')))
     revisiones.append(('el Auditor sobre la propia plataforma', lambda: corre('identidad_auditor.py', '--prueba')))
     revisiones.append(('auditorías armadas con la base', lambda: corre('auditorias_base.py', '--prueba')))
+    # Ronda 88: el bloque de cierre de cada Auditoría en imágenes (su servicio, su pregunta del banco y lo que gasta, de la tabla).
+    revisiones.append(('cierre de las Auditorías en imágenes', lambda: corre('auditorias.py', '--prueba')))
     # Ronda 41: el Auditor calcula al vuelo y el anonimizador del buzón (fiscal_calculo.py).
     revisiones.append(('calculador y anonimizador', lambda: corre('fiscal_calculo.py', '--prueba')))
     # Ronda 42: el agente lector de auditor-ia (sus tres herramientas, el tope de rondas y el candado de cifras), sin red.
