@@ -5,7 +5,7 @@ historia completa de cada decisión en [CONTEXT.md](CONTEXT.md), que pasa de
 7,000 renglones: aquí va solo lo que necesitas para no repetir trabajo ni
 pisar el de otro. **Se actualiza en el mismo commit que cambia lo que dice.**
 
-Última actualización: 09-12-2026 · sello `20261209d` · rama `claude/funny-turing-imtm54`.
+Última actualización: 12-12-2026 · sello `20261212e` · rama `claude/funny-turing-imtm54`.
 
 ## Antes de empezar y antes de empujar
 
@@ -41,6 +41,7 @@ que necesita navegador.
 
 ## Lo último que entró
 
+- **12-12-2026, sello 20261212e.** **Ronda 87**: **las diez dimensiones del Planisferio tienen su destino insignia** (`INSIGNIA` de `traslado.py`; `traslado.py --prueba` se detiene si una se queda sin él), **cada servicio declara todas las dimensiones que toca** (`EXPLORA` de `servicios_planes.py`, ahora con tuplas: la barra «Explora este tema en la plataforma» y la ficha de cada servicio las enseñan) y **el Modo Inspector y «Herramientas del Auditor» dejan el formato anterior**: `herramienta-inspector.html` es una estación con sus herramientas por familia y el filtro en 3 vías (`insp_estacion.py`), y `numeros-herramientas-del-auditor.html` presenta las seis puertas de hoy. Toda la familia del Modo Inspector lleva el encabezado limpio (`CAB_LIMPIA`); el dictamen conserva el suyo. Sin cifras nuevas.
 - **12-12-2026, sello 20261212d.** **Ronda 86**: **cuentas por correo** (sin contraseña, opcionales: `mi-cuenta.html`), **billetera de tokens en la nube** (el saldo vive en la base y solo lo mueven sus funciones; la conciliación del saldo del navegador es una sola vez y con tope comprobado) y **Mercado Pago México en modo pruebas** (`mp-checkout` y `mp-webhook`: el monto nunca sale del navegador, la notificación se valida por su firma y cada pago se acredita una vez). `MONETIZACION` sigue apagado: solo la administración prueba, con llaves de prueba, en la hoja «Pagos» del panel. El aviso de privacidad lo explica en `#cuentas-pagos`. Integrarla sube la migración `20261212000001` y despliega las dos funciones.
 - **12-12-2026, sello 20261212c.** **Ronda 85**: `herramienta-calculadora.html` es la **Estación Ciudadana y Patrimonial** (`cc_estacion.py`, con el molde de los Observatorios): cuatro pestañas (`#sueldo`, `#patrimonio`, `#deuda`, `#presupuesto`) con el bloque entero del ticket, el finiquito, el predial, el inmueble, la bolsa, el reloj y «Reparte el presupuesto»; «Tú contra ellos» y el Estado de cuenta administrativo van como tarjetas. En la Estación, los escenarios de un toque del ticket son solo los oficiales. Destino insignia de las dimensiones financiera y de deuda, herramienta del portal (`simulacion`), encabezado limpio para toda la familia y sin emojis. Las aplicaciones no cambiaron.
 - **12-12-2026, sello 20261212b.** **Ronda 84**: `herramienta-ambiente.html` es el **Observatorio Ambiental** (cuatro pestañas con el bloque entero de sus seis aplicaciones y los proyectos del mapa ambiental); el **filtro en 3 vías** (vistas listas, selección múltiple y búsqueda libre: `filtros3.js`) entra a Megaobras y al cruce ambiental, y el Inspector de Servicios suma «Otro (escribir caso propio)»; los dos Observatorios traen la banda de **Auditorías en imágenes relacionadas** con «Guardar en mi portafolio». Ninguna cifra cambió.

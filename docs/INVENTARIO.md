@@ -256,7 +256,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `herramienta-inspector-resultados.html` | Revisa tu estado de resultados · Auditavisión | apartados.py | 54 | 0 | 1 | 3 | 1 |
 | `herramienta-inspector-riesgos.html` | Tu matriz de riesgos documentales · Auditavisión | apartados.py | 60 | 0 | 3 | 2 | 1 |
 | `herramienta-inspector-verifica.html` | Verifica un estado de cuenta · Auditavisión | apartados.py | 54 | 0 | 1 | 1 | 1 |
-| `herramienta-inspector.html` | Modo Inspector · Auditavisión | apartados.py | 69 | 0 | 1 | 1 | 1 |
+| `herramienta-inspector.html` | Modo Inspector · Auditavisión | apartados.py | 122 | 0 | 1 | 1 | 1 |
 | `herramienta-megaobras-cero.html` | Las cuatro cifras y los rescates · Auditavisión | apartados.py | 64 | 0 | 36 | 56 | 8 |
 | `herramienta-megaobras-investiga.html` | Haz tu propia investigación · Auditavisión | apartados.py | 125 | 0 | 60 | 95 | 23 |
 | `herramienta-megaobras-pulso-calculo.html` | Cómo se calcula · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
@@ -330,7 +330,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `numeros-gasto-si-fuera-de.html` | Si el presupuesto fuera de… · Auditavisión | apartados.py | 62 | 0 | 1 | 2 | 1 |
 | `numeros-gasto-simulador-contable.html` | El simulador contable · Auditavisión | apartados.py | 54 | 0 | 1 | 1 | 1 |
 | `numeros-gasto-tres-presupuestos.html` | Los tres presupuestos · Auditavisión | apartados.py | 60 | 0 | 3 | 3 | 1 |
-| `numeros-herramientas-del-auditor.html` | Herramientas del Auditor · Auditavisión | apartados.py | 51 | 0 | 2 | 2 | 2 |
+| `numeros-herramientas-del-auditor.html` | Herramientas del Auditor · Auditavisión | apartados.py | 54 | 0 | 1 | 1 | 1 |
 | `numeros-ingreso-accesorios.html` | Accesorios de impuestos · Auditavisión | apartados.py | 55 | 0 | 2 | 2 | 1 |
 | `numeros-ingreso-aprovechamientos.html` | Aprovechamientos · Auditavisión | apartados.py | 55 | 0 | 2 | 2 | 1 |
 | `numeros-ingreso-comercio-exterior.html` | Comercio exterior · Auditavisión | apartados.py | 55 | 0 | 2 | 2 | 1 |
@@ -509,9 +509,9 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-dgo-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 70 | 0 | 11 | 5 | 1 |
 | `planisferio-dgo.html` | Durango · Auditavisión | apartados.py | 64 | 0 | 3 | 3 | 2 |
 | `planisferio-dim-administracion.html` | Administración pública · todo lo de esta dimensión · Auditavisión | apartados.py | 81 | 0 | 1 | 1 | 1 |
-| `planisferio-dim-ambiental.html` | Ambiental · todo lo de esta dimensión · Auditavisión | apartados.py | 67 | 0 | 1 | 1 | 1 |
+| `planisferio-dim-ambiental.html` | Ambiental · todo lo de esta dimensión · Auditavisión | apartados.py | 66 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-deuda.html` | Deuda · todo lo de esta dimensión · Auditavisión | apartados.py | 47 | 0 | 1 | 1 | 1 |
-| `planisferio-dim-financiera.html` | Financiera · todo lo de esta dimensión · Auditavisión | apartados.py | 139 | 0 | 1 | 1 | 1 |
+| `planisferio-dim-financiera.html` | Financiera · todo lo de esta dimensión · Auditavisión | apartados.py | 138 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-inversion.html` | Inversión · todo lo de esta dimensión · Auditavisión | apartados.py | 52 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-judicial.html` | Judicial · todo lo de esta dimensión · Auditavisión | apartados.py | 89 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-legislativa.html` | Legislativa · todo lo de esta dimensión · Auditavisión | apartados.py | 50 | 0 | 1 | 1 | 1 |
@@ -868,7 +868,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-zac-salud.html` | Su salud pública · Auditavisión | apartados.py | 67 | 0 | 20 | 12 | 4 |
 | `planisferio-zac-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 70 | 0 | 11 | 5 | 1 |
 | `planisferio-zac.html` | Zacatecas · Auditavisión | apartados.py | 64 | 0 | 3 | 3 | 2 |
-| `planisferio.html` | Planisferio · Auditavisión | apartados.py | 206 | 0 | 114 | 74 | 9 |
+| `planisferio.html` | Planisferio · Auditavisión | apartados.py | 204 | 0 | 114 | 74 | 9 |
 | `pld-simulador-antilavado.html` | Simulador antilavado LFPIORPI para inmobiliarias · Auditavisión | apartados.py | 76 | 0 | 95 | 14 | 6 |
 | `preguntas-frecuentes.html` | Preguntas Frecuentes · Auditavisión | apartados.py | 53 | 0 | 1 | 1 | 1 |
 | `radar-como-leer.html` | Cómo leer estos números · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
@@ -883,21 +883,21 @@ La Enciclopedia queda fuera porque está congelada.
 | `radar-presupuesto-en-curso.html` | Hoy: el presupuesto en curso · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
 | `radar-reloj.html` | El reloj de cada administración · Auditavisión | apartados.py | 53 | 0 | 1 | 1 | 1 |
 | `radar-tablero.html` | El tablero · Auditavisión | apartados.py | 53 | 0 | 1 | 1 | 1 |
-| `servicio-capacitacion.html` | Talleres y capacitación · Auditavisión | apartados.py | 97 | 0 | 1 | 1 | 1 |
-| `servicio-contrapartes.html` | Revisión de tu cartera de contrapartes · Auditavisión | apartados.py | 120 | 0 | 1 | 1 | 1 |
-| `servicio-diligencia.html` | Revisión de un proveedor · Auditavisión | apartados.py | 123 | 0 | 1 | 1 | 1 |
-| `servicio-entrega.html` | Lo que recibes: kit de entrega-recepción · Auditavisión | apartados.py | 102 | 0 | 1 | 1 | 1 |
-| `servicio-escenarios.html` | Escenarios del presupuesto y de las obras · Auditavisión | apartados.py | 105 | 0 | 1 | 1 | 1 |
-| `servicio-expediente.html` | Expediente de investigación · Auditavisión | apartados.py | 106 | 0 | 1 | 1 | 1 |
-| `servicio-facturas.html` | Revisión de facturas por lote · Auditavisión | apartados.py | 117 | 0 | 1 | 1 | 1 |
-| `servicio-gobernanza.html` | Gobernanza documental y cumplimiento · Auditavisión | apartados.py | 127 | 0 | 1 | 1 | 1 |
-| `servicio-licencia.html` | Licencia de las herramientas · Auditavisión | apartados.py | 100 | 0 | 1 | 1 | 1 |
-| `servicio-nomina.html` | Revisión de nómina · Auditavisión | apartados.py | 122 | 0 | 1 | 1 | 1 |
-| `servicio-radiografia.html` | Radiografía de tu municipio o de tu estado · Auditavisión | apartados.py | 106 | 0 | 1 | 1 | 1 |
-| `servicio-revision.html` | Revisión documental puntual · Auditavisión | apartados.py | 101 | 0 | 1 | 1 | 1 |
-| `servicio-seguimiento.html` | Vigía y seguimiento periódico · Auditavisión | apartados.py | 123 | 0 | 3 | 6 | 1 |
-| `servicio-simulacion.html` | Simulación de tu caso · Auditavisión | apartados.py | 121 | 0 | 1 | 1 | 1 |
-| `servicio-temporada.html` | Licencia de temporada para redacciones · Auditavisión | apartados.py | 101 | 0 | 1 | 1 | 1 |
+| `servicio-capacitacion.html` | Talleres y capacitación · Auditavisión | apartados.py | 99 | 0 | 1 | 1 | 1 |
+| `servicio-contrapartes.html` | Revisión de tu cartera de contrapartes · Auditavisión | apartados.py | 123 | 0 | 1 | 1 | 1 |
+| `servicio-diligencia.html` | Revisión de un proveedor · Auditavisión | apartados.py | 126 | 0 | 1 | 1 | 1 |
+| `servicio-entrega.html` | Lo que recibes: kit de entrega-recepción · Auditavisión | apartados.py | 106 | 0 | 1 | 1 | 1 |
+| `servicio-escenarios.html` | Escenarios del presupuesto y de las obras · Auditavisión | apartados.py | 109 | 0 | 1 | 1 | 1 |
+| `servicio-expediente.html` | Expediente de investigación · Auditavisión | apartados.py | 109 | 0 | 1 | 1 | 1 |
+| `servicio-facturas.html` | Revisión de facturas por lote · Auditavisión | apartados.py | 119 | 0 | 1 | 1 | 1 |
+| `servicio-gobernanza.html` | Gobernanza documental y cumplimiento · Auditavisión | apartados.py | 130 | 0 | 1 | 1 | 1 |
+| `servicio-licencia.html` | Licencia de las herramientas · Auditavisión | apartados.py | 102 | 0 | 1 | 1 | 1 |
+| `servicio-nomina.html` | Revisión de nómina · Auditavisión | apartados.py | 124 | 0 | 1 | 1 | 1 |
+| `servicio-radiografia.html` | Radiografía de tu municipio o de tu estado · Auditavisión | apartados.py | 110 | 0 | 1 | 1 | 1 |
+| `servicio-revision.html` | Revisión documental puntual · Auditavisión | apartados.py | 104 | 0 | 1 | 1 | 1 |
+| `servicio-seguimiento.html` | Vigía y seguimiento periódico · Auditavisión | apartados.py | 125 | 0 | 3 | 6 | 1 |
+| `servicio-simulacion.html` | Simulación de tu caso · Auditavisión | apartados.py | 123 | 0 | 1 | 1 | 1 |
+| `servicio-temporada.html` | Licencia de temporada para redacciones · Auditavisión | apartados.py | 104 | 0 | 1 | 1 | 1 |
 | `servicios-calendario.html` | Calendario · Auditavisión | apartados.py | 55 | 0 | 1 | 1 | 1 |
 | `servicios-catalogo.html` | Catálogo · Auditavisión | apartados.py | 129 | 0 | 1 | 1 | 1 |
 | `servicios-como-se-cobra.html` | Cómo se cobra · Auditavisión | apartados.py | 84 | 0 | 1 | 1 | 1 |

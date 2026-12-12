@@ -1236,6 +1236,22 @@ def herramienta_modulo(h, n, i, bloque=None):
     }
 
 
+def inspector_portada(hp, h):
+    """Ronda 87 (12-12-2026): la portada del Modo Inspector es una estación (herramientas/insp_estacion.py): sus
+    herramientas por la familia de su servicio, con el filtro en 3 vías y, en cada una, su página, su portal en el
+    Inspector de Servicios y la pregunta lista en el Auditor. Ya no es la lista numerada de «las N aplicaciones»."""
+    import insp_estacion as ie
+    import modos as _md
+    hp['lema'] = 'Modo Inspector · estación de investigación'
+    hp['entrada'] = '<b>%s.</b> %s' % (h[4], h[5])
+    hp['secciones'][0].update({'id': 'apps', 'titulo': 'Las herramientas del Modo Inspector', 'texto': '', 'sin_cab': True,
+                               'bloque': ie.construir(h, SERVICIOS, LINEAS, PERFILES, modulo_archivo,
+                                                      lambda pag, nom: _md.PREGUNTA.get(pag, nom))})
+    hp['estilos'] = list(ie.ESTILOS)
+    hp['scripts'] = list(ie.SCRIPTS)
+    return hp
+
+
 def megaobras_portada(hp, base, ref):
     """Ronda 83 (11-12-2026): la portada de Inversión y Megaobras es el Observatorio, una estación en cuatro pestañas
     (herramientas/mo_observatorio.py) armada con los bloques de sus aplicaciones, que siguen vivas. Ya no es la lista
@@ -4203,6 +4219,16 @@ def servicio_paginas(comun):
                 '<li><a href="marco-legal.html">Marco Legal Hacendario</a></li><li><a href="expedientes-investigacion.html">Expedientes de control interno</a></li>'),
             '        </div>',
             '        ' + DIC_ENLACE])
+        # Ronda 87: las dimensiones del Planisferio que toca el servicio (servicios_planes.EXPLORA), las mismas de la barra
+        # de servicios-revisa.html: cada una pasa por el chat de Servicios, y la del Auditor queda lista, sin enviarse.
+        import planisferio as _plx, modos as _mdx
+        _spx = __import__('servicios_planes')
+        _dims = {d[0]: d[2] for d in _plx.DIMENSIONES}
+        _spx.revisa_explora(SERVICIOS, _dims, _mdx.MODOS_NOMBRE)
+        explora = '<ul class="sv-fx-exp">%s</ul>' % ''.join(
+            '<li><a href="%s">%s</a></li>' % (esc_attr(lg), html.escape(t))
+            for t, lg in _spx.explora_dims(sid, _dims, _mdx.MODOS_NOMBRE, sf.por_auditor) +
+            [_spx.explora_auditor(sid, SV_ENTRADA[sid][3][0], _mdx.MODOS_NOMBRE, sf.CHAT)])
         usa = [p for p in PERFILES if sid in p[4]]
         riesgos = [r for r in RIESGOS if sid in r[4]]
         quienes = ''
@@ -4218,6 +4244,9 @@ def servicio_paginas(comun):
                  'texto': 'Ejemplos de redacción, sin cifras ni nombres. Toca uno y cámbialo a tu caso.', 'bloque': ejemplos},
                 {'id': 'auditor', 'titulo': 'Pregúntale al Auditor', 'pre': 'En el chat', 'tarjetas': [],
                  'texto': 'Preguntas que el chat ya contesta sobre este tema. Cada una abre con su modo; si su respuesta cita datos, trae «Generar dictamen».', 'bloque': auditor},
+                {'id': 'explora', 'titulo': 'Explora este tema en la plataforma', 'pre': 'En el Planisferio', 'tarjetas': [],
+                 'texto': 'Las dimensiones del Planisferio que toca este servicio y su modo del Auditor. La pregunta queda escrita y no se envía hasta que la confirmas.',
+                 'bloque': explora},
                 {'id': 'fundamento', 'titulo': 'Su fundamento, en la Biblioteca del Erario', 'pre': 'La ley y los términos', 'tarjetas': [],
                  'texto': 'Los términos del Diccionario, las leyes y documentos de Referencias y las páginas de la Enciclopedia en que se apoya este servicio.',
                  'bloque': biblio}]
@@ -4598,7 +4627,9 @@ SIN_EMOJI = tuple(b[0] for b in BIB_PARTES) + ('participa.html', 'agora.html', '
              # Ronda 85: la Estación Ciudadana y Patrimonial, igual.
              'herramienta-calculadora.html',
              # Ronda 86: la página de la cuenta por correo.
-             'mi-cuenta.html')
+             'mi-cuenta.html',
+             # Ronda 87: la estación del Modo Inspector y las puertas del Auditor.
+             'herramienta-inspector.html', NUMEROS_HERR)
 EMOJI_RE = '(?:[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u2300-\u23FF][\uFE0F\u200D]*)+'
 
 
@@ -7710,11 +7741,19 @@ def numeros_preparar():
     # llamara Herramientas del Auditor»). Son las tarjetas de HERR_INDICE.
     a['secciones'].append({'id': 'herramientas', 'pagina': NUMEROS_HERR,
                            'pestana': ('🧰', 'Herramientas del Auditor', 'Megaobras, Calculadora Cívica, Modo Inspector y Costo Ambiental')})
-    herr = {k: v for k, v in HERR_INDICE.items() if k != 'padre'}
+    # Ronda 87 (12-12-2026): la página presenta las puertas de hoy (los dos Observatorios, la Estación Ciudadana y
+    # Patrimonial, el Modo Inspector y los dos simuladores pilares), sin la guía ni las tarjetas con foto del formato anterior.
+    import insp_estacion as _ie
+    _tit = dict(herr_titulos(), **{h[0]: h[3] for h in HERRAMIENTAS if h[0] not in herr_titulos()})
+    herr = {k: v for k, v in HERR_INDICE.items() if k not in ('padre', 'guia', 'nota', 'icono')}
     NUMEROS_PAGINAS.append(dict(herr, archivo=NUMEROS_HERR, menu='Herramientas del Auditor', menu_archivo='sigue-el-dinero.html',
-                                padre=('sigue-el-dinero.html', 'Números'), titulo='Herramientas del Auditor', lema='Números',
-                                entrada=('Haz tus propias cuentas con los mismos números de la Enciclopedia. '
-                                         'Aquí están las cuatro herramientas del auditor: cada una abre su propia página.')))
+                                padre=('sigue-el-dinero.html', 'Números'), titulo='Herramientas del Auditor', lema='Las puertas interactivas de la plataforma',
+                                icono='', sin_icono_lema=True,
+                                entrada=('Haz tus propias cuentas con los mismos números de la plataforma. Cada puerta abre su propia página: '
+                                         'dos observatorios, una estación ciudadana, el Modo Inspector y los dos simuladores.'),
+                                estilos=list(_ie.ESTILOS),
+                                secciones=[{'id': 'modulos', 'titulo': 'Las puertas del Auditor', 'texto': '', 'sin_cab': True, 'tarjetas': [],
+                                            'bloque': _ie.puertas(_tit, lambda f: f in _tit)}]))
     # Las anclas de cuando todo vivia en esta pagina llevan a la suya.
     a['hash_a_pagina'] = dict({r[0]: r[1] for r in NUMEROS_PARTES}, decide='numeros-gasto-publico.html', deuda='numeros-cuentas-claras.html', revisa='numeros-cuentas-claras.html', numPeso='numeros-cuanto-dinero-es.html#numPeso',
                               presupuesto='numeros-presupuesto.html', ati='herramienta-calculadora.html')
@@ -7998,7 +8037,7 @@ def _pagina(a, sello):
     # Ronda 7 (22-11-2026): la Enciclopedia se volvió Planisferio. Las migas y la pestaña salen del traslado.
     padre, marca = _traslado_migas(a, padre)
     cab_clase, cab_estilo = 'apartado-cab', ''
-    if a.get('fondo') and a.get('rubro') in CAB_LIMPIA:
+    if a.get('fondo') and a.get('rubro') in CAB_LIMPIA and not a.get('foto_clase'):
         # Ronda 83: Megaobras y Costo Ambiental llevan el encabezado limpio de las páginas recientes (sin foto ni insignia).
         cab_clase += ' herr-limpia rubro-%s' % a['rubro']
         a = dict(a, icono_cab='')
@@ -8514,7 +8553,8 @@ def redireccion(destino, nombre, texto):
 # Ronda 83 (11-12-2026): las familias de herramientas que ya llevan el encabezado limpio (el de los simuladores recientes):
 # fondo claro, título en azul marino y un filete del color de su rubro; sin ilustración ni insignia. Las demás (la
 # Calculadora Cívica y el Modo Inspector) conservan su foto hasta su propia ronda.
-CAB_LIMPIA = {'obras', 'ambiente', 'calculadora'}
+# Ronda 87: el Modo Inspector y sus aplicaciones, también; el dictamen (foto_clase) conserva su encabezado.
+CAB_LIMPIA = {'obras', 'ambiente', 'calculadora', 'inspector'}
 
 
 def revisa_ir_portada():
@@ -8566,6 +8606,8 @@ def generar(sello=None):
             ambiente_portada(hp, base_nat, ref_nat)
         if h[1] == 'calculadora':
             calculadora_portada(hp, base_nat, ref_nat)
+        if h[1] == 'inspector':
+            inspector_portada(hp, h)
         if h[1] == 'obras':
             megaobras_portada(hp, base_nat, ref_nat)
             for sp in megaobras_pulso(h, n, base_nat, ref_nat):
