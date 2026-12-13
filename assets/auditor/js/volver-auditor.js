@@ -161,7 +161,7 @@
       });
       window.addEventListener('pageshow', function (ev) { if (ev.persisted && lado.classList.contains('avb-lado-abierto')) menu(false); });
     }
-    /* Ronda 73: la barra compacta (72 px, solo logo e íconos) y la abierta (268 px), desde 981 px. acceso.js ya dejó
+    /* Ronda 73: la barra compacta (72 px, solo logo e íconos) y la abierta (296 px desde la Ronda 98C), desde 981 px. acceso.js ya dejó
        puesta la clase antes de pintar; aquí vive el botón que la cambia y recuerda la elección (av-lado-abierto). */
     var plega = document.getElementById('avbLadoPlega');
     function ladoPinta() {

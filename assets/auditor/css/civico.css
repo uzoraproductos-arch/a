@@ -1417,11 +1417,11 @@ table.sa-rangos tbody th { font-weight: 600; }
   background: linear-gradient(180deg, #091c42, #0b2457); color: #e8eefc; font-family: 'Inter', system-ui, sans-serif;
 }
 .avb-lado .avb-i { flex: none; display: block; }
-.avb-lado-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.avb-lado-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .avb-lado-cuerpo { display: flex; flex-direction: column; gap: 14px; flex: 1 1 auto; }
 /* Ronda 26C: el logo, grande y sin caja blanca, es el botón de «Quiénes somos» (apartados.js abre el cajón); el nombre
    sigue siendo la liga al Auditor. */
-.avb-marca { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 2px; }
+.avb-marca { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 52px; padding: 0 2px; }
 .avb-logo-btn {
   flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 2px;
   border: 0; border-radius: 10px; background: transparent; cursor: pointer;
@@ -1535,7 +1535,7 @@ table.sa-rangos tbody th { font-weight: 600; }
   .avb-lado-movil { display: none; }
   .avb-lado-plega { display: inline-flex; }
   html.avb-lado-min body:has(> .avb-lado), html.avb-lado-min body.avb-pagina { padding-left: 72px; }
-  html.avb-lado-min .avb-lado { width: 72px; padding: 14px 8px; overflow-x: hidden; }
+  html.avb-lado-min .avb-lado { width: 72px; padding: 14px 8px; overflow-x: hidden; scrollbar-gutter: auto; }
   html.avb-lado-min .avb-lado-cab { flex-direction: column; gap: 4px; }
   html.avb-lado-min .avb-marca { min-height: 0; padding: 0; }
   html.avb-lado-min .avb-marca-tx { display: none; }
@@ -1552,9 +1552,9 @@ table.sa-rangos tbody th { font-weight: 600; }
     display: grid; justify-items: center; gap: 6px; width: 100%; margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .12);
   }
   html.avb-lado-min body:has(> .avb-lado) .av-volver, html.avb-lado-min body.avb-pagina .av-volver { left: 88px; }
-  body:has(> .avb-lado), body.avb-pagina { padding-left: 268px; }
-  .avb-lado { position: fixed; top: 0; bottom: 0; left: 0; width: 268px; overflow-y: auto; z-index: 20; }
-  body:has(> .avb-lado) .av-volver, body.avb-pagina .av-volver { left: 284px; }
+  body:has(> .avb-lado), body.avb-pagina { padding-left: 296px; }
+  .avb-lado { position: fixed; top: 0; bottom: 0; left: 0; width: 296px; overflow-y: auto; scrollbar-gutter: stable; z-index: 20; }
+  body:has(> .avb-lado) .av-volver, body.avb-pagina .av-volver { left: 312px; }
 }
 @media (max-width: 980px) {
   .avb-lado { gap: 10px; padding: 10px 16px; }
