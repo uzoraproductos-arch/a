@@ -432,6 +432,7 @@ main.apartado:has(.ac-cab) .apartado-cuerpo { padding-top: 16px; }
 .ac-nt-origen a, .ac-nt-fu a { color: #0b2a63; font-weight: 600; }
 .ac-nt-et { display: grid; gap: 4px; font-weight: 600; font-size: 16px; color: #24324d; }
 .ac-nt .ac-nota { margin: 0; }
+.ac-nt-wa.ac-copiado { border-color: #1a7f4b; color: #145c37; background: #e3f5ea; }
 .ac-nt-fu { margin: 0; padding-left: 20px; font-size: 16px; display: grid; gap: 4px; }
 .ac-nt .ac-acciones { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .ac-nt .ac-estado, .ac-nt .ac-ojo { margin: 0; }

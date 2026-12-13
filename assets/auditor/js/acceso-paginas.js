@@ -851,6 +851,33 @@
     }
     function motivo(e) { return e && (e.error || e.message) ? ': ' + (e.error || e.message) : ''; }
     function ligaSegura(u) { return typeof u === 'string' && /^https:\/\/[^\s<>"']+$/.test(u) ? u : ''; }
+    // Ronda 99: el mensaje para el Canal de WhatsApp. Sale solo de lo ya guardado de la nota (lo que pasó el candado
+    // de cifras), nunca de lo que está a medio editar: el titular en negritas, su resumen (o lo que dicen los
+    // documentos), el aviso de «pendiente» si no tiene documento en la base y la liga pública del Noticiero.
+    // Solo se ofrece en la nota publicada o en el borrador que ya pasa el candado. Nada se envía: se copia.
+    function paraWa(x) { return !!x.titulo && (x.estado === 'publicada' || (x.estado === 'borrador' && x.cifras_ok)); }
+    function unRenglon(t) { return String(t || '').replace(/\s+/g, ' ').trim(); }
+    function mensajeWa(x) {
+      var sitio = $('acNtLista').dataset.ntSitio || '';
+      var liga = sitio + (x.estado === 'publicada' && /^[a-z0-9-]+$/.test(x.slug || '') ? '#nota-' + x.slug : '');
+      var cuerpo = unRenglon(x.resumen) || unRenglon(x.que_dicen_docs);
+      var p = ['*' + unRenglon(x.titulo).replace(/\*/g, '') + '*'];
+      if (cuerpo) p.push(cuerpo);
+      if (!x.verificada) p.push('Pendiente: sin documento en la base.');
+      p.push('Lee el detalle y contrástalo con los documentos en el Noticiero de Auditavisión:\n' + liga);
+      return p.join('\n\n');
+    }
+    function copiaTx(tx) {
+      if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(tx);
+      return new Promise(function (ok, no) {
+        var t = document.createElement('textarea');
+        t.value = tx; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select();
+        var bien = false; try { bien = document.execCommand('copy'); } catch (e) { bien = false; }
+        document.body.removeChild(t);
+        if (bien) ok(); else no(new Error('sin portapapeles'));
+      });
+    }
     function tarjetaNt(x) {
       var sueltas = Array.isArray(x.cifras_sueltas) ? x.cifras_sueltas : [], url = ligaSegura(x.url_origen);
       var campos = NT_CAMPOS.map(function (c) {
@@ -878,7 +905,8 @@
         campos +
         '<label class="ac-nt-et">Tema<select class="ac-campo" data-nt-campo="tema">' + temas + '</select></label>' +
         (fu ? '<details class="ac-nota"><summary>Fichas de la base que usó</summary><ul class="ac-nt-fu">' + fu + '</ul></details>' : '') +
-        '<p class="ac-acciones"><button class="sz-btn ac-chico ac-claro" type="button" data-nt-guardar>Guardar</button> ' + botones + '</p>' +
+        '<p class="ac-acciones"><button class="sz-btn ac-chico ac-claro" type="button" data-nt-guardar>Guardar</button> ' + botones +
+        (paraWa(x) ? ' <button class="sz-btn ac-chico ac-claro ac-nt-wa" type="button" data-nt-wa>Copiar para Canal de WhatsApp</button>' : '') + '</p>' +
         '<p class="ac-estado" data-nt-aviso role="status" aria-live="polite"></p></article>';
     }
     function pintaNt() {
@@ -923,6 +951,17 @@
     $('acNtBusca').addEventListener('input', pintaNt);
     $('acNtRecargar').addEventListener('click', redaccion);
     $('acNtLista').addEventListener('click', function (e) {
+      var w = e.target.closest('button[data-nt-wa]');
+      if (w) {
+        var artW = w.closest('[data-nt]'), idW = +artW.dataset.nt, x = nts.filter(function (n) { return n.id === idW; })[0];
+        if (!x) return;
+        var tx = mensajeWa(x);
+        copiaTx(tx).then(function () {
+          w.classList.add('ac-copiado'); setTimeout(function () { w.classList.remove('ac-copiado'); }, 1600);
+          avisaNt(idW, 'Copiado para WhatsApp' + (x.estado === 'publicada' ? '.' : ': la nota sigue en borrador; publícala antes de compartirla.'));
+        }).catch(function () { avisaNt(idW, 'No se pudo copiar solo. Copia este texto: ' + tx); });
+        return;
+      }
       var b = e.target.closest('button[data-nt-guardar], button[data-nt-estado]'); if (!b) return;
       var art = b.closest('[data-nt]'), id = +art.dataset.nt, a = art.querySelector('[data-nt-aviso]'), a2 = b.dataset.ntEstado;
       art.querySelectorAll('button').forEach(function (x) { x.disabled = true; });

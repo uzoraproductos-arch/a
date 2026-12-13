@@ -496,7 +496,13 @@ TEMAS_NT = [('finanzas', 'Finanzas públicas'), ('contratos', 'Contratos públic
 MEDIOS_NT = ['El Informador', 'La Jornada', 'El Financiero', 'El Universal', 'Animal Político', 'El Economista']
 
 
+# Ronda 99: el botón «Copiar para Canal de WhatsApp» de cada nota arma su mensaje con los campos ya guardados de la
+# nota (acceso-paginas.js, mensajeWa) y cierra con la liga pública del Noticiero, que sale de aquí, nunca del guion.
+NOTICIERO_WA = 'noticias-relevantes.html'
+
+
 def _redaccion():
+    import apartados
     ops = ''.join('<option value="%s"%s>%s</option>' % (v, ' selected' if v == 'borrador' else '', t) for v, t in ESTADOS_NT)
     temas = ''.join('<option value="%s">%s</option>' % e for e in TEMAS_NT)
     medios = ''.join('<option value="%s"></option>' % m for m in MEDIOS_NT)
@@ -536,8 +542,8 @@ def _redaccion():
             '      </div>\n'
             '      <select id="acNtTemas" hidden aria-hidden="true" tabindex="-1">%s</select>\n'
             '      <p class="ac-estado" id="acNtAviso" role="status" aria-live="polite"></p>\n'
-            '      <div class="ac-nt-lista" id="acNtLista"></div>\n') % (
-        ', '.join(MEDIOS_NT[:-1]) + ' y ' + MEDIOS_NT[-1], medios, ops, temas)
+            '      <div class="ac-nt-lista" id="acNtLista" data-nt-sitio="%s"></div>\n') % (
+        ', '.join(MEDIOS_NT[:-1]) + ' y ' + MEDIOS_NT[-1], medios, ops, temas, html.escape(apartados.SITIO + NOTICIERO_WA, quote=True))
 
 
 # Ronda 63: la hoja «Ágora», la moderación previa de la red social cívica de Comunidad. Los estados son los de las
