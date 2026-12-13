@@ -39,7 +39,7 @@ RIESGOS = ('herramienta-inspector-riesgos.html', 'Tu matriz de riesgos documenta
 PADRON = ('herramienta-inspector-padron.html', 'Revisa a tu contraparte')
 EFOS = ('herramienta-inspector-efos.html', 'Lista negra del SAT')
 FRAUDE = ('aprende-fraude-en-numeros.html', 'El fraude en números')
-PAGINAS = (SIM_PLD, SIM_FIS, REFORMA, CONSERVA, CUMPLE, RIESGOS, PADRON, EFOS, FRAUDE)
+PAGINAS = (SIM_PLD, SIM_FIS, REFORMA, CONSERVA, CUMPLE, RIESGOS, PADRON, EFOS, FRAUDE)   # la del riesgo penal la revisa penal_riesgo.py
 # A qué módulo del simulador antilavado lleva cada grupo de su base.
 ANCLA_PLD = {'umbrales': '#umbrales', 'reglas': '#umbrales', 'obligaciones': '#organigrama', 'sanciones': '#escenarios', 'calendario': '#blindaje'}
 NO_ASESORIA = 'Esto es orientación con las leyes vigentes y sus citas, no asesoría legal ni fiscal: tu caso lo decide tu situación, y conviene revisarlo con tu contador o tu abogado.'
@@ -58,7 +58,9 @@ ALIAS = {
     'LFT': ['lft', 'ley federal del trabajo'],
     'LFPDPPP': ['lfpdppp', 'ley federal de proteccion de datos personales en posesion de los particulares', 'ley federal de proteccion de datos personales', 'ley de proteccion de datos personales', 'ley de proteccion de datos'],
     'LGA': ['lga', 'ley general de archivos'],
-    'CPF': ['cpf', 'codigo penal federal'],
+    'CPF': ['cpf', 'codigo penal federal', 'codigo penal'],
+    'CNPP': ['cnpp', 'codigo nacional de procedimientos penales', 'codigo de procedimientos penales'],
+    'LGRA': ['lgra', 'ley general de responsabilidades administrativas', 'ley de responsabilidades administrativas', 'ley de responsabilidades'],
 }
 
 
@@ -156,6 +158,14 @@ def indice():
     cp = fraude.cpf()
     if ley('CPF', cp['ley'], 'última reforma DOF ' + cp['reforma'], cp['url']):
         fila('CPF', 'Art. ' + cp['articulo'], 'Qué es el delito de fraude (el tipo penal federal; cada estado tiene además su propio código)', cp['cita'], FRAUDE)
+    # 5. El riesgo penal económico (Ronda 98B): la empresa como responsable penal, el lavado, los delitos fiscales y la corrupción.
+    import penal_riesgo as pr
+    fu_p, filas_p = pr.filas_indice()
+    for sig, nombre, pub, url in fu_p:
+        ley(sig, nombre, pub, url)
+    for sig, art, que, cita, pag in filas_p:
+        if sig in leyes:
+            fila(sig, art, que, cita, pag)
     return {'ley': leyes, 'a': filas}
 
 
@@ -282,10 +292,14 @@ def temas():
         'corto': 'Lleva tu contabilidad, guarda tus papeles el plazo de ley y ten tu buzón tributario al día; el autodiagnóstico te dice qué te falta.',
         'sug': ['¿Cuánto tiempo guardo mi contabilidad?', '¿Qué es un compliance y por qué me conviene?', '¿Qué es el buzón tributario?'],
     }
+    # Ronda 98B: los seis temas del riesgo penal económico (penal_riesgo.py), cada uno con sus penas y sus citas de la base penal.
+    import penal_riesgo as pr
+    t.update(pr.temas())
     return t
 
 
-ORDEN = ['compliance', 'fiscal']
+# Los temas penales van antes: «¿pueden sancionar penalmente a mi empresa si no tengo compliance?» es de ellos, no del compliance genérico.
+ORDEN = __import__('penal_riesgo').ORDEN + ['compliance', 'fiscal']
 # Los chips de una respuesta del buscador de artículos: preguntas del banco del Auditor.
 SUG = ['¿Qué dice el artículo 18 de la LFPIORPI?', '¿Qué artículo fundamenta la conservación de la contabilidad?', '¿Qué es un compliance y por qué me conviene?']
 
@@ -324,7 +338,8 @@ SI = [('que es un compliance y por que me conviene', 'compliance'), ('para que s
 NULOS = ['organigrama de cumplimiento antilavado', 'que hace el oficial de cumplimiento', 'opinion de cumplimiento 32-d', 'obligaciones fiscales del resico', 'que requisitos debo cumplir en materia antilavado',
          'requisitos para deducir colegiaturas', 'que es el buzon tributario']
 # Artículos que el índice debe traer (los ejemplos del encargo) y uno que no existe.
-ARTS = [('LFPIORPI', '18'), ('LFPIORPI', '17'), ('CFF', '30'), ('CFF', '69-b'), ('LISR', '96'), ('CPF', '386'), ('CFF', '17-h bis')]
+ARTS = [('CNPP', '421'), ('CNPP', '422'), ('CPF', '11 bis'), ('CPF', '400 bis'), ('CPF', '222'), ('CPF', '223'), ('CPF', '214'), ('CFF', '113 bis'), ('CFF', '108'), ('CFF', '109'), ('LFPIORPI', '62'), ('LGRA', '66'), ('LGRA', '70'), ('LGRA', '81'),
+        ('LFPIORPI', '18'), ('LFPIORPI', '17'), ('CFF', '30'), ('CFF', '69-b'), ('LISR', '96'), ('CPF', '386'), ('CFF', '17-h bis')]
 
 
 def tema_de(q):
@@ -365,7 +380,7 @@ def prueba():
     base = ' '.join(al.EMIT) + ' ' + json.dumps(al._base()['doc'], ensure_ascii=False) + ' ' + json.dumps(cu.PREGUNTAS, ensure_ascii=False, default=str)
     base += ' ' + json.dumps([x for _, x in _datos_fiscales()], ensure_ascii=False) + json.dumps(_ley_fiscal(), ensure_ascii=False) + json.dumps({k: list(v) for k, v in cu.LEYES.items()}, ensure_ascii=False)
     nums = lambda s: set(x.rstrip(',') for x in re.findall(r'\d[\d,]*(?:\.\d+)?', re.sub(r'<a [^>]*>', ' ', s)))
-    ok = nums(base) | {x.rstrip(',') for x in ps._permitidos()}
+    ok = nums(base) | {x.rstrip(',') for x in ps._permitidos()} | __import__('penal_riesgo').permitidos() | nums(json.dumps(__import__('fraude').cpf(), ensure_ascii=False))
     for k, x in d['t'].items():
         visto = x['h'] + ' ' + x['corto'] + ' ' + x['tit'] + ' ' + ' '.join(c['v'] + ' ' + c['etq'] for c in x['ci'])
         fuera = sorted(n for n in nums(visto) - ok if not re.match(r'^(19|20)\d\d$', n))

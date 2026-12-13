@@ -28,12 +28,17 @@ TIPOS = ('portal', 'herramienta', 'auditoria')
 # Cómo se pide en la calle una puerta cuyo nombre no lo dice (como ALIAS_APPS del chat): solo sirve para encontrarla;
 # nunca se le enseña al lector. Una página que no esté en el catálogo detiene la generación.
 COMO_SE_DICE = {
+    'penal-riesgo-economico.html': ['riesgo penal', 'responsabilidad penal', 'persona juridica', 'delito', 'pena', 'carcel', 'prision', 'facturas falsas', 'efos', 'defraudacion fiscal', 'lavado de dinero',
+                                    'cohecho', 'soborno', 'colusion', 'corrupcion', 'compliance penal', 'inversionista', 'debido control'],
     'pld-simulador-antilavado.html': ['lavado de dinero', 'prevencion de lavado', 'ley antilavado', 'actividad vulnerable', 'compliance', 'cumplimiento', 'aviso', 'umbral', 'multa'],
     'fiscal-simulador-2027.html': ['impuestos', 'isr', 'iva', 'resico', 'declaracion anual', 'regimen fiscal', 'sat', 'deducciones'],
     'herramienta-calculadora.html': ['sueldo', 'salario', 'nomina', 'impuestos', 'patrimonio'],
     'herramienta-megaobras.html': ['obras publicas', 'sobrecosto', 'rescates'],
     'herramienta-ambiente.html': ['medio ambiente', 'ecologia', 'contaminacion'],
 }
+# Ronda 98B: «El fraude en números» fue el destino insignia de la dimensión penal hasta que entró el portal de riesgo penal económico;
+# sigue siendo la puerta de las cifras del fraude, y el agente la sigue recomendando.
+OTRAS_PUERTAS = [('aprende-fraude-en-numeros.html', 'Lo que mide la encuesta de victimización, las carpetas de investigación por fraude y lo que nadie ha publicado, sin mezclar una medición con otra.')]
 _PAGINA = re.compile(r'[a-z0-9-]+\.html(#[a-z0-9-]+)?')
 
 
@@ -116,6 +121,9 @@ def catalogo():
             suma('portal', pag, '%s · %s' % (titulos.get(pag.split('#')[0]) or _titulo_pagina(pag), dimensiones()[dim]), frase, modos.modo_pagina(pag, grupo.get(pag.split('#')[0], '')), dim)
         else:
             suma('portal', pag, _titulo_pagina(pag), frase, modos.modo_pagina(pag), dim)
+    # 2 bis. Las puertas temáticas que no son el destino insignia de su dimensión (Ronda 98B).
+    for pag, frase in OTRAS_PUERTAS:
+        suma('portal', pag, _titulo_pagina(pag), frase, modos.modo_pagina(pag))
     # 3. Cada Herramienta, con cómo se dice en la calle (los mismos alias del chat).
     for h in apartados.HERRAMIENTAS:
         for t in h[7]:

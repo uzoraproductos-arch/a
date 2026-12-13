@@ -5,6 +5,7 @@ Descargadas de https://www.diputados.gob.mx/LeyesBiblio/ para citar artículos c
 | Archivo | Ley | Última reforma | SHA-256 (16) |
 |---|---|---|---|
 | CFF.pdf | CÓDIGO FISCAL DE LA FEDERACIÓN | 09-04-2026 | be7427b20d355277 |
+| CNPP.pdf | CÓDIGO NACIONAL DE PROCEDIMIENTOS PENALES | 28-11-2025 | 7ceb0682c948d7d9 |
 | CPF.pdf | CÓDIGO PENAL FEDERAL | 13-11-2026 | 5ac5887ce9eb08e5 |
 | LAASSP.pdf | LEY DE ADQUISICIONES, ARRENDAMIENTOS Y SERVICIOS DEL SECTOR PÚBLICO | nueva ley DOF 16-04-2025 | 883f6e9c3139d096 |
 | LAN.pdf | LEY DE AGUAS NACIONALES | 11-12-2025 | 4ef50d6b4b3a6ad0 |

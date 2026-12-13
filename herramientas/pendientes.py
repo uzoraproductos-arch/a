@@ -491,6 +491,10 @@ def recolectar():
     import antilavado
     for x in antilavado.pendientes():
         out.append(e(x['id'], x['tema'], x['que'], x['porque'], x['responsable'], x['enlace'], x['enlace_txt'], x['aparece']))
+    # El riesgo penal económico (Ronda 98B): lo que el portal todavía no afirma.
+    import penal_riesgo
+    for x in penal_riesgo.pendientes():
+        out.append(e(x['id'], x['tema'], x['que'], x['porque'], x['responsable'], x['enlace'], x['enlace_txt'], x['aparece']))
     import padron_sat
     for x in padron_sat.pendientes():
         out.append(e(x['id'], x['tema'], x['que'], x['porque'], x['responsable'] or PLATAFORMA, x['enlace'], x['enlace_txt'], x['aparece']))

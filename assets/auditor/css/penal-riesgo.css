@@ -1,0 +1,24 @@
+/* Ronda 98B: el portal de riesgo penal económico (penal-riesgo-economico.html). Todo vive bajo body.pr-pag: nada alcanza a otra página.
+   Usa los tokens y las piezas de los simuladores (fiscal-simulador.css); aquí solo van sus cajas. */
+body.pr-pag .pr-riesgo { font-size: 1.0625rem; line-height: 1.6; max-width: 72ch; margin: 0 0 1rem; }
+body.pr-pag .pr-caja { border: 1px solid #d5dbe6; border-left: 4px solid #1d2a44; border-radius: 10px; padding: .9rem 1rem; margin: 1rem 0; background: #fff; color: #1d2a44; min-width: 0; }
+body.pr-pag .pr-caja h3 { margin: 0 0 .5rem; font-size: 1.0625rem; }
+body.pr-pag .pr-caja .pa-lista { margin: 0; padding-left: 1.2rem; }
+body.pr-pag .pr-caja .pa-lista li { margin: .35rem 0; line-height: 1.55; max-width: 76ch; }
+body.pr-pag .pr-ojo { border-left-color: #b7791f; }
+body.pr-pag .pr-cita { border-top: 1px solid #d5dbe6; padding: .7rem 0 .2rem; }
+body.pr-pag .pr-cita:first-child { border-top: 0; }
+body.pr-pag .pr-cita p { margin: .3rem 0; overflow-wrap: anywhere; }
+body.pr-pag .leg-tabla-caja { overflow-x: auto; max-width: 100%; }
+body.pr-pag .fis-tabla td, body.pr-pag .fis-tabla th { vertical-align: top; }
+body.pr-pag .fis-tabla td:nth-child(2) { min-width: 12rem; }
+body.pr-pag .fis-tabla th[scope="row"] { min-width: 11rem; }
+body.pr-pag .pr-tabla-t { margin: 1rem 0 .3rem; }
+body.pr-pag .pr-caja a, body.pr-pag .pr-cita a, body.pr-pag .fis-tabla a { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  body.pr-pag .pr-caja { padding: .8rem .85rem; }
+  body.pr-pag .pr-riesgo { font-size: 1rem; }
+}
+html[data-theme="dark"] body.pr-pag .pr-caja { background: #121c30; border-color: #2c3a52; border-left-color: #9cc3f0; color: #e6edf7; }
+html[data-theme="dark"] body.pr-pag .pr-ojo { border-left-color: #e8c86a; }
+html[data-theme="dark"] body.pr-pag .pr-cita { border-top-color: #2c3a52; }
