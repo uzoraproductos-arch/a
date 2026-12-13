@@ -851,10 +851,16 @@ def escribir_base():
                     raise SystemExit('asistente.py: la herramienta %s va a una dimensión que no existe (%s)' % (a['id'], dm))
                 a['dim'] = dm
 
+    # Ronda 98: los temas de despacho que el chat contesta sin ficha (compliance, requisitos fiscales, la ley antilavado y el
+    # fraude), como fichas que solo lee el agente lector de auditor-ia. Van aparte, en «agente»: el buscador de la página no
+    # las ve, así que ninguna respuesta del chat cambia. Y el catálogo de lo que el agente puede recomendar.
+    agente = __import__('fundamentos').fichas_agente()
+    __import__('catalogo_agente').escribir()
+
     js = ('/* Auditavisión · Base de fichas de «Pregúntale al Auditor». La escribe\r\n'
           '   herramientas/asistente.py desde window.AUDIT_DB, el Registro de\r\n'
           '   pendientes y las páginas generadas: no se edita a mano. */\r\n'
-          'window.AUDITOR_BASE = ' + json.dumps({'fichas': fichas, 'inv': inv, 'dat': dat, 'rec': rec, 'cuenta': cuenta}, ensure_ascii=False, separators=(',', ':')) + ';\r\n')
+          'window.AUDITOR_BASE = ' + json.dumps({'fichas': fichas, 'inv': inv, 'dat': dat, 'rec': rec, 'cuenta': cuenta, 'agente': agente}, ensure_ascii=False, separators=(',', ':')) + ';\r\n')
     open(BASE_JS, 'wb').write(js.encode('utf-8'))
     return cuenta
 

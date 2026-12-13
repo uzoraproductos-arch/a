@@ -1841,12 +1841,14 @@ AVISO = {
                     'además de una huella cifrada de tu conexión (no tu dirección IP) para frenar el spam. <b>Para qué:</b> solo para mandarte tu código '
                     'y, si lo pides otra vez, saber que ya lo tenías. No lo usamos para publicidad ni lo compartimos. <b>Cuánto tiempo:</b> la solicitud '
                     'se borra sola 12 meses después de atendida. Para pedir que la borremos antes, responde al correo con el que te mandamos tu código.</p>')},
-        {'id': 'ia', 'titulo': 'Si le pides algo a la inteligencia artificial', 'texto': 'La IA del Auditor, a pedido (02-11-2026; desde el 28-11-2026 busca ella misma en lo publicado; desde el 02-12-2026 lee también la base antilavado y sabe en qué modo del chat estás).', 'tarjetas': [],
+        {'id': 'ia', 'titulo': 'Si le pides algo a la inteligencia artificial', 'texto': 'La IA del Auditor, a pedido (02-11-2026; desde el 28-11-2026 busca ella misma en lo publicado; desde el 02-12-2026 lee también la base antilavado y sabe en qué modo del chat estás; desde el 13-12-2026 recomienda la página de la plataforma que te sirve).', 'tarjetas': [],
          'bloque': ('<p>El Auditor contesta con su base sin ninguna IA. Solo si pulsas <b>«Buscar y redactar con el Auditor IA»</b> '
                     '(antes, «Redáctalo con las fichas»), tu pregunta se manda a <b>Anthropic</b> (el modelo Claude, en Estados Unidos), que '
                     'busca en las fichas, en la base fiscal y en la base antilavado (la de la LFPIORPI) ya publicadas de la plataforma y redacta la respuesta solo con lo que encuentra. '
                     'Junto con tu pregunta va <b>el modo del chat en que estás</b> (Inspector, Ciudadano, Periodista o Ambientalista): es una sola palabra, no dice nada de ti, '
                     'y solo sirve para elegir el enfoque de la redacción (más técnico o más llano); no cambia los datos ni las reglas, y no lo guardamos. '
+                    'Para cerrar, la IA puede <b>recomendar una página de la plataforma</b> (una Herramienta, un portal o una Auditoría en imágenes con su expediente): '
+                    'la elige de un catálogo que arma la propia plataforma, la liga la pone nuestra base y no la IA, y para eso no viaja ni se guarda ningún dato tuyo de más. '
                     '<b>Antes de salir de tu navegador</b>, a tu pregunta se le quitan el RFC, la CURP, los correos y los teléfonos; y si pedía una '
                     'cuenta con tus montos, también los montos. Nuestra base lo vuelve a hacer antes de llamar a la IA. Las cifras de una pregunta '
                     'que no es una cuenta («¿es cierto que el tope es de…?») sí viajan, porque sin ellas no se entiende.</p>\n'

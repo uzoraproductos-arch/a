@@ -28,7 +28,7 @@ probada. Falta solo lo que toca al autor: crear la cuenta y poner las llaves.
    ├─ agora ───────────────▶ agora_hilos, agora_replicas, agora_apoyos, agora_reportes
    │                          (El Ágora en vivo, Ronda 63: todo entra «pendiente»; solo la administración publica)
    ├─ portales ────────────▶ portales_cache  (Banxico SIE; INEGI por verificar)
-   ├─ auditor-ia ──────────▶ consultas_ia    (Claude, con cuatro candados; desde la Ronda 42, agente lector con tres herramientas)
+   ├─ auditor-ia ──────────▶ consultas_ia    (Claude, con cuatro candados; desde la Ronda 42, agente lector; desde la Ronda 98, con cinco herramientas de solo lectura)
    ├─ buscar-web ──────────▶ busquedas_web   (internet: solo enlaces)
    └─ noticiero-agente ────▶ noticiero_notas (la mesa de redacción del Noticiero, Ronda 50: borradores verificados; solo la administración publica)
 

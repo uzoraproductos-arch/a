@@ -14,6 +14,7 @@ agente vea exactamente los mismos: ni uno menos, ni un pendiente con valor.
 """
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -25,11 +26,12 @@ import fs from 'node:fs';
 const raiz = process.env.AV_RAIZ + '/';
 const A = await import(raiz + 'supabase/functions/_comun/agente.ts');
 const { casos } = await import(raiz + 'supabase/pruebas/agente_casos.ts');
+const C = await import(raiz + 'supabase/functions/_comun/catalogo_herramientas.ts');
 const s = fs.readFileSync(raiz + 'assets/auditor/js/asistente-base.js', 'utf8');
 const i = s.indexOf('window.AUDITOR_BASE = '), j = s.lastIndexOf('};');
 const lee = (n) => JSON.parse(fs.readFileSync(raiz + 'docs/fiscal-2027/' + n + '.json', 'utf8'));
 const base = {
-  fichas: JSON.parse(s.slice(i + 'window.AUDITOR_BASE = '.length, j + 1)).fichas,
+  fichas: A.fichasPublicadas(JSON.parse(s.slice(i + 'window.AUDITOR_BASE = '.length, j + 1))),
   archivos: Object.fromEntries(A.ARCHIVOS_FISCALES.map((n) => [n, lee(n)])),
   fuentes: lee('fuentes').fuentes,
   pld: JSON.parse(fs.readFileSync(raiz + 'docs/pld-2027/' + A.ARCHIVO_PLD + '.json', 'utf8')),
@@ -39,7 +41,8 @@ const out = {
   casos: [], datos: A.datosFiscales(base.archivos).map((d) => [d.id, d.estado]), archivos: A.ARCHIVOS_FISCALES,
   pld: A.datosAntilavado(base.pld).map((d) => [d.id, d.estado]), archivoPld: A.ARCHIVO_PLD, grupos: A.GRUPOS_PLD, uma: [A.UMA_PLD, ctx.uma],
   pesos: A.datosAntilavado(base.pld).flatMap((d) => A.pesosPld(d, ctx.uma).map(([k, , p]) => [d.id, k, p])),
-  modos: A.MODOS_CHAT,
+  modos: A.MODOS_CHAT, catalogo: C.CATALOGO_HERRAMIENTAS, dimensiones: C.DIMENSIONES, temas: base.fichas.filter((f) => f.t === 'tema'),
+  herramientas: A.HERRAMIENTAS.map((h) => h.name),
 };
 for (const [nombre, fn] of casos(base)) {
   try { await fn(); out.casos.push([nombre, null]); } catch (e) { out.casos.push([nombre, String(e && e.message || e)]); }
@@ -110,11 +113,27 @@ def prueba():
         mal.append(('pesos', 'un umbral en pesos no coincide con antilavado.pesos()'))
     if sorted(out['modos']) != pl['modos']:
         mal.append(('modos', 'el agente acepta %s y el chat tiene %s' % (out['modos'], pl['modos'])))
+    # Ronda 98: el catálogo de lo que el agente recomienda y los temas que solo lee él, iguales a los de Python.
+    import catalogo_agente
+    import fundamentos
+    cat = catalogo_agente.prueba()
+    if out['catalogo'] != cat or out['dimensiones'] != catalogo_agente.dimensiones():
+        mal.append(('catalogo', 'el agente recomienda de un catálogo que no es el de catalogo_agente.py'))
+    if out['temas'] != json.loads(json.dumps(fundamentos.fichas_agente())):
+        mal.append(('temas', 'los temas de asistente-base.js (agente) no son los de fundamentos.fichas_agente(): regenera el sitio'))
+    for arch in ('supabase/functions/_comun/agente.ts', 'supabase/functions/auditor-ia/index.ts'):
+        t = open(os.path.join(RAIZ, arch), encoding='utf-8').read()
+        if re.search(r'\baplicaci(ón|ones)\b', t.replace('nunca «aplicaciones»', '')):
+            mal.append(('vocabulario', '%s vuelve a decir «aplicación»: de cara al lector son Herramientas' % arch))
+    priv = open(os.path.join(RAIZ, 'aviso-de-privacidad.html'), encoding='utf-8').read()
+    if 'recomendar' not in priv.split('id="ia"', 1)[-1][:6000]:
+        mal.append(('aviso', 'el aviso de privacidad (#ia) no dice que la IA recomienda páginas de un catálogo de la plataforma'))
     if mal:
         sys.exit('prueba_agente: %d fallas\n' % len(mal) + '\n'.join('  %s: %s' % x for x in mal))
     pend = sum(1 for _, e in py if e == 'pendiente')
-    print('prueba_agente: %d casos bien; el agente ve los %d datos de la base fiscal (%d pendientes) y los %d de la antilavado (%d en pesos, iguales a los de Python)'
-          % (len(out['casos']), len(py), pend, len(pl['datos']), len(pl['pesos'])))
+    print('prueba_agente: %d casos bien; el agente ve los %d datos de la base fiscal (%d pendientes) y los %d de la antilavado (%d en pesos, iguales a los de Python), '
+          '%d temas de despacho y un catálogo de %d páginas para recomendar, con %d herramientas de solo lectura'
+          % (len(out['casos']), len(py), pend, len(pl['datos']), len(pl['pesos']), len(out['temas']), len(cat), len(out['herramientas'])))
 
 
 if __name__ == '__main__':

@@ -1,10 +1,15 @@
 // El agente lector de auditor-ia (Ola 4, entrega B, Ronda 42). Cuando el
 // buscador de la página y el calculador no contestan, el modelo puede BUSCAR
-// él mismo en lo publicado, con cuatro herramientas de solo lectura:
+// él mismo en lo publicado, con cinco herramientas de solo lectura:
 //   buscar_fichas              las fichas de asistente-base.js
 //   consultar_dato_fiscal      los datos de docs/fiscal-2027/ con su cita textual
 //   consultar_dato_antilavado  los de docs/pld-2027/ (LFPIORPI), igual (Ronda 58)
 //   consultar_pendientes       lo que esas dos bases siguen debiendo, con quién lo debe
+//   recomendar_herramienta     la Herramienta, el portal o la Auditoría en imágenes que toca (Ronda 98)
+// recomendar_herramienta no da datos: da páginas. Por eso su resultado NO entra a la
+// evidencia (ni un número de un nombre puede respaldar una cifra), no trae dígitos, y lo
+// que el modelo recomienda viaja como id en herramientas_recomendadas: la liga la pone la
+// función desde el catálogo, nunca el modelo.
 // El candado de cifras no cambia: todo lo que devuelve una herramienta se suma
 // a la evidencia de esa consulta, y sinDocumento() tira la respuesta si trae
 // una cifra que no salió de ahí. Dos cuidados para que el candado no se pueda
@@ -16,6 +21,7 @@
 // Va aparte y sin nada de Deno ni de la red, para probarlo sin conexión
 // (supabase/pruebas/agente_casos.ts, que corre herramientas/prueba_agente.py).
 import { sinDocumento } from "./cotejo.ts";
+import type { Entrada } from "./catalogo_herramientas.ts";
 
 export type Cifra = { v: string; etq: string; e: string; op?: string };
 export type Fuente = { tx: string; url?: string };
@@ -30,6 +36,8 @@ export type Dato = {
   vigencia_desde?: string; en_letra?: string[]; citas?: Cita[]; motivo?: string; quien?: string; url?: string;
   /** Solo en la base antilavado: la medida del umbral, su criterio y a qué fracción del art. 53 toca. */
   periodo?: string; criterio?: string; fraccion_53?: string; fracciones_53?: string[];
+  /** Ronda 97: la fracción del artículo 17 de la LFPIORPI a la que pertenece ("" si es una regla general del artículo). */
+  fraccion?: string;
 };
 export type FuenteFiscal = { nombre?: string; publicacion?: string; url?: string };
 
@@ -37,6 +45,9 @@ export const MAX_FICHAS_HERRAMIENTA = 6;
 export const MAX_DATOS_HERRAMIENTA = 5;
 /** La base antilavado es chica y sus grupos se leen juntos (el calendario trae nueve fechas). */
 export const MAX_DATOS_PLD = 9;
+/** Cuántas páginas devuelve recomendar_herramienta, y cuántas puede recomendar la respuesta. */
+export const MAX_RECOMENDABLES = 4;
+export const MAX_RECOMENDADAS = 3;
 export const MAX_RONDAS = 3;
 export const MAX_LLAMADAS_RONDA = 3;
 const TOPE_TEXTO = 1500;
@@ -96,6 +107,14 @@ export function documento(n: number, f: Ficha, tope = 0): string {
     (ci ? "Cifras:\n" + ci + "\n" : "") + (fu ? "Fuentes:\n" + fu + "\n" : "") + "</ficha>";
 }
 
+/**
+ * Las fichas de la base publicada tal como las lee el agente: las del chat y, al final (para no mover el número de
+ * ninguna), los temas que solo lee él (Ronda 98: AUDITOR_BASE.agente, que escribe fundamentos.fichas_agente()).
+ */
+export function fichasPublicadas(b: { fichas?: Ficha[]; agente?: Ficha[] }): Ficha[] {
+  return [...(Array.isArray(b?.fichas) ? b.fichas : []), ...(Array.isArray(b?.agente) ? b.agente : [])];
+}
+
 /** El índice de las fichas de una versión: se arma una vez y se guarda con ella. */
 export function indiceFichas(fichas: Ficha[]): Campos[] {
   return fichas.map((f) => ({
@@ -148,8 +167,8 @@ export const PREFIJO_PLD = "pld-";
 export const UMA_PLD = "uma-2026";
 /** Cómo se pide cada grupo en la calle; solo sirve para encontrarlo, nunca entra al resultado. */
 const PALABRAS_PLD: Record<string, string> = {
-  umbrales: "umbral monto limite actividad vulnerable identificacion aviso uma",
-  reglas: "regla acumulacion seis meses suma",
+  umbrales: "umbral monto limite actividad vulnerable identificacion aviso uma articulo 17 fraccion",
+  reglas: "regla acumulacion seis meses suma actividad vulnerable articulo 17 fraccion definicion",
   calendario: "calendario fecha plazo cuando entrada vigor reglas dof",
   obligaciones: "obligacion obligaciones deber estructura organigrama cumplimiento expediente responsable",
   sanciones: "sancion sanciones multa multas infraccion rango delito prision",
@@ -200,6 +219,7 @@ export function datoTx(d: Dato, fuentes: Record<string, FuenteFiscal>, uma: numb
     if (d.tabla) r.push("Tabla:\n" + d.tabla.map((x) => "- " + valorTx(x)).join("\n"));
     if (d.en_letra?.length) r.push("En letra: " + d.en_letra.join("; "));
     if (d.periodo) r.push("Medida: " + d.periodo + (d.criterio ? " (" + d.criterio + " ese valor)" : ""));
+    if (d.fraccion) r.push("Fracción del artículo 17 de la LFPIORPI: " + d.fraccion);
     const fr = d.fracciones_53 ?? (d.fraccion_53 ? [d.fraccion_53] : []);
     if (fr.length) r.push("Fracciones del artículo 53 a las que toca: " + fr.join(", "));
     for (const [k, veces, pesos] of pesosPld(d, uma)) {
@@ -217,6 +237,76 @@ export function datoTx(d: Dato, fuentes: Record<string, FuenteFiscal>, uma: numb
   return r.join("\n") + "\n</dato>";
 }
 
+// ---------------------------------------------------------------- el mapa del artículo 17
+
+/** El orden de las fracciones del artículo 17; lo que no esté aquí (las reglas generales del artículo) va al final. */
+const ORDEN_17 = ["I", "II", "III", "IV", "V", "V Bis", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI"];
+/** Palabras con que se pide el mapa entero, y las que pueden acompañarlas sin volverlo una duda concreta. */
+const PIDE_MAPA = new Set(["sector", "mapa", "fraccion", "catalogo", "lista", "vulnerabl", "vulnerable"]);
+const GENERICAS_17 = new Set([...PIDE_MAPA, "actividad", "articulo", "17", "lfpiorpi", "ley", "lavado", "dinero", "prevencion", "antilavado", "completo", "completa", "toda", "todo", "riesgo", "rige", "federal", "identificacion", "aviso", "umbral"]);
+
+/** ¿La consulta pide el mapa completo del artículo 17 (los sectores), y no una actividad en particular? */
+export function pideMapa17(consulta: string): boolean {
+  const ts = terminos(consulta);
+  return (ts.some((t) => PIDE_MAPA.has(t)) || (ts.includes("17") && ts.includes("articulo"))) && ts.every((t) => GENERICAS_17.has(t));
+}
+
+/** Los datos que tienen fracción del artículo 17, en el orden de la ley. */
+export function datosMapa17(pld: Dato[]): Dato[] {
+  const lugar = (d: Dato) => { const k = ORDEN_17.indexOf(d.fraccion ?? ""); return k < 0 ? ORDEN_17.length : k; };
+  return pld.filter((d) => typeof d.fraccion === "string" && d.estado !== "pendiente").map((d, k) => ({ d, k })).sort((x, y) => lugar(x.d) - lugar(y.d) || x.k - y.k).map((x) => x.d);
+}
+
+/** El mapa en corto: un renglón por dato, con sus veces, sus pesos (auditada) y su artículo. Las citas se piden por actividad. */
+export function mapa17Tx(pld: Dato[], fuentes: Record<string, FuenteFiscal>, uma: number | null): string {
+  const ds = datosMapa17(pld);
+  const f = nombreFuente(ds[0]?.citas?.[0]?.fuente ?? "LFPIORPI", fuentes);
+  return "Mapa del artículo 17 de la LFPIORPI en la base de la plataforma: las Actividades Vulnerables, fracción por fracción. «Vulnerable» es el término de la ley (Actividad Vulnerable), no un ranking de riesgo. " +
+    "Un umbral va en veces el valor diario de la UMA; donde la fracción no fija monto, se dice así. Fuente: " + f.nombre + (f.url ? " <" + f.url + ">" : "") + ". Para la cita textual de una actividad, consúltala por su nombre.\n" +
+    ds.map((d) => {
+      const pesos = pesosPld(d, uma).map(([k, veces, p]) => k.replace(/_/g, " ") + " " + veces + " (equivale a " + p + " pesos: cuenta auditada, veces × la UMA diaria vigente de " + uma + ")");
+      const veces = pesos.length ? pesos.join("; ") : d.valor ? valorTx(d.valor) : "sin monto en la fracción";
+      return "- [" + d.id + "] " + (d.fraccion ? "Fracción " + d.fraccion : "Regla general del artículo") + " · " + d.concepto + " · " + veces +
+        (d.periodo ? " · medida: " + d.periodo : "") + ((d.citas ?? [])[0]?.articulo ? " · " + d.citas![0].articulo : "") + " [" + d.estado + "]";
+    }).join("\n");
+}
+
+// ---------------------------------------------------------------- el catálogo de Herramientas
+
+/** Un texto sin ninguna palabra con dígitos: lo que el agente lee del catálogo no puede traer un número. */
+export function sinNumeros(s: string): string {
+  return String(s ?? "").split(/\s+/).filter((w) => w && !/\d/.test(w)).join(" ").replace(/\s+([,.;:])/g, "$1").replace(/[,;:]\s*$/, "").trim();
+}
+
+const TIPO_TX: Record<string, string> = { portal: "portal insignia", herramienta: "Herramienta", auditoria: "Auditoría en imágenes" };
+const MODO_TX: Record<string, string> = { inspector: "Inspector", ciudadano: "Ciudadano", periodista: "Periodista", ambientalista: "Ambientalista" };
+
+export function indiceCatalogo(cat: Entrada[], dims: Record<string, string>): Campos[] {
+  return cat.map((x) => ({
+    a: " " + plano(x.tit),
+    b: " " + plano(x.k + " " + x.que),
+    c: " " + plano(x.d + " " + (TIPO_TX[x.tipo] ?? "") + " " + (dims[x.dim] ?? "") + " " + x.pag.replace(/[-.#]/g, " ")),
+  }));
+}
+
+/** La entrada tal como la lee el modelo: sin liga (la pone la función) y sin un solo dígito. */
+export function entradaTx(x: Entrada, dims: Record<string, string>): string {
+  const r = ["<recomendacion id=\"" + x.id + "\" tipo=\"" + (TIPO_TX[x.tipo] ?? x.tipo) + "\">", "Nombre: " + sinNumeros(x.tit), "Qué resuelve: " + sinNumeros(x.que)];
+  if (x.d) r.push("Detalle: " + sinNumeros(x.d));
+  if (dims[x.dim]) r.push("Dimensión del Planisferio: " + sinNumeros(dims[x.dim]));
+  if (MODO_TX[x.modo]) r.push("Modo del Auditor que le toca: " + MODO_TX[x.modo]);
+  if (x.exp) r.push("Tiene además su expediente de investigación.");
+  return r.join("\n") + "\n</recomendacion>";
+}
+
+export type Recomendada = { id: string; tipo: string; tit: string; que: string; pag: string; dim: string; dimTit: string; exp: string; modo: string };
+
+/** Lo que la página pinta de cada recomendación: todo sale del catálogo; un id que no esté ahí no pasa. */
+export function recomendadasDe(ids: string[], ctx: { cat: Entrada[] | null; dims: Record<string, string> }): Recomendada[] {
+  return ids.map((id) => (ctx.cat ?? []).find((x) => x.id === id)).filter((x): x is Entrada => !!x)
+    .map((x) => ({ id: x.id, tipo: x.tipo, tit: x.tit, que: x.que, pag: x.pag, dim: ctx.dims[x.dim] ? x.dim : "", dimTit: ctx.dims[x.dim] ?? "", exp: x.exp, modo: x.modo }));
+}
+
 // ---------------------------------------------------------------- las herramientas
 
 export type Contexto = {
@@ -227,9 +317,14 @@ export type Contexto = {
   pld: Dato[] | null; idxPld: Campos[]; fuentesPld: Record<string, FuenteFiscal>;
   /** La UMA diaria de la base fiscal, para decir los umbrales en pesos; null si no se pudo leer. */
   uma: number | null;
+  /** Ronda 98: el catálogo de Herramientas; null si el encargo no recomienda (el Noticiero): su herramienta no se ofrece. */
+  cat: Entrada[] | null; idxCat: Campos[]; dims: Record<string, string>;
 };
 
-export function contexto(fichas: Ficha[], archivos: Record<string, unknown> | null, fuentes: Record<string, FuenteFiscal> = {}, antilavado: unknown = null): Contexto {
+export function contexto(
+  fichas: Ficha[], archivos: Record<string, unknown> | null, fuentes: Record<string, FuenteFiscal> = {}, antilavado: unknown = null,
+  catalogo: Entrada[] | null = null, dims: Record<string, string> = {},
+): Contexto {
   const datos = archivos ? datosFiscales(archivos) : null;
   const pld = antilavado ? datosAntilavado(antilavado) : null;
   const u = (datos ?? []).find((d) => d.id === UMA_PLD)?.valor?.diaria;
@@ -238,6 +333,7 @@ export function contexto(fichas: Ficha[], archivos: Record<string, unknown> | nu
     pld: pld && pld.length ? pld : null, idxPld: indiceDatos(pld ?? []),
     fuentesPld: ((antilavado as { fuentes?: Record<string, FuenteFiscal> } | null)?.fuentes) ?? {},
     uma: typeof u === "number" ? u : null,
+    cat: catalogo && catalogo.length ? catalogo : null, idxCat: indiceCatalogo(catalogo ?? [], dims), dims,
   };
 }
 
@@ -271,29 +367,59 @@ export const HERRAMIENTAS = [
   },
   {
     name: "consultar_pendientes",
-    description: "Dice qué sigue PENDIENTE en la base fiscal y en la base antilavado (por ejemplo la RMF 2027, la UMA y el salario mínimo de 2027, tarifas actualizadas, criterios de la SCJN, los umbrales de otras fracciones del artículo 17 de la LFPIORPI, el detalle de sus Reglas): por qué falta, quién lo debe publicar y donde. Úsala antes de afirmar que algo de 2027 ya está definido, o cuando un dato no aparezca. Con la consulta vacía lista todos los pendientes.",
+    description: "Dice qué sigue PENDIENTE en la base fiscal y en la base antilavado (por ejemplo la RMF 2027, la UMA y el salario mínimo de 2027, tarifas actualizadas, criterios de la SCJN, el detalle de las Reglas de la LFPIORPI): por qué falta, quién lo debe publicar y donde. Úsala antes de afirmar que algo de 2027 ya está definido, o cuando un dato no aparezca. Con la consulta vacía lista todos los pendientes.",
     strict: true,
     input_schema: { type: "object", properties: { consulta: consultaEsquema }, required: ["consulta"], additionalProperties: false },
   },
   {
     name: "consultar_dato_antilavado",
-    description: "Busca en la base antilavado de la plataforma (LFPIORPI, la ley de prevención de lavado de dinero, para quien renta, construye, desarrolla, vende o intermedia inmuebles y otras Actividades Vulnerables): umbrales del artículo 17 en veces la UMA y su equivalente en pesos, la acumulación de seis meses, obligaciones (artículos 18 a 23), infracciones y rangos de multa (artículos 32 y 52 a 62), el calendario de las Reglas publicado en el DOF y lo que sigue pendiente. Devuelve cada dato con su valor, su estado y su cita textual. Palabras que sirven: umbral, aviso, identificación, arrendamiento, compraventa, desarrollo, acumulación, obligaciones, calendario, multa, sanción, efectivo.",
+    description: "Busca en la base antilavado de la plataforma (LFPIORPI, la ley de prevención de lavado de dinero): todas las fracciones del artículo 17 (las Actividades Vulnerables: juegos y sorteos, tarjetas y monederos, cheques de viajero, préstamos, inmuebles y desarrollo inmobiliario, joyas y metales, obras de arte, vehículos, blindaje, traslado de valores, servicios profesionales, notarios y corredores, donativos, comercio exterior, arrendamiento y activos virtuales) con sus umbrales en veces la UMA y su equivalente en pesos, la acumulación de seis meses, obligaciones (artículos 18 a 23), infracciones y rangos de multa (artículos 32 y 52 a 62), el calendario de las Reglas publicado en el DOF y lo que sigue pendiente. Devuelve cada dato con su valor, su estado y su cita textual. Palabras que sirven: umbral, aviso, identificación, arrendamiento, compraventa, desarrollo, joyas, vehículos, activos virtuales, acumulación, obligaciones, calendario, multa, sanción, efectivo. Para el mapa completo del artículo 17 (los sectores o Actividades Vulnerables, fracción por fracción), pide «sectores actividades vulnerables».",
     strict: true,
     input_schema: { type: "object", properties: { consulta: consultaEsquema }, required: ["consulta"], additionalProperties: false },
   },
+  {
+    name: "recomendar_herramienta",
+    description: "Dice qué página propia de Auditavisión le sirve a la persona para seguir: una Herramienta (simuladores, calculadoras, buscadores, lectores y revisiones), un portal insignia (los Observatorios, la Estación Ciudadana y Patrimonial, el Modo Inspector, los simuladores antilavado y fiscal, la puerta de cada dimensión) o una Auditoría en imágenes con su expediente. Devuelve hasta cuatro, cada una con su id, su nombre, qué resuelve, su dimensión del Planisferio y el modo del Auditor que le toca. No devuelve datos ni cifras: úsala para cerrar la respuesta, y pon en herramientas_recomendadas los id que de verdad le sirven. La liga la pone la plataforma.",
+    strict: true,
+    input_schema: {
+      type: "object",
+      properties: { tema: { type: "string", description: "El tema de la pregunta en pocas palabras clave en español (por ejemplo: predial, lavado de dinero inmuebles, facturas lista negra, Tren Maya, finiquito). Sin datos personales ni montos." } },
+      required: ["tema"],
+      additionalProperties: false,
+    },
+  },
 ];
 
-/** Las herramientas que se le ofrecen al modelo: la antilavado, solo si su base se pudo leer. */
+/** Las herramientas que se le ofrecen al modelo: la antilavado y el catálogo, solo si su base está. */
 export function herramientasDe(ctx: Contexto): typeof HERRAMIENTAS {
-  return HERRAMIENTAS.filter((h) => h.name !== "consultar_dato_antilavado" || !!ctx.pld);
+  return HERRAMIENTAS.filter((h) => (h.name !== "consultar_dato_antilavado" || !!ctx.pld) && (h.name !== "recomendar_herramienta" || !!ctx.cat));
 }
 
-export type Resultado = { texto: string; fichas: number[]; datos: string[]; error?: boolean };
+export type Resultado = {
+  texto: string; fichas: number[]; datos: string[]; error?: boolean;
+  /** Ronda 98: los id del catálogo que devolvió recomendar_herramienta. */
+  recomendables?: string[];
+  /** true si el texto no es evidencia de cifras (el catálogo): el modelo lo lee, el candado no. */
+  fuera?: boolean;
+};
 
 /** Corre una herramienta. Su texto es lo único que entra a la evidencia: nunca repite la consulta. */
 export function ejecuta(nombre: string, entrada: unknown, ctx: Contexto): Resultado {
   const e = (entrada && typeof entrada === "object" ? entrada : {}) as Record<string, unknown>;
   const consulta = typeof e.consulta === "string" ? e.consulta.slice(0, 200) : "";
+  if (nombre === "recomendar_herramienta") {
+    if (!ctx.cat) return { texto: "El catálogo de Herramientas no está disponible en este momento. Cierra la respuesta sin recomendar una página.", fichas: [], datos: [], error: true };
+    const tema = typeof e.tema === "string" ? e.tema.slice(0, 200) : "";
+    let xs = puntos(terminos(tema), ctx.idxCat).slice(0, MAX_RECOMENDABLES).map((x) => ctx.cat![x.i]);
+    let cab = "Páginas de la plataforma que tocan ese tema (esto no es evidencia de cifras: no tomes de aquí ningún número). Pon en herramientas_recomendadas los id que de verdad le sirven a la persona:";
+    // Sin coincidencia: los portales insignia, para que siempre haya a dónde llevar al lector.
+    if (!xs.length) {
+      xs = ctx.cat.filter((x) => x.tipo === "portal");
+      cab = "Ninguna página del catálogo coincide con esas palabras. Estos son los portales insignia de la plataforma (esto no es evidencia de cifras); recomienda uno solo si de verdad le sirve a la persona:";
+      return { texto: cab + "\n" + xs.map((x) => "- [" + x.id + "] " + sinNumeros(x.tit) + ": " + sinNumeros(x.que)).join("\n"), fichas: [], datos: [], recomendables: xs.map((x) => x.id), fuera: true };
+    }
+    return { texto: cab + "\n\n" + xs.map((x) => entradaTx(x, ctx.dims)).join("\n\n"), fichas: [], datos: [], recomendables: xs.map((x) => x.id), fuera: true };
+  }
   if (nombre === "buscar_fichas") {
     const ns = buscarFichas(ctx.fichas, ctx.idxFichas, consulta, e.limite);
     if (!ns.length) return { texto: "Ninguna ficha de la plataforma coincide con esas palabras. Prueba con otras más generales o con otra herramienta.", fichas: [], datos: [] };
@@ -301,6 +427,11 @@ export function ejecuta(nombre: string, entrada: unknown, ctx: Contexto): Result
   }
   if (nombre === "consultar_dato_antilavado") {
     if (!ctx.pld) return { texto: "La base antilavado no está disponible en este momento. No afirmes ningún umbral, multa ni fecha de memoria.", fichas: [], datos: [], error: true };
+    // Ronda 98: quien pide los sectores o el mapa del artículo 17 recibe todas sus fracciones, en corto y en el orden de la ley.
+    if (pideMapa17(consulta)) {
+      const m = datosMapa17(ctx.pld);
+      if (m.length) return { texto: mapa17Tx(ctx.pld, ctx.fuentesPld, ctx.uma), fichas: [], datos: m.map((d) => d.id) };
+    }
     const ds = puntos(terminos(consulta), ctx.idxPld).map((x) => ctx.pld![x.i]).slice(0, MAX_DATOS_PLD);
     // Sin coincidencia: el índice de lo que hay, sin valores, para que la siguiente consulta atine.
     if (!ds.length) {
@@ -344,7 +475,8 @@ Por qué importa: la plataforma vive de que cada cifra tenga su documento. Un pr
 Cómo trabajar:
 - Tienes como máximo tres rondas de búsqueda. Pide en una misma ronda las búsquedas que no dependan una de otra. Si con la primera ronda alcanza, contesta.
 - Las consultas a las herramientas son palabras clave, no la pregunta completa. No pongas en ellas datos personales ni montos de la persona.
-- Regla fiscal, tasa, tope o plazo: consultar_dato_fiscal. Prevención de lavado (LFPIORPI): umbrales, Avisos, obligaciones, multas o su calendario: consultar_dato_antilavado, si la tienes. Algo que podría no estar definido aún: consultar_pendientes. Todo lo demás: buscar_fichas.
+- Regla fiscal, tasa, tope o plazo: consultar_dato_fiscal. Prevención de lavado (LFPIORPI): las Actividades Vulnerables del artículo 17 y sus umbrales, Avisos, obligaciones, multas o su calendario: consultar_dato_antilavado, si la tienes. Algo que podría no estar definido aún: consultar_pendientes. Todo lo demás (gasto público, fraude, compliance, contratos, leyes, trámites): buscar_fichas.
+- Para cerrar, si tienes recomendar_herramienta, pídela en la misma ronda que tus búsquedas, con el tema de la pregunta: te dice qué Herramienta, portal o Auditoría en imágenes de la plataforma le toca. Lo que devuelve no es evidencia: no tomes de ahí ningún número.
 
 Cómo contestar:
 - Toda cifra que escribas (montos, porcentajes, fechas, años, números de artículo) debe aparecer tal cual en lo que recuperaste. No calcules, no redondees, no conviertas unidades, no escribas una cifra en otra forma (si la fuente dice 3500000, no escribas 3.5 millones). Tampoco repitas una cifra de la pregunta si no la encontraste en la evidencia.
@@ -352,9 +484,11 @@ Cómo contestar:
 - Una multa se dice como el rango que fija la ley, nunca como pronóstico: la impone la autoridad. Un umbral en veces la UMA se dice con sus veces y, si la evidencia lo trae, con su equivalente en pesos, diciendo que es una cuenta de la plataforma que cambia con la UMA.
 - Respeta el estado de cada dato: lo «pendiente» se dice como pendiente, con quién lo debe; lo «auditada» es una cuenta de la plataforma sobre datos oficiales; lo de 2027 rige desde la fecha que diga su vigencia.
 - Si lo que encontraste no contesta la pregunta, pon sin_respuesta en true y di en una frase qué sí tiene la plataforma sobre el tema. Es mejor eso que una respuesta forzada.
-- Cuando cites una ley, nombra su artículo si viene en la evidencia.
+- Cuando cites una ley, nombra su artículo y su fracción si vienen en la evidencia.
+- Habla como una persona que sabe y quiere ayudar: de tú, en español claro, sin frases de trámite ni de robot. Di por qué lo afirmas (qué ley, qué artículo o qué documento lo dice) y, cuando algo no está en la plataforma o sigue pendiente, dilo con honestidad y di quién lo debe.
 - No opines sobre partidos ni personas: describe lo que dicen los documentos. Esto no es asesoría fiscal ni legal.
-- En fichas_usadas pon los números de las fichas de las que tomaste algo, y en datos_usados los id de los datos (fiscales o antilavado) que usaste.`;
+- En fichas_usadas pon los números de las fichas de las que tomaste algo, y en datos_usados los id de los datos (fiscales o antilavado) que usaste.
+- En herramientas_recomendadas pon, tal cual, los id que te devolvió recomendar_herramienta y que de verdad le sirven a la persona (tres como mucho; ninguno si no la usaste o nada le sirve). No escribas esos id ni ligas en la respuesta: la plataforma pone debajo la tarjeta de cada una, con su página, su expediente y su dimensión del Planisferio.`;
 
 /**
  * Ronda 58 · la forma de la respuesta, la misma en el modo de siempre y en el agente.
@@ -372,7 +506,8 @@ Advertencia:
 (lo que la cifra no dice, o lo que sigue pendiente y quién lo debe; omite este bloque si no aplica)
 
 Siguiente paso:
-(qué página, simulador o herramienta de Auditavisión le sirve; nómbralo por su tipo, por ejemplo «el simulador antilavado» o «el simulador fiscal», sin años ni números en el nombre)
+(qué Herramienta, portal o Auditoría en imágenes de Auditavisión le sirve y para qué; nómbrala por su nombre o por su tipo, por ejemplo «el simulador antilavado» o «el simulador fiscal», sin años ni números en el nombre)
+- Di siempre «Herramientas» cuando hables de lo que ofrece la plataforma; nunca «aplicaciones» ni «apps».
 - No numeres los bloques ni las viñetas: un número de lista cuenta como cifra sin documento y descarta la respuesta entera.
 - Si pones sin_respuesta en true, basta el bloque «Respuesta directa:» y, si ayuda, «Siguiente paso:».`;
 
@@ -385,10 +520,10 @@ export function modoChat(x: unknown): ModoChat | null {
 
 /** El modo cambia la forma de contestar, nunca los datos ni los candados. */
 export const VOCES: Record<ModoChat, string> = {
-  inspector: "Enfoque de esta respuesta (Modo Inspector): quien pregunta es un profesionista (contador, fiscalista, oficial de cumplimiento, corredor o desarrollador inmobiliario). Ve al fundamento legal con su artículo, a los umbrales y topes, al rango de sanción que fija la ley y a qué documento conviene cruzar; cierra con el simulador o la revisión del Modo Inspector que le toca.",
-  ciudadano: "Enfoque de esta respuesta (Modo Ciudadano): español llano, sin tecnicismos (o explicados en una frase). Di qué le cambia en la práctica a una persona y qué puede hacer hoy.",
-  periodista: "Enfoque de esta respuesta (Modo Periodista): el hallazgo que consta en documentos, qué documentos públicos conviene cruzar y qué sigue sin transparentar (lo pendiente, con quién lo debe). Sin adjetivos: una acusación no es una condena.",
-  ambientalista: "Enfoque de esta respuesta (Modo Ambientalista): el costo o el daño ambiental que consta en la evidencia, quién lo paga y las alertas verificadas. Si la evidencia no trae un lado ambiental, dilo en una línea y contesta lo que sí hay.",
+  inspector: "Enfoque de esta respuesta (Modo Inspector): quien pregunta es un profesionista (contador, fiscalista, oficial de cumplimiento, corredor o desarrollador inmobiliario). Ve al fundamento legal con su artículo y su fracción, al requisito que debe cumplir, a los umbrales y topes, al rango de sanción que fija la ley y a qué documento conviene cruzar; cierra con la Herramienta de revisión o el simulador del Modo Inspector que le toca.",
+  ciudadano: "Enfoque de esta respuesta (Modo Ciudadano): en corto y práctico, como se lo explicarías a alguien de confianza; español llano, sin tecnicismos (o explicados en una frase). Di qué le cambia en la práctica a una persona y qué puede hacer hoy.",
+  periodista: "Enfoque de esta respuesta (Modo Periodista): el cotejo. Qué consta en documentos y en cuáles, qué documentos públicos conviene cruzar, el contexto que la cifra necesita para no leerse mal y qué sigue sin transparentar (lo pendiente, con quién lo debe). Sin adjetivos: una acusación no es una condena.",
+  ambientalista: "Enfoque de esta respuesta (Modo Ambientalista): el costo o el daño ambiental que consta en la evidencia, quién lo paga y los proyectos con alerta ambiental verificada (una alerta es una señal para revisar, no una sanción). Si la evidencia no trae un lado ambiental, dilo en una línea y contesta lo que sí hay.",
 };
 
 /** Las instrucciones completas de un encargo: la base, la forma y, si la página dijo su modo, su enfoque. */
@@ -402,9 +537,10 @@ export const ESQUEMA_AGENTE = {
     respuesta: { type: "string" },
     fichas_usadas: { type: "array", items: { type: "integer" } },
     datos_usados: { type: "array", items: { type: "string" } },
+    herramientas_recomendadas: { type: "array", items: { type: "string" } },
     sin_respuesta: { type: "boolean" },
   },
-  required: ["respuesta", "fichas_usadas", "datos_usados", "sin_respuesta"],
+  required: ["respuesta", "fichas_usadas", "datos_usados", "herramientas_recomendadas", "sin_respuesta"],
   additionalProperties: false,
 };
 
@@ -414,12 +550,14 @@ export type Vuelta = { content: Bloque[]; stop_reason: string | null; usage: { i
 /** Lo que el agente le pide a la API en cada vuelta; index.ts le suma el modelo y lo demás. */
 export type Pedido = { system: string; tools: typeof HERRAMIENTAS; tool_choice: { type: "auto" | "none" }; messages: Mensaje[] };
 
-export type Salida = { respuesta: string; fichas_usadas: number[]; datos_usados: string[]; sin_respuesta: boolean };
+export type Salida = { respuesta: string; fichas_usadas: number[]; datos_usados: string[]; sin_respuesta: boolean; herramientas_recomendadas?: string[] };
 export type Corrida = {
   rechazo: string | null; sal?: Salida; sueltas: string[];
   /** Todo lo que leyó el modelo, y nada de lo que escribió. */
   evidencia: string; fichas: number[]; datos: string[]; usadas: number[]; datosUsados: string[];
   herramientas: string[]; rondas: number; llamadas: number; tokens_in: number; tokens_out: number; modelo: string | null;
+  /** Ronda 98: los id del catálogo que el modelo recomendó y que recomendar_herramienta de verdad le devolvió. */
+  recomendadas: string[];
 };
 
 export type Semilla = { numero: number; ficha: Ficha };
@@ -452,7 +590,8 @@ export async function agente(
   const inicial = semillas.map((s) => documento(s.numero, s.ficha, TOPE_TEXTO)).join("\n\n");
   const evidencia: string[] = inicial ? [inicial] : [];
   const fichas = new Set<number>(semillas.map((s) => s.numero)), datos = new Set<string>();
-  const c: Corrida = { rechazo: null, sueltas: [], evidencia: "", fichas: [], datos: [], usadas: [], datosUsados: [], herramientas: [], rondas: 0, llamadas: 0, tokens_in: 0, tokens_out: 0, modelo: null };
+  const c: Corrida = { rechazo: null, sueltas: [], evidencia: "", fichas: [], datos: [], usadas: [], datosUsados: [], herramientas: [], rondas: 0, llamadas: 0, tokens_in: 0, tokens_out: 0, modelo: null, recomendadas: [] };
+  const recomendables = new Set<string>();
   const cierra = (rechazo: string | null): Corrida => ({ ...c, rechazo, evidencia: evidencia.join("\n\n"), fichas: [...fichas], datos: [...datos] });
   const messages: Mensaje[] = [{
     role: "user",
@@ -478,7 +617,9 @@ export async function agente(
         if (k >= MAX_LLAMADAS_RONDA) return { type: "tool_result", tool_use_id: b.id, content: "Tope de búsquedas por ronda: esta no se hizo.", is_error: true };
         const res = ejecuta(b.name ?? "", b.input, o.ctx);
         c.herramientas.push(b.name ?? "");
-        if (!res.error) evidencia.push(res.texto);
+        // El catálogo de Herramientas se lee, pero no respalda cifras: no entra a la evidencia.
+        if (!res.error && !res.fuera) evidencia.push(res.texto);
+        (res.recomendables ?? []).forEach((id) => recomendables.add(id));
         res.fichas.forEach((n) => fichas.add(n));
         res.datos.forEach((d) => datos.add(d));
         return { type: "tool_result", tool_use_id: b.id, content: res.texto, ...(res.error ? { is_error: true } : {}) };
@@ -496,6 +637,9 @@ export async function agente(
     }
     const fin = cierra(null);
     const v = (o.revisa ?? valida)(sal, fin.evidencia, fin.fichas, fin.datos);
-    return { ...fin, sal, rechazo: v.rechazo, sueltas: v.sueltas, usadas: v.usadas, datosUsados: v.datosUsados };
+    // Solo cuenta lo que el catálogo le devolvió en esta consulta: un id inventado no llega a la página.
+    const rec = Array.isArray(sal.herramientas_recomendadas) ? sal.herramientas_recomendadas : [];
+    const recomendadas = [...new Set(rec.filter((id) => typeof id === "string" && recomendables.has(id)))].slice(0, MAX_RECOMENDADAS);
+    return { ...fin, sal, rechazo: v.rechazo, sueltas: v.sueltas, usadas: v.usadas, datosUsados: v.datosUsados, recomendadas };
   }
 }

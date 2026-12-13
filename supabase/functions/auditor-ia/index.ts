@@ -25,13 +25,21 @@
 // periodista o ambientalista). El modo se revisa contra esa lista y solo elige
 // un párrafo de las instrucciones: cambia la forma de contestar, nunca los
 // datos ni los candados. No se guarda en consultas_ia.
+// Ronda 98 · el agente recomienda. Con recomendar_herramienta lee el catálogo de
+// Herramientas, portales insignia y Auditorías en imágenes (_comun/catalogo_herramientas.ts,
+// que escribe herramientas/catalogo_agente.py) y devuelve los id que le sirven a la
+// persona; aquí se cambian por su página, su expediente y su dimensión del Planisferio
+// (recomendadas). El modelo nunca escribe una liga, y ese catálogo no entra a la evidencia
+// de las cifras. Lee además, al final de las fichas, los temas de despacho del chat
+// (AUDITOR_BASE.agente). No se guarda nada nuevo en consultas_ia.
 // La llave de Anthropic vive en los secretos de Supabase (ANTHROPIC_API_KEY),
 // nunca en la página.
 import Anthropic from "npm:@anthropic-ai/sdk@0.132.0";
 import {
-  agente, ARCHIVO_PLD, ARCHIVOS_FISCALES, contexto, type Contexto, documento, esPld, ESQUEMA_AGENTE, type Ficha, type FuenteFiscal, instrucciones, modoChat,
-  type ModoChat, type Pedido, type Vuelta,
+  agente, ARCHIVO_PLD, ARCHIVOS_FISCALES, contexto, type Contexto, documento, esPld, ESQUEMA_AGENTE, type Ficha, fichasPublicadas, type FuenteFiscal, instrucciones, modoChat,
+  type ModoChat, type Pedido, recomendadasDe, type Vuelta,
 } from "../_comun/agente.ts";
+import { CATALOGO_HERRAMIENTAS, DIMENSIONES } from "../_comun/catalogo_herramientas.ts";
 import { anonimo, sinIdentidad } from "../_comun/anonimo.ts";
 import { sinDocumento } from "../_comun/cotejo.ts";
 import { base, dentroDelLimite, huellaIp, leeJson, responde, sello, SITIO, sirve, texto } from "../_comun/comun.ts";
@@ -53,9 +61,10 @@ async function fichasDe(version: string): Promise<Ficha[]> {
   const s = await r.text();
   const i = s.indexOf("window.AUDITOR_BASE = "), j = s.lastIndexOf("};");
   if (i < 0 || j < i) throw new Error("la base publicada cambió de formato");
-  const b = JSON.parse(s.slice(i + "window.AUDITOR_BASE = ".length, j + 1)) as { fichas: Ficha[] };
-  bases.set(version, b.fichas);
-  return b.fichas;
+  // Las fichas del chat y, al final, los temas que solo lee el agente: el número de cada ficha no cambia.
+  const fichas = fichasPublicadas(JSON.parse(s.slice(i + "window.AUDITOR_BASE = ".length, j + 1)) as { fichas: Ficha[]; agente?: Ficha[] });
+  bases.set(version, fichas);
+  return fichas;
 }
 
 // Lo que lee el agente, por versión: las fichas con su índice, la base fiscal
@@ -80,7 +89,7 @@ async function contextoDe(version: string): Promise<Contexto> {
   for (const x of [fiscal, pld]) if (x.status === "rejected") console.error(x.reason);
   const archivos = fiscal.status === "fulfilled" ? Object.fromEntries(ARCHIVOS_FISCALES.map((n, k) => [n, fiscal.value[k + 1]])) : null;
   const fuentes = fiscal.status === "fulfilled" ? ((fiscal.value[0] as { fuentes?: Record<string, FuenteFiscal> }).fuentes ?? {}) : {};
-  const ctx = contexto(fichas, archivos, fuentes, pld.status === "fulfilled" ? pld.value : null);
+  const ctx = contexto(fichas, archivos, fuentes, pld.status === "fulfilled" ? pld.value : null, CATALOGO_HERRAMIENTAS, DIMENSIONES);
   if (ctx.datos && ctx.pld) contextos.set(version, ctx);
   return ctx;
 }
@@ -263,6 +272,8 @@ async function modoAgente(
         };
       }),
     ],
+    // Ronda 98: las páginas que recomendó, con la liga que pone el catálogo (nunca el modelo).
+    recomendadas: recomendadasDe(c.recomendadas, ctx),
     modelo: c.modelo,
     aviso: "Redactado por inteligencia artificial solo con lo que encontró en las fichas y en las bases fiscal y antilavado de la plataforma; cada cifra se cotejó contra eso. No es asesoría fiscal ni legal: verifica en los documentos.",
   });

@@ -3,9 +3,11 @@
 //   deno test --allow-read supabase/pruebas/agente_test.ts
 //   python3 herramientas/prueba_agente.py      (con Node; corre en revision.py)
 import {
-  agente, contexto, type Contexto, datosAntilavado, datosFiscales, documento, ejecuta, type Ficha, FORMATO, HERRAMIENTAS, herramientasDe,
-  instrucciones, INSTRUCCIONES_AGENTE, MAX_FICHAS_HERRAMIENTA, MAX_LLAMADAS_RONDA, modoChat, MODOS_CHAT, type Pedido, pesosPld, terminos, valida, VOCES, type Vuelta,
+  agente, contexto, type Contexto, datosAntilavado, datosFiscales, datosMapa17, documento, ejecuta, ESQUEMA_AGENTE, type Ficha, fichasPublicadas, FORMATO, HERRAMIENTAS, herramientasDe,
+  instrucciones, INSTRUCCIONES_AGENTE, MAX_FICHAS_HERRAMIENTA, MAX_LLAMADAS_RONDA, MAX_RECOMENDABLES, MAX_RECOMENDADAS, modoChat, MODOS_CHAT, type Pedido, pesosPld, pideMapa17,
+  recomendadasDe, sinNumeros, terminos, valida, VOCES, type Vuelta,
 } from "../functions/_comun/agente.ts";
+import { CATALOGO_HERRAMIENTAS, DIMENSIONES } from "../functions/_comun/catalogo_herramientas.ts";
 import { anonimo, sinIdentidad } from "../functions/_comun/anonimo.ts";
 import { sinDocumento } from "../functions/_comun/cotejo.ts";
 
@@ -23,8 +25,8 @@ function pide(...ll: [string, Record<string, unknown>][]): Vuelta {
   return { content: ll.map(([name, input], k) => ({ type: "tool_use", id: "tu_" + k, name, input })), stop_reason: "tool_use", usage: { input_tokens: 100, output_tokens: 20 }, model: "modelo-de-prueba" };
 }
 /** Una vuelta final, con la salida en JSON. */
-function dice(respuesta: string, fichas_usadas: number[] = [], datos_usados: string[] = [], sin_respuesta = false): Vuelta {
-  return { content: [{ type: "text", text: JSON.stringify({ respuesta, fichas_usadas, datos_usados, sin_respuesta }) }], stop_reason: "end_turn", usage: { input_tokens: 200, output_tokens: 50 }, model: "modelo-de-prueba" };
+function dice(respuesta: string, fichas_usadas: number[] = [], datos_usados: string[] = [], sin_respuesta = false, herramientas_recomendadas: string[] = []): Vuelta {
+  return { content: [{ type: "text", text: JSON.stringify({ respuesta, fichas_usadas, datos_usados, herramientas_recomendadas, sin_respuesta }) }], stop_reason: "end_turn", usage: { input_tokens: 200, output_tokens: 50 }, model: "modelo-de-prueba" };
 }
 /** Un modelo de guion: contesta lo que sigue en la lista y anota lo que le pidieron. */
 function guion(vueltas: Vuelta[]) {
@@ -38,7 +40,8 @@ function guion(vueltas: Vuelta[]) {
 }
 
 export function casos(b: Base): [string, () => void | Promise<void>][] {
-  const ctx: Contexto = contexto(b.fichas, b.archivos, b.fuentes, b.pld);
+  const ctx: Contexto = contexto(b.fichas, b.archivos, b.fuentes, b.pld, CATALOGO_HERRAMIENTAS, DIMENSIONES);
+  const rec = (tema: string) => ejecuta("recomendar_herramienta", { tema }, ctx);
   const pld = (q: string) => ejecuta("consultar_dato_antilavado", { consulta: q }, ctx);
   const titulos = (ns: number[]) => ns.map((n) => b.fichas[n].tit).join(" | ");
   const fiscal = (q: string) => ejecuta("consultar_dato_fiscal", { consulta: q }, ctx);
@@ -49,8 +52,8 @@ export function casos(b: Base): [string, () => void | Promise<void>][] {
       igual(terminos("¿Cuánto es el tope de los ingresos del RESICO?"), ["tope", "ingreso", "resico"], "términos");
       igual(terminos("¿y de qué?"), [], "una consulta vacía");
     }],
-    ["las cuatro herramientas tienen esquema estricto y solo leen", () => {
-      igual(HERRAMIENTAS.map((h) => h.name), ["buscar_fichas", "consultar_dato_fiscal", "consultar_pendientes", "consultar_dato_antilavado"], "nombres");
+    ["las cinco herramientas tienen esquema estricto y solo leen", () => {
+      igual(HERRAMIENTAS.map((h) => h.name), ["buscar_fichas", "consultar_dato_fiscal", "consultar_pendientes", "consultar_dato_antilavado", "recomendar_herramienta"], "nombres");
       for (const h of HERRAMIENTAS) cierto(h.strict === true && h.input_schema.additionalProperties === false, "esquema de " + h.name);
     }],
     ["buscar_fichas encuentra la ficha por su tema", () => {
@@ -217,7 +220,7 @@ export function casos(b: Base): [string, () => void | Promise<void>][] {
       cierto(!pld("multa 77777777").texto.includes("77777777"), "la consulta no entra al resultado");
       const sin = contexto(b.fichas, b.archivos, b.fuentes);
       igual(herramientasDe(sin).map((h) => h.name), ["buscar_fichas", "consultar_dato_fiscal", "consultar_pendientes"], "sin base antilavado, tres herramientas");
-      igual(herramientasDe(ctx).length, 4, "con ella, cuatro");
+      igual(herramientasDe(ctx).length, 5, "con ella y con el catálogo, cinco");
       const r = ejecuta("consultar_dato_antilavado", { consulta: "multa" }, sin);
       cierto(r.error === true && !/\d/.test(r.texto), "si se pide sin base, error sin cifras");
       const g = guion([pide(["consultar_dato_antilavado", { consulta: "multa" }]), dice("La multa va de 200 a 2,000 veces la UMA.", [], ["pld-multa-i"])]);
@@ -231,6 +234,137 @@ export function casos(b: Base): [string, () => void | Promise<void>][] {
       igual([c.rechazo, c.herramientas, c.datosUsados], [null, ["consultar_dato_antilavado"], ["pld-renta-identificacion", "pld-renta-aviso"]], "pasa, y solo cuentan los datos leídos");
       const mala = await agente(guion([pide(["consultar_dato_antilavado", { consulta: "umbral arrendamiento renta" }]), dice("1. Es desde 1,605 veces la UMA.\n2. El aviso, desde 3,210.", [], ["pld-renta-aviso"])]).crea, { pregunta: "¿desde qué renta?", ctx });
       igual(mala.rechazo, "cifra_no_respaldada", "una lista numerada no pasa: su número cuenta como cifra");
+    }],
+    ["el artículo 17 completo: el mapa de las Actividades Vulnerables, fracción por fracción", () => {
+      for (const q of ["sectores vulnerables lavado de dinero", "sectores actividades vulnerables", "mapa artículo 17 LFPIORPI", "artículo 17 completo", "actividades vulnerables"]) cierto(pideMapa17(q), "debía pedir el mapa: " + q);
+      for (const q of ["actividad vulnerable arrendamiento", "umbral joyas", "multa sectores", "activos virtuales", "calendario"]) cierto(!pideMapa17(q), "no es el mapa: " + q);
+      const m = pld("sectores vulnerables lavado de dinero");
+      const todos = datosMapa17(datosAntilavado(b.pld));
+      igual(m.datos, todos.map((d) => d.id), "el mapa trae todos los datos con fracción, en el orden de la ley");
+      const fr = [...new Set(todos.map((d) => d.fraccion).filter(Boolean))];
+      igual(fr, ["I", "II", "III", "IV", "V", "V Bis", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI"], "todas las fracciones del artículo 17");
+      for (const f of fr) cierto(m.texto.includes("Fracción " + f + " · "), "falta la fracción " + f);
+      cierto(m.texto.includes("no un ranking de riesgo") && m.texto.includes("https://www.diputados.gob.mx/") && m.texto.includes("sin monto en la fracción"), "el aviso, la liga de la ley y lo que no fija monto");
+      cierto(m.texto.includes("veces uma diaria 1605 (equivale a 188282.55 pesos: cuenta auditada"), "las veces y sus pesos, como cuenta auditada");
+      igual(sinDocumento("Rentar un inmueble es Actividad Vulnerable desde 1,605 veces la UMA (hoy $188,282.55), fracción XV del artículo 17.", m.texto), [], "el candado acepta lo que trae el mapa");
+      igual(sinDocumento("Son unas 20 actividades.", m.texto), ["20"], "y tira lo que no");
+      cierto(!pld("sectores 31415926 mapa").texto.includes("31415926"), "el mapa no repite la consulta");
+      // Cada actividad se encuentra también por su nombre, con su fracción y su cita.
+      for (const [q, id, cita] of [["activos virtuales", "pld-virtuales-aviso", "doscientas diez veces"], ["juegos apuesta sorteos", "pld-juegos-identificacion", "Art. 17, fracción I"], ["joyas relojes metales", "pld-joyas-aviso", "Art. 17, fracción VI"], ["vehículos", "pld-vehiculos-aviso", "Art. 17, fracción VIII"], ["notarios fedatarios", "pld-fedatarios-actividad", "Art. 17, fracción XII"], ["donativos", "pld-donativos-aviso", "Art. 17, fracción XIII"]]) {
+        const r = pld(q);
+        cierto(r.datos.includes(id) && r.texto.includes(cita) && r.texto.includes("Fracción del artículo 17 de la LFPIORPI: "), "«" + q + "» debía traer " + id + ": " + r.datos.join(", "));
+      }
+    }],
+    ["los temas de despacho del chat entran como fichas que solo lee el agente", () => {
+      const pub = fichasPublicadas({ fichas: [{ t: "cifra", tit: "A" }], agente: [{ t: "tema", tit: "B" }] });
+      igual(pub.map((f) => f.tit), ["A", "B"], "van al final: el número de las demás no cambia");
+      igual(fichasPublicadas({ fichas: [{ t: "cifra", tit: "A" }] }).length, 1, "una base sin temas sigue sirviendo");
+      const temas = b.fichas.filter((f) => f.t === "tema");
+      cierto(temas.length >= 10 && b.fichas.findIndex((f) => f.t === "tema") === b.fichas.length - temas.length, "los temas están, y al final");
+      for (const [q, debe] of [["compliance qué es conviene", "Compliance"], ["requisitos fiscales negocio", "requisitos fiscales"], ["fraude más frecuente", "fraude más frecuente"], ["actividades vulnerables artículo 17", "Actividades Vulnerables"], ["obligaciones antilavado inmobiliaria", "obligaciones antilavado"]]) {
+        const r = ejecuta("buscar_fichas", { consulta: q, limite: 4 }, ctx);
+        cierto(r.fichas.some((n) => b.fichas[n].t === "tema" && b.fichas[n].tit.includes(debe)), "«" + q + "» debía traer el tema «" + debe + "»: " + titulos(r.fichas));
+      }
+      for (const f of temas) cierto(f.txt && (f.ir ?? [])[0] && /^[a-z0-9-]+\.html/.test(f.ir![0]), "cada tema con su texto y su página: " + f.tit);
+    }],
+    ["recomendar_herramienta: la página que toca, sin un solo número y sin repetir el tema", () => {
+      igual(new Set(CATALOGO_HERRAMIENTAS.map((x) => x.id)).size, CATALOGO_HERRAMIENTAS.length, "ningún id repetido");
+      igual(CATALOGO_HERRAMIENTAS.filter((x) => x.tipo === "auditoria").length, 32, "las Auditorías en imágenes, todas");
+      for (const x of CATALOGO_HERRAMIENTAS) {
+        cierto(/^[a-z-]+$/.test(x.id) && /^[a-z0-9-]+\.html(#[a-z0-9-]+)?$/.test(x.pag) && x.tit && x.que, "entrada mal formada: " + x.id);
+        cierto(!x.dim || DIMENSIONES[x.dim], "dimensión que no existe: " + x.id);
+        cierto((MODOS_CHAT as readonly string[]).includes(x.modo), "modo que no existe: " + x.id);
+        cierto(x.tipo !== "auditoria" || /^expediente-[a-z0-9-]+\.html$/.test(x.exp), "una Auditoría en imágenes lleva su expediente: " + x.id);
+      }
+      for (const [tema, debe] of [["predial", "herramienta-calculadora-predial"], ["lavado de dinero inmuebles", "pld-simulador-antilavado"], ["facturas lista negra SAT", "herramienta-inspector-efos"], ["Tren Maya", "auditoria-tren-maya"], ["finiquito despido", "herramienta-calculadora-laboral"], ["compliance cumplimiento", "pld-simulador-antilavado"], ["fraude", "aprende-fraude-en-numeros"], ["megaobras", "herramienta-megaobras"], ["daño ambiental", "herramienta-ambiente"], ["contratos proveedores gobierno", "contratos-publicos"], ["impuestos régimen fiscal", "fiscal-simulador"]]) {
+        const r = rec(tema);
+        cierto((r.recomendables ?? []).slice(0, 3).includes(debe), "«" + tema + "» debía recomendar " + debe + ": " + (r.recomendables ?? []).join(", "));
+        cierto(r.fuera === true && !r.error && r.fichas.length === 0 && r.datos.length === 0, "es una lectura fuera de la evidencia");
+        cierto((r.recomendables ?? []).length <= MAX_RECOMENDABLES, "cuatro como mucho");
+        cierto(!/\d/.test(r.texto), "el resultado no trae un solo dígito: " + tema);
+        cierto(!/https?:|\.html/.test(r.texto), "ni una liga: la pone la función");
+      }
+      const a = rec("Tren Maya");
+      cierto(a.texto.includes("tipo=\"Auditoría en imágenes\"") && a.texto.includes("Tiene además su expediente de investigación.") && a.texto.includes("Dimensión del Planisferio: Inversión") && a.texto.includes("Modo del Auditor que le toca: Periodista"), "la Auditoría con su expediente, su dimensión y su modo");
+      const nada = rec("xyzzy 31415926");
+      cierto(!nada.texto.includes("xyzzy") && !/\d/.test(nada.texto) && nada.fuera === true, "sin coincidencia: no repite el tema ni trae números");
+      igual(nada.recomendables, CATALOGO_HERRAMIENTAS.filter((x) => x.tipo === "portal").map((x) => x.id), "y ofrece los portales insignia");
+      cierto(!rec("fraude 77777777").texto.includes("77777777"), "el tema no entra al resultado");
+      igual(sinNumeros("Simulador y Blindaje Fiscal 2027 · lista 69-B: 11 obras, 2 rescates"), "Simulador y Blindaje Fiscal · lista obras, rescates", "sinNumeros quita toda palabra con dígitos");
+      const sin = contexto(b.fichas, b.archivos, b.fuentes, b.pld);
+      cierto(!herramientasDe(sin).some((h) => h.name === "recomendar_herramienta"), "sin catálogo (el Noticiero), no se ofrece");
+      const r = ejecuta("recomendar_herramienta", { tema: "fraude" }, sin);
+      cierto(r.error === true && !/\d/.test(r.texto) && !(r.recomendables ?? []).length, "y si se pide sin catálogo, error sin cifras");
+    }],
+    ["lo que recomienda el agente: solo id del catálogo que de verdad leyó, y nunca evidencia de cifras", async () => {
+      cierto(ESQUEMA_AGENTE.required.includes("herramientas_recomendadas"), "el esquema pide la lista");
+      const resp = "Respuesta directa:\nEl tope del RESICO para personas físicas es de $3,500,000 al año.\n\nCifras y fundamento:\n- Tope: $3,500,000 (LISR, art. 113-E).\n\nSiguiente paso:\nHaz la cuenta con tus ingresos en el simulador fiscal.";
+      const g = guion([
+        pide(["consultar_dato_fiscal", { consulta: "tope ingresos RESICO personas físicas" }], ["recomendar_herramienta", { tema: "impuestos régimen fiscal RESICO" }]),
+        dice(resp, [], ["resico-pf-tope-2026"], false, ["fiscal-simulador", "no-existe", "auditoria-tren-maya", "fiscal-simulador", "https://ejemplo.mx/x.html"]),
+      ]);
+      const c = await agente(g.crea, { pregunta: "¿cuál es el tope del RESICO?", ctx, modo: "inspector" });
+      igual([c.rechazo, c.herramientas, c.rondas], [null, ["consultar_dato_fiscal", "recomendar_herramienta"], 1], "busca y recomienda en la misma ronda");
+      igual(c.recomendadas, ["fiscal-simulador"], "solo cuenta lo que el catálogo le devolvió en esta consulta, una vez");
+      cierto(!c.evidencia.includes("<recomendacion") && !c.evidencia.includes("Simulador y Blindaje"), "el catálogo no entra a la evidencia");
+      const rs = recomendadasDe(c.recomendadas, ctx);
+      igual(rs.map((x) => [x.id, x.pag, x.dim, x.dimTit, x.tipo]), [["fiscal-simulador", "fiscal-simulador-2027.html", "financiera", "Financiera", "portal"]], "la liga y la dimensión las pone el catálogo");
+      igual(recomendadasDe(["no-existe", "../../x"], ctx), [], "un id de fuera no pasa");
+      const au = recomendadasDe(["auditoria-tren-maya"], ctx)[0];
+      igual([au.pag, au.exp, au.tipo], ["auditoria-tren-maya.html", "expediente-tren-maya.html", "auditoria"], "una Auditoría en imágenes va con su expediente");
+      // El nombre de una página trae un año: como el catálogo no es evidencia, ese año no respalda nada.
+      const g2 = guion([pide(["recomendar_herramienta", { tema: "impuestos régimen fiscal" }]), dice("Usa el Simulador y Blindaje Fiscal 2027.", [], [], true, ["fiscal-simulador"])]);
+      const c2 = await agente(g2.crea, { pregunta: "¿dónde simulo mis impuestos?", ctx });
+      igual([c2.rechazo, c2.sueltas], ["cifra_no_respaldada", ["2027"]], "un número que solo estaba en el catálogo tira la respuesta");
+      // Sin cifras y sin datos, recomendar no basta para pasar como respuesta con fuente.
+      const g3 = guion([pide(["recomendar_herramienta", { tema: "fraude" }]), dice("El fraude es un delito.", [], [], false, ["aprende-fraude-en-numeros"])]);
+      igual((await agente(g3.crea, { pregunta: "¿qué es el fraude?", ctx })).rechazo, "ficha_no_citada", "recomendar no sustituye a la fuente");
+      // Decir que no hay respuesta y llevar a la página que toca, sí.
+      const g4 = guion([pide(["recomendar_herramienta", { tema: "predial" }]), dice("Respuesta directa:\nLa plataforma no tiene ese dato de tu municipio.\n\nSiguiente paso:\nRevisa el simulador del predial.", [], [], true, ["herramienta-calculadora-predial", "herramienta-calculadora", "herramienta-calculadora-deuda", "pld-simulador-antilavado"])]);
+      const c4 = await agente(g4.crea, { pregunta: "¿cuánto pago de predial?", ctx, modo: "ciudadano" });
+      igual([c4.rechazo, c4.recomendadas.length <= MAX_RECOMENDADAS, c4.recomendadas[0]], [null, true, "herramienta-calculadora-predial"], "sin respuesta, con su recomendación; tres como mucho");
+      // Quien no usa la herramienta no recomienda nada, aunque escriba un id que existe.
+      const c5 = await agente(guion([dice("Sin datos.", [], [], true, ["fiscal-simulador"])]).crea, { pregunta: "¿x?", ctx });
+      igual(c5.recomendadas, [], "sin haber consultado el catálogo no hay recomendación");
+      // Una salida vieja, sin la lista, no rompe nada.
+      const vieja: Vuelta = { content: [{ type: "text", text: JSON.stringify({ respuesta: "Sin datos.", fichas_usadas: [], datos_usados: [], sin_respuesta: true }) }], stop_reason: "end_turn", usage: { input_tokens: 1, output_tokens: 1 }, model: "m" };
+      igual((await agente(guion([vieja]).crea, { pregunta: "¿x?", ctx })).recomendadas, [], "sin la lista, ninguna");
+    }],
+    ["compliance, fraude y sectores: el agente contesta con sus fuentes, en humano y con su Herramienta", async () => {
+      const comp = ejecuta("buscar_fichas", { consulta: "compliance qué es conviene", limite: 3 }, ctx);
+      const n = comp.fichas.find((k) => b.fichas[k].t === "tema" && b.fichas[k].tit.includes("Compliance"))!;
+      const g = guion([
+        pide(["buscar_fichas", { consulta: "compliance qué es conviene", limite: 3 }], ["recomendar_herramienta", { tema: "compliance cumplimiento" }]),
+        dice("Respuesta directa:\nCompliance es tener en orden lo que la ley le pide a tu negocio y poder probarlo con documentos.\n\nCifras y fundamento:\n- Incumplir una obligación del artículo 18 de la ley antilavado: de 200 a 2,000 veces el valor diario de la UMA.\n\nAdvertencia:\nEs el rango de la ley, no un pronóstico: la multa la fija la autoridad.\n\nSiguiente paso:\nEmpieza por el autodiagnóstico de cumplimiento.", [n], [], false, ["herramienta-inspector-cumplimiento", "pld-simulador-antilavado"]),
+      ]);
+      const c = await agente(g.crea, { pregunta: "¿qué es un compliance y por qué me conviene?", ctx, modo: "ciudadano" });
+      igual([c.rechazo, c.usadas, c.recomendadas], [null, [n], ["herramienta-inspector-cumplimiento", "pld-simulador-antilavado"]], "compliance, con su tema y sus Herramientas");
+      const g2 = guion([
+        pide(["consultar_dato_antilavado", { consulta: "sectores actividades vulnerables" }], ["recomendar_herramienta", { tema: "lavado de dinero actividad vulnerable" }]),
+        dice("Respuesta directa:\nLa ley no habla de sectores: enlista Actividades Vulnerables en su artículo 17.\n\nCifras y fundamento:\n- Arrendamiento de inmuebles: desde 1,605 veces la UMA al mes (fracción XV).\n- Joyas, metales y relojes: Aviso desde 1,605 veces la UMA (fracción VI).\n\nAdvertencia:\nVulnerable es el término de la ley, no un ranking de riesgo.\n\nSiguiente paso:\nRevisa tu actividad en el simulador antilavado.", [], ["pld-renta-identificacion", "pld-joyas-aviso"], false, ["pld-simulador-antilavado"]),
+      ]);
+      const c2 = await agente(g2.crea, { pregunta: "¿cuáles son los sectores más vulnerables que rige la ley de prevención de lavado de dinero?", ctx, modo: "inspector" });
+      igual([c2.rechazo, c2.datosUsados, c2.recomendadas], [null, ["pld-renta-identificacion", "pld-joyas-aviso"], ["pld-simulador-antilavado"]], "los sectores, con el mapa del artículo 17");
+      const fr = ejecuta("buscar_fichas", { consulta: "fraude más frecuente México", limite: 4 }, ctx);
+      const nf = fr.fichas.find((k) => b.fichas[k].t === "tema" && b.fichas[k].tit.includes("fraude más frecuente"))!;
+      const cifra = (b.fichas[nf].ci ?? [])[0];
+      cierto(cifra, "el tema del fraude trae sus cifras de la base");
+      const g3 = guion([
+        pide(["buscar_fichas", { consulta: "fraude más frecuente México", limite: 4 }], ["recomendar_herramienta", { tema: "fraude" }]),
+        dice("Respuesta directa:\nDe los dos tipos de fraude que mide la encuesta del INEGI, el más frecuente es el bancario.\n\nCifras y fundamento:\n- " + cifra.v + ": " + cifra.etq.replace(/\d[\d,.]*/g, "").trim() + ".\n\nAdvertencia:\nUna carpeta de investigación no es una víctima ni una condena.\n\nSiguiente paso:\nMira las cifras completas en el fraude en números.", [nf], [], false, ["aprende-fraude-en-numeros"]),
+      ]);
+      const c3 = await agente(g3.crea, { pregunta: "¿cuál es el fraude más visto en México?", ctx, modo: "periodista" });
+      igual([c3.rechazo, c3.usadas, c3.recomendadas], [null, [nf], ["aprende-fraude-en-numeros"]], "el fraude, con su tema y su puerta");
+    }],
+    ["el tono: humano, con su porqué, y siempre «Herramientas»", () => {
+      const base = instrucciones(INSTRUCCIONES_AGENTE);
+      cierto(/como una persona que sabe y quiere ayudar/.test(base) && /Di por qué lo afirmas/.test(base) && /dilo con honestidad/.test(base), "cercanía, justificación y honestidad sobre lo pendiente");
+      cierto(base.includes("«Herramientas»") && base.includes("nunca «aplicaciones»"), "el vocabulario");
+      cierto(!/\baplicaci(ón|ones)\b/i.test(base.replace("nunca «aplicaciones»", "")) && !/\baplicaci(ón|ones)\b/i.test(HERRAMIENTAS.map((h) => h.description).join(" ") + Object.values(VOCES).join(" ")), "ni las instrucciones ni las herramientas dicen «aplicación»");
+      cierto(base.includes("recomendar_herramienta") && base.includes("herramientas_recomendadas") && base.includes("no tomes de ahí ningún número"), "cómo se recomienda");
+      cierto(/artículo y su fracción/.test(VOCES.inspector) && /en corto y práctico/.test(VOCES.ciudadano) && /cotejo/.test(VOCES.periodista) && /alerta ambiental/.test(VOCES.ambientalista), "el enfoque de cada modo");
+      // Los candados de siempre siguen escritos.
+      for (const s of ["descarta entera", "No calcules, no redondees", "máximo tres rondas", "nunca como pronóstico", "No numeres"]) cierto(base.includes(s), "falta en las instrucciones: " + s);
     }],
     ["el modo del chat: lista blanca, y solo cambia el enfoque", async () => {
       igual([...MODOS_CHAT], ["inspector", "ciudadano", "periodista", "ambientalista"], "los cuatro modos");
