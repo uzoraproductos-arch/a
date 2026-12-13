@@ -4829,7 +4829,7 @@ AGORA_AVISO = ('      <p class="sv-aviso ag-aviso"><span class="sz-et">Moderaci�
 # Ronda 72 (09-12-2026): el Canal de WhatsApp de la plataforma. Una sola constante: con una liga
 # https://whatsapp.com/channel/... el botón «Seguir Canal de WhatsApp» sale en el Noticiero, en Comunidad y al pie de
 # las Auditorías en imágenes; vacía, no se pinta nada. Cualquier otra cosa detiene la generación.
-CANAL_WHATSAPP = ''
+CANAL_WHATSAPP = 'https://whatsapp.com/channel/0029Vb9b96u1NCrW7n9P632j'
 
 
 def canal_whatsapp(clase=''):
