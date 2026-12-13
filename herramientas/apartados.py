@@ -4638,7 +4638,7 @@ AGORA_COLORES = ['#1a56b8', '#0f7b4f', '#b45309', '#b3261e', '#6d28d9', '#be185d
 
 
 # Ronda 26D: páginas rediseñadas sin un solo emoji dentro de <main> (pagina() los limpia).
-SIN_EMOJI = tuple(b[0] for b in BIB_PARTES) + ('participa.html', 'agora.html', 'diccionario.html', 'administracion-codigos.html', 'noticias-relevantes.html', 'fiscal-simulador-2027.html', 'pld-simulador-antilavado.html',
+SIN_EMOJI = tuple(b[0] for b in BIB_PARTES) + ('participa.html', 'agora.html', 'diccionario.html', 'administracion-codigos.html', 'noticias-relevantes.html', 'fiscal-simulador-2027.html', 'penal-riesgo-economico.html', 'pld-simulador-antilavado.html',
              # Ronda 83: el Observatorio de Megaobras va sin emojis dentro de <main>.
              'herramienta-megaobras.html', 'herramienta-ambiente.html',
              # Ronda 85: la Estación Ciudadana y Patrimonial, igual.
@@ -8687,7 +8687,7 @@ def generar(sello=None):
     import leyes_niveles
     import presupuesto_modulos
     import mis_respuestas
-    for extra in [mis_respuestas.pagina(SERVICIOS, COBRO, __import__('asistente').MODOS, AUDITOR_VIRTUAL), __import__('cuenta').pagina(AUDITOR_VIRTUAL)] + planisferio.paginas(base, ref, numeros_datos(base), numeros_tres(numeros_datos(base)), presupuesto_modulos.cuanto(base, ref, '', ('', [], '')), numeros_renglones(base, numeros_datos(base), lleno=True)) + [leyes_niveles.pagina(base, planisferio._padron()), __import__('fiscal_temas').pagina(), __import__('fiscal_simulador').pagina(), __import__('pld_simulador').pagina(), DICCIONARIO, *BIB_PAGINAS, metodologia_auditoria.pagina(), fraude.pagina(), recursos_naturales.pagina(), *noticias(base, ref), PILARES, AVISO, REPLICA, periodistas.pagina(), *acceso.paginas(), contratos_publicos(), GLOSARIO, indice(base, ref), simulador(), *servicios(), agora(), donaciones()] + datos_paginas() + poderes_paginas(base) + garantias() + comunidad() + radar() + datos_ambiente.paginas(base, ref) + NUMEROS_PAGINAS + PAGINAS_BIBLIOTECA + [dict(x, pie_extra=(x.get('pie_extra') or '') + bib_nav(expedientes_inv.INDICE)) for x in expedientes_inv.paginas()]:
+    for extra in [mis_respuestas.pagina(SERVICIOS, COBRO, __import__('asistente').MODOS, AUDITOR_VIRTUAL), __import__('cuenta').pagina(AUDITOR_VIRTUAL)] + planisferio.paginas(base, ref, numeros_datos(base), numeros_tres(numeros_datos(base)), presupuesto_modulos.cuanto(base, ref, '', ('', [], '')), numeros_renglones(base, numeros_datos(base), lleno=True)) + [leyes_niveles.pagina(base, planisferio._padron()), __import__('fiscal_temas').pagina(), __import__('fiscal_simulador').pagina(), __import__('pld_simulador').pagina(), __import__('penal_riesgo').pagina(), DICCIONARIO, *BIB_PAGINAS, metodologia_auditoria.pagina(), fraude.pagina(), recursos_naturales.pagina(), *noticias(base, ref), PILARES, AVISO, REPLICA, periodistas.pagina(), *acceso.paginas(), contratos_publicos(), GLOSARIO, indice(base, ref), simulador(), *servicios(), agora(), donaciones()] + datos_paginas() + poderes_paginas(base) + garantias() + comunidad() + radar() + datos_ambiente.paginas(base, ref) + NUMEROS_PAGINAS + PAGINAS_BIBLIOTECA + [dict(x, pie_extra=(x.get('pie_extra') or '') + bib_nav(expedientes_inv.INDICE)) for x in expedientes_inv.paginas()]:
         texto = pagina(extra, sello).replace('\r\n', '\n').replace('\n', '\r\n')
         open(os.path.join(RAIZ, extra['archivo']), 'wb').write(texto.encode('utf-8'))
     # Ronda 7 (22-11-2026): la Enciclopedia se volvió Planisferio; cada dimensión, con todo lo que trae (traslado.py).

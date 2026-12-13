@@ -5725,6 +5725,166 @@
   {
    "q": "¿Qué es el buzón tributario?",
    "ir": "fiscal-reforma-2027.html#fiscalizacion"
+  },
+  {
+   "q": "¿Pueden sancionar penalmente a mi empresa en México si no tengo compliance?",
+   "ir": "penal-riesgo-economico.html#empresa",
+   "dice": [
+    "debido control",
+    "una cuarta parte",
+    "Código Nacional de Procedimientos Penales",
+    "no es asesoría legal"
+   ],
+   "mosaicos": 4
+  },
+  {
+   "q": "¿Pueden sancionar penalmente a mi empresa en México si no tengo compliance?",
+   "modo": "inspector",
+   "ir": "penal-riesgo-economico.html#empresa",
+   "dice": [
+    "órgano de control permanente"
+   ]
+  },
+  {
+   "q": "¿Qué responsabilidad penal tiene una persona jurídica?",
+   "modo": "periodista",
+   "ir": "penal-riesgo-economico.html#empresa",
+   "dice": [
+    "catálogo"
+   ]
+  },
+  {
+   "q": "¿Qué pena tiene comprar facturas falsas o tratar con EFOS (art. 113 Bis)?",
+   "ir": "penal-riesgo-economico.html#fiscal",
+   "dice": [
+    "2 a 9 años de prisión",
+    "operaciones inexistentes",
+    "señal para revisar"
+   ],
+   "mosaicos": 3
+  },
+  {
+   "q": "¿Qué pena tiene comprar facturas falsas o tratar con EFOS (art. 113 Bis)?",
+   "modo": "ciudadano",
+   "ir": "penal-riesgo-economico.html#fiscal",
+   "dice": [
+    "la misma para quien la vende y para quien la compra"
+   ]
+  },
+  {
+   "q": "¿Es delito comprar facturas falsas?",
+   "modo": "periodista",
+   "ir": "penal-riesgo-economico.html#fiscal",
+   "dice": [
+    "art. 113 Bis"
+   ]
+  },
+  {
+   "q": "¿Cuál es la pena por lavado de dinero en México (art. 400 Bis)?",
+   "ir": "penal-riesgo-economico.html#lavado",
+   "dice": [
+    "5 a 15 años de prisión",
+    "1,000 a 5,000 días multa",
+    "art. 400 Bis"
+   ],
+   "mosaicos": 4
+  },
+  {
+   "q": "¿Cuál es la pena por lavado de dinero en México (art. 400 Bis)?",
+   "modo": "ambientalista",
+   "ir": "penal-riesgo-economico.html#lavado",
+   "dice": [
+    "procedencia ilícita"
+   ]
+  },
+  {
+   "q": "¿Cuántos años de cárcel dan por lavado de dinero?",
+   "modo": "ciudadano",
+   "ir": "penal-riesgo-economico.html#lavado",
+   "dice": [
+    "5 a 15 años"
+   ]
+  },
+  {
+   "q": "¿Qué sanciones tiene un particular por soborno o colusión en contratos públicos?",
+   "ir": "penal-riesgo-economico.html#corrupcion",
+   "dice": [
+    "falta administrativa grave",
+    "política de integridad",
+    "1,500,000 veces"
+   ],
+   "mosaicos": 4
+  },
+  {
+   "q": "¿Qué sanciones tiene un particular por soborno o colusión en contratos públicos?",
+   "modo": "periodista",
+   "ir": "penal-riesgo-economico.html#corrupcion",
+   "dice": [
+    "Incurrirá en colusión"
+   ]
+  },
+  {
+   "q": "¿Qué pena tiene la defraudación fiscal?",
+   "ir": "penal-riesgo-economico.html#fiscal",
+   "dice": [
+    "3 meses a 2 años",
+    "espontáneamente",
+    "art. 108"
+   ],
+   "mosaicos": 4
+  },
+  {
+   "q": "¿Qué pena tiene el cohecho?",
+   "ir": "penal-riesgo-economico.html#corrupcion",
+   "dice": [
+    "2 a 14 años de prisión",
+    "500 veces",
+    "art. 222"
+   ],
+   "mosaicos": 4
+  },
+  {
+   "q": "¿Qué es el peculado?",
+   "modo": "inspector",
+   "ir": "penal-riesgo-economico.html#corrupcion",
+   "dice": [
+    "art. 223"
+   ]
+  },
+  {
+   "q": "¿Qué dice el artículo 400 Bis del Código Penal Federal?",
+   "ir": "penal-riesgo-economico.html#lavado",
+   "dice": [
+    "cinco a quince años de prisión",
+    "Ver el documento oficial"
+   ]
+  },
+  {
+   "q": "¿Qué dice el artículo 421 del Código Nacional de Procedimientos Penales?",
+   "modo": "inspector",
+   "ir": "penal-riesgo-economico.html#empresa",
+   "dice": [
+    "inobservancia del debido control"
+   ]
+  },
+  {
+   "q": "¿Qué dice el artículo 113 Bis del CFF?",
+   "ir": "penal-riesgo-economico.html#fiscal",
+   "dice": [
+    "dos a nueve años de prisión"
+   ]
+  },
+  {
+   "q": "¿Qué dice el artículo 66 de la LGRA?",
+   "modo": "periodista",
+   "ir": "penal-riesgo-economico.html#corrupcion",
+   "dice": [
+    "Incurrirá en soborno"
+   ]
+  },
+  {
+   "q": "Portal de riesgo penal económico",
+   "ir": "penal-riesgo-economico.html"
   }
  ]
 }

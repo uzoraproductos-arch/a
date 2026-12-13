@@ -35,10 +35,11 @@ FSIM = 'fiscal-simulador-2027.html'
 FREF = 'fiscal-reforma-2027.html'
 CMX = 'contratos-publicos.html'
 PRED = 'herramienta-calculadora-predial.html'
-PILARES = (PLD, FSIM, FREF, CMX, PRED)
+PENAL = 'penal-riesgo-economico.html'   # Ronda 98B
+PILARES = (PLD, FSIM, FREF, CMX, PRED, PENAL)
 # Qué tipos de datos estructurados debe traer cada página pilar (lo revisa la prueba).
 TIPOS = {PLD: ('SoftwareApplication', 'FAQPage'), FSIM: ('SoftwareApplication',), FREF: ('FAQPage',),
-         CMX: ('SoftwareApplication', 'FAQPage'), PRED: ('SoftwareApplication', 'FAQPage')}
+         CMX: ('SoftwareApplication', 'FAQPage'), PRED: ('SoftwareApplication', 'FAQPage'), PENAL: ('FAQPage',)}
 
 
 def _plano(h):
@@ -98,6 +99,10 @@ def meta(archivo):
         t = 'Contratos públicos y RFC en la lista 69-B del SAT · ' + MARCA
         d = ('Consulta un RFC en la lista 69-B del SAT y el catálogo histórico de contratos públicos de CompraNet y ComprasMX: '
              'por empresa, institución y año.')
+    elif archivo == PENAL:
+        t = 'Riesgo penal de empresas en México y compliance · ' + MARCA
+        d = ('Responsabilidad penal de empresas en México: lavado de dinero, facturas falsas, defraudación fiscal y cohecho, con la pena y el '
+             'artículo de cada delito.')
     else:
         import cc_predial as cp
         t = 'Calcula tu impuesto predial %d por municipio · %s' % (cp.ANIO, MARCA)
@@ -184,6 +189,18 @@ def _faq_pld():
     return out
 
 
+def _faq_penal():
+    """Ronda 98B: cada pregunta está en el banco del Auditor y su respuesta es su tema del chat (D.fun), tal cual."""
+    import penal_riesgo as pr
+    t = pr.temas()
+    out = []
+    for q, k in pr.FAQ:
+        if pr.tema_de(q) != k:
+            raise SystemExit('seo.py: la pregunta frecuente «%s» ya no llega al tema «%s» del riesgo penal.' % (q, k))
+        out.append((q, t[k]['h'], _plano(t[k]['h'])))
+    return out
+
+
 def _sin_acentos(t):
     import unicodedata
     return ''.join(ch for ch in unicodedata.normalize('NFD', t) if unicodedata.category(ch) != 'Mn')
@@ -263,12 +280,14 @@ def _faq_html(faq):
 def bloques(a):
     """(lo que se ve al pie de la página, los datos estructurados) de una página pilar; ('', '') si no le toca nada nuevo."""
     arch = a['archivo']
-    if arch not in (PLD, CMX, PRED):
+    if arch not in (PLD, CMX, PRED, PENAL):
         return '', ''
     nombre = re.sub(r'<[^>]+>', '', a.get('titulo') or a['menu'])
     t, d = meta(arch)
     if arch == PLD:
         faq, ld = _faq_pld(), []          # su SoftwareApplication ya la pone pld_simulador.jsonld()
+    elif arch == PENAL:
+        faq, ld = _faq_penal(), []
     elif arch == CMX:
         faq = _faq_cmx(a)
         ld = [_app_ld(nombre, d, 'BusinessApplication', [re.sub(r'<[^>]+>', '', s['titulo']) for s in a.get('secciones', []) if s.get('titulo')])]

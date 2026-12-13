@@ -46,7 +46,7 @@
     [/^datos-(poder-judicial|judicial-[a-z0-9-]+)\.html$/, 'judicial'],
     [/^datos-salud(-[a-z0-9-]+)?\.html$/, 'salud'],
     [/^contexto-dimensional-social\.html$/, 'social'],
-    [/^aprende-fraude-en-numeros\.html$/, 'penal'],
+    [/^(aprende-fraude-en-numeros|penal-[a-z0-9-]+)\.html$/, 'penal'],
     [/^(herramienta-inspector(-[a-z0-9-]+)?|expedientes|informes-[a-z0-9-]+|datos-administracion-publica(-[a-z0-9-]+)?|aprende-auditoria|numeros-herramientas-del-auditor)\.html$/, 'administracion'],
     [/^fiscal-[a-z0-9-]+\.html$/, 'financiera'],
     [/^pld-[a-z0-9-]+\.html$/, 'financiera'],

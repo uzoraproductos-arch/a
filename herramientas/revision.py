@@ -128,6 +128,8 @@ def main():
     # Ronda 57: el fraude en el chat (ningún número fuera de la base; la pregunta general y las que no lo son) y su tipo penal anclado.
     revisiones.append(('el fraude en el chat', lambda: corre('fraude.py', '--prueba')))
     revisiones.append(('art. 386 del CPF', lambda: corre('anclar_cpf_fraude.py', '--prueba')))
+    # Ronda 98B: el riesgo penal económico (cada cita en el texto vigente con su huella, cada cantidad con letra, ningún número de fuera).
+    revisiones.append(('riesgo penal económico', lambda: corre('penal_riesgo.py', '--prueba')))
     # Ronda 59: las respuestas de despacho de los temas troncales (ningún número fuera de la base; la pregunta amplia y las que no lo son) y los chips de seguimiento.
     revisiones.append(('los temas troncales en el chat', lambda: corre('troncales.py', '--prueba')))
     revisiones.append(('el Auditor frente a una IA general', lambda: corre('diferencia.py', '--prueba')))

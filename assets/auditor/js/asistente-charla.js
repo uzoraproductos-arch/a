@@ -2165,6 +2165,8 @@
         var kTx = k.toUpperCase().replace(/ (BIS|TER|QUATER|QUINQUIES|SEXIES|SEPTIES)$/, function (y) { return ' ' + y.charAt(1) + y.slice(2).toLowerCase(); });
         if (!lista.length) {
           if (!sig) return null;
+          /* Ronda 98B: «la pena por lavado de dinero (art. 400 Bis)» nombra un tema, no esa ley: si la pregunta tiene su respuesta de despacho, contesta ella. */
+          if (funTema(t)) return null;
           var L0 = FUN.ley[sig], tengo = [];
           FUN.a.forEach(function (x) { if (x[0] === sig) x[2].forEach(function (y) { if (tengo.indexOf(y) < 0) tengo.push(y); }); });
           var pag0 = FUN.a.filter(function (x) { return x[0] === sig; })[0][5];

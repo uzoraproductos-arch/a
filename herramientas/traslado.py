@@ -46,7 +46,7 @@ REGLAS = [
     (r'^datos-(poder-judicial|judicial-[a-z0-9-]+)\.html$', 'judicial'),
     (r'^datos-salud(-[a-z0-9-]+)?\.html$', 'salud'),
     (r'^contexto-dimensional-social\.html$', 'social'),
-    (r'^aprende-fraude-en-numeros\.html$', 'penal'),
+    (r'^(aprende-fraude-en-numeros|penal-[a-z0-9-]+)\.html$', 'penal'),   # Ronda 98B: el portal de riesgo penal económico
     (r'^(herramienta-inspector(-[a-z0-9-]+)?|expedientes|informes-[a-z0-9-]+|datos-administracion-publica(-[a-z0-9-]+)?|aprende-auditoria|numeros-herramientas-del-auditor)\.html$', 'administracion'),
     (r'^fiscal-[a-z0-9-]+\.html$', 'financiera'),
     (r'^pld-[a-z0-9-]+\.html$', 'financiera'),   # Ronda 55: el simulador antilavado
@@ -153,7 +153,8 @@ INSIGNIA = {
     # ya cotejado de la dimensión. **Una dimensión nueva de planisferio.DIMENSIONES necesita aquí su renglón**
     # (revisa_insignia(), que corre en --prueba y al generar): con una página que exista y sea del Planisferio, y sin cifras.
     'administracion': ('herramienta-inspector.html', 'La estación de investigación de la dimensión: los expedientes de la Auditoría Superior, el auditor de entes de los tres niveles, las listas del SAT y los contratos, por familia y con filtros.'),
-    'penal': ('aprende-fraude-en-numeros.html', 'La puerta de la dimensión: lo que mide la encuesta de victimización, las carpetas de investigación por fraude y lo que nadie ha publicado, sin mezclar una medición con otra.'),
+    # Ronda 98B: la dimensión penal mira el riesgo penal económico de empresas e inversionistas, no la nota roja.
+    'penal': ('penal-riesgo-economico.html', 'La puerta de la dimensión, para empresas, inversionistas y despachos: lo que la ley prevé sobre la responsabilidad penal de una empresa, el lavado de dinero, las facturas falsas, el fraude y la corrupción en contratos públicos, con cada artículo citado.'),
     'judicial': ('datos-poder-judicial.html', 'El portal de la dimensión: la estructura del Poder Judicial, su presupuesto, sus sueldos, la elección judicial y lo que resuelve con su dinero.'),
     'legislativa': ('datos-poder-legislativo.html', 'El portal de la dimensión: quiénes legislan, cómo se eligen, cuándo sesionan y lo que gastan los congresos de los estados.'),
     'salud': ('datos-salud-publica.html', 'El portal de la dimensión: lo que gasta el sistema público de salud y lo que resuelve con ese dinero, institución por institución.'),
