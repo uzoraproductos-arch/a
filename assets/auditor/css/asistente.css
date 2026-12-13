@@ -414,6 +414,10 @@ a.pa-ctl { text-decoration: none; }
 .pa-app-liga .pa-app-acc a.pa-boton { text-decoration: none; min-height: 44px; }
 .pa-burbuja a.pa-boton.pa-app-ir { background: var(--pa); border-color: var(--pa); color: #ffffff; font-weight: 700; }
 .pa-burbuja a.pa-boton.pa-app-ir:hover, .pa-burbuja a.pa-boton.pa-app-ir:focus-visible { background: #343a43; }
+/* Ronda 98: las páginas que recomienda el Auditor IA, con la misma tarjeta de las herramientas del chat. */
+.pa-ia-sal .pa-ia-rec { margin: 0 0 .6rem; }
+.pa-ia-rec .pa-ia-rec-que { margin: .35rem 0 .1rem; }
+.pa-ia-rec .pa-app-cab span { min-width: 0; overflow-wrap: anywhere; }
 .pa-lista.pld-mapa li { margin-bottom: 8px; }
 .pa-burbuja button.pa-primario:hover, .pa-burbuja button.pa-primario:focus-visible { background: #343a43; }
 .pa-app-marco { margin: 12px -14px -12px; padding: 0 0 12px; }

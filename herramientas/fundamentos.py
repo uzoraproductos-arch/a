@@ -295,6 +295,29 @@ def chat():
     return {'t': temas(), 'orden': ORDEN, 'ley': i['ley'], 'a': i['a'], 'aviso': NO_ASESORIA, 'sug': SUG}
 
 
+def fichas_agente():
+    """Ronda 98: lo que el chat contesta sin ficha (el compliance, los requisitos fiscales, la ley antilavado tema por tema,
+    con el artículo 17 completo, y el fraude), como fichas para el agente lector de auditor-ia (AUDITOR_BASE.agente).
+    Es el mismo texto del chat, con sus mismas cifras y documentos: nada se escribe aquí. El buscador de la página no las lee."""
+    import fraude
+    import identidad_auditor
+    import pld_simulador as ps
+    # El agente lee de cada ficha un tramo corto (su tope de texto): lo demás lo pide con sus herramientas de datos.
+    corta = lambda s, n=1600: s if len(s) <= n else s[:n].rsplit(' ', 1)[0].rstrip(' ,;:(') + '…'
+    out = []
+    for claves_, temas_ in (('compliance cumplimiento normativo requisitos obligaciones negocio empresa', temas()),
+                            ('antilavado lavado de dinero lfpiorpi actividad vulnerable prevencion', ps.chat()['t']),
+                            ('fraude estafa delito victimas carpetas denuncia', fraude.chat()['t'])):
+        for k, t in temas_.items():
+            out.append({'t': 'tema', 'tit': t['tit'], 'txt': corta(identidad_auditor._plano_html(t['h'])),
+                        'ci': [{'v': c['v'], 'etq': c['etq'], 'e': c['e']} for c in t.get('ci', [])],
+                        'fu': [dict({'tx': '%s · %s' % (x['que'], x['fu']['tx'])}, **({'url': x['fu']['url']} if x['fu'].get('url') else {})) for x in t.get('fu', [])][:8],
+                        'ir': list(t['ir']), 'k': '%s %s %s' % (k, claves_, plano(t.get('corto', '')))})
+    if len({x['tit'] for x in out}) != len(out) or any(not x['txt'] or not x['ir'] for x in out):
+        raise SystemExit('fundamentos.py: dos temas del agente repiten su título, o uno viene sin texto o sin página')
+    return out
+
+
 # ---------------------------------------------------------------- la prueba
 SI = [('que es un compliance y por que me conviene', 'compliance'), ('para que sirve el compliance', 'compliance'), ('que es el cumplimiento normativo', 'compliance'),
       ('que requisitos debo cumplir en materia fiscal', 'fiscal'), ('que obligaciones fiscales tiene mi negocio', 'fiscal'), ('que tengo que cumplir ante el sat', 'fiscal')]

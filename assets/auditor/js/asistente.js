@@ -419,7 +419,7 @@
     if (!funcionBase || !window.fetch) return '';
     return '<div class="pa-rec pa-ia"><p class="pa-mas-t">Búscalo con el Auditor IA</p>' +
       '<p class="pa-chico">Una inteligencia artificial <b>busca en las fichas y en las bases fiscal y antilavado</b> y redacta solo con lo que encuentra. ' +
-      'Si escribe una cifra que no está en esos documentos, se descarta la respuesta. ' +
+      'Si escribe una cifra que no está en esos documentos, se descarta la respuesta. Al final te dice qué Herramienta de la plataforma te sirve. ' +
       'Tu pregunta viaja sin RFC, CURP, correo ni teléfono (<a href="aviso-de-privacidad.html#ia">aviso de privacidad</a>).</p>' +
       '<p><button type="button" class="pa-boton pa-ia-btn" data-pa-ia="' + esc(q) + '">' + ICO_IA + '<span>Buscar y redactar con el Auditor IA</span></button></p>' +
       '<div class="pa-ia-sal" aria-live="polite"></div></div>';
@@ -434,6 +434,20 @@
         return /^https:\/\//.test(f.url || '') ? '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.tx) + '</a>' : esc(f.tx);
       }).join(' · ');
       return '<li>' + est + '<b>' + esc(x.tit) + '</b>' + (docs ? '<span class="pa-ia-doc">' + ICO_DOC + '<span>' + docs + '</span></span>' : '') + ir + '</li>';
+    }).join('');
+  }
+  /* Ronda 98: las páginas que recomendó el agente. Todo llega del catálogo de la función (nunca lo escribe el modelo) y aun así
+     se pinta como texto, y una liga solo se arma si es una página de la plataforma. La Auditoría en imágenes va con su expediente,
+     y cada una, con su dimensión del Planisferio. */
+  var REC_TIPO = { portal: 'Portal de la plataforma', herramienta: 'Herramienta de la plataforma', auditoria: 'Auditoría en imágenes' };
+  function iaRecomienda(lista) {
+    var pag = /^[a-z0-9-]+\.html(#[a-z0-9-]+)?$/, dim = /^[a-z]+$/;
+    return (lista || []).slice(0, 3).filter(function (x) { return x && pag.test(x.pag || '') && REC_TIPO[x.tipo] && x.tit; }).map(function (x) {
+      return '<div class="pa-app pa-app-liga pa-ia-rec"><div class="pa-app-cab"><span><b>' + esc(x.tit) + '</b><small>' + REC_TIPO[x.tipo] + '</small></span></div>' +
+        (x.que ? '<p class="pa-chico pa-ia-rec-que">' + esc(x.que) + '</p>' : '') +
+        '<p class="pa-app-acc"><a class="pa-boton pa-primario pa-app-ir" href="' + esc(x.pag) + '">' + (x.tipo === 'auditoria' ? 'Ver la Auditoría en imágenes' : 'Abrir ' + esc(x.tit)) + ' ➔</a>' +
+        (x.exp && /^expediente-[a-z0-9-]+\.html$/.test(x.exp) ? '<a class="pa-boton pa-app-dim" href="' + esc(x.exp) + '">Su expediente</a>' : '') +
+        (x.dim && dim.test(x.dim) && x.dimTit ? '<a class="pa-boton pa-app-dim" href="planisferio.html?d=' + esc(x.dim) + '">Su dimensión en el Planisferio · ' + esc(x.dimTit) + '</a>' : '') + '</p></div>';
     }).join('');
   }
   /* Si la IA tampoco lo resolvió, el buzón de aprendizaje queda a un toque (una sola vez por respuesta). */
@@ -478,8 +492,9 @@
     /* Ronda 58: va también el modo del chat (modo_chat), que solo cambia el enfoque de la redacción; la función lo revisa contra su lista. */
     postea('auditor-ia', { pregunta: preguntaIa(q), modo: 'agente', modo_chat: modoVivo() || 'ciudadano', fichas: idsIa(q).slice(0, 4), version: selloSitio() }).then(function (j) {
       if (j && j.ok) {
-        var fu = iaFuentes(j.fuentes);
+        var fu = iaFuentes(j.fuentes), re = iaRecomienda(j.recomendadas);
         sal.innerHTML = '<div class="pa-resp">' + iaTexto(j.respuesta) + '</div>' +
+          (re ? '<p class="pa-mas-t">Para seguir, en la plataforma</p>' + re : '') +
           (fu ? '<p class="pa-mas-t">De dónde sale</p><ul class="pa-ia-fu">' + fu + '</ul>' : '') +
           '<p class="pa-chico pa-ia-aviso">' + ICO_IA + '<span>' + esc(j.aviso || 'Redactado por IA solo con lo que encontró en la plataforma. Verifica en los documentos.') + '</span></p>' +
           (j.sin_respuesta ? iaBuzon(sal, q) : '');
