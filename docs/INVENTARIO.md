@@ -212,7 +212,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `herramienta-ambiente-pib.html` | ¿Cuánto del crecimiento es real? · Auditavisión | apartados.py | 58 | 0 | 4 | 1 | 1 |
 | `herramienta-ambiente-reloj.html` | El reloj y el año · Auditavisión | apartados.py | 66 | 0 | 39 | 58 | 9 |
 | `herramienta-ambiente-ticket.html` | Tu estado de cuenta ambiental · Auditavisión | apartados.py | 64 | 0 | 10 | 13 | 1 |
-| `herramienta-ambiente.html` | Costo Ambiental · Auditavisión | apartados.py | 193 | 0 | 152 | 124 | 42 |
+| `herramienta-ambiente.html` | Costo Ambiental · Auditavisión | apartados.py | 201 | 0 | 152 | 124 | 42 |
 | `herramienta-calculadora-bolsa.html` | Inviertes en la bolsa · Auditavisión | apartados.py | 54 | 0 | 2 | 2 | 1 |
 | `herramienta-calculadora-compara.html` | Tú contra ellos · Auditavisión | apartados.py | 62 | 0 | 47 | 20 | 10 |
 | `herramienta-calculadora-inmueble.html` | Vendes una casa o un terreno · Auditavisión | apartados.py | 54 | 0 | 4 | 3 | 1 |
@@ -224,7 +224,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `herramienta-calculadora-ticket-reparto.html` | A dónde va cada peso · Auditavisión | apartados.py | 82 | 0 | 20 | 23 | 1 |
 | `herramienta-calculadora-ticket-retienen.html` | Lo que te retienen · Auditavisión | apartados.py | 82 | 0 | 20 | 23 | 1 |
 | `herramienta-calculadora-ticket.html` | Tu estado de cuenta · Auditavisión | apartados.py | 64 | 0 | 1 | 1 | 1 |
-| `herramienta-calculadora.html` | Calculadora Cívica · Auditavisión | apartados.py | 147 | 0 | 33 | 40 | 5 |
+| `herramienta-calculadora.html` | Calculadora Cívica · Auditavisión | apartados.py | 152 | 0 | 33 | 40 | 5 |
 | `herramienta-inspector-asf-2025.html` | La Cuenta Pública 2025 · Auditavisión | apartados.py | 52 | 0 | 13 | 1 | 1 |
 | `herramienta-inspector-asf-acciones.html` | Qué significa cada acción · Auditavisión | apartados.py | 52 | 0 | 2 | 1 | 1 |
 | `herramienta-inspector-asf-autoridades.html` | Quién fiscaliza · Auditavisión | apartados.py | 63 | 0 | 1 | 1 | 1 |
@@ -270,7 +270,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `herramienta-megaobras-sector.html` | Obra por obra, por industria · Auditavisión | apartados.py | 100 | 0 | 113 | 49 | 30 |
 | `herramienta-megaobras-sexenios.html` | Los seis sexenios · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
 | `herramienta-megaobras-tabla.html` | En qué invirtió cada presidente · Auditavisión | apartados.py | 102 | 0 | 20 | 39 | 7 |
-| `herramienta-megaobras.html` | Inversión y Megaobras · Auditavisión | apartados.py | 238 | 0 | 81 | 141 | 37 |
+| `herramienta-megaobras.html` | Inversión y Megaobras · Auditavisión | apartados.py | 248 | 0 | 81 | 141 | 37 |
 | `herramientas.html` | Herramientas · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
 | `index.html` | Auditavisión — Sistema Cívico de Fiscalización y Geopolítica del Gasto Público en México | a mano | 81 | 0 | 3 | 6 | 1 |
 | `indice.html` | Índice general · Auditavisión | apartados.py | 430 | 0 | 2 | 2 | 2 |

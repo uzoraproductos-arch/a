@@ -44,6 +44,17 @@ PESTANAS = [
 PREGUNTA_AMBIENTAL = 'Mi estado de cuenta ambiental'
 PREGUNTA_INSPECTOR = 'Auditor ambiental'
 
+# Ronda 95: el puente de cada vista (clave de la pestaña o de la sub-vista, modo, pregunta del banco, frase, trazo).
+PUENTE_CTX = [
+    ('pulso', 'ambientalista', 'El reloj del daño ambiental', 'El ritmo del daño, con el documento de cada cifra', 'hoja'),
+    ('factura', 'ambientalista', PREGUNTA_AMBIENTAL, 'Tu parte del daño ambiental, con sus fuentes', 'hoja'),
+    ('pib', 'ambientalista', '¿Cuánto del crecimiento es real?', 'El crecimiento, descontado el daño ambiental', 'hoja'),
+    ('inversion', 'ambientalista', 'Simulador de inversión ambiental', 'Lo que alcanzaría si se invirtiera en el ambiente', 'hoja'),
+    ('crisis', 'ambientalista', 'Crisis ambientales', 'Las investigaciones, ficha por ficha', 'hoja'),
+    ('auditor', 'inspector', PREGUNTA_INSPECTOR, 'El presupuesto de cada órgano y lo que observó la ASF', 'lupa'),
+    ('proyectos', 'ambientalista', 'Muéstrame el mapa de obras con alerta ambiental por estado', 'Las obras con alerta ambiental, entidad por entidad', 'hoja'),
+]
+
 MEGAOBRAS = 'herramienta-megaobras.html#ambiental'
 PL_AMBIENTAL = 'planisferio.html?d=ambiental'
 
@@ -101,25 +112,27 @@ def construir(base, ref):
     revisa([('el reloj', reloj), ('la factura', ticket), ('el PIB', pib), ('la inversión', inversion), ('el auditor', auditor),
             ('las crisis', crisis), ('el cruce', cruce)])
 
-    def sec(tit, h):
-        return '<section class="mob-sec"><h2 class="mob-sec-tit">%s</h2>\n%s\n</section>' % (tit, h)
-
+    # Ronda 95: «primero actúas». Un motor a la vez en las pestañas que traían varios, los documentos plegados y «A fondo» en un renglón.
     P = PESTANAS
-    p1 = reloj + ob._fondo([('herramienta-ambiente-reloj.html', 'El reloj y el año, en su página', 'Con su enlace para compartir cada vista'),
-                            ('datos-medio-ambiente.html', 'Datos · Medio ambiente', 'Las cifras de referencia del INEGI, con su fuente')])
-    p2 = ticket + ob._fondo([('herramienta-ambiente-ticket.html', 'Tu estado de cuenta ambiental, en su página', 'Con su liga para repetir tu cuenta'),
-                             ('herramienta-calculadora.html', 'Calculadora Cívica', 'Tu sueldo, tus impuestos y a dónde van')])
-    p3 = (sec('¿Cuánto del crecimiento es real?', pib) + sec('Si se invirtiera en el ambiente', inversion) + sec('Crisis ambientales', crisis) +
-          ob._fondo([('herramienta-ambiente-pib.html', 'El simulador del PIB verde', 'En su página'),
-                     ('herramienta-ambiente-inversion.html', 'El simulador de inversión ambiental', 'En su página'),
-                     ('herramienta-ambiente-crisis.html', 'Crisis ambientales', 'Las investigaciones, ficha por ficha')]))
-    p4 = ('<div class="mob-mapas">'
+    reloj, ticket, pib, inversion, auditor = (ob.arranque(x, q) for x, q in (
+        (reloj, 'el reloj'), (ticket, 'la factura'), (pib, 'el PIB'), (inversion, 'la inversión'), (auditor, 'el auditor')))
+    reloj = ob.pliega(reloj, r'<section class="ar-panel" id="arDocs".*?</section>', 'los documentos del reloj', 'Los documentos de cada cifra')
+    p1 = (reloj + ob.propia('herramienta-ambiente-reloj.html') +
+          ob._fondo([('datos-medio-ambiente.html', 'Datos · Medio ambiente', 'Las cifras de referencia del INEGI, con su fuente')]))
+    p2 = (ticket + ob.propia('herramienta-ambiente-ticket.html') +
+          ob._fondo([('herramienta-calculadora.html', 'Estación Ciudadana y Patrimonial', 'Tu sueldo, tus impuestos y a dónde van')]))
+    p3 = ob.vistas('Los tres motores del presupuesto', [
+        ('pib', 'apRaiz', 'PIB verde', pib + ob.propia('herramienta-ambiente-pib.html')),
+        ('inversion', 'aiRaiz', 'Inversión ambiental', inversion + ob.propia('herramienta-ambiente-inversion.html')),
+        ('crisis', '', 'Crisis ambientales', crisis + ob.propia('herramienta-ambiente-crisis.html'))])
+    p4 = (ob.vistas('El auditor y los proyectos', [
+              ('auditor', 'aaRaiz', 'Auditor ambiental', auditor + ob.propia('herramienta-ambiente-auditor.html')),
+              ('proyectos', '', 'Proyectos con alerta ambiental', cruce)]) +
+          '<div class="mob-mapas">'
           '<a class="mob-mapa" href="%s">%s<b>Mapa ambiental del Planisferio</b><span>Refinerías, minas, agua, bosques y pesca, entidad por entidad</span></a>'
           '<a class="mob-mapa" href="%s">%s<b>La huella de las megaobras</b><span>La pestaña ambiental del Observatorio de Megaobras</span></a>'
           '</div>' % (PL_AMBIENTAL, ob.ico('mapa', 22), MEGAOBRAS, ob.ico('edificio', 22)) +
-          sec('Auditor ambiental', auditor) + cruce +
-          ob._fondo([('herramienta-ambiente-auditor.html', 'Auditor ambiental, en su página', 'Con el enlace de cada órgano'),
-                     (ob.AMBIENTE, 'La huella de las megaobras', 'El mapa ambiental, proyecto por proyecto')]))
+          ob._fondo([(ob.AMBIENTE, 'La huella de las megaobras', 'El mapa ambiental, proyecto por proyecto')]))
     canal = next(c for c in auditorias.CANALES if c[0] == 'ambiente')
     return ('<div class="mob mob-amb-raiz" id="mobRaiz">\n'
             '<div class="mob-tabs" id="mobTabs" role="tablist" aria-label="Las cuatro vistas del Observatorio">%s</div>\n'
@@ -128,4 +141,5 @@ def construir(base, ref):
                ob.relacionadas(list(canal[3]), 'Auditorías en imágenes relacionadas',
                                'Las investigaciones del canal «%s», paso a paso y con su expediente. Guárdalas en tu portafolio para seguirlas.' % ob.esc(canal[1])),
                ob.puente([('ambientalista', 'Ambientalista', PREGUNTA_AMBIENTAL, 'Tu parte del daño ambiental, con sus fuentes', 'hoja'),
-                          ('inspector', 'Inspector', PREGUNTA_INSPECTOR, 'El presupuesto de cada órgano y lo que observó la ASF', 'lupa')])))
+                          ('inspector', 'Inspector', PREGUNTA_INSPECTOR, 'El presupuesto de cada órgano y lo que observó la ASF', 'lupa')],
+                         PUENTE_CTX, 'ambientalista')))

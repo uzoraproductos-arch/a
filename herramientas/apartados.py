@@ -1258,10 +1258,15 @@ def megaobras_portada(hp, base, ref):
     numerada de «las 5 aplicaciones»: cada pestaña lleva a las suyas en «A fondo»."""
     import mo_observatorio as ob
     hp['titulo'] = ob.TITULO
-    hp['lema'] = 'Inversión y Megaobras · observatorio interactivo'
-    hp['entrada'] = ('<b>Lo que se prometió, lo que se pagó y la diferencia.</b> Las megaobras de cada sexenio y los rescates que se volvieron '
+    # Ronda 95: el encabezado es una sola frase (hasta 22 palabras) y sin pastilla de lema; la descripción larga queda para los buscadores,
+    # y el botón al Auditor va en el único puente, al pie (auditor_bloque).
+    hp['lema'] = ''
+    hp['entrada'] = 'Lo prometido, lo pagado y la diferencia: megaobras y rescates de cada sexenio, con el documento de cada cifra.'
+    hp['descripcion'] = re.sub('<[^>]+>', '', ('<b>Lo que se prometió, lo que se pagó y la diferencia.</b> Las megaobras de cada sexenio y los rescates que se volvieron '
                      'deuda, en cuatro vistas: el pulso en vivo, los sexenios, tu propia investigación y la huella ambiental. '
-                     'Cada cifra remite al documento que la sostiene.')
+                     'Cada cifra remite al documento que la sostiene.'))
+    hp['body_clase'] = 'est-pag'
+    hp['auditor_bloque'] = True
     hp['secciones'][0].update({'id': 'observatorio', 'titulo': 'Las cuatro vistas', 'texto': '', 'sin_cab': True, 'bloque': ob.construir(base, ref)})
     hp['estilos'] = list(ob.ESTILOS)
     hp['scripts'] = list(ob.SCRIPTS)
@@ -1279,10 +1284,15 @@ def ambiente_portada(hp, base, ref):
     (herramientas/am_observatorio.py) con el bloque entero de cada una de sus aplicaciones, que siguen vivas."""
     import am_observatorio as ao
     hp['titulo'] = ao.TITULO
-    hp['lema'] = 'Costo Ambiental · observatorio interactivo'
-    hp['entrada'] = ('<b>El gasto que no aparece en el recibo.</b> El deterioro del ambiente también es gasto: lo pagamos en agua, aire, suelo y '
+    # Ronda 95: el encabezado es una sola frase (hasta 22 palabras) y sin pastilla de lema; la descripción larga queda para los buscadores,
+    # y el botón al Auditor va en el único puente, al pie (auditor_bloque).
+    hp['lema'] = ''
+    hp['entrada'] = 'El daño ambiental también es gasto: míralo correr, calcula tu parte y revisa el presupuesto, las crisis y los proyectos con alerta.'
+    hp['descripcion'] = re.sub('<[^>]+>', '', ('<b>El gasto que no aparece en el recibo.</b> El deterioro del ambiente también es gasto: lo pagamos en agua, aire, suelo y '
                      'basura. En cuatro vistas: el reloj del daño, tu factura ambiental, el presupuesto frente al crecimiento y las crisis, y el '
-                     'auditor del sector con los proyectos en el mapa. Cada cifra remite al documento que la sostiene.')
+                     'auditor del sector con los proyectos en el mapa. Cada cifra remite al documento que la sostiene.'))
+    hp['body_clase'] = 'est-pag'
+    hp['auditor_bloque'] = True
     hp['secciones'][0].update({'id': 'observatorio', 'titulo': 'Las cuatro vistas', 'texto': '', 'sin_cab': True, 'bloque': ao.construir(base, ref)})
     hp['estilos'] = list(ao.ESTILOS)
     hp['scripts'] = list(ao.SCRIPTS)
@@ -1299,10 +1309,15 @@ def calculadora_portada(hp, base, ref):
     cuatro pestañas (herramientas/cc_estacion.py) con el bloque entero de sus aplicaciones, que siguen vivas."""
     import cc_estacion as ce
     hp['titulo'] = ce.TITULO
-    hp['lema'] = 'Calculadora Cívica · estación interactiva'
-    hp['entrada'] = ('<b>Tu dinero y el de todos, con la ley a la vista.</b> En cuatro vistas: lo que te retienen de tu sueldo y a dónde va, '
+    # Ronda 95: el encabezado es una sola frase (hasta 22 palabras) y sin pastilla de lema; la descripción larga queda para los buscadores,
+    # y el botón al Auditor va en el único puente, al pie (auditor_bloque).
+    hp['lema'] = ''
+    hp['entrada'] = 'Calcula tus retenciones, tu predial y patrimonio; mira la deuda y el presupuesto, y lo que escribes no sale de tu navegador.'
+    hp['descripcion'] = re.sub('<[^>]+>', '', ('<b>Tu dinero y el de todos, con la ley a la vista.</b> En cuatro vistas: lo que te retienen de tu sueldo y a dónde va, '
                      'tu predial y tu patrimonio, el reloj de la deuda pública y el presupuesto que repartes tú. Lo que escribes no sale de tu '
-                     'navegador, y cada cifra remite al documento que la sostiene.')
+                     'navegador, y cada cifra remite al documento que la sostiene.'))
+    hp['body_clase'] = 'est-pag'
+    hp['auditor_bloque'] = True
     hp['secciones'][0].update({'id': 'estacion', 'titulo': 'Las cuatro vistas', 'texto': '', 'sin_cab': True,
                                'bloque': ce.construir(base, ref, simulador()['secciones'][0]['bloque'])})
     hp['estilos'] = list(ce.ESTILOS)
@@ -8038,6 +8053,11 @@ def _pagina(a, sello):
             if '<!--auditor-pie-->' not in a.get('pie_extra', ''):
                 raise SystemExit('%s pide el botón del Auditor al pie y su pie no trae la marca <!--auditor-pie-->' % a['archivo'])
             a = dict(a, pie_extra=a['pie_extra'].replace('<!--auditor-pie-->', enl_auditor))
+        elif a.get('auditor_bloque'):
+            # Ronda 95: en las estaciones el botón al Auditor es parte de su único puente, al pie del bloque.
+            if sum(x.count('<!--auditor-pie-->') for x in secciones) != 1:
+                raise SystemExit('%s pide el botón del Auditor en su puente y su bloque no trae una sola marca <!--auditor-pie-->' % a['archivo'])
+            secciones = [x.replace('<!--auditor-pie-->', enl_auditor) for x in secciones]
         else:
             nota = (nota + ' ' if nota else '') + enl_auditor
     # Ronda 56 (01-12-2026, decisión del autor): toda herramienta interactiva dice de qué servicio es y lo que gasta

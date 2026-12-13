@@ -76,15 +76,12 @@ html[data-mob] .mob-panel-tit { position: absolute; width: 1px; height: 1px; ove
 .mob-guarda:disabled, .mob-guarda[aria-pressed="true"] { border-color: #cfe6d8; background: #f1faf4; color: #1d6a3d; cursor: default; }
 .mob-rels-pie { margin: 14px 0 0; font-size: 16px; }
 
-/* «A fondo»: las aplicaciones de cada pestaña */
-.mob-fondo { margin: 22px 0 0; padding-top: 16px; border-top: 1px solid var(--mt-borde); }
-.mob-fondo-tit { margin: 0 0 10px; font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--mt-gris); }
-.mob-fondo ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
-.mob-fondo a { position: relative; display: flex; flex-direction: column; gap: 4px; min-height: 64px; height: 100%; padding: 12px 40px 12px 14px; border: 1px solid var(--mt-borde); border-radius: 12px; background: var(--mt-fondo); text-decoration: none; }
-.mob-fondo a b { font-size: 16px; line-height: 1.3; color: var(--mt-osc); }
-.mob-fondo a span { font-size: 15px; line-height: 1.45; color: var(--mt-gris); }
-.mob-fondo a .mob-i { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--mt); }
-.mob-fondo a:hover, .mob-fondo a:focus-visible { border-color: var(--mt); }
+/* «A fondo» (Ronda 95: un renglón discreto, ya no tarjetas) y el enlace de un motor a su página propia */
+.mob-fondo { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 18px; margin: 18px 0 0; padding-top: 10px; border-top: 1px solid var(--mt-borde); font-size: 16px; }
+.mob-fondo-tit { font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--mt-gris); }
+.mob-fondo a, .mob-propia a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.mob-propia { margin: 14px 0 0; font-size: 16px; }
+.mob .mob-propia a, .mob .mob-prof { color: var(--mt); }
 
 /* La pestaña ambiental */
 .mob-mapas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 0 0 18px; }
@@ -157,3 +154,58 @@ html[data-mob] .mob-panel-tit { position: absolute; width: 1px; height: 1px; ove
 .ie .mob-mapas { margin-top: 6px; }
 .ie-puertas { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
 .ie-puerta { min-height: 96px; background: var(--mt-fondo); }
+
+/* Ronda 95 · «primero actúas, luego lees la teoría» en las tres estaciones (body.est-pag): encabezado de una frase,
+   un motor a la vez dentro de cada pestaña (las píldoras), lo que no es la cuenta plegado y un solo puente al Auditor. */
+.est-pag .apartado-cab { padding: 14px 0 14px; }
+.est-pag .apartado-migas { margin-bottom: 6px; }
+.est-pag .apartado-titulo { font-size: clamp(24px, 2.5vw, 34px); margin: 4px 0 6px; }
+.est-pag .apartado-entrada { font-size: 16px; line-height: 1.5; max-width: none; }
+.est-pag .apartado-servicio { margin-top: 10px; }
+.est-pag .apartado-cuerpo { padding-top: 14px; }
+.est-pag .mob { padding-top: 0; }
+.est-pag .mob-tabs { margin-bottom: 14px; }
+.est-pag .mob-tab { min-height: 48px; padding: 6px 12px; }
+
+.mob-pils { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.mob .mob-pil { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 1px solid var(--mt-borde); border-radius: 999px; background: var(--mt-fondo); font-size: 16px; font-weight: 600; color: var(--mt-tinta); text-decoration: none; }
+.mob .mob-pil:hover, .mob .mob-pil:focus-visible { border-color: var(--mt); }
+.mob .mob-pil[aria-selected="true"] { background: var(--mt); border-color: var(--mt); color: var(--mt-fondo); }
+/* Con JavaScript se ve una sub-vista (la primera viene elegida en la página); sin él, todas, con su título. */
+html[data-mob] [data-mob-vista]:not(.mob-vista-on) { display: none; }
+html[data-mob] .mob-vista-tit { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+html:not([data-mob]) .mob-vista + .mob-vista { padding-top: 22px; border-top: 1px solid var(--mt-borde); }
+.mob-vista { margin: 0 0 18px; scroll-margin-top: 150px; }
+
+.mob-mas { margin: 16px 0; border: 1px solid var(--mt-borde); border-radius: 12px; background: var(--mt-fondo); }
+.mob-mas > summary { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 16px; font-size: 16px; font-weight: 700; color: var(--mt-osc); cursor: pointer; }
+.mob-mas > summary:hover, .mob-mas > summary:focus-visible { color: var(--mt); }
+.mob-mas[open] > summary { border-bottom: 1px solid var(--mt-borde); }
+.mob-mas > :not(summary) { margin: 0; padding: 14px 16px 16px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+/* El título del bloque ya lo dice el desplegable: se queda en la página (lo usan sus anclas y los lectores de pantalla), sin repetirse a la vista. */
+.mob-mas > :is(aside, section) { position: relative; }
+.mob-mas > :is(aside, section) > h2:first-child { position: absolute; top: 0; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.mob-que { margin: 0 0 10px; }
+.mob-que > summary { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.mob-que > p { margin-top: 4px; }
+
+.mob-puente-propio { display: flex; }
+.mob-puente-propio[hidden], .mob-puente-b[hidden] { display: none; }
+.mob-puente .apartado-auditor { flex: 1; min-height: 64px; margin: 0; padding: 12px 16px; gap: 12px; border-radius: 12px; border: 1px solid var(--mt); background: var(--mt-fondo); font-size: 16px; color: var(--mt-osc); }
+.mob-puente .apartado-auditor > span:first-child:empty { display: none; }
+.mob-puente .apartado-auditor:hover, .mob-puente .apartado-auditor:focus-visible { background: var(--mt-fondo); box-shadow: 0 2px 8px rgba(11, 33, 64, .18); }
+
+@media (max-width: 760px) {
+  .est-pag .apartado-cab { padding: 10px 0 12px; }
+  .est-pag .apartado-migas { white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .est-pag .apartado-migas::-webkit-scrollbar { display: none; }
+  .est-pag .apartado-titulo { font-size: 22px; line-height: 1.2; }
+  /* Las pestañas y las píldoras son tiras que se deslizan: el primer control queda a la vista. */
+  .est-pag .mob-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .est-pag .mob-tabs::-webkit-scrollbar { display: none; }
+  .est-pag .mob-tab { flex: none; scroll-snap-align: start; white-space: nowrap; }
+  .mob-pils { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .mob-pils::-webkit-scrollbar { display: none; }
+  .mob .mob-pil { flex: none; white-space: nowrap; }
+}
