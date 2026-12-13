@@ -19,6 +19,7 @@ Tres cosas, y un solo lugar para las tres:
 """
 import html
 import json
+import os
 import re
 
 SITIO = 'https://auditavision.com.mx/'
@@ -26,6 +27,8 @@ MARCA = 'Auditavisión'
 T_MAX = 65
 D_MIN, D_MAX = 135, 160
 LOGO = 'assets/auditor/img/favicon-512.png'
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 PLD = 'pld-simulador-antilavado.html'
 FSIM = 'fiscal-simulador-2027.html'
@@ -62,18 +65,13 @@ def _predial_ents():
 
 
 def _predial_desc():
+    """Ronda 96: la descripción de temporada. Los dos conteos se cuentan de los municipios cotejados (nunca escritos) y el
+    año es el de las leyes integradas (cc_predial.ANIO): no se promete el del año que viene antes de cotejar su ley."""
     import cc_predial as cp
     ents = _predial_ents()
-    mejor = None
-    for k in range(len(ents), 0, -1):
-        d = ('Calcula tu predial %d con la Ley de Ingresos de tu municipio en %s y más: descuentos, recargos y adeudos, con su artículo.'
-             % (cp.ANIO, ', '.join(ents[:k])))
-        if D_MIN <= len(d) <= D_MAX:
-            mejor = d
-            break
-    if not mejor:
-        raise SystemExit('seo.py: la descripción del predial no cabe entre %d y %d caracteres con ninguna lista de entidades.' % (D_MIN, D_MAX))
-    return mejor
+    n_mun, n_ent = len(cp.MUNICIPIOS), len(ents)
+    return ('Simulador del predial %d: calcula cuánto vas a pagar, con descuentos por pronto pago y recargos, en %d municipios y '
+            'alcaldías de %d entidades. Sin registro.' % (cp.ANIO, n_mun, n_ent))
 
 
 def meta(archivo):
@@ -102,7 +100,7 @@ def meta(archivo):
              'por empresa, institución y año.')
     else:
         import cc_predial as cp
-        t = 'Calculadora del predial %d por municipio · %s' % (cp.ANIO, MARCA)
+        t = 'Calcula tu impuesto predial %d por municipio · %s' % (cp.ANIO, MARCA)
         d = _predial_desc()
     if len(t) > T_MAX:
         raise SystemExit('seo.py: el título de %s mide %d caracteres (máximo %d): %s' % (archivo, len(t), T_MAX, t))
@@ -147,20 +145,28 @@ FAQ_CMX = [
 ]
 
 # El predial: sin cifras. La lista de entidades sale de los municipios cotejados.
+# Ronda 96: las dudas de la temporada (diciembre y enero), tal como se buscan. Siguen sin cifras: un descuento o un recargo
+# se dice con la ley de cada municipio dentro de la calculadora, nunca aquí como regla general.
 FAQ_PRED = [
-    ('¿Cómo se calcula el impuesto predial?',
+    ('¿Cómo saber cuánto voy a pagar de predial?',
      'Cada municipio lo cobra con su propia Ley de Ingresos: al valor fiscal de tu predio se le aplica la tabla de esa ley, y sobre el '
-     'resultado van sus descuentos por pago anticipado y sus beneficios. La calculadora hace esa cuenta paso por paso y cita el artículo de cada cifra.'),
-    ('¿Qué municipios cubre la calculadora del predial?', None),
+     'resultado van sus descuentos por pago anticipado y sus beneficios. Eliges tu municipio, escribes el valor fiscal de tu recibo y la '
+     'calculadora hace esa cuenta paso por paso, con el artículo de cada cifra.'),
+    ('¿Qué descuentos por pronto pago tiene el predial?',
+     'Depende de la Ley de Ingresos de cada municipio: muchas dan un descuento por pagar el año completo en los primeros meses, con un '
+     'porcentaje y una fecha límite distintos en cada una; otras no lo traen o lo dejan a otra norma. Al elegir tu municipio, la calculadora '
+     'enseña las opciones que su ley da, con su artículo, y no aplica un descuento que la ley no diga.'),
+    ('¿Qué municipios y entidades cubre el simulador del predial?', None),
+    ('¿Con qué leyes calcula y sirve para el predial del año que viene?', 'VIGENCIA'),
     ('¿De dónde sale el valor fiscal de mi predio?',
      'Es el valor catastral que viene en tu recibo o en tu estado de cuenta predial. Lo fija el catastro con las tablas de valores unitarios '
      'que aprueba el Congreso de tu estado; si no lo tienes, la página te ayuda a armarlo con los metros de tu terreno y de tu construcción.'),
-    ('¿Qué pasa si debo bimestres o años de predial?',
+    ('¿Cómo se calculan los recargos si debo predial?',
      'Dices desde cuándo debes y la calculadora suma los recargos, la multa y los gastos de cobranza que fija la ley de tu municipio, cada '
      'uno con su artículo. Lo que una ley no deja claro se enseña como pendiente y no se suma.'),
-    ('¿El resultado es un recibo oficial o un avalúo?',
-     'No. Es una cuenta hecha con la ley publicada de tu municipio: no sustituye el recibo de tu tesorería, no es un avalúo ni una asesoría, '
-     'y el valor fiscal no es el precio de mercado de tu casa.'),
+    ('¿El resultado sustituye mi boleta o mi recibo oficial?',
+     'No. Es una cuenta orientativa hecha con la ley publicada de tu municipio: no sustituye la boleta ni el recibo de tu tesorería, no es '
+     'un avalúo ni una asesoría, y el valor fiscal no es el precio de mercado de tu casa.'),
     ('¿Se guardan o se envían mis datos?',
      'No. La cuenta la hace tu navegador: lo que escribes no se guarda ni se envía a ningún servidor.'),
 ]
@@ -193,7 +199,44 @@ def _faq_pred(a):
     ents = sorted({cp.ENTIDADES[m['ent']] for m in cp.MUNICIPIOS})
     cubre = ('Municipios y alcaldías de %s y %s. Un municipio entra solo cuando su Ley de Ingresos ya se cotejó contra el documento '
              'oficial; de los demás, la página dice que su ley está pendiente de integrar.' % (', '.join(ents[:-1]), ents[-1]))
-    return [(q, '<p>%s</p>' % html.escape(r or cubre), r or cubre) for q, r in FAQ_PRED]
+    # La vigencia, sin escribir un año: el de las leyes integradas ya lo dice la página (su título y su descripción).
+    vigencia = ('Calcula con la Ley de Ingresos vigente de cada municipio, la que ya se cotejó contra su documento oficial, y la página dice '
+                'de qué año es. Esas leyes valen un año: cada enero cambian sus tablas, sus descuentos y sus recargos. La del año que viene '
+                'entra cuando se publica y se coteja; antes de eso no se adelanta ninguna tasa.')
+    fijas = {None: cubre, 'VIGENCIA': vigencia}
+    return [(q, '<p>%s</p>' % html.escape(fijas.get(r, r)), fijas.get(r, r)) for q, r in FAQ_PRED]
+
+
+# Ronda 96: la banda de cierre del simulador del predial. Cada liga al Auditor lleva solo una pregunta del banco, su modo y
+# `&listo=1` (nada se gasta hasta confirmarla); los tokens salen de monetizacion.consumo(), nunca escritos.
+CIERRE_PRED = (('ciudadano', 'Revisar la deuda de los municipios', '¿Qué municipios tienen deuda elevada?'),
+               ('inspector', 'Estado de cuenta de un municipio', 'Estado de cuenta de Guadalajara'))
+CIERRE_LIGAS = ((PLD, 'Simulador Antilavado', 'si compras, vendes o rentas un inmueble'),
+                ('herramienta-calculadora.html#patrimonio', 'Estación Ciudadana · Patrimonio', 'vender un inmueble, la bolsa y el predial, en una sola estación'))
+
+
+def cierre_predial():
+    import monetizacion as mo
+    import modos
+    from urllib.parse import quote
+    with open(os.path.join(RAIZ, 'herramientas', 'preguntas_auditor.json'), encoding='utf-8') as f:
+        banco = {x['q'] for x in json.load(f)['preguntas']}
+    bot = []
+    for modo, rotulo, q in CIERRE_PRED:
+        if q not in banco:
+            raise SystemExit('seo.py: la banda de cierre del predial lleva una pregunta que no está en el banco del Auditor: %s' % q)
+        bot.append('<a class="cp-cierre-b" href="herramienta-inspector-pregunta.html?modo=%s&amp;q=%s&amp;listo=1"><span>%s</span>'
+                   '<small>Auditor · Modo %s</small></a>' % (modo, quote(q), html.escape(rotulo), modos.MODOS_NOMBRE[modo]))
+    for u, _n, _x in CIERRE_LIGAS:
+        if not os.path.exists(os.path.join(RAIZ, u.split('#')[0])):
+            raise SystemExit('seo.py: la banda de cierre del predial liga a una página que no existe: %s' % u)
+    ligas = ''.join('<li><a href="%s">%s</a>: %s.</li>' % (u, html.escape(n), html.escape(x)) for u, n, x in CIERRE_LIGAS)
+    return ('<section class="cp-cierre" id="revisa-tu-municipio" aria-labelledby="cpCierreT">'
+            '<h2 id="cpCierreT">¿Quieres revisar las finanzas de tu municipio o tu patrimonio?</h2>'
+            '<p>Hacer esta cuenta y leer sus fuentes no gasta tokens. En el Auditor, una pregunta gasta %d tokens y en el Modo Inspector, %d: '
+            'la pregunta llega escrita y nada se gasta hasta que tú la envías. Ahí cambias el municipio por el tuyo.</p>'
+            '<p class="cp-cierre-bs">%s</p><ul class="cp-cierre-l">%s</ul></section>'
+            % (mo.consumo('pregunta'), mo.consumo('inspector'), ''.join(bot), ligas))
 
 
 def _faq_ld(nombre, faq):

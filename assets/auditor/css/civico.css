@@ -1452,14 +1452,14 @@ table.sa-rangos tbody th { font-weight: 600; }
   flex: none; min-width: 24px; padding: 1px 7px; border-radius: 999px; background: rgba(255, 255, 255, .16);
   color: #ffffff; font-size: 13px; font-weight: 700; text-align: center;
 }
-.avb-leyenda, .avb-port { border-top: 1px solid rgba(255, 255, 255, .12); padding-top: 12px; }
-.avb-leyenda > summary, .avb-port > summary {
+.avb-leyenda { border-top: 1px solid rgba(255, 255, 255, .12); padding-top: 12px; }
+.avb-leyenda > summary {
   display: flex; align-items: center; min-height: 32px; padding: 0 6px; list-style: none; cursor: pointer;
   font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #a9b8da; font-weight: 700;
 }
-.avb-leyenda > summary::-webkit-details-marker, .avb-port > summary::-webkit-details-marker { display: none; }
-.avb-leyenda > summary::after, .avb-port > summary::after { content: '+'; margin-left: auto; font-size: 16px; letter-spacing: 0; }
-.avb-leyenda[open] > summary::after, .avb-port[open] > summary::after { content: '–'; }
+.avb-leyenda > summary::-webkit-details-marker { display: none; }
+.avb-leyenda > summary::after { content: '+'; margin-left: auto; font-size: 16px; letter-spacing: 0; }
+.avb-leyenda[open] > summary::after { content: '–'; }
 .avb-leyenda ul { list-style: none; margin: 8px 0 0; padding: 0 6px; display: grid; gap: 8px; }
 .avb-leyenda li { font-size: 14px; line-height: 1.45; color: #d9e2f5; }
 .avb-leyenda li .est-chip { margin-right: 4px; background: #ffffff; }
@@ -1472,21 +1472,13 @@ table.sa-rangos tbody th { font-weight: 600; }
 .avb-ley-con p .est-chip { margin-left: 4px; background: #ffffff; }
 .avb-ley-con ul { padding: 0; margin: 0; gap: 6px; }
 .avb-ley-con li b { display: block; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; font-variant-numeric: tabular-nums; color: #f3d77a; }
-/* Ronda 26E: «+ Nueva investigación» vive dentro de «Tu portafolio», compacto. */
-.avb-port .avb-nueva { margin: 8px 0 0; padding: 6px 10px; font-size: 15px; justify-content: flex-start; }
-.avb-port ol { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; }
-.avb-port li a {
-  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px; border-radius: 8px;
-  color: #d9e2f5; text-decoration: none; font-size: 15px;
-}
-.avb-port li a:hover, .avb-port li a:focus-visible { background: rgba(255, 255, 255, .09); color: #ffffff; }
-.avb-port li a span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.avb-port-vacio { margin: 6px 6px 0; font-size: 14px; line-height: 1.5; color: #a9b8da; }
 .avb-tour-btn {
   display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px; border: 0; border-radius: 10px; background: transparent;
   color: #a9b8da; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; text-align: left; text-decoration: none; margin-top: auto;
 }
 .avb-tour-btn:hover, .avb-tour-btn:focus-visible { background: rgba(255, 255, 255, .09); color: #ffffff; }
+/* Ronda 96: «Mi portafolio», el renglón discreto de la barra fuera del Auditor; «Cómo funciona» va pegado debajo. */
+.avb-port-liga + .avb-tour-btn { margin-top: 0; }
 .avb-acceso { padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .12); }
 .avb-ingresa, .avb-adm {
   display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; border-radius: 10px;
@@ -1555,7 +1547,7 @@ table.sa-rangos tbody th { font-weight: 600; }
     position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
   }
   html.avb-lado-min .avb-nav a[aria-current] { box-shadow: inset 3px 0 0 #d4a826; }
-  html.avb-lado-min .avb-leyenda, html.avb-lado-min .avb-port, html.avb-lado-min .avb-tour-btn, html.avb-lado-min .avb-acceso { display: none; }
+  html.avb-lado-min .avb-leyenda, html.avb-lado-min .avb-tour-btn, html.avb-lado-min .avb-acceso { display: none; }
   html.avb-lado-min .avb-mini {
     display: grid; justify-items: center; gap: 6px; width: 100%; margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .12);
   }
@@ -1589,7 +1581,7 @@ table.sa-rangos tbody th { font-weight: 600; }
     border: 1px solid #cfe6d8; background: #f1faf4; color: #1d6a3d; font-size: 16px; font-weight: 600; }
   .avb-tour-btn { margin-top: 0; }
   .avb-acceso { padding-top: 10px; }
-  .avb-leyenda li, .avb-leyenda > a, .avb-ley-con p, .avb-port li a, .avb-port-vacio, .avb-tour-btn { font-size: 16px; }
+  .avb-leyenda li, .avb-leyenda > a, .avb-ley-con p, .avb-tour-btn { font-size: 16px; }
 }
 /* Dentro de un marco (el chat o la vista del panel de Servicios) y al imprimir, sin barra lateral. */
 html.av-en-chat .avb-lado, html.pa-en-vista .avb-lado, html.modo-visor .avb-lado { display: none !important; }

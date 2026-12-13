@@ -8081,6 +8081,9 @@ def _pagina(a, sello):
         # Ronda 26D: un bloque propio dentro del encabezado (el buscador de la Biblioteca).
         nota += a['cab_bloque']
     pie_extra = ('\n\n      ' + a['pie_extra']) if a.get('pie_extra') else ''
+    if a['archivo'] == seo.PRED:
+        # Ronda 96: la banda de cierre del simulador del predial, antes de sus preguntas frecuentes.
+        pie_extra += '\n\n      ' + seo.cierre_predial()
     if seo_faq:
         pie_extra += '\n\n      ' + seo_faq + seo_ld
     entrada = a['entrada']

@@ -81,3 +81,16 @@
 .cp-patri { margin: 10px 0 0; font-size: 16px; line-height: 1.5; }
 .cp-patri a { font-weight: 700; }
 .cp-patri small { display: block; font-size: 16px; opacity: .85; }
+/* Ronda 96: la banda de cierre del simulador («¿Quieres revisar las finanzas de tu municipio o tu patrimonio?»). */
+.cp-cierre { margin: 2.5rem 0 0; padding: 1.25rem 1.25rem 1rem; border: 1px solid var(--civ-gris-borde); border-left: 4px solid var(--civ-azul); border-radius: 12px; background: var(--tarjeta); }
+.cp-cierre > h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.4rem; line-height: 1.25; margin: 0 0 .6rem; color: var(--civ-azul); text-wrap: balance; }
+.cp-cierre > p { margin: 0 0 .9rem; font-size: 1rem; line-height: 1.55; max-width: 72ch; }
+.cp-cierre-bs { display: flex; flex-wrap: wrap; gap: .6rem; }
+.cp-cierre-b { display: inline-flex; flex-direction: column; justify-content: center; min-height: 48px; padding: .5rem 1rem; border-radius: 10px; background: #0b2545; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 1rem; line-height: 1.3; }
+.cp-cierre-b + .cp-cierre-b { background: transparent; color: var(--civ-azul); box-shadow: inset 0 0 0 2px currentColor; }
+.cp-cierre-b small { font-weight: 500; font-size: .875rem; opacity: .9; }
+.cp-cierre-b:hover, .cp-cierre-b:focus-visible { text-decoration: underline; outline: 3px solid #f0b429; outline-offset: 2px; }
+.cp-cierre-l { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; font-size: 1rem; line-height: 1.5; }
+.cp-cierre-l li { padding: .45rem 0; min-height: 44px; box-sizing: border-box; }
+.cp-cierre-l a { font-weight: 700; color: var(--civ-azul); }
+@media (max-width: 640px) { .cp-cierre-b { width: 100%; box-sizing: border-box; } }
