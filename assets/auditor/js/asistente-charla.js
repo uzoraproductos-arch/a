@@ -2086,7 +2086,7 @@
       if (!PLD) return null;
       for (var i = 0; i < PLD.orden.length; i++) {
         var x = PLD.t[PLD.orden[i]];
-        if (new RegExp(x.rx).test(t)) return { html: x.h, fu: x.fu, ci: x.ci || [], tit: x.tit, ir: x.ir, sug: x.sug };
+        if (new RegExp(x.rx).test(t)) return { html: x.h, fu: x.fu, ci: x.ci || [], tit: x.tit, ir: x.ir, sug: x.sug, entera: x.entera };
       }
       return null;
     }
@@ -2096,10 +2096,112 @@
     var FRA = D.fra || null;
     function fraResp(t) {
       var s = t.trim();
-      if (!FRA || !new RegExp(FRA.rx).test(s) || new RegExp(FRA.no).test(s)) return null;
-      if (estados(t).e.length) return null;
-      var x = FRA.t.panorama;
+      if (!FRA || estados(t).e.length) return null;
+      /* Ronda 97: «¿cuál es el fraude más visto?» pide el tipo más frecuente (los dos que separa la encuesta), no el panorama. */
+      var x = FRA.rxf && FRA.t.frecuente && new RegExp(FRA.rxf).test(s) && !new RegExp(FRA.nof).test(s) ? FRA.t.frecuente : null;
+      if (!x && (!new RegExp(FRA.rx).test(s) || new RegExp(FRA.no).test(s))) return null;
+      x = x || FRA.t.panorama;
       return { html: x.h, fu: x.fu, ci: x.ci || [], tit: x.tit, ir: x.ir, sug: x.sug, corto: x.corto, entera: 1 };
+    }
+
+    /* Ronda 97 (fundamentos.py): el buscador de artículos y las respuestas de compliance y de requisitos fiscales. Cada artículo
+       llega con la cita de su base (la fiscal, la antilavado, el calendario de conservación, el autodiagnóstico y el art. 386 del
+       CPF), que ya se cotejó contra el documento guardado con su huella: aquí no se escribe ni una cita, ni un artículo. */
+    var FUN = D.fun || null;
+    function funTema(t) {
+      if (!FUN) return null;
+      for (var i = 0; i < FUN.orden.length; i++) {
+        var x = FUN.t[FUN.orden[i]];
+        if (new RegExp(x.rx).test(t) && !new RegExp(x.no).test(t)) return { html: x.h, fu: x.fu, ci: x.ci || [], tit: x.tit, ir: x.ir, sug: x.sug, corto: x.corto, entera: 1 };
+      }
+      return null;
+    }
+    var ART_NUM = /\b(?:articulos?|arts?) (\d+)(?: ?o\b)?(?: ([a-z])\b)?(?: (bis|ter|quater|quinquies|sexies|septies)\b)?/;
+    var ART_PIDE = /\b(que (dice|establece|preve|prevee|senala|dispone|marca|menciona|contiene|regula|indica)|texto|cita|citame|dime|muestrame|leeme|explicame|de que (trata|habla))\b/;
+    var ART_BUSCA = /\b(que|cual|cuales|en que) (articulos?|ley|leyes|fundamento|precepto|disposicion|norma)\b.*\b(fundament|preve|establece|regula|obliga|dice|sanciona|castiga|senala|habla|contempla|aplica)|\bdonde (se preve|se prevee|esta previst|se establece|viene|se regula|lo dice la ley|dice la ley|esta en la ley|se fundamenta|se sanciona)|\b(fundamento|sustento|base) (legal|juridic[oa]) (de|del|para)\b|\ben que (articulo|ley) (esta|viene|se)\b/;
+    var ART_STOP = ' articulo articulos fundamenta fundamento fundamentan donde preve prevee previsto prevista cual cuales establece ley leyes legal juridico juridica dice para sobre tiene debe como cuando este esta estan regula obliga sanciona castiga senala habla contempla aplica precepto disposicion norma base sustento viene desde hasta entre quien cada unos unas algun alguna tengo puedo hacer '.split(' ');
+    function artLey(t) {
+      var hit = null, largo = 0;
+      Object.keys(FUN.ley).forEach(function (sig) {
+        FUN.ley[sig].al.forEach(function (a) { if (a.length > largo && t.indexOf(' ' + a + ' ') >= 0) { hit = sig; largo = a.length; } });
+      });
+      return hit;
+    }
+    function artDe(n, en) { return (/^(Ley|Constituci)/.test(n) ? (en ? 'en la ' : 'de la ') : (en ? 'en el ' : 'del ')) + n; }
+    function artNom(a) { return a.replace(/^Arts\./, 'artículos').replace(/^Art\./, 'artículo'); }
+    function artBloque(x) {
+      var L = FUN.ley[x[0]];
+      return '<div class="pd-tiempo"><p><b>' + esc(L.n) + ', ' + esc(artNom(x[1])) + '</b> <span class="est-chip est-oficial">oficial</span></p>' +
+        '<p>' + esc(x[3]) + '</p><p class="fis-cita">«' + esc(x[4]) + '»</p>' +
+        '<p class="pa-chico"><a href="' + esc(L.url) + '" target="_blank" rel="noopener noreferrer">Ver el documento oficial (' + esc(L.pub) + ') ↗</a> · ' +
+        '<a href="' + esc(x[5][0]) + '">Abrir ' + esc(x[5][1]) + ' ➔</a></p></div>';
+    }
+    function artFu(lista) {
+      var vistos = {};
+      return lista.filter(function (x) { var k = x[0] + x[1]; if (vistos[k]) return false; vistos[k] = 1; return true; }).map(function (x) {
+        var L = FUN.ley[x[0]];
+        return { que: x[3], e: 'oficial', fu: { tx: L.n + ', ' + artNom(x[1]) + ' (' + L.pub + ')', url: L.url } };
+      });
+    }
+    function artResp(t) {
+      if (!FUN || !FUN.a) return null;
+      var m = ART_NUM.exec(t), sig = artLey(t), TOPE = 6, lista, h;
+      if (m && (sig || ART_PIDE.test(t))) {
+        var k0 = m[1] + (m[2] ? '-' + m[2] : '') + (m[3] ? ' ' + m[3] : ''), k1 = m[1] + (m[3] ? ' ' + m[3] : '');
+        var de = function (k) { return FUN.a.filter(function (x) { return (!sig || x[0] === sig) && x[2].indexOf(k) >= 0; }); };
+        lista = de(k0);
+        var k = k0;
+        if (!lista.length && k1 !== k0) { lista = de(k1); k = k1; }
+        /* El artículo 17 de la ley antilavado, entero, es el mapa de las Actividades Vulnerables. */
+        var fr = /\bfraccion ([ivxlc]+)\b( bis\b)?/.exec(t);
+        if (lista.length && lista[0][0] === 'LFPIORPI' && k === '17' && !fr && PLD && PLD.t.sectores) {
+          var z = PLD.t.sectores;
+          return { html: z.h, fu: z.fu, ci: z.ci || [], tit: z.tit, ir: z.ir, sug: z.sug, entera: 1 };
+        }
+        if (fr) {
+          var rx = new RegExp('fracci[oó]n ' + fr[1].toUpperCase() + (fr[2] ? ' Bis' : '') + '(?![A-Za-z]| Bis)'), conF = lista.filter(function (x) { return rx.test(x[1]); });
+          if (conF.length) lista = conF;
+        }
+        var kTx = k.toUpperCase().replace(/ (BIS|TER|QUATER|QUINQUIES|SEXIES|SEPTIES)$/, function (y) { return ' ' + y.charAt(1) + y.slice(2).toLowerCase(); });
+        if (!lista.length) {
+          if (!sig) return null;
+          var L0 = FUN.ley[sig], tengo = [];
+          FUN.a.forEach(function (x) { if (x[0] === sig) x[2].forEach(function (y) { if (tengo.indexOf(y) < 0) tengo.push(y); }); });
+          var pag0 = FUN.a.filter(function (x) { return x[0] === sig; })[0][5];
+          return { html: '<p><b>El artículo ' + esc(kTx) + ' ' + esc(artDe(L0.n)) + ' todavía no está cotejado con su cita en la base de la plataforma</b>, así que no te lo cito de memoria.</p>' +
+            '<p>De esa ley sí tengo, con su cita textual, estos artículos: ' + tengo.slice(0, 24).map(function (y) { return esc(y.toUpperCase().replace(/ (BIS|TER)$/, function (w) { return ' ' + w.charAt(1) + w.slice(2).toLowerCase(); })); }).join(', ') + '.</p>' +
+            '<p>El texto vigente completo está en <a href="' + esc(L0.url) + '" target="_blank" rel="noopener noreferrer">el documento oficial (' + esc(L0.pub) + ') ↗</a>.</p><p class="pa-chico">' + esc(FUN.aviso) + '</p>',
+            fu: [{ que: L0.n, e: 'oficial', fu: { tx: L0.n + ' (' + L0.pub + ')', url: L0.url } }], ci: [], tit: 'Artículo ' + kTx + ' · ' + sig, ir: pag0, sug: FUN.sug || [], entera: 1 };
+        }
+        var leyes = lista.map(function (x) { return x[0]; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
+        h = '<p><b>Artículo ' + esc(kTx) + (leyes.length === 1 ? ' ' + esc(artDe(FUN.ley[leyes[0]].n)) : '') + '.</b> Esto es lo que la plataforma tiene cotejado de ese artículo, palabra por palabra contra el documento oficial' +
+          (leyes.length > 1 ? ' (aparece en más de una ley: dime cuál si buscas una sola)' : '') + ':</p>' +
+          lista.slice(0, TOPE).map(artBloque).join('') +
+          (lista.length > TOPE ? '<p class="pa-chico">La base trae más partes de este artículo: pregunta por su fracción (por ejemplo, «fracción IV») o ábrelas en la herramienta.</p>' : '') +
+          '<p class="pa-chico">Solo se cita lo que ya está cotejado; el artículo completo se lee en el documento oficial. ' + esc(FUN.aviso) + '</p>';
+        return { html: h, fu: artFu(lista.slice(0, TOPE)), ci: [], tit: 'Artículo ' + kTx + (leyes.length === 1 ? ' · ' + leyes[0] : ''), ir: lista[0][5], sug: FUN.sug || [], entera: 1 };
+      }
+      if (!ART_BUSCA.test(t)) return null;
+      /* «¿Qué artículo fundamenta…?»: se busca por las palabras de la pregunta en lo que cada artículo regula y en su cita. */
+      var pal = t.trim().split(' ').filter(function (w) { return w.length >= 4 && ART_STOP.indexOf(w) < 0; }).map(function (w) { return w.slice(0, 6); })
+        .filter(function (w, i, a) { return a.indexOf(w) === i; });
+      if (sig) FUN.ley[sig].al.forEach(function (a) { a.split(' ').forEach(function (w) { var j = pal.indexOf(w.slice(0, 6)); if (j >= 0) pal.splice(j, 1); }); });
+      if (!pal.length) return null;
+      var pts = [];
+      FUN.a.forEach(function (x, i) {
+        if (sig && x[0] !== sig) return;
+        if (!x._q) { x._q = plano(x[3]); x._c = plano(x[4]); }
+        var n = 0, p = 0;
+        pal.forEach(function (w) { var enQ = x._q.indexOf(' ' + w) >= 0, enC = x._c.indexOf(' ' + w) >= 0; if (enQ || enC) n++; p += (enQ ? 2 : 0) + (enC ? 1 : 0); });
+        if (n >= Math.max(pal.length > 1 ? 2 : 1, Math.ceil(pal.length * 0.6)) && p >= 2) pts.push([p, -i, x]);
+      });
+      if (!pts.length) return null;
+      pts.sort(function (a, b) { return b[0] - a[0] || b[1] - a[1]; });
+      lista = pts.slice(0, 3).map(function (y) { return y[2]; });
+      h = '<p><b>El fundamento está ' + esc(artDe(FUN.ley[lista[0][0]].n, 1)) + ', ' + esc(artNom(lista[0][1])) + '.</b> ' +
+        (lista.length > 1 ? 'Te pongo también lo más cercano que la plataforma tiene cotejado, cada uno con su cita:' : 'Así lo dice, palabra por palabra:') + '</p>' +
+        lista.map(artBloque).join('') + '<p class="pa-chico">Busqué entre los artículos que la plataforma ya cotejó contra su documento oficial; si el que necesitas no está, no lo cito de memoria. ' + esc(FUN.aviso) + '</p>';
+      return { html: h, fu: artFu(lista), ci: [], tit: 'Fundamento legal: ' + lista[0][0] + ', ' + artNom(lista[0][1]), ir: lista[0][5], sug: FUN.sug || [], entera: 1 };
     }
 
     /* Ronda 59: la respuesta de despacho de los temas troncales (troncales.py): la deuda, el presupuesto, los contratistas y la
@@ -2820,6 +2922,9 @@
       social: function (q) { var r = socEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'soc' }); },
       antilavado: function (q) { var r = pldResp(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'pld' }); },
       fraude: function (q) { var r = fraResp(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'fra' }); },
+      /* Ronda 97: el artículo que se pide o el fundamento que se busca, y el compliance. */
+      articulo: function (q) { var r = artResp(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'fun' }); },
+      fundamento: function (q) { var t = plano(q), r = artResp(t) || funTema(t); if (!r) return null; ultima = q; return fin(r, { tipo: 'fun' }); },
       /* Ronda 64: las preguntas sobre la propia plataforma (identidad_auditor.py) van antes que la aplicación del mismo tema. */
       plataforma: function (q) { var r = ideResp(plano(q)); if (!r) return null; ultima = q; r.plat = 1; return fin(r, { tipo: '' }); },
       troncal: function (q) { var r = troResp(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'tro' }); },

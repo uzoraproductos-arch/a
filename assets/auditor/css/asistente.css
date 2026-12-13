@@ -409,6 +409,12 @@ a.pa-ctl { text-decoration: none; }
 .pa-app-acc { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
 
 .pa-burbuja button.pa-primario { background: var(--pa); border-color: var(--pa); color: #ffffff; }
+/* Ronda 97: la herramienta ya no se incrusta en un marco dentro del chat (dos barras de desplazamiento). Su tarjeta lleva a su
+   página propia y a su dimensión del Planisferio. */
+.pa-app-liga .pa-app-acc a.pa-boton { text-decoration: none; min-height: 44px; }
+.pa-burbuja a.pa-boton.pa-app-ir { background: var(--pa); border-color: var(--pa); color: #ffffff; font-weight: 700; }
+.pa-burbuja a.pa-boton.pa-app-ir:hover, .pa-burbuja a.pa-boton.pa-app-ir:focus-visible { background: #343a43; }
+.pa-lista.pld-mapa li { margin-bottom: 8px; }
 .pa-burbuja button.pa-primario:hover, .pa-burbuja button.pa-primario:focus-visible { background: #343a43; }
 .pa-app-marco { margin: 12px -14px -12px; padding: 0 0 12px; }
 .pa-app-marco iframe { display: block; width: 100%; height: 420px; border: 0; border-top: 1px solid #dfe5f0; border-bottom: 1px solid #dfe5f0; background: #ffffff; opacity: 0; transition: opacity .25s ease; }

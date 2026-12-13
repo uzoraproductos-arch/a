@@ -4733,7 +4733,7 @@
    "q": "lista negra del SAT",
    "modo": "inspector",
    "ir": "herramienta-inspector-efos.html",
-   "rotulo": "Aplicación de la plataforma"
+   "rotulo": "Herramienta de la plataforma"
   },
   {
    "q": "¿Qué es la deuda pública?",
@@ -5504,6 +5504,227 @@
   {
    "q": "¿A dónde va el déficit si fallan los supuestos del Paquete 2027?",
    "ir": "numeros-paquete-2027-simulador.html"
+  },
+  {
+   "q": "¿Cuáles son los sectores más vulnerables que rige la ley de prevención de lavado de dinero?",
+   "ir": "pld-simulador-antilavado.html#umbrales",
+   "dice": [
+    "Actividades Vulnerables",
+    "Fracción XVI",
+    "Fracción XI"
+   ],
+   "mosaicos": 4
+  },
+  {
+   "q": "¿Cuáles son las actividades vulnerables?",
+   "modo": "inspector",
+   "ir": "pld-simulador-antilavado.html#umbrales",
+   "dice": [
+    "Fracción I ·",
+    "Fracción V Bis",
+    "no quiere decir que sea ilegal"
+   ]
+  },
+  {
+   "q": "¿A quién aplica la ley antilavado?",
+   "modo": "periodista",
+   "ir": "pld-simulador-antilavado.html#umbrales",
+   "dice": [
+    "artículo 17"
+   ]
+  },
+  {
+   "q": "¿Qué sectores regula la ley antilavado?",
+   "modo": "ambientalista",
+   "ir": "pld-simulador-antilavado.html#umbrales",
+   "dice": [
+    "Fracción XIV"
+   ]
+  },
+  {
+   "q": "¿Qué dice el artículo 17 de la LFPIORPI?",
+   "ir": "pld-simulador-antilavado.html#umbrales",
+   "dice": [
+    "Fracción XV"
+   ]
+  },
+  {
+   "q": "¿Qué es un compliance y por qué me conviene?",
+   "ir": "herramienta-inspector-cumplimiento.html",
+   "dice": [
+    "cumplimiento normativo",
+    "art. 18",
+    "no certifica"
+   ],
+   "no_dice": [
+    "Revisión de tu cartera"
+   ],
+   "mosaicos": 4
+  },
+  {
+   "q": "¿Para qué sirve el compliance?",
+   "modo": "inspector",
+   "ir": "herramienta-inspector-cumplimiento.html",
+   "dice": [
+    "poder probarlo con documentos"
+   ]
+  },
+  {
+   "q": "¿Qué es el cumplimiento normativo?",
+   "modo": "periodista",
+   "ir": "herramienta-inspector-cumplimiento.html",
+   "dice": [
+    "Compliance"
+   ]
+  },
+  {
+   "q": "¿Qué requisitos debo cumplir en materia antilavado?",
+   "modo": "inspector",
+   "ir": "pld-simulador-antilavado.html#organigrama",
+   "dice": [
+    "artículo 18",
+    "Beneficiario Controlador"
+   ]
+  },
+  {
+   "q": "¿Qué requisitos debo cumplir en materia antilavado?",
+   "ir": "pld-simulador-antilavado.html#organigrama",
+   "dice": [
+    "artículo 18"
+   ]
+  },
+  {
+   "q": "¿Qué requisitos debo cumplir en materia fiscal?",
+   "ir": "herramienta-inspector-cumplimiento.html",
+   "dice": [
+    "art. 28, fr. III",
+    "Buzón tributario"
+   ],
+   "no_dice": [
+    "Fiscalía"
+   ]
+  },
+  {
+   "q": "¿Qué obligaciones fiscales tiene mi negocio?",
+   "modo": "inspector",
+   "ir": "herramienta-inspector-cumplimiento.html",
+   "dice": [
+    "art. 30"
+   ]
+  },
+  {
+   "q": "¿Cuál es el fraude más visto en México?",
+   "ir": "aprende-fraude-en-numeros.html",
+   "dice": [
+    "fraude bancario",
+    "fraude al consumidor",
+    "Lo que la base no cubre"
+   ],
+   "mosaicos": 4
+  },
+  {
+   "q": "¿Cuál es el fraude más común?",
+   "modo": "periodista",
+   "ir": "aprende-fraude-en-numeros.html",
+   "dice": [
+    "fraude bancario"
+   ],
+   "no_dice": [
+    "Triángulo del Fraude"
+   ]
+  },
+  {
+   "q": "¿Qué tipos de fraude hay?",
+   "modo": "inspector",
+   "ir": "aprende-fraude-en-numeros.html",
+   "dice": [
+    "encuesta del INEGI"
+   ]
+  },
+  {
+   "q": "¿Qué dice el artículo 18 de la LFPIORPI?",
+   "ir": "pld-simulador-antilavado.html#organigrama",
+   "dice": [
+    "artículo 18, fracción I",
+    "Ver el documento oficial"
+   ]
+  },
+  {
+   "q": "¿Qué dice el artículo 18, fracción IV de la LFPIORPI?",
+   "modo": "inspector",
+   "ir": "pld-simulador-antilavado.html#organigrama",
+   "dice": [
+    "diez años"
+   ],
+   "no_dice": [
+    "fracción VI"
+   ]
+  },
+  {
+   "q": "¿Qué dice el art. 30 del CFF?",
+   "ir": "herramienta-inspector-conservacion.html",
+   "dice": [
+    "Código Fiscal de la Federación, artículo 30",
+    "cinco años"
+   ]
+  },
+  {
+   "q": "¿Qué dice el artículo 69-B?",
+   "ir": "fiscal-reforma-2027.html",
+   "dice": [
+    "artículo 69-B",
+    "treinta días"
+   ],
+   "no_dice": [
+    "Nadie con «dice»"
+   ]
+  },
+  {
+   "q": "¿Qué dice el artículo 96 de la LISR?",
+   "modo": "inspector",
+   "ir": "fiscal-reforma-2027.html",
+   "dice": [
+    "Ley del Impuesto sobre la Renta, artículo 96"
+   ]
+  },
+  {
+   "q": "¿Qué dice el artículo 386 del Código Penal Federal?",
+   "modo": "periodista",
+   "ir": "aprende-fraude-en-numeros.html",
+   "dice": [
+    "Comete el delito de fraude"
+   ]
+  },
+  {
+   "q": "¿Qué artículo fundamenta la conservación de la contabilidad?",
+   "ir": "herramienta-inspector-conservacion.html",
+   "dice": [
+    "El fundamento está en el Código Fiscal de la Federación, artículo 30"
+   ]
+  },
+  {
+   "q": "¿Dónde se prevé la multa por omitir un aviso antilavado?",
+   "modo": "inspector",
+   "ir": "pld-simulador-antilavado.html#escenarios",
+   "dice": [
+    "artículo 54, fracción III"
+   ]
+  },
+  {
+   "q": "¿Qué dice el artículo 200 del CFF?",
+   "ir": "fiscal-reforma-2027.html",
+   "dice": [
+    "todavía no está cotejado",
+    "no te lo cito de memoria"
+   ]
+  },
+  {
+   "q": "¿Cuánto tiempo guardo mi contabilidad?",
+   "ir": "herramienta-inspector-conservacion.html"
+  },
+  {
+   "q": "¿Qué es el buzón tributario?",
+   "ir": "fiscal-reforma-2027.html#fiscalizacion"
   }
  ]
 }

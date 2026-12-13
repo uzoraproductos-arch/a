@@ -135,6 +135,7 @@ def main():
     # Ronda 71: títulos, descripciones y datos estructurados (JSON válido, sin números de fuera, canónicas y og:image en su lugar).
     revisiones.append(('lo que leen los buscadores', lambda: corre('prueba_seo.py')))
     revisiones.append(('el Auditor sobre la propia plataforma', lambda: corre('identidad_auditor.py', '--prueba')))
+    revisiones.append(('el buscador de artículos y el compliance en el chat', lambda: corre('fundamentos.py', '--prueba')))
     revisiones.append(('auditorías armadas con la base', lambda: corre('auditorias_base.py', '--prueba')))
     # Ronda 88: el bloque de cierre de cada Auditoría en imágenes (su servicio, su pregunta del banco y lo que gasta, de la tabla).
     revisiones.append(('cierre de las Auditorías en imágenes', lambda: corre('auditorias.py', '--prueba')))

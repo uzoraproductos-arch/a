@@ -580,6 +580,8 @@ def _charla(d):
             'pld': __import__('pld_simulador').chat(),
             # El fraude, la pregunta general (fraude.py, Ronda 57): cuatro cifras, las dos mediciones, la ley, qué hacer y lo que falta.
             'fra': __import__('fraude').chat(),
+            # Ronda 97: el buscador de artículos (cada uno con la cita de su base) y las respuestas de compliance y requisitos fiscales (fundamentos.py).
+            'fun': __import__('fundamentos').chat(),
             # Ronda 64: por qué preguntarle al Auditor y no a una IA general (diferencia.py): respuesta de la plataforma, sin ficha.
             'dif': __import__('diferencia').chat(),
             # Ronda 64: el Auditor contesta sobre la propia plataforma (negocio, guía, independencia y privacidad).
@@ -835,10 +837,19 @@ def escribir_base():
     dat['gru'] = __import__('empresas_grupos').datos()
     # Las fuentes de cada aplicacion, para su dictamen cuando se usa en el chat.
     refs = {r['id']: r for r in d['referencias_legales']}
+    import traslado
+    import planisferio
+    # Ronda 97: la dimensión del Planisferio de cada herramienta (la misma regla de traslado.py), para la tarjeta del chat.
+    dat['dims'] = {x[0]: x[2] for x in planisferio.DIMENSIONES}
     for k in ('insp', 'mo', 'amb', 'calc'):
         for a in dat[k]['apps']:
             fu = _fuentes_app(a['url'], refs)
             a['fu'], a['fun'] = fu[:15], len(fu)
+            dm = traslado.dim_de(a['url'])
+            if dm:
+                if dm not in dat['dims']:
+                    raise SystemExit('asistente.py: la herramienta %s va a una dimensión que no existe (%s)' % (a['id'], dm))
+                a['dim'] = dm
 
     js = ('/* Auditavisión · Base de fichas de «Pregúntale al Auditor». La escribe\r\n'
           '   herramientas/asistente.py desde window.AUDIT_DB, el Registro de\r\n'
@@ -1096,7 +1107,7 @@ def _modos_html(solo=None):
         franjas.append(
             '          <details class="pa-modo-franja" data-modo="%s"%s>\n'
             '            <summary><span aria-hidden="true">%s</span> <b>Modo %s</b><span class="pa-modo-lema"> · %s</span>'
-            '<span class="pa-modo-n">%d aplicaciones ▾</span></summary>\n'
+            '<span class="pa-modo-n">%d herramientas ▾</span></summary>\n'
             '            <p>%s</p>\n            <div class="pa-modo-apps">\n%s\n            </div>\n          </details>' % (
                 mid, '' if mid == inicial else ' hidden', ico, html.escape(nom), html.escape(lema), len(apps), html.escape(que),
                 '\n'.join('              <button type="button" class="pa-modo-app" data-pa-pregunta="%s"><span aria-hidden="true">%s</span> %s</button>'
@@ -1105,7 +1116,7 @@ def _modos_html(solo=None):
     return '\n'.join(opciones), '\n'.join(franjas), '\n'.join(holas)
 
 
-INSP_LI = '<li><b>Investigo contigo, sin salir del chat.</b> Las ocho aplicaciones del Modo Inspector se usan desde aquí: pégame un <b>RFC</b> o un nombre y te digo si está en la lista negra del SAT; un <b>folio</b> (AV-…) y compruebo el estado de cuenta; la <b>liga de una nota</b> y la contrasto; pídeme el <b>diagnóstico de un ente</b> («diagnóstico de Pemex»), un <b>expediente de la ASF</b> («expediente de Segalmex») o una <b>investigación a la medida</b>. La aplicación se abre en la respuesta con «▶️ Úsala aquí».</li>'
+INSP_LI = '<li><b>Investigo contigo.</b> Las herramientas del Modo Inspector se piden desde aquí: pégame un <b>RFC</b> o un nombre y te digo si está en la lista negra del SAT; un <b>folio</b> (AV-…) y compruebo el estado de cuenta; la <b>liga de una nota</b> y la contrasto; pídeme el <b>diagnóstico de un ente</b> («diagnóstico de Pemex»), un <b>expediente de la ASF</b> («expediente de Segalmex») o una <b>investigación a la medida</b>. Cada herramienta se abre en su propia página, con el botón de la respuesta.</li>'
 
 SV_HOLA = ('<p>Soy el <b>Inspector</b> de Servicios: investigo con toda la base de datos de la plataforma. Pégame un <b>RFC</b>, un <b>folio</b> o la liga de una nota, '
            'pídeme el <b>diagnóstico de un ente</b>, un <b>expediente de la ASF</b>, los <b>contratos</b> de una empresa o la cuenta de una <b>megaobra</b>.</p>'
@@ -1129,7 +1140,7 @@ def pagina(cuenta, canal='', herramientas=(), solo=None):
         cab = ('<div><b>El Inspector de Servicios</b><small><span class="pa-enlinea" aria-hidden="true"></span> En línea · contesta en corto, con datos oficiales</small></div>\n'
                '            <span class="pa-cab-acc">\n'
                '            <span class="pa-como-abre pa-herr-abre pa-modo-fijo" id="paHerrAbre"><span class="pa-modo-actual" id="paModoActual">🔍 Modo Inspector</span></span>')
-        modos_tx = ('<li><b>Soy el modo Inspector</b>, con todas sus aplicaciones. Los otros tres modos (Periodista, Ciudadano y Ambientalista) viven en el '
+        modos_tx = ('<li><b>Soy el modo Inspector</b>, con todas sus herramientas. Los otros tres modos (Periodista, Ciudadano y Ambientalista) viven en el '
                     '<a href="%s">chat del Auditor</a>; los datos son los mismos.</li>' % ARCHIVO)
         resp_tx = ('<li><b>Te contesto en corto, aquí.</b> Con «📄 Ver la respuesta completa» abres su página: la cifra, sus documentos, el Planisferio, '
                    'el expediente y el servicio que toca, y al final, «🧾 Generar dictamen».</li>')
@@ -1138,8 +1149,8 @@ def pagina(cuenta, canal='', herramientas=(), solo=None):
                '            <span class="pa-cab-acc">\n'
                '            <button type="button" class="pa-como-abre pa-herr-abre" id="paHerrAbre" aria-controls="paHerr" aria-expanded="false" aria-label="Cambiar el modo del Auditor">'
                '<span class="pa-modo-actual" id="paModoActual">🔍 Modo Inspector</span> <span class="pa-herr-flecha" aria-hidden="true">▾</span></button>')
-        modos_tx = ('<li><b>Elige mi modo</b> arriba: <b>🔍 Inspector</b> (la investigación más completa, con todas sus aplicaciones), <b>🙋 Ciudadano</b> (en corto, como un amigo), '
-                    '<b>📰 Periodista</b> (un tema contado como nota, con las Noticias) o <b>🌎 Ambientalista</b> (el costo y el daño ambiental). Cada modo trae sus aplicaciones y sus preguntas de ejemplo; '
+        modos_tx = ('<li><b>Elige mi modo</b> arriba: <b>🔍 Inspector</b> (la investigación más completa, con todas sus herramientas), <b>🙋 Ciudadano</b> (en corto, como un amigo), '
+                    '<b>📰 Periodista</b> (un tema contado como nota, con las Noticias) o <b>🌎 Ambientalista</b> (el costo y el daño ambiental). Cada modo trae sus herramientas y sus preguntas de ejemplo; '
                     'los datos son los mismos en los cuatro. El Inspector también te atiende en <a href="%s">Servicios</a>, con la respuesta completa en su propia página.</li>' % SV_CHAT)
         resp_tx = ''
     insp_tx = INSP_LI
@@ -1200,7 +1211,7 @@ def pagina(cuenta, canal='', herramientas=(), solo=None):
             <li><b>Saco cuentas:</b> ordeno, comparo, sumo y saco porcentajes y márgenes. Cuando hago una cuenta, te digo cuál fue.</li>
             <li><b>Verifico lo que oyes:</b> «¿es cierto que…?», «dicen que…» o la liga de una nota. Comparo la cifra con su documento oficial y te digo si coincide, si se acerca o si no cuadra.</li>
             %s
-            <li><b>Sigo cada megaobra.</b> Pregúntame por el <b>Tren Maya</b>, <b>Dos Bocas</b>, el <b>AIFA</b> o el <b>FOBAPROA</b>: cuánto se aprobó, cuánto costó, su sobrecosto, si gana o pierde al año y qué dijo la ASF. También <b>en qué invirtió cada presidente</b> («obras de Calderón»), cuál tiene <b>más sobrecosto</b> y las cinco aplicaciones de Inversión y Megaobras, que también se abren aquí.</li>
+            <li><b>Sigo cada megaobra.</b> Pregúntame por el <b>Tren Maya</b>, <b>Dos Bocas</b>, el <b>AIFA</b> o el <b>FOBAPROA</b>: cuánto se aprobó, cuánto costó, su sobrecosto, si gana o pierde al año y qué dijo la ASF. También <b>en qué invirtió cada presidente</b> («obras de Calderón»), cuál tiene <b>más sobrecosto</b> y las cinco herramientas de Inversión y Megaobras, que también se abren aquí.</li>
             <li><b>Toca «📎 Fuente»</b> para ver la fuente de cada cifra y su estado: <span class="est-chip est-oficial">oficial</span> <span class="est-chip est-derivado">auditada</span> <span class="est-chip est-pendiente">pendiente</span>.</li>
             <li><b>¿Quieres ir a fondo?</b> «📖 Saber más» te lleva a la página de la plataforma donde está la información completa.</li>
             <li><b>¿Necesitas el respaldo?</b> «🧾 Generar dictamen» abre, en otra pestaña, el dictamen cívico independiente de Auditavisión: tu pregunta, la respuesta, sus cifras, sus fuentes y el método, con folio, sello y huella digital (SHA-256).</li>

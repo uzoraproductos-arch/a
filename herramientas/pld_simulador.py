@@ -510,9 +510,106 @@ def _tema(tit, ancla, rx, parrafos, ids, ci, sug, citas=()):
     return {'tit': tit, 'rx': rx, 'h': h, 'fu': [x for i in ids for x in _fu(i)], 'ci': ci, 'ir': [ARCHIVO + '#' + ancla, TITULO], 'sug': sug}
 
 
+# ---------------------------------------------------------------- el mapa completo del artículo 17 (Ronda 97)
+# Cada fracción con su nombre en corto (nuestro) y los datos de la base de donde sale lo que se dice de ella: (fracción, nombre,
+# umbral de identificación o None, umbral de Aviso o None, la regla que la describe cuando no fija monto, lo que se agrega). Ningún
+# número se escribe aquí: las veces y los pesos se piden con V() y P().
+MAPA_17 = [
+    ('I', 'Juegos con apuesta, concursos y sorteos', 'juegos-identificacion', 'juegos-aviso', None, ''),
+    ('II', 'Tarjetas de servicios, de crédito y prepagadas, vales y monederos (emitidos por quien no es Entidad Financiera)', 'tarjetas-credito-identificacion', 'tarjetas-credito-aviso', 'tarjetas-actividad',
+     'Eso es para las tarjetas de servicios o de crédito, por el gasto mensual acumulado. Las prepagadas (desde <b>{V:tarjetas-prepago-identificacion} veces</b>) y los instrumentos de valor monetario (desde <b>{V:monederos-identificacion} veces</b>) se miden por operación, '
+     'y ese mismo monto es el de su Aviso ({P:tarjetas-prepago-aviso}).'),
+    ('III', 'Cheques de viajero (emitidos por quien no es Entidad Financiera)', None, 'cheques-aviso', 'cheques-actividad', ''),
+    ('IV', 'Préstamos, créditos y mutuo (ofrecidos por quien no es Entidad Financiera)', None, 'prestamos-aviso', 'prestamos-actividad', ''),
+    ('V', 'Construcción, desarrollo e intermediación en la compraventa de inmuebles', None, 'inmueble-aviso', None, ''),
+    ('V Bis', 'Recibir recursos para un desarrollo inmobiliario que se venderá o rentará', None, 'desarrollo-aviso', None, ''),
+    ('VI', 'Metales y piedras preciosas, joyas y relojes', 'joyas-identificacion', 'joyas-aviso', None, ''),
+    ('VII', 'Subasta y venta de obras de arte', 'arte-identificacion', 'arte-aviso', None, ''),
+    ('VIII', 'Vehículos nuevos o usados: aéreos, marítimos o terrestres', 'vehiculos-identificacion', 'vehiculos-aviso', None, ''),
+    ('IX', 'Blindaje de vehículos terrestres y de inmuebles', 'blindaje-identificacion', 'blindaje-aviso', None, ''),
+    ('X', 'Traslado o custodia de dinero o valores', None, 'traslado-aviso', 'traslado-actividad', 'Si el monto no se puede determinar, hay Aviso en todos los casos.'),
+    ('XI', 'Servicios profesionales independientes (contadores, abogados y otros) que preparan o hacen operaciones a nombre de su cliente', None, None, 'profesionales-actividad',
+     'La ley no fija monto: cuentan la compraventa de inmuebles, el manejo de recursos, valores o cuentas del cliente y la constitución, operación o administración de sociedades y fideicomisos. '
+     'Hay Aviso cuando el profesionista hace, a nombre de su cliente, una operación financiera relacionada con ellas, con respeto al secreto profesional.'),
+    ('XII', 'Fe pública: notarios, corredores públicos y servidores públicos que dan fe', None, None, 'fedatarios-actividad',
+     'Ante notario, la transmisión o constitución de derechos reales sobre inmuebles da Aviso desde <b>{V:notarios-inmuebles-aviso} veces</b> ({P:notarios-inmuebles-aviso}) y los fideicomisos traslativos de dominio o de garantía, '
+     'desde <b>{V:notarios-fideicomisos-aviso} veces</b> ({P:notarios-fideicomisos-aviso}); los poderes irrevocables para actos de administración o dominio y la constitución de personas morales, sus cambios de capital y la compraventa de '
+     'sus acciones son <b>siempre</b> objeto de Aviso. Ante corredor público, los avalúos de bienes desde <b>{V:corredores-avaluos} veces</b> ({P:corredores-avaluos}).'),
+    ('XIII', 'Donativos que reciben asociaciones y sociedades sin fines de lucro', 'donativos-identificacion', 'donativos-aviso', None, ''),
+    ('XIV', 'Comercio exterior: agentes y agencias aduanales, y quien despacha sin ellos, ciertas mercancías', None, None, 'aduanal-actividad',
+     'Hay Aviso en todos los casos. Vehículos, máquinas de juegos y sorteos, equipo para elaborar tarjetas de pago y materiales de resistencia balística: cualquiera que sea su valor. '
+     'Joyas, relojes, piedras y metales preciosos: desde <b>{V:aduanal-joyas} veces</b> ({P:aduanal-joyas}) de valor individual; obras de arte: desde <b>{V:aduanal-arte} veces</b> ({P:aduanal-arte}).'),
+    ('XV', 'Arrendamiento de inmuebles (la medida es la renta de un mes)', 'renta-identificacion', 'renta-aviso', None, ''),
+    ('XVI', 'Intercambio de activos virtuales en plataformas (por quien no es Entidad Financiera)', None, 'virtuales-aviso', 'virtuales-actividad',
+     'También hay Aviso cuando la contraprestación que cobra la plataforma es de <b>{V:virtuales-contraprestacion} veces</b> ({P:virtuales-contraprestacion}) o más.'),
+]
+
+
+def _llena(tx):
+    """Pone en un texto del mapa las veces y los pesos de la base: {V:id} y {P:id}."""
+    return re.sub(r'\{([VP]):([a-z0-9-]+)\}', lambda m: (V if m.group(1) == 'V' else P)(m.group(2)), tx)
+
+
+def mapa17():
+    """El artículo 17 completo, fracción por fracción: [(fracción, nombre, lo que se dice, ids de la base)]. Se detiene si una fracción del mapa no
+    tiene dato en la base o si un dato del artículo 17 de la base no está en el mapa."""
+    out, usados = [], set()
+    for fr, nom, ident, aviso, regla, mas in MAPA_17:
+        ids = [x for x in (ident, aviso, regla) if x] + re.findall(r'\{[VP]:([a-z0-9-]+)\}', mas)
+        ids = [x for n, x in enumerate(ids) if x not in ids[:n]]
+        for i in ids:
+            if D(i).get('fraccion') != fr:
+                raise SystemExit('pld_simulador: el dato %s no es de la fracción %s del artículo 17' % (i, fr))
+        partes = []
+        if ident:
+            partes.append('se identifica al cliente desde <b>%s veces</b> la UMA diaria (%s)' % (V(ident), P(ident)))
+        elif aviso:
+            partes.append('la ley no fija monto para identificar (la actividad ya lo es)')
+        if aviso:
+            partes.append('hay Aviso desde <b>%s veces</b> (%s)' % (V(aviso), P(aviso)))
+        tx = ('; '.join(partes) + '. ' if partes else '') + _llena(mas)
+        out.append((fr, nom, tx[0].upper() + tx[1:], ids))
+        usados.update(ids)
+    for g in ('umbrales', 'reglas'):
+        for d in al._base()['doc'][g]:
+            if d.get('fraccion') and d['id'] not in usados:
+                raise SystemExit('pld_simulador: el dato %s (fracción %s) no está en MAPA_17' % (d['id'], d['fraccion']))
+    return out
+
+
+def _sectores(ci, sug):
+    """El tema «sectores» del chat: el mapa completo de las Actividades Vulnerables, con el umbral de cada fracción."""
+    m = mapa17()
+    b = al._base()['F']['LFPIORPI']
+    h = ('<p><b>La ley antilavado no habla de «sectores vulnerables»: enlista %s Actividades Vulnerables</b> (%s). Quien hace una de ellas identifica a su cliente y, '
+         'desde cierto monto, presenta Aviso ante la Secretaría de Hacienda. Los montos están en <b>veces el valor diario de la UMA</b> (%s); los pesos son nuestra cuenta con la UMA vigente.</p>'
+         % (al.n_(len(m)), liga('art17-definicion'), al.UMA()))
+    h += '<div class="pd-tiempo"><p><b>El artículo 17, fracción por fracción</b></p><ul class="pa-lista pld-mapa">%s</ul></div>' % ''.join(
+        '<li><b>Fracción %s · %s.</b> %s</li>' % (fr, e(nom), tx) for fr, nom, tx, _ in m)
+    h += ('<div class="pd-tiempo"><p><b>Tres reglas que valen para todas</b></p><ul class="pa-lista">'
+          '<li>Quien actúa por medio de un fideicomiso u otra figura jurídica también realiza la Actividad Vulnerable (%s).</li>'
+          '<li>Por debajo de los montos no hay obligación; pero si en %s meses la suma de tus operaciones supera el monto de Aviso, «podrá ser considerada» como operación sujeta a Aviso (%s). Lo decimos con las palabras de la ley, sin interpretarlas.</li>'
+          '<li>Que una actividad sea «vulnerable» no quiere decir que sea ilegal ni sospechosa: quiere decir que la ley le pide identificar a sus clientes y avisar.</li></ul></div>'
+          % (liga('figuras-juridicas'), N('acumulacion-ley', 'meses'), liga('acumulacion-ley')))
+    h += ('<p>En el <b>simulador</b> escribes tu monto y te dice si identificas, si das Aviso y cuánto te falta; hoy calcula las fracciones de inmuebles, préstamos, joyas, arte y vehículos, '
+          'y las demás las lees aquí con su cita %s.</p>' % al.chip('otras-fracciones'))
+    h += '<p class="pa-chico">%s</p>' % NO_ASESORIA
+    fu = [{'que': 'Fracción %s: %s' % (fr, nom), 'e': 'oficial', 'fu': {'tx': '%s, art. 17, fracción %s (%s)' % (b['corto'], fr, b['publicacion']), 'url': b['url']}} for fr, nom, _, _ in m]
+    fu += _fu('acumulacion-ley') + _fu('figuras-juridicas')
+    return {'tit': 'Las Actividades Vulnerables de la ley antilavado (artículo 17 completo)', 'h': h, 'fu': fu, 'entera': 1,
+            'rx': (r'(sectores?|giros?|negocios?|rubros?|industrias?|actividades)( son| mas)* vulnerables|(cuales|lista|listado|catalogo|mapa|todas)[a-z ]* actividades vulnerables'
+                   r'|actividades vulnerables (hay|existen|que (hay|existen|marca|senala|enlista|rige)|de la ley|del articulo)'
+                   r'|(a quien(es)?|que (sectores|giros|negocios|actividades|empresas)|quien(es)?) [a-z ]*(aplica|obliga|regula|rige|alcanza|vigila|supervisa|estan obligad|debe cumplir)[a-z ]* %(l)s'
+                   r'|%(l)s[a-z ]* (a quien(es)? (aplica|obliga|regula|rige)|que (sectores|giros|negocios|actividades) (regula|rige|abarca|cubre|vigila))'
+                   r'|articulo 17 (completo )?de la (lfpiorpi|ley antilavado)' % {'l': r'(ley )?(federal )?(de |para la )?(prevencion (e identificacion )?de(l)? )?(antilavado|lavado de dinero|lfpiorpi|operaciones con recursos de procedencia ilicita)'}),
+            'ci': [ci(al.n_(len(m)), 'Actividades Vulnerables enlista el artículo 17 (contando la fracción V Bis)'), ci(P('inmueble-aviso'), 'compraventa de inmuebles: Aviso', 'derivado'),
+                   ci(P('vehiculos-aviso'), 'vehículos: Aviso', 'derivado'), ci(P('renta-aviso'), 'renta mensual: Aviso', 'derivado'), ci(al.UMA(), 'valor diario de la UMA con que se hace la cuenta')],
+            'ir': [ARCHIVO + '#umbrales', TITULO], 'sug': sug}
+
+
 # Ronda 58: de lo particular a lo general. El Aviso tardío va antes que las multas; el efectivo, el calendario y la acumulación, antes que
 # la estructura y los umbrales.
-ORDEN = ['tarde', 'multas', 'efectivo', 'calendario', 'acumulacion', 'organigrama', 'obligaciones', 'umbrales', 'simulador']
+ORDEN = ['tarde', 'multas', 'efectivo', 'calendario', 'acumulacion', 'organigrama', 'sectores', 'obligaciones', 'umbrales', 'simulador']   # Ronda 97: «sectores», el artículo 17 completo
 
 
 def chat():
@@ -589,7 +686,7 @@ def chat():
                               ci(P('inmueble-aviso'), 'compraventa de inmuebles: monto de Aviso', 'derivado')],
                              ['umbrales antilavado inmobiliarias', 'calendario antilavado', '¿Qué multa hay por no presentar un aviso antilavado?'], ['acumulacion-ley', 'acumulacion-reglas']),
         'obligaciones': _tema('Tus obligaciones antilavado si rentas, vendes o desarrollas inmuebles', 'organigrama',
-                              r'(obligaci[a-z]*|que (debo|tengo que|me toca|hay que) (hacer|cumplir|tener)|(debo|tengo que|hay que) identificar|identificar a (mis|los|sus) clientes?|cumplimiento)[a-z ]*.*(%s|%s)|(%s|%s)[a-z ]*.*(obligaci[a-z]*|(debo|tengo que) identificar|identificar a (mis|los|sus) clientes?|que (debo|tengo que|me toca) (hacer|cumplir))' % (ley, inm, ley, inm),
+                              r'(obligaci[a-z]*|requisitos?|que (debo|tengo que|me toca|hay que) (hacer|cumplir|tener)|(debo|tengo que|hay que) identificar|identificar a (mis|los|sus) clientes?|cumplimiento)[a-z ]*.*(%s|%s)|(%s|%s)[a-z ]*.*(obligaci[a-z]*|requisitos?|(debo|tengo que) identificar|identificar a (mis|los|sus) clientes?|que (debo|tengo que|me toca) (hacer|cumplir))' % (ley, inm, ley, inm),
                               ['Si lo que haces es Actividad Vulnerable, el artículo 18 de la ley te pide: <b>identificar</b> a tu cliente y a su Beneficiario Controlador, <b>darte de alta</b> en el padrón, '
                                '<b>presentar tus Avisos</b> (a más tardar el día <b>%s</b> del mes siguiente a la operación; ante una sospecha, dentro de las <b>%s horas</b>), tener tu evaluación de riesgos, '
                                'tu Manual de Políticas Internas, capacitación anual, mecanismos automatizados y una revisión anual de auditoría, y <b>conservar</b> la documentación por al menos <b>%s años</b>.'
@@ -628,6 +725,7 @@ def chat():
                             'de cada escenario y tu lista de blindaje con el calendario del DOF. No pide tu Contraseña del SAT ni guarda tus montos.' % TITULO],
                            ['renta-identificacion', 'multa-iii', 'vigor'], [ci(F('vigor'), 'entra en vigor el Acuerdo que modifica las Reglas')], sug),
     }
+    t['sectores'] = _sectores(ci, ['¿Desde qué renta mensual tengo que dar aviso por arrendamiento?', '¿Qué obligaciones antilavado tiene una inmobiliaria?', '¿Qué multa hay por no presentar un aviso antilavado?'])
     assert sorted(t) == sorted(ORDEN)
     return {'t': t, 'orden': ORDEN}
 
@@ -642,6 +740,8 @@ CHAT_CASOS = [('que pasa si presento tarde un aviso de la lfpiorpi', 'tarde'), (
               ('desde que monto la compraventa de un inmueble es actividad vulnerable', 'umbrales'), ('desde que renta mensual tengo que dar aviso por arrendamiento', 'umbrales'),
               ('que estructura de cumplimiento antilavado necesita una inmobiliaria', 'organigrama'),
               ('pago en efectivo del predial de mi casa', None), ('depositos en efectivo que informa el banco al sat', None), ('cuando entra en vigor el iva del 7', None),
+              ('cuales son los sectores mas vulnerables que rige la ley de prevencion de lavado de dinero', 'sectores'), ('cuales son las actividades vulnerables', 'sectores'),
+              ('a quien aplica la ley antilavado', 'sectores'), ('que dice el articulo 17 de la lfpiorpi', 'sectores'), ('que requisitos debo cumplir en materia antilavado', 'obligaciones'),
               ('simulador antilavado', 'simulador'), ('que multa hay por no presentar un aviso antilavado', 'multas'), ('organigrama de cumplimiento antilavado', 'organigrama'),
               ('caigo en actividad vulnerable si rento en 15 mil pesos', 'umbrales'), ('umbrales antilavado inmobiliarias', 'umbrales'),
               ('desde que renta mensual aplica la ley antilavado a quien arrienda un inmueble', None), ('reforma antilavado inmobiliarias', None),

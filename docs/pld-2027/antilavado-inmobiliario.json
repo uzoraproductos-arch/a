@@ -1,6 +1,6 @@
 {
- "documento": "Base antilavado: umbrales, obligaciones y sanciones de la LFPIORPI y calendario de sus Reglas de carácter general (2026-2028)",
- "corte": "2026-11-28",
+ "documento": "Base antilavado: el artículo 17 completo, obligaciones y sanciones de la LFPIORPI y calendario de sus Reglas de carácter general (2026-2028)",
+ "corte": "2026-12-13",
  "nota": "Cada dato lleva la cita textual de su documento; herramientas/antilavado.py --prueba la busca en el archivo guardado con su huella y revisa que el valor sea el que la cita escribe con letra. Los umbrales están en veces el valor diario de la UMA: su equivalente en pesos se calcula con la UMA de docs/fiscal-2027/ y no se escribe aquí.",
  "fuentes": {
   "LFPIORPI": {
@@ -55,7 +55,8 @@
      "articulo": "Art. 17, fracción XV, primer párrafo",
      "cita": "La constitución de derechos personales de uso o goce de bienes inmuebles por un valor mensual superior al equivalente a mil seiscientas cinco veces el valor diario de la UMA, al día en que se realice el pago o se cumpla la obligación."
     }
-   ]
+   ],
+   "fraccion": "XV"
   },
   {
    "id": "renta-aviso",
@@ -72,7 +73,8 @@
      "articulo": "Art. 17, fracción XV, segundo párrafo",
      "cita": "Serán objeto de Aviso ante la Secretaría las actividades anteriores, cuando el monto del acto u operación mensual sea igual o superior al equivalente a tres mil doscientas diez veces el valor diario de la UMA;"
     }
-   ]
+   ],
+   "fraccion": "XV"
   },
   {
    "id": "inmueble-aviso",
@@ -89,7 +91,8 @@
      "articulo": "Art. 17, fracción V",
      "cita": "La realización habitual o profesional de actividades de construcción o desarrollo de bienes inmuebles, así como de intermediación en la transmisión de la propiedad o constitución de derechos sobre dichos bienes, en los que se involucren operaciones de compra o venta de los propios bienes. Serán objeto de Aviso ante la Secretaría cuando el acto u operación sea por una cantidad igual o superior al equivalente a ocho mil veinticinco veces el valor diario de la UMA;"
     }
-   ]
+   ],
+   "fraccion": "V"
   },
   {
    "id": "desarrollo-aviso",
@@ -106,7 +109,8 @@
      "articulo": "Art. 17, fracción V Bis",
      "cita": "La recepción de recursos que se destinen para llevar a cabo un Desarrollo Inmobiliario cuya finalidad sea su venta o renta. Serán objeto de Aviso ante la Secretaría cuando el acto u operación sea por una cantidad igual o superior al equivalente a ocho mil veinticinco veces el valor diario de la UMA;"
     }
-   ]
+   ],
+   "fraccion": "V Bis"
   },
   {
    "id": "prestamos-aviso",
@@ -123,7 +127,8 @@
      "articulo": "Art. 17, fracción IV",
      "cita": "El ofrecimiento habitual o profesional de operaciones de mutuo o de garantía o de otorgamiento de préstamos o créditos, con o sin garantía, por parte de sujetos distintos a las Entidades Financieras. Serán objeto de Aviso ante la Secretaría cuando el acto u operación sea por una cantidad igual o superior al equivalente a mil seiscientas cinco veces el valor diario de la UMA;"
     }
-   ]
+   ],
+   "fraccion": "IV"
   },
   {
    "id": "joyas-identificacion",
@@ -140,7 +145,8 @@
      "articulo": "Art. 17, fracción VI, primer párrafo",
      "cita": "La comercialización o intermediación habitual o profesional de Metales Preciosos, Piedras Preciosas, joyas o relojes, en las que se involucren operaciones de compra o venta de dichos bienes en actos u operaciones cuyo valor sea igual o superior al equivalente a ochocientas cinco veces el valor diario de la UMA, con excepción de aquellos en los que intervenga el Banco de México."
     }
-   ]
+   ],
+   "fraccion": "VI"
   },
   {
    "id": "joyas-aviso",
@@ -157,7 +163,8 @@
      "articulo": "Art. 17, fracción VI, segundo párrafo",
      "cita": "Serán objeto de Aviso ante la Secretaría cuando el monto del acto u operación sea igual o superior al equivalente a mil seiscientas cinco veces el valor diario de la UMA;"
     }
-   ]
+   ],
+   "fraccion": "VI"
   },
   {
    "id": "arte-identificacion",
@@ -174,7 +181,8 @@
      "articulo": "Art. 17, fracción VII, primer párrafo",
      "cita": "La subasta o comercialización habitual o profesional de obras de arte, en las que se involucren operaciones de compra o venta de dichos bienes realizadas por actos u operaciones con un valor igual o superior al equivalente a dos mil cuatrocientas diez veces el valor diario de la UMA."
     }
-   ]
+   ],
+   "fraccion": "VII"
   },
   {
    "id": "arte-aviso",
@@ -191,7 +199,8 @@
      "articulo": "Art. 17, fracción VII, segundo párrafo",
      "cita": "Serán objeto de Aviso ante la Secretaría las actividades anteriores, cuando el monto del acto u operación sea igual o superior al equivalente a cuatro mil ochocientas quince veces el valor diario de la UMA;"
     }
-   ]
+   ],
+   "fraccion": "VII"
   },
   {
    "id": "vehiculos-identificacion",
@@ -208,7 +217,8 @@
      "articulo": "Art. 17, fracción VIII, primer párrafo",
      "cita": "La comercialización o distribución habitual o profesional de vehículos, nuevos o usados, ya sean aéreos, marítimos o terrestres con un valor igual o superior al equivalente a tres mil doscientas diez veces el valor diario de la UMA."
     }
-   ]
+   ],
+   "fraccion": "VIII"
   },
   {
    "id": "vehiculos-aviso",
@@ -224,6 +234,367 @@
      "fuente": "LFPIORPI",
      "articulo": "Art. 17, fracción VIII, segundo párrafo",
      "cita": "Serán objeto de Aviso ante la Secretaría las actividades anteriores, cuando el monto del acto u operación sea igual o superior al equivalente a seis mil cuatrocientas veinte veces el valor diario de la UMA;"
+    }
+   ],
+   "fraccion": "VIII"
+  },
+  {
+   "id": "juegos-identificacion",
+   "fraccion": "I",
+   "concepto": "Juegos con apuesta, concursos y sorteos: desde qué monto es Actividad Vulnerable (identificar al cliente)",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 325
+   },
+   "periodo": "por acto u operación",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción I, segundo párrafo",
+     "cita": "siempre que el valor de cualquiera de esas operaciones sea por una cantidad igual o superior al equivalente a trescientas veinticinco veces el valor diario de la UMA."
+    }
+   ]
+  },
+  {
+   "id": "juegos-aviso",
+   "fraccion": "I",
+   "concepto": "Juegos con apuesta, concursos y sorteos: desde qué monto se presenta Aviso",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 645
+   },
+   "periodo": "por acto u operación",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción I, tercer párrafo",
+     "cita": "Serán objeto de Aviso ante la Secretaría las actividades anteriores, cuando el monto del acto u operación sea igual o superior al equivalente a seiscientas cuarenta y cinco veces el valor diario de la UMA;"
+    }
+   ]
+  },
+  {
+   "id": "tarjetas-credito-identificacion",
+   "fraccion": "II",
+   "concepto": "Tarjetas de servicios o de crédito que no emite una Entidad Financiera: desde qué gasto mensual es Actividad Vulnerable",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 805
+   },
+   "periodo": "gasto mensual acumulado",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción II, inciso a)",
+     "cita": "Tarjetas de servicios o de crédito cuando el gasto mensual acumulado en la cuenta de la tarjeta sea igual o superior al equivalente a ochocientas cinco veces el valor diario de la UMA;"
+    }
+   ]
+  },
+  {
+   "id": "tarjetas-prepago-identificacion",
+   "fraccion": "II",
+   "concepto": "Tarjetas prepagadas: desde qué monto por operación es Actividad Vulnerable",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 645
+   },
+   "periodo": "por operación",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción II, inciso b)",
+     "cita": "Tarjetas prepagadas, cuando su comercialización o abono de recursos se realice por una cantidad igual o superior al equivalente a seiscientas cuarenta y cinco veces el valor diario de la UMA, por operación, y"
+    }
+   ]
+  },
+  {
+   "id": "monederos-identificacion",
+   "fraccion": "II",
+   "concepto": "Instrumentos de almacenamiento de valor monetario (vales, monederos): desde qué monto por operación es Actividad Vulnerable",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 645
+   },
+   "periodo": "por operación",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción II, inciso c)",
+     "cita": "Instrumentos de almacenamiento de valor monetario cuando su emisión, comercialización o abono de recursos sea por una cantidad igual o superior al equivalente a seiscientas cuarenta y cinco veces el valor diario de la UMA, por operación."
+    }
+   ]
+  },
+  {
+   "id": "tarjetas-credito-aviso",
+   "fraccion": "II",
+   "concepto": "Tarjetas de servicios o de crédito: desde qué gasto mensual se presenta Aviso",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 1285
+   },
+   "periodo": "gasto mensual acumulado",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción II, último párrafo",
+     "cita": "Serán objeto de Aviso ante la Secretaría, en el caso de tarjetas de servicios o de crédito, cuando el gasto mensual acumulado en la cuenta de la tarjeta sea igual o superior al equivalente a mil doscientas ochenta y cinco veces el valor diario de la UMA."
+    }
+   ]
+  },
+  {
+   "id": "tarjetas-prepago-aviso",
+   "fraccion": "II",
+   "concepto": "Tarjetas prepagadas e instrumentos de almacenamiento de valor monetario: desde qué monto se presenta Aviso",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 645
+   },
+   "periodo": "por operación",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción II, último párrafo",
+     "cita": "En el caso de tarjetas prepagadas e instrumentos de almacenamiento de valor monetario, cuando se comercialicen o se abonen recursos por una cantidad igual o superior al equivalente a seiscientas cuarenta y cinco veces el valor diario de la UMA;"
+    }
+   ]
+  },
+  {
+   "id": "cheques-aviso",
+   "fraccion": "III",
+   "concepto": "Cheques de viajero que no emite una Entidad Financiera: desde qué monto se presenta Aviso",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 645
+   },
+   "periodo": "por acto u operación",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción III, segundo párrafo",
+     "cita": "Serán objeto de Aviso ante la Secretaría cuando la emisión o comercialización de los cheques de viajero sea igual o superior al equivalente a seiscientas cuarenta y cinco veces el valor diario de la UMA;"
+    }
+   ]
+  },
+  {
+   "id": "blindaje-identificacion",
+   "fraccion": "IX",
+   "concepto": "Blindaje de vehículos terrestres y de inmuebles: desde qué monto es Actividad Vulnerable (identificar al cliente)",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 2410
+   },
+   "periodo": "por acto u operación",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción IX, primer párrafo",
+     "cita": "La prestación habitual o profesional de servicios de blindaje de vehículos terrestres, nuevos o usados, así como de bienes inmuebles, por una cantidad igual o superior al equivalente a dos mil cuatrocientas diez veces el valor diario de la UMA."
+    }
+   ]
+  },
+  {
+   "id": "blindaje-aviso",
+   "fraccion": "IX",
+   "concepto": "Blindaje de vehículos terrestres y de inmuebles: desde qué monto se presenta Aviso",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 4815
+   },
+   "periodo": "por acto u operación",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción IX, segundo párrafo",
+     "cita": "Serán objeto de Aviso ante la Secretaría las actividades anteriores, cuando el monto del acto u operación sea igual o superior al equivalente a cuatro mil ochocientas quince veces el valor diario de la UMA;"
+    }
+   ]
+  },
+  {
+   "id": "traslado-aviso",
+   "fraccion": "X",
+   "concepto": "Traslado o custodia de dinero o valores: desde qué monto se presenta Aviso",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 3210
+   },
+   "periodo": "por acto u operación",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción X, inciso a)",
+     "cita": "Cuando el traslado o custodia sea por un monto igual o superior al equivalente a tres mil doscientas diez veces el valor diario de la UMA, o"
+    }
+   ]
+  },
+  {
+   "id": "notarios-inmuebles-aviso",
+   "fraccion": "XII",
+   "concepto": "Fe pública de notarios en la transmisión o constitución de derechos reales sobre inmuebles: desde qué monto se presenta Aviso",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 8000
+   },
+   "periodo": "por acto u operación",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XII, apartado A, inciso a)",
+     "cita": "Estas operaciones serán objeto de Aviso ante la Secretaría cuando en los actos u operaciones el precio pactado, el valor catastral, el valor comercial del inmueble o, en su caso, el monto garantizado por suerte principal, el que resulte más alto, sea igual o superior al equivalente a ocho mil veces el valor diario de la UMA;"
+    }
+   ]
+  },
+  {
+   "id": "notarios-fideicomisos-aviso",
+   "fraccion": "XII",
+   "concepto": "Fe pública de notarios en fideicomisos traslativos de dominio o de garantía: desde qué monto se presenta Aviso",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 4000
+   },
+   "periodo": "por acto u operación",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XII, apartado A, inciso d)",
+     "cita": "Serán objeto de Aviso ante la Secretaría cuando las operaciones se realicen por un monto igual o superior al equivalente a cuatro mil veces el valor diario de la UMA, y"
+    }
+   ]
+  },
+  {
+   "id": "corredores-avaluos",
+   "fraccion": "XII",
+   "concepto": "Corredores públicos: avalúos sobre bienes desde este valor",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 8025
+   },
+   "periodo": "por acto u operación",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XII, apartado B, inciso a)",
+     "cita": "La realización de avalúos sobre bienes con valor igual o superior al equivalente a ocho mil veinticinco veces el valor diario de la UMA;"
+    }
+   ]
+  },
+  {
+   "id": "donativos-identificacion",
+   "fraccion": "XIII",
+   "concepto": "Donativos que reciben asociaciones y sociedades sin fines de lucro: desde qué monto es Actividad Vulnerable",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 1605
+   },
+   "periodo": "por acto u operación",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XIII, primer párrafo",
+     "cita": "La recepción de donativos, por parte de las Asociaciones y Sociedades sin fines de lucro, por un valor igual o superior al equivalente a mil seiscientas cinco veces el valor diario de la UMA."
+    }
+   ]
+  },
+  {
+   "id": "donativos-aviso",
+   "fraccion": "XIII",
+   "concepto": "Donativos que reciben asociaciones y sociedades sin fines de lucro: desde qué monto se presenta Aviso",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 3210
+   },
+   "periodo": "por acto u operación",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XIII, segundo párrafo",
+     "cita": "Serán objeto de Aviso ante la Secretaría cuando los montos de las donaciones sean por una cantidad igual o superior al equivalente a tres mil doscientas diez veces el valor diario de la UMA;"
+    }
+   ]
+  },
+  {
+   "id": "aduanal-joyas",
+   "fraccion": "XIV",
+   "concepto": "Comercio exterior: despacho de joyas, relojes, piedras y metales preciosos desde este valor individual",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 485
+   },
+   "periodo": "valor individual",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XIV, inciso d)",
+     "cita": "Joyas, relojes, Piedras Preciosas y Metales Preciosos, cuyo valor individual sea igual o superior al equivalente a cuatrocientas ochenta y cinco veces el valor diario de la UMA;"
+    }
+   ]
+  },
+  {
+   "id": "aduanal-arte",
+   "fraccion": "XIV",
+   "concepto": "Comercio exterior: despacho de obras de arte desde este valor individual",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 4815
+   },
+   "periodo": "valor individual",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XIV, inciso e)",
+     "cita": "Obras de arte, cuyo valor individual sea igual o superior al equivalente a cuatro mil ochocientas quince veces el valor diario de la UMA;"
+    }
+   ]
+  },
+  {
+   "id": "virtuales-aviso",
+   "fraccion": "XVI",
+   "concepto": "Activos virtuales: desde qué monto de la operación de cada cliente se presenta Aviso",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 210
+   },
+   "periodo": "por operación",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XVI, inciso a)",
+     "cita": "Cuando el monto de la operación que realice cada Cliente o Usuario de quien realice la Actividad Vulnerable a que se refiere esta fracción sea por una cantidad igual o superior al equivalente a doscientas diez veces el valor diario de la UMA."
+    }
+   ]
+  },
+  {
+   "id": "virtuales-contraprestacion",
+   "fraccion": "XVI",
+   "concepto": "Activos virtuales: Aviso desde esta contraprestación cobrada por el servicio",
+   "estado": "oficial",
+   "valor": {
+    "veces_uma_diaria": 4
+   },
+   "periodo": "por contraprestación",
+   "criterio": "igual o superior a",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XVI, inciso b)",
+     "cita": "ésta sea por una cantidad igual o superior al equivalente a cuatro veces el valor diario de la UMA."
     }
    ]
   }
@@ -242,7 +613,8 @@
      "articulo": "Art. 17, penúltimo párrafo",
      "cita": "Los actos u operaciones que se realicen por montos inferiores a los señalados en las fracciones anteriores no darán lugar a obligación alguna. No obstante, si una persona realiza actos u operaciones por una suma acumulada en un periodo de seis meses que supere los montos establecidos en cada supuesto para la formulación de Avisos, podrá ser considerada como operación sujeta a la obligación de presentar los mismos para los efectos de esta Ley."
     }
-   ]
+   ],
+   "fraccion": ""
   },
   {
    "id": "acumulacion-reglas",
@@ -273,6 +645,216 @@
      "fuente": "reglas26",
      "articulo": "Art. 24 Bis 6 de las Reglas",
      "cita": "cada uno de ellos está sujeto a cumplir con sus obligaciones previstas en la Ley, tomando en consideración como monto del acto u operación, el monto total de la renta mensual pactada"
+    }
+   ]
+  },
+  {
+   "id": "art17-definicion",
+   "fraccion": "",
+   "concepto": "Qué es una Actividad Vulnerable: las que enlista el artículo 17, que por eso obligan a identificar al cliente",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, primer párrafo",
+     "cita": "Para efectos de esta Ley se entenderán Actividades Vulnerables y, por tanto, objeto de identificación en términos del artículo siguiente, las que a continuación se enlistan:"
+    }
+   ]
+  },
+  {
+   "id": "tarjetas-actividad",
+   "fraccion": "II",
+   "concepto": "Emitir o comercializar tarjetas de servicios, de crédito, prepagadas o instrumentos de valor monetario sin ser Entidad Financiera",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción II, primer párrafo",
+     "cita": "La emisión o comercialización, habitual o profesional, distinta a la realizada por las Entidades Financieras de:"
+    }
+   ]
+  },
+  {
+   "id": "cheques-actividad",
+   "fraccion": "III",
+   "concepto": "Emitir y comercializar cheques de viajero sin ser Entidad Financiera: la ley no fija monto para identificar",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción III, primer párrafo",
+     "cita": "La emisión y comercialización habitual o profesional de cheques de viajero, distinta a la realizada por las Entidades Financieras."
+    }
+   ]
+  },
+  {
+   "id": "prestamos-actividad",
+   "fraccion": "IV",
+   "concepto": "Ofrecer préstamos, créditos o mutuo sin ser Entidad Financiera: la ley no fija monto para identificar",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción IV, primer párrafo",
+     "cita": "El ofrecimiento habitual o profesional de operaciones de mutuo o de garantía o de otorgamiento de préstamos o créditos, con o sin garantía, por parte de sujetos distintos a las Entidades Financieras."
+    }
+   ]
+  },
+  {
+   "id": "traslado-actividad",
+   "fraccion": "X",
+   "concepto": "Traslado o custodia de dinero o valores: la ley no fija monto para identificar, y si el monto no se puede determinar hay Aviso en todos los casos",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción X, primer párrafo",
+     "cita": "La prestación habitual o profesional de servicios de traslado o custodia de dinero o valores, con excepción de aquellos en los que intervenga el Banco de México y las instituciones dedicadas al depósito de valores."
+    },
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción X, inciso b)",
+     "cita": "Cuando no sea posible determinar el monto de lo trasladado o custodiado, se presentará el Aviso ante la Secretaría en todos los casos."
+    }
+   ]
+  },
+  {
+   "id": "profesionales-actividad",
+   "fraccion": "XI",
+   "concepto": "Servicios profesionales independientes (contadores, abogados y otros) que preparan o hacen ciertas operaciones a nombre de su cliente: sin monto; el Aviso va cuando hacen una operación financiera a su nombre",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XI, primer párrafo",
+     "cita": "La prestación de servicios profesionales, de manera independiente, sin que medie relación laboral con el cliente respectivo, en aquellos casos en los que se prepare para un cliente o se lleven a cabo en nombre y representación del cliente cualquiera de las siguientes operaciones:"
+    },
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XI, inciso a)",
+     "cita": "La compraventa de bienes inmuebles o la cesión de derechos sobre estos;"
+    },
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XI, inciso b)",
+     "cita": "La administración y manejo de recursos, valores o cualquier otro activo de sus clientes;"
+    },
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XI, inciso c)",
+     "cita": "El manejo de cuentas bancarias, de ahorro o de valores;"
+    },
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XI, inciso d)",
+     "cita": "La organización de aportaciones de capital o cualquier otro tipo de recursos para la constitución, operación y administración de sociedades mercantiles, o"
+    },
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XI, inciso e)",
+     "cita": "La constitución, escisión, fusión, operación y administración de personas morales o vehículos corporativos, incluido el fideicomiso y la compra o venta de entidades mercantiles."
+    },
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XI, último párrafo",
+     "cita": "Serán objeto de Aviso ante la Secretaría cuando el prestador de dichos servicios lleve a cabo, en nombre y representación de un cliente, alguna operación financiera que esté relacionada con las operaciones señaladas en los incisos de esta fracción, con respeto al secreto profesional y garantía de defensa en términos de esta Ley;"
+    }
+   ]
+  },
+  {
+   "id": "fedatarios-actividad",
+   "fraccion": "XII",
+   "concepto": "Fe pública (notarios, corredores públicos y servidores públicos con fe pública): varios actos son siempre objeto de Aviso, sin monto",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XII, primer párrafo",
+     "cita": "La prestación de servicios de fe pública, en los términos siguientes:"
+    },
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XII, apartado A, inciso b)",
+     "cita": "El otorgamiento de poderes para actos de administración o dominio otorgados con carácter irrevocable. Las operaciones previstas en este inciso siempre serán objeto de Aviso;"
+    },
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XII, apartado A, inciso c)",
+     "cita": "La constitución de personas morales, su modificación patrimonial derivada de aumento o disminución de capital social, fusión o escisión, así como la compraventa de acciones y partes sociales de tales personas."
+    },
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XII, apartado A, inciso c), segundo párrafo",
+     "cita": "Las operaciones previstas en este inciso, siempre serán objeto de aviso."
+    },
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XII, apartado A, inciso e)",
+     "cita": "El otorgamiento de contratos de mutuo o crédito, con o sin garantía, en los que el acreedor no forme parte del sistema financiero o no sea un organismo público de vivienda."
+    }
+   ]
+  },
+  {
+   "id": "aduanal-actividad",
+   "fraccion": "XIV",
+   "concepto": "Comercio exterior (agentes y agencias aduanales, y quien despacha sin ellos) de ciertas mercancías: Aviso en todos los casos; para vehículos, máquinas de juego, equipo para tarjetas y material balístico, cualquiera que sea su valor",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XIV, primer párrafo",
+     "cita": "La prestación de servicios de comercio exterior como agente o apoderado aduanal o agencia aduanal, mediante autorización otorgada por la Secretaría, para promover por cuenta ajena, el despacho de mercancías,"
+    },
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XIV, inciso a)",
+     "cita": "Vehículos terrestres, aéreos y marítimos, nuevos y usados, cualquiera que sea el valor de los bienes;"
+    },
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XIV, inciso b)",
+     "cita": "Máquinas para juegos de apuesta y sorteos, nuevas y usadas, cualquiera que sea el valor de los bienes;"
+    },
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XIV, inciso c)",
+     "cita": "Equipos y materiales para la elaboración de tarjetas de pago, cualquiera que sea el valor de los bienes;"
+    },
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XIV, inciso f)",
+     "cita": "Materiales de resistencia balística para la prestación de servicios de blindaje de vehículos, cualquiera que sea el valor de los bienes."
+    },
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XIV, último párrafo",
+     "cita": "Las actividades anteriores serán objeto de Aviso en todos los casos antes señalados, atendiendo lo establecido en el artículo 19 de la presente Ley;"
+    }
+   ]
+  },
+  {
+   "id": "virtuales-actividad",
+   "fraccion": "XVI",
+   "concepto": "Intercambio de activos virtuales en plataformas, sin ser Entidad Financiera: la ley no fija monto para identificar",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, fracción XVI, primer párrafo",
+     "cita": "El ofrecimiento habitual y profesional de intercambio de activos virtuales por parte de sujetos distintos a las Entidades Financieras, que se lleven a cabo a través de plataformas electrónicas, digitales o similares,"
+    }
+   ]
+  },
+  {
+   "id": "figuras-juridicas",
+   "fraccion": "",
+   "concepto": "Quien actúa por medio de un fideicomiso u otra figura jurídica también realiza la Actividad Vulnerable",
+   "estado": "oficial",
+   "citas": [
+    {
+     "fuente": "LFPIORPI",
+     "articulo": "Art. 17, antepenúltimo párrafo",
+     "cita": "También se considerará que realizan las actividades vulnerables previstas en el presente artículo, quienes actúan por medio de fideicomisos o cualquier otra figura jurídica."
     }
    ]
   }
@@ -931,9 +1513,9 @@
  "pendientes": [
   {
    "id": "otras-fracciones",
-   "concepto": "Los umbrales de las demás fracciones del artículo 17 de la LFPIORPI (juegos con apuesta y sorteos, tarjetas, cheques de viajero, blindaje, traslado o custodia de valores y las que siguen)",
+   "concepto": "Que el simulador calcule las demás fracciones del artículo 17 de la LFPIORPI (juegos con apuesta y sorteos, tarjetas, cheques de viajero, blindaje, traslado o custodia de valores y las que siguen)",
    "estado": "pendiente",
-   "motivo": "El simulador solo calcula las fracciones cuya cita ya está cotejada en esta base. Las demás están en la ley, pero aún no las integramos con su cita.",
+   "motivo": "Los umbrales de todas las fracciones ya están en esta base, con su cita, y el chat los contesta; el simulador todavía calcula solo las fracciones de inmuebles, préstamos, joyas, arte y vehículos.",
    "quien": "Auditavisión (falta de la plataforma: el documento existe y aún no lo cotejamos)",
    "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPIORPI.pdf"
   },

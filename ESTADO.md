@@ -5,7 +5,7 @@ historia completa de cada decisión en [CONTEXT.md](CONTEXT.md), que pasa de
 7,000 renglones: aquí va solo lo que necesitas para no repetir trabajo ni
 pisar el de otro. **Se actualiza en el mismo commit que cambia lo que dice.**
 
-Última actualización: 13-12-2026 · sello `20261213a` · rama `claude/funny-turing-imtm54`.
+Última actualización: 13-12-2026 · sello `20261213c` · rama `claude/funny-turing-imtm54`.
 
 ## Antes de empezar y antes de empujar
 
@@ -41,6 +41,7 @@ que necesita navegador.
 
 ## Lo último que entró
 
+- **13-12-2026, sello 20261213c.** **Ronda 97**: **el chat del Auditor ya no incrusta herramientas en un marco** (cada respuesta lleva una tarjeta a la página propia de la herramienta y a su dimensión del Planisferio; se acabó la doble barra de desplazamiento) y dice siempre «herramientas»; **la base antilavado cubre todas las fracciones del artículo 17 de la LFPIORPI**, cada una con su cita cotejada, y el chat contesta «los sectores más vulnerables» con el mapa completo (`MAPA_17` de `pld_simulador.py`); **compliance y requisitos antilavado y fiscales en humano** y **buscador de artículos** («¿qué dice el artículo 18 de la LFPIORPI?», «¿qué artículo fundamenta…?») con la cita textual de la base (`herramientas/fundamentos.py`, con su prueba en `revision.py`); «el fraude más visto» separa los dos tipos de la ENVIPE de las carpetas del SESNSP. Un artículo que la base no cita se contesta «todavía no está cotejado». No se tocó `supabase/` (AGENTS.md, Ronda 97).
 - **13-12-2026, sello 20261213b.** **Ronda 96**: la barra lateral ya no lleva el desplegable «Tu portafolio» en ninguna página (en el Auditor, la pestaña «Mi portafolio» del panel derecho; en las demás, el marcador y el renglón «Mi portafolio» llevan a `expedientes-investigacion.html#portafolio`), y `herramienta-calculadora-predial.html` queda lista para la temporada: título y descripción con los conteos de `cc_predial.MUNICIPIOS`, ocho preguntas frecuentes (pronto pago, recargos, cobertura, vigencia de las leyes, boleta oficial) y la banda de cierre al Auditor, al Simulador Antilavado y a la Estación Ciudadana (`seo.cierre_predial()`). Ninguna cifra, fórmula ni ley del predial cambió; no se adelanta nada del año que viene.
 - **13-12-2026, sello 20261213a.** **Ronda 95**: la Estación Ciudadana y Patrimonial y los Observatorios de Megaobras y Ambiental van «primero actúas, luego lees la teoría»: encabezado de una frase, un motor a la vez dentro de cada pestaña (píldoras de un clic, con las anclas de siempre), la presentación, el «cómo se calcula» y las tablas de consulta plegados, «A fondo» en un renglón y un solo puente al Auditor al pie, que cambia con lo que está a la vista y lleva solo preguntas del banco. Ninguna fórmula, cifra, fuente ni subpágina cambió (AGENTS.md, Ronda 95).
 - **12-12-2026, sello 20261212n.** **Ronda 94**: los dos simuladores pilar (antilavado y fiscal 2027) van «primero actúas, luego lees la teoría»: encabezado de una frase, pestañas compactas, el primer control a la vista a 1440 y 390 px, resultados en tarjetas con el paso a paso y las citas plegados, y un puente por módulo al Auditor con una pregunta del banco (sin montos). Ninguna fórmula, cifra, cita ni dato estructurado cambió (AGENTS.md, Ronda 94).
