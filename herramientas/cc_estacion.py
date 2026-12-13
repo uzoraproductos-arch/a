@@ -48,6 +48,19 @@ PREGUNTA_INSPECTOR = '¿Cuánto es la deuda pública?'
 
 # Las Auditorías en imágenes de la banda: solo sus ids; el título, la página, el expediente y la miniatura salen del
 # catálogo único (ob.relacionadas()). Una que no exista detiene la generación.
+# Ronda 95: el puente de cada vista (clave de la pestaña o de la sub-vista, modo, pregunta del banco, frase, trazo).
+PUENTE_CTX = [
+    ('ticket', 'ciudadano', PREGUNTA_CIUDADANO, 'Tu sueldo, tus impuestos y a dónde van, en corto', 'usuario'),
+    ('finiquito', 'ciudadano', '¿Cuánto me toca de finiquito si renuncio?', 'Lo que siempre te deben y lo que depende de la causa', 'usuario'),
+    ('predial', 'ciudadano', 'Simulador del impuesto predial', 'Tu predial según la ley de tu municipio', 'usuario'),
+    ('inmueble', 'ciudadano', '¿Cuánto ISR pago si vendo mi casa?', 'El ISR de la venta y cuándo queda exenta', 'usuario'),
+    ('bolsa', 'ciudadano', '¿Cuánto ISR pago si vendo acciones en la bolsa?', 'El ISR de tus ganancias y de tus dividendos', 'usuario'),
+    ('deuda', 'ciudadano', 'El reloj de la deuda', 'Lo que el país debe y paga, explicado en corto', 'usuario'),
+    ('presupuesto', 'ciudadano', 'Reparte el presupuesto', 'A dónde va el presupuesto y qué cambia si lo mueves', 'usuario'),
+]
+COMO = 'Cómo se calcula, fundamento legal y fuentes'
+AVISO = r'<aside class="ci-aviso".*?</aside>'
+
 AUDITORIAS = ['salario-recaudacion', 'reforma-fiscal-2027', 'deuda-soberana', 'deuda-congreso-2027', 'antilavado-inmobiliario', 'ramo-33']
 
 FISCAL = 'fiscal-simulador-2027.html'
@@ -65,12 +78,6 @@ def _tarjetas(ligas, ident=''):
     return ('<div class="mob-mapas"%s>%s</div>'
             % (' id="%s"' % ident if ident else '', ''.join('<a class="mob-mapa" href="%s">%s<b>%s</b><span>%s</span></a>' % (h, ob.ico(t, 22), ob.esc(n), ob.esc(f))
                       for h, t, n, f in ligas)))
-
-
-def _indice(ligas):
-    """«En esta pestaña»: las aplicaciones que trae, para saltar a cada una. (ancla, nombre)."""
-    return ('<ul class="mob-idx" aria-label="En esta pestaña"><li class="mob-idx-et">En esta pestaña</li>%s</ul>'
-            % ''.join('<li><a href="#%s">%s</a></li>' % (a, ob.esc(n)) for a, n in ligas))
 
 
 def temprano():
@@ -94,31 +101,34 @@ def construir(base, ref, reparte):
     am_observatorio.revisa([('la estación', cabeza), ('el ticket', ticket), ('el finiquito', laboral), ('el predial', predial),
                             ('el inmueble', inmueble), ('la bolsa', bolsa), ('el reloj', reloj), ('el reparto', reparte)])
 
-    def sec(tit, h):
-        return '<section class="mob-sec"><h2 class="mob-sec-tit">%s</h2>\n%s\n</section>' % (tit, h)
-
-    p1 = (_indice([('ctRaiz', 'Tu estado de cuenta cívico'), ('clRaiz', 'Tu finiquito o tu liquidación'), ('mobMas-sueldo', 'Tú contra ellos y el Simulador Fiscal')]) +
-          ticket + sec('Tu finiquito o tu liquidación', laboral) +
+    # Ronda 95: «primero actúas». Lo que no es la cuenta va plegado (cómo se calcula, tablas de consulta), cada motor
+    # lleva a su página en un renglón y, donde había varios apilados, se ve uno a la vez.
+    ticket, laboral, predial, inmueble, bolsa, reloj = (ob.arranque(x, q) for x, q in (
+        (ticket, 'el ticket'), (laboral, 'el finiquito'), (predial, 'el predial'), (inmueble, 'el inmueble'), (bolsa, 'la bolsa'), (reloj, 'el reloj')))
+    laboral = ob.pliega(laboral, AVISO, 'el aviso del finiquito', COMO)
+    predial = ob.pliega(predial, AVISO, 'el aviso del predial', COMO)
+    predial = ob.pliega(predial, r'<section class="ci-grupo cp-compara".*?</section>', 'la comparación del predial', 'El mismo predio en cada municipio de tu estado')
+    predial = ob.pliega(predial, r'<section class="ci-grupo cp-registro".*?</section>', 'el registro de leyes del predial', 'Las leyes del predial, estado por estado')
+    inmueble = ob.pliega(inmueble, AVISO, 'el aviso del inmueble', COMO)
+    bolsa = ob.pliega(bolsa, AVISO, 'el aviso de la bolsa', COMO)
+    reloj = ob.pliega(reloj, r'<section class="cr-panel" id="crComo".*?</section>', 'el método del reloj', 'Cómo se calcula cada reloj')
+    p1 = (ob.vistas('Los dos motores de tu sueldo', [
+              ('ticket', 'ctRaiz', 'Estado de cuenta cívico', ticket + ob.propia(cc_ticket.PORTADA)),
+              ('finiquito', 'clRaiz', 'Finiquito o liquidación', laboral + ob.propia('herramienta-calculadora-laboral.html'))]) +
           _tarjetas([(COMPARA, 'personas', 'Tú contra ellos', 'Tu ingreso frente al de quienes legislan, juzgan y gobiernan, cargo por cargo'),
-                     (FISCAL, 'moneda', 'Simulador y Blindaje Fiscal', 'RESICO, tu declaración anual y qué régimen te conviene')], 'mobMas-sueldo') +
-          ob._fondo([(cc_ticket.PORTADA, 'Tu estado de cuenta, en su página', 'Las cuatro cuentas, cada una con su liga para repetirla'),
-                     ('herramienta-calculadora-laboral.html', 'Tu finiquito o tu liquidación, en su página', 'Renglón por renglón, con su artículo'),
-                     (COMPARA, 'Tú contra ellos', 'Con el documento de cada cifra')]))
-    p2 = (_indice([('cpRaiz', 'Tu impuesto predial'), ('ciRaiz', 'Vendes una casa o un terreno'), ('cbRaiz', 'Inviertes en la bolsa'), ('mobMas-patrimonio', 'Simulador Antilavado')]) +
-          predial + sec('Vendes una casa o un terreno', inmueble) + sec('Inviertes en la bolsa', bolsa) +
-          _tarjetas([(PLD, 'escudo', 'Simulador Antilavado', 'Si rentas, vendes o intermedias inmuebles: umbrales, avisos y calendario')], 'mobMas-patrimonio') +
-          ob._fondo([('herramienta-calculadora-predial.html', 'Tu impuesto predial, en su página', 'Con la liga para repetir tu cuenta y su informe'),
-                     ('herramienta-calculadora-inmueble.html', 'Vendes una casa o un terreno, en su página', 'El ISR de la venta, paso por paso'),
-                     ('herramienta-calculadora-bolsa.html', 'Inviertes en la bolsa, en su página', 'Acciones y dividendos')]))
-    p3 = (reloj +
+                     (FISCAL, 'moneda', 'Simulador y Blindaje Fiscal', 'RESICO, tu declaración anual y qué régimen te conviene')], 'mobMas-sueldo'))
+    p2 = (ob.vistas('Los tres motores de tu patrimonio', [
+              ('predial', 'cpRaiz', 'Predial', predial + ob.propia('herramienta-calculadora-predial.html')),
+              ('inmueble', 'ciRaiz', 'Vender inmueble', inmueble + ob.propia('herramienta-calculadora-inmueble.html')),
+              ('bolsa', 'cbRaiz', 'Bolsa', bolsa + ob.propia('herramienta-calculadora-bolsa.html'))]) +
+          _tarjetas([(PLD, 'escudo', 'Simulador Antilavado', 'Si rentas, vendes o intermedias inmuebles: umbrales, avisos y calendario')], 'mobMas-patrimonio'))
+    p3 = (reloj + ob.propia('herramienta-calculadora-reloj.html') +
           _tarjetas([(RADAR, 'edificio', 'Estado de cuenta administrativo', 'Gobiernos, Congreso y Corte: lo que entra, lo que sale y lo que deben'),
-                     (PL_DEUDA, 'mapa', 'La deuda en el Planisferio', 'Entidad por entidad y municipio por municipio')]) +
-          ob._fondo([('herramienta-calculadora-reloj.html', 'El reloj de la deuda, en su página', 'Con su enlace para compartir cada vista')]))
-    p4 = (reparte +
+                     (PL_DEUDA, 'mapa', 'La deuda en el Planisferio', 'Entidad por entidad y municipio por municipio')]))
+    p4 = (reparte + ob.propia('simulador-presupuesto.html') +
           _tarjetas([(PAQUETE, 'panel', 'Simulador del Paquete Económico', 'Mueve los supuestos de Hacienda y mira qué cambia'),
                      (DINERO, 'moneda', 'Cuánto dinero es', 'Los contadores del presupuesto y los orígenes del ingreso'),
-                     (PL_FINANCIERA, 'mapa', 'Los presupuestos en el Planisferio', 'Lo que baja de la Federación y lo que cobra cada estado')]) +
-          ob._fondo([('simulador-presupuesto.html', 'Reparte el presupuesto, en su página', 'Con sus dos escenarios y su descarga')]))
+                     (PL_FINANCIERA, 'mapa', 'Los presupuestos en el Planisferio', 'Lo que baja de la Federación y lo que cobra cada estado')]))
     P = PESTANAS
     return ('<div class="mob mob-cc-raiz" id="mobRaiz">\n'
             '<div class="mob-tabs" id="mobTabs" role="tablist" aria-label="Las cuatro vistas de la Estación">%s</div>\n'
@@ -128,4 +138,5 @@ def construir(base, ref, reparte):
                                'Investigaciones sobre el salario, los impuestos, la deuda y tu patrimonio, paso a paso y con su expediente. '
                                'Guárdalas en tu portafolio para seguirlas.'),
                ob.puente([('ciudadano', 'Ciudadano', PREGUNTA_CIUDADANO, 'Tu sueldo, tus impuestos y a dónde van, en corto', 'usuario'),
-                          ('inspector', 'Inspector', PREGUNTA_INSPECTOR, 'El saldo, su costo y lo que la base no cubre', 'lupa')])))
+                          ('inspector', 'Inspector', PREGUNTA_INSPECTOR, 'El saldo, su costo y lo que la base no cubre', 'lupa')],
+                         PUENTE_CTX, 'ciudadano')))

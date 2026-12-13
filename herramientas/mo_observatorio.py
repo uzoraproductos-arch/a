@@ -54,6 +54,29 @@ PL_INVERSION = 'planisferio.html?d=inversion'
 PL_AMBIENTAL = 'planisferio.html?d=ambiental&amp;l=obr'
 PL_DEUDA = 'planisferio.html?d=deuda'
 
+# Ronda 95: el puente de cada vista y de cada obra. Solo preguntas del banco del Auditor (en_banco() lo comprueba), con
+# su modo; nunca un dato del lector. (clave de la pestaña o de la sub-vista, modo, pregunta, frase, trazo)
+PUENTE_CTX = [
+    ('pulso', 'inspector', 'Las cuatro cifras y los rescates', 'De dónde sale cada cifra de referencia y qué son los rescates', 'lupa'),
+    ('sexenios', 'inspector', '¿Qué megaobra tiene más sobrecosto?', 'Obra por obra, con el documento de cada costo', 'lupa'),
+    ('simulador', 'inspector', PREGUNTA_INSPECTOR, 'Costos, sobrecostos y rescates, con sus documentos', 'lupa'),
+    ('ambiental', 'ambientalista', 'Muéstrame el mapa de obras con alerta ambiental por estado', 'Las obras con alerta ambiental, entidad por entidad', 'hoja'),
+]
+# La pregunta de una obra o de un rescate (modo Inspector) y la de un proyecto del mapa ambiental (modo Ambientalista).
+# La que no tiene pregunta propia en el banco se queda con el puente de su pestaña: no se inventa una.
+PUENTE_OBRA = {
+    'fobaproa': '¿Cuánto nos cuesta el FOBAPROA?',
+    'tren-toluca': '¿Cuánto cuesta el Tren Interurbano México-Toluca?',
+    'fertinal': 'grupo fertinal',
+    'tren-maya': '¿Cuánto costó el Tren Maya?',
+    'dos-bocas': '¿Cuánto costó Dos Bocas?',
+    'aifa-texcoco': '¿Cuánto costó el AIFA?',
+}
+PUENTE_AMB = {
+    'tren-maya': '¿Es cierto que el Tren Maya contamina?',
+    'guaymas-gas': '¿Cuánto costó la terminal de gas de Guaymas?',
+}
+
 # Ronda 84: el corte de la vista lista «Sobrecosto mayor a N %». Es un corte nuestro para explorar, no una cifra de la
 # base: el sobrecosto de cada obra sí sale de ella, y una obra con esa cifra pendiente queda fuera.
 UMBRAL_SOBRE = 100
@@ -92,9 +115,78 @@ def _clave_pl(edo):
 
 
 def _fondo(ligas):
-    """«A fondo»: las aplicaciones y páginas donde se investiga lo de la pestaña. (href, nombre, frase)."""
-    return ('<nav class="mob-fondo" aria-label="A fondo"><p class="mob-fondo-tit">A fondo</p><ul>%s</ul></nav>'
-            % ''.join('<li><a href="%s"><b>%s</b><span>%s</span>%s</a></li>' % (h, esc(n), esc(f), ico('flecha', 16)) for h, n, f in ligas))
+    """«A fondo»: las aplicaciones y páginas donde se investiga lo de la pestaña, en un renglón discreto (Ronda 95;
+    antes eran tarjetas grandes). (href, nombre, frase): la frase queda como ayuda al pasar el cursor."""
+    return ('<nav class="mob-fondo" aria-label="A fondo"><span class="mob-fondo-tit">A fondo</span>%s</nav>'
+            % ''.join('<a href="%s" title="%s">%s</a>' % (h, esc(f), esc(n)) for h, n, f in ligas))
+
+
+def propia(href):
+    """Ronda 95: el enlace de un renglón al pie de un motor embebido, a su página propia (para compartirla)."""
+    return '<p class="mob-propia"><a href="%s">Abrir esta herramienta en su propia página%s</a></p>' % (href, ico('flecha', 16))
+
+
+_BANCO = []
+
+
+def en_banco(pregunta):
+    """Una liga al Auditor lleva solo una pregunta de su banco (preguntas_auditor.json): nunca un dato del lector."""
+    if not _BANCO:
+        with open(os.path.join(RAIZ, 'herramientas', 'preguntas_auditor.json'), encoding='utf-8') as f:
+            _BANCO.extend(x['q'] for x in json.load(f)['preguntas'])
+    if pregunta not in _BANCO:
+        raise SystemExit('mo_observatorio.py: la liga al Auditor lleva una pregunta que no está en el banco: %s' % pregunta)
+    return pregunta
+
+
+def liga_auditor(modo, pregunta):
+    return 'herramienta-inspector-pregunta.html?modo=%s&amp;q=%s&amp;listo=1' % (modo, quote(en_banco(pregunta)))
+
+
+def vistas(rotulo, lista):
+    """Ronda 95: un solo motor activo a la vez dentro de una pestaña. lista: [(clave, ancla, nombre, html)]; el ancla
+    es el id por el que ya se llegaba a ese motor (su raíz), o '' si no tenía. La primera viene elegida; las píldoras
+    las mueve mo-observatorio.js y sin JavaScript se ven todas, una tras otra, con su título."""
+    pils = ''.join('<a class="mob-pil" role="tab" id="mobPil-%s" href="#%s" aria-controls="mobV-%s" aria-selected="%s">%s</a>'
+                   % (k, a or 'mobV-' + k, k, 'true' if j == 0 else 'false', esc(n)) for j, (k, a, n, _) in enumerate(lista))
+    cuerpos = ''.join('<section class="mob-vista%s" id="mobV-%s" data-mob-vista="%s" role="tabpanel" aria-labelledby="mobPil-%s">'
+                      '<h2 class="mob-sec-tit mob-vista-tit">%s</h2>\n%s\n</section>\n'
+                      % (' mob-vista-on' if j == 0 else '', k, k, k, esc(n), h) for j, (k, a, n, h) in enumerate(lista))
+    return '<div class="mob-pils" role="tablist" aria-label="%s" data-mob-pils>%s</div>\n%s' % (esc(rotulo), pils, cuerpos)
+
+
+def arranque(h, que):
+    """Ronda 95: en una estación, el párrafo de presentación de un motor (qué hace y de dónde salen sus cifras) va
+    plegado bajo su título, para que el primer campo quede a la vista. El párrafo no cambia: solo se envuelve; el
+    índice interno del motor no se repite (como ya pasaba en el Observatorio de Megaobras)."""
+    m = re.search(r'<section class="(\w+)-arranque".*?</section>', h, re.S)
+    p = m and re.search(r'<p class="%s-(?:txt|lead)">.*?</p>' % m.group(1), m.group(0), re.S)
+    if not p:
+        raise SystemExit('mo_observatorio.py: no encontré la presentación de %s para plegarla' % que)
+    b = m.group(0)
+    b = b[:p.start()] + '<details class="mob-que"><summary>Qué hace y de dónde salen sus cifras</summary>\n%s\n</details>' % p.group(0) + b[p.end():]
+    # Su índice «En esta página» era de la página propia del motor: aquí la pestaña y las píldoras ya dicen dónde estás.
+    b = re.sub(r'\s*<(ol|ul) class="%s-indice"[^>]*>.*?</\1>' % m.group(1), '', b, count=1, flags=re.S)
+    return h[:m.start()] + b + h[m.end():]
+
+
+def pliega(h, patron, que, titulo=None, veces=1):
+    """Ronda 95: pliega en un <details> cerrado un bloque que no es la cuenta (cómo se calcula, tablas de consulta,
+    documentos). El bloque no cambia: solo se envuelve, y su título sale de su propio encabezado si no se da otro.
+    Si el bloque deja de existir, la generación se detiene."""
+    ms = list(re.finditer(patron, h, re.S))
+    if len(ms) != veces:
+        raise SystemExit('mo_observatorio.py: esperaba %d bloque(s) de %s para plegar y encontré %d' % (veces, que, len(ms)))
+    for m in reversed(ms):
+        b = m.group(0)
+        t = titulo
+        if not t:
+            mt = re.search(r'<h2[^>]*>(.*?)</h2>', b, re.S)
+            if not mt:
+                raise SystemExit('mo_observatorio.py: el bloque de %s no trae título para plegarlo' % que)
+            t = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', mt.group(1))).strip()
+        h = h[:m.start()] + '<details class="mob-mas"><summary>%s</summary>\n%s\n</details>' % (t, b) + h[m.end():]
+    return h
 
 
 def filtro3(zona, que, vistas, grupos, busca, nota='', art='los'):
@@ -136,6 +228,17 @@ def _marca_obras(obras, sm, res, grupos):
         if obras.count(a) != 1:
             raise SystemExit('mo_observatorio.py: no encontré el renglón de %s en la tabla' % o['id'])
         obras = obras.replace(a, '%sdata-f3-item data-sx="%s" data-p="%s" ' % (a, sx.get(o['id'], ''), ' '.join(p)))
+        if o['id'] in PUENTE_OBRA:
+            # Ronda 95: la obra lleva al Auditor con su propia pregunta del banco (queda escrita, sin enviar).
+            i = obras.index(a)
+            j = obras.index('</li>', i)
+            if '<li' in obras[i:j]:
+                raise SystemExit('mo_observatorio.py: el renglón de %s cambió de forma (trae una lista dentro)' % o['id'])
+            liga = '<a class="mob-prof" href="%s">Profundizar en el Auditor</a>' % liga_auditor('inspector', PUENTE_OBRA[o['id']])
+            if obras[i:j].endswith('</p>') and '<p class="mt-obra-pie">' in obras[i:j]:
+                obras = obras[:j - 4] + ' · ' + liga + obras[j - 4:]
+            else:
+                obras = obras[:j] + '<p class="mt-obra-pie">%s</p>' % liga + obras[j:]
     return obras.replace('<section class="mt-sx" ', '<section class="mt-sx" data-f3-grupo ')
 
 
@@ -188,10 +291,12 @@ def amb_ficha(x, nombre, extra=''):
             '<div><dt>Quién paga</dt><dd>%s</dd></div>'
             '<div><dt>Dónde está</dt><dd>%s <span class="mob-amb-edos">%s</span></dd></div>'
             '</dl>'
-            '<p class="mob-amb-pie"><a href="%s">Su ficha</a> · <a href="%s?e=%s#abMapaObras">Verla en el mapa ambiental</a></p></li>'
+            '<p class="mob-amb-pie"><a href="%s">Su ficha</a> · <a href="%s?e=%s#abMapaObras">Verla en el mapa ambiental</a>%s</p></li>'
             % (extra, esc(nombre), esc(x['ecosistema']), esc(x['alerta']), esc(x['miaTxt']),
                chip(x['miaEst'], x.get('miaPend')), esc(x['pagaTxt']), esc(x['sede']), edos,
-               esc(x['ficha']), AMBIENTE, quote(x['edos'][0])))
+               esc(x['ficha']), AMBIENTE, quote(x['edos'][0]),
+               (' · <a class="mob-prof" href="%s">Profundizar en el Auditor</a>' % liga_auditor('ambientalista', PUENTE_AMB[x['id']]))
+               if x['id'] in PUENTE_AMB else ''))
 
 
 def _ambiental(sm, sectores):
@@ -220,16 +325,28 @@ def _ambiental(sm, sectores):
         % (len(fis), resto, PL_AMBIENTAL, ico('mapa', 22), PL_INVERSION, ico('mapa', 22), ''.join(filas)))
 
 
-def puente(botones):
+def puente(botones, ctx=(), propio=None):
     """Los botones al Auditor (la pregunta queda escrita y sin enviar: &listo=1). botones: [(modo, nombre, pregunta,
-    frase, trazo)]; el primero es el principal."""
-    bs = ''.join('<a class="mob-puente-b%s" href="herramienta-inspector-pregunta.html?modo=%s&amp;q=%s&amp;listo=1" data-modo="%s">%s'
-                 '<span><b>Pregúntale al Auditor · Modo %s</b><small>%s</small></span></a>'
-                 % (' mob-puente-1' if k == 0 else '', modo, quote(q), modo, ico(trazo, 22), nombre, esc(frase))
-                 for k, (modo, nombre, q, frase, trazo) in enumerate(botones))
-    return ('<aside class="mob-puente" aria-label="Sigue con el Auditor">'
-            '<p class="mob-puente-tit">Sigue con el Auditor</p><div class="mob-puente-bs">%s</div>'
-            '<p class="mob-puente-nota">La pregunta queda escrita y no se envía hasta que la confirmas.</p></aside>' % bs)
+    frase, trazo)]; el primero es el principal. Ronda 95: es el único puente de la página. `propio` es el modo cuyo
+    botón es el de la página misma («Pregúntale al Auditor · Modo X», que apartados.pagina() pone en la marca
+    <!--auditor-pie-->); ctx: [(clave de la pestaña o de la sub-vista, modo, pregunta del banco, frase, trazo)], el botón
+    que profundiza lo que está a la vista: el navegador lo enseña en lugar del general de su mismo modo."""
+    import modos
+    bs = ''
+    for k, (modo, nombre, q, frase, trazo) in enumerate(botones):
+        if modo == propio:
+            bs += '<span class="mob-puente-propio" data-mob-gen="%s"><!--auditor-pie--></span>' % modo
+            continue
+        bs += ('<a class="mob-puente-b%s" href="%s" data-modo="%s" data-mob-gen="%s">%s'
+               '<span><b>Pregúntale al Auditor · Modo %s</b><small>%s</small></span></a>'
+               % (' mob-puente-1' if k == 0 else '', liga_auditor(modo, q), modo, modo, ico(trazo, 22), nombre, esc(frase)))
+    cs = ''.join('<a class="mob-puente-b mob-puente-1" href="%s" data-modo="%s" data-mob-ctx="%s" hidden>%s'
+                 '<span><b>Profundizar este tema en el Auditor · Modo %s</b><small>%s</small></span></a>'
+                 % (liga_auditor(modo, q), modo, clave, ico(trazo, 22), modos.MODOS_NOMBRE[modo], esc(frase))
+                 for clave, modo, q, frase, trazo in ctx)
+    return ('<aside class="mob-puente" id="mobPuente" aria-label="Sigue con el Auditor">'
+            '<p class="mob-puente-tit">Sigue con el Auditor</p><div class="mob-puente-bs">%s%s</div>'
+            '<p class="mob-puente-nota">La pregunta queda escrita y no se envía hasta que la confirmas.</p></aside>' % (cs, bs))
 
 
 def tabs(pestanas):
@@ -293,21 +410,28 @@ def construir(base, ref):
 
     obras = _marca_obras(obras, sm, res, grupos)
 
+    # Ronda 95: «primero actúas». La nota de método va plegada; «A fondo» es un renglón, y en la pestaña de los sexenios
+    # se ve un motor a la vez: las obras con su filtro, la tabla general o la línea del tiempo.
+    METODO = 'Cómo se mide: una sola medida en toda la herramienta'
     p1 = (cajon + arranque + '\n' + pulso +
           '<p class="mob-nota">Los dos rescates son deuda que el Estado asumió, no obras. La deuda pública de la Federación, de cada estado y de sus '
           'municipios se lee en <a href="%s">la dimensión de la deuda del Planisferio</a>.</p>' % PL_DEUDA +
           _fondo([('herramienta-megaobras-cero.html', 'Las cuatro cifras, desde cero', 'Las tres mesas de cálculo que llegan a esas cifras'),
                   ('herramienta-megaobras-pulso-cuenta.html', 'La cuenta de cada obra', 'Ingresos, gasto, intereses y resultado, renglón por renglón')]))
-    p2 = (resumen + '\n' + _filtros(sm, sectores, grupos) + '\n' + obras + '\n' + nota + '\n' + sexenios +
+    p2 = (vistas('Las vistas de los sexenios', [
+              ('obras', '', 'Obra por obra', _filtros(sm, sectores, grupos) + '\n' + obras),
+              ('tabla', '', 'Tabla general', resumen),
+              ('tiempo', 'mxRaiz', 'Línea del tiempo y comparar', sexenios)]) +
+          pliega(nota, r'<aside class="mt-nota">.*?</aside>', 'la nota de la tabla', METODO) +
           _fondo([('herramienta-megaobras-sector.html', 'Obra por obra, por industria', 'La comparativa por sector y la ficha viva de cada obra'),
                   ('herramienta-megaobras-pulso-cuenta.html', 'La cuenta de cada obra', 'El estado de resultados de cada una'),
                   ('herramienta-megaobras-tabla.html', 'La tabla general, en su página', 'Con la línea del tiempo y dos sexenios frente a frente')]))
-    p3 = (pasos + '\n' + nota_inv +
+    p3 = (pasos + '\n' + pliega(nota_inv, r'<aside class="mt-nota">.*?</aside>', 'la nota de la investigación', METODO) +
           _fondo([('herramienta-megaobras-cero.html#mcRaiz', 'De cero al resultado', 'Las tres mesas de cálculo, paso a paso'),
                   ('herramienta-megaobras-investiga.html', 'Haz tu propia investigación, en su página', 'Las mismas respuestas, con su enlace para compartir')]))
     p4 = (_ambiental(sm, sectores) +
           _fondo([(AMBIENTE, 'La huella de las megaobras', 'El mapa ambiental, proyecto por proyecto, y quién lo paga'),
-                  ('herramienta-ambiente.html', 'Costo Ambiental', 'Lo que el daño ambiental le cuesta al país')]))
+                  ('herramienta-ambiente.html', 'Observatorio Ambiental', 'Lo que el daño ambiental le cuesta al país')]))
 
     P = PESTANAS
     cuerpo = ('<div class="mt mi mob" id="mtRaiz">\n'
@@ -317,5 +441,6 @@ def construir(base, ref):
                  relacionadas(auditorias_obras(sm), 'Auditorías en imágenes relacionadas',
                               'Cada obra y cada rescate tiene su investigación paso a paso, con su expediente. Guárdala en tu portafolio para seguirla.'),
                  puente([('inspector', 'Inspector', PREGUNTA_INSPECTOR, 'Costos, sobrecostos y rescates, con sus documentos', 'lupa'),
-                         ('ambientalista', 'Ambientalista', PREGUNTA_AMBIENTAL, 'La huella ambiental de las megaobras, por estado', 'hoja')])))
+                         ('ambientalista', 'Ambientalista', PREGUNTA_AMBIENTAL, 'La huella ambiental de las megaobras, por estado', 'hoja')],
+                        PUENTE_CTX, 'inspector')))
     return _aqui(cuerpo)
