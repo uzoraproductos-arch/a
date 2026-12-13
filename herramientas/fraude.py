@@ -192,7 +192,7 @@ def _sesnsp():
     ef = dpe.nacional()['delitos_fraude']
     n, n0 = d['nacional'][dpe.ANIO], d['nacional'][dpe.ANT]
     env = ef['bancario'] + ef['consumidor']
-    return {'n': n, 'n0': n0, 'cam': round((n - n0) * 100.0 / n0, 1), 'env': env, 'c100': round(n * 100.0 / env, 1),
+    return {'n': n, 'n0': n0, 'cam': round((n - n0) * 100.0 / n0, 1), 'env': env, 'env_b': ef['bancario'], 'env_c': ef['consumidor'], 'c100': round(n * 100.0 / env, 1),
             'serie': d['nacional'], 'tx': 'SESNSP, incidencia delictiva del fuero común, datos abiertos estatales (archivo %s, corte %s)' % (d['archivo'], d['corte']),
             'url': d['pagina'], 'tab': dpe.tabulado()['url']}
 
@@ -393,6 +393,11 @@ CHAT_RX = (r'^(el |los |la |las )?%(f)s( en (mexico|el pais))?$'
 CHAT_NO = (r'electoral|fiscal|a la ley|triangulo|modalidad 40|empresas?|negocios?|compania|unidades economicas|condusef|reclamacion|quejas?|bancos?|bancario|'
            r'69 ?b|facturas?|fantasma|efos|carpetas?|cuant[oa]s? |pierde|cuesta|costo|municipios?|alcaldias?|mapa|servicios?|lavado|es cierto|dicen que')
 CHAT_TIT = 'El fraude en México: lo que se mide y lo que falta'
+# Ronda 97: «¿cuál es el fraude más visto en México?» pide el tipo de fraude más frecuente, no el panorama.
+CHAT_RXF = (r'%(f)s (que )?mas (vist[oa]s?|comun(es)?|frecuentes?|habitual(es)?|repetid[oa]s?|denunciad[oa]s?|se (da|dan|comete|cometen|ve|ven))'
+            r'|(cual(es)?|que) (es|son) (el|los|la|las) (principal(es)? |mayor(es)? )?(tipos? de )?%(f)s (que )?(mas|principal|mayor)'
+            r'|(tipos?|clases?|modalidad(es)?) de %(f)s( (mas|que))?' % {'f': _FR})
+CHAT_NOF = r'electoral|fiscal|triangulo|modalidad 40|empresas?|negocios?|municipios?|alcaldias?|mapa|es cierto|dicen que|por estado'
 
 
 def _liga(url, tx):
@@ -465,9 +470,39 @@ def chat():
           c('oculta', 'de los delitos de 2025 no se denunció o no se investigó (ENVIPE, cifra oculta)'),
           c('carpetas', 'carpetas de investigación por fraude en 2025 (SESNSP): %s por cada 100 fraudes estimados' % v('carpetas100').lower()),
           c('carpetas100', 'carpetas por cada 100 fraudes que estima la encuesta del INEGI en 2025', op=op100)]
+    # Ronda 97: el tipo de fraude más frecuente, con los dos que separa la encuesta del INEGI (cuadro 1.20 del tabulado).
+    import dimension_penal as dpe
+    tab = dpe.tabulado()
+    tipos = sorted([('fraude bancario', k['env_b']), ('fraude al consumidor', k['env_c'])], key=lambda x: -x[1])
+    hf = (
+        '<p><b>De los dos tipos de fraude que mide la encuesta del INEGI, el más frecuente en 2025 fue el %s: %s delitos estimados, frente a %s del %s.</b> %s '
+        'Sumados, hacen del fraude el delito más frecuente contra las personas: <b>%s</b> por cada 100 mil habitantes.</p>'
+        '<div class="pd-tiempo"><p><b>Lo que revisamos</b></p><ul class="pa-lista">'
+        '<li><b>La encuesta a los hogares (INEGI, ENVIPE):</b> es lo que la gente dice haber sufrido, lo haya denunciado o no. Solo separa esos dos tipos. %s</li>'
+        '<li><b>Las carpetas de investigación (SESNSP):</b> en 2025 fueron <b>%s</b> por fraude, sin separar el tipo. Una carpeta es una investigación, no una víctima ni una condena, '
+        'y no se resta de la encuesta.</li></ul></div>'
+        '<div class="pd-tiempo"><p><b>Lo que la base no cubre</b></p><p>Un orden por modalidad (llamadas, compras en línea, suplantación, inversiones falsas) no está en los documentos que la plataforma tiene cotejados: '
+        'las listas que circulan en redes y en notas no entran sin su documento. De las reclamaciones contra bancos y financieras, el total de 2025 sigue %s.</p></div>'
+        '<div class="pd-tiempo"><p><b>Qué sigue</b></p><p>%s trae cada cifra con su documento y qué hacer si te pasó; %s lo enseña estado por estado. '
+        'Antes de pagarle a alguien, %s.</p><p class="pa-chico">Esto es orientación con documentos públicos, no asesoría legal.</p></div>'
+        % (tipos[0][0], _n(tipos[0][1]), _n(tipos[1][1]), tipos[1][0], _chip('oficial'), v('tasa'),
+           _liga(tab['url'], 'Ver el tabulado del INEGI'), v('carpetas'), _chip('pendiente', 'fraude-condusef'),
+           _liga(ARCHIVO, 'El fraude en números'), _liga('planisferio.html?d=penal', 'la dimensión penal del Planisferio'),
+           _liga('herramienta-inspector-efos.html', 'busca su RFC en la lista 69-B')))
+    tabf = {'tx': 'INEGI, ENVIPE 2026, tabulados básicos, cuadro 1.20: total de delitos ocurridos por tipo de delito, 2025', 'url': tab['url']}
+    frecuente = {
+        'tit': 'El fraude más frecuente en México, según la encuesta del INEGI', 'h': hf, 'ir': [ARCHIVO, TITULO],
+        'fu': [{'que': 'Delitos de %s estimados en 2025' % t0[0], 'e': 'oficial', 'fu': tabf} for t0 in tipos] + [f('tasa'), f('carpetas')]
+              + [{'que': p['que'], 'e': 'pendiente', 'p': p['id'], 'fu': {'tx': p['enlace_txt'], 'url': p['enlace']}} for p in pendientes() if p['id'] == 'fraude-condusef'],
+        'ci': [{'v': _n(tipos[0][1]), 'etq': 'delitos de %s estimados en 2025 (ENVIPE): el tipo más frecuente' % tipos[0][0], 'e': 'oficial'},
+               {'v': _n(tipos[1][1]), 'etq': 'delitos de %s estimados en 2025 (ENVIPE)' % tipos[1][0], 'e': 'oficial'},
+               c('tasa', 'fraudes por cada 100 mil habitantes en 2025 (ENVIPE)'), c('carpetas', 'carpetas de investigación por fraude en 2025 (SESNSP), sin separar el tipo')],
+        'sug': ['¿Qué hago si me estafaron?', 'Mapa del fraude por estado', '¿Cuántas reclamaciones por fraude recibe la CONDUSEF?'],
+        'corto': 'En 2025 hubo más delitos de %s que de %s, según la encuesta del INEGI; un orden por modalidad no está en documentos cotejados.'
+                 % (tipos[0][0], tipos[1][0])}
     return {
-        'rx': CHAT_RX, 'no': CHAT_NO, 'pag': ARCHIVO,
-        't': {'panorama': {
+        'rx': CHAT_RX, 'no': CHAT_NO, 'rxf': CHAT_RXF, 'nof': CHAT_NOF, 'pag': ARCHIVO,
+        't': {'frecuente': frecuente, 'panorama': {
             'tit': CHAT_TIT, 'h': h, 'fu': fu, 'ci': ci, 'ir': [ARCHIVO, TITULO],
             'sug': ['¿Cuánto le cuesta un fraude a una empresa?', '¿Cuántas reclamaciones por fraude recibe la CONDUSEF?', 'Mapa del fraude por estado'],
             'corto': ('De cada 100 fraudes que estima el INEGI, %s llegan a una carpeta de investigación: denunciar cuenta, y revisar antes de pagar, más.'
@@ -482,6 +517,7 @@ def chat():
 # Preguntas que SÍ son la general y preguntas que NO (tienen su ficha): las prueba --prueba, y las mismas van en el banco del Auditor.
 CHAT_SI = ['que me puedes decir del fraude en mexico', 'el fraude en mexico', 'fraude', 'cifras de fraude', 'que es el fraude', 'hablame de las estafas',
            'que hago si me estafaron', 'fui victima de un fraude', 'como denuncio un fraude', 'estadisticas de fraude en el pais']
+CHAT_FREC = ['cual es el fraude mas visto en mexico', 'cual es el fraude mas comun', 'que tipos de fraude hay', 'los fraudes mas frecuentes en mexico', 'el fraude mas comun en el pais']
 CHAT_NULOS = ['cuanto pierde una victima de fraude', 'cuanto le cuesta un fraude a una empresa', 'mapa del fraude por estado', 'cuantas denuncias por fraude hubo en 2025',
               'de cada 100 fraudes cuantos llegan a una carpeta de investigacion', 'cuantas reclamaciones por fraude recibe la condusef', 'que es el triangulo del fraude',
               'que servicios tienen para prevenir fraude y lavado de dinero', 'cuantos fraudes hubo en guadalajara', 'municipios con mas fraude en jalisco',
@@ -493,11 +529,15 @@ def prueba():
     import re
     d = chat()
     t = d['t']['panorama']
+    tf = d['t']['frecuente']
     base = ' '.join('%s %s %s' % (x[2], x[3], x[5]) for x in cifras()) + ' ' + ' '.join(json.dumps(cpf(), ensure_ascii=False).split()) + ' ' + GN_CITA + ' ' + GN_088[0]
     base += ' ' + ' '.join(p['que'] + ' ' + p['responsable'] for p in pendientes())
     nums = lambda s: set(re.findall(r'\d[\d,]*(?:\.\d+)?', re.sub(r'<a [^>]*>|data-pend="[^"]*"', '', s)))
     ok = nums(base) | {'100'}
-    visto = t['h'] + ' ' + t['corto'] + ' ' + d['toca'] + ' ' + ' '.join(c['v'] + ' ' + c['etq'] for c in t['ci'])
+    base += ' %d %d %s' % (_sesnsp()['env_b'], _sesnsp()['env_c'], __import__('dimension_penal').tabulado()['titulo'])
+    base += ' ' + _n(_sesnsp()['env_b']) + ' ' + _n(_sesnsp()['env_c'])
+    ok = nums(base) | {'100'}
+    visto = t['h'] + ' ' + t['corto'] + ' ' + d['toca'] + ' ' + ' '.join(c['v'] + ' ' + c['etq'] for c in t['ci'] + tf['ci']) + ' ' + tf['h'] + ' ' + tf['corto']
     fuera = sorted(nums(visto) - ok)
     if fuera:
         raise SystemExit('fraude.py --prueba: números de la respuesta del chat que no salieron de la base: %s' % ', '.join(fuera))
@@ -506,6 +546,11 @@ def prueba():
     rx, no = re.compile(d['rx']), re.compile(d['no'])
     es = lambda q: bool(rx.search(q)) and not no.search(q)
     mal = [q for q in CHAT_SI if not es(q)] + ['(no) ' + q for q in CHAT_NULOS if es(q)]
+    rxf, nof = re.compile(d['rxf']), re.compile(d['nof'])
+    esf = lambda q: bool(rxf.search(q)) and not nof.search(q)
+    mal += ['(frecuente) ' + q for q in CHAT_FREC if not esf(q)] + ['(no frecuente) ' + q for q in CHAT_SI + CHAT_NULOS if esf(q)]
+    if len(tf['ci']) < 4 or [c['e'] for c in tf['ci'][:4]] != ['oficial'] * 4 or 'pd-tiempo' not in tf['h'] or 'data-pend="fraude-condusef"' not in tf['h']:
+        raise SystemExit('fraude.py --prueba: el fraude más frecuente va con sus cuatro cifras oficiales, sus tiempos y su pendiente')
     if mal:
         raise SystemExit('fraude.py --prueba: la expresión de la pregunta general falla en: %s' % '; '.join(mal))
     for u in re.findall(r'href="([^"#?]+\.html)', visto):

@@ -64,7 +64,7 @@
     estado: ['🧾', 'Estado de cuenta'], ficha: ['🏢', 'Ficha técnica de un ente'], municipio: ['🏙️', 'Ficha técnica de un municipio'],
     cifra: ['📋', 'Cifra oficial del catálogo'], dato: ['📋', 'Ficha de datos'], calculo: ['🧮', 'Respuesta con datos de la plataforma'],
     ley: ['⚖️', 'Artículo de ley'], faq: ['❓', 'Pregunta del Diccionario'],
-    investigacion: ['🖼️', 'Investigación de Auditoría en imágenes'], app: ['🧩', 'Aplicación de la plataforma'],
+    investigacion: ['🖼️', 'Investigación de Auditoría en imágenes'], app: ['🧩', 'Herramienta de la plataforma'],
     columna: ['📰', 'Columna de Noticias relevantes']
   };
   var VACIAS = ('a al ante bajo con contra de del desde donde dónde cual cuál cuales cuáles como cómo el en entre es esta este esto ' +
@@ -881,7 +881,7 @@
     if (m === 'inspector') {
       h = '<div class="pa-capa pa-capa-inspector"><p class="pa-capa-t">🔍 La revisión del Inspector</p>' +
         '<p class="pa-rep-s">Antes de encargarlo, revísalo tú</p><ul class="pa-lista">' +
-        (s.todos ? '<li>🔍 <a href="herramienta-inspector.html">Las aplicaciones del Modo Inspector ➔</a> · gratis</li>' : svLigas(s.gr)) + '</ul>' +
+        (s.todos ? '<li>🔍 <a href="herramienta-inspector.html">Las herramientas del Modo Inspector ➔</a> · gratis</li>' : svLigas(s.gr)) + '</ul>' +
         (s.noes ? '<p class="pa-rep-s">Lo que un encargo no es</p><p><b>' + esc(s.noes[0]) + '</b> ' + esc(s.noes[1]) + '</p>' : '') +
         '<p class="pa-chico">Cada hallazgo de un encargo lleva su documento y una de tres etiquetas: oficial, auditada o pendiente. <a href="servicios-cotiza.html#independencia">La política de independencia ➔</a></p></div>';
     } else if (m === 'periodista') {
@@ -1151,7 +1151,7 @@
      el folio, el ente, el caso, el tema) y siguen siendo la misma página:
      una sola fuente para las dos puertas. El catálogo lo escribe
      herramientas/asistente.py (_inspector). */
-  var IN = (B.dat && B.dat.insp) || { apps: [], sat: {} }, APP = {};
+  var IN = (B.dat && B.dat.insp) || { apps: [], sat: {} }, APP = {}, DIMS = (B.dat && B.dat.dims) || {};
   IN.apps.forEach(function (a) { APP[a.id] = a; a._p = plano(a.n); a._base = sinParam(a.url).replace(/\.html$/, ''); });
   /* La aplicación a la que lleva una liga de la plataforma (para «Úsala aquí»). */
   function appDeLiga(u) {
@@ -1163,10 +1163,19 @@
   function appHtml(o) {
     var a = APP[o.id];
     if (!a) return '';
+    var cab = '<div class="pa-app-cab"><span class="pa-app-ico" aria-hidden="true">' + a.ico + '</span><span><b>' + esc(a.n) + '</b>' +
+      '<small>' + esc(a.grupo || 'Modo Inspector') + ' · herramienta de la plataforma</small></span></div>';
+    /* Ronda 97 (encargo del autor): en el chat ya no se incrusta la página en un marco (dos barras de desplazamiento). La tarjeta
+       lleva en un clic a la página propia de la herramienta, con lo que el lector trae en su dirección, y a su dimensión del
+       Planisferio. El marco queda solo en la página de la respuesta de Servicios (servicios-respuesta.html). */
+    if (!resp) {
+      var dn = a.dim && DIMS[a.dim];
+      return '<div class="pa-app pa-app-liga"' + (o.abre ? ' data-pa-abre="1"' : '') + '>' + cab +
+        '<p class="pa-app-acc"><a class="pa-boton pa-primario pa-app-ir" href="' + esc(o.url) + '">Abrir ' + esc(a.n) + ' ➔</a>' +
+        (dn ? '<a class="pa-boton pa-app-dim" href="planisferio.html?d=' + esc(a.dim) + '">Su dimensión en el Planisferio · ' + esc(dn) + '</a>' : '') + '</p></div>';
+    }
     return '<div class="pa-app" data-pa-app="' + esc(o.url) + '"' + (o.abre ? ' data-pa-abre="1"' : '') + '>' +
-      '<div class="pa-app-cab"><span class="pa-app-ico" aria-hidden="true">' + a.ico + '</span><span><b>' + esc(a.n) + '</b>' +
-      '<small>' + esc(a.grupo || 'Modo Inspector') + ' · aplicación ' + a.k + ' de ' + (a.tot || IN.apps.length) + '</small></span></div>' +
-      '<p class="pa-app-acc"><button type="button" class="pa-boton pa-primario pa-app-usa">▶️ Úsala aquí, sin salir del chat</button></p></div>';
+      cab + '<p class="pa-app-acc"><button type="button" class="pa-boton pa-primario pa-app-usa">▶️ Úsala aquí</button></p></div>';
   }
   /* El marco: crece con la aplicación hasta tres cuartos de la pantalla (lo
      demás se recorre dentro); «Verla completa» lo deja crecer entero. */
@@ -1175,19 +1184,17 @@
     var a = appDeLiga(caja.getAttribute('data-pa-app')) || {};
     var m = document.createElement('div');
     m.className = 'pa-app-marco';
-    m.innerHTML = '<iframe name="av-en-chat" title="' + esc(a.n || 'Aplicación del Modo Inspector') + ', dentro del chat" src="' + esc(caja.getAttribute('data-pa-app')) + '"></iframe>' +
-      '<p class="pa-app-acc"><button type="button" class="pa-boton pa-app-crece" aria-pressed="false">⤢ Verla completa</button>' +
-      '<button type="button" class="pa-boton pa-app-cierra">✕ Cerrar la aplicación</button></p>';
+    m.innerHTML = '<iframe name="av-en-chat" title="' + esc(a.n || 'Herramienta de la plataforma') + '" src="' + esc(caja.getAttribute('data-pa-app')) + '"></iframe>' +
+      '<p class="pa-app-acc"><button type="button" class="pa-boton pa-app-cierra">✕ Cerrar la herramienta</button></p>';
     caja.appendChild(m);
     caja.classList.add('pa-app-abierta');
     var fr = m.querySelector('iframe'), ro = null;
     function mide() {
       try {
         /* Si la plática se recorre en su propio recuadro (en computadora), el marco cabe en él. */
-        var d = fr.contentDocument, alto = d ? d.documentElement.scrollHeight : 0, tope = Math.round(window.innerHeight * 0.75);
-        if (hilo && getComputedStyle(hilo).overflowY !== 'visible') tope = Math.min(tope, hilo.clientHeight - 40);
-
-        if (alto) fr.style.height = Math.max(280, caja.classList.contains('pa-app-completa') ? alto : Math.min(alto, tope)) + 'px';
+        /* El marco crece con la herramienta, entero: una sola barra de desplazamiento, la de la página. */
+        var d = fr.contentDocument, alto = d ? d.documentElement.scrollHeight : 0;
+        if (alto) fr.style.height = Math.max(280, alto) + 'px';
       } catch (e) { /* nada */ }
     }
     fr.addEventListener('load', function () {
@@ -1266,13 +1273,13 @@
       if (satNorm(nombre).length < 3) {
         return respApp('inspefos', APP.inspefos.url,
           '<p>🧾 Te busco en la <b>lista negra del SAT</b>: el listado del artículo 69-B del Código Fiscal, con quienes el SAT presume o declara que facturaron operaciones que no existieron.</p>' +
-          '<p>Escríbeme el <b>RFC</b> o el <b>nombre</b> de la empresa o persona (por ejemplo, «¿está en la lista negra la empresa …?») y te contesto aquí mismo. Si traes varios RFC, pégalos juntos en un mensaje, o usa la aplicación aquí abajo.</p>');
+          '<p>Escríbeme el <b>RFC</b> o el <b>nombre</b> de la empresa o persona (por ejemplo, «¿está en la lista negra la empresa …?») y te contesto aquí mismo. Si traes varios RFC, pégalos juntos en un mensaje, o usa la herramienta de aquí abajo.</p>');
       }
     }
     var termino = rfcs.length ? rfcs.join(' ') : nombre;
     var liga = APP.inspefos.url + '?q=' + encodeURIComponent(rfcs.length ? rfcs[0] : nombre);
     return { espera: cargaSat().then(function (S) { return respSat(S, rfcs, nombre, liga); }, function () {
-      return respApp('inspefos', liga, '<p>No pude descargar ahora la lista oficial del SAT (1.9 MB). Revisa tu conexión y vuelve a preguntarme, o búscalo en la aplicación aquí abajo.</p>');
+      return respApp('inspefos', liga, '<p>No pude descargar ahora la lista oficial del SAT (1.9 MB). Revisa tu conexión y vuelve a preguntarme, o búscalo en la herramienta de aquí abajo.</p>');
     }), tit: 'Lista negra del SAT: ' + termino };
   }
   function respSat(S, rfcs, nombre, liga) {
@@ -1307,7 +1314,7 @@
       h = '<p>Revisé <b>' + rfcs.length + ' RFC</b> en la lista negra del SAT (corte al ' + esc(corte) + '): <b>' + (rfcs.length - no.length) + '</b> aparece' + (rfcs.length - no.length === 1 ? '' : 'n') + ' y <b>' + no.length + '</b> no.</p>' +
         (todos.length ? '<ul class="pa-lista">' + todos.slice(0, 12).map(linea).join('') + '</ul>' : '') +
         (no.length ? '<p class="pa-chico">No aparecen: <code>' + no.map(esc).join('</code>, <code>') + '</code>. No aparecer no certifica a nadie.</p>' : '') +
-        (rfcs.length > 50 ? '<p class="pa-chico">Revisé solo los primeros 50; para más, usa la aplicación aquí abajo (acepta hasta 500).</p>' : '');
+        (rfcs.length > 50 ? '<p class="pa-chico">Revisé solo los primeros 50; para más, usa la herramienta de aquí abajo (acepta hasta 500).</p>' : '');
       liga = APP.inspefos.url;
     } else if (!todos.length) {
       h = '<p>◻️ <b>Nadie con «' + esc(nombre) + '» en el nombre</b> aparece en la lista negra del SAT (listado del artículo 69-B, corte al ' + esc(corte) + ').</p>' +
@@ -1318,7 +1325,7 @@
       h = '<p>Encontré <b>' + todos.length.toLocaleString('es-MX') + '</b> registro' + (todos.length === 1 ? '' : 's') + ' con «' + esc(nombre) + '» en el nombre, en la lista negra del SAT (corte al ' + esc(corte) + ')' +
         (todos.length > 1 ? ': ' + ['F', 'P', 'D', 'S'].filter(function (k) { return cuenta[k]; }).map(function (k) { return cuenta[k] + ' ' + esc((sit[k] || { t: k }).t.toLowerCase()); }).join(', ') : '') + '.</p>' +
         '<ul class="pa-lista">' + todos.slice(0, MAX).map(linea).join('') + '</ul>' +
-        (todos.length > MAX ? '<p class="pa-chico">Te muestro ' + MAX + '. Los ' + todos.length.toLocaleString('es-MX') + ' están en la aplicación aquí abajo; con el RFC la búsqueda es exacta.</p>' : '');
+        (todos.length > MAX ? '<p class="pa-chico">Te muestro ' + MAX + '. Los ' + todos.length.toLocaleString('es-MX') + ' están en la herramienta de aquí abajo; con el RFC la búsqueda es exacta.</p>' : '');
     }
     /* Si la plataforma tiene a esa empresa en Noticias relevantes, lo dice. */
     var emp = nombre && PE.per.filter(function (x) { return x.emp; }).filter(function (x) { return x.al.some(function (a) { return plano(nombre).indexOf(' ' + a + ' ') >= 0; }); })[0];
@@ -1426,7 +1433,7 @@
   function catalogoApp(q) {
     var id = 'contratos-publicos.html', p = plano(q);
     if (!APP[id] || !/catalogo (historico )?de (contratistas|proveedores|contratos)|historico de contratistas/.test(p)) return null;
-    return respApp(id, id, '<p>Te abro el <b>' + esc(APP[id].n) + '</b> aquí abajo: busca una empresa o una institución y ve sus contratos con el gobierno, ' +
+    return respApp(id, id, '<p>Aquí abajo tienes el <b>' + esc(APP[id].n) + '</b>: busca una empresa o una institución y ve sus contratos con el gobierno, ' +
       'por año y por nivel, con su cruce con la lista 69-B del SAT.</p>' +
       '<p class="pa-chico">Tener contratos no es una irregularidad, y las personas físicas no se publican. Qué años y qué archivos cubre lo dice la propia página.</p>');
   }
@@ -1980,7 +1987,7 @@
        financieros de mi empresa». «El estado de resultados del Gobierno» no entra aquí: no dice mi, empresa ni revisa. */
     if (APP.inspresultados && /estados? de resultados|estados? financieros/.test(p) && /\b(mi|mis|nuestro|nuestros|empresa|negocio|cliente|revisa|revisar|revisame|analiza|analizar|evalua|evaluar|sube|subir)\b/.test(p) && !/gobierno|federal|nacion|del estado de\b/.test(p)) {
       return respApp('inspresultados', APP.inspresultados.url,
-        '<p>📊 Te abro <b>Revisa tu estado de resultados</b> aquí abajo. Sube tu CSV o pega las celdas de Excel: lo leo en tu navegador, sin subirlo a ningún lado, y lo reviso en seis dimensiones: cuadre, estructura, rentabilidad, tendencia a 3 y 5 años, impuestos y deuda.</p>' +
+        '<p>📊 Aquí abajo tienes <b>Revisa tu estado de resultados</b>. Sube tu CSV o pega las celdas de Excel: lo leo en tu navegador, sin subirlo a ningún lado, y lo reviso en seis dimensiones: cuadre, estructura, rentabilidad, tendencia a 3 y 5 años, impuestos y deuda.</p>' +
         '<p class="pa-chico">Todo sale como derivado, con su operación a la vista, y lo que llama la atención va como «señal para revisar», nunca como irregularidad. No es una auditoría ni un dictamen.</p>');
     }
     /* 2b. Una factura (05-11-2026): «revisa mi factura», «tengo un XML», «¿esta factura es de una
@@ -1988,7 +1995,7 @@
     if (APP.inspfactura && /\b(facturas?|cfdi|xml|comprobantes? fiscal(es)?|recibos? de nomina)\b/.test(p) && !RFC_RE.test(t) && !/^\s*(que|q) (es|son|significa)\b|que quiere decir/.test(p)) {
       RFC_RE.lastIndex = 0;
       return respApp('inspfactura', APP.inspfactura.url,
-        '<p>📑 Te abro el <b>Lector de facturas CFDI</b> aquí abajo. Elige el XML de tu factura (o varios): lo leo en tu navegador, sin subirlo a ningún lado, rehago su cuenta, la reviso contra la ley (régimen fiscal, método y forma de pago, complemento de pago y retención de IVA, cada regla con su artículo) y cruzo al emisor con la lista 69-B del SAT. Si cargas también los complementos de pago, los empato con sus facturas. Si es un recibo de nómina, reviso además su ISR contra la tarifa, el subsidio para el empleo y el salario base de cotización, sin mostrar el nombre de quien trabaja.</p>' +
+        '<p>📑 Aquí abajo tienes el <b>Lector de facturas CFDI</b>. Elige el XML de tu factura (o varios): lo leo en tu navegador, sin subirlo a ningún lado, rehago su cuenta, la reviso contra la ley (régimen fiscal, método y forma de pago, complemento de pago y retención de IVA, cada regla con su artículo) y cruzo al emisor con la lista 69-B del SAT. Si cargas también los complementos de pago, los empato con sus facturas. Si es un recibo de nómina, reviso además su ISR contra la tarifa, el subsidio para el empleo y el salario base de cotización, sin mostrar el nombre de quien trabaja.</p>' +
         '<p class="pa-chico">Separo lo que declaró el SAT (oficial) de las señales que salen de comparar fechas o de revisar el XML (derivado, «señal para revisar»). No te digo si la factura está cancelada: eso lo dice el verificador del SAT con su UUID.</p>');
     }
     RFC_RE.lastIndex = 0;
@@ -2002,13 +2009,13 @@
     if (fe && (pideEnte || /\b(dependencia|ente|entes)\b/.test(p))) {
       var rf = charla ? charla.deFicha(fe) : { html: '<p><b>' + esc(fe.tit) + '</b></p>', ficha: fe };
       rf.ir = fe.ir; rf.app = { id: 'inspentes', url: fe.ir[0], abre: true }; rf.sug = []; rf.rec = [];
-      rf.html = '<p>🏢 Abro su diagnóstico en el <b>Auditor de entes públicos</b>, aquí abajo: si gastó lo que aprobó la Cámara, si rindió cuentas y qué quedó por aclarar.</p>' + rf.html;
+      rf.html = '<p>🏢 Su diagnóstico está en el <b>Auditor de entes públicos</b>, aquí abajo: si gastó lo que aprobó la Cámara, si rindió cuentas y qué quedó por aclarar.</p>' + rf.html;
       return rf;
     }
     if (pideEnte && /\bentes?\b|auditor de entes/.test(p) && !entidadDe(q)) {
       var resto = t.replace(/^.*?\b(auditor de entes( p[uú]blicos)?|diagn[oó]stico|ficha t[eé]cnica|salud financiera)\b\s*(de(l| la| los| las)?\s*)?/i, '').replace(/[?¿!¡.]/g, '').trim();
       if (resto.length > 2) return respApp('inspentes', APP.inspentes.url + '?q=' + encodeURIComponent(resto),
-        '<p>🏢 Busco «' + esc(resto) + '» en el <b>Auditor de entes públicos</b>, aquí abajo. Elige el ente y ve su diagnóstico.</p>');
+        '<p>🏢 Busca «' + esc(resto) + '» en el <b>Auditor de entes públicos</b>, aquí abajo: elige el ente y ve su diagnóstico.</p>');
     }
     /* 5. Un caso de la ASF: «expediente de Segalmex», «casos por aclarar del AIFA». */
     if (/\b(expedientes?|casos?( por aclarar)?|pliegos?)\b/.test(p) && charla) {
@@ -2021,7 +2028,7 @@
       if (ex) {
         var re = charla.deFicha(ex);
         re.app = { id: 'inspasf', url: ex.ir[0], abre: true }; re.rec = []; re.sug = ['Expedientes de casos de la ASF', '¿Qué es un pliego de observaciones?'];
-        re.html = '<p>📂 Es uno de los <b>expedientes de casos de la ASF</b>. Te lo abro aquí abajo con sus documentos.</p>' + re.html;
+        re.html = '<p>📂 Es uno de los <b>expedientes de casos de la ASF</b>. Lo tienes aquí abajo, con sus documentos.</p>' + re.html;
         return re;
       }
     }
@@ -2033,7 +2040,7 @@
       else if (/\b(verific|comprob|valid)\w* (un |una |el |la |mi |este |esta )?(estado de cuenta|folio|ficha tecnica|documento)\b|\bes (autentico|original|falso)\b.*\b(estado de cuenta|documento)\b/.test(p)) id = 'inspverifica';
       else if (/\b(servicios? de investigacion|investigacion a la medida|(contratar|solicitar|pedir|encargar|encargarles|cotizar)( una| un)? (investigacion|servicio|revision|expediente)|quiero que investiguen|investiguen (esto|un caso|a)|(que )?servicios (ofrecen|tienen|dan|venden|hay)|(dan|ofrecen|tienen|imparten) (talleres|capacitacion|cursos)|talleres? (para|de) (auditores|contadores|despachos|abogados))\b/.test(p)) id = 'servicios.html';
       else if (/\b(que encontro la asf|expedientes de (la )?asf|casos de la asf|expedientes de casos)\b/.test(p)) id = 'inspasf';
-      else if (/\b(modo inspector|grandes investigaciones|(seis|6) aplicaciones|que (puedo|puedes) investigar|como investigo)\b/.test(p)) id = '*';
+      else if (/\b(modo inspector|grandes investigaciones|(seis|6) aplicaciones|herramientas del (modo )?inspector|que (puedo|puedes) investigar|como investigo)\b/.test(p)) id = '*';
     }
     if (!id) return null;
     /* «¿Cuánto facturaron las empresas fantasma?» pide la cifra, no la aplicación (igual que en listaNegra). */
@@ -2042,7 +2049,7 @@
     if (/^\s*(que|q) (es|son|significa|hace)\b/.test(p) && id !== '*') return null;
     if (id === '*') {
       return {
-        html: '<p>🔍 El <b>Modo Inspector</b> son ' + IN.apps.length + ' aplicaciones para grandes investigaciones, y todas las usas desde aquí, sin salir del chat. Dime cuál, o pásame directo lo que traes:</p><ul class="pa-lista">' +
+        html: '<p>🔍 El <b>Modo Inspector</b> reúne ' + IN.apps.length + ' herramientas para grandes investigaciones, cada una en su propia página. Dime cuál, o pásame directo lo que traes:</p><ul class="pa-lista">' +
           IN.apps.map(function (a) { return '<li><span aria-hidden="true">' + a.ico + '</span> <b>' + esc(a.n) + '.</b> ' + esc(a.frase) + '. <span class="pa-chico">' + esc(EJ_APP[a.id] || '') + '</span></li>'; }).join('') + '</ul>',
         ir: [IN.pagina, 'el Modo Inspector'], sug: IN.apps.map(function (a) { return a.n; }), rec: []
       };
@@ -2057,8 +2064,8 @@
 
     var url = id === 'servicios.html' && tema ? 'servicios-cotiza.html?tema=' + encodeURIComponent(tema.slice(0, 160)) + '#solicitud' : a.url;
     return respApp(id, url, '<p><span aria-hidden="true">' + a.ico + '</span> <b>' + esc(a.n) + '.</b> ' + esc(a.desc.replace(/\s*Tiene su propia página\./, '')) + '</p>' +
-      '<p>' + (tema ? 'Te abro el formulario aquí abajo, ya con el tema: «' + esc(tema.slice(0, 120)) + '». Revísalo y completa lo demás.' :
-        (EJ_APP[id] ? esc(EJ_APP[id]) + ' ' : '') + 'O úsala aquí abajo, sin salir del chat.') + '</p>');
+      '<p>' + (tema ? 'Aquí abajo tienes el formulario, ya con el tema: «' + esc(tema.slice(0, 120)) + '». Revísalo y completa lo demás.' :
+        (EJ_APP[id] ? esc(EJ_APP[id]) + ' ' : '') + 'La tienes aquí abajo.') + '</p>');
 
   }
   /* Lo que el lector puede escribirme para cada aplicación. */
@@ -2097,9 +2104,9 @@
   });
   function respHerr(h) {
     return {
-      html: '<p><span aria-hidden="true">' + h.ico + '</span> <b>' + esc(h.nombre) + '</b> son ' + h.apps.length + ' aplicaciones, y todas las usas desde aquí, sin salir del chat:</p><ul class="pa-lista">' +
+      html: '<p><span aria-hidden="true">' + h.ico + '</span> <b>' + esc(h.nombre) + '</b> reúne ' + h.apps.length + ' herramientas, cada una en su propia página:</p><ul class="pa-lista">' +
         h.apps.map(function (a) { return '<li><span aria-hidden="true">' + a.ico + '</span> <b>' + esc(a.n) + '.</b> ' + esc(a.frase) + '.</li>'; }).join('') + '</ul>' +
-        '<p>Dime cuál quieres y la abro aquí abajo. Empiezo por la primera:</p>',
+        '<p>Dime cuál quieres. Empiezo por la primera:</p>',
       ir: [h.pagina, h.nombre], app: { id: h.apps[0].id, url: h.apps[0].url }, rec: [],
       sug: h.apps.slice(1, 4).map(function (a) { return a.n; })
     };
@@ -2222,7 +2229,7 @@
     if (/^\s*(que|q) (es|son|significa)\b/.test(p)) return null;
     var hit = null;
     HA.apps.forEach(function (a) { if (!hit && a._al.some(function (x) { return x.trim().split(' ').length > 1 && p.indexOf(x) >= 0; })) hit = a; });
-    if (hit) return respApp(hit.id, hit.url, '<p><span aria-hidden="true">' + hit.ico + '</span> <b>' + esc(hit.n) + '</b> es la aplicación ' + hit.k + ' de ' + esc(hit.grupo) + '. ' + esc(hit.desc) + '</p><p>Úsala aquí abajo, sin salir del chat, o abre su página con «Saber más».</p>',
+    if (hit) return respApp(hit.id, hit.url, '<p><span aria-hidden="true">' + hit.ico + '</span> <b>' + esc(hit.n) + '</b> es una herramienta de ' + esc(hit.grupo) + '. ' + esc(hit.desc) + '</p><p>La tienes aquí abajo.</p>',
       { sug: hit.h.apps.filter(function (a) { return a !== hit; }).slice(0, 3).map(function (a) { return a.n; }) });
     var h = null;
     Object.keys(HA.de).forEach(function (k) { if (!h && (p.indexOf(HA.de[k]._p) >= 0 || (HA.de[k]._t && p.indexOf(HA.de[k]._t) >= 0))) h = HA.de[k]; });
@@ -2542,7 +2549,7 @@
       '<li>Lo que pierden al año las que publican su resultado: <b>' + (T.neto < 0 ? '−' : '+') + esc(T.netot) + '</b> ' + chip({ e: 'derivado' }) + ' (' + T.npierde + ' pierden ' + esc(T.pierdet) + ' y ' + T.ngana + ' gana ' + esc(T.ganat) + ').</li>' +
       '<li>Sin resultado publicado: ' + T.npend + ' ' + chip({ e: 'pendiente', p: 'tema-megaobras' }) + '. No operan: ' + T.nna + '.</li></ul>' +
       '<p class="pa-chico">' + esc(T.medida) + '</p>' +
-      (lista ? '<p>Y sus cinco aplicaciones las usas desde aquí:</p><ul class="pa-lista">' + MO.apps.map(function (a) {
+      (lista ? '<p>Y sus cinco herramientas:</p><ul class="pa-lista">' + MO.apps.map(function (a) {
         return '<li><span aria-hidden="true">' + a.ico + '</span> <b>' + esc(a.n) + '.</b> ' + esc(a.frase) + '. <span class="pa-chico">' + esc(MO_EJ[a.id] || '') + '</span></li>';
       }).join('') + '</ul>' : '') + portalesHtml() +
       (charla && charla.deDonde ? charla.deDonde([
@@ -2705,7 +2712,7 @@
     if (id === 'motabla' || /\b(cada presidente|todos los presidentes|cada sexenio|los sexenios|los seis sexenios)\b/.test(p) && /\b(obras?|megaobras?|invirti\w*)\b/.test(p)) return respTodosSx();
     if (id) {
       var a = APP[id];
-      return respApp(id, a.url, '<p><span aria-hidden="true">' + a.ico + '</span> <b>' + esc(a.n) + '</b> es la aplicación ' + a.k + ' de ' + esc(MO.nombre) + '. ' + esc(a.desc) + '</p><p>' + esc(MO_EJ[id] || '') + ' O úsala aquí abajo, sin salir del chat.</p>');
+      return respApp(id, a.url, '<p><span aria-hidden="true">' + a.ico + '</span> <b>' + esc(a.n) + '</b> es una herramienta de ' + esc(MO.nombre) + '. ' + esc(a.desc) + '</p><p>' + esc(MO_EJ[id] || '') + ' La tienes aquí abajo.</p>');
     }
     /* 2. Una o dos obras, por su nombre (o la de la pregunta anterior: «¿y su sobrecosto?»). */
     var obs = obrasEn(q), foco = focoDe(p);
@@ -2764,7 +2771,7 @@
     if ((pideTodo || /\bobras?\b/.test(p)) && MO_SIM.test(p) && !defin) {
       var rs = respMoTodo(false);
       rs.app = { id: 'mosector', url: MO.sims.vivo, abre: true };
-      rs.html = '<p>⏱️ Te abro aquí abajo la <b>simulación en vivo</b> de «Obra por obra»: lo que cada megaobra gana o pierde mientras miras, filtrable por industria y por presidente. También tienes el ritmo de la pérdida (por día, mes o año) y «de la cifra a tu bolsillo», en «Explóralo a fondo».</p>' + rs.html;
+      rs.html = '<p>⏱️ Aquí abajo tienes la <b>simulación en vivo</b> de «Obra por obra»: lo que cada megaobra gana o pierde mientras miras, filtrable por industria y por presidente. También tienes el ritmo de la pérdida (por día, mes o año) y «de la cifra a tu bolsillo», en «Explóralo a fondo».</p>' + rs.html;
       return rs;
     }
     if (pideTodo && !defin) return respMoTodo(/\b(que puedo|aplicaciones|que hay|como uso|que hace)\b/.test(p) || /^\s*(inversion y megaobras|megaobras)\s*$/.test(p));
@@ -3184,7 +3191,7 @@
       if (CMX_RE.test(p)) return null;
       var liga = PD_URL + '?q=' + encodeURIComponent(rfcs.slice(0, 100).join(' '));
       return { espera: cargaPadron().then(function (P) { return Promise.all(rfcs.slice(0, 50).map(P.rfc)).then(function (fs) { return respPadron(P, fs, liga, rfcs.length); }); })
-        .then(null, function () { return respApp('insppadron', liga, '<p>No pude descargar ahora las listas. Revisa tu conexión y vuelve a preguntarme, o búscalo en la aplicación aquí abajo.</p>'); }),
+        .then(null, function () { return respApp('insppadron', liga, '<p>No pude descargar ahora las listas. Revisa tu conexión y vuelve a preguntarme, o búscalo en la herramienta de aquí abajo.</p>'); }),
         tit: 'Revisa a tu contraparte: ' + rfcs.slice(0, 3).join(', ') + (rfcs.length > 3 ? '…' : '') };
     }
     if (PD_INT.test(p) && !/^\s*(que|q) (es|son|significa)\b|que quiere decir/.test(p)) {
@@ -3199,20 +3206,20 @@
           return { html: h, ir: [ln, 'Revisa a tu contraparte'], app: { id: 'insppadron', url: ln }, rec: [],
             ficha: { t: 'calculo', tit: 'OFAC y ONU: ' + nom, txt: texto(h), ci: (x.r || []).slice(0, 8).map(function (z) { return { v: z.y[0].toUpperCase() + ' ' + z.y[1], etq: z.y[3] + ' · ' + z.y[5], e: 'oficial' }; }), fu: fu, ir: [ln, 'Revisa a tu contraparte'] },
             sug: ['¿Cómo reviso a mi cliente?', '¿Qué es una EFOS?', '¿Qué es una actividad vulnerable?'] };
-        }, function () { return respApp('insppadron', ln, '<p>No pude descargar ahora las listas de sanciones. Búscalo en la aplicación aquí abajo.</p>'); }), tit: 'OFAC y ONU: ' + nom };
+        }, function () { return respApp('insppadron', ln, '<p>No pude descargar ahora las listas de sanciones. Búscalo en la herramienta de aquí abajo.</p>'); }), tit: 'OFAC y ONU: ' + nom };
       }
     }
     /* El lote, la cadena de terceros y la matriz (18-11-2026): un archivo con muchos RFC o las facturas en XML. */
     if (APP.insppadron && /\b(lista|lote|archivo|excel|csv|cientos|todos|varios)\b.{0,25}\b(proveedores|clientes|contrapartes|rfc)\b|\b(mis|nuestros) (proveedores|clientes)\b.{0,30}\b(listas?|sat|ofac|69 ?b)\b|a cuenta de terceros|cadena de (terceros|proveedores)|matriz de (riesgo|contrapartes|coincidencias)/.test(p)) {
       return respApp('insppadron', PD_URL + '#lote',
-        '<p>📂 Te abro <b>Revisa a tu contraparte</b> en su parte de lotes. Sube un <b>CSV o TXT</b> con hasta 2,000 RFC (o pega la columna desde Excel), o tus <b>facturas en XML</b>: ' +
+        '<p>📂 Aquí abajo tienes <b>Revisa a tu contraparte</b>, en su parte de lotes. Sube un <b>CSV o TXT</b> con hasta 2,000 RFC (o pega la columna desde Excel), o tus <b>facturas en XML</b>: ' +
         'con ellas te digo quién te factura, a quién le facturas y por cuenta de quién (los RFC «a cuenta de terceros» del CFDI 4.0).</p>' +
         '<p>El resultado es una <b>matriz</b>, una fila por RFC y una columna por lista (SAT, 69-B, 69-B Bis, Sancionados, OFAC y ONU), que puedes descargar en CSV. Todo se cruza en tu navegador: tus archivos no se suben a ningún lado.</p>' +
         '<p class="pa-chico">La columna «Revisar» ordena la lista, no califica: una coincidencia es una señal para revisar, nunca una acusación, y de las personas físicas solo se dice si su RFC coincide.</p>');
     }
     if (PD_GEN.test(p) && !/^\s*(que|q) (es|son|significa)\b|que quiere decir/.test(p) && APP.insppadron) {
       return respApp('insppadron', PD_URL,
-        '<p>🛡️ Te abro <b>Revisa a tu contraparte</b> aquí abajo. Escribe el <b>RFC</b> de tu cliente, tu proveedor o el cliente de tu cliente (uno o varios) y te digo en una sola ficha si aparece en las listas del SAT ' +
+        '<p>🛡️ Aquí abajo tienes <b>Revisa a tu contraparte</b>. Escribe el <b>RFC</b> de tu cliente, tu proveedor o el cliente de tu cliente (uno o varios) y te digo en una sola ficha si aparece en las listas del SAT ' +
         '(no localizados, créditos firmes, exigibles y cancelados, sentencias por delito fiscal, sellos digitales sin efectos, 69-B y 69-B Bis), en el Directorio de Sancionados, en la OFAC o en la ONU, y si tiene contratos con el gobierno.</p>' +
         '<p>También puedes preguntármelo aquí: «revisa AAA010101AAA». Con un nombre busco en la OFAC y la ONU: «¿está en la OFAC el Cártel de Sinaloa?».</p>' +
         '<p class="pa-chico">De las personas físicas te digo si su RFC coincide, nunca su nombre. Una coincidencia es una señal para revisar, no una acusación. La Lista de Personas Bloqueadas de la UIF no es pública: si tu actividad es vulnerable, consúltala en tu acceso del SAT.</p>');
@@ -3234,7 +3241,7 @@
     if (fs.length === 1) h = P.html(fs[0], { grupo: grupo(fs[0].rfc), chico: 'pa-chico', lista: 'pa-lista' });
     else {
       var con = fs.filter(function (f) { return f.senales && f.senales.length; });
-      h = '<p>Revisé <b>' + fs.length + ' RFC</b>: <b>' + con.length + '</b> con alguna coincidencia y <b>' + (fs.length - con.length) + '</b> sin coincidencias.' + (total > 50 ? ' Revisé solo los primeros 50; para más, usa la aplicación aquí abajo (acepta hasta 100).' : '') + '</p>' +
+      h = '<p>Revisé <b>' + fs.length + ' RFC</b>: <b>' + con.length + '</b> con alguna coincidencia y <b>' + (fs.length - con.length) + '</b> sin coincidencias.' + (total > 50 ? ' Revisé solo los primeros 50; para más, usa la herramienta de aquí abajo (acepta hasta 100).' : '') + '</p>' +
         con.sort(function (a, b) { return b.nivel - a.nivel; }).slice(0, 8).map(function (f) { return P.html(f, { grupo: grupo(f.rfc), chico: 'pa-chico', lista: 'pa-lista' }).split('<p class="pa-chico">⚖️')[0]; }).join('') +
         '<p class="pa-chico">⚖️ Una coincidencia es una señal para revisar, no una acusación. No aparecer no certifica a nadie.</p>';
     }
@@ -3278,6 +3285,8 @@
   }
   function respuesta(q, previas) {
     var t = String(q || '').trim().replace(/^[¿¡\s]+/, '').replace(/[?!.\s]+$/, '');
+    /* Ronda 97: quien pide un artículo o su fundamento recibe la cita antes que la herramienta del mismo tema. */
+    var art0 = charla && charla.articulo && charla.articulo(q); if (art0) return art0;
     if (RIESGO_DOC_RE.test(t)) {
       var rrg = abre(q, /servicio|cotiza|h[aá]g[ae]n|armen/i.test(t) ? 'servicio-gobernanza.html' : 'herramienta-inspector-riesgos.html');
       if (rrg) return rrg;
@@ -3340,7 +3349,7 @@
     var base = sinParam(liga), a = appDeLiga(liga), r;
     if (a && APP[a.id]) {
       r = conApp(respApp(a.id, liga, '<p><span aria-hidden="true">' + a.ico + '</span> <b>' + esc(a.n) + '</b>' + (a.grupo ? ', de ' + esc(a.grupo) : '') + '. ' + esc(a.desc || a.frase || '') + '</p>' +
-        '<p>Úsala aquí abajo, sin salir del chat, o ábrela completa con «Saber más».</p>', { sug: [] }));
+        '<p>La tienes aquí abajo.</p>', { sug: [] }));
     } else {
       var hit = null, pag = null;
       F.forEach(function (f) {
@@ -3519,6 +3528,8 @@
     /* Ronda 62B: quien pide la «Auditoría en imágenes» de un tema, o escribe la pregunta de su diapositiva casi tal cual, recibe esa investigación
        antes que la respuesta de despacho, la nota o la aplicación del mismo tema. */
     var aiq = invPide(q); if (aiq) return aiq;
+    /* Ronda 97: «¿qué dice el artículo 18 de la LFPIORPI?», «¿qué artículo fundamenta…?» y el compliance, antes que la ficha o la herramienta del mismo tema. */
+    var sfu = charla && charla.fundamento && charla.fundamento(q); if (sfu) return sfu;
     /* El Semáforo Patrimonial (Ronda 25): «voy a comprar casa en Zapopan» antes que el grupo de la desarrolladora, el precio de la vivienda, el padrón y el predial. */
     var spa = charla && charla.patrimonial && charla.patrimonial(q); if (spa) return spa;
     /* Ronda 59: la pregunta amplia de un tema troncal (deuda, presupuesto, contratistas y lista 69-B, salud, educación) abre con su
@@ -3863,8 +3874,6 @@
         panel(enciclopediaHtml(enciclopediaPara(q, r)), '📚', 'Para saber más, en la plataforma') +
         (r.web ? webHtml(r.web) : '') +
         (r.sug && r.sug.length ? '<p class="pa-mas-t">' + (r.tambien ? 'También te puede servir' : 'Sigue preguntando') + '</p>' + chips(r.sug) : '');
-      var caja = li.querySelector('.pa-app[data-pa-abre]');
-      if (caja) montaApp(caja);
       if (!ya) caso(q, r, previas);
       guarda();
     };
@@ -4072,7 +4081,7 @@
            repetidos ni rebotes. Arriba lo que encontró (la respuesta en corto y lo que trae cada capítulo de la revisión
            completa); luego la respuesta entera, con sus cifras, documentos, su aplicación y su expediente, ya abierta; al
            final, «Generar dictamen». Mismos datos que la página completa: nada nuevo entra a la huella. */
-        var app = appDe(r).replace(/<small>[^<]*aplicación \d+ de \d+<\/small>/, '');
+        var app = appDe(r).replace(/<small>[^<]*herramienta de la plataforma<\/small>/, '');
         doc.innerHTML = '<h2 class="pa-pag-q">«' + esc(q) + '»</h2>' + vistazoHtml(r, '') + '<div class="pa-visual-caja" id="paVisual"></div>' +
           '<div class="pa-resp">' + sinCorto(r.html) + '</div>' + integralHtml(r.integ) + app + expInvHtml(q, r) +
           (r.ficha ? '<section class="pa-pag-dic"><h3><span aria-hidden="true">🧾</span> Tu dictamen</h3>' +
@@ -4143,19 +4152,9 @@
   document.getElementById('paApp').addEventListener('click', function (ev) {
     var b = ev.target.closest ? ev.target.closest('[data-pa-pregunta]') : null;
     if (b) { responde(b.getAttribute('data-pa-pregunta'), false, b.hasAttribute('data-pa-ya')); return; }
-    /* La aplicación del Modo Inspector, en el marco de la respuesta. */
+    /* Una plática guardada antes de la Ronda 97 puede traer el botón viejo de la herramienta: lleva a su página, sin marco. */
     var ap = ev.target.closest ? ev.target.closest('.pa-app') : null;
-    if (ap && ev.target.closest('.pa-app-usa')) { montaApp(ap); return; }
-    if (ap && ev.target.closest('.pa-app-cierra')) { cierraApp(ap); return; }
-    var cr = ap && ev.target.closest('.pa-app-crece');
-    if (cr) {
-      var toda = ap.classList.toggle('pa-app-completa');
-      cr.setAttribute('aria-pressed', toda ? 'true' : 'false');
-      cr.textContent = toda ? '⤡ Verla en recuadro' : '⤢ Verla completa';
-      var mm = ap.querySelector('.pa-app-marco');
-      if (mm && mm._mide) mm._mide();
-      return;
-    }
+    if (ap && ev.target.closest('.pa-app-usa') && ap.getAttribute('data-pa-app')) { location.href = ap.getAttribute('data-pa-app'); return; }
     var ms = ev.target.closest ? ev.target.closest('[data-pa-modo-sug]') : null;
     if (ms) { poneModo(ms.getAttribute('data-pa-modo-sug'), false); responde(ms.getAttribute('data-pa-q')); return; }
     var ia = ev.target.closest ? ev.target.closest('[data-pa-ia]') : null;
@@ -4329,7 +4328,7 @@
         var c = li.cloneNode(true);
         Array.prototype.forEach.call(c.querySelectorAll('.pa-app-marco'), function (m) { m.parentNode.removeChild(m); });
         Array.prototype.forEach.call(c.querySelectorAll('.pa-app'), function (x) {
-          x.removeAttribute('data-pa-abre'); x.className = 'pa-app';
+          x.removeAttribute('data-pa-abre'); x.className = x.classList.contains('pa-app-liga') ? 'pa-app pa-app-liga' : 'pa-app';
           var u = x.querySelector('.pa-app-usa'); if (u) u.hidden = false;
         });
         return c.outerHTML;
