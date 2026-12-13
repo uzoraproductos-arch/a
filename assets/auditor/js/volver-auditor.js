@@ -130,8 +130,9 @@
 })();
 
 /* La carcasa unificada (Ronda 26B, 26-11-2026): la barra lateral de todas las páginas (auditor_bento.lado). En el
-   celular se pliega bajo «Menú»; fuera del Auditor, «Tu portafolio» lista los tres últimos de av-portafolio (en el
-   Auditor lo hace auditor-bento.js). Nada sale del navegador. */
+   celular se pliega bajo «Menú». Ronda 96: ya no lleva el desplegable «Tu portafolio»; en el Auditor el marcador abre
+   la pestaña «Mi portafolio» del panel derecho y, en las demás páginas, es una liga al portafolio completo
+   (expedientes-investigacion.html#portafolio). Nada sale del navegador. */
 (function () {
   'use strict';
   function pon() {
@@ -178,39 +179,13 @@
     ladoPinta();
     if (plega) plega.addEventListener('click', function () { ladoPon(!raiz.classList.contains('avb-lado-min')); });
     var miniPort = document.getElementById('avbMiniPort');
-    if (miniPort) miniPort.addEventListener('click', function () {
-      /* Ronda 91: en el Auditor, el marcador abre el panel derecho en «Mi portafolio» (auditor-bento.js). */
-      if (document.getElementById('avbPanP')) { try { document.dispatchEvent(new CustomEvent('avb-portafolio')); return; } catch (e) { /* sigue como antes */ } }
-      ladoPon(false);
-      var d = document.getElementById('avbPort');
-      if (d) { d.open = true; var su = d.querySelector('summary'); if (su) try { su.focus(); } catch (e) { /* nada */ } }
+    if (miniPort) miniPort.addEventListener('click', function (ev) {
+      /* Ronda 91: en el Auditor, el marcador abre el panel derecho en «Mi portafolio» (auditor-bento.js). Ronda 96: en
+         las demás páginas es una liga al portafolio completo y el navegador la sigue sola. */
+      if (document.getElementById('avbPanP')) { try { document.dispatchEvent(new CustomEvent('avb-portafolio')); ev.preventDefault(); } catch (e) { /* nada */ } }
     });
-    var angosta = window.matchMedia && window.matchMedia('(max-width: 980px)').matches;
-    var pd = document.getElementById('avbPort');
-    if (pd && angosta) pd.open = false;
     if (document.getElementById('avb')) return;
-    var lista = document.getElementById('avbPortLista'), vacio = document.getElementById('avbPortVacio');
-    if (!lista || !vacio) return;
-    function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-    var DOC = '<svg class="avb-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" ' +
-      'stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>';
-    function port() {
-      var l = [];
-      try { l = JSON.parse(localStorage.getItem('av-portafolio') || '[]'); } catch (e) { l = []; }
-      if (!Array.isArray(l)) l = [];
-      l = l.filter(function (x) { return x && x.q; }).slice(0, 3);
-      lista.hidden = !l.length;
-      vacio.hidden = !!l.length;
-      lista.innerHTML = l.map(function (x) {
-        /* Ronda 93: una respuesta del Auditor se reabre en su modo y lista para confirmar (no gasta tokens sola). */
-        var u = x.u ? x.u : x.o === 'auditor' ? 'herramienta-inspector-pregunta.html?q=' + encodeURIComponent(x.q) +
-          (/^(inspector|ciudadano|periodista|ambientalista)$/.test(x.m || '') ? '&modo=' + x.m : '') + '&listo=1'
-          : 'servicios-revisa.html?s=' + encodeURIComponent(x.s || '') + '&q=' + encodeURIComponent(x.q);
-        return '<li><a href="' + esc(u) + '" title="' + esc((x.t || x.q) + (x.f ? ' · ' + x.f : '')) + '">' + DOC + '<span>' + esc(x.t || x.q) + '</span></a></li>';
-      }).join('');
-    }
-    port();
-    window.addEventListener('storage', function (ev) { if (ev.key === 'av-portafolio') port(); guardas(); });
+    window.addEventListener('storage', function (ev) { if (ev.key === 'av-portafolio') guardas(); });
     /* Ronda 26E: «Guardar en mi portafolio» de una página (las Auditorías en imágenes: [data-av-guarda] con su título y su
        dirección). Guarda solo el título, la fecha y la dirección; la barra se pone al día al instante. */
     var MARCA = '<svg class="avb-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" ' +
@@ -237,7 +212,6 @@
       l.unshift({ s: '', o: b.getAttribute('data-o') || 'auditoria', q: q, t: q, u: u, dic: '', f: new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' }) });
       try { localStorage.setItem('av-portafolio', JSON.stringify(l.slice(0, 60))); guardas(); }
       catch (e) { b.querySelector('span').textContent = 'Tu navegador no deja guardar aquí'; }
-      port();
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pon);

@@ -5,7 +5,7 @@ Ronda 21 (25-11-2026): barra lateral en azul marino y lienzo modular. Ronda 22: 
 Ronda 23 (25-11-2026, «Solo barra lateral, tipo Claude.ai»): una sola navegación, sin emojis.
 Ronda 24 (25-11-2026, decisión del autor): **la Estación de Auditoría en tres paneles**.
 
-- **Izquierda**: la barra lateral de la Ronda 23 (marca, los seis destinos, con la Biblioteca al final, «Tu portafolio»,
+- **Izquierda**: la barra lateral de la Ronda 23 (marca, los seis destinos, con la Biblioteca al final, «Mi portafolio»,
   «Cómo funciona (3 pasos)» y la cuenta que llena acceso.js).
 - **Centro**: el Auditor, con la imagen de la entrada de fondo bajo un velo claro (su huella es la de
   acceso.FOTO_ENTRADA), una barra fina (insignia y «Herramientas» / «Ocultar herramientas»), el encabezado editorial (logo,
@@ -264,8 +264,9 @@ def _ley_conteos():
 
 def lado(actual, n_serv, en_auditor=False, pestana=''):
     """La barra lateral: en el Auditor, con sus botones («Nueva investigación», «Cómo funciona»); en las demás páginas,
-    esos dos son ligas al Auditor. Ronda 26E: la barra arranca con la marca y los seis destinos, y «+ Nueva
-    investigación» va dentro de «Tu portafolio». `actual`: el destino de NAV que se marca (aria-current), o '' si ninguno."""
+    «Cómo funciona» es una liga al Auditor. Ronda 96: ya ninguna página lleva el desplegable «Tu portafolio»; en el
+    Auditor el portafolio es la pestaña «Mi portafolio» del panel derecho, y en las demás, una liga a PORTAFOLIO (el
+    renglón «Mi portafolio» y el marcador de la barra compacta). `actual`: el destino de NAV que se marca, o ''."""
     nav = []
     for u, i_, t in NAV:
         # Ronda 56: la pastilla sigue contando los servicios (las herramientas se reúnen dentro de ellos: servicios_planes.PORTAL).
@@ -280,25 +281,25 @@ def lado(actual, n_serv, en_auditor=False, pestana=''):
         movil = ('<div class="avb-lado-movil">\n        <button type="button" class="avb-mesa-btn-m" id="avbMesaBtnM" aria-controls="avbMesa">'
                  '%s<span>Herramientas</span></button>\n        <button type="button" class="avb-mesa-btn-m" id="avbPortBtnM" aria-controls="avbMesa">'
                  '%s<span>Mi portafolio</span></button>\n      </div>' % (ico('panel'), ico('marcador')))
-        # Ronda 93: en el Auditor el portafolio vive en un solo lugar, la pestaña «Mi portafolio» del panel derecho.
+        # Ronda 93: en el Auditor el portafolio vive en un solo lugar, la pestaña «Mi portafolio» del panel derecho;
+        # el marcador de la barra compacta la abre (volver-auditor.js avisa con «avb-portafolio»).
         port = ''
+        mini = ('<button type="button" class="avb-mini-b" id="avbMiniPort" title="Mi portafolio" aria-label="Abrir mi portafolio">%s</button>'
+                % ico('marcador', 20))
     else:
-        nueva = '<a class="avb-nueva" href="%s">%s Nueva investigación</a>' % (AUDITOR, ico('mas', 16))
         tour = '<a class="avb-tour-btn" href="%s?tour=1">%s Cómo funciona (3 pasos)</a>' % (AUDITOR, ico('ayuda'))
         movil = ''
-        port = PORT % nueva
+        # Ronda 96: fuera del Auditor, un renglón discreto y el marcador de la barra compacta llevan al portafolio completo.
+        port = '<a class="avb-tour-btn avb-port-liga" href="%s">%s Mi portafolio</a>' % (PORTAFOLIO, ico('marcador'))
+        mini = ('<a class="avb-mini-b" id="avbMiniPort" href="%s" title="Mi portafolio" aria-label="Abrir mi portafolio">%s</a>'
+                % (PORTAFOLIO, ico('marcador', 20)))
     return LADO % (_e(pestana or ('Auditor' if en_auditor else '')), AUDITOR, ico('barra', 20), ico('panel'), '\n'.join(nav), ley,
                    _ley_conteos() if en_auditor else '', ico('flecha', 14),
-                   port, tour, ico('marcador', 20), CANJE, ico('moneda', 20), CANJE, ico('llave'), movil)
+                   port, tour, mini, CANJE, ico('moneda', 20), CANJE, ico('llave'), movil)
 
 
-# «Tu portafolio» de la barra lateral: en todas las páginas menos el Auditor (Ronda 93).
-PORT = '''<details class="avb-port" id="avbPort" open>
-        <summary>Tu portafolio</summary>
-        %s
-        <ol id="avbPortLista" hidden></ol>
-        <p class="avb-port-vacio" id="avbPortVacio">Aún no guardas investigaciones. «Guardar en mi portafolio», bajo cada respuesta del Auditor, en una Auditoría en imágenes o en el Inspector de Servicios, las deja aquí, solo en tu navegador.</p>
-      </details>'''
+# Ronda 96: el portafolio completo fuera del Auditor (la tercera pestaña del Centro de Investigaciones).
+PORTAFOLIO = 'expedientes-investigacion.html#portafolio'
 LADO = '''<aside class="avb-lado" id="avbLado" data-pestana="%s" aria-label="Navegación de Auditavisión">
       <div class="avb-lado-cab">
         <div class="avb-marca">
@@ -322,7 +323,7 @@ LADO = '''<aside class="avb-lado" id="avbLado" data-pestana="%s" aria-label="Nav
       %s
       %s
       <div class="avb-mini" id="avbMini">
-        <button type="button" class="avb-mini-b" id="avbMiniPort" title="Tu portafolio" aria-label="Abrir tu portafolio">%s</button>
+        %s
         <a class="avb-mini-b avb-mini-tk" id="avbMiniTk" href="%s" title="Tu cuenta y tus tokens" aria-label="Tu cuenta y tus tokens">%s<b data-av-saldo></b></a>
       </div>
       <div class="avb-acceso" id="avbAcceso">

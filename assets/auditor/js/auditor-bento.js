@@ -11,8 +11,8 @@
      (EKU9003173C9 y XAXX010101000) y lo abre en el Lector de facturas. Nada se sube.
    - «Cómo funciona (3 pasos)»: un recorrido que solo abre con su botón; deja av-tour-visto en este navegador.
    - El selector de modos usa los mismos botones del chat (poneModo de asistente.js): el modo se recuerda (av-modo).
-   - «Tu portafolio» lee av-portafolio (lo escriben sv-mostrador.js, el botón de cada respuesta y las
-     Auditorías en imágenes, Ronda 26E): solo este navegador.
+   - «Mi portafolio» (la segunda pestaña del panel derecho) lee av-portafolio (lo escriben sv-mostrador.js, el botón
+     de cada respuesta y las Auditorías en imágenes, Ronda 26E): solo este navegador.
    Se carga antes que asistente.js y espera al DOM. */
 (function () {
   'use strict';
@@ -380,9 +380,6 @@
     if (hq) hq.addEventListener('input', function () { if (!hq.value.trim()) { hq.classList.remove('avb-q-lista'); listaAviso(false); } });
     var otra = document.getElementById('avbOtra');
     if (otra) otra.addEventListener('click', function () { aLaCaja(false); });
-    /* «Nueva revisión»: regresa arriba, a la caja vacía y a «Herramientas» (la plática queda guardada hasta «Limpiar»). */
-    var nueva = document.getElementById('avbNueva');
-    if (nueva) nueva.addEventListener('click', function () { if (hq) hq.value = ''; aLaCaja(true); });
     /* Ronda 91: «+ Nueva investigación» de la pestaña «Mi portafolio» empieza de cero: limpia la plática (como «Limpiar»),
        cierra el panel donde tapa la caja y deja el cursor en ella. Lo guardado en el portafolio no se toca. */
     var nuevaP = document.getElementById('avbNuevaP');
@@ -473,20 +470,7 @@
       ['mouseleave', 'focusout'].forEach(function (t) { rota.addEventListener(t, function (ev) { if (t === 'focusout' && rota.contains(ev.relatedTarget)) return; pausa = false; }); });
     }
 
-    /* Tu portafolio (los tres últimos), en una línea cada uno. */
-    var lista = document.getElementById('avbPortLista'), vacio = document.getElementById('avbPortVacio');
     function leePort() { try { var l = JSON.parse(localStorage.getItem('av-portafolio') || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
-    function port() {
-      var l = leePort().filter(function (x) { return x && x.q; }).slice(0, 3);
-      lista.hidden = !l.length;
-      vacio.hidden = !!l.length;
-      lista.innerHTML = l.map(function (x) {
-        var u = x.u ? x.u : x.o === 'auditor' ? 'herramienta-inspector-pregunta.html?q=' + encodeURIComponent(x.q)
-          : 'servicios-revisa.html?s=' + encodeURIComponent(x.s || '') + '&q=' + encodeURIComponent(x.q);
-        return '<li><a href="' + esc(u) + '" title="' + esc((x.t || x.q) + (x.f ? ' · ' + x.f : '')) + '">' + DOC + '<span>' + esc(x.t || x.q) + '</span></a></li>';
-      }).join('');
-    }
-    if (lista) { port(); window.addEventListener('storage', function (ev) { if (ev.key === 'av-portafolio') port(); }); }
     /* Ronda 91: «Mi portafolio», la segunda pestaña del panel: todo av-portafolio (respuestas del Auditor, Auditorías en
        imágenes, expedientes y revisiones del Inspector), con Abrir, su documento sellado y Quitar. Solo lee y borra lo
        que ya está en el navegador: no guarda respuestas ni cifras. */
@@ -526,18 +510,15 @@
         if (!fuera) return;
         var l = leePort().filter(function (x) { return x !== fuera && !(x && x.q === fuera.q && x.o === fuera.o && (x.u || '') === (fuera.u || '') && (x.s || '') === (fuera.s || '')); });
         try { localStorage.setItem('av-portafolio', JSON.stringify(l)); } catch (e) { return; }
-        portTodo(); if (lista) port(); marcaRespuestas();
+        portTodo(); marcaRespuestas();
         if (tabP) { try { tabP.focus({ preventScroll: true }); } catch (e) { /* nada */ } }
       });
     }
     /* La línea de la cuenta solo va sin sesión iniciada. */
     function pfCuenta() { var hay = false; try { hay = !!localStorage.getItem('av-cuenta'); } catch (e) { hay = false; } if (pfNota) pfNota.hidden = hay; }
     pfCuenta(); document.addEventListener('av-cuenta', pfCuenta);
-    /* En el celular, el portafolio va plegado. */
-    var pd = document.getElementById('avbPort');
-    if (pd && window.matchMedia && window.matchMedia('(max-width: 980px)').matches) pd.open = false;
     /* Ronda 26E: «Guardar en mi portafolio» bajo cada respuesta del hilo. Guarda la pregunta, la fecha y el enlace de su
-       dictamen (nunca la respuesta) y pone al día «Tu portafolio» de la barra al instante. Al tocarlo dice «Guardado». */
+       dictamen (nunca la respuesta) y pone al día la pestaña «Mi portafolio» al instante. Al tocarlo dice «Guardado». */
     var MARCA = SVG('<path d="M6 3h12v18l-6-4-6 4z"/>'), MARCA_LLENA = SVG('<path d="M6 3h12v18l-6-4-6 4z" fill="currentColor"/>');
     function preguntaDe(li) {
       for (var p = li.previousElementSibling; p; p = p.previousElementSibling) if (p.classList.contains('pa-yo')) return texto(p);
@@ -595,7 +576,6 @@
         try { localStorage.setItem('av-portafolio', JSON.stringify(l.slice(0, 60))); } catch (e) { ok = false; }
         if (ok) pintaGuarda(b, true);
         else b.querySelector('span').textContent = 'Tu navegador no deja guardar aquí';
-        if (lista) port();
         portTodo();
       });
       var esperaM = 0;
