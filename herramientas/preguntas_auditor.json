@@ -5432,6 +5432,19 @@
    "ir": "noticias-auditavision.html#col-imss-viabilidad-2035-reservas-pasivo-laboral"
   },
   {
+   "q": "¿Es cierto que los diputados se dieron un bono navideño de 330 mil pesos?",
+   "modo": "periodista",
+   "ir": "noticias-auditavision.html#col-diputados-bono-aguinaldo-diciembre-2026",
+   "dice": [
+    "40 días"
+   ]
+  },
+  {
+   "q": "¿Cuánto cuesta el bono navideño de los diputados?",
+   "modo": "inspector",
+   "ir": "noticias-auditavision.html#col-diputados-bono-aguinaldo-diciembre-2026"
+  },
+  {
    "q": "¿Qué es la CIEC del SAT?",
    "ir": "fiscal-reforma-2027.html#fiscalizacion",
    "dice": [

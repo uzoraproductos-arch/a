@@ -7,7 +7,7 @@ La Enciclopedia queda fuera porque está congelada.
 
 | Concepto | Cantidad |
 |---|---|
-| Páginas revisadas | 910 |
+| Páginas revisadas | 911 |
 | Páginas que solo redirigen | 30 |
 | Enlaces internos a archivos que no existen | 0 |
 | Módulos del motor que se abren desde páginas (`?ir=`) | 0 destinos |
@@ -289,10 +289,11 @@ La Enciclopedia queda fuera porque está congelada.
 | `noticias-al-momento-asf-nuevo-leon-triangulacion-cp2025.html` | La ASF denuncia una presunta triangulación de 7 mil 200 millones en Nuevo León: lo que dice la Matriz oficial, lo que falta y por qué «desvió» todavía no es un hecho · Auditavisión | apartados.py | 67 | 0 | 1 | 1 | 4 |
 | `noticias-al-momento-asf-segunda-entrega-cp2025.html` | La ASF y los 9 mil millones «por aclarar» de 2025: lo que dice la Matriz oficial, lo que falta y lo que nadie te explica · Auditavisión | apartados.py | 70 | 0 | 1 | 1 | 2 |
 | `noticias-al-momento-carnaval-ensenada-2026-imcudhe.html` | El Carnaval de Ensenada costó más de 22 millones y recuperó 1.2: lo que se dijo ante el Cabildo y lo que falta publicar · Auditavisión | apartados.py | 65 | 0 | 1 | 1 | 3 |
+| `noticias-al-momento-diputados-bono-aguinaldo-diciembre-2026.html` | El «bono navideño» de los diputados: los 330 mil pesos no son un bono y los 15 millones no son su costo; el bono de 30 mil no aparece en el Manual ni en el Presupuesto · Auditavisión | apartados.py | 65 | 0 | 1 | 1 | 2 |
 | `noticias-al-momento-huawei-gobierno-codigo-magenta.html` | ¿Huawei «digitaliza» al gobierno con acceso total al IMSS, al SAT y a Aduanas? En los contratos federales de 2025 y 2026, Huawei no aparece como proveedor · Auditavisión | apartados.py | 67 | 0 | 1 | 1 | 3 |
 | `noticias-al-momento-imss-bienestar-proveedores-adeudos.html` | IMSS-Bienestar: la protesta de contratistas es un hecho; los «más de 800 millones» son lo que ellos reclaman, y el organismo no ha publicado cuánto debe · Auditavisión | apartados.py | 66 | 0 | 1 | 1 | 2 |
 | `noticias-al-momento-imss-modalidad-40-gestores.html` | El IMSS acota la Modalidad 40: lo que dice el Diario Oficial y lo que falta probar · Auditavisión | apartados.py | 67 | 0 | 1 | 1 | 4 |
-| `noticias-al-momento-imss-viabilidad-2035-reservas-pasivo-laboral.html` | IMSS «viable hasta 2035»: consta, pero su horizonte se acortó y las reservas incluyen el fondo de pensiones de su personal · Auditavisión | apartados.py | 66 | 0 | 1 | 1 | 4 |
+| `noticias-al-momento-imss-viabilidad-2035-reservas-pasivo-laboral.html` | IMSS «viable hasta 2035»: consta, pero su horizonte se acortó y las reservas incluyen el fondo de pensiones de su personal · Auditavisión | apartados.py | 67 | 0 | 1 | 1 | 4 |
 | `noticias-al-momento-jalisco-gasto-federal-pef-2027.html` | Jalisco y el gasto federal: aporta el 7.5 % del PIB y recibe el 6.1 % de lo que la Federación reparte a los estados · Auditavisión | apartados.py | 70 | 0 | 1 | 1 | 3 |
 | `noticias-al-momento-ley-catastral-predial-valor-catastral.html` | Ley catastral: no toca la tasa del predial ni la fórmula del valor catastral, pero sí manda poner al día el catastro · Auditavisión | apartados.py | 66 | 0 | 1 | 1 | 2 |
 | `noticias-al-momento-lfd-2027-dnr-defensa-tren-maya-aifa.html` | ¿18 mil millones «en subsidios» para el Tren Maya y el AIFA? Es el cobro a los turistas extranjeros, y el 57 % es la parte de la Defensa, no un aumento · Auditavisión | apartados.py | 69 | 0 | 1 | 1 | 3 |
@@ -378,7 +379,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `participa.html` | Comunidad · Auditavisión | apartados.py | 59 | 0 | 1 | 1 | 1 |
 | `pase-del-auditor.html` | Pase del Auditor Cívico · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
 | `penal-riesgo-economico.html` | Riesgo penal de empresas en México y compliance · Auditavisión | apartados.py | 98 | 0 | 108 | 2 | 7 |
-| `pendientes.html` | Registro de pendientes · Auditavisión | apartados.py | 317 | 0 | 1 | 1 | 163 |
+| `pendientes.html` | Registro de pendientes · Auditavisión | apartados.py | 318 | 0 | 1 | 1 | 164 |
 | `periodismo-en-riesgo.html` | Periodismo en riesgo · Auditavisión | apartados.py | 47 | 0 | 12 | 6 | 1 |
 | `pilares.html` | Nuestros pilares · Auditavisión | apartados.py | 60 | 0 | 2 | 1 | 1 |
 | `planisferio-ags-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
@@ -977,10 +978,10 @@ Se abren con `index.html?ir=…`. Cada uno es candidato a mudarse a su propia p�
 
 ## Registro de pendientes
 
-161 fichas, cada una con su porqué, su responsable y su enlace oficial.
+162 fichas, cada una con su porqué, su responsable y su enlace oficial.
 
 ## Bóveda de evidencias
 
-Documentos en `docs/boveda/evidencias.json`: 354 copiado, 12 no abrió, 8 sin copia, 1 sustituida.
+Documentos en `docs/boveda/evidencias.json`: 355 copiado, 13 no abrió, 8 sin copia, 1 sustituida.
 
 Todos los cotejos «consta» y «matiz» tienen su evidencia.

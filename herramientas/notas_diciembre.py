@@ -7,7 +7,7 @@ de la publicación). Los sitios de los medios no abren desde la sesión: de ello
 guardan titular, medio, fecha y liga (la hemeroteca), tal como los indexaba el buscador
 el 09-12-2026. Lo que dice la prensa nunca va como dato de la plataforma.
 
-Documentos cotejados (abiertos desde la sesión el 09-12-2026):
+Documentos cotejados (abiertos desde la sesión el 09-12-2026; los de la nota del bono de los diputados, Ronda 99B, van junto a ella):
 - CONASAMI, Boletín 09/2026 (07-12-2026): el salario mínimo general de 2027 y la
   recuperación del poder adquisitivo «de 2018 a la fecha». Su texto está en
   investigaciones/noticias/conasami-boletin-09-2026.txt, con su huella.
@@ -832,7 +832,217 @@ def imss_viabilidad_2035():
 
 
 
-NOTAS = [veracruz_dano_moral, veracruz_cuentas_nomina, oxfam_salario_impuestos, imss_bienestar_proveedores, ley_catastral_predial, imss_viabilidad_2035]
+# ---------------------------------------------------------------------------------------------------------------------
+# Ronda 99B (14-12-2026): el «bono navideño» de los diputados. La publicación la pasó el autor por su texto (no abre desde
+# la sesión). Documentos cotejados, guardados como texto con su huella: el Manual de remuneraciones 2026 de la Cámara
+# (DOF 27-02-2026), el Anexo 23.3.4 del PEF 2026 (DOF 21-11-2025) y la Constitución, arts. 52, 66 y 127. De la prensa solo
+# se guarda titular, medio, fecha y liga, como los indexaba el buscador el 14-12-2026. A la empresa de los monederos no se
+# le nombra: ningún documento oficial abierto la nombra (AGENTS.md §2 bis).
+CMP = RAIZ / 'investigaciones' / 'fuentes-comparador'
+DIP_MANUAL = 'https://www.diputados.gob.mx/LeyesBiblio/marjur/marco/Dip_manual_remun_27feb26.pdf'
+PEF_2026 = 'https://www.diputados.gob.mx/LeyesBiblio/ref/pef_2026/PEF_2026_orig_21nov25.pdf'
+GACETA = 'https://gaceta.diputados.gob.mx/'
+CAMARA = 'https://www.diputados.gob.mx/'
+IG_BONO = 'https://www.instagram.com/p/Dg8b3Yshi9Q/'
+MVS_BONO = 'https://mvsnoticias.com/nacional/2026/12/14/reciben-diputados-bono-de-30-mil-pesos-suman-331-mil-en-diciembre-756812.html'
+_DIP = {
+    'man': (CMP / 'diputados-manual-remuneraciones-2026.txt', '3257c7218ba878717bdd36d33872244858cf89fcfbb2d731a15b30376fa1c91f'),
+    'pef': (CMP / 'pef2026-anexo23-apf-senado-diputados.txt', '0eadf262bca73e9aa42707246f647325c37c4e221a85e0926d3aa2e72ca0ac19'),
+    'cpe': (DOCS / 'cpeum-arts-52-66-127.txt', '8a6d52d7693f2abeb7fbedf7f0e925ad3d4f6efc0daee8ed5c6ca8fb303f36a2'),
+}
+M_DIETA = 'Dieta Neta Mensual* $%s'
+M_AGUI = 'Aguinaldo de fin de año: 40 días de la dieta bruta'
+M_SIS = 'extraordinarias en efectivo o en especie, incluyendo dietas, aguinaldos, gratificaciones, premios, recompensas, bonos, estímulos'
+M_APOYOS = 'con excepción de los apoyos y los gastos sujetos a comprobación que sean propios del desarrollo del trabajo'
+M_AUSENTES = [r'monedero', r'\bvales\b', r'asistencia legislativa', r'atenci[oó]n ciudadana', r'navide']
+P_ANEXO = 'ANEXO 23.3.4. REMUNERACIÓN TOTAL ANUAL DEL PUESTO DIPUTADO(A) FEDERAL'
+P_RTA = 'REMUNERACIÓN TOTAL ANUAL NETA (RTA) (1) %s'
+P_BASE = 'i) Sueldo Base (3) %s'
+P_AGUI = 'iv) Aguinaldo %s'
+P_ISR = 'xiii) Otras prestaciones (4) %s'
+P_ISR_N = '(4) Prestación I.S.R. de aguinaldo.'
+P_2025 = '(1) Corresponde a las percepciones 2025.'
+P_EXT = 'II. Percepciones extraordinarias: -'
+P_DESP = 'vii) Ayuda para despensa -'
+P_GRAT = 'v) Gratificación de fin de año -'
+C_52A, C_52B = 'integrada por 300 diputadas y diputados', 'así como por 200 diputadas y diputados'
+C_66 = 'El primer período no podrá prolongarse sino hasta el 15 de diciembre del mismo año'
+C_127I = ('Se considera remuneración o retribución toda percepción en efectivo o en especie, incluyendo dietas, aguinaldos, gratificaciones, '
+          'premios, recompensas, bonos, estímulos')
+C_127V = ('Las remuneraciones y sus tabuladores serán públicos, y deberán especificar y diferenciar la totalidad de sus elementos fijos y '
+          'variables tanto en efectivo como en especie')
+CURULES_MR, CURULES_RP, AGUI_DIAS, MES_DIAS = 300, 200, 40, 30
+# Lo que circuló (nunca dato de la plataforma): el bono por diputado, el total de diciembre que suma la prensa (en miles) y el costo (en millones).
+BONO_DIP, DIC_PRENSA_MIL, DIC_RED_MIL, COSTO_RED_MILL = 30000, 331, 330, 15
+FALTA_BONO = ('A la Cámara de Diputados le toca publicar el acuerdo de su órgano de gobierno o de su Comité de Administración que autorizó el '
+              'bono y el contrato de los monederos electrónicos. Además, falta de la plataforma: la Gaceta Parlamentaria no abre desde '
+              'nuestra sesión.')
+
+
+def _dip_txt(k, *citas, desde=None, ausentes=()):
+    """El texto guardado (espacios en uno), con su huella y sus citas: si el archivo cambia o una cita ya no está, se detiene."""
+    import re
+    ruta, sha = _DIP[k]
+    crudo = ruta.read_text(encoding='utf-8')
+    if hashlib.sha256(crudo.encode('utf-8')).hexdigest() != sha:
+        raise SystemExit('notas_diciembre: %s cambió de huella: vuelve a cotejar sus citas' % ruta.name)
+    t = re.sub(r'\s+', ' ', crudo)
+    if desde:
+        if desde not in t:
+            raise SystemExit('notas_diciembre: «%s» ya no está en %s' % (desde[:40], ruta.name))
+        t = t[t.index(desde):]
+    for c in citas:
+        if c not in t:
+            raise SystemExit('notas_diciembre: la cita «%s» ya no está en %s' % (c[:50], ruta.name))
+    for a in ausentes:
+        if re.search(a, t, re.I):
+            raise SystemExit('notas_diciembre: %s ya dice «%s»: la nota del bono de los diputados se vuelve a cotejar' % (ruta.name, a))
+    return t
+
+
+def _dip_base():
+    """La dieta, el aguinaldo y el ISR que cubre la Cámara, de la base; cada cifra se comprueba en el texto de su documento."""
+    import pendientes
+    D = pendientes.db()
+    c = [x for x in D['comparador_salarial']['cargos'] if x['id'] == 'diputados'][0]
+    r = [x for x in D['poderes']['remuneraciones2026'] if x['id'] == 'diputados'][0]
+    f0 = lambda v: format(v, ',.0f')
+    d = {'dieta': c['mensual']['max'], 'neto': r['netoAnual'], 'bruto': r['brutoAnual'], 'agui': r['aguinaldo']}
+    _dip_txt('man', M_DIETA % format(d['dieta'], ',.2f'), M_AGUI, M_SIS, M_APOYOS, ausentes=M_AUSENTES)
+    t = _dip_txt('pef', P_RTA % f0(d['neto']), P_AGUI % f0(d['agui']), P_ISR_N, P_2025, P_EXT, P_DESP, P_GRAT, desde=P_ANEXO)
+    import re
+    d['isr'] = int(re.search(re.escape(P_ISR % '') + r'([\d,]+)', t).group(1).replace(',', ''))
+    d['base'] = int(re.search(re.escape(P_BASE % '') + r'([\d,]+)', t).group(1).replace(',', ''))
+    if '$%s' % f0(d['isr']) not in c['nota']:
+        raise SystemExit('notas_diciembre: el ISR del aguinaldo de la base ya no es el del Anexo 23.3.4')
+    # El aguinaldo del anexo es el del Manual: 40 días de la dieta bruta (sueldo base anual ÷ 12 ÷ 30 × 40).
+    if abs(d['base'] / 12 / MES_DIAS * AGUI_DIAS - d['agui']) > 1:
+        raise SystemExit('notas_diciembre: el aguinaldo del Anexo 23.3.4 ya no son %d días de la dieta bruta' % AGUI_DIAS)
+    _dip_txt('cpe', C_52A, C_52B, C_66, C_127I, C_127V)
+    d['curules'] = CURULES_MR + CURULES_RP
+    return d
+
+
+def diputados_bono_diciembre():
+    d = _dip_base()
+    n = d['curules']
+    p0 = lambda v: '$' + format(v, ',.0f')
+    p2 = lambda v: '$' + format(v, ',.2f')
+    mill = lambda v: '$%s millones' % format(v / 1e6, ',.1f')
+    doc = d['dieta'] + d['agui']                       # lo documentado de diciembre: dieta neta + aguinaldo (su ISR lo cubre la Cámara)
+    bono_total = BONO_DIP * n
+    if bono_total != COSTO_RED_MILL * 1e6:
+        raise SystemExit('notas_diciembre: el bono que circula por las curules ya no da el costo que circula')
+    prensa_total = DIC_PRENSA_MIL * 1000 * n
+    return {
+        'id': 'diputados-bono-aguinaldo-diciembre-2026',
+        'seccion': 'Al momento',
+        'icono': '🏛️',
+        'temas': ['bono navideño', 'bono navideno', 'bono de los diputados', 'bono a diputados', 'bono de 30 mil', 'bono extra de los diputados',
+                  'monederos electronicos', '330 mil', '331 mil'],
+        'fecha': '14-12-2026',
+        'titulo': ('El «bono navideño» de los diputados: los 330 mil pesos no son un bono y los 15 millones no son su costo; el bono de '
+                   '30 mil no aparece en el Manual ni en el Presupuesto'),
+        'balazo': ('Circula que los diputados se aprobaron «un bono de más de %d mil pesos» que costará %d millones. Son dos cuentas '
+                   'mezcladas: la dieta de %s y el aguinaldo de %d días ya estaban en el Manual y en el Presupuesto 2026; los %d millones '
+                   'salen solo de un bono de %s por curul que reporta la prensa y que no aparece en esos documentos.'
+                   % (DIC_RED_MIL, COSTO_RED_MILL, p2(d['dieta']), AGUI_DIAS, COSTO_RED_MILL, p0(BONO_DIP))),
+        'nota': {'medio': 'MVS Noticias', 'titulo': 'Reciben diputados bono extra de 30 mil pesos al cierre del año', 'fecha': '14-12-2026',
+                 'url': MVS_BONO},
+        'circula': {'red': 'Instagram', 'cuenta': '@derechadiariomx', 'fecha': '14-12-2026',
+                    'texto': ('Diputados se aprobaron un bono navideño de más de %d mil pesos entre salario, extras y aguinaldo, que costará '
+                              'un total de %d millones de pesos al erario. Se aprobó en el último día de sesiones.'
+                              % (DIC_RED_MIL, COSTO_RED_MILL))},
+        'cuerpo': [
+            ('Lo que sí está en un documento: la dieta y el aguinaldo. El Manual de remuneraciones 2026 de la Cámara de Diputados (Diario '
+             'Oficial, 27 de febrero de 2026) fija la «%s» y, en su Anexo 1, el «%s». El Presupuesto 2026 (Anexo 23.3.4, publicado el 21 de '
+             'noviembre de 2025) pone ese aguinaldo en %s por curul y agrega %s más como «Prestación I.S.R. de aguinaldo»: el impuesto del '
+             'aguinaldo lo cubre la Cámara, no el diputado. El propio anexo avisa que son las percepciones de 2025. Nada de eso se aprobó '
+             'en diciembre.' % (M_DIETA.replace('*', '') % format(d['dieta'], ',.2f'), M_AGUI, p0(d['agui']), p0(d['isr']))),
+            ('Primer punto ciego: no es «un bono de %d mil». La prensa llega a unos %d mil pesos por diputado sumando todo lo de diciembre: '
+             'la dieta, el aguinaldo, los apoyos de asistencia legislativa y de atención ciudadana y un bono extra de %s. Con documentos '
+             'solo se sostienen los dos primeros: %s de dieta neta más %s de aguinaldo son %s (cuenta nuestra, con el aguinaldo bruto del anexo). Los apoyos no están en el '
+             'Manual, que deja fuera de la remuneración «los apoyos y los gastos sujetos a comprobación que sean propios del desarrollo del '
+             'trabajo»; su monto de 2026 sigue pendiente.'
+             % (DIC_RED_MIL, DIC_PRENSA_MIL, p0(BONO_DIP), p2(d['dieta']), p0(d['agui']), p2(doc))),
+            ('Segundo punto ciego: los %d millones no cuadran con los %d mil. %s × %d curules da exactamente $%d millones: es el costo del bono extra '
+             'que reporta la prensa, no el de todo lo que la misma nota le atribuye a cada diputado. Si cada curul recibiera los %d mil '
+             'pesos, serían unos %s (cuenta nuestra sobre una cifra de prensa). Quien junta las dos cifras en una frase hace ver más chico '
+             'el gasto de diciembre y más grande el bono.'
+             % (COSTO_RED_MILL, DIC_RED_MIL, p0(BONO_DIP), n, COSTO_RED_MILL, DIC_PRENSA_MIL, mill(prensa_total))),
+            ('Lo que no está en ningún documento que hayamos podido abrir: el bono de %s. No aparece en el Manual ni en el Presupuesto: el '
+             'Anexo 23.3.4 trae en cero las percepciones extraordinarias, la gratificación de fin de año y la ayuda para despensa del puesto '
+             'de diputado. Solo lo reporta la prensa, que habla de monederos electrónicos de una empresa privada. No decimos que sea ilegal: '
+             'decimos que falta el acuerdo que lo autorizó y el contrato.' % p0(BONO_DIP)),
+            ('Por qué importa que conste. La Constitución cuenta como remuneración «toda percepción en efectivo o en especie», bonos '
+             'incluidos (art. 127, fracción I), y ordena que «%s» (fracción V). Un bono en monederos es una percepción en especie: si se '
+             'pagó, debe poder leerse en un documento público. Sobre el «último día de sesiones»: el primer periodo ordinario termina a más '
+             'tardar el 15 de diciembre (art. 66); que el bono se haya autorizado ese día no consta.' % C_127V),
+        ],
+        'ejemplo': {
+            'tit': 'Cuatro cuentas que no son la misma',
+            'txt': ('Con las %d curules de la Constitución (art. 52). Las dos primeras salen de documentos; la tercera y la cuarta, de cifras '
+                    'de prensa, y así se rotulan.' % n),
+            'filas': [
+                ['El aguinaldo de las %d curules (documento)' % n, mill(d['agui'] * n), '%s × %d' % (p0(d['agui']), n)],
+                ['El impuesto de ese aguinaldo, que cubre la Cámara (documento)', mill(d['isr'] * n), '%s × %d' % (p0(d['isr']), n)],
+                ['El bono extra que reporta la prensa', '$%d millones' % COSTO_RED_MILL, '%s × %d' % (p0(BONO_DIP), n)],
+                ['Todo diciembre, según la suma de la prensa', mill(prensa_total), '$%d mil × %d' % (DIC_PRENSA_MIL, n)],
+            ],
+            'nota': ('Las cifras del anexo son las percepciones de 2025, como él mismo aclara; el aguinaldo es bruto. Las dos últimas filas '
+                     'no son datos de la plataforma: son cuentas sobre lo que circuló.'),
+        },
+        'cotejo': [
+            {'dice': 'Los diputados se aprobaron un bono de más de %d mil pesos entre salario, extras y aguinaldo' % DIC_RED_MIL, 'res': 'matiz',
+             'explica': ('No es un bono: es la suma de lo que un diputado cobra en diciembre. La dieta neta de %s y el aguinaldo de %d días '
+                         'de dieta bruta (%s en el Presupuesto) ya estaban fijados; los apoyos y el bono extra de %s que completan la suma '
+                         'no están en el Manual ni en el Presupuesto.' % (p2(d['dieta']), AGUI_DIAS, p0(d['agui']), p0(BONO_DIP))),
+             'fuente': 'Manual de remuneraciones de la Cámara de Diputados 2026 (DOF 27-02-2026), p. 144 y Anexo 1', 'url': DIP_MANUAL},
+            {'dice': 'Costará un total de %d millones de pesos al erario' % COSTO_RED_MILL, 'res': 'matiz',
+             'explica': ('Los %d millones son %s × %d curules: solo el bono extra que reporta la prensa. Solo el aguinaldo que sí está en el '
+                         'Presupuesto suma %s, más %s del impuesto que cubre la Cámara (cuentas nuestras).'
+                         % (COSTO_RED_MILL, p0(BONO_DIP), n, mill(d['agui'] * n), mill(d['isr'] * n))),
+             'fuente': 'PEF 2026, Anexo 23.3.4 (DOF 21-11-2025, p. 68)', 'url': PEF_2026},
+            {'dice': 'El bono se aprobó en el último día de sesiones', 'res': 'pendiente',
+             'explica': ('La dieta y el aguinaldo no se aprobaron ese día: vienen del Presupuesto y del Manual 2026. Del bono extra de %s '
+                         'no hay acuerdo, acta ni contrato a la vista: solo notas de prensa.' % p0(BONO_DIP)),
+             'fuente': 'Cámara de Diputados, Gaceta Parlamentaria', 'url': GACETA, 'quien': FALTA_BONO, 'donde': GACETA},
+        ],
+        'medios': [
+            {'medio': 'Instagram (lo que circula)', 'titulo': 'Publicación de @derechadiariomx sobre el «bono navideño» de los diputados',
+             'fecha': '14-12-2026', 'url': IG_BONO},
+            {'medio': 'MVS Noticias', 'titulo': 'Reciben diputados bono extra de 30 mil pesos al cierre del año', 'fecha': '14-12-2026',
+             'url': MVS_BONO},
+            {'medio': 'El Mañana', 'titulo': 'Se autorizan en San Lázaro bono extra de 30 mil pesos', 'fecha': '',
+             'url': 'https://www.elmanana.com/noticias/nacional/legisladores-reciben-bono-navideno-de-30-mil/6219656'},
+            {'medio': 'Sopitas', 'titulo': 'Diputados se dan bono navideño de 30 mil pesos y cierran el año con más de 331 mil pesos', 'fecha': '',
+             'url': 'https://www.sopitas.com/noticias/diputados-bono-navideno-cierran-el-ano-331-mil-pesos/'},
+        ],
+        'datos': [
+            {'ico': '⚖️', 'tx': 'Tú contra ellos: tu sueldo frente al de un diputado', 'url': 'herramienta-calculadora-compara.html',
+             'de': 'Con la dieta del Manual 2026 y el anexo del Presupuesto, cada cifra con su página.'},
+            {'ico': '🏛️', 'tx': 'El Poder Legislativo en datos', 'url': 'datos-poder-legislativo.html',
+             'de': 'Cuántos son, cómo se eligen y cuánto cuesta el Congreso.'},
+        ],
+        'glosario': [_g('Dieta Legislativa'), _g('Aguinaldo'), _g('Remuneración Total Anual Neta')],
+        'red': 'diputados bono navideño 30 mil pesos monederos electrónicos 331 mil diciembre',
+        'sigue': [
+            {'que': 'El acuerdo que autorizó el bono extra y el contrato de los monederos electrónicos', 'url': GACETA},
+            {'que': 'Cuánto reciben en 2026 por asistencia legislativa y atención ciudadana: la Cámara no lo publica en su Manual', 'url': CAMARA},
+            {'que': 'El Manual de remuneraciones 2027 y el anexo del Presupuesto 2027: si traen el bono', 'url': 'https://dof.gob.mx/'},
+        ],
+        'fuentes': [
+            {'nombre': 'Manual de remuneraciones de la Cámara de Diputados 2026 (DOF 27-02-2026)', 'url': DIP_MANUAL},
+            {'nombre': 'PEF 2026, Anexo 23.3.4, remuneración total anual del puesto de diputado federal (DOF 21-11-2025)', 'url': PEF_2026},
+            {'nombre': 'Constitución, arts. 52, 66 y 127, fracciones I y V', 'url': CPEUM},
+            {'nombre': 'Punto de partida: MVS Noticias (14-12-2026)', 'url': MVS_BONO},
+        ],
+        'actualizado': '14-12-2026',
+    }
+
+
+NOTAS = [veracruz_dano_moral, veracruz_cuentas_nomina, oxfam_salario_impuestos, imss_bienestar_proveedores, ley_catastral_predial, imss_viabilidad_2035,
+         diputados_bono_diciembre]
 
 
 if __name__ == '__main__':
