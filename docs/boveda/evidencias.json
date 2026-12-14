@@ -954,7 +954,7 @@
    "usos": [
     "fuente:huawei-gobierno-codigo-magenta"
    ],
-   "consultado": "2026-12-10",
+   "consultado": "2026-12-14",
    "estado": "no abrió",
    "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1035)"
   },
@@ -1118,6 +1118,16 @@
    "http": 200,
    "copiado": "2026-11-02"
   },
+  "https://mvsnoticias.com/nacional/2026/12/14/reciben-diputados-bono-de-30-mil-pesos-suman-331-mil-en-diciembre-756812.html": {
+   "primera_vez": "2026-12-14",
+   "historial": [],
+   "usos": [
+    "fuente:diputados-bono-aguinaldo-diciembre-2026"
+   ],
+   "consultado": "2026-12-14",
+   "estado": "no abrió",
+   "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
+  },
   "https://nuevaescuelamexicana.sep.gob.mx/contenido/coleccion/5632-por-culpa-de-un-pastelero/": {
    "primera_vez": "2026-10-27",
    "historial": [],
@@ -1167,7 +1177,7 @@
    "usos": [
     "biblioteca:ref-conapo-proyecciones"
    ],
-   "consultado": "2026-12-10",
+   "consultado": "2026-12-14",
    "estado": "no abrió",
    "error": "Forbidden"
   },
@@ -1177,7 +1187,7 @@
    "usos": [
     "biblioteca:ref-sat-padron-rfc"
    ],
-   "consultado": "2026-12-10",
+   "consultado": "2026-12-14",
    "estado": "no abrió",
    "error": "Forbidden"
   },
@@ -2339,7 +2349,7 @@
    "usos": [
     "biblioteca:ref-oaj-trimestre2026"
    ],
-   "consultado": "2026-12-10",
+   "consultado": "2026-12-14",
    "estado": "no abrió",
    "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1035)"
   },
@@ -3643,6 +3653,21 @@
    "http": 200,
    "copiado": "2026-10-27"
   },
+  "https://www.diputados.gob.mx/LeyesBiblio/ref/pef_2026/PEF_2026_orig_21nov25.pdf": {
+   "primera_vez": "2026-12-14",
+   "historial": [],
+   "usos": [
+    "cotejo:diputados-bono-aguinaldo-diciembre-2026:1",
+    "fuente:diputados-bono-aguinaldo-diciembre-2026"
+   ],
+   "consultado": "2026-12-14",
+   "estado": "copiado",
+   "sha256": "6db4a86b588a0f76928e5d61298579c4aff2c29c3ace68fdedbfa5afceb8f2bc",
+   "bytes": 8309941,
+   "tipo": "application/pdf",
+   "http": 200,
+   "copiado": "2026-12-14"
+  },
   "https://www.disciplinafinanciera.hacienda.gob.mx/": {
    "primera_vez": "2026-10-27",
    "historial": [],
@@ -4077,7 +4102,7 @@
    "usos": [
     "auditoria:inversion-megaobras"
    ],
-   "consultado": "2026-12-10",
+   "consultado": "2026-12-14",
    "estado": "no abrió",
    "error": "Not Found"
   },
@@ -4854,7 +4879,7 @@
    "usos": [
     "fuente:imss-viabilidad-2035-reservas-pasivo-laboral"
    ],
-   "consultado": "2026-12-10",
+   "consultado": "2026-12-14",
    "estado": "no abrió",
    "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
   },
@@ -4948,7 +4973,7 @@
    "usos": [
     "fuente:imss-modalidad-40-gestores"
    ],
-   "consultado": "2026-12-10",
+   "consultado": "2026-12-14",
    "estado": "no abrió",
    "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
   },
@@ -4972,7 +4997,7 @@
    "usos": [
     "fuente:oxfam-salario-minimo-recaudacion"
    ],
-   "consultado": "2026-12-10",
+   "consultado": "2026-12-14",
    "estado": "no abrió",
    "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
   },
@@ -5116,7 +5141,7 @@
    "usos": [
     "fuente:veracruz-dano-moral-juicio-civil-14-millones"
    ],
-   "consultado": "2026-12-10",
+   "consultado": "2026-12-14",
    "estado": "no abrió",
    "error": "[Errno 104] Connection reset by peer"
   },
@@ -5155,7 +5180,7 @@
    "usos": [
     "biblioteca:ref-sat-denuncias"
    ],
-   "consultado": "2026-12-10",
+   "consultado": "2026-12-14",
    "estado": "no abrió",
    "error": "Forbidden"
   },
@@ -5264,7 +5289,7 @@
    "usos": [
     "biblioteca:ref-presidencia-2ig"
    ],
-   "consultado": "2026-12-10",
+   "consultado": "2026-12-14",
    "estado": "no abrió",
    "error": "Forbidden"
   },

@@ -47,6 +47,184 @@
   var RES = { 'consta': ['✅', 'Consta'], 'matiz': ['⚠️', 'Consta, con matices'], 'no consta': ['❌', 'Sin documento oficial'], 'pendiente': ['⏳', 'Pendiente'] };
   var COLUMNAS = [
  {
+  "id": "diputados-bono-aguinaldo-diciembre-2026",
+  "seccion": "Al momento",
+  "icono": "🏛️",
+  "temas": [
+   "bono navideño",
+   "bono navideno",
+   "bono de los diputados",
+   "bono a diputados",
+   "bono de 30 mil",
+   "bono extra de los diputados",
+   "monederos electronicos",
+   "330 mil",
+   "331 mil"
+  ],
+  "fecha": "14-12-2026",
+  "titulo": "El «bono navideño» de los diputados: los 330 mil pesos no son un bono y los 15 millones no son su costo; el bono de 30 mil no aparece en el Manual ni en el Presupuesto",
+  "balazo": "Circula que los diputados se aprobaron «un bono de más de 330 mil pesos» que costará 15 millones. Son dos cuentas mezcladas: la dieta de $79,846.35 y el aguinaldo de 40 días ya estaban en el Manual y en el Presupuesto 2026; los 15 millones salen solo de un bono de $30,000 por curul que reporta la prensa y que no aparece en esos documentos.",
+  "nota": {
+   "medio": "MVS Noticias",
+   "titulo": "Reciben diputados bono extra de 30 mil pesos al cierre del año",
+   "fecha": "14-12-2026",
+   "url": "https://mvsnoticias.com/nacional/2026/12/14/reciben-diputados-bono-de-30-mil-pesos-suman-331-mil-en-diciembre-756812.html"
+  },
+  "circula": {
+   "red": "Instagram",
+   "cuenta": "@derechadiariomx",
+   "fecha": "14-12-2026",
+   "texto": "Diputados se aprobaron un bono navideño de más de 330 mil pesos entre salario, extras y aguinaldo, que costará un total de 15 millones de pesos al erario. Se aprobó en el último día de sesiones."
+  },
+  "cuerpo": [
+   "Lo que sí está en un documento: la dieta y el aguinaldo. El Manual de remuneraciones 2026 de la Cámara de Diputados (Diario Oficial, 27 de febrero de 2026) fija la «Dieta Neta Mensual $79,846.35» y, en su Anexo 1, el «Aguinaldo de fin de año: 40 días de la dieta bruta». El Presupuesto 2026 (Anexo 23.3.4, publicado el 21 de noviembre de 2025) pone ese aguinaldo en $147,438 por curul y agrega $67,785 más como «Prestación I.S.R. de aguinaldo»: el impuesto del aguinaldo lo cubre la Cámara, no el diputado. El propio anexo avisa que son las percepciones de 2025. Nada de eso se aprobó en diciembre.",
+   "Primer punto ciego: no es «un bono de 330 mil». La prensa llega a unos 331 mil pesos por diputado sumando todo lo de diciembre: la dieta, el aguinaldo, los apoyos de asistencia legislativa y de atención ciudadana y un bono extra de $30,000. Con documentos solo se sostienen los dos primeros: $79,846.35 de dieta neta más $147,438 de aguinaldo son $227,284.35 (cuenta nuestra, con el aguinaldo bruto del anexo). Los apoyos no están en el Manual, que deja fuera de la remuneración «los apoyos y los gastos sujetos a comprobación que sean propios del desarrollo del trabajo»; su monto de 2026 sigue pendiente.",
+   "Segundo punto ciego: los 15 millones no cuadran con los 330 mil. $30,000 × 500 curules da exactamente $15 millones: es el costo del bono extra que reporta la prensa, no el de todo lo que la misma nota le atribuye a cada diputado. Si cada curul recibiera los 331 mil pesos, serían unos $165.5 millones (cuenta nuestra sobre una cifra de prensa). Quien junta las dos cifras en una frase hace ver más chico el gasto de diciembre y más grande el bono.",
+   "Lo que no está en ningún documento que hayamos podido abrir: el bono de $30,000. No aparece en el Manual ni en el Presupuesto: el Anexo 23.3.4 trae en cero las percepciones extraordinarias, la gratificación de fin de año y la ayuda para despensa del puesto de diputado. Solo lo reporta la prensa, que habla de monederos electrónicos de una empresa privada. No decimos que sea ilegal: decimos que falta el acuerdo que lo autorizó y el contrato.",
+   "Por qué importa que conste. La Constitución cuenta como remuneración «toda percepción en efectivo o en especie», bonos incluidos (art. 127, fracción I), y ordena que «Las remuneraciones y sus tabuladores serán públicos, y deberán especificar y diferenciar la totalidad de sus elementos fijos y variables tanto en efectivo como en especie» (fracción V). Un bono en monederos es una percepción en especie: si se pagó, debe poder leerse en un documento público. Sobre el «último día de sesiones»: el primer periodo ordinario termina a más tardar el 15 de diciembre (art. 66); que el bono se haya autorizado ese día no consta."
+  ],
+  "ejemplo": {
+   "tit": "Cuatro cuentas que no son la misma",
+   "txt": "Con las 500 curules de la Constitución (art. 52). Las dos primeras salen de documentos; la tercera y la cuarta, de cifras de prensa, y así se rotulan.",
+   "filas": [
+    [
+     "El aguinaldo de las 500 curules (documento)",
+     "$73.7 millones",
+     "$147,438 × 500"
+    ],
+    [
+     "El impuesto de ese aguinaldo, que cubre la Cámara (documento)",
+     "$33.9 millones",
+     "$67,785 × 500"
+    ],
+    [
+     "El bono extra que reporta la prensa",
+     "$15 millones",
+     "$30,000 × 500"
+    ],
+    [
+     "Todo diciembre, según la suma de la prensa",
+     "$165.5 millones",
+     "$331 mil × 500"
+    ]
+   ],
+   "nota": "Las cifras del anexo son las percepciones de 2025, como él mismo aclara; el aguinaldo es bruto. Las dos últimas filas no son datos de la plataforma: son cuentas sobre lo que circuló."
+  },
+  "cotejo": [
+   {
+    "dice": "Los diputados se aprobaron un bono de más de 330 mil pesos entre salario, extras y aguinaldo",
+    "res": "matiz",
+    "explica": "No es un bono: es la suma de lo que un diputado cobra en diciembre. La dieta neta de $79,846.35 y el aguinaldo de 40 días de dieta bruta ($147,438 en el Presupuesto) ya estaban fijados; los apoyos y el bono extra de $30,000 que completan la suma no están en el Manual ni en el Presupuesto.",
+    "fuente": "Manual de remuneraciones de la Cámara de Diputados 2026 (DOF 27-02-2026), p. 144 y Anexo 1",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/marjur/marco/Dip_manual_remun_27feb26.pdf"
+   },
+   {
+    "dice": "Costará un total de 15 millones de pesos al erario",
+    "res": "matiz",
+    "explica": "Los 15 millones son $30,000 × 500 curules: solo el bono extra que reporta la prensa. Solo el aguinaldo que sí está en el Presupuesto suma $73.7 millones, más $33.9 millones del impuesto que cubre la Cámara (cuentas nuestras).",
+    "fuente": "PEF 2026, Anexo 23.3.4 (DOF 21-11-2025, p. 68)",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/pef_2026/PEF_2026_orig_21nov25.pdf"
+   },
+   {
+    "dice": "El bono se aprobó en el último día de sesiones",
+    "res": "pendiente",
+    "explica": "La dieta y el aguinaldo no se aprobaron ese día: vienen del Presupuesto y del Manual 2026. Del bono extra de $30,000 no hay acuerdo, acta ni contrato a la vista: solo notas de prensa.",
+    "fuente": "Cámara de Diputados, Gaceta Parlamentaria",
+    "url": "https://gaceta.diputados.gob.mx/",
+    "quien": "A la Cámara de Diputados le toca publicar el acuerdo de su órgano de gobierno o de su Comité de Administración que autorizó el bono y el contrato de los monederos electrónicos. Además, falta de la plataforma: la Gaceta Parlamentaria no abre desde nuestra sesión.",
+    "donde": "https://gaceta.diputados.gob.mx/"
+   }
+  ],
+  "medios": [
+   {
+    "medio": "Instagram (lo que circula)",
+    "titulo": "Publicación de @derechadiariomx sobre el «bono navideño» de los diputados",
+    "fecha": "14-12-2026",
+    "url": "https://www.instagram.com/p/Dg8b3Yshi9Q/"
+   },
+   {
+    "medio": "MVS Noticias",
+    "titulo": "Reciben diputados bono extra de 30 mil pesos al cierre del año",
+    "fecha": "14-12-2026",
+    "url": "https://mvsnoticias.com/nacional/2026/12/14/reciben-diputados-bono-de-30-mil-pesos-suman-331-mil-en-diciembre-756812.html"
+   },
+   {
+    "medio": "El Mañana",
+    "titulo": "Se autorizan en San Lázaro bono extra de 30 mil pesos",
+    "fecha": "",
+    "url": "https://www.elmanana.com/noticias/nacional/legisladores-reciben-bono-navideno-de-30-mil/6219656"
+   },
+   {
+    "medio": "Sopitas",
+    "titulo": "Diputados se dan bono navideño de 30 mil pesos y cierran el año con más de 331 mil pesos",
+    "fecha": "",
+    "url": "https://www.sopitas.com/noticias/diputados-bono-navideno-cierran-el-ano-331-mil-pesos/"
+   }
+  ],
+  "datos": [
+   {
+    "ico": "⚖️",
+    "tx": "Tú contra ellos: tu sueldo frente al de un diputado",
+    "url": "herramienta-calculadora-compara.html",
+    "de": "Con la dieta del Manual 2026 y el anexo del Presupuesto, cada cifra con su página."
+   },
+   {
+    "ico": "🏛️",
+    "tx": "El Poder Legislativo en datos",
+    "url": "datos-poder-legislativo.html",
+    "de": "Cuántos son, cómo se eligen y cuánto cuesta el Congreso."
+   }
+  ],
+  "glosario": [
+   {
+    "t": "Dieta Legislativa",
+    "url": "glosario.html#Dieta-Legislativa"
+   },
+   {
+    "t": "Aguinaldo",
+    "url": "glosario.html#Aguinaldo"
+   },
+   {
+    "t": "Remuneración Total Anual Neta",
+    "url": "glosario.html#Remuneracion-Total-Anual-Neta"
+   }
+  ],
+  "red": "diputados bono navideño 30 mil pesos monederos electrónicos 331 mil diciembre",
+  "sigue": [
+   {
+    "que": "El acuerdo que autorizó el bono extra y el contrato de los monederos electrónicos",
+    "url": "https://gaceta.diputados.gob.mx/"
+   },
+   {
+    "que": "Cuánto reciben en 2026 por asistencia legislativa y atención ciudadana: la Cámara no lo publica en su Manual",
+    "url": "https://www.diputados.gob.mx/"
+   },
+   {
+    "que": "El Manual de remuneraciones 2027 y el anexo del Presupuesto 2027: si traen el bono",
+    "url": "https://dof.gob.mx/"
+   }
+  ],
+  "fuentes": [
+   {
+    "nombre": "Manual de remuneraciones de la Cámara de Diputados 2026 (DOF 27-02-2026)",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/marjur/marco/Dip_manual_remun_27feb26.pdf"
+   },
+   {
+    "nombre": "PEF 2026, Anexo 23.3.4, remuneración total anual del puesto de diputado federal (DOF 21-11-2025)",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/pef_2026/PEF_2026_orig_21nov25.pdf"
+   },
+   {
+    "nombre": "Constitución, arts. 52, 66 y 127, fracciones I y V",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf"
+   },
+   {
+    "nombre": "Punto de partida: MVS Noticias (14-12-2026)",
+    "url": "https://mvsnoticias.com/nacional/2026/12/14/reciben-diputados-bono-de-30-mil-pesos-suman-331-mil-en-diciembre-756812.html"
+   }
+  ],
+  "actualizado": "14-12-2026"
+ },
+ {
   "id": "imss-viabilidad-2035-reservas-pasivo-laboral",
   "seccion": "Al momento",
   "icono": "🏥",
@@ -195,6 +373,12 @@
     "tx": "El IMSS: lo que cuesta y lo que resuelve",
     "url": "datos-salud-imss.html",
     "de": "Su gasto en salud, sus consultas y cirugías, y lo que anuncia contra lo que registra su propia estadística."
+   },
+   {
+    "ico": "📖",
+    "tx": "Auditoría en imágenes: el IMSS y su viabilidad",
+    "url": "auditoria-imss-viabilidad-2035.html",
+    "de": "Este cotejo en imágenes: lo guardado frente al pasivo laboral, con cada cifra y su documento."
    },
    {
     "ico": "📖",
