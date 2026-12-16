@@ -1000,14 +1000,16 @@ MODOS = [
     ('periodista', '📰', 'Periodista', 'Lo que casi nadie te cuenta, con documento',
      'Pregúntame por un concepto, una obra, una auditoría o lo que circula en redes, y te lo cuento como periodista: '
      'lo que dice el documento, lo que casi nadie te cuenta (lo que la ASF dejó por aclarar, lo que ninguna dependencia ha publicado), '
-     'el ruido y qué consta de él, y lo que sigue. Aquí viven las Noticias y el verificador de notas.',
+     'el ruido y qué consta de él, y lo que sigue. Aquí viven el verificador de notas, las Auditorías en imágenes (cada investigación con su '
+     'expediente y tu portafolio) y el Noticiero.',
      (), (('📰', 'Noticias de hoy'), ('🔎', 'Contrasta una nota'), ('📂', 'Expediente de Segalmex'),
           ('👪', 'Nepotismo y parentesco'), ('📰', '¿Quién es Genaro García Luna?'), ('🧾', 'Contratos públicos'),
           ('🏢', 'Empresas contratistas'), ('🏗️', '¿Qué obras no han publicado sus cifras?'), ('🛡️', 'Periodismo en riesgo')),
      '<p>Estoy en <b>modo Periodista</b>: te cuento <b>lo que casi nadie te cuenta</b>. No son rumores: es lo que está enterrado en documentos públicos que casi nadie lee, '
      'como lo que la ASF dejó por aclarar, lo que una dependencia no ha publicado (y quién lo debe) o lo que circula en redes y qué consta de ello.</p>'
      '<p>Pregúntame por un <b>concepto</b> («¿qué es el huachicol fiscal?»), una <b>obra</b> («¿qué pasó con Dos Bocas?»), una <b>auditoría</b> o <b>si es cierto</b> lo que circula, '
-     'o pégame la liga de una nota. Una nota de prensa es mi punto de partida, nunca mi fuente, y <b>una acusación no es una condena</b>.</p>'),
+     'o pégame la liga de una nota y la <b>verifico contra los documentos oficiales</b>. También te llevo a las <b>Auditorías en imágenes</b>, nuestras investigaciones con su expediente, '
+     'y al <b>Noticiero</b>. Una nota de prensa es mi punto de partida, nunca mi fuente, y <b>una acusación no es una condena</b>.</p>'),
     ('ciudadano', '🙋', 'Ciudadano', 'Te lo explico como un amigo',
      'Lo más sencillo: preguntas de todos los días, en corto y con un ejemplo. Cuánto te retienen, cuánto debe tu estado, '
      'qué significa una palabra. Aquí viven tu estado de cuenta y la Calculadora Cívica.',

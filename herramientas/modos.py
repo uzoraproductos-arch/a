@@ -67,6 +67,8 @@ def es_enciclopedia(archivo, migas):
 # basta para que el chat la encuentre: una sola palabra que dice mucho
 # («Datos») o mayusculas que el chat lee como nombre propio.
 PREGUNTA = {'descarga-los-datos.html': 'Descarga los datos',
+            # Ronda 99C: el único botón al Auditor del Noticiero lleva una pregunta del banco.
+            'noticias-relevantes.html': 'Noticias de hoy',
             # Ronda 98B: el portal de riesgo penal abre el Auditor con su pregunta de despacho (está en el banco).
             'penal-riesgo-economico.html': '¿Pueden sancionar penalmente a mi empresa en México si no tengo compliance?',
             # Ronda 83: el Observatorio conserva la pregunta de su herramienta (está en el banco).

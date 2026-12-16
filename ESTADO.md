@@ -5,7 +5,7 @@ historia completa de cada decisión en [CONTEXT.md](CONTEXT.md), que pasa de
 7,000 renglones: aquí va solo lo que necesitas para no repetir trabajo ni
 pisar el de otro. **Se actualiza en el mismo commit que cambia lo que dice.**
 
-Última actualización: 14-12-2026 · sello `20261214a` · rama `claude/funny-turing-imtm54`.
+Última actualización: 16-12-2026 · sello `20261216a` · rama `claude/funny-turing-imtm54`.
 
 ## Antes de empezar y antes de empujar
 
@@ -41,6 +41,7 @@ que necesita navegador.
 
 ## Lo último que entró
 
+- **16-12-2026, sello 20261216a.** **Ronda 99C: el Noticiero, fusionado, con el Verificador al frente.** El cabezal queda en tres destinos (Portada e investigaciones, Verifica y da seguimiento, Archivo y Mi portafolio), con un solo botón al Auditor en modo Periodista y un solo «Seguir Canal de WhatsApp». Arriba va la banda «Verifica una noticia»; la primera plana junta la investigación destacada con «Lo último, verificado», y su rotador alterna verificaciones e investigaciones; las Auditorías en imágenes son el cuerpo de investigaciones, cada una con su expediente y «Guardar en mi portafolio». Las cuatro columnas de secciones pasan a dos bloques, y Garantías cívicas y Periodismo en riesgo quedan como ligas del colofón. Cuarta excepción de `DIRECTAS`: del Noticiero al Centro de Investigaciones. El modo Periodista habla de verificación, Auditorías en imágenes y Noticiero. Ninguna dirección se borró ni cambió.
 - **14-12-2026, sello 20261214a.** **Ronda 99B: la nota «Al momento» del «bono navideño» de los diputados.** Coteja lo que circula contra el Manual de remuneraciones 2026, el Anexo 23.3.4 del PEF 2026 y la Constitución (arts. 52, 66 y 127): la dieta y el aguinaldo de 40 días ya estaban fijados; los 15 millones son solo el bono extra por las 500 curules, y ese bono va `pendiente` (falta el acuerdo y el contrato). Dos preguntas nuevas en el banco del Auditor. Detalle en AGENTS.md, Ronda 99B.
 - **13-12-2026, sello 20261213g.** **Ronda 99: el Canal de WhatsApp encendido y «Copiar para Canal de WhatsApp» en la Redacción.** `CANAL_WHATSAPP` trae la liga del canal del autor: «Seguir Canal de WhatsApp» sale en el Noticiero, en Comunidad y al pie de las 32 Auditorías en imágenes (en ellas, solo ese botón y el sello). En la hoja «Redacción» del panel, la nota publicada y el borrador que pasa el candado llevan un botón que copia al portapapeles el mensaje para el canal, armado solo con lo guardado de la nota y la liga pública del Noticiero; la plataforma no envía nada a WhatsApp. La barra lateral de 296 px ya venía de la Ronda 98C.
 - **13-12-2026, sello 20261213f.** **Ronda 98C: la barra lateral abierta mide 296 px.** Con «Cómo clasificamos los datos» desplegado aparecía la barra de desplazamiento (unos 17 px en Windows) y el nombre «Auditavisión» se encimaba con el botón de plegar. En `civico.css`, desde 981 px: la barra abierta pasa de 268 a 296 px (con el margen de la página y el botón flotante «Volver al Auditor» recorridos igual), reserva siempre el canal de su barra de desplazamiento (`scrollbar-gutter: stable`; la compacta de 72 px no lo reserva) y su cabecera lleva 12 px de separación. Probado a 1440 y 1024 px con la leyenda abierta: 14 px entre el nombre y el botón, sin desborde; el celular no cambia.
