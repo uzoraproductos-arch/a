@@ -592,3 +592,16 @@
     if (c && !c.title) c.title = 'Por qué falta este dato, quién debe publicarlo y dónde debería estar: abre el Registro de pendientes';
   });
 })();
+/* Ronda 99F: un ancla que apunta a una sección con su contenido plegado (el «Archivo de consulta detallada» de cada
+   dimensión del Planisferio) abre su desplegable. */
+(function () {
+  function abre() {
+    var h = (location.hash || '').slice(1);
+    if (!h || !/^[\w-]+$/.test(h)) return;
+    var t = document.getElementById(h);
+    var d = t && (t.tagName === 'DETAILS' ? t : t.querySelector('details.pl-arch'));
+    if (d) d.open = true;
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', abre); else abre();
+  window.addEventListener('hashchange', abre);
+})();

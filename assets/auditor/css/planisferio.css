@@ -560,3 +560,44 @@ section.pl-todo[hidden], .pl-mas > [hidden] { display: none; }
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pl-tab-len { background: #22304d; color: #dfe7f6; } }
 :root[data-theme="dark"] .pl-tab-len { background: #22304d; color: #dfe7f6; }
+
+/* Ronda 99F: la navegación entre los temas de una entidad (nav_ent() de planisferio.py), sin emojis y con el eje
+   ambiental primero. Compacta arriba de cada subpágina; «grande» (pl-ent-nav-g), con la línea de cada tema, en el portal. */
+.pl-ent-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 22px; }
+.pl-ent-a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 1px solid #d6deea; background: #ffffff;
+  color: #0b2a63; text-decoration: none; font-size: 16px; line-height: 1.25; }
+.pl-ent-a span { display: inline-flex; flex-direction: column; min-width: 0; }
+.pl-ent-a b { font-weight: 700; }
+.pl-ent-a em { font-style: normal; font-size: 12.5px; font-weight: 700; letter-spacing: .03em; color: #0f6b46; }
+.pl-ent-a .pl-trazo { flex: none; }
+.pl-ent-a:hover, .pl-ent-a:focus-visible { border-color: #0b2a63; box-shadow: 0 3px 10px rgba(11, 42, 99, .12); }
+.pl-ent-a[aria-current="page"] { background: #0b2a63; border-color: #0b2a63; color: #ffffff; }
+.pl-ent-a[aria-current="page"] em { color: #bfe8d3; }
+.pl-ent-eje { border-color: #0f7b4f; }
+.pl-ent-portal { background: #f2f5fa; }
+.pl-ent-nav-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 0; }
+.pl-ent-nav-g .pl-ent-a { align-items: flex-start; border-radius: 14px; padding: 14px 16px; gap: 12px; }
+.pl-ent-nav-g .pl-ent-a small { font-size: 15px; line-height: 1.45; color: #44526b; margin-top: 4px; }
+.pl-ent-nav-g .pl-ent-a b { font-size: 17px; }
+.pl-ent-nav-g .pl-ent-eje { background: #f1f9f4; }
+@media (max-width: 760px) {
+  .pl-ent-nav:not(.pl-ent-nav-g) { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px; margin-right: -16px; padding-right: 16px; }
+  .pl-ent-nav:not(.pl-ent-nav-g) .pl-ent-a { flex: none; white-space: nowrap; }
+}
+
+/* Ronda 99F: las páginas de dimensión (planisferio-dim-<id>.html): el botón al mapa y el archivo de consulta, plegado. */
+a.pl-dim-mapa-b, .mob a.pl-dim-mapa-b { color: #ffffff; }
+.pl-dim-mapa-b { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 20px; border-radius: 12px; background: #0b2a63; color: #ffffff;
+  font-weight: 700; font-size: 16px; text-decoration: none; }
+.pl-dim-mapa-b:hover, .pl-dim-mapa-b:focus-visible { background: #123a85; color: #ffffff; }
+.pl-arch { border: 1px solid #d6deea; border-radius: 14px; background: #ffffff; }
+.pl-arch > summary { display: flex; flex-direction: column; gap: 2px; min-height: 48px; padding: 14px 18px; cursor: pointer; color: #0b2a63; font-weight: 700; font-size: 17px; }
+.pl-arch > summary small { font-weight: 400; font-size: 15px; color: #44526b; }
+.pl-arch-c { padding: 0 18px 16px; }
+.pl-arch-g h3 { margin: 16px 0 6px; font-size: 17px; color: #0b2a63; }
+.pl-arch-g h3 small { font-weight: 400; font-size: 14.5px; color: #5a6782; margin-left: 6px; }
+.pl-arch-g ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 20px; }
+.pl-arch-g li { border-top: 1px solid #eef1f6; min-width: 0; }
+.pl-arch-g a { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 48px; padding: 8px 0; color: #0b2a63; text-decoration: none; font-size: 16px; overflow-wrap: anywhere; }
+.pl-arch-g a span { font-size: 14.5px; color: #44526b; line-height: 1.4; }
+.pl-arch-g a:hover b, .pl-arch-g a:focus-visible b { text-decoration: underline; }

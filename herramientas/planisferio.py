@@ -136,12 +136,17 @@ def todo_dim(pags):
     out = {}
     for p in pags:
         d = re.match(r'planisferio-dim-(\w+)\.html$', p['archivo']).group(1)
-        gs = [(x['titulo'], len(x['tarjetas']), x['id']) for x in p['secciones'] if x['tarjetas']]
-        n = sum(g[1] for g in gs)
-        out[d] = ('<ul class="pl-todo-l">%s</ul><p class="pl-todo-ir"><a href="%s">Ver el índice completo: %d %s</a></p>' % (
-            ''.join('<li><a href="%s#%s"><b>%s</b><small>%d %s</small></a></li>' % (p['archivo'], i, html.escape(t), k, 'página' if k == 1 else 'páginas')
-                    for t, k, i in gs), p['archivo'], n, 'página' if n == 1 else 'páginas')) if gs else (
-            '<p class="pl-todo-ir">Esta dimensión aún no tiene páginas propias fuera del mapa y los portales. <a href="%s">Ver su índice</a></p>' % p['archivo'])
+        # Ronda 99F: la página de la dimensión va en tres bloques y un archivo plegado; aquí, sus mismas puertas.
+        S = {x['id']: x for x in p['secciones']}
+        gs = []
+        if 'insignia' in S:
+            gs.append(('Empieza por aquí', S['insignia']['tarjetas'][0][1], 'insignia'))
+        if 'auditorias' in S:
+            gs.append(('Auditorías en imágenes de esta dimensión', '%d %s' % (S['auditorias']['n'], 'investigación' if S['auditorias']['n'] == 1 else 'investigaciones'), 'auditorias'))
+        if 'archivo' in S:
+            gs.append(('Archivo de consulta detallada', '%d %s' % (S['archivo']['n'], 'página' if S['archivo']['n'] == 1 else 'páginas'), 'archivo'))
+        out[d] = ('<ul class="pl-todo-l">%s</ul><p class="pl-todo-ir"><a href="%s">Abrir la página de la dimensión</a></p>' % (
+            ''.join('<li><a href="%s#%s"><b>%s</b><small>%s</small></a></li>' % (p['archivo'], i, html.escape(t), k) for t, k, i in gs), p['archivo']))
     return out
 
 
@@ -187,6 +192,7 @@ def portal(a):
 # financiera es «presupuestos». Un tema nuevo del portal necesita aquí su
 # renglón: (id, ícono, nombre de la tarjeta, lo que trae).
 TEMAS = [
+    ('ambiental', '🌎', 'Sus recursos naturales', 'Sus acuíferos, bosques, incendios, pesca, minas y su refinería, si la tiene.'),
     ('presupuestos', '💰', 'Sus tres presupuestos', 'Lo que le baja de la Federación, lo que cobra el estado, lo que ingresan sus municipios, lo que no cuadra y su contador.'),
     ('deuda', '🏦', 'Su deuda', 'Lo que debe el gobierno del estado, cuánto le pesa y lo que pagaron sus municipios por sus créditos.'),
     ('inversion', '🏗️', 'Su inversión', 'La obra del gobierno del estado y de sus municipios, y lo que la ASF dejó por aclarar.'),
@@ -196,11 +202,55 @@ TEMAS = [
     ('social', '🫂', 'Su pobreza y sus carencias', 'Cuántas personas viven en pobreza, sus seis carencias, lo que le aporta la Federación y su gente, municipio por municipio.'),
     ('administracion', '🏢', 'Su administración pública', 'El gobierno que ejecuta: su personal, lo que ejerció y sus contratos sin concurso.'),
     ('penal', '🚨', 'Su fraude y su cifra oculta', 'Cuánto fraude dice sufrir su gente, cuántas carpetas abrió su fiscalía y cuántos delitos no llegan a una.'),
-    ('ambiental', '🌎', 'Sus recursos naturales', 'Sus acuíferos, bosques, incendios, pesca, minas y su refinería, si la tiene.'),
     ('leyes', '📜', 'Sus leyes del dinero', 'Con qué leyes cobra, compra, se endeuda y rinde cuentas, y dónde se publican.'),
     ('dimensiones', '🚪', 'Sus cuentas y sus otras dimensiones', 'Su estado de cuenta y de resultados, su circuito del dinero, lo que dejó la ASF y sus otras dimensiones, en páginas del Planisferio.'),
 ]
 TEMA_DIM = {'financiera': 'presupuestos'}
+# Ronda 99F (16-12-2026, decisión del autor): la dimensión ambiental es el eje rector también dentro de cada entidad
+# («sin un ambiente sano garantizado por el derecho ambiental, no pueden ejercerse ni sostenerse las demás ramas del
+# derecho ni las finanzas públicas»): su tema va primero en TEMAS y rotulado. La barra de cada portal y de cada subpágina
+# (nav_ent()) lleva el nombre corto de cada tema y su trazo, sin emojis: el de su dimensión (DIM_TRAZO) o, para los dos
+# temas que no son dimensión, el de TEMA_TRAZO. **Un tema nuevo necesita aquí su nombre corto**, o la generación se detiene.
+EJE_ROTULO = 'Eje rector · Derecho ambiental'
+TEMA_CORTO = {
+    'ambiental': 'Ambiental', 'presupuestos': 'Presupuestos', 'deuda': 'Deuda', 'inversion': 'Inversión', 'legislativa': 'Congreso',
+    'judicial': 'Poder Judicial', 'salud': 'Salud', 'social': 'Social', 'administracion': 'Administración', 'penal': 'Penal',
+    'leyes': 'Leyes', 'dimensiones': 'Cuentas',
+}
+TEMA_TRAZO = {
+    'leyes': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/>',
+    'dimensiones': '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+}
+# Las dimensiones cuyo vínculo «En el país y en sus cuentas» lleva al estado de resultados del Gobierno y al estado de
+# cuenta de la entidad: solo las que hablan de dinero. En las demás (ambiental, judicial, penal, salud, social…) ese
+# vínculo sacaba al lector de su tema hacia lo financiero, y queda solo su Contexto dimensional.
+CTX_FINANCIERAS = ('financiera', 'deuda', 'inversion')
+
+
+def _trazo_tema(t, tam=18):
+    d = {'presupuestos': 'financiera'}.get(t, t)
+    cuerpo = DIM_TRAZO.get(d) or TEMA_TRAZO.get(t)
+    if not cuerpo or t not in TEMA_CORTO:
+        raise SystemExit('planisferio: el tema %s del portal no tiene su trazo o su nombre corto (TEMA_TRAZO y TEMA_CORTO)' % t)
+    return ('<svg class="pl-trazo" width="%d" height="%d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%s</svg>') % (tam, tam, cuerpo)
+
+
+def nav_ent(a, nom, actual=None, grande=False):
+    """La navegación entre los temas de una entidad, sin emojis y con el eje ambiental primero. En el portal va «grande»
+    (cada tema con su línea); en cada subpágina, compacta y arriba, con el tema de la página marcado."""
+    xs = []
+    for t, _ico, nombre, que in TEMAS:
+        eje = t == EJE
+        xs.append('<a class="pl-ent-a%s" href="%s"%s>%s<span><b>%s</b>%s%s</span></a>' % (
+            ' pl-ent-eje' if eje else '', subpagina(a, t), ' aria-current="page"' if t == actual else '', _trazo_tema(t, 22 if grande else 18),
+            html.escape(nombre if grande else TEMA_CORTO[t]),
+            '<em>%s</em>' % EJE_ROTULO if eje else '',
+            '<small>%s</small>' % html.escape(que) if grande else ''))
+    return '<nav class="pl-ent-nav%s" aria-label="Los temas de %s">%s%s</nav>' % (
+        ' pl-ent-nav-g' if grande else '', html.escape(nom),
+        '' if grande else '<a class="pl-ent-a pl-ent-portal" href="%s"><span><b>%s</b></span></a>' % (portal(a), html.escape(nom)),
+        ''.join(xs))
 
 
 def subpagina(a, tema):
@@ -1895,6 +1945,9 @@ def _ctx_portal(i, a, nom):
     cuenta y de resultados en el Auditor de entes."""
     import dimension_social as dso
     xs, (ra, rt) = _ctx(i)
+    if i not in CTX_FINANCIERAS:
+        return '<p class="pl-ctx-l"><b>En el país:</b> %s</p>' % ' '.join(
+            '<a href="%s">🧭 Contexto dimensional · %s ➔</a>' % (arch, html.escape(t)) for arch, t in xs)
     return ('<p class="pl-ctx-l"><b>En el país y en sus cuentas:</b> %s <a href="%s">📊 %s ➔</a> '
             '<a href="%s">🏢 El estado de cuenta y de resultados de %s ➔</a></p>') % (
         ' '.join('<a href="%s">🧭 Contexto dimensional · %s ➔</a>' % (arch, html.escape(t)) for arch, t in xs),
@@ -3132,7 +3185,8 @@ def pagina_portal(base, ref, e, padron, prev, sig, iv, dv):
     # El contador va dentro de los presupuestos.
     rit = next(x for x in temas if x['id'] == 'ritmo')
     temas.remove(rit)
-    temas[0]['bloque'] += '<h3 class="pl-sub-tit">Su contador</h3>' + rit['bloque']
+    next(x for x in temas if x['id'] == 'presupuestos')['bloque'] += '<h3 class="pl-sub-tit">Su contador</h3>' + rit['bloque']
+    temas.sort(key=lambda x: [t[0] for t in TEMAS].index(x['id']) if x['id'] in [t[0] for t in TEMAS] else 99)
     if [x['id'] for x in temas] != [t[0] for t in TEMAS]:
         raise SystemExit('planisferio: los temas del portal no son los de TEMAS')
     with open(os.path.join(RAIZ, 'assets', 'auditor', 'js', 'planisferio.js'), encoding='utf-8') as f:
@@ -3145,8 +3199,8 @@ def pagina_portal(base, ref, e, padron, prev, sig, iv, dv):
     out = [dict(comun, **{
         'archivo': portal(a), 'padre': (ARCHIVO, 'Planisferio'),
         'icono': '📍', 'titulo': nom, 'lema': 'Su portal en el Planisferio',
-        'entrada': ('El mapa de los municipios de %s y sus cuentas, uno por uno. Lo demás va en sus tarjetas, cada una con su página: sus tres presupuestos, su deuda, '
-                    'su inversión, su congreso, su Poder Judicial, su salud pública, su pobreza, su administración pública, sus recursos naturales y sus leyes del dinero. '
+        'entrada': ('El mapa de los municipios de %s y sus cuentas, uno por uno. Lo demás va en sus temas, cada uno con su página: sus recursos naturales, que son el eje rector, '
+                    'sus tres presupuestos, su deuda, su inversión, su congreso, su Poder Judicial, su salud pública, su pobreza, su administración pública y sus leyes del dinero. '
                     'Cada cifra sale de la base de la Enciclopedia, con su fuente oficial y su etiqueta.' % nom),
         'secciones': ([
             {'id': 'mapa-municipios',
@@ -3161,8 +3215,8 @@ def pagina_portal(base, ref, e, padron, prev, sig, iv, dv):
                        ('' if g else 'El mapa de sus municipios, con el Marco Geoestadístico del INEGI, llega en una próxima entrega del Planisferio, entidad por entidad.')),
              'tarjetas': [], 'bloque': tabla},
             {'id': 'temas', 'titulo': 'Todo lo demás de %s, en sus tarjetas' % nom,
-             'texto': 'Cada tarjeta abre su página, con sus cifras, sus fuentes y lo que no dicen.',
-             'tarjetas': tarjetas},
+             'texto': 'Cada tema abre su página, con sus cifras, sus fuentes y lo que no dicen. Empieza por el ambiental, el eje rector.',
+             'tarjetas': [], 'bloque': nav_ent(a, nom, grande=True)},
             {'id': 'otras-entidades', 'titulo': 'Otras entidades', 'sin_cab': True, 'texto': '', 'tarjetas': [], 'bloque': saltos},
         ]})]
     for x in temas:
@@ -3175,9 +3229,9 @@ def pagina_portal(base, ref, e, padron, prev, sig, iv, dv):
             'menu': t[2],
             'icono': t[1], 'titulo': '%s: %s' % (nom, t[2][0].lower() + t[2][1:]) if x['id'] != 'dimensiones' else '%s: sus cuentas y sus otras dimensiones' % nom,
             'lema': 'Su portal en el Planisferio', 'entrada': x['texto'],
-            'secciones': [dict(x, texto=''),
-                          {'id': 'otros-temas', 'titulo': 'Los demás temas de %s' % nom, 'texto': '',
-                           'tarjetas': [y for y in tarjetas if y[3] != subpagina(a, x['id'])]}],
+            # Ronda 99F: la rejilla de once tarjetas al pie se cambió por la barra compacta de arriba (nav_ent()).
+            'antes': comun['antes'] + '\n      ' + nav_ent(a, nom, actual=x['id']),
+            'secciones': [dict(x, texto='')],
         }))
     return out
 
