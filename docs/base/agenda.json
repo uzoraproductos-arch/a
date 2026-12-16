@@ -1,10 +1,13 @@
 {
  "que_es": "Lo que toca revisar de la base de datos. La escribe herramientas/fuentes.py --agenda en el flujo «Base al día».",
- "revisado": "2026-12-10",
+ "revisado": "2026-12-16",
  "toca": [
   "asociaciones-religiosas",
+  "rpu",
   "pef",
-  "efipem"
+  "salario-minimo",
+  "efipem",
+  "marco-geo"
  ],
  "fuentes": [
   {
@@ -13,7 +16,7 @@
    "quien": "SAT",
    "modo": "sola",
    "cada": "mensual",
-   "corte": "al 31 de octubre de 2026",
+   "corte": "al 30 de noviembre de 2026",
    "revisar": "",
    "toca": false,
    "script": "actualizar_69b.py",
@@ -25,7 +28,7 @@
    "quien": "SAT",
    "modo": "sola",
    "cada": "mensual",
-   "corte": "bajadas el 03-12-2026",
+   "corte": "bajadas el 16-12-2026",
    "revisar": "",
    "toca": false,
    "script": "anclar_listas.py",
@@ -37,7 +40,7 @@
    "quien": "Departamento del Tesoro de EE. UU. y Consejo de Seguridad de la ONU",
    "modo": "sola",
    "cada": "semanal",
-   "corte": "bajadas el 03-12-2026",
+   "corte": "bajadas el 16-12-2026",
    "revisar": "",
    "toca": false,
    "script": "anclar_listas.py",
@@ -159,7 +162,7 @@
    "cada": "trimestral",
    "corte": "al 30-06-2026",
    "revisar": "2026-12-15",
-   "toca": false,
+   "toca": true,
    "script": "anclar_rpu.py",
    "url": "https://www.disciplinafinanciera.hacienda.gob.mx/"
   },
@@ -189,7 +192,7 @@
   },
   {
    "id": "pld-inmobiliario",
-   "que": "Base antilavado: umbrales (art. 17), obligaciones (arts. 18 a 23) y sanciones (arts. 32 y 52 a 62) de la LFPIORPI, y calendario de sus Reglas de carácter general",
+   "que": "Base antilavado: el artículo 17 completo (todas sus fracciones, con sus umbrales), obligaciones (arts. 18 a 23) y sanciones (arts. 32 y 52 a 62) de la LFPIORPI, y calendario de sus Reglas de carácter general",
    "quien": "DOF (SHCP y Unidad de Inteligencia Financiera) y Cámara de Diputados",
    "modo": "mano",
    "cada": "anual",
@@ -222,6 +225,18 @@
    "toca": false,
    "script": "anclar_cpf_fraude.py",
    "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPF.pdf"
+  },
+  {
+   "id": "penal-riesgo",
+   "que": "El riesgo penal económico: CNPP (arts. 421 y 422), Código Penal Federal, CFF, LFPIORPI y LGRA, con la cita de cada artículo",
+   "quien": "Cámara de Diputados",
+   "modo": "mano",
+   "cada": "anual",
+   "corte": "cotejo del 2026-12-13",
+   "revisar": "2027-06-01",
+   "toca": false,
+   "script": "anclar_penal_riesgo.py",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/index.htm"
   },
   {
    "id": "sesnsp",
@@ -471,7 +486,7 @@
    "cada": "anual",
    "corte": "salario mínimo 2026",
    "revisar": "2026-12-15",
-   "toca": false,
+   "toca": true,
    "script": "calculadora_civica de audit-database.js",
    "url": "https://www.gob.mx/conasami"
   },
@@ -579,7 +594,7 @@
    "cada": "anual",
    "corte": "Marco Geoestadístico 2024",
    "revisar": "2026-12-15",
-   "toca": false,
+   "toca": true,
    "script": "integrar_mg_municipios.py",
    "url": "https://www.inegi.org.mx/temas/mg/"
   }
