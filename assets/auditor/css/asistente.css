@@ -734,6 +734,19 @@ html.pa-en-vista .pa-app-marco iframe { min-height: 420px; }
 .pa-patri-b code { overflow-wrap: anywhere; }
 [data-theme="dark"] .pa-patri-b { background: #142238; border-color: #2a3b57; border-left-color: #6f9cf0; }
 [data-theme="dark"] .pa-patri-b h4 { color: #e8eefa; }
+/* Ronda 99H: la Evaluación Territorial (tres ejes; el ambiental, eje rector, en verde). */
+.pa-ter-b h4 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pa-ter-b h4 small { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #1f6b45; }
+.pa-ter-ico { flex: none; }
+.pa-ter-amb { border-left-color: #2e7d57; }
+.pa-ter-amb h4 { color: #17553a; }
+.pa-ter-fis { border-left-color: #b9862a; }
+.pa-ter-b .pa-lista { margin: 0; padding-left: 18px; }
+.pa-ter-b .pa-lista li { margin: 4px 0; }
+.pa-ter-pasos { font-size: 16px; }
+[data-theme="dark"] .pa-ter-amb { border-left-color: #58c08f; }
+[data-theme="dark"] .pa-ter-amb h4, [data-theme="dark"] .pa-ter-b h4 small { color: #8fe0b8; }
+[data-theme="dark"] .pa-ter-fis { border-left-color: #e0b660; }
 /* Ronda 26 (26-11-2026): el indicador 3 del Sistema de Alertas en el expediente visual (ind3() de insp-visual.js). */
 .pv-i3 p { margin: 6px 0; overflow-wrap: anywhere; }
 .pv-i3 b.pv-verde { color: #15803d; }

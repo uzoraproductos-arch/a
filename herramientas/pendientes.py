@@ -499,6 +499,10 @@ def recolectar():
     import auditorias_base
     for x in auditorias_base.pendientes():
         out.append(e(x['id'], x['tema'], x['que'], x['porque'], x['responsable'], x['enlace'], x['enlace_txt'], x['aparece']))
+    # Ronda 99H: lo que la Evaluación Territorial no puede afirmar (el uso de suelo de cada municipio).
+    import territorial
+    for x in territorial.pendientes():
+        out.append(e(x['id'], x['tema'], x['que'], x['porque'], x['responsable'], x['enlace'], x['enlace_txt'], x['aparece']))
     import padron_sat
     for x in padron_sat.pendientes():
         out.append(e(x['id'], x['tema'], x['que'], x['porque'], x['responsable'] or PLATAFORMA, x['enlace'], x['enlace_txt'], x['aparece']))

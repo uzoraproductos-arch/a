@@ -133,6 +133,7 @@ def main():
     # Ronda 59: las respuestas de despacho de los temas troncales (ningún número fuera de la base; la pregunta amplia y las que no lo son) y los chips de seguimiento.
     revisiones.append(('los temas troncales en el chat', lambda: corre('troncales.py', '--prueba')))
     revisiones.append(('el Auditor frente a una IA general', lambda: corre('diferencia.py', '--prueba')))
+    revisiones.append(('la Evaluación Territorial de Inversión', lambda: corre('territorial.py', '--prueba')))
     revisiones.append(('la identidad en buscadores y redes', lambda: corre('marca_google.py', '--prueba')))
     # Ronda 71: títulos, descripciones y datos estructurados (JSON válido, sin números de fuera, canónicas y og:image en su lugar).
     revisiones.append(('lo que leen los buscadores', lambda: corre('prueba_seo.py')))
