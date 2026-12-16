@@ -294,7 +294,7 @@
 /* La barra izquierda fija desde 981 px. */
 /* Escritorio ancho (1100 px o más): centro y Mesa de Trabajo, lado a lado; la mesa se puede ocultar. */
 @media (min-width: 1100px) {
-  .avb { display: grid; grid-template-columns: minmax(0, 1fr) 316px; align-items: start; }
+  .avb { display: grid; grid-template-columns: minmax(0, 1fr) clamp(316px, 26vw, 372px); align-items: start; }
   .avb.avb-sin-mesa { grid-template-columns: minmax(0, 1fr); }
   .avb.avb-sin-mesa .avb-mesa { display: none; }
   .avb-mesa { position: sticky; top: 0; min-height: 100vh; max-height: 100vh; overflow-y: auto; }
@@ -302,7 +302,7 @@
 /* Menos de 1100 px: la mesa es un cajón que entra por la derecha. */
 @media (max-width: 1099px) {
   .avb-mesa {
-    position: fixed; top: 0; right: 0; bottom: 0; z-index: 40; width: min(360px, 92vw); overflow-y: auto;
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 40; width: min(372px, 92vw); overflow-y: auto;
     transform: translateX(100%); visibility: hidden; transition: transform .2s ease-out, visibility 0s linear .2s; box-shadow: -8px 0 30px rgba(9, 28, 66, .18);
   }
   .avb.avb-mesa-abierta .avb-mesa { transform: none; visibility: visible; transition: transform .2s ease-out; }
