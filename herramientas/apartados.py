@@ -8047,7 +8047,7 @@ def _pagina(a, sello):
     # Cada pagina de la Enciclopedia se pregunta al Auditor en su modo (29-10-2026).
     import modos
     if a['archivo'] != ENCICLOPEDIA and (ENCICLOPEDIA in padre or a['archivo'] in modos.ENCICLOPEDIA_EXTRA
-                                         or __import__('traslado').dim_de(a['archivo'])):
+                                         or __import__('traslado').dim_de(a['archivo']) or a['archivo'] in modos.MODO_FIJO):
         migas = re.sub(r'<[^>]+>', '', padre + a['menu'])
         enl_auditor = modos.enlace(a['archivo'], migas, re.sub('<[^>]+>', '', a['menu']))
         if a.get('auditor_pie'):

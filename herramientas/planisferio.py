@@ -89,6 +89,7 @@ DIMENSIONES = [
 
 # Ronda 31 (27-11-2026): cada dimensión es una tarjeta cerrada con su ícono de trazo (sin emojis) y su línea corta.
 # **Una dimensión nueva necesita aquí su trazo y su línea**, o la generación se detiene (pagina_mapa()).
+EJE = 'ambiental'      # Ronda 99E: el eje rector del Planisferio (su tarjeta va primero y el mapa abre el Auditor en el modo Ambientalista)
 DIM_TRAZO = {
     'financiera': '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
     'deuda': '<path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/>',
@@ -1505,9 +1506,13 @@ def pagina_mapa(base, ref, tres, padron, cuenta, cuanto='', origenes=''):
             raise SystemExit('planisferio: la dimensión %s no tiene su trazo o su línea corta (DIM_TRAZO y DIM_CORTA)' % i)
         # Ronda 65 (04-12-2026, decisión del autor): la tarjeta lleva solo el nombre. Su línea corta queda de ayuda al pasar el
         # cursor, y la descripción y el número de lentes se leen dentro, en el encabezado del panel (len_txt()).
-        dims.append('<button type="button" class="pl-dim%s" aria-expanded="false" aria-controls="plTablero" data-dim="%s" title="%s">'
-                    '<span class="pl-dim-ico" aria-hidden="true">%s</span><span class="pl-dim-n">%s</span></button>' % (
-                        '' if pinta else ' pl-dim-prox', i, html.escape(DIM_CORTA[i], quote=True), trazo(i), nom))
+        # Ronda 99E (decisión del autor): la dimensión ambiental es el eje rector: su tarjeta va primero y lo dice. Las diez
+        # dimensiones, sus lentes y su orden interno (DIMENSIONES) no cambian.
+        eje = i == EJE
+        dims.insert(0 if eje else len(dims), '<button type="button" class="pl-dim%s%s" aria-expanded="false" aria-controls="plTablero" data-dim="%s" title="%s">'
+                    '<span class="pl-dim-ico" aria-hidden="true">%s</span><span class="pl-dim-n">%s%s</span></button>' % (
+                        '' if pinta else ' pl-dim-prox', ' pl-dim-eje' if eje else '', i, html.escape(DIM_CORTA[i], quote=True), trazo(i), nom,
+                        '<small class="pl-dim-eje-t">Eje rector</small>' if eje else ''))
     otras = ''.join('<li><span aria-hidden="true">%s</span> <b>%s.</b> %s <a href="%s">Ya está en la Enciclopedia ➔</a></li>' % (
         ico, nom, que, ir) for _, ico, nom, que, ir, _, pinta in DIMENSIONES if ir and not pinta)
     pintadas = [d for d in DIMENSIONES if d[6]]
@@ -1769,7 +1774,8 @@ def pagina_mapa(base, ref, tres, padron, cuenta, cuanto='', origenes=''):
     return [{
         'archivo': ARCHIVO, 'menu': 'Planisferio', 'menu_archivo': ARCHIVO,
         'icono': '🗺️', 'titulo': 'Planisferio', 'lema': 'México en un mapa: cada entidad, cada municipio, cada peso',
-        'entrada': 'El dinero público tiene domicilio: ve directo a un estado o municipio, o abre una dimensión. Cada cifra, con su fuente oficial.',
+        'entrada': ('El dinero público tiene domicilio, y ese domicilio es un territorio: empieza por la dimensión ambiental, el eje del mapa, '
+                    'abre otra o ve directo a un estado o municipio. Cada cifra, con su fuente oficial.'),
         # La imagen del encabezado (pedido del autor, 04-11-2026): el paisaje al
         # frente y la persona que lo mira, en sombra. planisferio.css la pone.
         'fondo': 'assets/auditor/img/planisferio-paisaje.webp', 'rubro': 'planisferio',

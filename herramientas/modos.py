@@ -77,9 +77,18 @@ PREGUNTA = {'descarga-los-datos.html': 'Descarga los datos',
             'herramienta-ambiente.html': 'Costo ambiental',
             # Ronda 85: la Estación conserva la pregunta de la Calculadora Cívica (está en el banco).
             'herramienta-calculadora.html': 'Abre la calculadora cívica',
+            # Ronda 99E: el Planisferio abre el Auditor en el modo Ambientalista (MODO_FIJO), con una pregunta del banco que el
+            # chat contesta con el propio mapa, en su dimensión ambiental.
+            'planisferio.html': '¿Dónde están los acuíferos en déficit en el mapa?',
             'preguntas-frecuentes.html': 'Preguntas frecuentes',
             # Ronda 83: «Simulador» a secas llevaba a otra página; esta pregunta sí abre el simulador del Paquete (está en el banco).
             'numeros-paquete-2027-simulador.html': '¿A dónde va el déficit si fallan los supuestos del Paquete 2027?'}
+
+
+# Ronda 99E (decisión del autor, 15-12-2026): el Planisferio se vincula al modo Ambientalista, su eje rector («si no hay
+# medio ambiente, no hay cómo se desenvuelva todo lo demás»), como el Noticiero al Periodista. Solo la portada del mapa:
+# cada página de una dimensión conserva el modo que le da REGLAS. El modo cambia la forma, nunca los datos.
+MODO_FIJO = {'planisferio.html': 'ambientalista'}
 
 
 def enlace(archivo, migas, titulo):
@@ -87,7 +96,7 @@ def enlace(archivo, migas, titulo):
     Enciclopedia: abre el chat en su modo con la pregunta escrita y lista para confirmar (Ronda 48, `&listo=1`: no se
     envía ni gasta tokens hasta que el lector la confirma)."""
     from urllib.parse import quote
-    m = modo_pagina(archivo, migas)
+    m = MODO_FIJO.get(archivo) or modo_pagina(archivo, migas)
     titulo = PREGUNTA.get(archivo, titulo)
     return ('<a class="apartado-auditor" href="herramienta-inspector-pregunta.html?modo=%s&amp;q=%s&amp;listo=1" data-modo="%s">'
             '<span aria-hidden="true">%s</span><span>Pregúntale al Auditor · <b>Modo %s</b></span></a>' % (m, quote(titulo), m, MODOS_ICONO[m], MODOS_NOMBRE[m]))

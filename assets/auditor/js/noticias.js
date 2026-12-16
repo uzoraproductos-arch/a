@@ -39,9 +39,14 @@
      («Seguimiento y puntos ciegos»), y la que no está en una vista se abre sola, por su ancla (hemeroteca, cómo
      trabajamos, réplica y postura). La barra tiene solo las vistas; una vista de otra página es una liga normal. */
   var juntas = [].slice.call(document.querySelectorAll('.nt-diario [data-nt-vista]'));
+  /* Ronda 99E: dentro de una vista con varias secciones se ve una a la vez; las píldoras (.nt-pils) eligen cuál. */
+  var pils = [].slice.call(document.querySelectorAll('.nt-pils a[data-nt-pil]'));
   function activa(sec) {
     var v = sec.getAttribute('data-nt-vista');
-    juntas.forEach(function (s) { s.hidden = s.getAttribute('data-nt-vista') !== v; });
+    juntas.forEach(function (s) { s.hidden = s.getAttribute('data-nt-vista') !== v || (s.classList.contains('nt-sec') && s !== sec); });
+    pils.forEach(function (a) {
+      if (a.getAttribute('data-nt-pil') === sec.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
     tabs.forEach(function (a) {
       if (a.getAttribute('data-nt-ver') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });

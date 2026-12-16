@@ -495,6 +495,10 @@ def recolectar():
     import penal_riesgo
     for x in penal_riesgo.pendientes():
         out.append(e(x['id'], x['tema'], x['que'], x['porque'], x['responsable'], x['enlace'], x['enlace_txt'], x['aparece']))
+    # Ronda 99E: lo que la Oleada 2 de Auditorías en imágenes todavía no puede afirmar (auditorias_base.pendientes()).
+    import auditorias_base
+    for x in auditorias_base.pendientes():
+        out.append(e(x['id'], x['tema'], x['que'], x['porque'], x['responsable'], x['enlace'], x['enlace_txt'], x['aparece']))
     import padron_sat
     for x in padron_sat.pendientes():
         out.append(e(x['id'], x['tema'], x['que'], x['porque'], x['responsable'] or PLATAFORMA, x['enlace'], x['enlace_txt'], x['aparece']))

@@ -677,9 +677,17 @@ body.nt-papel .f3-b:focus-visible, body.nt-papel .f3-q:focus-visible, body.nt-pa
 .nt-vistas a:hover { background: #f5efe3; }
 .nt-vistas a[aria-current="page"] { border-bottom-color: #9e1f18; color: #9e1f18; }
 .nt-vistas a:focus-visible { outline: 2px solid #9e1f18; outline-offset: -2px; }
-.nt-vista-ix { margin: 0 0 18px; font-size: 16px; color: #57534e; }
-.nt-vista-ix[hidden] { display: none; }
-.nt-vista-ix a { display: inline-flex; align-items: center; min-height: 44px; color: #121212; }
+/* Ronda 99E: las partes de «Seguimiento y puntos ciegos» van en píldoras, una a la vez; en celular, una tira que se desliza. */
+.nt-pils { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.nt-pils[hidden] { display: none; }
+.nt-pils a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid #a8a29e; border-radius: 999px; background: transparent; color: #121212; font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.nt-pils a:hover, .nt-pils a:focus-visible { border-color: #121212; }
+.nt-pils a[aria-current] { background: #121212; border-color: #121212; color: #faf7f0; }
+.nt-diario:not(.nt-tabs) .nt-pils a[aria-current] { background: transparent; color: #121212; border-color: #a8a29e; }
+@media (max-width: 760px) {
+  .nt-pils { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+  .nt-pils a { flex: none; }
+}
 .nt-tabs .nt-sec + .nt-sec:not([hidden]) { padding-top: 20px; border-top: 3px double #121212; }
 @media (max-width: 760px) {
   body.nt-papel .nt-ix-lista .nt-ix-ult { grid-template-columns: minmax(0, 1fr); }
