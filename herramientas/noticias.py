@@ -598,11 +598,14 @@ def construir(base, ref, archivo=DIARIO):
     else:
         nav = '\n'.join('    <a href="%s#%s" data-nt-ver="%s"%s>%s</a>' % ('' if pag == archivo else pag, v, v, ' aria-current="page"' if pag == archivo else '', n)
                         for n, pag, v, _s in VISTAS)
-    # Dentro de una vista con varias secciones, una línea para saltar entre ellas.
+    # Ronda 99E: dentro de una vista con varias secciones se ve una a la vez, con píldoras (como las sub-vistas de la Estación
+    # Ciudadana, Ronda 95). El ancla de cada píldora es el id de su sección, así que toda liga de adentro (#puntos-ciegos,
+    # #ciego-<id>, #promesa-<id>, #agenda) abre la suya; sin JavaScript se ven todas, una tras otra, y las píldoras son ligas.
     juntas = next((secs for _n, pag, _v, secs in VISTAS if pag == archivo and len(secs) > 1), ())
-    indice = ('<p class="nt-vista-ix" data-nt-vista="%s"><span>En esta vista:</span> %s</p>\n' % (
-        vista_de(juntas[0]), ' <span aria-hidden="true">·</span> '.join(
-            '<a href="#%s">%s</a>' % (i, n) for i, _ico, n, _t, _e in mias if i in juntas))) if juntas else ''
+    indice = ('<nav class="nt-pils" data-nt-vista="%s" aria-label="Las partes de esta vista">\n%s\n</nav>\n' % (
+        vista_de(juntas[0]), '\n'.join(
+            '    <a href="#%s" data-nt-pil="%s"%s>%s</a>' % (i, i, ' aria-current="true"' if i == juntas[0] else '', n)
+            for i, _ico, n, _t, _e in mias if i in juntas))) if juntas else ''
     cuerpos = {
         'portada': ('<div id="noticiasPortada" class="nt-portada-raiz"><noscript><p>La portada necesita JavaScript.</p></noscript></div>'),
         'verifica': insp_nota.construir(base, ref) +

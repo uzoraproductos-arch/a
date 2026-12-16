@@ -45,12 +45,15 @@
     /* Ronda 48: las «Ideas para preguntar», dentro de la caja. Cada modo (menos el Inspector) trae doce en el HTML; se
        ven cuatro, y «Refrescar» pasa al lote que sigue (con tres lotes, nunca repite el inmediato anterior). */
     var idCaja = document.getElementById('avbIdeas'), idRef = document.getElementById('avbIdeasRef'), idLote = {}, idModo = '';
+    var idBtn = document.getElementById('avbIdeasBtn');
     function ideas(m, avanza) {
       if (!idCaja) return;
       var n = parseInt(idCaja.getAttribute('data-lote'), 10) || 4, mias = idCaja.querySelectorAll('li[data-avb-idea="' + m + '"]');
       idModo = m;
-      idCaja.hidden = !mias.length;
-      if (!mias.length) return;
+      /* Ronda 99E: el bloque es uno solo. En el Inspector no hay ideas del modo: queda la pregunta que rota, sin la lista. */
+      idCaja.classList.toggle('avb-ideas-solo', !mias.length);
+      if (idBtn) idBtn.disabled = !mias.length;
+      if (!mias.length) { ideasAbre(false); return; }
       var lotes = Math.ceil(mias.length / n);
       if (avanza) idLote[m] = ((idLote[m] || 0) + 1) % lotes;
       var k = idLote[m] || 0;
@@ -61,7 +64,6 @@
     if (idRef) idRef.addEventListener('click', function () { if (idModo) ideas(idModo, true); });
     /* Ronda 78: «Ideas para preguntar» es un vínculo: plegado al entrar, y al tocarlo abre la lista con «Refrescar».
        Tras elegir una idea se vuelve a plegar. Sin JavaScript la lista queda a la vista. */
-    var idBtn = document.getElementById('avbIdeasBtn');
     function ideasAbre(si) {
       if (!idCaja || !idBtn) return;
       idCaja.classList.toggle('avb-ideas-cerrada', !si);
@@ -459,7 +461,8 @@
       if (pieMq.addEventListener) pieMq.addEventListener('change', piePon); else if (pieMq.addListener) pieMq.addListener(piePon);
     }
 
-    /* Las preguntas de la entrada y las de ejemplo, una cada 4 s. */
+    /* Las preguntas de la entrada y las de ejemplo, una cada 4 s. Ronda 99E: viven en la caja, en el renglón de «Ideas para
+       preguntar»; con la lista del modo abierta el renglón se oculta (auditor-bento.css) y no hace falta detenerlo. */
     var rota = document.getElementById('avbRota'), rq = rota ? rota.querySelectorAll('li') : [], ri = 0, rt = 0, pausa = false;
     if (rq.length > 1 && !quieto()) {
       rota.classList.add('avb-rota-viva');

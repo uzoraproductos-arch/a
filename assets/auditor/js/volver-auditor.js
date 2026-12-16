@@ -107,7 +107,10 @@
     if (document.querySelector('.av-volver')) return;
     var caja = document.createElement('div');
     caja.className = 'av-volver' + (platica ? '' : ' av-volver-sutil');
-    caja.innerHTML = '<a class="av-volver-ir" href="' + CHAT + '">' +
+    /* Ronda 99E: desde el Planisferio, «Preguntar al Auditor» abre el modo Ambientalista (su eje rector); una plática
+       guardada vuelve tal como estaba. */
+    var enPl = !platica && /(^|\/)planisferio(-[^\/]*)?\.html$/.test(location.pathname);
+    caja.innerHTML = '<a class="av-volver-ir" href="' + CHAT + (enPl ? '?modo=ambientalista' : '') + '">' +
       '<span class="av-volver-ico">' + (platica ? ICO_VUELVE : ICO_PREGUNTA) + '</span>' +
       (platica ? '<span><b>Volver a tu plática en el Auditor</b><small>Sigue tal como la dejaste</small></span>'
                : '<span><b>Preguntar al Auditor</b></span>') + '</a>' +

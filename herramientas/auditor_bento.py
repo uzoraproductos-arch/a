@@ -10,7 +10,8 @@ Ronda 24 (25-11-2026, decisión del autor): **la Estación de Auditoría en tres
 - **Centro**: el Auditor, con la imagen de la entrada de fondo bajo un velo claro (su huella es la de
   acceso.FOTO_ENTRADA), una barra fina (insignia y «Herramientas» / «Ocultar herramientas»), el encabezado editorial (logo,
   «¿Quiénes somos?» de acceso.QUIENES_ENTRADA y las preguntas de acceso.PREGUNTAS_ENTRADA, una cada 4 s: **se cambian
-  allá, nunca aquí**), la única caja (con «Probar XML de muestra», que arma en el navegador un CFDI ficticio con RFC
+  allá, nunca aquí**; desde la Ronda 99E «¿Quiénes somos?» ya no se pinta: lo abre el logo, y las preguntas que rotan
+  viven dentro de la caja, en el mismo bloque de «Ideas para preguntar»), la única caja (con «Probar XML de muestra», que arma en el navegador un CFDI ficticio con RFC
   genéricos del SAT), los ejemplos, la plática y el lector local.
 - **Derecha, la Mesa de Trabajo**: «Herramientas» (los accesos destacados y, desde la Ronda 73, todos los servicios por familia, _todos(); los accesos van con los dos pilares al frente y su etiqueta, leída de
   monetizacion.PRECIO_FUNDADOR, y el resumen de planes). Ronda 90: es una sola vista, con el título «Herramientas»; el
@@ -346,44 +347,45 @@ def _barra():
 
 
 def _cab():
+    """Ronda 99E: el encabezado es solo el título. «¿Quiénes somos?» ya no va como recuadro (lo abre el logo de la barra):
+    su texto, que sigue siendo acceso.QUIENES_ENTRADA, queda en la página, oculto, para que apartados.js lo sume a la
+    presentación. Las preguntas que rotan se mudaron a la caja, junto a las «Ideas para preguntar» (_ideas())."""
     import acceso
-    pre = '\n'.join('            <li><button type="button" class="avb-rota-q" data-avb-q="%s">%s</button></li>' % (_e(q), html.escape(q))
-                    for q in list(acceso.PREGUNTAS_ENTRADA) + [c for c in CHIPS if c not in acceso.PREGUNTAS_ENTRADA])
     return '''<header class="avb-cab">
         <div class="avb-cab-tit">
           <img src="assets/auditor/img/logo-auditavision.svg" alt="" width="100" height="79">
           <h1 class="avb-tit" id="avbTit">%s</h1>
         </div>
-        <details class="avb-quienes" id="avbQuienes" open>
-          <summary><h2>¿Quiénes somos?</h2></summary>
-          <p>%s</p>
-        </details>
-        <div class="avb-rota" id="avbRota">
-          <p class="avb-rota-et" id="avbRotaEt">Pregúntale al Auditor</p>
-          <ul aria-labelledby="avbRotaEt">
-%s
-          </ul>
-        </div>
-      </header>''' % (html.escape(TITULO), html.escape(acceso.QUIENES_ENTRADA), pre)
+        <div id="avbQuienes" hidden><p>%s</p></div>
+      </header>''' % (html.escape(TITULO), html.escape(acceso.QUIENES_ENTRADA))
 
 
 def _ideas(ini):
-    """Ronda 48: las «Ideas para preguntar», dentro de la caja. Van todas en el HTML, con su modo; se ven las cuatro
-    primeras del modo con el que abre y auditor-bento.js enseña las del modo elegido y las rota con «Refrescar».
-    Ronda 78: el título es un vínculo (#avbIdeasBtn) que abre y cierra la lista junto con «Refrescar»; con JavaScript
-    abre plegado (auditor-bento.js pone avb-ideas-cerrada) y sin él la lista queda a la vista."""
+    """Ronda 99E: un solo bloque de sugerencias, dentro de la caja y junto a «¿Qué quieres auditar hoy?». Cerrado (así
+    abre, con JavaScript) enseña en un renglón el vínculo «Ideas para preguntar» y una pregunta que rota: las de
+    acceso.PREGUNTAS_ENTRADA (se cambian allá) y luego CHIPS. Al tocar el vínculo, el renglón que rota cede su lugar a
+    las cuatro ideas del modo (IDEAS, Ronda 48) con «Refrescar»: nunca se ven las dos listas a la vez. En el Inspector
+    no hay ideas del modo: queda solo la pregunta que rota. Sin JavaScript se ven las cuatro ideas del modo inicial."""
+    import acceso
+    pre = '\n'.join('              <li><button type="button" class="avb-rota-q" data-avb-q="%s">%s</button></li>' % (_e(q), html.escape(q))
+                    for q in list(acceso.PREGUNTAS_ENTRADA) + [c for c in CHIPS if c not in acceso.PREGUNTAS_ENTRADA])
     lis = '\n'.join('            <li data-avb-idea="%s"%s><button type="button" data-avb-q="%s">%s</button></li>' % (
         m, '' if m == ini and k < IDEAS_LOTE else ' hidden', _e(q), html.escape(q))
         for m in [x[0] for x in SEGMENTOS if x[0] in IDEAS] for k, q in enumerate(IDEAS[m]))
-    return '''        <div class="avb-ideas" id="avbIdeas" data-lote="%d"%s>
+    return '''        <div class="avb-ideas" id="avbIdeas" data-lote="%d">
           <div class="avb-ideas-cab">
             <button type="button" class="avb-ideas-abre" id="avbIdeasBtn" aria-expanded="true" aria-controls="avbIdeasL"><span id="avbIdeasT">Ideas para preguntar</span>%s</button>
+            <div class="avb-rota" id="avbRota">
+              <ul aria-labelledby="avbIdeasT">
+%s
+              </ul>
+            </div>
             <button type="button" class="avb-ideas-ref" id="avbIdeasRef" title="Ver otras cuatro preguntas de este modo">%s<span>Refrescar</span></button>
           </div>
           <ul class="avb-ideas-l" id="avbIdeasL" aria-labelledby="avbIdeasT">
 %s
           </ul>
-        </div>''' % (IDEAS_LOTE, '' if ini in IDEAS else ' hidden', ico('abajo', 16), ico('refresca', 16), lis)
+        </div>''' % (IDEAS_LOTE, ico('abajo', 16), pre, ico('refresca', 16), lis)
 
 
 def _caja():
@@ -396,6 +398,7 @@ def _caja():
     return '''<form class="avb-box" id="avbForm" autocomplete="off" aria-labelledby="avbCajaT">
         <p class="avb-caja-t" id="avbCajaT"><span id="avbCajaTx">¿Qué quieres auditar hoy?</span><button type="button" class="avb-caja-flecha" id="avbCajaBtn" aria-controls="avbCajaCuerpo" aria-expanded="true" aria-label="Mostrar u ocultar la caja de pregunta">%s</button></p>
         <div class="avb-box-cuerpo" id="avbCajaCuerpo">
+%s
         <div class="avb-box-arriba">
           <div class="avb-seg" role="group" aria-label="Modo del Auditor">
 %s
@@ -416,10 +419,9 @@ def _caja():
         </div>
         <p class="avb-lista" id="avbLista" role="status" hidden>%s<span></span></p>
         <p class="avb-costo" id="avbCosto" aria-live="polite"></p>
-%s
         </div>
-      </form>''' % (ico('abajo'), seg, html.escape(next(p for m, _i, _n, p in SEGMENTOS if m == ini)), ico('clip'), ACEPTA, ico('matraz'), ico('flecha'),
-                   ico('check', 16), _ideas(ini))
+      </form>''' % (ico('abajo'), _ideas(ini), seg, html.escape(next(p for m, _i, _n, p in SEGMENTOS if m == ini)), ico('clip'), ACEPTA, ico('matraz'), ico('flecha'),
+                   ico('check', 16))
 
 
 def _chat(chat):

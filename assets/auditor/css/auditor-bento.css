@@ -56,27 +56,19 @@
   border: 1px solid #cfe6d8; background: #f1faf4; color: #1d6a3d; font-size: 14px; font-weight: 600;
 }
 .avb-tit { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 34px; line-height: 1.15; color: #ffffff; text-shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 2px 14px rgba(5, 16, 40, .6); }
-.avb-quienes {
-  padding: 18px 24px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 14px; background: rgba(9, 28, 66, .58);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-}
-.avb-quienes > summary { list-style: none; cursor: default; pointer-events: none; }
-.avb-quienes > summary::-webkit-details-marker { display: none; }
-.avb-quienes h2 { margin: 0 0 6px; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: #c9d6f2; }
-.avb-quienes p { margin: 0; font-size: 17px; line-height: 1.65; color: #f4f7ff; }
-.avb-rota { padding: 12px 20px; border-left: 4px solid var(--avb-oro); border-radius: 0 12px 12px 0; background: rgba(9, 28, 66, .6); }
-.avb-rota-et { margin: 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #f3d77a; font-weight: 700; }
-.avb-rota ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 2px; }
+/* Ronda 99E: «¿Quiénes somos?» ya no es un recuadro (lo abre el logo de la barra) y las preguntas que rotan viven en la
+   caja, en el renglón de «Ideas para preguntar»: una a la vez, como liga. */
+.avb-rota { flex: 1 1 240px; min-width: 0; padding: 0 0 0 12px; border-left: 3px solid var(--avb-oro); }
+.avb-rota ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .avb-rota-viva li { display: none; }
-/* Ronda 26C: desde el primer cuadro solo se ve la primera pregunta (antes de que el script las haga rotar); con
-   movimiento reducido no rotan y se ven todas. */
-@media (prefers-reduced-motion: no-preference) { .avb-rota:not(.avb-rota-viva) li:not(:first-child) { display: none; } }
+/* Desde el primer cuadro solo se ve la primera pregunta (antes de que el script las haga rotar). */
+.avb-rota:not(.avb-rota-viva) li:not(:first-child) { display: none; }
 .avb-rota-viva li.avb-rota-on { display: block; animation: avb-entra .35s ease-out; }
 .avb-rota-q {
   display: block; width: 100%; min-height: 44px; padding: 6px 0; border: 0; background: transparent; text-align: left; cursor: pointer;
-  font: inherit; font-size: 17px; font-weight: 600; color: #ffffff;
+  font: inherit; font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--avb-tinta);
 }
-.avb-rota-q:hover, .avb-rota-q:focus-visible { color: #f3d77a; text-decoration: underline; }
+.avb-rota-q:hover, .avb-rota-q:focus-visible { color: var(--avb-azul); text-decoration: underline; }
 @keyframes avb-entra { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
 /* La única caja. */
@@ -319,7 +311,6 @@
 .avb-mesa-x-tx { display: none; }
 @media (max-width: 980px) {
   .avb-lienzo { padding: 24px 16px 48px; gap: 22px; }
-  .avb-rota { padding: 10px 16px; }
   .avb-box { padding: 14px 14px; }
   .avb-barra { padding: 8px 16px; }
   /* Ronda 34: en celular la franja es la billetera; la insignia y el botón de la Mesa viven en el menú. */
@@ -342,9 +333,7 @@
   .avb-velo { display: none; }
   /* Ronda 45: la portada en celular va limpia. «¿Quiénes somos?» lo abre el logo de la barra (apartados.js lo suma a su
      presentación) y la caja abre plegada: su título es el botón, con la flecha a la derecha (auditor-bento.js). */
-  .avb-quienes { display: none; }
   .avb-cab { margin-top: 22px; }
-  .avb-rota { margin-top: 26px; }
   .avb:not(.avb-hay) .avb-caja-t { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; margin: 0 0 0 6px; cursor: pointer; }
   .avb:not(.avb-hay) .avb-caja-flecha { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--avb-tinta); cursor: pointer; }
   .avb-caja-flecha svg { transition: transform .2s ease-out; }
@@ -451,8 +440,15 @@
 
 /* Ronda 48: las «Ideas para preguntar», dentro de la caja (bajo el costo, tras una línea): cuatro a la vez, en 2 × 2;
    una columna hasta 640 px. Con una plática siguen ahí, compactas: una tira de pastillas que se desliza. */
-.avb-ideas { display: grid; gap: 10px; margin: 2px 6px 0; padding-top: 14px; border-top: 1px solid var(--avb-borde); min-width: 0; }
-.avb-ideas-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+/* Ronda 99E: el bloque sube junto al título de la caja y es uno solo: cerrado, el vínculo y la pregunta que rota en un
+   renglón; abierto, la lista del modo con «Refrescar» (la que rota se oculta: nunca dos listas a la vez). */
+.avb-ideas { display: grid; gap: 10px; margin: 0 6px 6px; padding-bottom: 8px; border-bottom: 1px solid var(--avb-borde); min-width: 0; }
+.avb-ideas-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.avb-ideas:not(.avb-ideas-cerrada) .avb-rota { display: none; }
+.avb-ideas-ref { margin-left: auto; }
+.avb-ideas-solo .avb-ideas-abre { cursor: default; color: var(--avb-gris, #5a6478); }
+.avb-ideas-solo .avb-ideas-abre svg { display: none; }
+.avb-ideas-solo .avb-ideas-abre:hover span { text-decoration: none; }
 /* Ronda 78: el título es un vínculo que abre y cierra la lista junto con «Refrescar». */
 .avb-ideas-abre {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px 6px 0; border: 0; background: transparent;
@@ -476,7 +472,8 @@
   transition: border-color .15s, background .15s;
 }
 .avb-ideas-l button:hover, .avb-ideas-l button:focus-visible { border-color: var(--avb-azul); background: #ffffff; }
-.avb-hay .avb-ideas { gap: 4px; margin-top: 0; padding-top: 4px; }
+.avb-hay .avb-ideas { gap: 4px; margin: 0 6px; padding-bottom: 4px; }
+.avb-hay .avb-rota { display: none; }
 .avb-hay .avb-ideas-l { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
 .avb-hay .avb-ideas-l li { flex: none; }
 .avb-hay .avb-ideas-l button { min-height: 44px; padding: 6px 14px; border-radius: 999px; font-size: 14px; white-space: nowrap; }
@@ -485,7 +482,7 @@
 .avb-lista .avb-i { flex: none; margin-top: 2px; }
 .avb-box textarea.avb-q-lista { box-shadow: 0 0 0 3px #f5b301; border-radius: 10px; }
 @media (max-width: 980px) {
-  .avb-ideas-abre, .avb-ideas-ref, .avb-ideas-l button, .avb-hay .avb-ideas-l button, .avb-lista { font-size: 16px; }
+  .avb-rota-q, .avb-ideas-abre, .avb-ideas-ref, .avb-ideas-l button, .avb-hay .avb-ideas-l button, .avb-lista { font-size: 16px; }
 }
 @media (max-width: 640px) {
   .avb:not(.avb-hay) .avb-ideas-l { grid-template-columns: minmax(0, 1fr); }

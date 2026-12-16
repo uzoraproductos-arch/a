@@ -179,6 +179,31 @@ AUDITORIAS = [
      'Ilustración partida en dos: de un lado, un viaducto en obra con grúas y planos; del otro, un manglar con garzas; una lupa sobre la línea que los separa',
      '🌎 Ambiente y obra pública · SEMARNAT, PROFEPA y ASF', 'Obras con alerta ambiental: quién las paga y quién vigila',
      '¿Qué obras tienen una alerta ambiental, se hacen con dinero público o privado y qué vigila la PROFEPA?'),
+    # Ronda 99E: la Oleada 2.
+    ('elecciones-2027-dinero', 'assets/auditor/img/showcase_elecciones_2027_dinero.jpg', 'Ilustración generada con IA',
+     'Ilustración de un salón de columnas con una urna de cristal sobre una mesa de mármol, legajos atados con listón y una balanza dorada',
+     '🗳️ Elecciones · Constitución, LGIPE y Presupuesto del INE', 'El dinero de las elecciones: el INE, los partidos y las reglas',
+     '¿Cuánto dinero público cuesta organizar la elección, con qué reglas se financia a los partidos y qué falta por documentar?'),
+    ('programas-sociales-2027', 'assets/auditor/img/showcase_programas_sociales_2027.jpg', 'Ilustración generada con IA',
+     'Ilustración de un fichero largo abierto que se prolonga hacia una plaza con arcos y gente caminando, junto a una lupa y un libro abierto',
+     '🤝 Programas sociales · Cuenta Pública, Presupuesto y Criterios', 'Programas sociales: lo gastado, lo aprobado y lo propuesto',
+     '¿Cuánto se gastó, cuánto se aprobó y cuánto se propone para los programas sociales, y qué falta saber de sus padrones?'),
+    ('nomina-aguinaldo-isr', 'assets/auditor/img/showcase_nomina_aguinaldo_isr.jpg', 'Ilustración generada con IA',
+     'Ilustración de un escritorio frente a una ventana que da a un edificio público: un sobre, monedas apiladas, un recibo y una calculadora antigua',
+     '🧮 Nómina · Ley del ISR, Ley Federal del Trabajo y CONASAMI', 'Tu nómina, el aguinaldo y el ISR: la cuenta pieza por pieza',
+     '¿Cómo se calcula el ISR de mi sueldo, qué parte del aguinaldo no paga impuesto y qué pasa con el salario mínimo?'),
+    ('agua-sequia-estados', 'assets/auditor/img/showcase_agua_sequia_estados.jpg', 'Ilustración generada con IA',
+     'Ilustración en corte de una presa con el embalse bajo y la tierra agrietada, tuberías hacia una ciudad al fondo y el agua del subsuelo a la vista',
+     '💧 Agua · Acuerdo de disponibilidad de la CONAGUA', 'El agua del subsuelo y la sequía, estado por estado',
+     '¿En qué estados ya no hay agua subterránea que concesionar, cuánto falta y qué no dice todavía la base sobre la sequía?'),
+    ('pemex-cfe-erario', 'assets/auditor/img/showcase_pemex_cfe_erario.jpg', 'Ilustración generada con IA',
+     'Ilustración de una bóveda de piedra con puerta de caja fuerte, de la que salen ductos hacia una plataforma petrolera y cables hacia torres de electricidad, al atardecer',
+     '🛢️ Empresas del Estado · Presupuesto y Ley de Ingresos', 'Pemex y la CFE frente al erario: presupuesto, deuda y apoyos',
+     '¿Cuánto dinero tienen aprobado Pemex y la CFE, cuánto se va en intereses de su deuda y qué falta por documentar?'),
+    ('multas-recargos-fiscales-2027', 'assets/auditor/img/showcase_multas_recargos_fiscales_2027.jpg', 'Ilustración generada con IA',
+     'Ilustración de un escritorio azul con un reloj de arena, un libro abierto, un sello, legajos atados con listón y un calendario de mesa',
+     '⏳ Fiscalización · Código Fiscal, Ley de Ingresos y cotejos', 'Multas, recargos y mitos fiscales: lo que dice el texto oficial',
+     '¿Qué multas y recargos escribe la ley, y qué es cierto de lo que circula sobre los depósitos, las plataformas, el estímulo y el buzón tributario?'),
 ]
 
 
@@ -194,6 +219,8 @@ TEMAS = [
     ('🏥', 'Salud, salario e impuestos', ['imss-bienestar-proveedores', 'salario-recaudacion', 'imss-viabilidad-2035']),
     ('🏛️', 'Poderes, deuda local, predial y riesgo penal', ['riesgo-penal-compliance', 'congreso-remuneraciones', 'poder-judicial-cuentas',
                                                            'semaforo-deuda-estados', 'impuesto-predial-mexico', 'obras-alerta-ambiental']),
+    ('🗳️', 'Elecciones, programas sociales, nómina, agua, energía y reglas fiscales', ['elecciones-2027-dinero', 'programas-sociales-2027', 'nomina-aguinaldo-isr',
+                                                                                     'agua-sequia-estados', 'pemex-cfe-erario', 'multas-recargos-fiscales-2027']),
 ]
 
 # Ronda 62B: el lote nuevo se listaba solo al pie de sus propias páginas (candado del autor: en las 23 anteriores solo
@@ -214,15 +241,15 @@ def _se_lista(i, actual):
 CANALES = [
     ('megaobras', 'Megaobras y seguimiento', 'edificio',
      ['inversion-megaobras', 'tren-maya', 'dos-bocas', 'aifa', 'tren-toluca', 'megafarmacia', 'agronitrogenados', 'fertinal',
-      'estela-luz', 'refineria-tula', 'enciclomedia']),
+      'estela-luz', 'refineria-tula', 'enciclomedia', 'pemex-cfe-erario']),
     ('seguridad', 'Seguridad, Defensa y Justicia', 'escudo', ['bunker-garcia-luna', 'poder-judicial-cuentas']),
-    ('ambiente', 'Ecocidios, Agua y Ambiente', 'hoja', ['guaymas-gas', 'crisis-ambiental', 'obras-alerta-ambiental']),
+    ('ambiente', 'Ecocidios, Agua y Ambiente', 'hoja', ['guaymas-gas', 'crisis-ambiental', 'obras-alerta-ambiental', 'agua-sequia-estados']),
     ('contratos', 'Contratos, 69-B y Compras públicas', 'factura', ['ine-contratos', 'medicamentos-imss', 'contratos-69b', 'publicidad-oficial']),
     ('deuda', 'Deuda, Presupuesto y Salud', 'panel',
      ['deuda-soberana', 'deuda-congreso-2027', 'ramo-33', 'lego-cienega', 'fobaproa', 'farac-carretero', 'seguro-popular', 'imss-bienestar-proveedores', 'imss-viabilidad-2035',
-      'congreso-remuneraciones', 'semaforo-deuda-estados']),
+      'congreso-remuneraciones', 'semaforo-deuda-estados', 'elecciones-2027-dinero', 'programas-sociales-2027']),
     ('antilavado', 'Antilavado (LFPIORPI), Fiscal y Fraude', 'lupa', ['huachicol-fiscal', 'antilavado-inmobiliario', 'fraude-mexico', 'reforma-fiscal-2027', 'salario-recaudacion',
-      'riesgo-penal-compliance', 'impuesto-predial-mexico']),
+      'riesgo-penal-compliance', 'impuesto-predial-mexico', 'nomina-aguinaldo-isr', 'multas-recargos-fiscales-2027']),
 ]
 CENTRO = 'expedientes-investigacion.html'
 
@@ -232,7 +259,10 @@ CENTRO = 'expedientes-investigacion.html'
 MODO_CANAL = {'megaobras': 'inspector', 'seguridad': 'periodista', 'ambiente': 'ambientalista', 'contratos': 'inspector',
               'deuda': 'ciudadano', 'antilavado': 'inspector'}
 MODO_PRINCIPAL = {'riesgo-penal-compliance': 'inspector', 'congreso-remuneraciones': 'periodista', 'poder-judicial-cuentas': 'periodista',
-                  'semaforo-deuda-estados': 'inspector', 'impuesto-predial-mexico': 'ciudadano', 'obras-alerta-ambiental': 'ambientalista'}
+                  'semaforo-deuda-estados': 'inspector', 'impuesto-predial-mexico': 'ciudadano', 'obras-alerta-ambiental': 'ambientalista',
+                  # Ronda 99E: la Oleada 2, dicho por el autor.
+                  'elecciones-2027-dinero': 'periodista', 'programas-sociales-2027': 'ciudadano', 'nomina-aguinaldo-isr': 'ciudadano',
+                  'agua-sequia-estados': 'ambientalista', 'pemex-cfe-erario': 'inspector', 'multas-recargos-fiscales-2027': 'inspector'}
 
 
 def modo_de(id_):
@@ -741,6 +771,14 @@ AUDITORIA_SERVICIO = {
     'semaforo-deuda-estados': ('radiografia', _LUGAR, '¿Cuánto debe Jalisco?', False),
     'impuesto-predial-mexico': ('simulacion', 'Haz la cuenta de tu predial con la ley de tu municipio, si ya está cotejada.', 'Simulador del impuesto predial', False),
     'obras-alerta-ambiental': ('escenarios', 'Revisa los proyectos con alerta ambiental y de dónde sale su dinero.', 'Auditor ambiental', False),
+    # Ronda 99E: la Oleada 2.
+    'elecciones-2027-dinero': ('expediente', _EXP, '¿Qué me entregan si contrato el expediente de investigación?', False),
+    'programas-sociales-2027': ('radiografia', _LUGAR, '¿Cuánto debe Jalisco?', False),
+    'nomina-aguinaldo-isr': ('simulacion', 'Haz la cuenta de tu sueldo: lo que te retienen y lo que pone tu patrón.', 'Dame mi estado de cuenta cívico', False),
+    'agua-sequia-estados': ('escenarios', 'Revisa las crisis ambientales de tu entidad y lo que se gasta frente a lo que cuesta el daño.', 'Crisis ambientales', False),
+    'pemex-cfe-erario': ('escenarios', 'Compara lo que costaron las obras de energía con lo aprobado y con las demás megaobras.', '¿Cuánto costó Dos Bocas?', False),
+    'multas-recargos-fiscales-2027': ('simulacion', 'Simula tu caso con las reglas de hoy y con las que rigen desde el año que viene.',
+                                      '¿Me conviene el RESICO o actividad empresarial?', False),
 }
 AVISO_SENAL = ('Una coincidencia en una lista oficial es una señal para revisar, nunca una acusación ni una sentencia; '
                'tener contratos con el gobierno no es una irregularidad.')
@@ -957,6 +995,12 @@ TEMA_BOT = {
     'semaforo-deuda-estados': ['semaforo de deuda en estados y municipios', 'semaforo de deuda de estados y municipios'],
     'impuesto-predial-mexico': ['impuesto predial en mexico', 'predial municipios frente a frente', 'predial municipio por municipio'],
     'obras-alerta-ambiental': ['obras con alerta ambiental', 'obras y concesiones con alerta ambiental', 'proyectos con alerta ambiental y la profepa'],
+    'elecciones-2027-dinero': ['dinero de las elecciones', 'el ine los partidos y las reglas', 'cuanto cuesta organizar la eleccion'],
+    'programas-sociales-2027': ['programas sociales lo gastado lo aprobado y lo propuesto', 'cuentas de los programas sociales', 'padrones de los programas sociales'],
+    'nomina-aguinaldo-isr': ['nomina el aguinaldo y el isr', 'isr del aguinaldo', 'aguinaldo y el isr'],
+    'agua-sequia-estados': ['agua del subsuelo y la sequia', 'agua y sequia estado por estado', 'sequia estado por estado'],
+    'pemex-cfe-erario': ['pemex y la cfe frente al erario', 'pemex y cfe frente al erario', 'apoyos a pemex y la cfe'],
+    'multas-recargos-fiscales-2027': ['multas recargos y mitos fiscales', 'mitos fiscales', 'mitos del sat'],
 }
 
 

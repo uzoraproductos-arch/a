@@ -15,6 +15,12 @@ vez que se genera el sitio, de los módulos que ya cotejan esas cifras:
   semaforo-deuda-estados    sistema_alertas.py (los Acuerdos de la SHCP con su huella) y los estados y municipios medidos
   impuesto-predial-mexico   cc_predial.MUNICIPIOS y ESPERA (cada ley con su huella) y el cotejo de la ley catastral
   obras-alerta-ambiental    am_basura.OBRAS_MAPA, gestion_ambiental.py (PROFEPA) y el presupuesto del ramo ambiental
+  elecciones-2027-dinero    asistente_legislativo.py (la Constitución y la LGIPE) y el Presupuesto del INE (Ronda 99E)
+  programas-sociales-2027   la pestaña Números y la dimensión social (los programas del Presupuesto y la pobreza del INEGI)
+  nomina-aguinaldo-isr      la base fiscal, la Calculadora Cívica (cc_ticket.py) y la LFT de cc_laboral.py
+  agua-sequia-estados       recursos_naturales.acuiferos() (el Acuerdo de la CONAGUA) y el presupuesto del ramo ambiental
+  pemex-cfe-erario          la pestaña Números, las megaobras y las refinerías de recursos_naturales.py
+  multas-recargos-fiscales-2027  fiscal_temas.py: los cuatro cotejos de «Verificado» y la base fiscal, con sus citas
 
 Ninguna cifra, fecha ni artículo se escribe aquí: se piden a su módulo, y todo texto que llega de la base pasa por b(),
 que anota sus números. `--prueba` (corre en revision.py) detiene la revisión si en una entrada aparece un número que no
@@ -34,7 +40,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 IDS = ('antilavado-inmobiliario', 'fraude-mexico', 'contratos-69b', 'reforma-fiscal-2027', 'publicidad-oficial', 'crisis-ambiental',
        'imss-bienestar-proveedores', 'salario-recaudacion', 'imss-viabilidad-2035',
        'riesgo-penal-compliance', 'congreso-remuneraciones', 'poder-judicial-cuentas', 'semaforo-deuda-estados', 'impuesto-predial-mexico',
-       'obras-alerta-ambiental')
+       'obras-alerta-ambiental',
+       'elecciones-2027-dinero', 'programas-sociales-2027', 'nomina-aguinaldo-isr', 'agua-sequia-estados', 'pemex-cfe-erario', 'multas-recargos-fiscales-2027')
 NUM = re.compile(r'\d[\d,]*(?:\.\d+)?')
 FIJOS = {'69'}   # «lista 69-B» es el nombre de la lista, no una cifra
 _OK = set()
@@ -1570,11 +1577,787 @@ def _obras():
     }
 
 
+# ================================================================ Ronda 99E: la Oleada 2 (seis investigaciones más)
+# Lo que estas investigaciones todavía no pueden afirmar y no tenía ficha en el Registro de pendientes. Cada uno dice por
+# qué falta y a quién le toca; donde el documento puede existir y la plataforma no lo ha integrado, se dice como falta de
+# la plataforma, sin culpar a nadie. Los lee pendientes.recolectar().
+AU = lambda i, t: ('auditoria-%s.html' % i, 'Auditoría en imágenes · %s' % t)
+
+
+def pendientes():
+    import integrar_al_momento as im
+    import asistente_legislativo as al
+    import pendientes as pe
+    import presupuesto_modulos as pm
+    if pm.pef27() is not None:
+        raise SystemExit('auditorias_base.py: el Presupuesto de Egresos 2027 ya tiene su decreto en la base: quita su pendiente y vuelve a leer la Oleada 2')
+    el, ps, ag, pc = (AU('elecciones-2027-dinero', 'Elecciones 2027'), AU('programas-sociales-2027', 'Programas sociales'),
+                      AU('agua-sequia-estados', 'Agua y sequía por estado'), AU('pemex-cfe-erario', 'Pemex y CFE'))
+    return [
+        {'id': 'pef-2027-decreto', 'tema': 'Presupuesto 2027',
+         'que': 'El Presupuesto de Egresos de la Federación del año que viene, ramo por ramo y programa por programa',
+         'porque': pe.limpio(pm.pef27_estado()) + ' Sin su decreto, la plataforma no afirma ningún monto aprobado para ese año: lo que hay del gasto es la propuesta.',
+         'responsable': 'La Cámara de Diputados lo aprueba y el Ejecutivo Federal lo publica en el Diario Oficial; la plataforma no lo ha encontrado publicado',
+         'enlace': 'https://dof.gob.mx/', 'enlace_txt': 'Diario Oficial de la Federación', 'aparece': [el, ps, pc]},
+        {'id': 'ine-financiamiento-partidos', 'tema': 'Elecciones',
+         'que': 'El financiamiento público de los partidos políticos nacionales para la elección que viene y los topes de gasto de campaña',
+         'porque': ('Los fija el Consejo General del INE en sus acuerdos. La plataforma todavía no tiene archivado ninguno con su huella, así que no afirma '
+                    'cuánto recibe cada partido ni cuánto puede gastar una campaña, y no toma esas cifras de la prensa.'),
+         'responsable': 'Falta de la plataforma: aún no archivamos los acuerdos del Consejo General del INE', 'enlace': al.INE_PEF, 'enlace_txt': 'INE, elecciones del año que viene', 'aparece': [el]},
+        {'id': 'prog-padrones-beneficiarios', 'tema': 'Programas sociales',
+         'que': 'Los padrones de beneficiarios de los programas sociales: cuántas personas reciben cada apoyo',
+         'porque': ('Cada dependencia publica el padrón de sus programas. La plataforma no ha integrado ninguno con su huella y su cuadre: una cifra de '
+                    'beneficiarios no se toma de un anuncio ni de un informe de gobierno sin cotejar su padrón.'),
+         'responsable': pe.PLATAFORMA, 'enlace': 'https://www.gob.mx/bienestar', 'enlace_txt': 'Secretaría de Bienestar', 'aparece': [ps]},
+        {'id': 'sequia-monitor', 'tema': 'Medio ambiente',
+         'que': 'La sequía por estado y por municipio (Monitor de Sequía de México)',
+         'porque': ('Lo publica el Servicio Meteorológico Nacional, de la CONAGUA. La plataforma todavía no lo integra con su huella, así que no dice qué '
+                    'estados están en sequía ni desde cuándo. La disponibilidad de los acuíferos no mide la sequía: son dos mediciones distintas.'),
+         'responsable': pe.PLATAFORMA, 'enlace': 'https://smn.conagua.gob.mx/es/climatologia/monitor-de-sequia/monitor-de-sequia-en-mexico',
+         'enlace_txt': 'Servicio Meteorológico Nacional, Monitor de Sequía', 'aparece': [ag]},
+        {'id': 'cfe-deuda-financiera', 'tema': 'Empresas públicas',
+         'que': 'La deuda financiera y el resultado neto de la CFE',
+         'porque': ('La CFE los reporta en los estados financieros que envía a la Bolsa. La plataforma solo tiene cotejado el trimestre de Pemex: de la CFE '
+                    'no afirma cuánto debe ni cuánto ganó o perdió.'),
+         'responsable': pe.PLATAFORMA, 'enlace': im.BMV, 'enlace_txt': 'Bolsa Mexicana de Valores', 'aparece': [pc]},
+    ]
+
+
+def _banco(preg):
+    """Una pregunta que se ofrece debe estar en el banco del Auditor: si no, la generación se detiene."""
+    if 'banco' not in _M:
+        _M['banco'] = {p.get('q') for p in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'preguntas_auditor.json'),
+                                                           encoding='utf-8'))['preguntas']}
+    if preg not in _M['banco']:
+        raise SystemExit('auditorias_base.py: «%s» ya no está en el banco del Auditor' % preg)
+    return preg
+
+
+def _entero(tx):
+    """El número entero de una cifra de la base escrita como texto («19,561»)."""
+    return int(b(tx).replace(',', ''))
+
+
+# ---------------------------------------------------------------- Elecciones: el dinero del INE y lo que falta de los partidos
+def _elecciones():
+    import asistente_judicial as aj
+    import asistente_legislativo as al
+    import pendientes
+    import troncales
+    d = pendientes.db()
+    B = troncales.Base(d)
+    T = al.legislativo(d)['t'] if al.legislativo.__code__.co_argcount else al.legislativo()['t']
+    J = (aj.judicial(d) if aj.judicial.__code__.co_argcount else aj.judicial())['t']['eleccion2025']
+    el = T['elecciones']
+    jornada, dips, gubs, locales = el['ci'][:4]
+    if 'jornada' not in jornada['etq'] or 'diputaciones' not in dips['etq'] or 'gubernaturas' not in gubs['etq'] or 'cargos locales' not in locales['etq']:
+        raise SystemExit('auditorias_base.py: el tema de las elecciones ya no trae sus cuatro cifras como estaban: vuelve a leer esta entrada')
+    ente = [x for x in d['inspector_federal']['entes'] if x['id'] == 'ine']
+    if len(ente) != 1:
+        raise SystemExit('auditorias_base.py: el INE ya no está una sola vez entre los entes federales')
+    ente = ente[0]
+    cp, av = ente['cp2025'], ente['av2026']
+    FI = d['inspector_federal']['fuentes']
+    R, KC, KP = B.N('ramo-%s' % ente['ramo']), B.K('fed-cp-ine'), B.K('fed-pef-ine')
+    if R['x'] != av['aprobado'] or KC['x'] != cp['ejercido'] or KP['x'] != av['aprobado']:
+        raise SystemExit('auditorias_base.py: el presupuesto del INE ya no es el mismo en la pestaña Números y en su ficha de ente')
+    cif = d['auditorias_actuales']['ine-contratos']['cifras']
+    asf = d['cuenta_publica_asf']['fuentes']['MDB2024']
+    jud = [c for c in J['ci'] if 'presupuesto' in c['etq']]
+    p_jud = [f['p'] for f in J['fu'] if f.get('p')]
+    if len(jud) != 1 or p_jud != ['judicial-2025-costo']:
+        raise SystemExit('auditorias_base.py: el tema de la elección judicial ya no trae su presupuesto o su pendiente: vuelve a leer esta entrada')
+    a25, a26 = b(KC['y']), b(R['y'])
+    corte = b(FI['av2026']['corte'])
+    mm = lambda v: _mdp(v)
+    P_PEF, P_PART, P_JUD = 'pef-2027-decreto', 'ine-financiamiento-partidos', p_jud[0]
+    preg = _banco('¿Cuándo es la elección de 2027?')
+    pag = el['ir'][0]
+    ficha = 'herramienta-inspector-entes.html#ente=federal:ine'
+    avance = round(av['pagado'] / av['calendarioAlCorte'] * 100, 1)
+
+    def barra(c):
+        return {'k': b(c['etq'][0].upper() + c['etq'][1:]), 'v': _entero(c['v']), 'tx': b(c['v']), 'sub': 'Operación: %s' % b(c['op']) if c.get('op') else 'Como lo publica el INE',
+                'url': al.INE_PEF, 'est': c['e']}
+
+    return {
+        'que': ('La próxima jornada electoral es el %s: se renuevan las %s diputaciones federales y, en las entidades, %s gubernaturas y %s cargos locales. '
+                'Organizarla le toca al INE, y su dinero sale del presupuesto federal. Para %s la Cámara de Diputados le aprobó %s; al %s había pagado %s de '
+                'los %s que tenía calendarizados. En %s ejerció %s, más que su presupuesto original de %s: ese año organizó además la elección judicial, para '
+                'la que su propio informe reporta %s aprobados. Por eso un año no se compara con otro sin decir qué elecciones hubo, y el presupuesto del INE '
+                'no es «lo que cuesta la elección»: es el de todo el instituto en el año, con su operación de siempre. Lo que todavía no se puede afirmar es lo '
+                'que más se discute. El presupuesto del año de la elección no tiene decreto publicado, así que no hay un monto aprobado para el INE ni para '
+                'los partidos; y el financiamiento público de cada partido y los topes de gasto de campaña los fija el INE en acuerdos que la plataforma aún '
+                'no tiene archivados. Ninguna de esas cifras se toma de la prensa. Del lado de la revisión, la Auditoría Superior de la Federación hizo %s '
+                'auditorías al sector electoral en la Cuenta Pública más reciente que ha fiscalizado y dejó %s por aclarar; un monto por aclarar no es un daño probado.'
+                % (b(jornada['v']), b(dips['v']), b(gubs['v']), b(locales['v']), a26, mm(av['aprobado']), corte, mm(av['pagado']), mm(av['calendarioAlCorte']),
+                   a25, mm(cp['ejercido']), mm(cp['original']), b(jud[0]['v']), n(cif['asf_cp2024_auditorias']), mm(cif['asf_cp2024_por_aclarar_mdp']))),
+        'quien': ('El INE organiza la elección federal y coordina las locales con los institutos de cada entidad; su Consejo General aprueba su anteproyecto '
+                  'de presupuesto, el financiamiento de los partidos y los topes de campaña. La Cámara de Diputados aprueba cada año el Presupuesto de '
+                  'Egresos, donde va el ramo del INE. La Secretaría de Hacienda publica lo ejercido en la Cuenta Pública y el avance trimestral. La Auditoría '
+                  'Superior de la Federación revisa ese gasto, y la Unidad Técnica de Fiscalización del INE, el de los partidos. Las sumas y la lectura son de Auditavisión.'),
+        'falta': _falta([P_PEF, P_PART, P_JUD]),
+        'pendiente_id': P_PART,
+        'mapaTit': 'El dinero de la elección, paso a paso', 'mapaBtn': 'Ver las cifras',
+        'rotulos': ('Qué consta en los documentos', 'El presupuesto del INE y lo que falta'),
+        'cont': [
+            {'ico': '🗳️', 'tit': 'Jornada electoral', 'txt': b(jornada['v']),
+             'etq': '%s diputaciones federales, %s gubernaturas y %s cargos locales en juego. La fecha es cuenta nuestra sobre la ley electoral: el primer domingo de junio'
+                    % (b(dips['v']), b(gubs['v']), b(locales['v'])), 'est': jornada['e']},
+            {'ico': '🏛️', 'tit': 'Presupuesto aprobado al INE para %s' % a26, 'txt': mm(av['aprobado']),
+             'etq': '%s. Es el de todo el instituto en el año, no el costo de la elección' % b(R['fu']['tx']), 'est': R['e']},
+            {'ico': '📅', 'tit': 'Pagado al %s' % corte, 'txt': mm(av['pagado']),
+             'etq': 'de %s calendarizados a esa fecha (%s). Operación: pagado ÷ calendarizado = %s %%' % (mm(av['calendarioAlCorte']), b(FI['av2026']['corto']), b('%g' % avance)),
+             'est': 'oficial'},
+            {'ico': '📊', 'tit': 'Ejercido en %s' % a25, 'txt': mm(cp['ejercido']),
+             'etq': 'contra un presupuesto original de %s y uno modificado de %s (%s). Ese año hubo además elección judicial'
+                    % (mm(cp['original']), mm(cp['modificado']), b(FI['cp2025']['corto'])), 'est': KC['e']},
+            {'ico': '⚖️', 'tit': 'Aprobado al INE para la elección judicial', 'txt': b(jud[0]['v']),
+             'etq': '%s. Cuánto costó al final sigue pendiente' % b(aj.INE_NUMERALIA_2025['tx']), 'est': jud[0]['e']},
+            {'ico': '🔎', 'tit': 'Por aclarar ante la ASF en el sector electoral', 'txt': mm(cif['asf_cp2024_por_aclarar_mdp']),
+             'etq': '%s auditorías y %s pliegos de observaciones (%s). Por aclarar no es un daño probado'
+                    % (n(cif['asf_cp2024_auditorias']), n(cif['asf_cp2024_po']), b(asf['corto'])), 'est': 'oficial'},
+            {'ico': '⏳', 'tit': 'El presupuesto del INE para el año de la elección', 'txt': 'Pendiente',
+             'etq': b(_pend(P_PEF)['porque']), 'est': 'pendiente', 'pend': P_PEF},
+            {'ico': '⏳', 'tit': 'El dinero de los partidos y los topes de campaña', 'txt': 'Pendiente',
+             'etq': '%s. %s' % (b(_pend(P_PART)['que']), b(_pend(P_PART)['porque'])), 'est': 'pendiente', 'pend': P_PART},
+            {'ico': '⏳', 'tit': 'Lo que costó al final la elección judicial', 'txt': 'Pendiente',
+             'etq': '%s. %s' % (b(_pend(P_JUD)['que']), b(_pend(P_JUD)['responsable'])), 'est': 'pendiente', 'pend': P_JUD},
+        ],
+        'serieTit': 'El dinero del INE, de un año con elección judicial al año previo a la elección federal',
+        'serieTxt': ('Lo que el INE tuvo y ejerció, en millones de pesos, según la Cuenta Pública y el avance trimestral de Hacienda. No es una tendencia: '
+                     'cada año organiza elecciones distintas, y el corte del último es a medio año.'),
+        'serie': [
+            {'k': 'Presupuesto original de %s' % a25, 'v': cp['original'], 'tx': mm(cp['original']), 'sub': b(FI['cp2025']['corto']), 'url': FI['cp2025']['url'], 'est': 'oficial'},
+            {'k': 'Ejercido en %s' % a25, 'v': cp['ejercido'], 'tx': mm(cp['ejercido']), 'sub': 'Año con elección judicial', 'url': FI['cp2025']['url'], 'est': 'oficial'},
+            {'k': 'Aprobado para %s' % a26, 'v': av['aprobado'], 'tx': mm(av['aprobado']), 'sub': b(R['fu']['tx']), 'url': R['fu']['url'], 'est': 'oficial'},
+            {'k': 'Pagado al %s' % corte, 'v': av['pagado'], 'tx': mm(av['pagado']), 'sub': b(FI['av2026']['corto']), 'url': FI['av2026']['url'], 'est': 'oficial'},
+        ],
+        'rastroTit': 'Lo que se elige en la jornada: los cargos en juego',
+        'rastroEst': 'oficial',
+        'rastro': [barra(c) for c in (locales, dips, gubs)],
+        'fuentes': _fu([(R['fu']['tx'], R['fu']['url']), (FI['cp2025']['corto'], FI['cp2025']['url']), (FI['av2026']['corto'], FI['av2026']['url']),
+                        (al.LGIPE['tx'], al.LGIPE['url']), (al.INE469['tx'], al.INE469['url']), (al.INE_PEF_DOC['tx'], al.INE_PEF_DOC['url']),
+                        (aj.INE_NUMERALIA_2025['tx'], aj.INE_NUMERALIA_2025['url']), (asf['doc'], asf['url']),
+                        ('Pendiente: %s (%s)' % (b(_pend(P_PEF)['que']), b(_pend(P_PEF)['enlace_txt'])), _pend(P_PEF)['enlace'])]),
+        'acciones': [
+            {'txt': 'Leer qué se elige, las fechas y la ruta de la elección, con sus acuerdos', 'href': pag},
+            {'txt': 'Abrir la ficha del INE: lo aprobado, lo pagado y lo que revisó la ASF', 'href': ficha},
+            {'txt': 'Ver la investigación sobre el INE y sus contratos en revisión', 'href': 'auditoria-ine-contratos.html'},
+            {'txt': 'Preguntarle al Auditor: %s' % preg, 'href': _chat(preg)},
+        ],
+        '_ruta': (ficha, 'Explora los números', 'La ficha del INE en el Auditor de entes: su estado de cuenta, su salud financiera y lo que la ASF dejó por aclarar', 'Abrir la ficha',
+                  pag, 'La elección en documentos: qué se elige, las precampañas, las campañas y la jornada, con sus acuerdos del INE', 'Leer la ruta'),
+    }
+
+
+# ---------------------------------------------------------------- Programas sociales: lo ejercido, lo propuesto y lo que no se mide
+def _programas():
+    import pendientes
+    import troncales
+    d = pendientes.db()
+    B = troncales.Base(d)
+    MIR = d['cuentaFederal2024']['evaluacion_social_mir']
+    S = d['paquete_2027']['sociales']
+    if any(m['estado_montos'] != 'oficial' for m in MIR) or len(MIR) < 2:
+        raise SystemExit('auditorias_base.py: los montos de los programas sociales ya no son todos oficiales: vuelve a leer esta entrada')
+    TOT, R20 = B.N('soc27-total'), B.N('ramo-20')
+    if round(sum(f['m'] for f in S['filas']), 1) != S['total'] or TOT['x'] != S['total']:
+        raise SystemExit('auditorias_base.py: los programas de la propuesta ya no suman su total')
+    a_cp = b(B.N('mir-S176')['y'])
+    a_pef, a_prop = b(R20['y']), b(TOT['y'])
+    sec = [s for g in d['cuenta_publica_asf']['cp2024']['grupos'] if g['grupo'] == 'Desarrollo Social' for s in g['sectores'] if s['nombre'] == 'Bienestar']
+    if len(sec) != 1:
+        raise SystemExit('auditorias_base.py: el sector Bienestar ya no está una sola vez en la Matriz de la ASF')
+    sec = sec[0]
+    asf = d['cuenta_publica_asf']['fuentes']['MDB2024']
+    pesos = lambda v: _mdp(v / 1e6)
+    P_RES, P_PAD, P_PEF = 'prog-resultados', 'prog-padrones-beneficiarios', 'pef-2027-decreto'
+    preg = _banco('¿Cuánto cuesta la pensión de adultos mayores?')
+    filas = sorted(S['filas'], key=lambda f: (-f['m'], f['n']))
+    mayor = filas[0]
+    grupos = {}
+    for f in S['filas']:
+        grupos[f['g']] = grupos.get(f['g'], 0) + f['m']
+    pct_mayor = round(mayor['m'] / S['total'] * 100, 1)
+
+    def gastado(m):
+        """Lo que la Cuenta Pública dice que se gastó: el ejercido o el devengado, con su nombre (no son la misma medida)."""
+        return ('ejercido', m['ejercido_mdp']) if m.get('ejercido_mdp') else ('devengado', m['devengado_mdp'])
+
+    def barra_cp(m):
+        como, v = gastado(m)
+        return {'k': '%s (%s)' % (b(m['programa']), b(m['clave'])), 'v': round(v, 1), 'tx': '%s %ss' % (_mdp(v), como),
+                'sub': 'Aprobado: %s. Ramo: %s. %s' % (_mdp(m['aprobado_mdp']), b(m['ramo']), b(m['fuente_montos'].split(':')[0].split(' (miles')[0])),
+                'url': m['url'], 'est': m['estado_montos']}
+
+    pension = next(m for m in MIR if m['clave'] == 'S176')
+    return {
+        'que': ('De los programas sociales hay tres cuentas que no se mezclan. La primera es lo que ya se gastó: la Cuenta Pública de %s, reproducida por la '
+                'Auditoría Superior de la Federación, da el aprobado y lo gastado de %s programas; el mayor, la %s, tuvo %s aprobados y %s ejercidos. '
+                'La segunda es lo aprobado para %s, que la base tiene por ramo y no por programa: a la Secretaría de Bienestar le tocaron %s, que es todo su '
+                'presupuesto. La tercera es la propuesta para %s: los Criterios Generales de Política Económica enumeran %s programas prioritarios por %s, '
+                '%s %% del PIB, y de cada cien pesos de esa lista %s serían para la %s. Es una propuesta: ese presupuesto no tiene decreto publicado, así que ningún '
+                'monto está aprobado. Lo que no está en la base es justo lo que más se afirma: cuántas personas reciben cada apoyo y qué resultado tiene. Los '
+                'padrones de beneficiarios no están integrados, y el propósito, la cobertura y el impacto de cada programa siguen sin cotejar; un monto gastado '
+                'no dice a cuánta gente llegó ni si funcionó. De la revisión: en la Cuenta Pública de %s la ASF hizo %s auditorías al sector Bienestar, con %s '
+                'pliegos de observaciones y %s por aclarar; un monto por aclarar no es un daño probado, y es de todo el sector, no de un programa.'
+                % (a_cp, n(len(MIR)), b(pension['programa']), _mdp(pension['aprobado_mdp']), _mdp(pension['ejercido_mdp']), a_pef, b(R20['v']), a_prop,
+                   n(len(S['filas'])), b(TOT['v']), b('%g' % S['pibPct']), b('%g' % pct_mayor), b(mayor['n']), a_cp, n(sec['auditorias']), n(sec['PO']),
+                   pesos(sec['porAclarar']))),
+        'quien': ('El Ejecutivo propone el presupuesto de cada programa y la Cámara de Diputados lo aprueba. La Secretaría de Bienestar opera las pensiones, y '
+                  'la de Educación Pública, las becas; cada una lleva el padrón de quienes reciben el apoyo. La Secretaría de Hacienda publica lo gastado en la '
+                  'Cuenta Pública. La Auditoría Superior de la Federación revisa ese gasto. La medición de resultados la coordinaba el CONEVAL, cuyas funciones '
+                  'pasaron al INEGI. Los porcentajes y las sumas son cuenta de Auditavisión.'),
+        'falta': _falta([P_PAD, P_RES, P_PEF]),
+        'pendiente_id': P_PAD,
+        'mapaTit': 'Los programas sociales, cuenta por cuenta', 'mapaBtn': 'Ver las cifras',
+        'rotulos': ('Qué consta en los documentos', 'Lo gastado, lo aprobado y lo propuesto'),
+        'cont': [
+            {'ico': '📊', 'tit': 'Lo que se ejerció en la %s en %s' % (b(pension['programa']), a_cp), 'txt': _mdp(pension['ejercido_mdp']),
+             'etq': 'de %s aprobados. %s' % (_mdp(pension['aprobado_mdp']), b(pension['fuente_montos'].split(':')[0])), 'est': pension['estado_montos']},
+            {'ico': '🏛️', 'tit': 'Aprobado a la Secretaría de Bienestar para %s' % a_pef, 'txt': b(R20['v']),
+             'etq': '%s. Es todo el ramo, no un programa: la base no tiene ese presupuesto programa por programa' % b(R20['fu']['tx']), 'est': R20['e']},
+            {'ico': '📝', 'tit': 'Programas prioritarios en la propuesta para %s' % a_prop, 'txt': b(TOT['v']),
+             'etq': '%s programas, %s %% del PIB (%s). Es la propuesta del Ejecutivo, no un monto aprobado' % (n(len(S['filas'])), b('%g' % S['pibPct']), b(TOT['fu']['tx'])),
+             'est': TOT['e']},
+            {'ico': '➗', 'tit': 'De cada cien pesos de esa propuesta, para la %s' % b(mayor['n']), 'txt': '%s %%' % b('%g' % pct_mayor),
+             'etq': 'Operación: %s ÷ %s' % (_mdp(mayor['m']), b(TOT['v'])), 'est': 'derivado'},
+            {'ico': '🔎', 'tit': 'Por aclarar ante la ASF en el sector Bienestar', 'txt': pesos(sec['porAclarar']),
+             'etq': '%s auditorías, %s pliegos de observaciones y %s recuperados en la Cuenta Pública de %s (%s). Es de todo el sector; por aclarar no es un daño probado'
+                    % (n(sec['auditorias']), n(sec['PO']), pesos(sec['recuperaciones']), a_cp, b(asf['corto'])), 'est': 'oficial'},
+            {'ico': '⏳', 'tit': 'Cuántas personas reciben cada apoyo', 'txt': 'Pendiente',
+             'etq': b(_pend(P_PAD)['porque']), 'est': 'pendiente', 'pend': P_PAD},
+            {'ico': '⏳', 'tit': 'Qué resultado tiene cada programa', 'txt': 'Pendiente',
+             'etq': b(_pend(P_RES)['porque']), 'est': 'pendiente', 'pend': P_RES},
+            {'ico': '⏳', 'tit': 'Lo aprobado para %s' % a_prop, 'txt': 'Pendiente',
+             'etq': b(_pend(P_PEF)['porque']), 'est': 'pendiente', 'pend': P_PEF},
+        ],
+        'serieTit': 'La propuesta para %s: los programas prioritarios, de mayor a menor' % a_prop,
+        'serieTxt': ('Lo que el Ejecutivo propuso para cada programa prioritario, en millones de pesos, tal como lo enumeran los Criterios Generales de '
+                     'Política Económica. No es lo aprobado ni lo gastado, y no dice cuántas personas lo reciben. Por grupo: %s.'
+                     % '; '.join('%s, %s' % (b(g.lower()), _mdp(v)) for g, v in sorted(grupos.items(), key=lambda x: (-x[1], x[0])))),
+        'serie': [{'k': b(f['n']), 'v': f['m'], 'tx': _mdp(f['m']), 'sub': b(f['g']), 'url': TOT['fu']['url'], 'est': 'oficial'} for f in filas],
+        'rastroTit': 'Lo que ya se gastó: los programas con su monto en la Cuenta Pública de %s' % a_cp,
+        'rastroEst': 'oficial',
+        'rastro': [barra_cp(m) for m in sorted(MIR, key=lambda m: (-gastado(m)[1], m['clave']))],
+        'fuentes': _fu([(TOT['fu']['tx'], TOT['fu']['url']), (R20['fu']['tx'], R20['fu']['url'])]
+                       + [('ASF, auditoría a %s (%s)' % (b(m['programa']), b(m['clave'])), m['url']) for m in MIR]
+                       + [(asf['doc'], asf['url']),
+                          ('Pendiente: %s (%s)' % (b(_pend(P_PAD)['que']), b(_pend(P_PAD)['enlace_txt'])), _pend(P_PAD)['enlace']),
+                          ('Pendiente: %s (%s)' % (b(_pend(P_RES)['que']).split(':')[0], b(_pend(P_RES)['enlace_txt'])), _pend(P_RES)['enlace'])]),
+        'acciones': [
+            {'txt': 'Ver la propuesta de gasto del año que viene, programa por programa', 'href': 'numeros-paquete-2027-gasto.html'},
+            {'txt': 'Leer el estado de resultados del gobierno, con sus programas sociales', 'href': 'numeros-estado-de-resultados.html'},
+            {'txt': 'Ver la pobreza de cada estado junto a lo que recibe, en el Planisferio', 'href': 'planisferio.html?d=social'},
+            {'txt': 'Preguntarle al Auditor: %s' % preg, 'href': _chat(preg)},
+        ],
+        '_ruta': ('numeros-paquete-2027-gasto.html', 'Explora los números',
+                  'La propuesta de gasto: los programas prioritarios con su monto, junto al resto del presupuesto', 'Abrir la propuesta',
+                  'numeros-estado-de-resultados.html', 'El estado de resultados: lo aprobado y lo gastado de cada programa, con su auditoría de la ASF', 'Ver los resultados'),
+    }
+
+
+# ---------------------------------------------------------------- Tu nómina, el aguinaldo y el ISR: lo que dice la tarifa y lo que falta del año nuevo
+def _nomina():
+    import inspect
+    import cc_laboral as cl
+    import cc_ticket
+    import fiscal_temas as ft
+    import notas_diciembre as nd
+    import pendientes
+    d = pendientes.db()
+    C = d['calculadora_civica']
+    D = cl.datos(d)
+    T = ft.temas()
+    nd._doc('bol', nd.CITA_2027)                 # el salario mínimo anunciado sigue en el boletín de la CONASAMI, palabra por palabra
+    sm, sub, tar = C['parametros']['salario_minimo'], C['parametros']['subsidio_empleo'], C['tarifa_mensual']
+    if sm['general'] != nd._sm_2026() or D['sub']['tope'] != sub['tope_ingreso_mensual'] or len(tar['renglones']) != len(D['tarifa']):
+        raise SystemExit('auditorias_base.py: el salario mínimo, el subsidio o la tarifa de la Calculadora ya no son los de la base fiscal: vuelve a leer esta entrada')
+    # La regla del salario mínimo, tal como la dice la Calculadora Cívica (Ronda 93): no se escribe aquí de memoria.
+    m = re.search(r'no se retiene ISR \((art\. [^)]+)\)[^(]*\((art\. [^)]+)\)', inspect.getsource(cc_ticket))
+    if not m:
+        raise SystemExit('auditorias_base.py: la Calculadora Cívica ya no dice por qué un salario mínimo no lleva retención: vuelve a leer esta entrada')
+    art_isr, art_lss = b(m.group(1)), b(m.group(2))
+    ag, subt = T['aguinaldo'], T['subsidio']
+    ex_ag, ex_pv, ex_ptu = ag['ci'][:3]
+    s_mes, s_tope = subt['ci'][:2]
+    if 'aguinaldo' not in ex_ag['etq'] or 'subsidio' not in s_mes['etq'] or 'ingreso' not in s_tope['etq']:
+        raise SystemExit('auditorias_base.py: los temas del aguinaldo y del subsidio ya no traen sus cifras como estaban: vuelve a leer esta entrada')
+    p2 = lambda v: b('$' + format(v, ',.2f'))
+    g = lambda v: b('%g' % v)
+    anio = b(str(C['ejercicio'])) if str(C.get('ejercicio', '')).isdigit() else b(re.search(r'\d{4}', tar['ley']).group())
+    tope = sub['tope_ingreso_mensual']
+    isr_tope = round(cl.isr_tarifa(D, tope), 2)
+    sub_mes = float(s_mes['v'].replace('$', '').replace(',', ''))
+    ret_tope = round(isr_tope - sub_mes, 2)
+    R = tar['renglones']
+    obrero = [r for r in C['imss_obrero']['ramos'] if r['base'] == 'sbc']
+    exced = [r for r in C['imss_obrero']['ramos'] if r['base'] != 'sbc']
+    if len(exced) != 1 or R[-1]['ls'] is not None:
+        raise SystemExit('auditorias_base.py: las cuotas obreras o la tarifa mensual cambiaron de forma: vuelve a leer esta entrada')
+    cuota = round(sum(r['pct'] for r in obrero), 3)
+    P_TAR, P_UMA, P_SM, P_SUB = 'fiscal-isr-tarifas-2027', 'fiscal-uma-2027', 'fiscal-salario-minimo-2027', 'fiscal-subsidio-empleo-2027'
+    preg = _banco('¿Cuánto del aguinaldo está exento?')
+    art_ag = b(ft.A('exencion-aguinaldo'))
+    f_tar, f_sm, f_sub, f_ag, f_uma = (ft.fu(i)[0]['fu'] for i in ('isr-tarifa-mensual-2026', 'salario-minimo-general-2026', 'subsidio-empleo-2026',
+                                                                 'exencion-aguinaldo', 'uma-2026'))
+
+    def barra(r, k):
+        hasta = ('de %s a %s al mes' % (p2(r['li']), p2(r['ls']))) if r['ls'] is not None else ('de %s al mes en adelante' % p2(r['li']))
+        return {'k': 'Renglón %s: %s' % (n(k), hasta), 'v': r['pct'], 'tx': '%s %% sobre el excedente' % g(r['pct']),
+                'sub': 'Cuota fija: %s. La tasa se aplica solo a lo que pasa del límite inferior, no a todo el ingreso' % p2(r['cf']),
+                'url': f_tar['url'], 'est': tar['estado']}
+
+    def exento(c, de):
+        return {'k': de, 'v': float(c['v'].replace('$', '').replace(',', '')), 'tx': '%s exentos' % b(c['v']),
+                'sub': '%s. La ley dice «salario mínimo» y se lee en UMA: la cuenta es nuestra' % art_ag, 'url': f_ag['url'], 'est': c['e']}
+
+    return {
+        'que': ('Lo que te descuentan del sueldo no es un porcentaje parejo: sale de una tarifa por renglones. La de %s tiene %s, y la tasa de cada uno, que va de '
+                '%s %% a %s %%, se aplica solo a lo que pasa de su límite inferior, más una cuota fija; por eso subir de renglón no hace que ganes menos. A eso '
+                'se le resta el subsidio para el empleo: %s al mes para quien no gana más de %s. Con esas dos piezas, a quien gana justo ese tope la tarifa le '
+                'marca %s y, restado el subsidio, la retención queda en %s al mes; es una cuenta nuestra con la tarifa oficial, no tu recibo. Con un salario '
+                'mínimo, que hoy es de %s diarios, la cuenta sale en cero por ley: no se retiene ISR (%s) y, si cotizas al IMSS, tu cuota la paga el patrón (%s). '
+                'Arriba de eso, al Seguro Social le aportas %s %% de tu salario base de cotización, más %s %% de lo que pase de tres veces la UMA. Del aguinaldo '
+                'no pagas impuesto hasta %s; lo que pase de ahí sí lo paga. Para el año que viene, la CONASAMI anunció '
+                'un salario mínimo de %s diarios, pero su resolución, la UMA, la tarifa y el subsidio nuevos no estaban publicados: hasta entonces, toda cuenta '
+                'del año que viene es una suposición, y aquí no se hace. Nada de esto es asesoría ni sustituye a tu recibo de nómina.'
+                % (anio, n(len(R)), g(R[0]['pct']), g(R[-1]['pct']), b(s_mes['v']), b(s_tope['v']), p2(isr_tope), p2(ret_tope), p2(sm['general']), art_isr, art_lss,
+                   g(cuota), g(exced[0]['pct']), b(ex_ag['v']), p2(nd.SM_2027))),
+        'quien': ('El Congreso fija en la Ley del ISR cómo se calcula el impuesto, y el SAT publica cada año la tarifa actualizada en los anexos de la Resolución '
+                  'Miscelánea Fiscal. Tu patrón hace la cuenta, te retiene el impuesto y las cuotas y los entera. La CONASAMI fija el salario mínimo; el INEGI, '
+                  'el valor de la UMA; el Ejecutivo, por decreto, el subsidio para el empleo. El IMSS recibe las cuotas que marca la Ley del Seguro Social. '
+                  'Las cuentas de esta página son de Auditavisión, con esos documentos.'),
+        'falta': _falta([P_TAR, P_UMA, P_SM, P_SUB]),
+        'pendiente_id': P_TAR,
+        'mapaTit': 'Tu nómina, pieza por pieza', 'mapaBtn': 'Ver la cuenta',
+        'rotulos': ('Qué consta en los documentos', 'La tarifa, el subsidio, las cuotas y el aguinaldo'),
+        'cont': [
+            {'ico': '📈', 'tit': 'Renglones de la tarifa mensual del ISR', 'v': len(R), 'f': 'entero', 'txt': n(len(R)),
+             'etq': 'de %s %% a %s %% sobre el excedente de cada renglón, más su cuota fija (%s)' % (g(R[0]['pct']), g(R[-1]['pct']), b(f_tar['tx'])), 'est': tar['estado']},
+            {'ico': '💵', 'tit': 'Subsidio para el empleo', 'txt': b(s_mes['v']),
+             'etq': 'al mes, para quien no gana más de %s (%s). Operación: el porcentaje del decreto sobre la UMA mensual' % (b(s_tope['v']), b(f_sub['tx'])), 'est': s_mes['e']},
+            {'ico': '🧮', 'tit': 'Retención de ISR de quien gana justo el tope del subsidio', 'txt': p2(ret_tope),
+             'etq': 'Operación: lo que marca la tarifa mensual (%s) menos el subsidio (%s). Es una cuenta con la tarifa oficial, no un recibo' % (p2(isr_tope), b(s_mes['v'])),
+             'est': 'derivado'},
+            {'ico': '🙋', 'tit': 'Retención de ISR con un salario mínimo', 'txt': p2(0),
+             'etq': 'El salario mínimo general es de %s diarios (%s). No se retiene ISR (%s) y la cuota obrera del IMSS la paga el patrón (%s)'
+                    % (p2(sm['general']), b(f_sm['tx']), art_isr, art_lss), 'est': 'oficial'},
+            {'ico': '🏥', 'tit': 'Tu cuota al IMSS', 'txt': '%s %%' % g(cuota),
+             'etq': 'de tu salario base de cotización. Operación: suma de %s ramos (%s). Además, %s %% de lo que pase de tres veces la UMA. %s'
+                    % (n(len(obrero)), '; '.join('%s, %s %%' % (b(r['ramo']).lower(), g(r['pct'])) for r in obrero), g(exced[0]['pct']), b(C['imss_obrero']['fuente'])),
+             'est': 'derivado'},
+            {'ico': '🎁', 'tit': 'Del aguinaldo, exento de ISR', 'txt': b(ex_ag['v']),
+             'etq': '%s. La ley dice «salario mínimo» y desde la desindexación se lee en UMA: por eso va como cuenta nuestra' % art_ag, 'est': ex_ag['e']},
+            {'ico': '📣', 'tit': 'Salario mínimo anunciado para el año que viene', 'txt': p2(nd.SM_2027),
+             'etq': 'diarios, %s %% más. Lo anunció la CONASAMI en su boletín; mientras su resolución no esté en el Diario Oficial, va como anuncio' % g(nd.SM_ALZA),
+             'est': 'pendiente', 'pend': P_SM},
+            {'ico': '⏳', 'tit': 'La tarifa del ISR del año que viene', 'txt': 'Pendiente',
+             'etq': '%s. %s' % (b(_pend(P_TAR)['que']), b(_pend(P_TAR)['responsable'])), 'est': 'pendiente', 'pend': P_TAR},
+            {'ico': '⏳', 'tit': 'La UMA y el subsidio del año que viene', 'txt': 'Pendiente',
+             'etq': '%s. %s' % (b(_pend(P_UMA)['que']), b(_pend(P_UMA)['responsable'])), 'est': 'pendiente', 'pend': P_UMA},
+        ],
+        'serieTit': 'La tarifa mensual del ISR de %s: la tasa sobre el excedente, renglón por renglón' % anio,
+        'serieTxt': ('La tasa que la tarifa aplica a lo que pasa del límite inferior de cada renglón. No es el porcentaje de tu sueldo que se va en ISR: ese '
+                     'siempre es menor, porque los primeros pesos pagan las tasas de abajo. Tu cuenta completa, con el subsidio y las cuotas, la hace la '
+                     'Calculadora Cívica.'),
+        'serie': [barra(r, k) for k, r in enumerate(R, 1)],
+        'rastroTit': 'Lo que no paga ISR: el aguinaldo, la prima vacacional y la PTU',
+        'rastroEst': 'derivado',
+        'rastro': [exento(ex_ag, 'Aguinaldo'), exento(ex_pv, 'Prima vacacional'), exento(ex_ptu, 'Reparto de utilidades (PTU)')],
+        'fuentes': _fu([(f_tar['tx'], f_tar['url']), (f_sub['tx'], f_sub['url']), (f_sm['tx'], f_sm['url']), (f_uma['tx'], f_uma['url']),
+                        (f_ag['tx'], f_ag['url']), (C['imss_obrero']['fuente'], C['imss_patronal']['url']), (cl.LFT['tx'], cl.LFT['url']),
+                        ('CONASAMI, boletín del salario mínimo del año que viene', nd.CONASAMI_BOL),
+                        ('Pendiente: %s (%s)' % (b(_pend(P_TAR)['que']), b(_pend(P_TAR)['enlace_txt'])), _pend(P_TAR)['enlace'])]),
+        'acciones': [
+            {'txt': 'Hacer la cuenta de tu sueldo, con el subsidio y las cuotas, en la Estación Ciudadana', 'href': 'herramienta-calculadora.html#sueldo'},
+            {'txt': 'Calcular tu finiquito y tu aguinaldo proporcional, con la Ley Federal del Trabajo', 'href': 'herramienta-calculadora-laboral.html'},
+            {'txt': 'Leer las tarifas y los topes de este año y lo que cambia el que viene', 'href': 'fiscal-reforma-2027.html#tarifas'},
+            {'txt': 'Preguntarle al Auditor: %s' % preg, 'href': _chat(preg)},
+        ],
+        '_ruta': ('herramienta-calculadora.html#sueldo', 'Haz tu cuenta',
+                  'La Estación Ciudadana y Patrimonial: tu estado de cuenta cívico, con la retención, el subsidio, las cuotas y lo que pone tu patrón', 'Abrir la Estación',
+                  'fiscal-reforma-2027.html#tarifas', 'Las tarifas y los topes con su cita textual, y lo que sigue pendiente del año que viene', 'Ver las tarifas'),
+    }
+
+
+# ---------------------------------------------------------------- El agua del subsuelo estado por estado, la sequía que falta medir y las obras anunciadas
+def _agua():
+    import integrar_al_momento as im
+    import pendientes
+    import planisferio
+    import promesas
+    import recursos_naturales as rn
+    d = pendientes.db()
+    A = rn.acuiferos()
+    nom = {e['abbr']: e['name'] for e in d['estados']}
+    if sorted(A) != sorted(nom) or (sum(v['n'] for v in A.values()), sum(v['sin'] for v in A.values())) != (rn.ACU_TOT[0], rn.ACU_TOT[2]):
+        raise SystemExit('auditorias_base.py: los acuíferos por entidad ya no suman el total del Acuerdo de la CONAGUA')
+    hm = lambda v: b(rn._hm3(v))
+    T = (rn.temas(d) if rn.temas.__code__.co_argcount else rn.temas())['rn_agua']
+    nac, deficit = T['ci'][0], T['ci'][1]
+    con_def = sorted((k for k in A if A[k]['def'] > 0), key=lambda k: (-A[k]['def'], nom[k]))
+    todos = sorted((k for k in A if A[k]['sin'] == A[k]['n']), key=lambda k: nom[k])
+    ninguno = sorted((k for k in A if A[k]['sin'] == 0), key=lambda k: nom[k])
+    primero = con_def[0]
+    parte = round(A[primero]['def'] / rn.ACU_SUMAS[0] * 100, 1)
+    # --- las obras anunciadas: el agua de Guadalajara, con el cotejo de sus dos notas y su promesa
+    NG, NC = im.agua_guadalajara_federal(), im.pef27_comision_agua()
+    PR = promesas._agua()
+    if PR['prometido'] != im.AGUA_FED_2810 or NG['cotejo'][1]['res'] != 'consta' or [c['res'] for c in NC['cotejo'][1:]] != ['pendiente', 'pendiente']:
+        raise SystemExit('auditorias_base.py: el cotejo del agua de Guadalajara cambió: vuelve a leer esta entrada')
+    nota_g = b(im.AL_MOMENTO_PAG % NG['id'])      # el nombre de la página trae la cifra anunciada
+    PRES = d['ambiente']['presupuesto']
+    FA = d['ambiente']['fuentes']
+    cna = [u for u in PRES['unidades'] if u['ur'] == 'B00']
+    if len(cna) != 1:
+        raise SystemExit('auditorias_base.py: la CONAGUA ya no está una sola vez en el ramo ambiental')
+    cna = cna[0]
+    pesos = lambda v: _mdp(v / 1e6)
+    corte = b(PRES['pagado2026']['corte'])
+    P_SEQ, P_ACU, P_PEF = 'sequia-monitor', 'acuiferos-disponibilidad-nueva', 'promesa-agua-guadalajara-pef'
+    P_OBR, P_DIC = 'red-%s-3' % NG['id'], 'red-%s-2' % NC['id']
+    preg = _banco('¿Qué estado tiene más acuíferos en déficit?')
+    mapa = 'planisferio.html?d=ambiental&l=acuP'
+
+    def barra(k):
+        v = A[k]
+        return {'k': b(nom[k]), 'v': v['def'], 'tx': '%s de déficit al año' % hm(v['def']),
+                'sub': '%s de sus %s acuíferos sin disponibilidad (%s %%)' % (n(v['sin']), n(v['n']), b('%g' % v['ps'])), 'url': rn.ACU['url'], 'est': 'derivado'}
+
+    return {
+        'que': ('El agua del subsuelo se mide acuífero por acuífero. El acuerdo de la CONAGUA que la plataforma tiene cotejado dice que %s no tienen disponibilidad: '
+                'ya no hay agua que concesionar, y la suma de sus déficits es de %s al año. Repartido por entidad, %s tienen al menos un acuífero en déficit. '
+                'La que más concentra es %s, con %s (%s %% de la suma nacional) en %s de sus %s acuíferos. En %s entidades ninguno de sus acuíferos tiene '
+                'disponibilidad (%s), y en %s todos la tienen (%s). Tres cosas no se dicen con esta cifra. «Sin disponibilidad» no es «sobreexplotado»: son dos '
+                'mediciones distintas de la CONAGUA. La disponibilidad es el agua que aún se puede concesionar, no el agua que queda. Y nada de esto mide la '
+                'sequía: el Monitor de Sequía no está integrado, así que aquí no se dice qué estados la padecen. De las obras anunciadas, la plataforma sigue '
+                'una: la Presidencia anunció %s para el agua de Guadalajara, y consta en su comunicado cómo se reparten; lo que no consta es en qué programa '
+                'del presupuesto está ese dinero. Circuló que un dictamen de comisión traía %s, menos de la mitad, y ese dictamen no está cotejado. Un anuncio '
+                'no es un presupuesto: a la CONAGUA le aprobaron %s para todo el país y al %s había pagado %s.'
+                % (b(nac['v']), b(deficit['v']), n(len(con_def)), b(nom[primero]), hm(A[primero]['def']), b('%g' % parte), n(A[primero]['sin']), n(A[primero]['n']),
+                   n(len(todos)), ', '.join(b(nom[k]) for k in todos), n(len(ninguno)), ', '.join(b(nom[k]) for k in ninguno),
+                   _mdp(im.AGUA_FED_2810), _mdp(im.AGUA_PEF27_COMISION), pesos(cna['aprobado']), corte, pesos(cna['pagado']))),
+        'quien': ('La CONAGUA mide la disponibilidad de cada acuífero, la publica en el Diario Oficial y otorga las concesiones; su Servicio Meteorológico '
+                  'Nacional publica el Monitor de Sequía. La Cámara de Diputados aprueba su presupuesto. La Presidencia anunció la inversión para Guadalajara, '
+                  'que ejercería la CONAGUA. Los estados y los municipios operan el agua potable. El reparto por entidad, los lugares y los porcentajes son '
+                  'cuenta de Auditavisión sobre el acuerdo de la CONAGUA.'),
+        'falta': _falta([P_SEQ, P_ACU, P_PEF, P_OBR]),
+        'pendiente_id': P_SEQ,
+        'mapaTit': 'El agua del subsuelo, estado por estado', 'mapaBtn': 'Ver las cifras',
+        'rotulos': ('Qué consta en los documentos', 'Los acuíferos, lo anunciado y lo que falta medir'),
+        'cont': [
+            {'ico': '💧', 'tit': 'Acuíferos sin disponibilidad', 'txt': b(nac['v']),
+             'etq': '%s. Sin disponibilidad quiere decir que ya no hay agua que concesionar, no que el acuífero esté sobreexplotado' % b(rn.ACU['tx']), 'est': nac['e']},
+            {'ico': '➕', 'tit': 'Suma de sus déficits', 'txt': b(deficit['v']),
+             'etq': 'al año. Operación: %s' % b(deficit['op']), 'est': deficit['e']},
+            {'ico': '🗺️', 'tit': 'Entidades con al menos un acuífero en déficit', 'v': len(con_def), 'f': 'entero', 'txt': n(len(con_def)),
+             'etq': 'Operación: conteo sobre el reparto por entidad del acuerdo. En %s ninguno tiene disponibilidad: %s'
+                    % (n(len(todos)), ', '.join(b(nom[k]) for k in todos)), 'est': 'derivado'},
+            {'ico': '📍', 'tit': 'La entidad con más déficit: %s' % b(nom[primero]), 'txt': hm(A[primero]['def']),
+             'etq': 'al año, en %s de sus %s acuíferos. Operación: suma de los déficits de sus acuíferos; es %s %% de la suma nacional'
+                    % (n(A[primero]['sin']), n(A[primero]['n']), b('%g' % parte)), 'est': 'derivado'},
+            {'ico': '🏛️', 'tit': 'Presupuesto aprobado a la CONAGUA', 'txt': pesos(cna['aprobado']),
+             'etq': '%s; pagado al %s: %s. En el proyecto del año que viene: %s, que es una propuesta'
+                    % (b(FA['PEF']['corto']), corte, pesos(cna['pagado']), pesos(cna['proyecto2027'])), 'est': 'oficial'},
+            {'ico': '📣', 'tit': 'Anunciado para el agua de Guadalajara', 'txt': _mdp(im.AGUA_FED_2810),
+             'etq': 'Consta el anuncio, con su reparto: «%s». Que se haya anunciado no quiere decir que esté presupuestado' % b(NG['cotejo'][1]['dice']), 'est': 'oficial'},
+            {'ico': '⏳', 'tit': 'Lo que circuló del dictamen del presupuesto', 'txt': _mdp(im.AGUA_PEF27_COMISION),
+             'etq': 'Es la cifra que circuló, no un dato: %s. %s' % (b(_pend(P_DIC)['que']), b(_pend(P_DIC)['responsable'])), 'est': 'pendiente', 'pend': P_DIC},
+            {'ico': '⏳', 'tit': 'La sequía por estado', 'txt': 'Pendiente',
+             'etq': b(_pend(P_SEQ)['porque']), 'est': 'pendiente', 'pend': P_SEQ},
+            {'ico': '⏳', 'tit': 'La disponibilidad más reciente', 'txt': 'Pendiente',
+             'etq': '%s. %s' % (b(_pend(P_ACU)['que']), b(_pend(P_ACU)['responsable'])), 'est': 'pendiente', 'pend': P_ACU},
+        ],
+        'serieTit': 'El déficit del agua subterránea, entidad por entidad',
+        'serieTxt': ('La suma de los déficits de los acuíferos de cada entidad, en hectómetros cúbicos al año, de mayor a menor. No mide la sequía ni la '
+                     'lluvia, y no califica a ningún gobierno: un acuífero cruza límites estatales y su déficit viene de décadas de concesiones. Las '
+                     'entidades que no aparecen no tienen acuíferos en déficit en ese acuerdo.'),
+        'serie': [barra(k) for k in con_def],
+        'rastroTit': 'El dinero: lo aprobado a la CONAGUA para todo el país junto a lo anunciado para una ciudad',
+        'rastroEst': 'oficial',
+        'rastro': [
+            {'k': 'CONAGUA: aprobado', 'v': round(cna['aprobado'] / 1e6, 1), 'tx': pesos(cna['aprobado']), 'sub': b(FA['PEF']['corto']), 'url': FA['PEF']['url'], 'est': 'oficial'},
+            {'k': 'CONAGUA: pagado al %s' % corte, 'v': round(cna['pagado'] / 1e6, 1), 'tx': pesos(cna['pagado']), 'sub': b(FA['AV2T2026']['corto']),
+             'url': FA['AV2T2026']['url'], 'est': 'oficial'},
+            {'k': 'Anunciado para el agua de Guadalajara', 'v': im.AGUA_FED_2810, 'tx': _mdp(im.AGUA_FED_2810),
+             'sub': 'Es un anuncio de la Presidencia: no es parte del presupuesto aprobado ni se compara con él como si lo fuera', 'url': im.PRES_2810,
+             'est': 'oficial'},
+            {'k': 'Lo que circuló del dictamen', 'v': im.AGUA_PEF27_COMISION, 'tx': _mdp(im.AGUA_PEF27_COMISION),
+             'sub': 'Cifra de prensa, pendiente: el dictamen no está cotejado', 'url': _pend(P_DIC)['enlace'], 'est': 'pendiente'},
+        ],
+        'fuentes': _fu([(rn.ACU['tx'], rn.ACU['url']), (FA['PEF']['doc'], FA['PEF']['url']), (FA['AV2T2026']['doc'], FA['AV2T2026']['url']),
+                        (FA['PPEF2027']['doc'], FA['PPEF2027']['url']), (NG['cotejo'][1]['fuente'], im.PRES_2810),
+                        ('Pendiente: %s (%s)' % (b(_pend(P_SEQ)['que']), b(_pend(P_SEQ)['enlace_txt'])), _pend(P_SEQ)['enlace']),
+                        ('Pendiente: %s (%s)' % (b(_pend(P_ACU)['que']), b(_pend(P_ACU)['enlace_txt'])), _pend(P_ACU)['enlace'])]),
+        'acciones': [
+            {'txt': 'Ver los acuíferos en el mapa, entidad por entidad, en el Planisferio', 'href': mapa},
+            {'txt': 'Abrir el Observatorio Ambiental: el pulso, la factura y el presupuesto del ambiente', 'href': 'herramienta-ambiente.html#presupuesto'},
+            {'txt': 'Leer el cotejo del anuncio para el agua de Guadalajara, afirmación por afirmación', 'href': nota_g},
+            {'txt': 'Seguir la promesa: en qué etapa va el dinero anunciado', 'href': 'noticias-seguimiento.html#promesa-%s' % PR['id']},
+            {'txt': 'Preguntarle al Auditor: %s' % preg, 'href': _chat(preg)},
+        ],
+        '_ruta': (mapa, 'Explora el mapa', 'El Planisferio, en su dimensión ambiental: los acuíferos de cada entidad y cuántos ya no tienen agua que concesionar', 'Abrir el mapa',
+                  nota_g, 'El cotejo del anuncio para Guadalajara: lo que consta, lo que es matiz y lo que sigue sin documento', 'Leer el cotejo'),
+    }
+
+
+# ---------------------------------------------------------------- Pemex y la CFE: lo que gastan, lo que deben y lo que pone el erario
+def _pemex_cfe():
+    import integrar_al_momento as im
+    import pendientes
+    import presupuesto_modulos as pm
+    import troncales
+    d = pendientes.db()
+    B = troncales.Base(d)
+    N0 = im.pemex_3t_2026()
+    nota = im.AL_MOMENTO_PAG % N0['id']
+    im._pemex()                                    # comprueba que el Presupuesto y los Criterios sigan diciendo lo de la nota
+    E = {x['id']: x for x in d['inspector_federal']['entes'] if x['id'] in ('pemex', 'cfe')}
+    if sorted(E) != ['cfe', 'pemex']:
+        raise SystemExit('auditorias_base.py: Pemex o la CFE ya no están entre los entes federales')
+    FI = d['inspector_federal']['fuentes']
+    pp, pc_, pf, cf = B.N('ramo-TYY'), B.N('ramo-TVV'), B.N('ramo-TYY-cf'), B.N('ramo-TVV-cf')
+    juntos = B.N('egr-costofin-c1')
+    vp, vc = B.N('ing-ventas-c0'), B.N('ing-ventas-c1')
+    if round(pp['x'] + pf['x'], 1) != E['pemex']['av2026']['aprobado'] or round(pc_['x'] + cf['x'], 1) != E['cfe']['av2026']['aprobado'] \
+            or round(pf['x'] + cf['x'], 1) != juntos['x']:
+        raise SystemExit('auditorias_base.py: el presupuesto de Pemex y de la CFE ya no cuadra entre el Anexo del decreto y su ficha de ente')
+    a26, a25 = b(pp['y']), b(B.K('fed-cp-pemex')['y'])
+    deuda = N0['cifras'][0]
+    perdida = N0['cotejo'][0]
+    if 'deuda financiera' not in deuda['etq'] or perdida['res'] != 'consta' or 'pérdida neta' not in perdida['dice']:
+        raise SystemExit('auditorias_base.py: la nota del trimestre de Pemex ya no trae su deuda o su pérdida como estaban: vuelve a cotejarla')
+    cg = [c for c in d['paquete_2027']['ciegos'] if c['id'] == 'c-pemex']
+    m = re.search(r'«([^»]+)» «en \d{4} contó con recursos por <b>([\d,.]+) millones de pesos</b>, y para \d{4} se proponen únicamente <b>([\d,.]+) millones</b>»', cg[0]['documento']) if len(cg) == 1 else None
+    if not m:
+        raise SystemExit('auditorias_base.py: los Criterios ya no dicen el apoyo a Pemex como lo citaba la base: vuelve a leer esta entrada')
+    prog, ap_hoy, ap_prop = b(m.group(1)), b('$%s millones' % m.group(2)), b('$%s millones' % m.group(3))
+    f_cg = B.N('inv27-pemex')['fu']
+    a27 = b(B.N('inv27-pemex')['y'])
+    L = pm.lif27()
+    tp, tc = L['techos_endeudamiento']['articulo_4_pemex'], L['techos_endeudamiento']['articulo_4_cfe']
+    url_lif = L['fuentes']['dof_nota']['url']
+    mdd = lambda v: b('%s millones de dólares' % format(v, ',.1f'))
+    asf = d['cuenta_publica_asf']['fuentes']['MDB2024']
+
+    def sector(nombre):
+        s = [x for g in d['cuenta_publica_asf']['cp2024']['grupos'] for x in g['sectores'] if x['nombre'] == nombre]
+        if not s:
+            raise SystemExit('auditorias_base.py: la Matriz de la ASF ya no trae a %s' % nombre)
+        return sum(x['auditorias'] for x in s), sum(x['PO'] for x in s), sum(x['porAclarar'] for x in s) / 1e6
+    sp, sc = sector('Petróleos Mexicanos'), sector('Comisión Federal de Electricidad')
+    P_CFE, P_PEF = 'cfe-deuda-financiera', 'pef-2027-decreto'
+    preg = _banco('¿Cuánto debe Pemex?')
+    corte = b(FI['av2026']['corte'])
+    de_cien = round(pf['x'] / (pp['x'] + pf['x']) * 100, 1)
+
+    def barra(k, r, sub):
+        return {'k': k, 'v': r['x'], 'tx': b(r['v']), 'sub': sub, 'url': r['fu']['url'], 'est': r['e']}
+
+    return {
+        'que': ('Pemex y la CFE son empresas del Estado: gastan con su propio presupuesto, que aprueba la Cámara de Diputados, y venden. Para %s el Presupuesto '
+                'le aprobó a Pemex %s de gasto programable y %s más para pagar los intereses de su deuda: de cada cien pesos que tiene aprobados, %s son '
+                'intereses. A la CFE, %s y %s de costo financiero. Del otro lado, la Ley de Ingresos estima que Pemex venderá %s y la CFE %s; es una estimación, '
+                'no lo cobrado. Estas cifras no se suman con el resto del gasto sin cuidado: el decreto resta los apoyos que el Gobierno Federal les da, para '
+                'no contar el mismo peso dos veces. De la deuda, lo que consta es de Pemex: su boletín reporta %s de deuda financiera, y consta que «%s». '
+                'De la CFE la plataforma no tiene cotejado ni su deuda ni su resultado. ¿Y lo que pone el erario? Los Criterios Generales dicen que el '
+                'programa «%s» tuvo %s en %s y que para %s se proponen %s: presentado como apoyo parece dinero nuevo; es una baja frente al año anterior, y '
+                'sigue siendo una propuesta, porque ese presupuesto no tiene decreto publicado. Para ese mismo año la Ley de Ingresos, que sí está publicada, '
+                'autoriza a Pemex un endeudamiento interno neto de hasta %s y a la CFE de hasta %s: un techo es un máximo, no lo que se pedirá. '
+                'Una pérdida de un trimestre no es el costo para el erario, y un apoyo no es una pérdida: son cuentas distintas.'
+                % (a26, b(pp['v']), b(pf['v']), b('%g' % de_cien), b(pc_['v']), b(cf['v']), b(vp['v']), b(vc['v']), b(deuda['valor']), b(perdida['dice']),
+                   prog, ap_hoy, a26, a27, ap_prop, _mdp(tp['interno_neto_hasta_mdp']), _mdp(tc['interno_neto_hasta_mdp']))),
+        'quien': ('La Cámara de Diputados aprueba el presupuesto de las dos empresas y el Congreso, en la Ley de Ingresos, su techo de endeudamiento. La '
+                  'Secretaría de Hacienda propone los apoyos y publica lo ejercido. Pemex y la CFE reportan sus resultados y su deuda a la Bolsa, porque '
+                  'emiten deuda en los mercados. La Auditoría Superior de la Federación revisa su gasto. Las sumas y los porcentajes son cuenta de Auditavisión.'),
+        'falta': _falta([P_CFE, P_PEF]) + ' ' + b(pendientes.limpio(im.FALTA_PEMEX)),
+        'pendiente_id': P_CFE,
+        'mapaTit': 'Pemex y la CFE frente al erario, paso a paso', 'mapaBtn': 'Ver las cifras',
+        'rotulos': ('Qué consta en los documentos', 'El presupuesto, la deuda y los apoyos'),
+        'cont': [
+            {'ico': '🛢️', 'tit': 'Gasto programable aprobado a Pemex para %s' % a26, 'txt': b(pp['v']),
+             'etq': '%s. Más %s de costo financiero: en total, %s' % (b(pp['fu']['tx']), b(pf['v']), _mdp(E['pemex']['av2026']['aprobado'])), 'est': pp['e']},
+            {'ico': '💸', 'tit': 'Intereses de la deuda de Pemex', 'txt': b(pf['v']),
+             'etq': 'el costo financiero aprobado. Operación: de cada cien pesos aprobados a Pemex, %s son intereses (%s ÷ %s)'
+                    % (b('%g' % de_cien), b(pf['v']), _mdp(E['pemex']['av2026']['aprobado'])), 'est': 'oficial'},
+            {'ico': '⚡', 'tit': 'Gasto programable aprobado a la CFE para %s' % a26, 'txt': b(pc_['v']),
+             'etq': '%s. Más %s de costo financiero: en total, %s' % (b(pc_['fu']['tx']), b(cf['v']), _mdp(E['cfe']['av2026']['aprobado'])), 'est': pc_['e']},
+            {'ico': '🏦', 'tit': 'Deuda financiera de Pemex', 'txt': b(deuda['valor']),
+             'etq': '%s (%s). Está en dólares y no se pasa a pesos aquí' % (b(deuda['etq']), b(deuda['fuente'])), 'est': deuda['estado']},
+            {'ico': '📊', 'tit': 'Ejercido por Pemex en %s' % a25, 'txt': _mdp(E['pemex']['cp2025']['ejercido']),
+             'etq': 'contra un presupuesto original de %s; la CFE ejerció %s de %s originales (%s)'
+                    % (_mdp(E['pemex']['cp2025']['original']), _mdp(E['cfe']['cp2025']['ejercido']), _mdp(E['cfe']['cp2025']['original']), b(FI['cp2025']['corto'])),
+             'est': 'oficial'},
+            {'ico': '🤝', 'tit': 'El apoyo a Pemex en la propuesta para %s' % a27, 'txt': ap_prop,
+             'etq': 'en el programa «%s», que en %s tuvo %s (%s). Es una propuesta, no un monto aprobado' % (prog, a26, ap_hoy, b(f_cg['tx'])), 'est': 'oficial'},
+            {'ico': '📜', 'tit': 'Techo de endeudamiento de Pemex para %s' % a27, 'txt': _mdp(tp['interno_neto_hasta_mdp']),
+             'etq': 'de endeudamiento interno neto, y hasta %s de externo; a la CFE, hasta %s y %s (%s). Un techo es un máximo, no lo que se pedirá'
+                    % (mdd(tp['externo_neto_hasta_mdd']), _mdp(tc['interno_neto_hasta_mdp']), mdd(tc['externo_neto_hasta_mdd']), b(L['documento'])), 'est': 'oficial'},
+            {'ico': '🔎', 'tit': 'Por aclarar ante la ASF en Pemex', 'txt': _mdp(sp[2]),
+             'etq': '%s auditorías y %s pliegos de observaciones; en la CFE, %s por aclarar en %s auditorías (%s). Operación: suma de sus renglones en la Matriz. '
+                    'Por aclarar no es un daño probado' % (n(sp[0]), n(sp[1]), _mdp(sc[2]), n(sc[0]), b(asf['corto'])), 'est': 'derivado'},
+            {'ico': '⏳', 'tit': 'La deuda y el resultado de la CFE', 'txt': 'Pendiente',
+             'etq': b(_pend(P_CFE)['porque']), 'est': 'pendiente', 'pend': P_CFE},
+            {'ico': '⏳', 'tit': 'Lo aprobado a las dos empresas para %s' % a27, 'txt': 'Pendiente',
+             'etq': b(_pend(P_PEF)['porque']), 'est': 'pendiente', 'pend': P_PEF},
+        ],
+        'serieTit': 'Lo aprobado para %s y lo que se estima que vendan, en millones de pesos' % a26,
+        'serieTxt': ('El gasto programable y el costo financiero que el Presupuesto aprobó a cada empresa, junto a las ventas que estima la Ley de Ingresos. '
+                     'No es su estado de resultados: el presupuesto es flujo de efectivo aprobado, y las ventas, una estimación. No se restan para sacar una '
+                     '«ganancia».'),
+        'serie': [
+            barra('Pemex: ventas estimadas', vp, b(vp['fu']['tx'])),
+            barra('Pemex: gasto programable', pp, b(pp['fu']['tx'])),
+            barra('Pemex: costo financiero', pf, 'Los intereses de su deuda'),
+            barra('CFE: ventas estimadas', vc, b(vc['fu']['tx'])),
+            barra('CFE: gasto programable', pc_, b(pc_['fu']['tx'])),
+            barra('CFE: costo financiero', cf, 'Los intereses de su deuda'),
+        ],
+        'rastroTit': 'Lo pagado al %s frente a lo calendarizado' % corte,
+        'rastroEst': 'oficial',
+        'rastro': [{'k': '%s: pagado' % nom, 'v': E[k]['av2026']['pagado'], 'tx': _mdp(E[k]['av2026']['pagado']),
+                    'sub': 'de %s calendarizados a esa fecha y %s aprobados para el año' % (_mdp(E[k]['av2026']['calendarioAlCorte']), _mdp(E[k]['av2026']['aprobado'])),
+                    'url': FI['av2026']['url'], 'est': 'oficial'} for k, nom in (('pemex', 'Pemex'), ('cfe', 'CFE'))],
+        'fuentes': _fu([(pp['fu']['tx'], pp['fu']['url']), (vp['fu']['tx'], vp['fu']['url']), (FI['cp2025']['corto'], FI['cp2025']['url']),
+                        (FI['av2026']['corto'], FI['av2026']['url']), (deuda['fuente'], deuda['url']), (f_cg['tx'], f_cg['url']),
+                        (L['documento'], url_lif), (asf['doc'], asf['url']),
+                        ('Pendiente: %s (%s)' % (b(_pend(P_CFE)['que']), b(_pend(P_CFE)['enlace_txt'])), _pend(P_CFE)['enlace'])]),
+        'acciones': [
+            {'txt': 'Abrir el Observatorio de Megaobras y Rescates: las obras de energía y lo que costaron', 'href': 'herramienta-megaobras.html#sexenios'},
+            {'txt': 'Leer el cotejo del trimestre de Pemex: la pérdida, la deuda y su punto ciego', 'href': nota},
+            {'txt': 'Abrir la ficha de Pemex: su estado de cuenta y lo que revisó la ASF', 'href': 'herramienta-inspector-entes.html#ente=federal:pemex'},
+            {'txt': 'Ver cuánto se va en intereses de toda la deuda pública', 'href': 'numeros-egreso-costo-financiero.html'},
+            {'txt': 'Preguntarle al Auditor: %s' % preg, 'href': _chat(preg)},
+        ],
+        '_ruta': ('herramienta-megaobras.html#sexenios', 'Explora los números',
+                  'El Observatorio de Megaobras y Rescates: las refinerías y las plantas de energía, obra por obra, con lo que costaron', 'Abrir el Observatorio',
+                  nota, 'El cotejo del trimestre de Pemex: lo que dice su boletín, lo que dice su reporte a la Bolsa y lo que falta', 'Leer el cotejo'),
+    }
+
+
+# ---------------------------------------------------------------- Reglas, multas y mitos fiscales: lo que dice el texto oficial frente a lo que circula
+def _multas():
+    import fiscal_temas as ft
+    import noticias
+    import pendientes
+    COL = ft.columnas()
+    ids = ['fiscal-depositos-15-mil', 'fiscal-plataformas-2-5', 'fiscal-estimulo-2027', 'fiscal-multa-buzon-2027']
+    if [c['id'] for c in COL] != ids:
+        raise SystemExit('auditorias_base.py: los cotejos fiscales de «Verificado» ya no son los cuatro que cita esta entrada: vuelve a leerla')
+    dep, pla, est, buz = COL
+    afirm = [x for c in COL for x in c['cotejo']]
+    cuenta = lambda r: sum(1 for x in afirm if x['res'] == r)
+    if cuenta('consta') + cuenta('matiz') + cuenta('no consta') + cuenta('pendiente') != len(afirm):
+        raise SystemExit('auditorias_base.py: un cotejo fiscal trae un resultado que esta entrada no cuenta')
+    rot = noticias.RES_TX
+    T, P, F, A = (lambda *a: b(ft.T(*a))), (lambda *a: b(ft.P(*a))), (lambda *a: b(ft.F(*a))), (lambda *a: b(ft.A(*a)))
+    vt = lambda i: b(ft._valor_txt(i))
+    if ft.D('recargos-prorroga-2026')['valor'] != ft.D('recargos-prorroga-2027')['valor'] or ft.D('recargos-mora-2026')['valor'] != ft.D('recargos-mora-2027')['valor'] \
+            or ft.D('retencion-plataformas-lif')['valor'] != ft.D('sin-cambio-plataformas')['valor']:
+        raise SystemExit('auditorias_base.py: los recargos o la retención de plataformas ya no son iguales de un año a otro: vuelve a leer esta entrada')
+    P_ANX, P_RMF, P_TRA, P_RES = 'fiscal-multas-anexo-5-arts-82-84', 'fiscal-rmf-2027', 'red-%s-4' % est['id'], 'fiscal-buzon-excepcion-resico'
+    preg = _banco('¿Cuánto es la multa del buzón tributario?')
+    f_buz, f_rec, f_par = ft.fu('multa-buzon-tributario')[0]['fu'], ft.fu('recargos-prorroga-2027')[0]['fu'], ft.fu('recargos-parcialidades-2027')[0]['fu']
+    f_dep, f_pla, f_est, f_mor = (ft.fu(i)[0]['fu'] for i in ('depositos-efectivo-informe', 'sin-cambio-plataformas', 'estimulo-regularizacion-100', 'recargos-mora-2027'))
+    num = lambda s: float(s.replace('%', '').replace('$', '').replace(',', '').strip())
+    pag = lambda c: 'noticias-auditavision.html#col-%s' % c['id']
+
+    def mito(c):
+        return '«%s»: %s' % (b(c['circula']['texto']).rstrip('.'), b(rot[c['cotejo'][0]['res']][1]).lower())
+
+    def tasa(k, i, clave=None, sub=''):
+        v = T(i, clave) if clave else T(i)
+        return {'k': k, 'v': num(v), 'tx': '%s al mes' % v, 'sub': '%s. %s' % (A(i), sub) if sub else A(i), 'url': ft.fu(i)[0]['fu']['url'], 'est': ft.estado(i)}
+
+    return {
+        'que': ('Cada fin de año circulan los mismos avisos sobre el SAT. La plataforma cotejó cuatro contra el texto oficial, afirmación por afirmación: de %s '
+                'afirmaciones, %s constan, %s son ciertas a medias, %s no constan y %s siguen pendientes de un documento. Lo que sí dice la ley: no existe un '
+                'impuesto a los depósitos; lo que hay es un informe que los bancos dan al SAT de los depósitos en efectivo de más de %s al mes, y una '
+                'transferencia no es un depósito en efectivo (%s). La retención de %s en plataformas digitales no nace el año que viene: ya estaba en la ley de '
+                'este año (%s) y sigue igual (%s). El estímulo del año que viene perdona multas, recargos y gastos de ejecución, no el impuesto: %s (%s). Y la '
+                'multa por no habilitar el buzón tributario va de %s a %s (%s) y se aplica desde el %s; no alcanza a todos, porque hay quien puede optar por '
+                'no habilitarlo. Los recargos tampoco suben: %s al mes por prórroga y %s por mora, los mismos de un año a otro. Lo que no está: la tabla '
+                'completa de multas del Código Fiscal y las reglas del año que viene, que dependen de una resolución que el SAT aún no publica. Es lo que dice '
+                'el texto oficial, no una asesoría: tu caso puede tener particularidades.'
+                % (n(len(afirm)), n(cuenta('consta')), n(cuenta('matiz')), n(cuenta('no consta')), n(cuenta('pendiente')), P('depositos-efectivo-informe'),
+                   A('depositos-efectivo-informe'), T('retencion-plataformas-lif'), A('retencion-plataformas-lif'), A('sin-cambio-plataformas'),
+                   vt('estimulo-regularizacion-100'), A('estimulo-regularizacion-100'), P('multa-buzon-tributario', 'minima'), P('multa-buzon-tributario', 'maxima'),
+                   A('multa-buzon-tributario'), F('multa-buzon-desde'), T('recargos-prorroga-2027'), T('recargos-mora-2027'))),
+        'quien': ('El Congreso fija las multas en el Código Fiscal de la Federación y, cada año, las tasas de recargos y los estímulos en la Ley de Ingresos. El '
+                  'SAT actualiza los montos y publica las reglas de operación en la Resolución Miscelánea Fiscal y sus anexos; también impone las multas, que se '
+                  'pueden impugnar. Los bancos informan al SAT de los depósitos en efectivo. El cotejo de lo que circula es de Auditavisión.'),
+        'falta': _falta([P_ANX, P_RMF, P_TRA, P_RES]),
+        'pendiente_id': P_RMF,
+        'mapaTit': 'Lo que circula frente a lo que dice la ley', 'mapaBtn': 'Ver el cotejo',
+        'rotulos': ('Qué dice el texto oficial', 'Las reglas, con su artículo'),
+        'cont': [
+            {'ico': '🔎', 'tit': 'Afirmaciones cotejadas en cuatro avisos que circulan', 'v': len(afirm), 'f': 'entero', 'txt': n(len(afirm)),
+             'etq': '%s constan, %s son ciertas a medias, %s no constan y %s siguen pendientes. Operación: conteo de los cotejos de la sección «Verificado». %s'
+                    % (n(cuenta('consta')), n(cuenta('matiz')), n(cuenta('no consta')), n(cuenta('pendiente')), '; '.join(mito(c) for c in COL)), 'est': 'derivado'},
+            {'ico': '🏦', 'tit': 'Depósitos en efectivo que el banco informa al SAT', 'txt': P('depositos-efectivo-informe'),
+             'etq': 'al mes, sumados (%s). Es un informe, no un impuesto, y una transferencia electrónica no es un depósito en efectivo' % A('depositos-efectivo-informe'),
+             'est': ft.estado('depositos-efectivo-informe')},
+            {'ico': '📱', 'tit': 'Retención de ISR en plataformas por vender o prestar servicios', 'txt': T('sin-cambio-plataformas'),
+             'etq': 'la misma de un año a otro (%s y %s). No es un impuesto nuevo: es una retención a cuenta del ISR' % (A('retencion-plataformas-lif'), A('sin-cambio-plataformas')),
+             'est': ft.estado('sin-cambio-plataformas')},
+            {'ico': '📬', 'tit': 'Multa por no habilitar el buzón tributario', 'txt': 'de %s a %s' % (P('multa-buzon-tributario', 'minima'), P('multa-buzon-tributario', 'maxima')),
+             'etq': '%s; se aplica desde el %s (%s). No alcanza a quien puede optar por no habilitarlo' % (A('multa-buzon-tributario'), F('multa-buzon-desde'), A('multa-buzon-desde')),
+             'est': ft.estado('multa-buzon-tributario')},
+            {'ico': '⚖️', 'tit': 'Recargos por mora', 'txt': '%s al mes' % T('recargos-mora-2027'),
+             'etq': 'Operación: la tasa de prórroga (%s, %s) más la mitad, como manda el %s. Es la misma de un año a otro'
+                    % (T('recargos-prorroga-2027'), A('recargos-prorroga-2027'), A('recargos-mora-2027')), 'est': ft.estado('recargos-mora-2027')},
+            {'ico': '🎁', 'tit': 'Lo que perdona el estímulo del año que viene', 'txt': T('estimulo-regularizacion-100', 'porcentaje'),
+             'etq': 'de multas, recargos y gastos de ejecución, no del impuesto: %s (%s)' % (vt('estimulo-regularizacion-100'), A('estimulo-regularizacion-100')),
+             'est': ft.estado('estimulo-regularizacion-100')},
+            {'ico': '✂️', 'tit': 'Reducción de multas si corriges durante una auditoría', 'txt': vt('reduccion-multas-auditoria'),
+             'etq': '%s. La multa la impone la autoridad y se puede impugnar' % A('reduccion-multas-auditoria'), 'est': ft.estado('reduccion-multas-auditoria')},
+            {'ico': '⏳', 'tit': 'La tabla completa de multas del Código Fiscal', 'txt': 'Pendiente',
+             'etq': '%s. %s' % (b(_pend(P_ANX)['que']), b(_pend(P_ANX)['responsable'])), 'est': 'pendiente', 'pend': P_ANX},
+            {'ico': '⏳', 'tit': 'Las reglas del año que viene', 'txt': 'Pendiente',
+             'etq': '%s. %s' % (b(_pend(P_RMF)['que']), b(_pend(P_RMF)['porque'])), 'est': 'pendiente', 'pend': P_RMF},
+            {'ico': '⏳', 'tit': 'El trámite para pedir el estímulo', 'txt': 'Pendiente',
+             'etq': b(_pend(P_TRA)['porque']), 'est': 'pendiente', 'pend': P_TRA},
+        ],
+        'serieTit': 'Los recargos federales del año que viene, tasa por tasa',
+        'serieTxt': ('La tasa mensual que la Ley de Ingresos fija para cada caso. Los recargos no son una multa: son lo que se paga por pagar tarde, y se '
+                     'suman a la actualización. Las tasas de prórroga y de mora son las mismas de este año.'),
+        'serie': [
+            tasa('Prórroga', 'recargos-prorroga-2027'),
+            tasa('Pago en parcialidades de hasta un año', 'recargos-parcialidades-2027', 'hasta_12_meses'),
+            tasa('Parcialidades de más de uno y hasta dos años', 'recargos-parcialidades-2027', 'de_12_a_24_meses'),
+            tasa('Parcialidades de más de dos años, o pago diferido', 'recargos-parcialidades-2027', 'mas_de_24_meses_o_diferido'),
+            tasa('Mora', 'recargos-mora-2027', None, 'Cuenta nuestra: la tasa de prórroga más la mitad'),
+        ],
+        'rastroTit': 'La multa del buzón tributario: el mínimo y el máximo que escribe el Código',
+        'rastroEst': 'oficial',
+        'rastro': [{'k': k, 'v': num(P('multa-buzon-tributario', c)), 'tx': P('multa-buzon-tributario', c),
+                    'sub': '%s. Es el rango de la ley: el monto lo fija la autoridad' % A('multa-buzon-tributario'), 'url': f_buz['url'], 'est': 'oficial'}
+                   for k, c in (('Mínima', 'minima'), ('Máxima', 'maxima'))],
+        'fuentes': _fu([(f_buz['tx'], f_buz['url']), (f_rec['tx'], f_rec['url']), (f_mor['tx'], f_mor['url']), (f_dep['tx'], f_dep['url']),
+                        (f_pla['tx'], f_pla['url']), (f_est['tx'], f_est['url']),
+                        ('Pendiente: %s (%s)' % (b(_pend(P_RMF)['que']), b(_pend(P_RMF)['enlace_txt'])), _pend(P_RMF)['enlace']),
+                        ('Pendiente: %s (%s)' % (b(_pend(P_ANX)['que']), b(_pend(P_ANX)['enlace_txt'])), _pend(P_ANX)['enlace'])]),
+        'acciones': [
+            {'txt': 'Abrir el simulador fiscal y su lista de blindaje, con el calendario', 'href': 'fiscal-simulador-2027.html#blindaje'},
+            {'txt': 'Leer las reglas de fiscalización y los plazos, cada una con su cita textual', 'href': 'fiscal-reforma-2027.html#fiscalizacion'},
+            {'txt': 'Leer el cotejo de la multa del buzón tributario, afirmación por afirmación', 'href': b(pag(buz))},
+            {'txt': 'Leer el cotejo del estímulo: qué perdona y qué no', 'href': b(pag(est))},
+            {'txt': 'Preguntarle al Auditor: %s' % preg, 'href': _chat(preg)},
+        ],
+        '_ruta': ('fiscal-simulador-2027.html#blindaje', 'Haz tu lista',
+                  'El Simulador y Blindaje Fiscal: tu lista de pendientes con el SAT y el calendario, sin subir ningún archivo', 'Abrir el simulador',
+                  'fiscal-reforma-2027.html#fiscalizacion', 'Las reglas de fiscalización: el buzón, los recargos, los depósitos y los plazos de defensa, con su cita', 'Ver las reglas'),
+    }
+
+
 _ARMA = {'antilavado-inmobiliario': _antilavado, 'fraude-mexico': _fraude, 'contratos-69b': _contratos,
          'reforma-fiscal-2027': _reforma, 'publicidad-oficial': _publicidad, 'crisis-ambiental': _ambiental,
          'imss-bienestar-proveedores': _imss_bienestar, 'salario-recaudacion': _salario, 'imss-viabilidad-2035': _imss_viabilidad,
          'riesgo-penal-compliance': _riesgo_penal, 'congreso-remuneraciones': _congreso, 'poder-judicial-cuentas': _judicial,
-         'semaforo-deuda-estados': _semaforo, 'impuesto-predial-mexico': _predial, 'obras-alerta-ambiental': _obras}
+         'semaforo-deuda-estados': _semaforo, 'impuesto-predial-mexico': _predial, 'obras-alerta-ambiental': _obras,
+         'elecciones-2027-dinero': _elecciones, 'programas-sociales-2027': _programas, 'nomina-aguinaldo-isr': _nomina, 'agua-sequia-estados': _agua, 'pemex-cfe-erario': _pemex_cfe, 'multas-recargos-fiscales-2027': _multas}
 
 
 def entrada(id_):

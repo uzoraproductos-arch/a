@@ -4920,6 +4920,78 @@
    "ir": "expediente-obras-alerta-ambiental.html"
   },
   {
+   "q": "¿Cuánto dinero público cuesta organizar la elección, con qué reglas se financia a los partidos y qué falta por documentar?",
+   "ir": "auditoria-elecciones-2027-dinero.html"
+  },
+  {
+   "q": "Muéstrame la auditoría en imágenes del dinero de las elecciones",
+   "ir": "auditoria-elecciones-2027-dinero.html"
+  },
+  {
+   "q": "Expediente de dinero de las elecciones",
+   "ir": "expediente-elecciones-2027-dinero.html"
+  },
+  {
+   "q": "¿Cuánto se gastó, cuánto se aprobó y cuánto se propone para los programas sociales, y qué falta saber de sus padrones?",
+   "ir": "auditoria-programas-sociales-2027.html"
+  },
+  {
+   "q": "Muéstrame la auditoría en imágenes de los programas sociales: lo gastado, lo aprobado y lo propuesto",
+   "ir": "auditoria-programas-sociales-2027.html"
+  },
+  {
+   "q": "Expediente de cuentas de los programas sociales",
+   "ir": "expediente-programas-sociales-2027.html"
+  },
+  {
+   "q": "¿Cómo se calcula el ISR de mi sueldo, qué parte del aguinaldo no paga impuesto y qué pasa con el salario mínimo?",
+   "ir": "auditoria-nomina-aguinaldo-isr.html"
+  },
+  {
+   "q": "Muéstrame la auditoría en imágenes de la nómina, el aguinaldo y el ISR",
+   "ir": "auditoria-nomina-aguinaldo-isr.html"
+  },
+  {
+   "q": "Expediente de nomina el aguinaldo y el isr",
+   "ir": "expediente-nomina-aguinaldo-isr.html"
+  },
+  {
+   "q": "¿En qué estados ya no hay agua subterránea que concesionar, cuánto falta y qué no dice todavía la base sobre la sequía?",
+   "ir": "auditoria-agua-sequia-estados.html"
+  },
+  {
+   "q": "Muéstrame la auditoría en imágenes del agua del subsuelo y la sequía",
+   "ir": "auditoria-agua-sequia-estados.html"
+  },
+  {
+   "q": "Expediente de agua del subsuelo y la sequia",
+   "ir": "expediente-agua-sequia-estados.html"
+  },
+  {
+   "q": "¿Cuánto dinero tienen aprobado Pemex y la CFE, cuánto se va en intereses de su deuda y qué falta por documentar?",
+   "ir": "auditoria-pemex-cfe-erario.html"
+  },
+  {
+   "q": "Muéstrame la auditoría en imágenes de Pemex y la CFE frente al erario",
+   "ir": "auditoria-pemex-cfe-erario.html"
+  },
+  {
+   "q": "Expediente de pemex y la cfe frente al erario",
+   "ir": "expediente-pemex-cfe-erario.html"
+  },
+  {
+   "q": "¿Qué multas y recargos escribe la ley, y qué es cierto de lo que circula sobre los depósitos, las plataformas, el estímulo y el buzón tributario?",
+   "ir": "auditoria-multas-recargos-fiscales-2027.html"
+  },
+  {
+   "q": "Muéstrame la auditoría en imágenes de las multas, recargos y mitos fiscales",
+   "ir": "auditoria-multas-recargos-fiscales-2027.html"
+  },
+  {
+   "q": "Expediente de multas recargos y mitos fiscales",
+   "ir": "expediente-multas-recargos-fiscales-2027.html"
+  },
+  {
    "q": "¿Por qué preguntarte a ti y no a ChatGPT?",
    "modo": "ciudadano",
    "dice": [
