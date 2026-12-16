@@ -6114,6 +6114,63 @@
   {
    "q": "Portal de riesgo penal económico",
    "ir": "penal-riesgo-economico.html"
+  },
+  {
+   "q": "¿Conviene invertir en Zapopan, Jalisco?",
+   "modo": "inspector",
+   "ir": "planisferio.html?e=JAL",
+   "dice": [
+    "Evaluación Territorial de Inversión y Desarrollo: Zapopan, Jalisco",
+    "Eje 1 · Viabilidad ambiental",
+    "Eje 2 · Salud financiera y deuda",
+    "Ley de Ingresos del Municipio de Zapopan",
+    "art. 17, fracción V",
+    "no es una recomendación de inversión",
+    "uso de suelo"
+   ]
+  },
+  {
+   "q": "Quiero abrir un negocio en Mérida, Yucatán: deuda y ambiente",
+   "modo": "inspector",
+   "ir": "planisferio.html?e=YUC",
+   "dice": [
+    "Evaluación Territorial de Inversión y Desarrollo: Mérida, Yucatán",
+    "acuíferos",
+    "Sistema de Alertas",
+    "no es una recomendación de inversión"
+   ]
+  },
+  {
+   "q": "Evaluación para desarrollo inmobiliario en Querétaro",
+   "modo": "inspector",
+   "ir": "planisferio.html?e=QRO",
+   "dice": [
+    "Evaluación Territorial de Inversión y Desarrollo: Querétaro",
+    "Eje 3 · Entorno fiscal, predial y patrimonial",
+    "Actividad Vulnerable",
+    "Por aclarar no quiere decir desviado",
+    "no es una recomendación de inversión"
+   ]
+  },
+  {
+   "q": "Evaluación territorial de Sonora",
+   "modo": "inspector",
+   "ir": "planisferio.html?e=SON",
+   "dice": [
+    "Evaluación Territorial de Inversión y Desarrollo: Sonora",
+    "incendios forestales",
+    "señal para revisar",
+    "uso de suelo"
+   ]
+  },
+  {
+   "q": "¿Conviene invertir en Zapopan, Jalisco?",
+   "ir": "planisferio.html?e=JAL",
+   "dice": [
+    "Ambiental (eje rector)",
+    "Salud financiera y deuda",
+    "no es una recomendación de inversión"
+   ]
   }
  ]
 }

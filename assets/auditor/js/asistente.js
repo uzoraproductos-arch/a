@@ -1075,6 +1075,7 @@
   var MODO_DE_PAG = null;
   function modoToca(q, r) {
     if (!r || r.sin || r.plat) return null;
+    if (r.ter) return 'inspector';   /* Ronda 99H: la ficha territorial completa es del Inspector */
     var s = modoSugerido(q, true);
     if (s) return s;
     var f = r.ficha, m = f && f.m, ir = r.ir || (f && f.ir);
@@ -3546,6 +3547,10 @@
     /* Ronda 97: «¿qué dice el artículo 18 de la LFPIORPI?», «¿qué artículo fundamenta…?» y el compliance, antes que la ficha o la herramienta del mismo tema. */
     var sfu = charla && charla.fundamento && charla.fundamento(q); if (sfu) return sfu;
     /* El Semáforo Patrimonial (Ronda 25): «voy a comprar casa en Zapopan» antes que el grupo de la desarrolladora, el precio de la vivienda, el padrón y el predial. */
+    /* Ronda 99H: la Evaluación Territorial de Inversión y Desarrollo, antes que el Semáforo Patrimonial y la ficha del lugar. La ficha completa es del
+       modo Inspector; los demás modos enseñan su resumen (el Ambientalista, con el eje ambiental entero) y ofrecen pasar a él. Las cifras y las fuentes son las mismas. */
+    var ste = charla && charla.territorial && charla.territorial(q);
+    if (ste) { var mte = modoVivo(); if (ste.ter && mte !== 'inspector' && SOLO !== 'inspector') ste.html = mte === 'ambientalista' ? ste.ter.amb : ste.ter.breve; return ste; }
     var spa = charla && charla.patrimonial && charla.patrimonial(q); if (spa) return spa;
     /* Ronda 59: la pregunta amplia de un tema troncal (deuda, presupuesto, contratistas y lista 69-B, salud, educación) abre con su
        respuesta de despacho, antes que la ficha suelta, el ramo o el buscador de empresas. Sus expresiones son cerradas (troncales.py). */

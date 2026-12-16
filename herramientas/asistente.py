@@ -584,6 +584,8 @@ def _charla(d):
             'fun': __import__('fundamentos').chat(),
             # Ronda 64: por qué preguntarle al Auditor y no a una IA general (diferencia.py): respuesta de la plataforma, sin ficha.
             'dif': __import__('diferencia').chat(),
+            # Ronda 99H: la Evaluación Territorial de Inversión y Desarrollo (territorial.py): la expresión, el recordatorio antilavado y su pendiente.
+            'ter': __import__('territorial').chat(),
             # Ronda 64: el Auditor contesta sobre la propia plataforma (negocio, guía, independencia y privacidad).
             'ide': __import__('identidad_auditor').chat(),
             # Ronda 59: la respuesta de despacho de los demás temas troncales (troncales.py) y el seguimiento contextual por tema y por modo.

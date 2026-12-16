@@ -174,7 +174,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `datos-salud-sistema.html` | Seguro Popular, INSABI, IMSS-Bienestar e ISSSTE · Auditavisión | apartados.py | 56 | 0 | 27 | 12 | 3 |
 | `derecho-de-replica.html` | Derecho de réplica · Auditavisión | apartados.py | 49 | 0 | 2 | 1 | 1 |
 | `descarga-los-datos.html` | Datos · Auditavisión | apartados.py | 56 | 0 | 1 | 1 | 1 |
-| `diccionario.html` | Biblioteca del Erario Público · Auditavisión | apartados.py | 58 | 0 | 1 | 1 | 1 |
+| `diccionario.html` | Biblioteca del Erario Público · Auditavisión | apartados.py | 57 | 0 | 1 | 1 | 1 |
 | `donaciones.html` | Donaciones · Auditavisión | apartados.py | 49 | 0 | 1 | 1 | 1 |
 | `enciclopedia-auditavision.html` | Enciclopedia · Auditavisión | apartados.py | 50 | 0 | 1 | 1 | 1 |
 | `enciclopedia.html` | La Enciclopedia antigua · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
@@ -415,7 +415,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `participa.html` | Comunidad · Auditavisión | apartados.py | 59 | 0 | 1 | 1 | 1 |
 | `pase-del-auditor.html` | Pase del Auditor Cívico · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
 | `penal-riesgo-economico.html` | Riesgo penal de empresas en México y compliance · Auditavisión | apartados.py | 98 | 0 | 108 | 2 | 7 |
-| `pendientes.html` | Registro de pendientes · Auditavisión | apartados.py | 332 | 0 | 1 | 1 | 176 |
+| `pendientes.html` | Registro de pendientes · Auditavisión | apartados.py | 333 | 0 | 1 | 1 | 177 |
 | `periodismo-en-riesgo.html` | Periodismo en riesgo · Auditavisión | apartados.py | 47 | 0 | 12 | 6 | 1 |
 | `pilares.html` | Nuestros pilares · Auditavisión | apartados.py | 60 | 0 | 2 | 1 | 1 |
 | `planisferio-ags-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
@@ -1050,7 +1050,7 @@ Se abren con `index.html?ir=…`. Cada uno es candidato a mudarse a su propia p�
 
 ## Registro de pendientes
 
-174 fichas, cada una con su porqué, su responsable y su enlace oficial.
+175 fichas, cada una con su porqué, su responsable y su enlace oficial.
 
 ## Bóveda de evidencias
 

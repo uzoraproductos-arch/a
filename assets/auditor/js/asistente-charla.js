@@ -2042,6 +2042,131 @@
         sug: [m ? '¿Cuánto debe el municipio de ' + m.n + ', ' + m.en + '?' : '¿Cuánto debe ' + e.n + '?', '¿Qué es la lista 69-B?', 'Simulador del impuesto predial'] };
     }
 
+    /* Ronda 99H: la Evaluación Territorial de Inversión y Desarrollo (territorial.py, D.ter). «¿Conviene invertir en Zapopan?»,
+       «quiero abrir un negocio en Mérida»: una ficha en tres ejes con lo que la base ya tiene del lugar. No agrega cifras: los
+       acuíferos y los incendios son las cifras clave de su ficha (recursos_naturales.py); la deuda, el semáforo y la ASF, las de la
+       entidad o el municipio; el umbral antilavado llega armado desde su base. Nunca dice si conviene o no invertir. Fuera del modo
+       Inspector se enseña su resumen (ter.breve, o ter.amb con el eje ambiental entero) y se ofrece pasar al Inspector. */
+    var TER = D.ter || null;
+    var TER_SVG = function (d) { return '<svg class="pa-ter-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+    var TER_ICO = { amb: TER_SVG('<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>'),
+      fin: TER_SVG('<path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 20 7H4z"/>'),
+      fis: TER_SVG('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>') };
+    function terTema(pref, e) {
+      var k = SAN ? Object.keys(SAN.t).filter(function (x) { return x.indexOf(pref) === 0 && SAN.t[x].edo === e.a; })[0] : null;
+      return k ? SAN.t[k] : null;
+    }
+    function terEs(t) { return !!TER && new RegExp(TER.rx).test(t) && !new RegExp(TER.no).test(t); }
+    function terLugar(t) {
+      var ES = estados(t), mm = municipio(ES.resto.replace(new RegExp(TER.rx, 'g'), ' '), /municipi|alcaldi/.test(t), ES.e), m = mm && mm.m;
+      return { m: m, mm: mm, e: m ? porA[m.a] : (ES.e.length === 1 ? ES.e[0] : null), es: ES.e };
+    }
+    function territorial(q) {
+      var t = plano(q);
+      if (!terEs(t)) return null;
+      var L = terLugar(t), m = L.m, e = L.e, mm = L.mm;
+      if (!e) {
+        return { html: '<p>La <b>' + esc(TER.tit) + '</b> junta, de un estado o de un municipio, lo que la base ya tiene en tres ejes: el ambiental (agua, incendios y proyectos con alerta), ' +
+          'la salud financiera y la deuda de su gobierno, y el entorno fiscal, predial y patrimonial. Dime el <b>municipio y su estado</b>, o solo el estado.</p>' +
+          '<p>' + preg('¿Conviene invertir en Zapopan, Jalisco?') + ' · ' + preg('Evaluación para desarrollo inmobiliario en Querétaro') + '</p>' +
+          '<p class="pa-chico">No es una recomendación de inversión: son indicadores oficiales, cada uno con su documento.</p>',
+          tit: TER.tit, ir: ['planisferio.html', 'el Planisferio'], sug: TER.sug };
+      }
+      var nom = m ? m.n + ', ' + m.en : e.n, c = plClave(e.a), fu = [], ci = [], bre = [];
+      var CAJA = function (k, tit, cuerpo) { return '<section class="pa-patri-b pa-ter-b pa-ter-' + k + '"><h4>' + TER_ICO[k] + ' ' + tit + '</h4>' + cuerpo + '</section>'; };
+      var li = function (x) { return '<li><b>' + esc(x.v) + '</b> ' + esc(x.etq) + ' ' + chip(x.e) + '</li>'; };
+      var corto = function (x) { return esc(x.v) + ' ' + esc(x.etq); };
+      /* Eje 1 · Viabilidad ambiental (el eje rector). */
+      var ac = terTema('rn_acu_', e), inc = terTema('rn_if_', e), a1 = [], b1 = [];
+      if (ac && ac.ci && ac.ci.length) { ac.ci.slice(0, 2).forEach(function (x) { a1.push(li(x)); }); fu = fu.concat(ac.fu || []); ci.push(ac.ci[0]); b1.push(corto(ac.ci[0])); }
+      var ic = inc && inc.ci ? inc.ci.filter(function (x) { return /incendios forestales|superficie afectada/.test(x.etq); }).slice(0, 2) : [];
+      if (ic.length) { ic.forEach(function (x) { a1.push(li(x)); }); fu = fu.concat(inc.fu || []); ci.push(ic[0]); b1.push(corto(ic[0])); }
+      var ob = ((D.mo && D.mo.casosAmb) || []).filter(function (x) { return (x.edos || []).indexOf(e.a) >= 0; });
+      if (ob.length) {
+        a1.push('<li><b>Proyectos con alerta ambiental en ' + esc(e.n) + ':</b> ' + ob.slice(0, 5).map(function (x) { return esc(x.nombre); }).join('; ') + (ob.length > 5 ? ', entre otros' : '') +
+          '. Una alerta es una señal para revisar, no una sanción.</li>');
+        b1.push('proyectos con alerta ambiental: ' + ob.slice(0, 2).map(function (x) { return esc(x.nombre); }).join('; ') + (ob.length > 2 ? ', entre otros' : ''));
+      } else a1.push('<li>El mapa ambiental de megaobras no registra proyectos con alerta en ' + esc(e.n) + ': eso no quiere decir que no haya riesgos ambientales, solo que no están en la base.</li>');
+      var eje1 = CAJA('amb', 'Eje 1 · Viabilidad ambiental <small>Derecho ambiental · eje rector</small>', '<ul class="pa-lista">' + a1.join('') + '</ul>' +
+        '<p class="pa-chico">' + (m ? 'Son cifras de ' + esc(e.n) + ': la base no las tiene municipio por municipio. ' : '') +
+        '«Sin disponibilidad» es agua que ya no se puede concesionar, no «sobreexplotado»; superficie afectada no es bosque perdido. ' +
+        '<a href="planisferio-' + c + '-ambiental.html">Sus recursos naturales en el Planisferio</a> · <a href="herramienta-ambiente.html">Observatorio Ambiental</a></p>');
+      /* Eje 2 · Salud financiera y deuda. */
+      var a2 = [], b2 = [], S = MDEU && MDEU.sda, sm = m && S && S.m ? S.m[m.cve] : null, SEM = ['', 'endeudamiento sostenible (verde)', 'endeudamiento en observación (amarillo)', 'endeudamiento elevado (rojo)'];
+      if (m) {
+        if (sm && sm[0] > 0) {
+          a2.push('<li><b>Deuda del municipio:</b> semáforo <b>' + SEM[sm[0]] + '</b> en el Sistema de Alertas de Hacienda ' + chip('oficial') + '; su deuda es el ' + n(sm[3], 1) + ' % de sus ingresos de libre disposición.</li>');
+          fu.push(sdaMunFu(m)); ci.push({ v: ['', 'Verde', 'Amarillo', 'Rojo'][sm[0]], etq: 'semáforo del Sistema de Alertas de ' + nom, e: 'oficial' }); b2.push('semáforo ' + SEM[sm[0]] + ' del Sistema de Alertas');
+        } else if (sm && sm[0] === 0) {
+          a2.push('<li><b>Deuda del municipio:</b> tiene deuda inscrita, pero no entregó información suficiente para que Hacienda lo evaluara ' + chip('pendiente', 'deuda-municipios') + '.</li>');
+          fu.push(sdaMunFu(m)); b2.push('con deuda inscrita, sin evaluación de Hacienda (pendiente)');
+        } else {
+          a2.push('<li><b>Deuda del municipio:</b> no figura en el Sistema de Alertas con financiamientos inscritos ' + chip('oficial') + ': no se mide (LDF, art. 43), lo que no quiere decir que no deba a proveedores.</li>');
+          if (S) fu.push({ que: 'Sistema de Alertas de los municipios', e: 'oficial', fu: { tx: S.fuente, url: S.pagina } });
+          b2.push('sin deuda inscrita que mida el Sistema de Alertas');
+        }
+        var ing = mv(m, 'ing'), dep = mv(m, 'dep');
+        if (ing != null) {
+          a2.push('<li><b>Sus finanzas (INEGI, EFIPEM):</b> ' + grande(ing, 1) + ' de ' + esc(MUN_NOM.ing) + ' ' + chip('oficial') +
+            (dep != null ? '; de cada 100 pesos, ' + n(dep, 1) + ' le llegaron de la Federación ' + chip('derivado') : '') + '.</li>');
+          fu.push(munFu('ing')); if (dep != null) fu.push(munFu('dep'));
+        } else a2.push('<li><b>Sus finanzas:</b> no rindió su cuenta al INEGI ' + chip('pendiente') + ': sin cifra, no en cero.</li>');
+        if (e.sem) a2.push('<li><b>Su estado, ' + esc(e.n) + ':</b> semáforo <b>' + esc(e.sem) + '</b> en el Sistema de Alertas ' + chip('oficial') + '.</li>');
+      } else {
+        if (e.sem) {
+          a2.push('<li><b>Semáforo ' + esc(e.sem) + '</b> en el Sistema de Alertas de Hacienda ' + chip('oficial') + (e.ild != null ? '; su deuda es el ' + n(e.ild, 1) + ' % de sus ingresos de libre disposición' : '') + '.</li>');
+          ci.push({ v: e.sem, etq: 'semáforo del Sistema de Alertas de ' + e.n, e: 'oficial' }); b2.push('semáforo ' + esc(e.sem) + ' del Sistema de Alertas');
+        }
+        if (e.deuda != null) { a2.push('<li><b>Deuda pública:</b> ' + fmt(e.deuda, (M.deuda || {}).u) + ' ' + chip('oficial') + '.</li>'); fu.push(fuenteDe('deuda', e)); }
+      }
+      if (e.asf != null) {
+        a2.push('<li><b>Auditoría Superior de la Federación' + (m ? ' (por estado)' : '') + ':</b> ' + fmt(e.asf, (M.asf || {}).u) + ' por aclarar' + (e.aud != null ? ' en ' + n(e.aud) + ' auditorías' : '') + ' ' + chip('oficial') +
+          '. Por aclarar no quiere decir desviado.</li>');
+        fu.push(fuenteDe('asf', e));
+      }
+      a2.push('<li><b>A quién le debe, crédito por crédito</b> (Registro Público Único): <a href="planisferio-' + c + '-deuda.html">la deuda de ' + esc(e.n) + ' en el Planisferio</a>. Sus principales acreedores van dibujados en la pestaña «En gráficas».</li>');
+      var eje2 = CAJA('fin', 'Eje 2 · Salud financiera y deuda', '<ul class="pa-lista">' + a2.join('') + '</ul>' +
+        '<p class="pa-chico">El semáforo mide cuánto pesa la deuda frente a los ingresos del gobierno, no si paga a tiempo a sus proveedores.</p>');
+      /* Eje 3 · Entorno fiscal, predial y patrimonial. */
+      var a3 = [], b3 = [], p0 = m && (PRED.pred || []).filter(function (x) { return x.e === m.a && x.c && m.cve.slice(2) === x.c; })[0];
+      if (p0) {
+        a3.push('<li><b>Predial:</b> lo rige la <b>' + esc(p0.ley) + '</b> (' + esc(p0.art) + ') ' + chip('oficial') + '. <a href="herramienta-calculadora-predial.html?mun=' + esc(p0.id) + '">Calcúlalo en el simulador</a>.</li>');
+        fu.push({ que: 'Ley con que ' + nom + ' cobra el predial', e: 'oficial', fu: { tx: p0.ley, url: p0.url } }); b3.push('predial con ley cotejada (simulador)');
+      } else if (m) {
+        a3.push('<li><b>Predial:</b> aún no cotejamos la ley con que ' + esc(nom) + ' lo cobra ' + chip('pendiente') + ': es falta de la plataforma, no del municipio. No calculamos una tasa que no leímos. ' +
+          '<a href="herramienta-calculadora-predial.html?ent=' + encodeURIComponent(m.a) + '&cve=' + m.cve.slice(2) + '">Ve los municipios cotejados</a>.</li>');
+        b3.push('predial pendiente de cotejar');
+      } else {
+        a3.push('<li><b>Predial:</b> lo cobra cada municipio con su propia ley. <a href="herramienta-calculadora-predial.html?ent=' + encodeURIComponent(e.a) + '">Ve en el simulador los municipios de ' + esc(e.n) + ' ya cotejados</a>, o dime el municipio.</li>');
+        b3.push('predial por municipio (simulador)');
+      }
+      var fr = m ? fraDe(m) : (MFRA && MFRA.ent ? MFRA.ent[MU && MU.ent[e.a] ? MU.ent[e.a].cve : ''] : null);
+      if (fr) {
+        a3.push('<li><b>Fraude:</b> ' + n(fr[0]) + ' carpetas de investigación por fraude en 2025 y ' + n(fr[1]) + ' de ' + esc(MFRA.corte2026) + ' ' + chip('oficial') + '. Una carpeta no es una condena.</li>');
+        fu.push({ que: 'Carpetas por fraude en ' + nom, e: 'oficial', fu: { tx: MFRA.fuente, url: MFRA.pagina } });
+        ci.push({ v: n(fr[0]), etq: 'carpetas por fraude en 2025 en ' + nom, e: 'oficial' }); b3.push(n(fr[0]) + ' carpetas por fraude en 2025');
+      }
+      a3.push('<li><b>Ley antilavado:</b> ' + TER.pld.h + ' <a href="' + esc(TER.pld.ir[0]) + '">' + esc(TER.pld.ir[1]) + '</a>.</li>');
+      fu = fu.concat(TER.pld.fu);
+      a3.push('<li><b>Con quién firmas:</b> revisa el RFC de tu socio, proveedor o desarrolladora en las listas del SAT (artículo 69-B), de Sancionados, de la OFAC y de la ONU en <a href="herramienta-inspector-padron.html">Revisa a tu contraparte</a>. ' +
+        'Una coincidencia es una señal para revisar, nunca una acusación.' + (m ? ' ' + preg('Semáforo patrimonial en ' + m.n, 'El Semáforo Patrimonial de ' + m.n) : '') + '</li>');
+      var eje3 = CAJA('fis', 'Eje 3 · Entorno fiscal, predial y patrimonial', '<ul class="pa-lista">' + a3.join('') + '</ul>');
+      var homo = mm && mm.otros && mm.otros.length ? '<p class="pa-chico">Ojo con el homónimo: hay ' + (mm.otros.length === 1 ? 'otro municipio' : mm.otros.length + ' municipios más') + ' con ese nombre (' +
+        esc(mm.otros.slice(0, 4).map(function (x) { return x.en; }).join(', ')) + '). Te di <b>' + esc(nom) + '</b>; si es otro, dime su estado.</p>' : '';
+      var lead = '<p><b>' + esc(TER.tit) + ': ' + esc(nom) + '.</b> Lo que la base ya tiene del lugar, en tres ejes. Cada cifra trae su documento.</p>' + homo;
+      var cierre = '<p class="pa-ojo"><b>Esto no es una recomendación de inversión.</b> La ficha no dice si conviene o no: reúne indicadores oficiales para que tú decidas, con quien te asesore.</p>' +
+        '<p><b>Lo que sigue pendiente:</b> el uso de suelo, el programa de desarrollo urbano y el reglamento de construcción de ' + (m ? esc(nom) : 'cada municipio') + ' ' + chip('pendiente', TER.pend) +
+        ' no están integrados: se consultan en el ayuntamiento.</p>';
+      var pasos = '<p class="pa-ter-pasos"><a href="planisferio.html?e=' + encodeURIComponent(e.a) + '">Abrir ' + esc(e.n) + ' en el Planisferio</a>. Abajo puedes generar el documento sellado (folio y huella SHA-256) y guardarlo en tu portafolio.</p>';
+      var UL = function (b) { return b.length ? b.join('; ') + '.' : 'sin cifras integradas.'; };
+      var resto = '<ul class="pa-lista"><li><b>Salud financiera y deuda:</b> ' + UL(b2) + '</li><li><b>Entorno fiscal, predial y patrimonial:</b> ' + UL(b3) + '</li></ul>';
+      return { html: lead + '<div class="pa-patri pa-ter">' + eje1 + eje2 + eje3 + '</div>' + cierre + pasos,
+        ter: { breve: lead + '<ul class="pa-lista"><li><b>Ambiental (eje rector):</b> ' + UL(b1) + '</li></ul>' + resto + cierre,
+          amb: lead + '<div class="pa-patri pa-ter">' + eje1 + '</div>' + resto + cierre },
+        fu: fu, ci: ci, tit: TER.tit + ': ' + nom, entera: true, ir: ['planisferio.html?e=' + encodeURIComponent(e.a), e.n + ' en el Planisferio'],
+        sug: [m ? '¿Cuánto debe el municipio de ' + m.n + ', ' + m.en + '?' : '¿Cuánto debe ' + e.n + '?'].concat(TER.sug) };
+    }
+
     var AMG = D.amg || null;
     function amgTema(k) { var x = AMG.t[k]; return { html: x.h, fu: x.fu, ci: x.ci || [], tit: x.tit, ir: x.ir, sug: x.sug }; }
     function amgResp(t) {
@@ -2933,6 +3058,8 @@
       fiscal: function (q) { var r = fisCalc(q) || fisResp(plano(q)); if (!r) return null; ultima = q; var f = fin(r, { tipo: 'fis' }); if (r.calc) f.calc = true; return f; },
       sda: function (q) { var r = sdaResp(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'sda' }); },
       patrimonial: function (q) { var r = patrimonial(q); if (!r) return null; ultima = q; return fin(r, { tipo: 'patri' }); },
+      /* Ronda 99H: la Evaluación Territorial; sus dos resúmenes (para los modos que no son el Inspector) llevan las mismas fuentes. */
+      territorial: function (q) { var r = territorial(q); if (!r) return null; ultima = q; var f = fin(r, { tipo: 'ter' }); if (r.ter) f.ter = { breve: r.ter.breve + deDonde(r.fu), amb: r.ter.amb + deDonde(r.fu) }; return f; },
       vivienda: function (q) { var r = vivEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'viv' }); },
       administracion: function (q) { var r = apuEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'apu' }); },
       saludEstado: function (q) { var r = salEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'sal' }); },
@@ -2941,7 +3068,7 @@
       promesa: function (q) { var r = promResp(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'prom' }); },
       ambiente: function (q) { var r = amgResp(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'amg' }); },
       /* El estado y el municipio que nombra una pregunta (para el Registro Publico Unico, que vive en asistente.js). */
-      lugar: function (q) { var t = plano(q), ES = estados(t), m = /municipi|alcaldi|ayuntamiento/.test(t) ? municipio(ES.resto, true, ES.e) : null; return { e: ES.e, m: m && m.m }; },
+      lugar: function (q) { var t = plano(q); if (terEs(t)) { var L = terLugar(t); return { e: L.m ? [L.e] : L.es, m: L.m }; } var ES = estados(t), m = /municipi|alcaldi|ayuntamiento/.test(t) ? municipio(ES.resto, true, ES.e) : null; return { e: ES.e, m: m && m.m }; },
       esNota: esNota, sinLiga: sinLiga,
       lectura: function (q, col) { ultima = q; var r = lectura(q, col); var f = fin(r, { tipo: 'lect' }); f.lect = 1; f.lead = r.lead; return f; },
       deFicha: deFicha, deDonde: deDonde, olvida: function () { ctx = {}; }, ctx: function () { return ctx; }

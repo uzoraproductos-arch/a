@@ -2248,7 +2248,9 @@ DICCIONARIO = {
     # una tarjeta blanca (bib-cab) con la etiqueta dorada, el título en serif, el buscador y la barra A–Z (bib_buscador());
     # siguen las cuatro colecciones, las Preguntas Frecuentes y la rejilla de términos (biblioteca-portada.js, que los lee
     # de AUDIT_DB.glosario). El contenido y las ligas son los mismos; solo cambia cómo se ven. Sin emojis.
-    'sin_icono_lema': True, 'cab_extra': 'bib-cab',
+    # Ronda 99H (decisión del autor): en la portada la ilustración de la sala de lectura cubre toda la pantalla, del encabezado al pie
+    # (body_clase 'bib-fondo', como el fondo del Auditor de la Ronda 92); el buscador y sus dos accesos van en el encabezado (cab_bloque).
+    'sin_icono_lema': True, 'cab_extra': 'bib-cab', 'body_clase': 'bib-fondo',
     'titulo_doc': '%s · Auditavisión' % BIB_NOMBRE,
     'titulo': 'Diccionario, leyes, fuentes y expedientes',
     # Ronda 52 (decisión del autor): sin la pastilla del lema (su nombre ya va en las migas) y con la entrada en dos frases.
@@ -2600,14 +2602,12 @@ def bib_paginas():
         '<span class="bib-col-nom">%s</span><span class="bib-col-lema">%s</span>'
         '<span class="bib-col-ir">Abrir %s</span></a>'
         % (b[0], b[4], ico(b[3], 26), b[2], b[5], ico('flecha', 16)) for b in BIB_PARTES)
-    # Ronda 61: el Centro de Investigaciones, a la vista desde la portada de la Biblioteca (no es una quinta tarjeta: es
-    # la colección de expedientes, que vive en «Las colecciones»). El texto sale de su renglón de BIBLIOTECA.
-    centro = next(x for x in BIBLIOTECA if x[0] == 'expedientes-investigacion.html')
-    banda = ('\n        <a class="bib-faq bib-centro" href="%s">%s<span><b>%s.</b> %s. %s</span><span class="bib-col-ir">Abrir %s</span></a>'
-             % (centro[0], ico('carpeta', 24), centro[2], centro[3], centro[4], ico('flecha', 16)))
+    # Ronda 99H (decisión del autor): la banda del Centro de Investigaciones ya no se repite en la portada: vive dentro de
+    # «Las colecciones» y en la barra lateral. El buscador rápido y sus dos accesos suben al encabezado.
+    DICCIONARIO['cab_bloque'] = bib_busca_portada()
     DICCIONARIO['secciones'] = [{
         'id': 'tarjetas', 'titulo': 'Las cuatro puertas de la Biblioteca', 'texto': '',
-        'tarjetas': [], 'bloque': '%s\n        <div class="bib-cols bib-partes">\n%s\n        </div>%s%s' % (bib_busca_portada(), tarjetas, bib_historia(), banda)}]
+        'tarjetas': [], 'bloque': '<div class="bib-cols bib-partes">\n%s\n        </div>%s' % (tarjetas, bib_historia())}]
     DICCIONARIO['hash_a_pagina'] = dict(DICCIONARIO['hash_a_pagina'], **{b[1]: b[0] for b in BIB_PARTES})
     paginas = []
     for b in BIB_PARTES:
