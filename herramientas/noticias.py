@@ -237,9 +237,22 @@ def _q(t):
     return '%s?modo=periodista&amp;q=%s' % (CHAT, quote(t))
 
 
+# Ronda 99C (16-12-2026, decisión del autor): Garantías cívicas y Periodismo en riesgo salen de las tarjetas de la portada
+# y del cabezal; quedan como ligas discretas en el colofón de toda página del Noticiero. Las dos páginas no cambian.
+COLOFON_LIGAS = (('Garantías cívicas', 'garantias.html'), ('Periodismo en riesgo', PERIODISMO),
+                 ('Réplica y postura', DIARIO + '#replica'), ('Cómo trabajamos', VERIFICA + '#metodo'))
+
+
+def _colofon_ligas():
+    return ('  <p class="nt-col-ligas"><span>También en el Noticiero:</span> %s</p>\n'
+            % ' <span aria-hidden="true">·</span> '.join('<a href="%s">%s</a>' % (u, n) for n, u in COLOFON_LIGAS))
+
+
 def puente(archivo, colofon=False):
     """La franja al pie: el modo Periodista (con preguntas que ya contesta) y
-    los servicios que vienen al caso, con su forma de cobro. Nunca un monto."""
+    los servicios que vienen al caso, con su forma de cobro. Nunca un monto.
+    Ronda 99C: en la portada el modo Periodista ya va arriba, en la banda del Verificador (prime()), así que su colofón
+    trae solo los servicios; toda página cierra con las ligas discretas de COLOFON_LIGAS."""
     import html as h
     import apartados
     tit, tx, preguntas, servs = PUENTE[archivo]
@@ -251,14 +264,16 @@ def puente(archivo, colofon=False):
         '<em>%s</em></span></a></li>' % (apartados.SV_CATALOGO, sid, por_id[sid][1], h.escape(por_id[sid][2]), h.escape(por_id[sid][3]),
                                          h.escape(apartados.COBRO[sid])) for sid in servs)
     chips = ' '.join('<a class="nt-chip" href="%s">%s</a>' % (_q(q), h.escape(q)) for q in preguntas)
-    return ('<aside class="nt-puente%s" aria-label="El modo Periodista y los servicios">\n'
-            '  <div class="nt-pu-modo">\n'
+    modo = ('  <div class="nt-pu-modo">\n'
             '    <h2 class="nt-pu-tit"><span aria-hidden="true">📰</span> Pregúntaselo al Auditor en modo Periodista</h2>\n'
             '    <p>Te cuenta <b>lo que casi nadie te cuenta, con documento</b>: lo que la ASF dejó por aclarar, lo que una dependencia no ha '
             'publicado y quién lo debe, y qué consta de lo que circula. Nunca un rumor ni una filtración.</p>\n'
             '    <p class="nt-pu-chips">%s</p>\n'
             '    <p class="nt-acciones"><a class="nt-btn" href="%s?modo=periodista">📰 Abrir el modo Periodista</a></p>\n'
-            '  </div>\n'
+            '  </div>\n') % (chips, CHAT)
+    sola = archivo == ARCHIVO
+    return ('<aside class="nt-puente%s%s" aria-label="%s">\n'
+            '%s'
             '  <div class="nt-pu-servs">\n'
             '    <h2 class="nt-pu-tit"><span aria-hidden="true">🧰</span> %s</h2>\n'
             '    <p>%s</p>\n'
@@ -268,7 +283,10 @@ def puente(archivo, colofon=False):
             '    <p class="nt-pie">Leer, verificar y seguir un caso aquí es gratis. Lo de pago es el trabajo a la medida, y nunca cambia '
             'lo que publicamos.</p>\n'
             '  </div>\n'
-            '</aside>') % (' nt-colofon' if colofon else '', chips, CHAT, h.escape(tit), h.escape(tx), lis, apartados.SV_COTIZA)
+            '%s'
+            '</aside>') % (' nt-colofon' if colofon else '', ' nt-colofon-uno' if sola else '',
+                           'Los servicios para redacciones' if sola else 'El modo Periodista y los servicios',
+                           '' if sola else modo, h.escape(tit), h.escape(tx), lis, apartados.SV_COTIZA, _colofon_ligas())
 
 
 def tablero():
@@ -323,19 +341,74 @@ def cierre_indice():
 DESTACADA = 'deuda-congreso-2027'
 
 
+def _expediente(id_, clase=''):
+    """La liga al expediente de una investigación (auditorias.vinculo()). Es de otra pestaña: pasa por el Auditor, como
+    toda liga entre pestañas; su texto completo («Su expediente de …») es la pregunta con que llega."""
+    import html as h
+    import auditorias as au
+    v = au.vinculo(id_)
+    return ('<a%s href="%s">Su expediente<span class="nt-vh"> de %s</span></a>'
+            % ((' class="%s"' % clase) if clase else '', v['ex'], h.escape(v['tit'])))
+
+
+def _mini(id_):
+    """La miniatura ligera de una investigación (miniaturas.py): la ilustración original no se toca."""
+    import os
+    mini = 'assets/auditor/img/mini/%s.webp' % id_
+    if not os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), mini)):
+        raise SystemExit('noticias.py: falta la miniatura de %s (corre herramientas/miniaturas.py)' % id_)
+    return mini
+
+
 def _galeria():
-    """La galería de Auditorías en imágenes: cada una con su liga directa (data-directa="seo",
-    servicios_fichas.DIRECTAS) para que Google lea el caso sin pasar por el chat."""
+    """Las investigaciones del Noticiero: todas las Auditorías en imágenes, cada una con su liga directa
+    (data-directa="seo", servicios_fichas.DIRECTAS) para que Google lea el caso sin pasar por el chat, su expediente y
+    «Guardar en mi portafolio». Ronda 99C (decisión del autor): dejan de ser un suplemento aparte y son el cuerpo de
+    investigaciones del diario. Todo sale del catálogo único (auditorias.AUDITORIAS y vinculo()); el conteo se cuenta."""
     import html as h
     import auditorias as au
     tarj = []
-    for id_, img, _nota, alt, etq, tit, _q in au.AUDITORIAS:
-        tarj.append('    <li><a href="%s" data-directa="seo"><img src="%s" alt="%s" loading="lazy" width="640" height="360">'
-                    '<small>%s</small><b>%s</b></a></li>' % (au.archivo(id_), img, h.escape(alt, quote=True), h.escape(etq), h.escape(tit)))
+    for id_, _img, _nota, alt, etq, tit, _q in au.AUDITORIAS:
+        tarj.append('    <li><a class="nt-gal-a" href="%s" data-directa="seo"><img src="%s" alt="%s" loading="lazy" width="320" height="180">'
+                    '<small>%s</small><b>%s</b></a><p class="nt-gal-pie">%s %s</p></li>'
+                    % (au.archivo(id_), _mini(id_), h.escape(alt, quote=True), h.escape(etq), h.escape(tit),
+                       _expediente(id_), au.guarda(id_, tit, 'nt-guarda')))
     return ('<section class="nt-galeria" id="auditorias" aria-labelledby="ntGalTit">\n'
-            '  <h2 class="nt-ix-tit" id="ntGalTit"><span aria-hidden="true">🖼️</span> Auditorías en imágenes</h2>\n'
-            '  <p class="nt-galeria-txt">Las grandes investigaciones, cada una con su lectura breve, sus cifras y sus documentos.</p>\n'
-            '  <ul>\n%s\n  </ul>\n</section>') % '\n'.join(tarj)
+            '  <h2 class="nt-ix-tit" id="ntGalTit">Investigaciones: Auditorías en imágenes</h2>\n'
+            '  <p class="nt-galeria-txt">Nuestras %d investigaciones, cada una con su lectura breve, sus cifras, sus documentos y su expediente. '
+            'Leerlas es gratis.</p>\n'
+            '  <ul>\n%s\n  </ul>\n'
+            '  <p class="nt-acciones"><a class="nt-btn" href="%s" data-directa="seo">Explorar por tema en el Centro de Investigaciones</a> '
+            '<a class="nt-btn nt-btn-sec" href="%s" data-directa="seo">Mi portafolio</a></p>\n'
+            '</section>') % (len(tarj), '\n'.join(tarj), au.centro_liga(), au.centro_liga(pestana='portafolio'))
+
+
+# Ronda 99C: la banda de arriba del Noticiero es el Verificador, con el modo Periodista a un toque. Sus preguntas son del
+# banco del Auditor (si una deja de estar, la generación se detiene) y llevan &listo=1: nada se gasta hasta confirmarlas.
+PRIME = ('Noticias de hoy', '¿Qué pasó con Dos Bocas?', 'Segalmex')
+
+
+def prime():
+    import html as h
+    import os
+    banco = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'preguntas_auditor.json'), encoding='utf-8'))
+    hay = {x['q'] for x in banco['preguntas']}
+    falta = [q for q in PRIME if q not in hay]
+    if falta:
+        raise SystemExit('noticias.py: las preguntas de PRIME deben estar en preguntas_auditor.json; falta: %s' % ', '.join(falta))
+    chips = ' '.join('<a class="nt-chip" href="%s&amp;listo=1">%s</a>' % (_q(q), h.escape(q)) for q in PRIME)
+    return ('<section class="nt-prime" aria-labelledby="ntPrimeTit">\n'
+            '  <div class="nt-prime-tx">\n'
+            '    <p class="nt-kicker">Verifica una noticia</p>\n'
+            '    <h2 id="ntPrimeTit">¿Viste una nota o un video sobre dinero público?</h2>\n'
+            '    <p>Contrasta sus cifras contra los documentos oficiales: pega la liga o el texto y lo ponemos junto al documento, '
+            'afirmación por afirmación. Una nota es el punto de partida, nunca la fuente.</p>\n'
+            '  </div>\n'
+            '  <div class="nt-prime-acc">\n'
+            '    <p class="nt-acciones"><a class="nt-btn" href="%s#verifica">Verificar una nota</a></p>\n'
+            '    <p class="nt-prime-chips"><span>O pregúntale al Periodista:</span> %s</p>\n'
+            '  </div>\n'
+            '</section>') % (VERIFICA, chips)
 
 
 # Ronda 53 (28-11-2026, encargo del autor): la portada abre con la imagen de la deuda (la de la Auditoría en imágenes
@@ -380,7 +453,7 @@ def _destacada():
     a = next((x for x in au.AUDITORIAS if x[0] == DESTACADA), None)
     if not a:
         raise SystemExit('noticias.py: DESTACADA (%s) no está en AUDITORIAS' % DESTACADA)
-    id_, _img, _nota, _alt, etq, _tit, q = a
+    id_, _img, _nota, _alt, etq, _tit, _q0 = a
     img, nota, alt = _foto_portada()
     tit, baj = _titular()
     return ('<article class="nt-destacada" aria-labelledby="ntDestTit">\n'
@@ -389,10 +462,11 @@ def _destacada():
             '    <p class="nt-kicker">%s</p>\n'
             '    <h2 id="ntDestTit"><a href="%s" data-directa="seo">%s</a></h2>\n'
             '    <p class="nt-dest-res">%s</p>\n'
-            '    <p class="nt-acciones"><a class="nt-btn" href="%s" data-directa="seo">Leer la investigación ➔</a> '
-            '<a class="nt-btn nt-btn-sec" href="%s">📰 Profundizar con el Auditor (Modo Periodista)</a></p>\n'
+            # Ronda 99C: un solo botón al Auditor en la portada (el del cabezal); aquí, la investigación, su expediente
+            # y «Guardar en mi portafolio» (auditorias.guarda(): solo el título y la dirección, en el navegador).
+            '    <p class="nt-acciones"><a class="nt-btn" href="%s" data-directa="seo">Leer la investigación ➔</a> %s%s</p>\n'
             '  </article>') % (au.archivo(id_), img, h.escape(alt, quote=True), h.escape(nota), h.escape(etq), au.archivo(id_), h.escape(tit),
-                               h.escape(baj), au.archivo(id_), h.escape(au.chat_url(q), quote=True))
+                               h.escape(baj), au.archivo(id_), _expediente(id_, 'nt-btn nt-btn-sec'), au.guarda(id_, _tit, 'nt-guarda'))
 
 
 # El rotador de «Lo último, verificado» (Ronda 53): las notas «Al momento» y los cotejos de «Verificado» más nuevos, uno a
@@ -400,6 +474,9 @@ def _destacada():
 # se escribe aquí. Van escritos en la página, así que sin JavaScript se lee el primero y la lista de abajo; con él,
 # noticiero-vivo.js los alterna y pone al frente las notas publicadas desde la mesa de redacción.
 ROTADOR = (('Al momento', 4), ('Verificado', 4))
+# Ronda 99C: en el rotador pasan juntas las verificaciones y las investigaciones. Las Auditorías en imágenes no tienen una
+# fecha cotejada (Ronda 71), así que van sin fecha: las últimas del catálogo, una después de cada dos notas.
+ROTADOR_INV = 4
 _MES = ('enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre')
 _TRAZO = {'ant': '<path d="M15 18l-6-6 6-6"/>', 'sig': '<path d="M9 18l6-6-6-6"/>',
           'pausa': '<path d="M9 5v14M15 5v14"/>', 'sigue': '<path d="M7 5l12 7-12 7z"/>'}
@@ -451,7 +528,21 @@ def rotador():
                 % (' nt-rot-act' if k == 0 else '', (AL_MOMENTO % c['id']) if al else '%s#col-%s' % (DIARIO, c['id']),
                    h.escape(c['seccion']), y, m, d, d, _MES[m - 1], y, h.escape(c['titulo']), h.escape(traslado._corta(c['balazo'], 220)), ok, pend))
 
-    return ('  <div class="nt-rot" id="ntRot" role="region" aria-roledescription="carrusel" aria-label="Lo más reciente, una nota a la vez">\n'
+    import auditorias as au
+
+    def inv(a):
+        v = au.vinculo(a[0])
+        return ('      <li class="nt-rot-lam nt-rot-inv"><a href="%s" data-directa="seo">'
+                '<span class="nt-rot-k">Auditoría en imágenes · Investigación</span>'
+                '<b>%s</b><span class="nt-rot-tx">%s</span>'
+                '<small>%d documento%s en su expediente</small></a></li>'
+                % (v['au'], h.escape(v['tit']), h.escape(a[6]), v['nd'], '' if v['nd'] == 1 else 's'))
+
+    lams = [lam(k, c) for k, c in enumerate(elegidas)]
+    invs = [inv(a) for a in reversed(au.AUDITORIAS[-ROTADOR_INV:])]
+    for k, x in enumerate(invs):
+        lams.insert(min(len(lams), 2 * (k + 1) + k), x)
+    return ('  <div class="nt-rot" id="ntRot" role="region" aria-roledescription="carrusel" aria-label="Lo más reciente, una nota o una investigación a la vez">\n'
             '    <ol class="nt-rot-pista" id="ntRotPista">\n%s\n    </ol>\n'
             '    <p class="nt-rot-ctl" hidden>\n'
             '      <button type="button" class="nt-rot-b" data-rot="ant" aria-label="Nota anterior">%s</button>\n'
@@ -459,16 +550,30 @@ def rotador():
             '      <button type="button" class="nt-rot-b" data-rot="sig" aria-label="Nota siguiente">%s</button>\n'
             '      <span class="nt-rot-n" id="ntRotN" aria-hidden="true"></span>\n'
             '    </p>\n'
-            '  </div>') % ('\n'.join(lam(k, c) for k, c in enumerate(elegidas)), _svg('ant'), _svg('pausa'), _svg('sigue'), _svg('sig'))
+            '  </div>') % ('\n'.join(lams), _svg('ant'), _svg('pausa'), _svg('sigue'), _svg('sig'))
 
 
 # Ronda 33 (27-11-2026, encargo del autor: la portada como diario clásico de gran formato). El cabezal lleva la línea de
-# edición (la fecha viva, que pinta el guion de portada()) y la barra de secciones; las tarjetas del tablero pasan a
-# «Secciones y archivo del diario», en cuatro columnas. Mismos id y mismas ligas de tablero(); ninguna cifra.
-CABEZAL_NAV = (('Portada', ARCHIVO), ('Auditorías en imágenes', '#auditorias'), ('El periódico', DIARIO), ('Verifica', VERIFICA),
-               ('Seguimiento', SEGUIMIENTO), ('Garantías', 'garantias.html'))
-COLUMNAS = (('Sección I · Lee', 'El periódico'), ('Sección II · Verifica', 'Del rumor al documento'),
-            ('Sección III · Sigue', 'El caso no se olvida'), ('Sección IV · Protección', 'Prensa y garantías'))
+# edición (la fecha viva) y la barra de secciones.
+# Ronda 99C (16-12-2026, decisión del autor): la barra queda en tres destinos, y las tarjetas del tablero, en dos bloques
+# (BLOQUES). La tercera liga va directa al Centro de Investigaciones (servicios_fichas.DIRECTAS, data-directa="seo").
+CENTRO = 'expedientes-investigacion.html'
+CABEZAL_NAV = (('Portada e investigaciones', ARCHIVO), ('Verifica y da seguimiento', VERIFICA), ('Archivo y Mi portafolio', CENTRO))
+# La página interior que marca cada destino del cabezal (Seguimiento vive con Verifica).
+CABEZAL_DE = {SEGUIMIENTO: VERIFICA}
+# Los dos bloques de «Secciones del diario»: (rótulo, título, renglones). Un renglón es el id de una sección de SECCIONES
+# (con su nombre y su lema de TARJETA, o los que aquí se digan) o una liga propia: (id, nombre, lema, liga). Toda sección
+# de SECCIONES debe estar en un bloque, o la generación se detiene.
+BLOQUES = (
+    ('Del rumor al documento', 'Verifica y da seguimiento',
+     ('verifica', 'puntos-ciegos', 'seguir', 'promesas', 'agenda', 'mesa', 'metodo')),
+    ('Lo publicado y lo guardado', 'Archivo e investigaciones',
+     (('centro', 'Centro de Investigaciones', 'Las Auditorías en imágenes y sus expedientes, por tema', CENTRO + '#auditorias'),
+      ('portafolio', 'Mi portafolio', 'Lo que guardaste, solo en tu navegador', CENTRO + '#portafolio'),
+      ('al-momento', 'Todas las noticias', None), ('hemeroteca', None, None),
+      ('columnas', 'Archivo de columnas', 'Nuestro argumento, siempre parado en un documento'),
+      ('replica', None, None), ('portada', 'El diario completo', 'La noticia, la opinión y la réplica, en una página'))),
+)
 
 
 # Ronda 53: el papel y el cabezal van en todas las páginas del Noticiero (PAPEL lo leen apartados.noticias() y
@@ -477,10 +582,10 @@ PAPEL = {'body_clase': 'nt-papel nt-papel-int', 'cab_extra': 'nt-portal-cab', 's
 
 
 def cabezal(actual=ARCHIVO):
+    marca = CABEZAL_DE.get(actual, actual)
+
     def a(n, u):
-        if u.startswith('#') and actual != ARCHIVO:
-            u = ARCHIVO + u
-        return '<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if u == actual else '', n)
+        return '<a href="%s"%s%s>%s</a>' % (u, ' data-directa="seo"' if u == CENTRO else '', ' aria-current="page"' if u == marca else '', n)
     ligas = ''.join(a(n, u) for n, u in CABEZAL_NAV)
     return ('<p class="nt-cab-fecha"><time id="ntHoy"></time></p>'
             '<p class="nt-cab-edic">México · Edición verificada</p>'
@@ -491,30 +596,45 @@ def cabezal(actual=ARCHIVO):
 
 
 def secciones_diario():
+    """Ronda 99C: las secciones del diario, en dos bloques (BLOQUES). Las ligas y los id («pestana-ir-<sección>») de las
+    secciones son los de tablero(); las dos ligas al Centro de Investigaciones van directas."""
     import html as h
-    cols = []
-    for g, sid, pag, (_ico, nom, lema) in tablero():
-        if g or not cols:
-            cols.append([])
-        cols[-1].append('          <li><a id="pestana-%s" href="%s"><b>%s</b><small>%s</small></a></li>' % (sid, pag, h.escape(nom), h.escape(lema)))
-    # «Quienes informan» y «Tus garantías» van juntas en la cuarta columna: sin filas huérfanas de una tarjeta.
-    cols = cols[:3] + [[x for c in cols[3:] for x in c]]
-    if len(cols) != len(COLUMNAS) or not all(cols):
-        raise SystemExit('noticias.py: las secciones del tablero ya no caben en las %d columnas de COLUMNAS' % len(COLUMNAS))
-    return ('      <section class="nt-secs" aria-labelledby="ntSecsTit">\n'
-            '        <h2 class="nt-secs-tit" id="ntSecsTit">Secciones y archivo del diario</h2>\n'
+    tab = {sid[3:]: (pag, nom, lema) for _g, sid, pag, (_ico, nom, lema) in tablero() if sid[3:] in TARJETA}
+    puestas, cols = set(), []
+    for _k, _t, filas in BLOQUES:
+        lis = []
+        for f in filas:
+            f = (f, None, None) if isinstance(f, str) else f
+            if len(f) == 4:
+                sid, nom, lema, pag = f
+                extra = ' data-directa="seo"'
+            else:
+                sid, nom, lema = f
+                if sid not in tab:
+                    raise SystemExit('noticias.py: BLOQUES nombra una sección que no existe: %s' % sid)
+                pag, nom, lema, extra = tab[sid][0], nom or tab[sid][1], lema or tab[sid][2], ''
+                puestas.add(sid)
+            lis.append('          <li><a id="pestana-ir-%s" href="%s"%s><b>%s</b><small>%s</small></a></li>' % (sid, pag, extra, h.escape(nom), h.escape(lema)))
+        cols.append(lis)
+    falta = [s for s in tab if s not in puestas]
+    if falta:
+        raise SystemExit('noticias.py: falta poner en un bloque de BLOQUES la sección: %s' % ', '.join(falta))
+    return ('      <section class="nt-secs nt-secs-dos" aria-labelledby="ntSecsTit">\n'
+            '        <h2 class="nt-secs-tit" id="ntSecsTit">Secciones del diario</h2>\n'
             '        <div class="nt-secs-cols">\n%s\n        </div>\n      </section>') % '\n'.join(
         '        <div class="nt-secs-col">\n          <p class="nt-secs-k">%s</p>\n          <h3>%s</h3>\n          <ul>\n%s\n          </ul>\n        </div>'
-        % (h.escape(k), h.escape(t), '\n'.join(c)) for (k, t), c in zip(COLUMNAS, cols))
+        % (h.escape(k), h.escape(tt), '\n'.join(c)) for (k, tt, _f), c in zip(BLOQUES, cols))
 
 
 def portada():
     """El arranque del portal (Ronda 7, decisión del autor: «que arranque directamente desde arriba como el portal del
     periódico»). Desde la Ronda 21, como diario de investigación: la Auditoría en imágenes destacada, lo último
-    verificado a su lado y la galería de todas, antes de las tarjetas."""
-    return ('<div class="nt-indice nt-portal nt-diario">\n'
+    verificado a su lado y la galería de todas, antes de las tarjetas. Ronda 99C: arriba de todo, la banda del Verificador
+    (prime()); la primera plana junta la investigación destacada con lo último verificado (y, en su rotador, las
+    investigaciones más nuevas); la galería es el cuerpo de investigaciones del diario."""
+    return ('<div class="nt-indice nt-portal nt-diario">\n%s\n'
             '<div class="nt-portada">\n  %s\n  <div class="nt-filete" aria-hidden="true"></div>\n%s\n</div>\n%s\n</div>') % (
-        _destacada(), ultimas(5), _galeria() + '\n' + __import__('alertas').recuadro())
+        prime(), _destacada(), ultimas(5), _galeria() + '\n' + __import__('alertas').recuadro())
 
 
 def datos():

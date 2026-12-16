@@ -523,7 +523,11 @@ def _titulo(archivo):
 # Ronda 87 (12-12-2026, decisión del autor): la barra «Explora este tema en la plataforma» de servicios-revisa.html y la
 # sección #explora de cada servicio-<id>.html abren la dimensión del Planisferio en un clic (planisferio.html?d=<dim>),
 # con data-directa="seo". Solo esas ligas: cualquier otra de Servicios al Planisferio sigue pasando por el chat.
-DIRECTAS = {('Noticiero', 'auditoria-'), ('Servicios', 'canjea-tu-codigo.html'), ('Servicios', 'planisferio.html')}
+# Ronda 99C (16-12-2026, decisión del autor): el Noticiero abre en un clic el Centro de Investigaciones y «Mi portafolio»
+# (expedientes-investigacion.html): desde su cabezal, la galería de investigaciones y «Archivo e investigaciones». Solo
+# esa página: la liga al expediente de cada investigación (expediente-<id>.html) sigue pasando por el chat.
+DIRECTAS = {('Noticiero', 'auditoria-'), ('Servicios', 'canjea-tu-codigo.html'), ('Servicios', 'planisferio.html'),
+            ('Noticiero', 'expedientes-investigacion.html')}
 
 
 def directa(origen, liga, atributos):
