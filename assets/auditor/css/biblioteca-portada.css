@@ -106,9 +106,13 @@
    velo azul marino parejo en todo el ancho (Ronda 52: sin degradado de oscuro a claro); lo que se lee va en blanco y el
    buscador sigue en su caja clara. */
 .bib-cab > .apartado-ancho { position: relative; overflow: hidden; isolation: isolate; border-color: #0b2a63; padding: 34px 36px 28px;
-  background: #071a3d url('../img/portada/biblioteca-foroptero.webp') center 38% / cover no-repeat; }
+  background: #071a3d url('../img/portada/biblioteca-erario.webp') center 42% / cover no-repeat; }
+/* Ronda 99F (decisión del autor): la portada editorial 16:9 de la sala de lectura. El velo es más denso a la izquierda,
+   donde el arte ya trae sus arcos en azul marino y va el título, y se aclara hacia los libreros; en celular va parejo. */
 .bib-cab > .apartado-ancho::before { content: ""; position: absolute; inset: 0; z-index: -1;
-  background: rgba(5, 16, 40, .66); }
+  background: linear-gradient(90deg, rgba(5, 16, 40, .88) 0%, rgba(5, 16, 40, .78) 42%, rgba(5, 16, 40, .34) 100%); }
+@media (min-width: 761px) { .bib-cab > .apartado-ancho { min-height: 250px; display: flex; flex-direction: column; justify-content: flex-end; } }
+@media (max-width: 760px) { .bib-cab > .apartado-ancho::before { background: rgba(5, 16, 40, .76); } }
 /* Ronda 52: «Pregúntale al Auditor» va a la derecha de la fila de arriba, junto a las migas, y deja libre el centro. */
 @media (min-width: 761px) {
   .bib-cab .apartado-migas { padding-right: 330px; min-height: 44px; }
@@ -143,3 +147,22 @@ a.bib-letra { display: inline-grid; place-items: center; text-decoration: none; 
 .bib-centro { background: #f1f5fc; border-color: #0b2a63; }
 .bib-centro > .avb-i { color: #0b2a63; }
 .bib-centro:hover, .bib-centro:focus-visible { border-color: #0b2a63; box-shadow: 0 6px 18px rgba(11, 42, 99, .12); }
+
+/* Ronda 99F: el buscador rápido de la portada, las ligas a las leyes y al buscador de artículos, y «Historia del dinero público». */
+.bib-busca-p { display: flex; gap: 10px; align-items: stretch; margin: 0 0 10px; }
+.bib-busca-p .bib-busca-caja { flex: 1 1 auto; min-width: 0; }
+.bib-busca-p input { border: 1px solid #c9d3e6; background: #ffffff; }
+.bib-busca-b { flex: none; font: inherit; font-size: 16px; font-weight: 700; min-height: 48px; padding: 0 22px; border-radius: 14px; border: 1px solid #0b2a63;
+  background: #0b2a63; color: #ffffff; cursor: pointer; }
+.bib-busca-b:hover, .bib-busca-b:focus-visible { background: #123a85; }
+.bib-busca-mas { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 22px; font-size: 16px; }
+.bib-busca-mas a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #0b2a63; font-weight: 700; text-decoration: none; }
+.bib-busca-mas a:hover, .bib-busca-mas a:focus-visible { text-decoration: underline; }
+.bib-hist { margin: 18px 0 0; background: #ffffff; border: 1px solid #dfe5f0; border-left: 4px solid #9a7400; border-radius: 16px; padding: 18px 22px; }
+.bib-hist h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-family: 'Playfair Display', var(--font-serif), Georgia, serif; font-size: 21px; color: #0b2a63; }
+.bib-hist p { margin: 0 0 8px; font-size: 16px; color: #44526b; }
+.bib-hist ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.bib-hist li { border-top: 1px solid #eef1f6; }
+.bib-hist a { display: flex; align-items: center; min-height: 48px; padding: 6px 0; color: #0b2a63; text-decoration: none; font-size: 16px; line-height: 1.4; }
+.bib-hist a:hover b, .bib-hist a:focus-visible b { text-decoration: underline; }
+@media (max-width: 760px) { .bib-hist ul { grid-template-columns: minmax(0, 1fr); } .bib-busca-p { flex-wrap: wrap; } .bib-busca-b { flex: 1 1 100%; } }

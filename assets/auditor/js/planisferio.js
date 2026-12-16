@@ -11,7 +11,7 @@
 
   var SEG = 31536000;
   // Cada tema del portal vive en su página (04-11-2026): planisferio-<clave>-<tema>.html.
-  var TEMAS = ['presupuestos', 'deuda', 'inversion', 'legislativa', 'judicial', 'salud', 'social', 'administracion', 'penal', 'ambiental', 'leyes', 'dimensiones'];
+  var TEMAS = ['ambiental', 'presupuestos', 'deuda', 'inversion', 'legislativa', 'judicial', 'salud', 'social', 'administracion', 'penal', 'leyes', 'dimensiones'];
   function sub(e, d) { return e.p.replace(/\.html$/, '-' + (d === 'financiera' ? 'presupuestos' : d) + '.html'); }
   (function () {
     // Una liga vieja a un tema del portal (planisferio-jal.html#deuda) lleva a su página.

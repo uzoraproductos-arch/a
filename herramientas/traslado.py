@@ -241,26 +241,46 @@ def paginas_dim():
             t, x = todas[f.split('#')[0]]
             secs.append({'id': 'insignia', 'titulo': 'Empieza por aquí', 'texto': texto,
                          'tarjetas': [('', _h.escape(t), _h.escape(x), f, '', '')]})
+        # Ronda 99F (16-12-2026, decisión del autor): arriba van solo tres bloques (el destino insignia, las Auditorías en
+        # imágenes de la dimensión y el mapa por estado); las páginas de consulta, que eran decenas de tarjetas sueltas,
+        # quedan vivas pero plegadas al pie, en un solo desplegable cerrado, agrupadas como antes. Sin cifras propias:
+        # el conteo se cuenta de lo que se lista.
+        if DIM_AUDITORIAS.get(d):
+            import mo_observatorio
+            secs.append({'id': 'auditorias', 'titulo': 'Auditorías en imágenes de esta dimensión', 'texto': '', 'sin_cab': True, 'tarjetas': [],
+                         'n': len(DIM_AUDITORIAS[d]),
+                         'bloque': '<div class="mob">%s</div>' % mo_observatorio.relacionadas(
+                             DIM_AUDITORIAS[d], 'Auditorías en imágenes de esta dimensión',
+                             'Investigaciones de la plataforma que tocan esta dimensión, paso a paso y con su expediente. '
+                             'Guárdalas en tu portafolio para seguirlas.')})
+        secs.append({'id': 'por-estado', 'titulo': 'Explorar esta dimensión por estado', 'texto': '', 'sin_cab': True, 'tarjetas': [],
+                     'bloque': ('<div class="mob"><section class="mob-rels pl-dim-mapa" aria-labelledby="plDimMapaTit">'
+                                '<h2 class="mob-rels-tit" id="plDimMapaTit">Explorar esta dimensión por estado</h2>'
+                                '<p class="mob-lead">El mapa de las 32 entidades con las lentes de esta dimensión: toca un estado para ver su ficha y entrar a su portal.</p>'
+                                '<p><a class="pl-dim-mapa-b" href="planisferio.html?d=%s">%s<span>Abrir el mapa en la dimensión %s</span></a></p>'
+                                '</section></div>' % (d, planisferio.trazo(d, 20), _h.escape(nom.lower())))})
+        grupos, cuenta = [], 0
         for g in sorted(G, key=lambda g: (g != '', -len(G[g]), g)):
             if [x[2] for x in G[g]] == [ins]:
                 continue  # Ronda 87: el grupo que solo trae el destino insignia ya está arriba, en «Empieza por aquí»
-            secs.append({'id': 'g-' + (re.sub(r'[^a-z0-9]+', '-', g.lower()).strip('-') or 'principal'),
-                         'titulo': g or 'Lo principal', 'texto': '%d %s' % (len(G[g]), 'página' if len(G[g]) == 1 else 'páginas'),
-                         'tarjetas': [('', _h.escape(t), _h.escape(x), f, '', '') for t, x, f in G[g]]})
-        if DIM_AUDITORIAS.get(d):
-            import mo_observatorio
-            secs.append({'id': 'auditorias', 'titulo': 'Auditorías en imágenes relacionadas', 'texto': '', 'sin_cab': True, 'tarjetas': [],
-                         'bloque': '<div class="mob">%s</div>' % mo_observatorio.relacionadas(
-                             DIM_AUDITORIAS[d], 'Auditorías en imágenes relacionadas',
-                             'Investigaciones de la plataforma que tocan esta dimensión, paso a paso y con su expediente. '
-                             'Guárdalas en tu portafolio para seguirlas.')})
+            cuenta += len(G[g])
+            grupos.append('<section class="pl-arch-g"><h3>%s <small>%d %s</small></h3><ul>%s</ul></section>' % (
+                _h.escape(g or 'Lo principal'), len(G[g]), 'página' if len(G[g]) == 1 else 'páginas',
+                ''.join('<li><a href="%s"><b>%s</b>%s</a></li>' % (f, _h.escape(t), ('<span>%s</span>' % _h.escape(x)) if x else '')
+                        for t, x, f in G[g])))
+        if grupos:
+            secs.append({'id': 'archivo', 'titulo': 'Archivo de consulta detallada', 'texto': '', 'sin_cab': True, 'tarjetas': [], 'n': cuenta,
+                         'bloque': ('<details class="pl-arch"><summary><span>Archivo de consulta detallada · %d %s</span>'
+                                    '<small>Las páginas de consulta de esta dimensión, agrupadas por tema, cada una con sus fuentes.</small></summary>'
+                                    '<div class="pl-arch-c">%s</div></details>'
+                                    % (cuenta, 'página' if cuenta == 1 else 'páginas', ''.join(grupos)))})
         out.append({
             'archivo': DIM_PAG % d, 'menu': '%s · todo lo de esta dimensión' % nom, 'menu_archivo': 'planisferio.html',
             'padre': ('planisferio.html', 'Planisferio'), 'icono': ico, 'sin_icono_lema': True, 'lema': 'Planisferio · dimensión %s' % nom.lower(),
             'titulo': 'Dimensión %s: todo lo que trae' % nom.lower(),
-            'entrada': '%s %d %s, cada una con sus fuentes.' % (_h.escape(que), n, 'página' if n == 1 else 'páginas'),
+            'entrada': _h.escape(que),
             'secciones': secs or [{'id': 'g-vacia', 'titulo': 'Por ahora, solo el mapa', 'texto': 'Esta dimensión aún no tiene páginas propias fuera del mapa y los portales.', 'tarjetas': []}],
-            'estilos': ['mo-observatorio.css'], 'sin_saltos': True})
+            'estilos': ['mo-observatorio.css', 'planisferio.css'], 'sin_saltos': True})
     return out
 
 

@@ -284,8 +284,8 @@ BIBLIOTECA = [
     # Quinta tarjeta (pedido del autor, 16-11-2026): las grandes investigaciones
     # con seguimiento. Las arma herramientas/expedientes_inv.py con la base.
     # Ronda 61 (03-12-2026): es el Centro de Investigaciones Unificado (Auditorías en imágenes, expedientes y portafolio).
-    ('expedientes-investigacion.html', '🗂️', 'Centro de Investigaciones', 'Auditorías en imágenes, expedientes y tu portafolio',
-     'Cada gran investigación en un solo lugar: su Auditoría en imágenes y su expediente de control interno, con su bitácora, lo que sigue y lo que falta. Los expedientes se arman solos con la base de datos, se ponen al día cada día y también se pueden pedir.'),
+    ('expedientes-investigacion.html', '🗂️', 'Centro de Investigaciones', 'Auditorías en imágenes y expedientes, con tu portafolio',
+     'Cada auditoría en un solo lugar: su Auditoría en imágenes y su expediente de control interno, con su bitácora, lo que sigue y lo que falta. Los expedientes se arman solos con la base de datos, se ponen al día cada día y también se pueden pedir.'),
 ]
 DIC_ENLACE = ('<p class="bib-sello">📚 Forma parte de la <a href="diccionario.html">%s</a>, '
               'la obra de consulta de la plataforma.</p>' % BIB_NOMBRE)
@@ -2285,14 +2285,59 @@ BIB_PARTES = [
 ]
 # La imagen del encabezado de la Biblioteca (decisión del autor, 28-11-2026): el foróptero de la auditoría, de fondo de su
 # tarjeta bajo un velo azul marino (biblioteca-portada.css). Va con su huella: si el archivo cambia, la generación se detiene.
-BIB_FOTO = ('biblioteca-foroptero.webp', 'f0b24cca326cd04b30c07bdc96ce64e20294c34ea497fa706d9a41929bef8f8c')
+# Ronda 99F (16-12-2026, decisión del autor): la portada editorial 16:9 de la Biblioteca (la sala de lectura) sustituye al
+# foróptero. BIB_FOTO es la copia ligera que carga la página; BIB_FOTO_ORIGEN, la ilustración original del autor, que no
+# se toca: si cambia, se vuelve a sacar la copia y se cambian las dos huellas. El archivo del foróptero no se borra.
+BIB_FOTO = ('biblioteca-erario.webp', '3016ed95a5d12aff6f2ced3d3cc31b28a22d793aa75ef0823c76a56466e1c4e3')
+BIB_FOTO_ORIGEN = ('portada-biblioteca-erario.jpg', '6ed4b977e5aaae8de193f1c6e7264e3b32bf3d7f367f7285dc2b662576298652')
+# Ronda 99F: «Historia del dinero público». Las piezas de la sección Historia que salieron del Noticiero tienen su casa en
+# la Biblioteca. **Solo sus ids**: el título y la liga se leen de columnas.js (un id que no exista o que ya no sea de la
+# sección Historia detiene la generación). Como viven en una página del Noticiero, su liga pasa sola por el Auditor.
+BIB_HISTORIA = ['santa-anna-mesilla-y-perros', 'juarez-suspension-de-pagos-1861', 'limantour-superavit-y-peso-oro', 'banco-de-mexico-1925']
+# La pregunta del banco del Auditor que abre el buscador de artículos desde la portada (con &listo=1: no gasta hasta confirmar).
+BIB_ARTICULO = ('ciudadano', '¿Qué dice el artículo 69-B?')
 
 
 def _bib_foto_ok():
     import hashlib
-    ruta = os.path.join(RAIZ, 'assets', 'auditor', 'img', 'portada', BIB_FOTO[0])
-    if hashlib.sha256(open(ruta, 'rb').read()).hexdigest() != BIB_FOTO[1]:
-        raise SystemExit('apartados.py: la imagen de la Biblioteca no es la aprobada (%s): revisa su huella' % BIB_FOTO[0])
+    for ruta, huella in ((os.path.join(RAIZ, 'assets', 'auditor', 'img', 'portada', BIB_FOTO[0]), BIB_FOTO[1]),
+                         (os.path.join(RAIZ, 'assets', 'auditor', 'img', BIB_FOTO_ORIGEN[0]), BIB_FOTO_ORIGEN[1])):
+        if not os.path.exists(ruta) or hashlib.sha256(open(ruta, 'rb').read()).hexdigest() != huella:
+            raise SystemExit('apartados.py: la imagen de la Biblioteca no es la aprobada (%s): revisa su huella' % os.path.basename(ruta))
+
+
+def bib_busca_portada():
+    """Ronda 99F: el buscador rápido de la portada, arriba de las cuatro puertas. Es un formulario que lleva a la página de
+    los términos del Diccionario con lo escrito (?q=, funciona sin JavaScript); al lado, las leyes cotejadas (el Marco
+    Legal Hacendario) y el buscador de artículos del Auditor, con una pregunta de su banco."""
+    _bib_foto_ok()
+    import auditor_bento
+    import mo_observatorio
+    ico = auditor_bento.ico
+    return ('<form class="bib-busca bib-busca-p" role="search" action="%s" method="get">'
+            '<label class="bib-busca-caja">%s<span class="sr-only">Busca un término del Diccionario</span>'
+            '<input type="search" name="q" placeholder="Busca un término: deuda, Ramo 28, FONE…" autocomplete="off"></label>'
+            '<button type="submit" class="bib-busca-b">Buscar</button></form>\n'
+            '        <p class="bib-busca-mas"><a href="marco-legal.html">%s Leyes: el Marco Legal Hacendario</a>'
+            '<a href="%s">%s Artículos cotejados: pregúntale al Auditor</a></p>'
+            % (BIB_TERMINOS, ico('lupa', 22), ico('escudo', 18), mo_observatorio.liga_auditor(*BIB_ARTICULO), ico('lupa', 18)))
+
+
+def bib_historia():
+    """Ronda 99F: el bloque discreto «Historia del dinero público», con los títulos tal como están en columnas.js."""
+    import auditor_bento
+    # columnas.js se lee aquí directo (asistente_personajes todavía no termina de cargarse cuando se arma la Biblioteca).
+    js = open(os.path.join(RAIZ, 'assets', 'auditor', 'js', 'columnas.js'), encoding='utf-8').read()
+    xs = []
+    for i in BIB_HISTORIA:
+        m = re.search(r'"id":\s*%s,\s*"seccion":\s*("(?:[^"\\]|\\.)*"),\s*"icono":\s*"(?:[^"\\]|\\.)*",\s*"titulo":\s*("(?:[^"\\]|\\.)*")' % re.escape(json.dumps(i)), js)
+        c = {'seccion': json.loads(m.group(1)), 'titulo': json.loads(m.group(2))} if m else None
+        if not c or c.get('seccion') != 'Historia':
+            raise SystemExit('apartados.py: la pieza histórica %s no está en la sección Historia de columnas.js (BIB_HISTORIA)' % i)
+        xs.append('<li><a href="noticias-auditavision.html#col-%s"><b>%s</b></a></li>' % (i, html.escape(c['titulo'])))
+    return ('\n        <section class="bib-hist" aria-labelledby="bibHistTit"><h3 id="bibHistTit">%s Historia del dinero público</h3>'
+            '<p>Cuatro piezas de la historia del erario, cada una parada en sus documentos.</p><ul>%s</ul></section>'
+            % (auditor_bento.ico('documento', 20), ''.join(xs)))
 
 
 def bib_buscador():
@@ -2562,7 +2607,7 @@ def bib_paginas():
              % (centro[0], ico('carpeta', 24), centro[2], centro[3], centro[4], ico('flecha', 16)))
     DICCIONARIO['secciones'] = [{
         'id': 'tarjetas', 'titulo': 'Las cuatro puertas de la Biblioteca', 'texto': '',
-        'tarjetas': [], 'bloque': '<div class="bib-cols bib-partes">\n%s\n        </div>%s' % (tarjetas, banda)}]
+        'tarjetas': [], 'bloque': '%s\n        <div class="bib-cols bib-partes">\n%s\n        </div>%s%s' % (bib_busca_portada(), tarjetas, bib_historia(), banda)}]
     DICCIONARIO['hash_a_pagina'] = dict(DICCIONARIO['hash_a_pagina'], **{b[1]: b[0] for b in BIB_PARTES})
     paginas = []
     for b in BIB_PARTES:

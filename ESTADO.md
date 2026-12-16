@@ -5,7 +5,7 @@ historia completa de cada decisión en [CONTEXT.md](CONTEXT.md), que pasa de
 7,000 renglones: aquí va solo lo que necesitas para no repetir trabajo ni
 pisar el de otro. **Se actualiza en el mismo commit que cambia lo que dice.**
 
-Última actualización: 16-12-2026 · sello `20261216b` · rama `claude/funny-turing-imtm54`.
+Última actualización: 16-12-2026 · sello `20261216e` · rama `claude/funny-turing-imtm54`.
 
 ## Antes de empezar y antes de empujar
 
@@ -41,6 +41,7 @@ que necesita navegador.
 
 ## Lo último que entró
 
+- **16-12-2026, sello 20261216e.** **Ronda 99F: el Planisferio limpio y la Biblioteca con su portada editorial.** Las diez páginas de dimensión quedan en tres bloques (destino insignia, Auditorías en imágenes con su expediente y el mapa por estado) y su archivo de consulta, plegado al pie. En los 32 portales el tema ambiental va primero, rotulado «Eje rector · Derecho ambiental», y cada subpágina cambia de tema con una barra compacta sin emojis; el vínculo al estado de resultados queda solo en presupuestos, deuda e inversión. La Biblioteca estrena la portada de la sala de lectura, un buscador rápido sobre sus cuatro puertas y el bloque «Historia del dinero público».
 - **16-12-2026, sello 20261216d.** **Ronda 99E-bis: el panel derecho del Auditor, más ancho.** La Mesa de Trabajo («Herramientas» y «Mi portafolio») pasa de 316 a 372 px en pantalla ancha (se adapta entre los dos con el ancho de la ventana) y su cajón de 981 a 1099 px, de 360 a 372 px. El celular no cambia.
 - **16-12-2026, sello 20261216c.** **Ronda 99E: el Auditor más limpio, el Planisferio con el Modo Ambientalista como eje, Seguimiento en píldoras y la Oleada 2.** El Auditor ya no pinta «¿Quiénes somos?» (lo abre el logo) y junta la pregunta que rota y las «Ideas para preguntar» en un solo bloque dentro de la caja. El Planisferio abre el Auditor en Modo Ambientalista y pone primero la dimensión ambiental, «Eje rector». `noticias-seguimiento.html` enseña una sección a la vez, con píldoras. Seis Auditorías en imágenes más, armadas con la base (44): elecciones, programas sociales, nómina y aguinaldo, agua y sequía, Pemex y CFE, y multas, recargos y mitos fiscales; cinco pendientes nuevos en el Registro (decreto del PEF 2027, financiamiento de partidos, padrones, Monitor de Sequía y deuda de la CFE). Integrarla despliega `auditor-ia`.
 - **16-12-2026, sello 20261216b.** **Ronda 99D: el Noticiero sin doble barra, «Nueva auditoría» y la Oleada 1.** La portada del Noticiero queda en dos bloques bajo el Verificador (verificaciones recientes y el catálogo de Auditorías en imágenes, con filtro por modo, tema y palabra); «Verifica» y «Seguimiento» comparten una barra de dos vistas, sin emojis; ninguna liga pública del Noticiero lleva ya a `noticias-auditavision.html`, que sigue viva. Seis Auditorías en imágenes nuevas, armadas con la base (38 en total), con su expediente, su miniatura, su diapositiva, sus preguntas y su dimensión del Planisferio (la judicial ya tiene banda). Pendiente dicho al autor: las columnas de opinión y los cotejos de «Verificado» solo viven en el formato anterior.

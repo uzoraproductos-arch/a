@@ -272,8 +272,9 @@ def relacionadas(ids, titulo, texto):
         tarjetas.append(
             '<li class="mob-rel"><a class="mob-rel-img" href="%s" tabindex="-1" aria-hidden="true"><img src="%s" alt="" loading="lazy" width="320" height="180"></a>'
             '<div class="mob-rel-tx"><h3><a href="%s">%s</a></h3>'
-            '<p><a href="%s">Su expediente</a></p>%s</div></li>'
-            % (v['au'], mini, v['au'], esc(v['tit']), v['ex'], auditorias.guarda(i, v['tit'], 'mob-guarda')))
+            '<p><a href="%s">Su expediente%s</a></p>%s</div></li>'
+            % (v['au'], mini, v['au'], esc(v['tit']), v['ex'], (' · ' + esc(v['exn'])) if v.get('exn') else '',
+               auditorias.guarda(i, v['tit'], 'mob-guarda')))
     return ('<section class="mob-rels" aria-labelledby="mobRelTit"><h2 class="mob-rels-tit" id="mobRelTit">%s</h2>'
             '<p class="mob-lead">%s</p><ul class="mob-rel-lista">%s</ul>'
             '<p class="mob-rels-pie"><a href="%s">Todas las investigaciones, en el Centro de Investigaciones</a></p></section>'
