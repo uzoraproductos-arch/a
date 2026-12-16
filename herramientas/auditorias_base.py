@@ -21,6 +21,12 @@ vez que se genera el sitio, de los módulos que ya cotejan esas cifras:
   agua-sequia-estados       recursos_naturales.acuiferos() (el Acuerdo de la CONAGUA) y el presupuesto del ramo ambiental
   pemex-cfe-erario          la pestaña Números, las megaobras y las refinerías de recursos_naturales.py
   multas-recargos-fiscales-2027  fiscal_temas.py: los cuatro cotejos de «Verificado» y la base fiscal, con sus citas
+  fraudes-financieros-condusef   fraude.py: los dos tipos de la ENVIPE y los comunicados de la CONDUSEF (Ronda 99G)
+  seguridad-guardia-nacional     los ramos de la Defensa, la Marina y Seguridad en la pestaña Números y su ficha de ente, la ENVIPE y la ASF
+  universidades-becas-asf        el ramo de la SEP, las dos becas de la Cuenta Pública y la columna de los convenios con universidades
+  compras-municipales-ramo33     los dos fondos municipales del Presupuesto, el catálogo de contratos por nivel y la ASF
+  aire-emisiones-transicion      las cuentas económicas y ecológicas del INEGI y los ramos de ambiente y de energía
+  nepotismo-conflictos-interes   nepotismo.py (las tres leyes y la calculadora), el Directorio de sancionados y el informe semestral de la ASF
 
 Ninguna cifra, fecha ni artículo se escribe aquí: se piden a su módulo, y todo texto que llega de la base pasa por b(),
 que anota sus números. `--prueba` (corre en revision.py) detiene la revisión si en una entrada aparece un número que no
@@ -41,7 +47,9 @@ IDS = ('antilavado-inmobiliario', 'fraude-mexico', 'contratos-69b', 'reforma-fis
        'imss-bienestar-proveedores', 'salario-recaudacion', 'imss-viabilidad-2035',
        'riesgo-penal-compliance', 'congreso-remuneraciones', 'poder-judicial-cuentas', 'semaforo-deuda-estados', 'impuesto-predial-mexico',
        'obras-alerta-ambiental',
-       'elecciones-2027-dinero', 'programas-sociales-2027', 'nomina-aguinaldo-isr', 'agua-sequia-estados', 'pemex-cfe-erario', 'multas-recargos-fiscales-2027')
+       'elecciones-2027-dinero', 'programas-sociales-2027', 'nomina-aguinaldo-isr', 'agua-sequia-estados', 'pemex-cfe-erario', 'multas-recargos-fiscales-2027',
+       'fraudes-financieros-condusef', 'seguridad-guardia-nacional', 'universidades-becas-asf', 'compras-municipales-ramo33', 'aire-emisiones-transicion',
+       'nepotismo-conflictos-interes')
 NUM = re.compile(r'\d[\d,]*(?:\.\d+)?')
 FIJOS = {'69'}   # «lista 69-B» es el nombre de la lista, no una cifra
 _OK = set()
@@ -1620,6 +1628,54 @@ def pendientes():
          'porque': ('La CFE los reporta en los estados financieros que envía a la Bolsa. La plataforma solo tiene cotejado el trimestre de Pemex: de la CFE '
                     'no afirma cuánto debe ni cuánto ganó o perdió.'),
          'responsable': pe.PLATAFORMA, 'enlace': im.BMV, 'enlace_txt': 'Bolsa Mexicana de Valores', 'aparece': [pc]},
+    ] + _pendientes_o3(pe)
+
+
+def _pendientes_o3(pe):
+    """Ronda 99G: lo que la Oleada 3 todavía no puede afirmar. Ninguno trae una cifra: dicen qué falta, por qué y dónde debe estar."""
+    import fraude as fr
+    import nepotismo as ne
+    fa = pe.db()['ambiente']['fuentes']['PEF']   # el Presupuesto vigente, como lo cita la base (sin pasar por los contadores: leen este Registro)
+    pef = {'tx': fa['doc'], 'url': fa['url']}
+    sg, un, ai, nep = (AU('seguridad-guardia-nacional', 'Seguridad y Guardia Nacional'), AU('universidades-becas-asf', 'Universidades y becas'),
+                       AU('aire-emisiones-transicion', 'Aire y emisiones'), AU('nepotismo-conflictos-interes', 'Nepotismo y conflictos de interés'))
+    return [
+        {'id': 'gn-presupuesto-desglose', 'tema': 'Seguridad',
+         'que': 'El presupuesto de la Guardia Nacional: cuánto tiene aprobado y cuánto ha ejercido',
+         'porque': ('El Presupuesto de Egresos lo trae por unidad responsable dentro de un ramo, no como ramo propio. La plataforma tiene integrado el '
+                    'presupuesto por ramo y todavía no por unidad responsable, así que no afirma ningún monto de la Guardia Nacional ni lo toma de la prensa.'),
+         'responsable': pe.PLATAFORMA, 'enlace': pef['url'], 'enlace_txt': pef['tx'], 'aparece': [sg]},
+        {'id': 'sesnsp-incidencia-completa', 'tema': 'Seguridad',
+         'que': 'La incidencia delictiva completa: las carpetas de investigación de todos los delitos, por estado y por año',
+         'porque': ('El Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública las publica en datos abiertos. La plataforma solo ha integrado, '
+                    'con su huella y su cuadre, las carpetas por fraude: de homicidio, robo, extorsión y los demás delitos no afirma ninguna cifra.'),
+         'responsable': pe.PLATAFORMA, 'enlace': fr._sesnsp()['url'], 'enlace_txt': 'SESNSP, datos abiertos de incidencia delictiva', 'aparece': [sg]},
+        {'id': 'univ-subsidio-auditorias', 'tema': 'Educación',
+         'que': 'El subsidio federal de cada universidad pública y las auditorías que la ASF les ha hecho, universidad por universidad',
+         'porque': ('El subsidio va dentro del ramo de Educación Pública y cada auditoría tiene su informe individual. La plataforma tiene el ramo completo '
+                    'y un solo caso cotejado con su documento: no afirma cuánto recibe cada universidad ni cuánto le han observado, y no lo toma de la prensa.'),
+         'responsable': pe.PLATAFORMA, 'enlace': 'https://www.asf.gob.mx/', 'enlace_txt': 'Auditoría Superior de la Federación, informes de auditoría', 'aparece': [un]},
+        {'id': 'inecc-inventario-emisiones', 'tema': 'Medio ambiente',
+         'que': 'El inventario nacional de emisiones: cuántas toneladas se emiten al aire y de qué sector salen',
+         'porque': ('Lo elabora el Instituto Nacional de Ecología y Cambio Climático. La plataforma no lo ha integrado con su huella y su cuadre, así que '
+                    'no dice cuánto se emite ni qué sector emite más: lo que tiene es el costo económico que calcula el INEGI, que es otra medición.'),
+         'responsable': pe.PLATAFORMA, 'enlace': 'https://www.gob.mx/inecc', 'enlace_txt': 'Instituto Nacional de Ecología y Cambio Climático', 'aparece': [ai]},
+        {'id': 'aire-calidad-ciudades', 'tema': 'Medio ambiente',
+         'que': 'La calidad del aire ciudad por ciudad: las mediciones de las estaciones de monitoreo',
+         'porque': ('Las estaciones las operan los gobiernos locales y sus datos se reúnen en el Sistema Nacional de Información de la Calidad del Aire. La '
+                    'plataforma no los ha integrado: no dice en qué ciudad se respira peor ni cuántos días se rebasó una norma.'),
+         'responsable': pe.PLATAFORMA, 'enlace': 'https://sinaica.inecc.gob.mx/', 'enlace_txt': 'Sistema Nacional de Información de la Calidad del Aire', 'aparece': [ai]},
+        {'id': 'energia-transicion-gasto', 'tema': 'Medio ambiente',
+         'que': 'Cuánto del presupuesto federal va a la transición energética y a las energías limpias, programa por programa',
+         'porque': ('La base tiene el presupuesto de la Secretaría de Energía y de la SEMARNAT como ramos completos. Sin el desglose por programa, cotejado '
+                    'contra el Presupuesto de Egresos, la plataforma no afirma cuánto es para transición energética ni si se cumple una meta.'),
+         'responsable': pe.PLATAFORMA, 'enlace': 'https://www.gob.mx/sener', 'enlace_txt': 'Secretaría de Energía', 'aparece': [ai]},
+        {'id': 'nepotismo-sanciones', 'tema': 'Responsabilidades',
+         'que': 'Cuántos servidores públicos han sido sancionados por nepotismo o por actuar con conflicto de interés',
+         'porque': ('Las sanciones a servidores públicos las registra la Secretaría Anticorrupción y Buen Gobierno, y las faltas graves las resuelve el '
+                    'tribunal. La plataforma solo tiene integrado el directorio de proveedores y contratistas sancionados, que son empresas: no afirma '
+                    'cuántas sanciones hay por nepotismo ni las toma de la prensa.'),
+         'responsable': pe.PLATAFORMA, 'enlace': 'https://www.gob.mx/buengobierno', 'enlace_txt': 'Secretaría Anticorrupción y Buen Gobierno', 'aparece': [nep]},
     ]
 
 
@@ -2352,12 +2408,595 @@ def _multas():
     }
 
 
+# ================================================================ Ronda 99G: la Oleada 3 (de 44 a 50 investigaciones)
+def _ente(d, id_):
+    """Un ente federal del Auditor de entes, por su id: debe haber uno solo."""
+    x = [e for e in d['inspector_federal']['entes'] if e['id'] == id_]
+    if len(x) != 1:
+        raise SystemExit('auditorias_base.py: el ente %s ya no está una sola vez entre los entes federales' % id_)
+    return x[0]
+
+
+def _sector(d, grupo, nombre):
+    """Un sector de la Matriz de Datos Básicos de la ASF, en su grupo funcional: debe haber uno solo."""
+    x = [s for g in d['cuenta_publica_asf']['cp2024']['grupos'] if g['grupo'] == grupo for s in g['sectores'] if s['nombre'] == nombre]
+    if len(x) != 1:
+        raise SystemExit('auditorias_base.py: el sector «%s» ya no está una sola vez en el grupo «%s» de la Matriz de la ASF' % (nombre, grupo))
+    return x[0]
+
+
+def _col(id_):
+    """Una columna de columnas.js, tal como está publicada: sus cifras se leen de ahí, nunca se escriben."""
+    if 'cols' not in _M:
+        import asistente_personajes as ap
+        _M['cols'] = {c['id']: c for c in ap.columnas()[0]}
+    if id_ not in _M['cols']:
+        raise SystemExit('auditorias_base.py: la columna %s ya no está en columnas.js' % id_)
+    return _M['cols'][id_]
+
+
+def _pend_paso(tit, pid, campo='porque'):
+    return {'ico': '⏳', 'tit': tit, 'txt': 'Pendiente', 'etq': b(_pend(pid)[campo]), 'est': 'pendiente', 'pend': pid}
+
+
+def _pend_fu(pid):
+    return ('Pendiente: %s (%s)' % (b(_pend(pid)['que']).split(':')[0], b(_pend(pid)['enlace_txt'])), _pend(pid)['enlace'])
+
+
+# ---------------------------------------------------------------- Fraudes financieros: lo que estima el INEGI y lo que falta de la CONDUSEF
+def _fraudes_fin():
+    import fraude as fr
+    import servicios_planes as sp
+    C = {c[0]: c for c in fr.cifras()}
+    k = fr._sesnsp()
+    co = fr.condusef()
+    T = fr.chat()['t']['frecuente']
+    ban = [c for c in T['ci'] if 'fraude bancario' in c['etq']]
+    con = [c for c in T['ci'] if 'fraude al consumidor' in c['etq']]
+    fu_tab = [f['fu'] for f in T['fu'] if 'tabulados' in f['fu']['tx']]
+    if len(ban) != 1 or len(con) != 1 or not fu_tab or (k['env_b'], k['env_c']) != (_entero(ban[0]['v']), _entero(con[0]['v'])):
+        raise SystemExit('auditorias_base.py: el tema del fraude más frecuente ya no trae los dos tipos de la encuesta como estaban: vuelve a leer esta entrada')
+    ban, con, fu_tab = ban[0], con[0], fu_tab[0]
+    t1 = co['081']
+    pend = ['fraude-condusef', 'fraude-rutas-condusef']
+    preg = _banco('¿Cuántas reclamaciones por fraude recibe la CONDUSEF?')
+    hermana = 'auditoria-fraude-mexico.html'
+
+    def paso(ico, c):
+        return {'ico': ico, 'tit': b(C[c][1]), 'txt': b(C[c][2]), 'etq': b(C[c][3]), 'est': C[c][4]}
+
+    return {
+        'que': ('La encuesta del INEGI separa dos tipos de fraude contra las personas: %s %s, y %s %s. %s %s. Del lado de las instituciones financieras, '
+                'lo que consta son comunicados: el %s %s. Y también: %s %s. Son mediciones que no se mezclan ni se restan: la encuesta estima delitos en los '
+                'hogares, las carpetas son investigaciones de las fiscalías y una reclamación es una queja contra una institución financiera, no un fraude '
+                'probado. Lo que todavía no se puede afirmar es lo que más se pregunta: cuántas reclamaciones hubo en todo el año anterior, cuánto dinero se '
+                'reclamó y cuánto se devolvió. Ese documento de la CONDUSEF no se ha podido abrir ni cotejar, así que ninguna de esas cifras se toma de la '
+                'prensa. Tampoco están cotejadas las páginas de su registro de instituciones financieras ni de su Portal de Fraudes Financieros: mientras, '
+                'la ruta que sí consta es la página de la CONDUSEF en el portal del Gobierno de México y, para reportar, lo que da la Guardia Nacional: el %s. El '
+                'panorama completo del fraude, con las carpetas, las empresas y las facturas falsas, está en la investigación «El fraude en México»: aquí '
+                'no se repite. Esto no es asesoría legal ni financiera.'
+                % (b(ban['v']), b(ban['etq']), b(con['v']), b(con['etq']), b(C['perdida'][2]), b(C['perdida'][3]), b(C['condusef_t1'][2]), b(C['condusef_t1'][3]),
+                   b(C['condusef_may'][2]).lower(), b(C['condusef_may'][3]), b(fr.GN_CITA))),
+        'quien': ('El INEGI mide a las víctimas con su encuesta en hogares (ENVIPE) y separa el fraude bancario del fraude al consumidor. La CONDUSEF recibe '
+                  'las reclamaciones contra bancos y otras instituciones financieras y publica sus cifras en comunicados y en su estadística. Las fiscalías '
+                  'de los estados abren las carpetas de investigación. La Guardia Nacional recibe reportes. La lectura conjunta es de Auditavisión.'),
+        'falta': _falta(pend),
+        'pendiente_id': pend[0],
+        'mapaTit': 'El fraude financiero, medición por medición', 'mapaBtn': 'Ver las cifras',
+        'rotulos': ('Qué consta en los documentos', 'La encuesta del INEGI y las reclamaciones'),
+        'cont': [
+            {'ico': '🏦', 'tit': 'Fraude bancario', 'txt': b(ban['v']), 'etq': b(ban['etq']), 'est': ban['e']},
+            {'ico': '🛒', 'tit': 'Fraude al consumidor', 'txt': b(con['v']), 'etq': b(con['etq']), 'est': con['e']},
+            paso('💰', 'perdida'), paso('🔍', 'oculta'), paso('📨', 'condusef_t1'), paso('📈', 'condusef_may'),
+            {'ico': '⏳', 'tit': 'Lo reclamado y lo devuelto en un año completo', 'txt': 'Pendiente', 'etq': b(_pend(pend[0])['que']), 'est': 'pendiente', 'pend': pend[0]},
+            {'ico': '⏳', 'tit': 'El registro de financieras y el Portal de Fraudes', 'txt': 'Pendiente', 'etq': b(_pend(pend[1])['que']), 'est': 'pendiente', 'pend': pend[1]},
+        ],
+        'serieTit': 'Los dos tipos de fraude que mide la encuesta del INEGI',
+        'serieTxt': ('Delitos estimados por la encuesta en hogares, por tipo. Son estimaciones de una encuesta a personas adultas: no son denuncias, '
+                     'carpetas ni reclamaciones, y no dicen cuánto dinero se perdió en total.'),
+        'serie': [
+            {'k': 'Fraude bancario', 'v': k['env_b'], 'tx': '%s delitos estimados' % n(k['env_b']), 'sub': b(fu_tab['tx']), 'url': fu_tab['url'], 'est': ban['e']},
+            {'k': 'Fraude al consumidor', 'v': k['env_c'], 'tx': '%s delitos estimados' % n(k['env_c']), 'sub': b(fu_tab['tx']), 'url': fu_tab['url'], 'est': con['e']},
+        ],
+        'rastroTit': 'Tres mediciones que no se suman ni se restan',
+        'rastroEst': 'oficial',
+        'rastro': [
+            {'k': 'Fraudes que estima la encuesta del INEGI', 'v': k['env'], 'tx': '%s fraudes estimados' % n(k['env']),
+             'sub': 'Bancario y al consumidor, contra personas adultas · ' + b(fu_tab['tx']), 'url': fu_tab['url'], 'est': 'derivado'},
+            {'k': 'Carpetas de investigación por fraude', 'v': k['n'], 'tx': '%s carpetas' % n(k['n']),
+             'sub': 'Las que abrieron las fiscalías de los estados, sin separar el tipo · ' + b(k['tx']), 'url': k['url'], 'est': 'oficial'},
+            {'k': 'Reclamaciones ante la CONDUSEF en un trimestre', 'v': t1['reclamaciones'], 'tx': '%s reclamaciones' % n(t1['reclamaciones']),
+             'sub': 'Todas las recibidas en %s, no solo las de fraude · %s' % (b(t1['periodo']), b(C['condusef_t1'][7][0])), 'url': t1['url'], 'est': 'oficial'},
+        ],
+        'fuentes': _fu([(fu_tab['tx'], fu_tab['url']), C['perdida'][7], C['tasa'][7], C['condusef_t1'][7], C['condusef_may'][7], (k['tx'], k['url']), fr.GN_088,
+                        ('CONDUSEF, portal del Gobierno de México', fr.CONDUSEF_URL), _pend_fu(pend[0])]),
+        'acciones': [
+            {'txt': 'Ver todas las cifras del fraude, con las reclamaciones ante la CONDUSEF', 'href': fr.ARCHIVO},
+            {'txt': 'Abrir la investigación «El fraude en México»: la encuesta, las carpetas y la ley', 'href': hermana},
+            {'txt': 'Revisar a una contraparte antes de pagar, en el Modo Inspector', 'href': sp.portal_liga('herramienta-inspector-padron.html')},
+            {'txt': 'Preguntarle al Auditor: %s' % preg, 'href': _chat(preg)},
+        ],
+        '_ruta': (fr.ARCHIVO, 'Explora los números', 'El fraude en números: las personas, las empresas y las reclamaciones, cada cifra con su documento', 'Ver las cifras',
+                  hermana, 'La investigación hermana: el fraude en México, con las carpetas año por año y el tipo penal', 'Abrir la investigación'),
+    }
+
+
+# ---------------------------------------------------------------- Seguridad: el presupuesto frente a lo que se mide del delito
+def _seguridad():
+    import fraude as fr
+    import pendientes
+    import troncales
+    d = pendientes.db()
+    B = troncales.Base(d)
+    C = {c[0]: c for c in fr.cifras()}
+    FI = d['inspector_federal']['fuentes']
+    asf = d['cuenta_publica_asf']['fuentes']['MDB2024']
+    ids = ('defensa', 'marina', 'sspc')
+    E = [_ente(d, i) for i in ids]
+    R = [B.N('ramo-%s' % e['ramo']) for e in E]
+    if any(r['x'] != e['av2026']['aprobado'] for r, e in zip(R, E)):
+        raise SystemExit('auditorias_base.py: el presupuesto de un ramo de seguridad ya no es el mismo en la pestaña Números y en su ficha de ente')
+    S = [_sector(d, 'Gobierno', s) for s in ('Defensa Nacional', 'Marina', 'Seguridad y Protección Ciudadana')]
+    SF = _sector(d, 'Gasto Federalizado', 'Seguridad')
+    r33 = d['panoramaErario']['federalizado']['componentes'][1]
+    fasp = [c for c in r33['componentes'] if c['n'].startswith('FASP')]
+    if len(fasp) != 1:
+        raise SystemExit('auditorias_base.py: el fondo de seguridad ya no está una sola vez entre los del Ramo de aportaciones')
+    fasp = fasp[0]
+    a26, a25, corte = b(R[0]['y']), 'el año anterior', b(FI['av2026']['corte'])
+    nom = [b(e['nombre']) for e in E]
+    suma = round(sum(e['av2026']['aprobado'] for e in E), 1)
+    aclarar = sum(s['porAclarar'] for s in S)
+    pesos = lambda v: _mdp(v / 1e6)
+    P_GN, P_INC, P_PEF = 'gn-presupuesto-desglose', 'sesnsp-incidencia-completa', 'pef-2027-decreto'
+    ficha = lambda i: 'herramienta-inspector-entes.html#ente=federal:%s' % i
+
+    return {
+        'que': ('Tres ramos del Presupuesto concentran el gasto federal en seguridad y defensa. Para %s la Cámara de Diputados aprobó %s a la %s, %s a la %s '
+                'y %s a la %s; al %s habían pagado %s, %s y %s. Sumados, lo aprobado da %s: es cuenta nuestra y no es «el gasto en seguridad» del país, porque '
+                'deja fuera a las fiscalías, a los estados y a los municipios, e incluye tareas que no son de seguridad pública. De la Guardia Nacional no hay '
+                'una cifra que afirmar: en la base el presupuesto está por ramo, no por unidad responsable, y ningún ramo lleva su nombre; su desglose va como '
+                'pendiente. A los estados les baja además el fondo de seguridad del ramo de aportaciones (%s), con %s. Frente a ese dinero, lo que se mide del delito: según la encuesta del INEGI, el %s %s. '
+                'De las carpetas de investigación, la base solo tiene integradas las de fraude: %s %s. La incidencia completa, delito por delito, sigue '
+                'pendiente. El presupuesto y la incidencia se ponen lado a lado, nunca como causa y efecto: más dinero no prueba menos delito, ni al revés, y '
+                'más carpetas puede querer decir que se denuncia más. De la revisión: en el grupo funcional de gobierno, la Auditoría Superior de la Federación '
+                'hizo %s auditorías a la Defensa, %s a la Marina y %s a Seguridad y Protección Ciudadana, y dejó %s por aclarar entre las tres (%s); un monto '
+                'por aclarar no es un daño probado.'
+                % (a26, _mdp(E[0]['av2026']['aprobado']), nom[0], _mdp(E[1]['av2026']['aprobado']), nom[1], _mdp(E[2]['av2026']['aprobado']), nom[2], corte,
+                   _mdp(E[0]['av2026']['pagado']), _mdp(E[1]['av2026']['pagado']), _mdp(E[2]['av2026']['pagado']), _mdp(suma),
+                   b(fasp['n']), _mdp(fasp['m']), b(C['oculta'][2]), b(C['oculta'][3]), b(C['carpetas'][2]), b(C['carpetas'][3]),
+                   n(S[0]['auditorias']), n(S[1]['auditorias']), n(S[2]['auditorias']), pesos(aclarar), b(asf['corto']))),
+        'quien': ('La Cámara de Diputados aprueba cada año el presupuesto de la Defensa, la Marina y la Secretaría de Seguridad y Protección Ciudadana; la '
+                  'Secretaría de Hacienda publica lo ejercido en la Cuenta Pública y el avance trimestral. El INEGI mide a las víctimas con su encuesta en '
+                  'hogares. Las fiscalías abren las carpetas de investigación y el Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública las '
+                  'publica. La Auditoría Superior de la Federación revisa el gasto. Las sumas y la lectura son de Auditavisión.'),
+        'falta': _falta([P_GN, P_INC, P_PEF]),
+        'pendiente_id': P_GN,
+        'mapaTit': 'El dinero de la seguridad y lo que se mide del delito', 'mapaBtn': 'Ver las cifras',
+        'rotulos': ('Qué consta en los documentos', 'El presupuesto y la incidencia, lado a lado'),
+        'cont': [
+            {'ico': '🪖', 'tit': 'Aprobado a la %s para %s' % (nom[0], a26), 'txt': _mdp(E[0]['av2026']['aprobado']),
+             'etq': '%s. Pagado al %s: %s' % (b(R[0]['fu']['tx']), corte, _mdp(E[0]['av2026']['pagado'])), 'est': R[0]['e']},
+            {'ico': '⚓', 'tit': 'Aprobado a la %s para %s' % (nom[1], a26), 'txt': _mdp(E[1]['av2026']['aprobado']),
+             'etq': '%s. Pagado al %s: %s' % (b(R[1]['fu']['tx']), corte, _mdp(E[1]['av2026']['pagado'])), 'est': R[1]['e']},
+            {'ico': '🚓', 'tit': 'Aprobado a la %s para %s' % (nom[2], a26), 'txt': _mdp(E[2]['av2026']['aprobado']),
+             'etq': '%s. Pagado al %s: %s' % (b(R[2]['fu']['tx']), corte, _mdp(E[2]['av2026']['pagado'])), 'est': R[2]['e']},
+            {'ico': '➕', 'tit': 'Los tres ramos, sumados', 'txt': _mdp(suma),
+             'etq': 'Operación: %s + %s + %s. No es el gasto en seguridad del país: faltan las fiscalías, los estados y los municipios'
+                    % (_mdp(E[0]['av2026']['aprobado']), _mdp(E[1]['av2026']['aprobado']), _mdp(E[2]['av2026']['aprobado'])), 'est': 'derivado'},
+            {'ico': '🗺️', 'tit': 'El fondo de seguridad que baja a los estados', 'txt': _mdp(fasp['m']),
+             'etq': '%s, dentro del %s (%s)' % (b(fasp['n']), b(r33['nombre']), b(r33['clave'])), 'est': r33['estado']},
+            {'ico': '🔍', 'tit': b(C['oculta'][1]), 'txt': b(C['oculta'][2]), 'etq': b(C['oculta'][3]), 'est': C['oculta'][4]},
+            {'ico': '🏛️', 'tit': 'Carpetas de investigación por fraude, las únicas integradas', 'txt': b(C['carpetas'][2]),
+             'etq': '%s. Una carpeta es una investigación, no una víctima ni una condena' % b(C['carpetas'][3]), 'est': C['carpetas'][4]},
+            {'ico': '🔎', 'tit': 'Por aclarar ante la ASF en los tres sectores', 'txt': pesos(aclarar),
+             'etq': 'Operación: %s (Defensa) + %s (Marina) + %s (Seguridad y Protección Ciudadana), en el grupo de gobierno (%s). Por aclarar no es un daño probado'
+                    % (pesos(S[0]['porAclarar']), pesos(S[1]['porAclarar']), pesos(S[2]['porAclarar']), b(asf['corto'])), 'est': 'derivado'},
+            _pend_paso('El presupuesto de la Guardia Nacional', P_GN),
+            _pend_paso('La incidencia delictiva completa', P_INC),
+        ],
+        'serieTit': 'Lo aprobado para %s: los tres ramos y el fondo que baja a los estados' % a26,
+        'serieTxt': ('Lo que la Cámara de Diputados aprobó, en millones de pesos. Cada ramo es el de toda la secretaría, con tareas que no son de seguridad '
+                     'pública; el fondo es dinero federal que ejercen los estados.'),
+        'serie': [{'k': nom[i], 'v': E[i]['av2026']['aprobado'], 'tx': _mdp(E[i]['av2026']['aprobado']), 'sub': b(R[i]['fu']['tx']), 'url': R[i]['fu']['url'],
+                   'est': R[i]['e']} for i in range(len(E))]
+                 + [{'k': b(fasp['n']), 'v': round(fasp['m'], 1), 'tx': _mdp(fasp['m']), 'sub': '%s (%s)' % (b(r33['nombre']), b(r33['clave'])),
+                     'url': R[0]['fu']['url'], 'est': r33['estado']}],
+        'rastroTit': 'Lo que ejercieron %s, según la Cuenta Pública' % a25,
+        'rastroEst': 'oficial',
+        'rastro': [{'k': nom[i], 'v': E[i]['cp2025']['ejercido'], 'tx': '%s ejercidos' % _mdp(E[i]['cp2025']['ejercido']),
+                    'sub': 'Presupuesto original: %s · %s' % (_mdp(E[i]['cp2025']['original']), b(FI['cp2025']['corto'])), 'url': FI['cp2025']['url'], 'est': 'oficial'}
+                   for i in range(len(E))],
+        'fuentes': _fu([(R[0]['fu']['tx'], R[0]['fu']['url']), (FI['cp2025']['corto'], FI['cp2025']['url']), (FI['av2026']['corto'], FI['av2026']['url']),
+                        C['oculta'][7], C['carpetas'][7], (asf['doc'], asf['url']), _pend_fu(P_GN), _pend_fu(P_INC)]),
+        'acciones': [
+            {'txt': 'Abrir la ficha de la Defensa: lo aprobado, lo pagado y lo que revisó la ASF', 'href': ficha('defensa')},
+            {'txt': 'Abrir la ficha de Seguridad y Protección Ciudadana', 'href': ficha('sspc')},
+            {'txt': 'Ver el fraude y la cifra oculta estado por estado, en el Planisferio', 'href': 'planisferio.html?d=penal'},
+            {'txt': 'Ver todos los ramos del Presupuesto, uno junto al otro', 'href': 'numeros-ramos-y-dependencias.html'},
+        ],
+        '_ruta': (ficha('defensa'), 'Explora los números', 'La ficha de cada dependencia en el Auditor de entes: su estado de cuenta y lo que la ASF dejó por aclarar', 'Abrir la ficha',
+                  'planisferio.html?d=penal', 'La dimensión penal del Planisferio: la encuesta del INEGI y las carpetas por fraude, estado por estado', 'Abrir el Planisferio'),
+    }
+
+
+# ---------------------------------------------------------------- Universidades, becas y lo que observó la ASF
+def _universidades():
+    import pendientes
+    import troncales
+    d = pendientes.db()
+    B = troncales.Base(d)
+    sep = _ente(d, 'sep')
+    R = B.N('ramo-%s' % sep['ramo'])
+    if R['x'] != sep['av2026']['aprobado']:
+        raise SystemExit('auditorias_base.py: el presupuesto de la SEP ya no es el mismo en la pestaña Números y en su ficha de ente')
+    MIR = {m['clave']: m for m in d['cuentaFederal2024']['evaluacion_social_mir']}
+    becas = [MIR[c] for c in ('S072', 'S311') if c in MIR]
+    if len(becas) != 2 or any(m['estado_montos'] != 'oficial' or not m.get('devengado_mdp') for m in becas):
+        raise SystemExit('auditorias_base.py: las dos becas ya no traen su monto oficial de la Cuenta Pública: vuelve a leer esta entrada')
+    a_cp = b(B.N('mir-S176')['y'])
+    FI = d['inspector_federal']['fuentes']
+    asf = d['cuenta_publica_asf']['fuentes']['MDB2024']
+    S_ep, S_gf = _sector(d, 'Desarrollo Social', 'Educación Pública'), _sector(d, 'Gasto Federalizado', 'Educación')
+    col = _col('robles-sedesol-convenios-universidades')
+    cif = col['cifras']
+    miles = [c for c in cif if c['valor'].endswith('miles de pesos')]
+    if len(miles) < 3 or any(c['estado'] != 'oficial' for c in miles):
+        raise SystemExit('auditorias_base.py: la columna de los convenios con universidades ya no trae sus cifras como estaban: vuelve a leer esta entrada')
+    rev, recup = miles[0], [c for c in miles if 'Recuperaciones' in c['etq']]
+    if len(recup) != 1:
+        raise SystemExit('auditorias_base.py: la columna de los convenios ya no trae las recuperaciones probables')
+    recup = recup[0]
+    a26, corte = b(R['y']), b(FI['av2026']['corte'])
+    pesos = lambda v: _mdp(v / 1e6)
+    P_UNI, P_PAD, P_RES = 'univ-subsidio-auditorias', 'prog-padrones-beneficiarios', 'prog-resultados'
+    preg = _banco('¿Cuánto se gasta en educación?')
+    ficha = 'herramienta-inspector-entes.html#ente=federal:sep'
+    num = lambda c: float(c['valor'].split(' ')[0].replace(',', ''))
+
+    def beca(m):
+        return '%s (%s): %s aprobados y %s devengados' % (b(m['programa']), b(m['clave']), _mdp(m['aprobado_mdp']), _mdp(m['devengado_mdp']))
+
+    return {
+        'que': ('Para %s la Secretaría de Educación Pública tiene aprobados %s, de los que al %s había pagado %s. Es todo el ramo: ahí van la operación de la '
+                'secretaría, las becas y los subsidios a las universidades, y la base no lo tiene programa por programa. De las becas sí consta lo que ya se '
+                'gastó: en la Cuenta Pública de %s, reproducida por la Auditoría Superior de la Federación, %s; y %s. «Devengado» es lo que se reconoció como '
+                'gasto, no lo que recibió cada estudiante: cuántas personas tienen cada beca y qué resultado da siguen pendientes. De las universidades '
+                'públicas, lo cotejado es un caso con su documento, el de los %s: %s, y %s de recuperaciones probables. Son presunciones de '
+                'daño que se tienen que aclarar, no un desvío probado, y una acusación no es una condena. Lo que no está en la base es el panorama: el '
+                'subsidio federal de cada universidad pública y las auditorías que la ASF les ha hecho en los años siguientes van como pendiente, sin cifras '
+                'de prensa. De la revisión más reciente: en el sector Educación Pública la ASF hizo %s auditorías, con %s pliegos de observaciones y %s por '
+                'aclarar; y en el dinero de educación que baja a los estados, %s auditorías y %s por aclarar (%s). Un monto por aclarar no es un daño probado.'
+                % (a26, b(R['v']), corte, _mdp(sep['av2026']['pagado']), a_cp, beca(becas[0]), beca(becas[1]), b(rev['etq']), b(rev['valor']),
+                   b(recup['valor']), n(S_ep['auditorias']), n(S_ep['PO']), pesos(S_ep['porAclarar']), n(S_gf['auditorias']), pesos(S_gf['porAclarar']), b(asf['corto']))),
+        'quien': ('La Cámara de Diputados aprueba el presupuesto de la Secretaría de Educación Pública, que opera las becas y transfiere los subsidios a las '
+                  'universidades públicas. Cada universidad ejerce su dinero y rinde cuentas de él. La Secretaría de Hacienda publica lo gastado en la '
+                  'Cuenta Pública. La Auditoría Superior de la Federación revisa a la secretaría, a las universidades y el dinero de educación que baja a '
+                  'los estados. La lectura conjunta es de Auditavisión.'),
+        'falta': _falta([P_UNI, P_PAD, P_RES]),
+        'pendiente_id': P_UNI,
+        'mapaTit': 'La educación pública, cuenta por cuenta', 'mapaBtn': 'Ver las cifras',
+        'rotulos': ('Qué consta en los documentos', 'El ramo, las becas y lo que observó la ASF'),
+        'cont': [
+            {'ico': '🏛️', 'tit': 'Aprobado a la Secretaría de Educación Pública para %s' % a26, 'txt': b(R['v']),
+             'etq': '%s. Es todo el ramo, no solo las becas ni las universidades. Pagado al %s: %s' % (b(R['fu']['tx']), corte, _mdp(sep['av2026']['pagado'])), 'est': R['e']},
+        ] + [
+            {'ico': '🎒', 'tit': 'Devengado en %s' % b(m['programa']), 'txt': _mdp(m['devengado_mdp']),
+             'etq': 'de %s aprobados en %s. %s' % (_mdp(m['aprobado_mdp']), a_cp, b(m['fuente_montos'].split(':')[0])), 'est': m['estado_montos']} for m in becas
+        ] + [
+            {'ico': '🧾', 'tit': 'Convenios con universidades que revisó la ASF', 'txt': b(rev['valor']), 'etq': b(rev['etq']), 'est': rev['estado']},
+            {'ico': '⚖️', 'tit': 'Recuperaciones probables de esa auditoría', 'txt': b(recup['valor']),
+             'etq': '%s. Es una presunción que se tiene que aclarar, no un desvío probado' % b(recup['fuente']), 'est': recup['estado']},
+            {'ico': '🔎', 'tit': 'Por aclarar ante la ASF en el sector Educación Pública', 'txt': pesos(S_ep['porAclarar']),
+             'etq': '%s auditorías y %s pliegos de observaciones (%s). Por aclarar no es un daño probado' % (n(S_ep['auditorias']), n(S_ep['PO']), b(asf['corto'])),
+             'est': 'oficial'},
+            {'ico': '🗺️', 'tit': 'Por aclarar en la educación que baja a los estados', 'txt': pesos(S_gf['porAclarar']),
+             'etq': '%s auditorías y %s pliegos de observaciones en el gasto federalizado (%s)' % (n(S_gf['auditorias']), n(S_gf['PO']), b(asf['corto'])), 'est': 'oficial'},
+            _pend_paso('El subsidio y las auditorías de cada universidad', P_UNI),
+            _pend_paso('Cuántos estudiantes reciben cada beca', P_PAD),
+            _pend_paso('Qué resultado tienen las becas', P_RES),
+        ],
+        'serieTit': 'Las dos becas en la Cuenta Pública de %s: lo aprobado y lo devengado' % a_cp,
+        'serieTxt': ('Lo que la Cuenta Pública da de cada beca, en millones de pesos. No dice cuántos estudiantes la recibieron ni si siguieron en la '
+                     'escuela: eso lo dirían su padrón y sus evaluaciones, que siguen pendientes.'),
+        'serie': [x for m in becas for x in (
+            {'k': '%s · aprobado' % b(m['clave']), 'v': round(m['aprobado_mdp'], 1), 'tx': _mdp(m['aprobado_mdp']), 'sub': b(m['programa']), 'url': m['url'], 'est': m['estado_montos']},
+            {'k': '%s · devengado' % b(m['clave']), 'v': round(m['devengado_mdp'], 1), 'tx': _mdp(m['devengado_mdp']), 'sub': b(m['programa']), 'url': m['url'], 'est': m['estado_montos']})],
+        'rastroTit': 'El caso cotejado: los convenios con universidades que auditó la ASF',
+        'rastroEst': 'oficial',
+        'rastro': [{'k': b(c['etq']), 'v': num(c), 'tx': b(c['valor']), 'sub': b(c['fuente']), 'url': c['url'], 'est': c['estado']}
+                   for c in sorted(miles, key=lambda c: (-num(c), c['etq']))],
+        'fuentes': _fu([(R['fu']['tx'], R['fu']['url']), (FI['av2026']['corto'], FI['av2026']['url'])]
+                       + [('ASF, auditoría a %s (%s)' % (b(m['programa']), b(m['clave'])), m['url']) for m in becas]
+                       + [(f['nombre'], f['url']) for f in col['fuentes'][:2]]
+                       + [(asf['doc'], asf['url']), _pend_fu(P_UNI), _pend_fu(P_PAD)]),
+        'acciones': [
+            {'txt': 'Abrir la ficha de la SEP: lo aprobado, lo pagado y lo que revisó la ASF', 'href': ficha},
+            {'txt': 'Ver la investigación de los programas sociales: lo gastado, lo aprobado y lo propuesto', 'href': 'auditoria-programas-sociales-2027.html'},
+            {'txt': 'Leer el estado de resultados del gobierno, con las becas y su auditoría', 'href': 'numeros-estado-de-resultados.html'},
+            {'txt': 'Preguntarle al Auditor: %s' % preg, 'href': _chat(preg)},
+        ],
+        '_ruta': (ficha, 'Explora los números', 'La ficha de la SEP en el Auditor de entes: su estado de cuenta, su salud financiera y lo que la ASF dejó por aclarar', 'Abrir la ficha',
+                  'numeros-estado-de-resultados.html', 'El estado de resultados: lo aprobado y lo gastado de cada beca, con su auditoría de la ASF', 'Ver los resultados'),
+    }
+
+
+# ---------------------------------------------------------------- Compras municipales y obra con los fondos municipales del Ramo de aportaciones
+def _compras_mun():
+    import pendientes
+    import troncales
+    d = pendientes.db()
+    B = troncales.Base(d)
+    M = d['panoramaErario']['municipal']
+    F = {f['nombre']: f for f in M['fuentes']}
+    if sorted(F) != ['FISMDF', 'FORTAMUN'] or any(f['estado'] != 'oficial' for f in F.values()) \
+            or round(sum(f['montoMdp'] for f in F.values()), 1) != round(M['etiquetadoMdp'], 1):
+        raise SystemExit('auditorias_base.py: los dos fondos municipales ya no suman lo que la base cifra como municipal')
+    r33 = d['panoramaErario']['federalizado']['componentes'][1]
+    R = B.N('ramo-33')
+    if round(r33['montoMdp'], 1) != R['x']:
+        raise SystemExit('auditorias_base.py: el Ramo de aportaciones ya no es el mismo en la pestaña Números y en el panorama del erario')
+    a26 = b(R['y'])
+    S = _sector(d, 'Gasto Federalizado', 'Infraestructura Social')
+    asf = d['cuenta_publica_asf']['fuentes']['MDB2024']
+    ruta_i = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'auditor', 'data', 'comprasmx', 'inst.js')
+    tx_i = open(ruta_i, encoding='utf-8').read()
+    meta = json.loads(tx_i[tx_i.index('{'):tx_i.rindex('}') + 1])['meta']
+    NV = meta['niveles']
+    rot = (('APF', 'Federal'), ('GE', 'Estatal'), ('GM', 'Municipal'))
+    if any(k not in NV for k, _ in rot):
+        raise SystemExit('auditorias_base.py: el catálogo de contratos ya no trae sus tres niveles de gobierno')
+    gm = NV['GM']
+    col = _col('abelina-lopez-corte-invalida-auditoria-estatal')
+    pliego = col['cifras'][0]
+    if 'invalidado' not in pliego['etq'] or pliego['estado'] != 'oficial':
+        raise SystemExit('auditorias_base.py: la columna de la auditoría estatal de Acapulco ya no abre con su pliego invalidado: vuelve a leer esta entrada')
+    pesos = lambda v: _mdp(v / 1e6)
+    P_CMX, P_MUN, P_LEY = 'cmx-recursos-propios', 'municipios-sin-cuenta', 'leyes-municipales'
+    preg = _banco('¿Qué es el Ramo 33?')
+    anios = '%s a %s' % (b(meta['anios'][0]), b(meta['anios'][-1]))
+    hermana = 'auditoria-ramo-33.html'
+
+    return {
+        'que': ('A los municipios les llegan dos fondos del %s con el destino fijado por la ley: el %s, con %s, y el %s, con %s, para %s. Juntos son %s, lo '
+                'único que el Presupuesto identifica como municipal de origen. Aunque los ejerza el ayuntamiento, siguen siendo dinero federal, y por eso '
+                'los revisa la Auditoría Superior de la Federación: en la infraestructura social del gasto federalizado hizo %s auditorías, con %s pliegos de '
+                'observaciones y %s por aclarar (%s). Un monto por aclarar no es un daño probado. De las compras, el catálogo de contratos de %s tiene %s '
+                'contratos rotulados como municipales, por %s. Son solo los que los ayuntamientos reportaron en CompraNet o ComprasMX, que la ley pide cuando '
+                'la compra lleva recursos federales: lo que un municipio compra con sus ingresos propios no está ahí, así que pocos contratos nunca se leen '
+                'como «compra poco», e importe contratado no es pagado. Un caso cotejado enseña quién puede auditar ese dinero: la Suprema Corte dejó sin '
+                'efecto una auditoría estatal al fondo de infraestructura de un municipio (%s: %s). La Corte resolvió quién tiene facultades para revisarlo, '
+                'no si el dinero se gastó bien o mal. Cómo nació el ramo y cómo se reparte está en su propia investigación: aquí no se repite.'
+                % (b(r33['nombre']), b(F['FORTAMUN']['nombreLargo']), _mdp(F['FORTAMUN']['montoMdp']), b('FISMDF'), _mdp(F['FISMDF']['montoMdp']), a26,
+                   _mdp(M['etiquetadoMdp']), n(S['auditorias']), n(S['PO']), pesos(S['porAclarar']), b(asf['corto']), anios, n(gm[0]), pesos(gm[1]),
+                   b(pliego['valor']), b(pliego['etq'][0].lower() + pliego['etq'][1:]))),
+        'quien': ('El Congreso de la Unión fija los fondos en la Ley de Coordinación Fiscal y la Cámara de Diputados aprueba su monto cada año. Los estados '
+                  'los entregan a los municipios, y cada ayuntamiento decide las obras y las contrata. La Auditoría Superior de la Federación revisa ese '
+                  'dinero federal; el congreso de cada estado revisa la cuenta pública municipal. La Secretaría Anticorrupción y Buen Gobierno publica los '
+                  'contratos reportados. La lectura conjunta es de Auditavisión.'),
+        'falta': _falta([P_CMX, P_MUN, P_LEY]),
+        'pendiente_id': P_CMX,
+        'mapaTit': 'El dinero municipal, del fondo al contrato', 'mapaBtn': 'Ver las cifras',
+        'rotulos': ('Qué consta en los documentos', 'Los fondos, los contratos y la revisión'),
+        'cont': [
+            {'ico': '🏛️', 'tit': '%s para %s' % (b(F['FORTAMUN']['nombre']), a26), 'txt': _mdp(F['FORTAMUN']['montoMdp']),
+             'etq': '%s (%s; %s)' % (b(F['FORTAMUN']['nombreLargo']), b(F['FORTAMUN']['clave']), b(F['FORTAMUN']['ley'])), 'est': F['FORTAMUN']['estado']},
+            {'ico': '🚰', 'tit': '%s para %s' % (b(F['FISMDF']['nombre']), a26), 'txt': _mdp(F['FISMDF']['montoMdp']),
+             'etq': '%s (%s; %s)' % (b(F['FISMDF']['nombreLargo']), b(F['FISMDF']['clave']), b(F['FISMDF']['ley'])), 'est': F['FISMDF']['estado']},
+            {'ico': '➕', 'tit': 'Los dos fondos municipales, sumados', 'txt': _mdp(M['etiquetadoMdp']),
+             'etq': 'Operación: %s + %s. Es lo único que el Presupuesto cifra como municipal de origen' % (_mdp(F['FORTAMUN']['montoMdp']), _mdp(F['FISMDF']['montoMdp'])),
+             'est': 'derivado'},
+            {'ico': '🧾', 'tit': 'Contratos rotulados como municipales en el catálogo', 'txt': n(gm[0]),
+             'etq': 'por %s, de %s. Solo lo que los municipios reportaron en CompraNet o ComprasMX; importe contratado no es pagado' % (pesos(gm[1]), anios),
+             'est': 'derivado'},
+            {'ico': '🔎', 'tit': 'Por aclarar ante la ASF en infraestructura social', 'txt': pesos(S['porAclarar']),
+             'etq': '%s auditorías y %s pliegos de observaciones en el gasto federalizado (%s). Por aclarar no es un daño probado'
+                    % (n(S['auditorias']), n(S['PO']), b(asf['corto'])), 'est': 'oficial'},
+            {'ico': '⚖️', 'tit': 'El caso de quién puede auditar el fondo', 'txt': b(pliego['valor']),
+             'etq': '%s (%s). La Corte resolvió la competencia, no si el dinero se gastó bien o mal' % (b(pliego['etq']), b(pliego['fuente'])), 'est': pliego['estado']},
+            _pend_paso('Las compras con recursos propios', P_CMX),
+            _pend_paso('Los municipios que no reportaron su cuenta', P_MUN),
+        ],
+        'serieTit': 'Los fondos del ramo de aportaciones para %s: dos son municipales' % a26,
+        'serieTxt': ('Lo aprobado a cada fondo, en millones de pesos. Solo el de fortalecimiento municipal y la parte municipal del de infraestructura '
+                     'social llegan al ayuntamiento; los demás los ejercen los estados.'),
+        'serie': [{'k': b(c['n']), 'v': round(c['m'], 1), 'tx': _mdp(c['m']), 'sub': '%s (%s)' % (b(r33['nombre']), b(r33['clave'])), 'url': R['fu']['url'], 'est': r33['estado']}
+                  for c in sorted(r33['componentes'], key=lambda c: (-c['m'], c['n']))],
+        'rastroTit': 'Los contratos del catálogo, por el nivel de gobierno que los reportó',
+        'rastroEst': 'derivado',
+        'rastro': [{'k': t, 'v': NV[k][0], 'tx': '%s contratos' % n(NV[k][0]), 'sub': 'por %s · conteo de Auditavisión sobre los Datos Abiertos, %s' % (pesos(NV[k][1]), anios),
+                    'url': meta['url'], 'est': 'derivado'} for k, t in rot],
+        'fuentes': _fu([(R['fu']['tx'], R['fu']['url']), (asf['doc'], asf['url']), (meta['fuente'], meta['url'])]
+                       + [(f['nombre'], f['url']) for f in col['fuentes'][:2]] + [_pend_fu(P_CMX), _pend_fu(P_MUN)]),
+        'acciones': [
+            {'txt': 'Buscar los contratos de un municipio en el catálogo', 'href': 'contratos-publicos.html?niv=GM'},
+            {'txt': 'Abrir la investigación del ramo: cómo nació y cómo se reparte', 'href': hermana},
+            {'txt': 'Ver lo que recibe y lo que gasta cada municipio, en el Planisferio', 'href': 'planisferio.html'},
+            {'txt': 'Preguntarle al Auditor: %s' % preg, 'href': _chat(preg)},
+        ],
+        '_ruta': ('contratos-publicos.html?niv=GM', 'Explora los números', 'El catálogo de contratos, filtrado por el nivel municipal: cada institución con lo que reportó', 'Abrir el catálogo',
+                  hermana, 'La investigación hermana: el origen del ramo y el reparto de sus fondos', 'Abrir la investigación'),
+    }
+
+
+# ---------------------------------------------------------------- El aire, las emisiones y el gasto en energía y ambiente
+def _aire():
+    import pendientes
+    import troncales
+    d = pendientes.db()
+    B = troncales.Base(d)
+    C = d['cuentas_ecologicas']
+    refs = {r['id']: r for r in d['referencias_legales']}
+    url_c = refs[C['ref_fuente']]['url']
+    deg, ago, prot, dano = C['degradacion'], C['agotamiento'], C['gasto_proteccion_ambiental'], C['ctada']
+    aire = [c for c in deg['componentes'] if c['id'] == 'aire']
+    hid = [c for c in ago['componentes'] if c['id'] == 'hidrocarburos']
+    if len(aire) != 1 or len(hid) != 1 or aire[0]['estado'] != 'oficial' or max(c['monto_mdp'] for c in deg['componentes']) != aire[0]['monto_mdp']:
+        raise SystemExit('auditorias_base.py: las emisiones al aire ya no son el mayor renglón oficial de la degradación: vuelve a leer esta entrada')
+    aire, hid = aire[0], hid[0]
+    amb, ene = _ente(d, 'semarnat'), _ente(d, 'energia')
+    R16, R18 = B.N('ramo-%s' % amb['ramo']), B.N('ramo-%s' % ene['ramo'])
+    if R16['x'] != amb['av2026']['aprobado'] or R18['x'] != ene['av2026']['aprobado']:
+        raise SystemExit('auditorias_base.py: el presupuesto de los ramos de ambiente o de energía ya no es el mismo en la pestaña Números y en su ficha')
+    FI = d['inspector_federal']['fuentes']
+    anio_c, a26, corte = b(str(C['ejercicio'])), b(R16['y']), b(FI['av2026']['corte'])
+    pct_aire = round(aire['monto_mdp'] / dano['total_mdp'] * 100, 1)
+    P_INV, P_CAL, P_TRA, P_CEEM = 'inecc-inventario-emisiones', 'aire-calidad-ciudades', 'energia-transicion-gasto', 'ambiente-2'
+    preg = _banco('¿Cuánto cuesta el daño ambiental?')
+    obs = 'herramienta-ambiente.html'
+    fu_c = 'INEGI, %s %s' % (C['titulo'], C['ejercicio'])
+
+    return {
+        'que': ('El INEGI le pone precio al aire sucio. En sus cuentas económicas y ecológicas de %s, las emisiones al aire costaron %s, %s %% del PIB: es '
+                'el renglón más caro de toda la cuenta ambiental, %s de cada cien pesos del costo total por agotamiento y degradación (%s). Es una valoración '
+                'económica del daño, no una medición de la calidad del aire: no dice cuántas toneladas se emitieron, en qué ciudad se respira peor ni '
+                'cuántos días hubo contingencia. Junto a esa cuenta, el agotamiento de hidrocarburos costó %s. Del otro lado está lo que se gasta: el sector '
+                'público destinó %s a proteger el ambiente (%s); son dos cuentas distintas y una no se resta de la otra. En el presupuesto federal de %s, '
+                'el ramo ambiental tiene aprobados %s y el de energía, %s; al %s habían pagado %s y %s. Ninguno de los dos es «gasto en transición energética»: '
+                'cada uno es todo el presupuesto de su secretaría, y la base no lo tiene desglosado por programa, así que no se afirma cuánto va a energías '
+                'limpias ni cuánto a combustibles. Tampoco están en la base el inventario nacional de emisiones ni la calidad del aire ciudad por ciudad: '
+                'van como pendientes, sin cifras de prensa ni metas que no consten en un documento cotejado.'
+                % (anio_c, _mdp(aire['monto_mdp']), b(str(aire['pct_pib'])), b('%g' % pct_aire), _mdp(dano['total_mdp']), _mdp(hid['monto_mdp']),
+                   _mdp(prot['monto_mdp']), b(prot['cobertura'][0].lower() + prot['cobertura'][1:]).replace(' (', ': ').replace(')', ''), a26, b(R16['v']), b(R18['v']), corte,
+                   _mdp(amb['av2026']['pagado']), _mdp(ene['av2026']['pagado']))),
+        'quien': ('El INEGI calcula el costo del daño ambiental en sus cuentas económicas y ecológicas. El Instituto Nacional de Ecología y Cambio '
+                  'Climático elabora el inventario de emisiones y reúne el monitoreo de la calidad del aire que operan los gobiernos locales. La Cámara de '
+                  'Diputados aprueba el presupuesto de la SEMARNAT y de la Secretaría de Energía, y Hacienda publica su avance. Los porcentajes son cuenta '
+                  'de Auditavisión.'),
+        'falta': _falta([P_INV, P_CAL, P_TRA, P_CEEM]),
+        'pendiente_id': P_INV,
+        'mapaTit': 'El aire en las cuentas: lo que cuesta y lo que se gasta', 'mapaBtn': 'Ver las cifras',
+        'rotulos': ('Qué consta en los documentos', 'El costo del aire sucio y el presupuesto'),
+        'cont': [
+            {'ico': '🏭', 'tit': 'Lo que costaron las emisiones al aire en %s' % anio_c, 'txt': _mdp(aire['monto_mdp']),
+             'etq': '%s %% del PIB (%s). Es una valoración económica del daño, no una medición de la calidad del aire' % (b(str(aire['pct_pib'])), b(fu_c)), 'est': aire['estado']},
+            {'ico': '➗', 'tit': 'De cada cien pesos del daño ambiental, por el aire', 'txt': '%s %%' % b('%g' % pct_aire),
+             'etq': 'Operación: %s ÷ %s (%s)' % (_mdp(aire['monto_mdp']), _mdp(dano['total_mdp']), b(dano['nombre'])), 'est': 'derivado'},
+            {'ico': '🛢️', 'tit': b(hid['nombre']), 'txt': _mdp(hid['monto_mdp']),
+             'etq': 'en %s, dentro del agotamiento de recursos naturales (%s)' % (anio_c, b(fu_c)), 'est': hid['estado']},
+            {'ico': '🛡️', 'tit': 'Lo que gastó el sector público en proteger el ambiente', 'txt': _mdp(prot['monto_mdp']),
+             'etq': '%s. No se resta del costo del daño: son dos cuentas distintas' % b(prot['cobertura']), 'est': prot['estado']},
+            {'ico': '🌿', 'tit': 'Aprobado al ramo ambiental para %s' % a26, 'txt': b(R16['v']),
+             'etq': '%s (%s). Pagado al %s: %s' % (b(R16['n']), b(R16['fu']['tx']), corte, _mdp(amb['av2026']['pagado'])), 'est': R16['e']},
+            {'ico': '⚡', 'tit': 'Aprobado al ramo de energía para %s' % a26, 'txt': b(R18['v']),
+             'etq': '%s (%s). Es todo el ramo, no el gasto en transición energética. Pagado al %s: %s' % (b(R18['n']), b(R18['fu']['tx']), corte, _mdp(ene['av2026']['pagado'])),
+             'est': R18['e']},
+            _pend_paso('Cuánto se emite: el inventario nacional', P_INV),
+            _pend_paso('La calidad del aire, ciudad por ciudad', P_CAL),
+            _pend_paso('Cuánto se gasta en transición energética', P_TRA),
+        ],
+        'serieTit': 'La degradación del ambiente en %s, renglón por renglón' % anio_c,
+        'serieTxt': ('Lo que el INEGI calcula que costó cada tipo de degradación, en millones de pesos. Es el costo del daño, no un gasto del gobierno, '
+                     'y no mide cuánta contaminación hubo.'),
+        'serie': [{'k': b(c['nombre']), 'v': c['monto_mdp'], 'tx': _mdp(c['monto_mdp']), 'sub': b(fu_c), 'url': url_c, 'est': c['estado']}
+                  for c in sorted(deg['componentes'], key=lambda c: (-c['monto_mdp'], c['nombre']))],
+        'rastroTit': 'Cuatro cuentas que no se restan: el daño, la protección y dos ramos',
+        'rastroEst': 'oficial',
+        'rastro': [
+            {'k': 'Costo de las emisiones al aire', 'v': aire['monto_mdp'], 'tx': _mdp(aire['monto_mdp']), 'sub': 'Valoración del INEGI para %s · %s' % (anio_c, b(fu_c)),
+             'url': url_c, 'est': aire['estado']},
+            {'k': 'Gasto público en protección ambiental', 'v': prot['monto_mdp'], 'tx': _mdp(prot['monto_mdp']), 'sub': b(prot['cobertura']), 'url': url_c, 'est': prot['estado']},
+            {'k': 'Ramo de energía, aprobado para %s' % a26, 'v': R18['x'], 'tx': b(R18['v']), 'sub': b(R18['fu']['tx']), 'url': R18['fu']['url'], 'est': R18['e']},
+            {'k': 'Ramo ambiental, aprobado para %s' % a26, 'v': R16['x'], 'tx': b(R16['v']), 'sub': b(R16['fu']['tx']), 'url': R16['fu']['url'], 'est': R16['e']},
+        ],
+        'fuentes': _fu([(fu_c, url_c), (R16['fu']['tx'], R16['fu']['url']), (FI['av2026']['corto'], FI['av2026']['url']), _pend_fu(P_INV), _pend_fu(P_CAL), _pend_fu(P_TRA)]),
+        'acciones': [
+            {'txt': 'Abrir el Observatorio Ambiental: el reloj del daño, el PIB verde y el presupuesto', 'href': obs},
+            {'txt': 'Ver el costo del daño ambiental, renglón por renglón', 'href': 'datos-ambiente-desglose.html'},
+            {'txt': 'Ver el ambiente estado por estado en el Planisferio', 'href': 'planisferio.html?d=ambiental'},
+            {'txt': 'Preguntarle al Auditor: %s' % preg, 'href': _chat(preg)},
+        ],
+        '_ruta': (obs, 'Explora los números', 'El Observatorio Ambiental: lo que cuesta el daño, lo que se gasta en proteger y los proyectos con alerta', 'Abrir el Observatorio',
+                  'datos-ambiente-desglose.html', 'El desglose del daño ambiental: el agotamiento y la degradación, con el documento del INEGI', 'Ver el desglose'),
+    }
+
+
+# ---------------------------------------------------------------- Nepotismo y conflictos de interés: lo que prohíbe la ley y lo que no se publica
+def _nepotismo():
+    import informe_semestral as ise
+    import monetizacion
+    import nepotismo as ne
+    import servicios_planes as sp
+    N = ne.bot()
+    L = {x['k']: x for x in N['l']}
+    if sorted(L) != ['cpf', 'ele', 'lgra']:
+        raise SystemExit('auditorias_base.py: la calculadora de parentesco ya no lee sus tres leyes: vuelve a leer esta entrada')
+    alc = {k: sum(1 for p in N['p'] if p['r'][k] == 'si') for k in L}
+    tot = len(N['p'])
+    san = [c for c in monetizacion.contadores() if c[0] == 'sancionados']
+    den = dict(ise.DENUNCIAS)
+    if len(san) != 1 or 'Sentencia' not in den or sum(den.values()) != ise.DH_TOTAL:
+        raise SystemExit('auditorias_base.py: el Directorio de sancionados o las denuncias del informe semestral ya no están como estaban')
+    san = san[0]
+    P_NEP, P_ASF = 'nepotismo-sanciones', 'asf-sanciones-efectividad'
+    preg = _banco('¿Hasta qué grado de parentesco es nepotismo?')
+    plano = lambda s: b(s[0].lower() + s[1:].rstrip('.'))
+
+    return {
+        'que': ('La ley castiga tres conductas distintas y no las mezcla. La primera está en la ley de responsabilidades (%s). %s La segunda, en el '
+                'código penal (%s). %s La tercera, en la Constitución (%s): impide a un familiar %s. Cada una alcanza a parientes distintos: de los %s parentescos de la '
+                'calculadora, a %s los alcanza la falta administrativa, a %s el delito y a %s la regla electoral. Tener un pariente en el gobierno no es una '
+                'falta: lo es usar el cargo para nombrarlo o para darle un contrato. Un apellido igual es una pista para pedir documentos, nunca una prueba; '
+                'a los familiares que no son servidores públicos no se les nombra, y una acusación no es una condena. Lo que no se puede afirmar es cuánto '
+                'se castiga: cuántas personas han sido sancionadas por nepotismo no está en la base, y el directorio que sí está integrado es de proveedores '
+                'y contratistas (%s %s), no de servidores públicos. De la Auditoría Superior de la Federación consta lo que promueve, no cómo termina: de sus '
+                '%s denuncias penales, %s dicen «Sentencia» sin decir si fue condenatoria ni la pena, y cuántas de sus observaciones acaban en una sanción '
+                'firme sigue pendiente. La ASF no audita parentescos: revisa el dinero, y lo que encuentra lo manda a quien sí puede sancionar.'
+                % (b(L['lgra']['a']), b(L['lgra']['d']), b(L['cpf']['a']), b(L['cpf']['d']), b(L['ele']['a']), plano(L['ele']['d']),
+                   n(tot), n(alc['lgra']), n(alc['cpf']), n(alc['ele']), n(san[1]), b(san[2]), n(ise.DH_TOTAL), n(den['Sentencia']))),
+        'quien': ('El Congreso de la Unión escribió las tres reglas: la falta grave en la Ley General de Responsabilidades Administrativas, el delito en el '
+                  'Código Penal Federal y la regla electoral en la Constitución. Los órganos internos de control investigan la falta y el tribunal la '
+                  'sanciona; la fiscalía y el juez deciden sobre el delito. La Secretaría Anticorrupción y Buen Gobierno publica el directorio de '
+                  'proveedores sancionados. La Auditoría Superior de la Federación revisa el dinero y promueve responsabilidades. Los conteos son de Auditavisión.'),
+        'falta': _falta([P_NEP, P_ASF]),
+        'pendiente_id': P_NEP,
+        'mapaTit': 'El parentesco ante la ley, regla por regla', 'mapaBtn': 'Ver las reglas',
+        'rotulos': ('Qué dice la ley', 'Las tres reglas y lo que no se publica'),
+        'cont': [
+            {'ico': '🏢', 'tit': b(L['lgra']['n']), 'txt': b(L['lgra']['a']),
+             'etq': '%s Alcanza a %s de los %s parentescos de la calculadora' % (b(L['lgra']['d']), n(alc['lgra']), n(tot)), 'est': 'oficial'},
+            {'ico': '🧾', 'tit': b(L['cpf']['n']), 'txt': b(L['cpf']['a']),
+             'etq': '%s Alcanza a %s de los %s parentescos, y además a terceros con vínculos afectivos o económicos: lo deciden la fiscalía y el juez'
+                    % (b(L['cpf']['d']), n(alc['cpf']), n(tot)), 'est': 'oficial'},
+            {'ico': '🗳️', 'tit': b(L['ele']['n']), 'txt': b(L['ele']['a']),
+             'etq': '%s Alcanza a %s de los %s parentescos' % (b(L['ele']['d']), n(alc['ele']), n(tot)), 'est': 'oficial'},
+            {'ico': '📋', 'tit': 'Proveedores y contratistas sancionados, el directorio integrado', 'txt': n(san[1]),
+             'etq': '%s (%s). Son empresas, no servidores públicos: no dice nada del nepotismo' % (b(san[2]), b(san[3])), 'est': 'derivado'},
+            {'ico': '⚖️', 'tit': 'Denuncias penales de la ASF que dicen «Sentencia»', 'txt': n(den['Sentencia']),
+             'etq': 'de %s denuncias (%s). El informe no dice si la sentencia fue condenatoria ni la pena' % (n(ise.DH_TOTAL), b(ise.DOC['tx'])), 'est': 'oficial'},
+            _pend_paso('Cuántas sanciones hay por nepotismo', P_NEP),
+            _pend_paso('Cuántas observaciones de la ASF acaban en sanción', P_ASF, 'que'),
+        ],
+        'serieTit': 'A cuántos parentescos alcanza cada regla',
+        'serieTxt': ('De los parentescos que lee la calculadora, los que alcanza cada una de las tres reglas. Es un conteo de Auditavisión sobre el texto '
+                     'de cada ley: no dice cuántos casos hay ni cuántos se han sancionado.'),
+        'serie': [{'k': b(L[k]['a']), 'v': alc[k], 'tx': '%s de %s parentescos' % (n(alc[k]), n(tot)), 'sub': b(L[k]['n']), 'url': L[k]['u'], 'est': 'derivado'}
+                  for k in ('lgra', 'cpf', 'ele')],
+        'rastroTit': 'En qué van las denuncias penales de la ASF',
+        'rastroEst': 'oficial',
+        'rastro': [{'k': b(t), 'v': v, 'tx': '%s denuncias' % n(v), 'sub': b(ise.DOC['tx']), 'url': ise.DOC['url'], 'est': 'oficial'}
+                   for t, v in sorted(ise.DENUNCIAS, key=lambda x: (-x[1], x[0]))],
+        'fuentes': _fu([(L[k]['a'], L[k]['u']) for k in ('lgra', 'cpf', 'ele')] + [(san[4], san[5]), (ise.DOC['tx'], ise.DOC['url']), _pend_fu(P_NEP), _pend_fu(P_ASF)]),
+        'acciones': [
+            {'txt': 'Abrir la calculadora de parentesco: qué grado es y qué ley lo alcanza', 'href': ne.ARCHIVO},
+            {'txt': 'Revisar a una empresa en el directorio de sancionados, en el Modo Inspector', 'href': sp.portal_liga('herramienta-inspector-padron.html')},
+            {'txt': 'Leer en qué van las observaciones y las denuncias de la ASF', 'href': ise.ARCHIVO},
+            {'txt': 'Preguntarle al Auditor: %s' % preg, 'href': _chat(preg)},
+        ],
+        '_ruta': (ne.ARCHIVO, 'Explora las reglas', 'Nepotismo y parentesco: la calculadora, el árbol de grados, las tres leyes y el método para revisar un cargo', 'Abrir la herramienta',
+                  ise.ARCHIVO, 'El informe semestral de la ASF: en qué van sus observaciones, sus procedimientos y sus denuncias', 'Leer el informe'),
+    }
+
+
 _ARMA = {'antilavado-inmobiliario': _antilavado, 'fraude-mexico': _fraude, 'contratos-69b': _contratos,
          'reforma-fiscal-2027': _reforma, 'publicidad-oficial': _publicidad, 'crisis-ambiental': _ambiental,
          'imss-bienestar-proveedores': _imss_bienestar, 'salario-recaudacion': _salario, 'imss-viabilidad-2035': _imss_viabilidad,
          'riesgo-penal-compliance': _riesgo_penal, 'congreso-remuneraciones': _congreso, 'poder-judicial-cuentas': _judicial,
          'semaforo-deuda-estados': _semaforo, 'impuesto-predial-mexico': _predial, 'obras-alerta-ambiental': _obras,
-         'elecciones-2027-dinero': _elecciones, 'programas-sociales-2027': _programas, 'nomina-aguinaldo-isr': _nomina, 'agua-sequia-estados': _agua, 'pemex-cfe-erario': _pemex_cfe, 'multas-recargos-fiscales-2027': _multas}
+         'elecciones-2027-dinero': _elecciones, 'programas-sociales-2027': _programas, 'nomina-aguinaldo-isr': _nomina, 'agua-sequia-estados': _agua, 'pemex-cfe-erario': _pemex_cfe, 'multas-recargos-fiscales-2027': _multas,
+         # Ronda 99G: la Oleada 3.
+         'fraudes-financieros-condusef': _fraudes_fin, 'seguridad-guardia-nacional': _seguridad, 'universidades-becas-asf': _universidades,
+         'compras-municipales-ramo33': _compras_mun, 'aire-emisiones-transicion': _aire, 'nepotismo-conflictos-interes': _nepotismo}
 
 
 def entrada(id_):

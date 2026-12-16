@@ -694,3 +694,35 @@ body.nt-papel .f3-b:focus-visible, body.nt-papel .f3-q:focus-visible, body.nt-pa
   .nt-vistas a { flex: 1 1 50%; justify-content: center; padding: 6px 8px; text-align: center; box-sizing: border-box; }
   body.nt-papel .f3-b { padding: 8px 12px; }
 }
+
+/* ---------- Ronda 99G (16-12-2026): «Últimas verificaciones del día». Cinco renglones compactos, cada uno con su veredicto
+   en pastillas (los rótulos de RES_TX, sin emoji) y, si pertenece a una investigación, su Auditoría y su expediente. ---------- */
+body.nt-papel .nt-ix-dia .nt-ix-ult { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
+body.nt-papel .nt-ix-dia .nt-ix-ult li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: center; border-bottom: 1px solid var(--ntp-filete); }
+body.nt-papel .nt-ix-dia .nt-ix-ult a.nt-ult-a { display: grid; grid-template-columns: 14.5em minmax(0, 1fr); column-gap: 16px; row-gap: 6px; align-items: baseline; height: auto; padding: 12px 0; border-bottom: 0; }
+body.nt-papel .nt-ix-dia .nt-ix-ult a.nt-ult-a b { margin: 0; font-size: 18px; }
+body.nt-papel .nt-ix-dia .nt-ver-fila { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; }
+body.nt-papel .nt-ver { display: inline-block; padding: 2px 10px; border: 1px solid var(--ntp-filete); font: 600 14px 'Inter', system-ui, sans-serif; line-height: 1.5; color: var(--ntp-tinta); background: #fff; }
+body.nt-papel .nt-ver-ok { border-color: #1f6b3a; color: #17512c; }
+body.nt-papel .nt-ver-mat { border-color: #8a5a00; color: #6b4600; }
+body.nt-papel .nt-ver-no { border-color: #a3231b; color: #8a1d16; }
+body.nt-papel .nt-ver-pen { border-color: #5a6478; color: #3d4658; border-style: dashed; }
+body.nt-papel .nt-ix-dia .nt-ult-pie { margin: 0; display: flex; flex-wrap: wrap; gap: 0 16px; justify-content: flex-end; }
+body.nt-papel .nt-ix-dia .nt-ix-ult .nt-ult-pie a { display: inline-flex; align-items: center; min-height: 44px; height: auto; padding: 0; border: 0; color: var(--ntp-tinta); font: 600 15px 'Inter', system-ui, sans-serif; text-decoration: underline; text-underline-offset: 3px; }
+body.nt-papel .nt-ix-dia .nt-ix-ult .nt-ult-pie a:hover { color: var(--ntp-rojo); }
+body.nt-papel .nt-ult-pie a:focus-visible { outline: 2px solid var(--ntp-rojo); outline-offset: 2px; }
+@media (max-width: 860px) {
+  body.nt-papel .nt-ix-dia .nt-ix-ult li { grid-template-columns: minmax(0, 1fr); }
+  body.nt-papel .nt-ix-dia .nt-ix-ult a.nt-ult-a { grid-template-columns: minmax(0, 1fr); padding-bottom: 6px; }
+  body.nt-papel .nt-ix-dia .nt-ver-fila { grid-column: 1; }
+  body.nt-papel .nt-ix-dia .nt-ult-pie { justify-content: flex-start; }
+}
+/* La banda del Verificador, compacta en escritorio: el titular en un renglón y las preguntas junto al botón. */
+@media (min-width: 981px) {
+  body.nt-papel .nt-dos .nt-prime { padding-top: 16px; padding-bottom: 16px; margin-bottom: 28px; align-items: center; }
+  body.nt-papel .nt-dos .nt-prime h2 { font-size: clamp(22px, 2vw, 27px); margin-bottom: 4px; text-wrap: wrap; }
+  body.nt-papel .nt-dos .nt-prime-tx p:last-child { font-size: 16px; line-height: 1.5; }
+  body.nt-papel .nt-dos .nt-prime .nt-acciones { margin-bottom: 6px; }
+  body.nt-papel .nt-dos .nt-prime .nt-acciones .nt-btn { min-height: 44px; }
+}
+body.nt-papel .nt-ix-dia .nt-ix-ult a.nt-ult-a time { white-space: nowrap; }

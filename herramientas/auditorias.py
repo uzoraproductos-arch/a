@@ -204,6 +204,31 @@ AUDITORIAS = [
      'Ilustración de un escritorio azul con un reloj de arena, un libro abierto, un sello, legajos atados con listón y un calendario de mesa',
      '⏳ Fiscalización · Código Fiscal, Ley de Ingresos y cotejos', 'Multas, recargos y mitos fiscales: lo que dice el texto oficial',
      '¿Qué multas y recargos escribe la ley, y qué es cierto de lo que circula sobre los depósitos, las plataformas, el estímulo y el buzón tributario?'),
+    # Ronda 99G: la Oleada 3 (50 investigaciones).
+    ('fraudes-financieros-condusef', 'assets/auditor/img/showcase_fraudes_financieros_condusef.jpg', 'Ilustración generada con IA',
+     'Ilustración de un mostrador azul frente a las ventanillas de un banco de arcos de mármol: legajos atados con listón, dos tarjetas, un teléfono con un candado y una balanza dorada',
+     '💳 Fraude financiero · INEGI (ENVIPE) y CONDUSEF', 'Fraudes financieros y bancarios: lo que estima el INEGI y lo que falta de la CONDUSEF',
+     '¿Cuántos fraudes bancarios y al consumidor estima el INEGI, qué reclamaciones reporta la CONDUSEF y qué falta por publicar?'),
+    ('seguridad-guardia-nacional', 'assets/auditor/img/showcase_seguridad_guardia_nacional.jpg', 'Ilustración generada con IA',
+     'Ilustración de una sala de piedra con un ventanal hacia un valle con carreteras al anochecer; sobre la mesa, un libro de cuentas abierto, dos tomos y un compás',
+     '🛡️ Seguridad · Presupuesto, Cuenta Pública, INEGI y SESNSP', 'El presupuesto de seguridad y la Guardia Nacional frente a la incidencia delictiva',
+     '¿Cuánto dinero tienen aprobado la Defensa, la Marina y Seguridad, qué se sabe de la Guardia Nacional y qué se mide del delito?'),
+    ('universidades-becas-asf', 'assets/auditor/img/showcase_universidades_becas_asf.jpg', 'Ilustración generada con IA',
+     'Ilustración de un campus con una biblioteca de mural de grecas y jacarandas; en primer plano, libros apilados, un diploma enrollado y una lupa sobre una carpeta',
+     '🎓 Educación · Presupuesto, Cuenta Pública y ASF', 'Universidades públicas, becas y lo que observó la ASF',
+     '¿Cuánto se aprobó para la educación pública, cuánto se gastó en becas y qué observó la ASF en los convenios con universidades?'),
+    ('compras-municipales-ramo33', 'assets/auditor/img/showcase_compras_municipales_ramo33.jpg', 'Ilustración generada con IA',
+     'Ilustración de una plaza municipal con portales y jacarandas, cortada para mostrar las tuberías bajo la calle; en primer plano, carpetas, un plano enrollado y dos compases',
+     '🏘️ Municipios · Ramo 33, contratos reportados y ASF', 'Compras municipales y obra con los fondos del Ramo 33',
+     '¿Cuánto les llega a los municipios por el FISMDF y el FORTAMUN, qué contratos reportan y quién puede auditar ese dinero?'),
+    ('aire-emisiones-transicion', 'assets/auditor/img/showcase_aire_emisiones_transicion.jpg', 'Ilustración generada con IA',
+     'Ilustración partida en dos: a la izquierda, una zona industrial con chimeneas y cielo ocre; a la derecha, un valle verde con aerogeneradores y paneles solares',
+     '🌫️ Aire y energía · INEGI y Presupuesto', 'El aire, las emisiones y el gasto en energía y ambiente',
+     '¿Cuánto cuestan las emisiones al aire según el INEGI, cuánto se gasta en ambiente y en energía y qué falta por medir?'),
+    ('nepotismo-conflictos-interes', 'assets/auditor/img/showcase_nepotismo_conflictos_interes.jpg', 'Ilustración generada con IA',
+     'Ilustración de un escritorio azul bajo una lámpara: fichas en blanco unidas por hilos rojos con alfileres, carpetas y una lupa dorada al centro',
+     '🧬 Responsabilidades · LGRA, Código Penal Federal y Constitución', 'Nepotismo y conflictos de interés: qué prohíbe la ley y qué revisa la ASF',
+     '¿Qué parentescos alcanza la ley de nepotismo, cuándo es delito darle un contrato a un familiar y qué no se publica de las sanciones?'),
 ]
 
 
@@ -221,6 +246,8 @@ TEMAS = [
                                                            'semaforo-deuda-estados', 'impuesto-predial-mexico', 'obras-alerta-ambiental']),
     ('🗳️', 'Elecciones, programas sociales, nómina, agua, energía y reglas fiscales', ['elecciones-2027-dinero', 'programas-sociales-2027', 'nomina-aguinaldo-isr',
                                                                                      'agua-sequia-estados', 'pemex-cfe-erario', 'multas-recargos-fiscales-2027']),
+    ('🧭', 'Fraude financiero, seguridad, educación, municipios, aire y nepotismo', ['fraudes-financieros-condusef', 'seguridad-guardia-nacional', 'universidades-becas-asf',
+                                                                                  'compras-municipales-ramo33', 'aire-emisiones-transicion', 'nepotismo-conflictos-interes']),
 ]
 
 # Ronda 62B: el lote nuevo se listaba solo al pie de sus propias páginas (candado del autor: en las 23 anteriores solo
@@ -242,14 +269,15 @@ CANALES = [
     ('megaobras', 'Megaobras y seguimiento', 'edificio',
      ['inversion-megaobras', 'tren-maya', 'dos-bocas', 'aifa', 'tren-toluca', 'megafarmacia', 'agronitrogenados', 'fertinal',
       'estela-luz', 'refineria-tula', 'enciclomedia', 'pemex-cfe-erario']),
-    ('seguridad', 'Seguridad, Defensa y Justicia', 'escudo', ['bunker-garcia-luna', 'poder-judicial-cuentas']),
-    ('ambiente', 'Ecocidios, Agua y Ambiente', 'hoja', ['guaymas-gas', 'crisis-ambiental', 'obras-alerta-ambiental', 'agua-sequia-estados']),
-    ('contratos', 'Contratos, 69-B y Compras públicas', 'factura', ['ine-contratos', 'medicamentos-imss', 'contratos-69b', 'publicidad-oficial']),
+    ('seguridad', 'Seguridad, Defensa y Justicia', 'escudo', ['bunker-garcia-luna', 'poder-judicial-cuentas', 'seguridad-guardia-nacional']),
+    ('ambiente', 'Ecocidios, Agua y Ambiente', 'hoja', ['guaymas-gas', 'crisis-ambiental', 'obras-alerta-ambiental', 'agua-sequia-estados', 'aire-emisiones-transicion']),
+    ('contratos', 'Contratos, 69-B y Compras públicas', 'factura', ['ine-contratos', 'medicamentos-imss', 'contratos-69b', 'publicidad-oficial', 'compras-municipales-ramo33',
+      'nepotismo-conflictos-interes']),
     ('deuda', 'Deuda, Presupuesto y Salud', 'panel',
      ['deuda-soberana', 'deuda-congreso-2027', 'ramo-33', 'lego-cienega', 'fobaproa', 'farac-carretero', 'seguro-popular', 'imss-bienestar-proveedores', 'imss-viabilidad-2035',
-      'congreso-remuneraciones', 'semaforo-deuda-estados', 'elecciones-2027-dinero', 'programas-sociales-2027']),
+      'congreso-remuneraciones', 'semaforo-deuda-estados', 'elecciones-2027-dinero', 'programas-sociales-2027', 'universidades-becas-asf']),
     ('antilavado', 'Antilavado (LFPIORPI), Fiscal y Fraude', 'lupa', ['huachicol-fiscal', 'antilavado-inmobiliario', 'fraude-mexico', 'reforma-fiscal-2027', 'salario-recaudacion',
-      'riesgo-penal-compliance', 'impuesto-predial-mexico', 'nomina-aguinaldo-isr', 'multas-recargos-fiscales-2027']),
+      'riesgo-penal-compliance', 'impuesto-predial-mexico', 'nomina-aguinaldo-isr', 'multas-recargos-fiscales-2027', 'fraudes-financieros-condusef']),
 ]
 CENTRO = 'expedientes-investigacion.html'
 
@@ -262,7 +290,10 @@ MODO_PRINCIPAL = {'riesgo-penal-compliance': 'inspector', 'congreso-remuneracion
                   'semaforo-deuda-estados': 'inspector', 'impuesto-predial-mexico': 'ciudadano', 'obras-alerta-ambiental': 'ambientalista',
                   # Ronda 99E: la Oleada 2, dicho por el autor.
                   'elecciones-2027-dinero': 'periodista', 'programas-sociales-2027': 'ciudadano', 'nomina-aguinaldo-isr': 'ciudadano',
-                  'agua-sequia-estados': 'ambientalista', 'pemex-cfe-erario': 'inspector', 'multas-recargos-fiscales-2027': 'inspector'}
+                  'agua-sequia-estados': 'ambientalista', 'pemex-cfe-erario': 'inspector', 'multas-recargos-fiscales-2027': 'inspector',
+                  # Ronda 99G: la Oleada 3, dicho por el autor.
+                  'fraudes-financieros-condusef': 'ciudadano', 'seguridad-guardia-nacional': 'periodista', 'universidades-becas-asf': 'ciudadano',
+                  'compras-municipales-ramo33': 'inspector', 'aire-emisiones-transicion': 'ambientalista', 'nepotismo-conflictos-interes': 'inspector'}
 
 
 def modo_de(id_):
@@ -779,6 +810,15 @@ AUDITORIA_SERVICIO = {
     'pemex-cfe-erario': ('escenarios', 'Compara lo que costaron las obras de energía con lo aprobado y con las demás megaobras.', '¿Cuánto costó Dos Bocas?', False),
     'multas-recargos-fiscales-2027': ('simulacion', 'Simula tu caso con las reglas de hoy y con las que rigen desde el año que viene.',
                                       '¿Me conviene el RESICO o actividad empresarial?', False),
+    # Ronda 99G: la Oleada 3.
+    'fraudes-financieros-condusef': ('diligencia', 'Revisa a tu contraparte en las listas del SAT antes de pagarle o de recibirle una factura.',
+                                     '¿Mi proveedor está en la lista negra del SAT?', True),
+    'seguridad-guardia-nacional': ('expediente', _EXP, '¿Qué me entregan si contrato el expediente de investigación?', False),
+    'universidades-becas-asf': ('expediente', _EXP, '¿Qué me entregan si contrato el expediente de investigación?', False),
+    'compras-municipales-ramo33': ('radiografia', _LUGAR, '¿Cuánto le llega a Oaxaca de la Federación?', False),
+    'aire-emisiones-transicion': ('escenarios', 'Revisa las crisis ambientales de tu entidad y lo que se gasta frente a lo que cuesta el daño.', 'Crisis ambientales', False),
+    'nepotismo-conflictos-interes': ('expediente', 'Revisa qué ley alcanza a un parentesco antes de señalar un cargo, con su artículo.',
+                                     '¿Hasta qué grado de parentesco es nepotismo?', False),
 }
 AVISO_SENAL = ('Una coincidencia en una lista oficial es una señal para revisar, nunca una acusación ni una sentencia; '
                'tener contratos con el gobierno no es una irregularidad.')
@@ -1001,6 +1041,13 @@ TEMA_BOT = {
     'agua-sequia-estados': ['agua del subsuelo y la sequia', 'agua y sequia estado por estado', 'sequia estado por estado'],
     'pemex-cfe-erario': ['pemex y la cfe frente al erario', 'pemex y cfe frente al erario', 'apoyos a pemex y la cfe'],
     'multas-recargos-fiscales-2027': ['multas recargos y mitos fiscales', 'mitos fiscales', 'mitos del sat'],
+    # Ronda 99G: la Oleada 3.
+    'fraudes-financieros-condusef': ['fraudes financieros y bancarios', 'fraude bancario y al consumidor', 'fraudes financieros y la condusef'],
+    'seguridad-guardia-nacional': ['presupuesto de seguridad y la guardia nacional', 'presupuesto de la guardia nacional', 'seguridad frente a la incidencia delictiva'],
+    'universidades-becas-asf': ['universidades publicas becas y la asf', 'universidades publicas y becas', 'convenios con universidades y la asf'],
+    'compras-municipales-ramo33': ['compras municipales y obra con el ramo 33', 'compras publicas municipales', 'fismdf y fortamun en los municipios'],
+    'aire-emisiones-transicion': ['aire las emisiones y el gasto en energia', 'calidad del aire y emisiones', 'emisiones al aire y transicion energetica'],
+    'nepotismo-conflictos-interes': ['nepotismo y conflictos de interes', 'nepotismo y conflicto de interes en el servicio publico'],
 }
 
 
