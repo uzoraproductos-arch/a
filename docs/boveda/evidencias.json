@@ -954,9 +954,9 @@
    "usos": [
     "fuente:huawei-gobierno-codigo-magenta"
    ],
-   "consultado": "2026-12-14",
+   "consultado": "2026-12-16",
    "estado": "no abrió",
-   "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1035)"
+   "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)"
   },
   "https://iecoah.org.mx/archivos/procesos-electorales-locales/2026-2027/acuerdos-ine/1.%20INE.CG480.2026%20Acuerdo%20PyCIPEL%202026-2027.pdf": {
    "primera_vez": "2026-11-09",
@@ -1124,9 +1124,13 @@
    "usos": [
     "fuente:diputados-bono-aguinaldo-diciembre-2026"
    ],
-   "consultado": "2026-12-14",
-   "estado": "no abrió",
-   "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
+   "consultado": "2026-12-16",
+   "estado": "copiado",
+   "sha256": "e94efc779211574edc14bce697fb29598ad401416e88eacbfe8bd167895054a8",
+   "bytes": 223077,
+   "tipo": "text/html",
+   "http": 200,
+   "copiado": "2026-12-16"
   },
   "https://nuevaescuelamexicana.sep.gob.mx/contenido/coleccion/5632-por-culpa-de-un-pastelero/": {
    "primera_vez": "2026-10-27",
@@ -1177,7 +1181,7 @@
    "usos": [
     "biblioteca:ref-conapo-proyecciones"
    ],
-   "consultado": "2026-12-14",
+   "consultado": "2026-12-16",
    "estado": "no abrió",
    "error": "Forbidden"
   },
@@ -1187,7 +1191,7 @@
    "usos": [
     "biblioteca:ref-sat-padron-rfc"
    ],
-   "consultado": "2026-12-14",
+   "consultado": "2026-12-16",
    "estado": "no abrió",
    "error": "Forbidden"
   },
@@ -2349,9 +2353,9 @@
    "usos": [
     "biblioteca:ref-oaj-trimestre2026"
    ],
-   "consultado": "2026-12-14",
+   "consultado": "2026-12-16",
    "estado": "no abrió",
-   "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1035)"
+   "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1011)"
   },
   "https://www.comunicacionpef.hacienda.gob.mx/work/models/COMUNICACION_DEL_PEF/Documentos/2026/distribucion_gasto_UR/r03_apurog.pdf": {
    "primera_vez": "2026-10-27",
@@ -4102,7 +4106,7 @@
    "usos": [
     "auditoria:inversion-megaobras"
    ],
-   "consultado": "2026-12-14",
+   "consultado": "2026-12-16",
    "estado": "no abrió",
    "error": "Not Found"
   },
@@ -4879,9 +4883,13 @@
    "usos": [
     "fuente:imss-viabilidad-2035-reservas-pasivo-laboral"
    ],
-   "consultado": "2026-12-14",
-   "estado": "no abrió",
-   "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
+   "consultado": "2026-12-16",
+   "estado": "copiado",
+   "sha256": "3485c9cfec326ac0b0385ca82afc1ee32a3a1ca154d52c87d9db023227a8fde2",
+   "bytes": 414462,
+   "tipo": "text/html",
+   "http": 200,
+   "copiado": "2026-12-16"
   },
   "https://www.instagram.com/p/DfAF4OKsLkv/": {
    "primera_vez": "2026-11-02",
@@ -4973,9 +4981,9 @@
    "usos": [
     "fuente:imss-modalidad-40-gestores"
    ],
-   "consultado": "2026-12-14",
+   "consultado": "2026-12-16",
    "estado": "no abrió",
-   "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
+   "error": "Forbidden"
   },
   "https://www.jornada.com.mx/2026/10/31/estados/021n1est": {
    "primera_vez": "2026-11-02",
@@ -4997,9 +5005,9 @@
    "usos": [
     "fuente:oxfam-salario-minimo-recaudacion"
    ],
-   "consultado": "2026-12-14",
+   "consultado": "2026-12-16",
    "estado": "no abrió",
-   "error": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
+   "error": "Forbidden"
   },
   "https://www.justice.gov/usao-edny/pr/ex-mexican-secretary-public-security-genaro-garcia-luna-sentenced-over-38-years": {
    "primera_vez": "2026-10-27",
@@ -5141,9 +5149,9 @@
    "usos": [
     "fuente:veracruz-dano-moral-juicio-civil-14-millones"
    ],
-   "consultado": "2026-12-14",
+   "consultado": "2026-12-16",
    "estado": "no abrió",
-   "error": "[Errno 104] Connection reset by peer"
+   "error": "timed out"
   },
   "https://www.plataformadetransparencia.org.mx/": {
    "primera_vez": "2026-10-27",
@@ -5180,7 +5188,7 @@
    "usos": [
     "biblioteca:ref-sat-denuncias"
    ],
-   "consultado": "2026-12-14",
+   "consultado": "2026-12-16",
    "estado": "no abrió",
    "error": "Forbidden"
   },
@@ -5289,7 +5297,7 @@
    "usos": [
     "biblioteca:ref-presidencia-2ig"
    ],
-   "consultado": "2026-12-14",
+   "consultado": "2026-12-16",
    "estado": "no abrió",
    "error": "Forbidden"
   },
