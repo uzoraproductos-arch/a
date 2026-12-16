@@ -882,13 +882,13 @@ def _riesgo_penal():
         'fuentes': _fu([('%s (%s)' % (f['nombre'], f['publicacion']), f['url']) for f in B['fuentes'].values()]
                        + [('%s, corte del %s' % (sat['fuente'], sat['corte']), sat['url'])]),
         'acciones': [
-            {'txt': 'Abrir el portal de riesgo penal económico: cada riesgo, con sus penas y sus citas', 'href': pr.ARCHIVO},
+            {'txt': 'Leer cada riesgo, con sus penas y sus citas textuales', 'href': pr.ARCHIVO},
             {'txt': 'Buscar el RFC de un proveedor en la lista 69-B del SAT', 'href': pr.H['efos'][0]},
             {'txt': 'Simular mi caso ante la ley antilavado: umbrales, organigrama y multas', 'href': pr.H['pld'][0]},
             {'txt': 'Preguntarle al Auditor: ¿Pueden sancionar penalmente a mi empresa en México si no tengo compliance?',
              'href': _chat('¿Pueden sancionar penalmente a mi empresa en México si no tengo compliance?')},
         ],
-        '_ruta': (pr.ARCHIVO, 'Explora los riesgos', 'El portal de riesgo penal económico: cada pena y cada sanción con su artículo y su cita textual', 'Abrir el portal',
+        '_ruta': (pr.ARCHIVO, 'Explora los riesgos', 'Cada pena y cada sanción, riesgo por riesgo, con su artículo y su cita textual', 'Leer cada riesgo',
                   pr.H['efos'][0], 'La lista del artículo 69-B del SAT: busca un RFC y lee su situación, que es una señal para revisar', 'Buscar un RFC'),
     }
 

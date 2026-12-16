@@ -157,7 +157,7 @@ AUDITORIAS = [
     # Ronda 99D (16-12-2026): la Oleada 1, seis investigaciones armadas con la base (auditorias_base.py). Ilustraciones del autor.
     ('riesgo-penal-compliance', 'assets/auditor/img/showcase_riesgo_penal_compliance.jpg', 'Ilustración generada con IA',
      'Ilustración de una balanza frente a una ciudad de oficinas: en un platillo, expedientes atados y un escudo; en el otro, la maqueta de un edificio',
-     '🔎 Riesgo penal económico · Códigos y leyes federales', 'Riesgo penal económico, EFOS/EDOS y compliance',
+     '🔎 Riesgo penal económico · Códigos y leyes federales', 'Empresas ante la ley penal: EFOS/EDOS, lavado y compliance',
      '¿Por qué delitos puede responder penalmente una empresa, qué penas escribe la ley y qué cambia tener un programa de cumplimiento?'),
     ('congreso-remuneraciones', 'assets/auditor/img/showcase_congreso_remuneraciones.jpg', 'Ilustración generada con IA',
      'Ilustración de un salón de sesiones vacío, con curules en semicírculo, y al frente un libro de cuentas abierto, un sobre y una lupa',
@@ -178,7 +178,7 @@ AUDITORIAS = [
     ('obras-alerta-ambiental', 'assets/auditor/img/showcase_obras_alerta_ambiental.jpg', 'Ilustración generada con IA',
      'Ilustración partida en dos: de un lado, un viaducto en obra con grúas y planos; del otro, un manglar con garzas; una lupa sobre la línea que los separa',
      '🌎 Ambiente y obra pública · SEMARNAT, PROFEPA y ASF', 'Obras con alerta ambiental: quién las paga y quién vigila',
-     '¿Qué obras y proyectos tienen una alerta ambiental, quién los paga y qué vigila la PROFEPA?'),
+     '¿Qué obras tienen una alerta ambiental, se hacen con dinero público o privado y qué vigila la PROFEPA?'),
 ]
 
 
@@ -951,7 +951,7 @@ TEMA_BOT = {
     'imss-bienestar-proveedores': ['imss bienestar y sus proveedores', 'proveedores del imss bienestar', 'contratos del imss bienestar'],
     'salario-recaudacion': ['salario minimo y quien paga los impuestos', 'salario minimo y recaudacion', 'salario minimo y los impuestos'],
     'imss-viabilidad-2035': ['viabilidad del imss', 'viabilidad financiera del imss', 'suficiencia financiera del imss', 'pasivo laboral del imss', 'reservas del imss y el fondo laboral'],
-    'riesgo-penal-compliance': ['riesgo penal economico y compliance', 'riesgo penal efos edos y compliance', 'responsabilidad penal de las empresas y compliance'],
+    'riesgo-penal-compliance': ['empresas ante la ley penal', 'riesgo penal de las empresas', 'efos edos lavado y compliance'],
     'congreso-remuneraciones': ['dietas aguinaldo y bonos', 'dietas y bonos de los diputados', 'remuneraciones de la camara de diputados'],
     'poder-judicial-cuentas': ['presupuesto fideicomisos y cuentas del poder judicial', 'cuentas del poder judicial', 'fideicomisos y cuentas del poder judicial'],
     'semaforo-deuda-estados': ['semaforo de deuda en estados y municipios', 'semaforo de deuda de estados y municipios'],
