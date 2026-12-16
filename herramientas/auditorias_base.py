@@ -9,6 +9,12 @@ vez que se genera el sitio, de los módulos que ya cotejan esas cifras:
   fraude-mexico             fraude.py      (ENVIPE, SESNSP, el art. 386 del CPF anclado y las rutas de denuncia)
   contratos-69b             cruce_contratos.py y monetizacion.contadores() (catálogo de contratos y lista 69-B del SAT)
   imss-viabilidad-2035      notas_diciembre.imss_cifras() (Ronda 90: el Comunicado y el Informe del IMSS, con sus citas)
+  riesgo-penal-compliance   penal_riesgo.py (docs/penal/, cada pena con su cita) y la lista 69-B de cruce_contratos (Ronda 99D)
+  congreso-remuneraciones   notas_diciembre._dip_base() (el Manual, el anexo del Presupuesto y la Constitución, con sus citas)
+  poder-judicial-cuentas    asistente_judicial.py y gestion_judicial.py (el Presupuesto, el informe de fideicomisos y el censo del INEGI)
+  semaforo-deuda-estados    sistema_alertas.py (los Acuerdos de la SHCP con su huella) y los estados y municipios medidos
+  impuesto-predial-mexico   cc_predial.MUNICIPIOS y ESPERA (cada ley con su huella) y el cotejo de la ley catastral
+  obras-alerta-ambiental    am_basura.OBRAS_MAPA, gestion_ambiental.py (PROFEPA) y el presupuesto del ramo ambiental
 
 Ninguna cifra, fecha ni artículo se escribe aquí: se piden a su módulo, y todo texto que llega de la base pasa por b(),
 que anota sus números. `--prueba` (corre en revision.py) detiene la revisión si en una entrada aparece un número que no
@@ -26,7 +32,9 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 IDS = ('antilavado-inmobiliario', 'fraude-mexico', 'contratos-69b', 'reforma-fiscal-2027', 'publicidad-oficial', 'crisis-ambiental',
-       'imss-bienestar-proveedores', 'salario-recaudacion', 'imss-viabilidad-2035')
+       'imss-bienestar-proveedores', 'salario-recaudacion', 'imss-viabilidad-2035',
+       'riesgo-penal-compliance', 'congreso-remuneraciones', 'poder-judicial-cuentas', 'semaforo-deuda-estados', 'impuesto-predial-mexico',
+       'obras-alerta-ambiental')
 NUM = re.compile(r'\d[\d,]*(?:\.\d+)?')
 FIJOS = {'69'}   # «lista 69-B» es el nombre de la lista, no una cifra
 _OK = set()
@@ -776,9 +784,797 @@ def _imss_viabilidad():
     }
 
 
+# ================================================================ Ronda 99D (16-12-2026): la Oleada 1, seis investigaciones más
+# ---------------------------------------------------------------- El riesgo penal económico, la lista 69-B y el compliance (id: riesgo-penal-compliance)
+def _riesgo_penal():
+    import cruce_contratos as cc
+    import fraude
+    import penal_riesgo as pr
+    B = pr._base()
+    sat = cc.datos()['sat']
+    cp = fraude.cpf()
+    D = pr.D
+    lee = lambda i: b(pr.lee(i))
+    art = lambda i: b(pr.art(i))
+    con = lambda i: b(D(i)['concepto'])
+    url = lambda i: pr.fuente(i)['url']
+    num_art = lambda i: b(re.sub(r',.*$', '', D(i)['articulo'])[len('Art. '):])   # «11 Bis», «388»: el número, leído del dato
+
+    def tope(i):
+        """El máximo en años de un rango «de … a N años», leído de las cantidades del dato; si la frase cambia de forma, se detiene."""
+        c = D(i)['cantidades']
+        if not re.search(r'a %s años' % re.escape(pr.num(c[1])), pr.lee(i)):
+            raise SystemExit('auditorias_base.py: la pena de %s ya no se lee «de … a N años»: vuelve a armar su barra' % i)
+        return c[1]
+
+    # El catálogo federal nombra al fraude con el artículo de la administración fraudulenta, no con el que lo define: se comprueba en la cita.
+    cita_cat = D('pj-cat-fraude')['cita']
+    a_admin, a_def = num_art('fraude-administracion'), b(str(cp['articulo']))
+    if a_admin not in cita_cat or a_def in cita_cat:
+        raise SystemExit('auditorias_base.py: el catálogo del fraude de las personas jurídicas ya no cita el mismo artículo: vuelve a cotejarlo')
+    for s in ('Definitivo', 'Presunto'):
+        if s not in sat['porSituacion']:
+            raise SystemExit('auditorias_base.py: la lista 69-B ya no trae la situación «%s»' % s)
+    pend = [pr.PRE + x['id'] for x in B['pendientes']]
+    p_fraude, p_sent, p_edos = pr.PRE + 'fraude-penas', pr.PRE + 'sentencias-personas-juridicas', pr.PRE + 'codigos-estatales'
+    for i in (p_fraude, p_sent, p_edos):
+        if i not in pend:
+            raise SystemExit('auditorias_base.py: el pendiente %s ya no está en la base del riesgo penal' % i)
+    p_efos = 'fraude-efos-monto'
+    prision = [('orpi-pena', 'Lavado de dinero'), ('cohecho-pena-mayor', 'Cohecho, cuando la dádiva pasa del límite'),
+               ('pld-delito-63', 'Divulgar información ligada a un Aviso antilavado'), ('efos-pena', 'Facturas de operaciones inexistentes'),
+               ('defraudacion-pena-iii', 'Defraudación fiscal, escalón más alto'), ('pld-delito-62', 'Falsear lo que va en un Aviso antilavado')]
+    empresa = ['pj-lim-prohibicion', 'pj-lim-suspension', 'pj-lim-clausura', 'pj-lim-inhabilitacion', 'pj-lim-intervencion']
+    return {
+        'que': ('En México una empresa puede ser llevada a proceso penal por sí misma, además de sus directivos: responde por los delitos cometidos a su nombre, por su '
+                'cuenta, en su beneficio o con sus medios, cuando además faltó el debido control en su organización (%s). No por cualquier delito: solo por los de un '
+                'catálogo (%s), donde están el lavado de dinero, la defraudación fiscal, los comprobantes de operaciones inexistentes y el cohecho. Ese catálogo nombra '
+                'al fraude así: «%s»; no cita el artículo %s, que es el que lo define, y se dice como está escrito. Lo que la ley escribe: por lavado, %s (%s); '
+                'por expedir, vender o comprar facturas de operaciones que no existieron, %s (%s), para quien vende y para quien compra; por defraudación '
+                'fiscal, en su escalón más alto, %s (%s). Tener, antes del hecho, un órgano de control permanente permite atenuar la sanción de la empresa %s (%s): el '
+                'compliance atenúa, no exime. Son rangos de la ley, no pronósticos: la pena la fija un juez, y los días multa no se pasan a pesos. Aparte va lo '
+                'administrativo: el listado del artículo 69-B del Código Fiscal tiene %s contribuyentes (corte del %s); %s en situación de definitivo y %s de presunto. '
+                'Estar en esa lista es una señal para revisar, nunca una acusación, y el delito se persigue por separado. Una acusación no es una condena. Las penas '
+                'del fraude están escritas en «veces el salario» y no se pasan a pesos ni a UMA. Esto no es asesoría ni defensa penal.'
+                % (art('pj-responsabilidad'), art('pj-catalogo'), b(cita_cat.rstrip(';')), a_def, lee('orpi-pena'), art('orpi-pena'), lee('efos-pena'), art('efos-pena'),
+                   lee('defraudacion-pena-iii'), art('defraudacion-pena-iii'), lee('pj-atenuante'), art('pj-atenuante'),
+                   n(sat['total']), b(sat['corte']), n(sat['porSituacion']['Definitivo']), n(sat['porSituacion']['Presunto']))),
+        'quien': ('El Congreso de la Unión escribe los delitos y sus rangos de pena en las leyes federales; cada entidad federativa tiene además su propio código penal. '
+                  'El Ministerio Público investiga y acusa, y un juez decide si hubo delito y fija la pena dentro del rango. En los delitos fiscales hace falta la '
+                  'querella de la Secretaría de Hacienda y Crédito Público (%s). El SAT publica el listado del artículo 69-B, que es un procedimiento administrativo '
+                  'aparte: el delito se persigue sin esperarlo (%s). Las faltas graves de particulares en contrataciones públicas se sancionan por la vía '
+                  'administrativa, con la Ley General de Responsabilidades Administrativas. A la empresa le toca el debido control: es lo que el juez pesa primero al '
+                  'graduar la sanción, según el %s.' % (art('efos-querella'), art('efos-independiente'), art('pj-criterio-control'))),
+        'falta': _falta(pend + [p_efos]),
+        'pendiente_id': p_fraude,
+        'mapaTit': 'El riesgo, paso a paso', 'mapaBtn': 'Ver lo que dice la ley',
+        'rotulos': ('Qué dice la ley', 'Los rangos, cada uno con su artículo'),
+        'cont': [
+            {'ico': '🏛️', 'tit': 'La empresa responde penalmente', 'txt': 'Solo por un catálogo de delitos',
+             'etq': '%s · %s. El catálogo federal está en el %s' % (con('pj-responsabilidad'), art('pj-responsabilidad'), art('pj-catalogo')), 'est': 'oficial'},
+            {'ico': '🛡️', 'tit': 'Lo que cambia el compliance', 'txt': 'Atenúa ' + lee('pj-atenuante'),
+             'etq': 'Con un órgano de control permanente, anterior al hecho. Atenúa, no exime · %s' % art('pj-atenuante'), 'est': 'oficial'},
+            {'ico': '💰', 'tit': 'Lavado de dinero', 'txt': lee('orpi-pena'),
+             'etq': 'El rango de la ley; la pena la fija un juez. Los días multa no se pasan a pesos · %s' % art('orpi-pena'), 'est': 'oficial'},
+            {'ico': '🧾', 'tit': 'Facturas de operaciones inexistentes', 'txt': lee('efos-pena'),
+             'etq': 'Para quien las expide o las vende y para quien las compra. El rango de la ley, no un pronóstico · %s' % art('efos-pena'), 'est': 'oficial'},
+            {'ico': '📈', 'tit': 'Defraudación fiscal, escalón más alto', 'txt': lee('defraudacion-pena-iii'),
+             'etq': 'Si es calificada, la pena aumenta %s (%s). El rango de la ley, no un pronóstico · %s'
+                    % (lee('defraudacion-calificada'), art('defraudacion-calificada'), art('defraudacion-pena-iii')), 'est': 'oficial'},
+            {'ico': '💼', 'tit': 'Cohecho: también para quien da', 'txt': lee('cohecho-pena-mayor'),
+             'etq': '%s. El rango de la ley, no un pronóstico; los días multa no se pasan a pesos · %s' % (con('cohecho-particular'), art('cohecho-pena-mayor')), 'est': 'oficial'},
+            {'ico': '🔎', 'tit': 'Contribuyentes en la lista 69-B del SAT', 'v': sat['total'], 'f': 'entero', 'txt': n(sat['total']),
+             'etq': ('Operación: renglones del listado del SAT, corte del %s. Estar en la lista es una señal para revisar, nunca una acusación' % b(sat['corte'])),
+             'est': 'derivado'},
+            {'ico': '⏳', 'tit': 'Las penas del fraude, en pesos de hoy', 'txt': 'Pendiente',
+             'etq': 'Están escritas en «veces el salario» y no se pasan a pesos ni a UMA. %s' % b(_pend(p_fraude)['responsable']), 'est': 'pendiente', 'pend': p_fraude},
+            {'ico': '⏳', 'tit': 'Cuántas empresas han sido procesadas', 'txt': 'Pendiente',
+             'etq': '%s. %s' % (b(_pend(p_sent)['que']), b(_pend(p_sent)['responsable'])), 'est': 'pendiente', 'pend': p_sent},
+        ],
+        'serieTit': 'El máximo de prisión que escribe la ley, delito por delito',
+        'serieTxt': ('En años, el tope del rango de cada artículo, para las personas. No es un pronóstico ni se suma: la pena la fija un juez dentro del rango, '
+                     'caso por caso, y una acusación no es una condena. El fraude no va en la lista: sus penas están en «veces el salario» y siguen pendientes.'),
+        'serie': [{'k': k, 'v': tope(i), 'tx': lee(i), 'sub': '%s · %s' % (con(i), art(i)), 'est': b(D(i)['estado']), 'url': url(i)} for i, k in prision],
+        'rastroTit': 'Lo que le pueden imponer a la empresa, y por cuánto tiempo',
+        'rastroEst': 'oficial',
+        'rastro': [{'k': con(i), 'v': tope(i), 'tx': lee(i), 'sub': '%s. Es el límite de la ley: lo gradúa un juez' % art(i), 'url': url(i), 'est': b(D(i)['estado'])}
+                   for i in empresa],
+        'fuentes': _fu([('%s (%s)' % (f['nombre'], f['publicacion']), f['url']) for f in B['fuentes'].values()]
+                       + [('%s, corte del %s' % (sat['fuente'], sat['corte']), sat['url'])]),
+        'acciones': [
+            {'txt': 'Abrir el portal de riesgo penal económico: cada riesgo, con sus penas y sus citas', 'href': pr.ARCHIVO},
+            {'txt': 'Buscar el RFC de un proveedor en la lista 69-B del SAT', 'href': pr.H['efos'][0]},
+            {'txt': 'Simular mi caso ante la ley antilavado: umbrales, organigrama y multas', 'href': pr.H['pld'][0]},
+            {'txt': 'Preguntarle al Auditor: ¿Pueden sancionar penalmente a mi empresa en México si no tengo compliance?',
+             'href': _chat('¿Pueden sancionar penalmente a mi empresa en México si no tengo compliance?')},
+        ],
+        '_ruta': (pr.ARCHIVO, 'Explora los riesgos', 'El portal de riesgo penal económico: cada pena y cada sanción con su artículo y su cita textual', 'Abrir el portal',
+                  pr.H['efos'][0], 'La lista del artículo 69-B del SAT: busca un RFC y lee su situación, que es una señal para revisar', 'Buscar un RFC'),
+    }
+
+
+# ---------------------------------------------------------------- Dietas, aguinaldo y bonos en la Cámara de Diputados (id: congreso-remuneraciones)
+def _congreso():
+    import notas_diciembre as nd
+    import pendientes
+    d = nd._dip_base()               # la dieta, el aguinaldo y el ISR que cubre la Cámara: de la base, comprobados en el texto de su documento
+    N0 = nd.diputados_bono_diciembre()
+    nota = nd.AL_MOMENTO_PAG % N0['id']
+    cur = d['curules']
+    p0 = lambda v: b('$' + format(v, ',.0f'))
+    p2 = lambda v: b('$' + format(v, ',.2f'))
+    mill = lambda v: b('$%s millones' % format(v / 1e6, ',.1f'))
+    enmill = lambda v: round(v / 1e6, 1)
+    manual, anexo, cpeum = [b(f['nombre']) for f in N0['fuentes'][:3]]
+    dias = b(str(nd.AGUI_DIAS))
+    limpia = lambda c: b(re.sub(r'^\(\d+\)\s*', '', c).rstrip('.'))   # la nota del anexo, sin su número de llamada: sigue siendo su texto
+    n_isr, n_perc = limpia(nd.P_ISR_N), limpia(nd.P_2025)
+    doc = d['dieta'] + d['agui']     # lo documentado de diciembre: dieta neta + aguinaldo bruto del anexo
+    bono, bono_total = nd.BONO_DIP, nd.BONO_DIP * cur
+    prensa_total = nd.DIC_PRENSA_MIL * 1000 * cur
+    if bono_total != nd.COSTO_RED_MILL * 1e6:
+        raise SystemExit('auditorias_base.py: el bono que circula por las curules ya no da el costo que circula: vuelve a cotejar la nota')
+    mil_red, mil_prensa, costo_red = b(str(nd.DIC_RED_MIL)), b(str(nd.DIC_PRENSA_MIL)), b(str(nd.COSTO_RED_MILL))
+    pend = [p['id'] for p in pendientes.recolectar() if p['id'].startswith('red-%s-' % N0['id'])]
+    p_bono = [i for i in pend if _pend(i)['responsable'] == nd.FALTA_BONO]
+    if len(p_bono) != 1:
+        raise SystemExit('auditorias_base.py: el pendiente del bono de los diputados ya no es el de la nota: vuelve a cotejarla')
+    p_bono = p_bono[0]
+    apoyos = [s for s in N0['sigue'] if 'asistencia legislativa' in s['que']]
+    if len(apoyos) != 1:
+        raise SystemExit('auditorias_base.py: la nota del bono ya no dice que falta el monto de los apoyos')
+    sin_monto = 'Sin monto'
+    return {
+        'que': ('Circuló que las y los diputados «se aprobaron un bono navideño» de más de %s mil pesos, con un costo de %s millones. Son dos cuentas mezcladas, y '
+                'ninguna de las dos cifras es un dato de la plataforma: son lo que circuló. Lo que sí consta en documentos: el Manual de remuneraciones de la Cámara '
+                'fija la dieta neta mensual en %s y el «%s»; el Presupuesto pone ese aguinaldo en %s por curul y agrega %s como «%s»: el impuesto del aguinaldo lo '
+                'cubre la Cámara, no quien lo recibe. El propio anexo aclara: «%s». Dieta neta más aguinaldo dan %s por curul en diciembre (cuenta nuestra, con el '
+                'aguinaldo bruto). Nada de eso se aprobó en diciembre. Lo que no se mezcla: la prensa llega a unos %s mil pesos por persona sumando la dieta, el '
+                'aguinaldo, los apoyos de asistencia legislativa y de atención ciudadana y un bono extra de %s; esa suma no es «un bono». Y los %s millones son solo '
+                'ese bono extra multiplicado por las %s curules, no el costo de todo lo que la misma frase le atribuye a cada quien. Lo que falta: el bono extra no '
+                'aparece en el Manual ni en el Presupuesto, cuyo anexo trae sin monto las percepciones extraordinarias, la gratificación de fin de año y la ayuda '
+                'para despensa del puesto. Solo lo reporta la prensa. No decimos que sea ilegal: decimos que falta el acuerdo que lo autorizó y el contrato. Los '
+                'apoyos tampoco están en el Manual, y su monto no se toma de la prensa. La Constitución cuenta los bonos como remuneración y ordena que «%s».'
+                % (mil_red, costo_red, p2(d['dieta']), b(nd.M_AGUI), p0(d['agui']), p0(d['isr']), n_isr, n_perc, p2(doc), mil_prensa, p0(bono),
+                   costo_red, n(cur), b(nd.C_127V))),
+        'quien': ('La Cámara de Diputados aprueba cada año el Presupuesto de Egresos, con el anexo de la remuneración de sus propias curules, y publica su Manual de '
+                  'remuneraciones en el Diario Oficial. Sus órganos de gobierno y su Comité de Administración autorizan el gasto interno: a la Cámara le toca '
+                  'publicar el acuerdo y el contrato de cualquier percepción adicional. La Auditoría Superior de la Federación revisa su Cuenta Pública. La '
+                  'Constitución fija cuántas curules hay y manda que las remuneraciones y sus tabuladores sean públicos.'),
+        'falta': '%s %s.' % (_falta([p_bono]), b(apoyos[0]['que'])),
+        'pendiente_id': p_bono,
+        'mapaTit': 'Las cuentas de diciembre, paso a paso', 'mapaBtn': 'Ver las cifras',
+        'rotulos': ('Qué dicen los documentos', 'Las cifras, cada una con su estado'),
+        'cont': [
+            {'ico': '💵', 'tit': 'Dieta neta mensual', 'txt': p2(d['dieta']), 'etq': manual, 'est': 'oficial'},
+            {'ico': '🧾', 'tit': 'Aguinaldo por curul', 'txt': p0(d['agui']),
+             'etq': '%s: %s días de la dieta bruta, según el Manual. Es bruto, y el anexo aclara: «%s»' % (anexo, dias, n_perc), 'est': 'oficial'},
+            {'ico': '🏛️', 'tit': 'El impuesto del aguinaldo, que cubre la Cámara', 'txt': p0(d['isr']),
+             'etq': '%s, que lo anota así: «%s»' % (anexo, n_isr), 'est': 'oficial'},
+            {'ico': '📄', 'tit': 'Remuneración total anual neta del puesto', 'txt': p0(d['neto']), 'etq': anexo, 'est': 'oficial'},
+            {'ico': '➕', 'tit': 'Lo documentado de diciembre, por curul', 'txt': p2(doc),
+             'etq': 'Operación: %s de dieta neta más %s de aguinaldo bruto. No incluye apoyos ni el bono que circuló' % (p2(d['dieta']), p0(d['agui'])), 'est': 'derivado'},
+            {'ico': '👥', 'tit': 'El aguinaldo de todas las curules', 'txt': mill(d['agui'] * cur),
+             'etq': 'Operación: %s × %s curules (%s). Aparte, el impuesto que cubre la Cámara: %s' % (p0(d['agui']), n(cur), cpeum, mill(d['isr'] * cur)), 'est': 'derivado'},
+            {'ico': '🔍', 'tit': 'Percepciones extraordinarias en el anexo', 'txt': sin_monto,
+             'etq': '%s: trae sin monto las percepciones extraordinarias, la gratificación de fin de año y la ayuda para despensa' % anexo, 'est': 'oficial'},
+            {'ico': '⏳', 'tit': 'El bono extra que circuló', 'txt': p0(bono),
+             'etq': 'Es la cifra de la prensa, no un dato de la plataforma, y no decimos que sea ilegal. ' + b(_pend(p_bono)['responsable']), 'est': 'pendiente', 'pend': p_bono},
+        ],
+        'serieTit': 'Lo que el Presupuesto le asigna a una curul en el año',
+        'serieTxt': ('Renglones del %s, en pesos por curul. No se suman entre sí: el sueldo base y el aguinaldo son brutos y forman parte de la remuneración '
+                     'total, que el anexo da neta. Ninguna barra es de lo que circuló.' % anexo),
+        'serie': [
+            {'k': 'Remuneración total anual neta', 'v': d['neto'], 'tx': p0(d['neto']), 'sub': 'Todo lo que el anexo le asigna al puesto en el año, después de impuestos',
+             'est': 'oficial', 'url': nd.PEF_2026},
+            {'k': 'Sueldo base anual (la dieta, bruta)', 'v': d['base'], 'tx': p0(d['base']), 'sub': 'Antes de impuestos', 'est': 'oficial', 'url': nd.PEF_2026},
+            {'k': 'Aguinaldo', 'v': d['agui'], 'tx': p0(d['agui']), 'sub': '%s días de la dieta bruta, según el Manual' % dias, 'est': 'oficial', 'url': nd.PEF_2026},
+            {'k': 'Impuesto del aguinaldo, que cubre la Cámara', 'v': d['isr'], 'tx': p0(d['isr']), 'sub': 'El anexo lo anota como «%s»' % n_isr,
+             'est': 'oficial', 'url': nd.PEF_2026},
+        ],
+        'rastroTit': 'Cuatro cuentas por todas las curules, que no son la misma',
+        'rastroEst': 'derivado',
+        'rastro': [
+            {'k': 'Documento: el aguinaldo de las %s curules' % n(cur), 'v': enmill(d['agui'] * cur), 'tx': mill(d['agui'] * cur),
+             'sub': 'Operación: %s × %s. Aguinaldo bruto del anexo' % (p0(d['agui']), n(cur)), 'url': nd.PEF_2026, 'est': 'derivado'},
+            {'k': 'Documento: el impuesto de ese aguinaldo, que cubre la Cámara', 'v': enmill(d['isr'] * cur), 'tx': mill(d['isr'] * cur),
+             'sub': 'Operación: %s × %s' % (p0(d['isr']), n(cur)), 'url': nd.PEF_2026, 'est': 'derivado'},
+            {'k': 'Lo que circuló: el bono extra que reporta la prensa', 'v': enmill(bono_total), 'tx': mill(bono_total),
+             'sub': 'Cuenta sobre una cifra de prensa, no un dato de la plataforma: %s × %s. Falta el acuerdo y el contrato' % (p0(bono), n(cur)),
+             'url': nd.GACETA, 'est': 'pendiente'},
+            {'k': 'Lo que circuló: todo diciembre, según la suma de la prensa', 'v': enmill(prensa_total), 'tx': mill(prensa_total),
+             'sub': ('Cuenta sobre una cifra de prensa, no un dato de la plataforma: $%s mil × %s. Mezcla dieta, aguinaldo, apoyos y el bono: no es «un bono»'
+                     % (mil_prensa, n(cur))), 'url': nd.GACETA, 'est': 'pendiente'},
+        ],
+        'fuentes': _fu([(f['nombre'], f['url']) for f in N0['fuentes'][:3]]
+                       + [('Pendiente: el acuerdo que autorizó el bono y su contrato, en la Gaceta Parlamentaria', nd.GACETA)]),
+        'acciones': [
+            {'txt': 'Leer el cotejo completo de lo que circuló, afirmación por afirmación', 'href': nota},
+            {'txt': 'Comparar tu sueldo con el de una diputación, con cada cifra en su documento', 'href': 'herramienta-calculadora-compara.html'},
+            {'txt': 'Ver el Poder Legislativo en datos: cuántos son, cómo se eligen y cuánto cuesta', 'href': 'datos-poder-legislativo.html'},
+            {'txt': 'Preguntarle al Auditor: ¿Cuánto gana un diputado?', 'href': _chat('¿Cuánto gana un diputado?')},
+        ],
+        '_ruta': ('herramienta-calculadora-compara.html', 'Explora los números', 'Tú contra ellos: tu sueldo frente al de una diputación, con la dieta del Manual y el anexo del Presupuesto',
+                  'Abrir la comparación', nota, 'El cotejo de lo que circuló: cada afirmación con su resultado y con quién debe el documento', 'Leer el cotejo'),
+    }
+
+
+# ---------------------------------------------------------------- El Poder Judicial: presupuesto, fideicomisos y cuentas
+def _judicial():
+    import asistente_judicial as aj
+    import gestion_judicial as gj
+    import pendientes
+    import troncales
+    d = pendientes.db()
+    T = aj.judicial(d)['t']                     # los temas del chat: cada cifra con su estado, su operación y su documento
+    pje = gj.chequeo(d)                         # lo ejercido por cada poder judicial estatal; comprueba el censo contra la base
+    R = troncales.Base(d).N('ramo-03')
+    r03 = d['poderes']['ramos2026']['judicial']
+    F = aj._fuentes_base(d)
+    pres, corte, fid, ges, gest, rez = (T[k] for k in ('presupuesto', 'scjn_gasto', 'fideicomisos', 'gestion', 'gestion_estados', 'rezago'))
+    if pres['ci'][0]['v'] != R['v']:
+        raise SystemExit('auditorias_base.py: el Ramo %s de la pestaña Números ya no es el del tema del Poder Judicial' % r03['ramo'])
+    pend = ['judicial-fideicomisos-monto', 'judicial-rezago-civil', 'judicial-tiempos-juzgados']
+    if [f['p'] for f in fid['fu'] if f.get('p')] != pend[:1]:
+        raise SystemExit('auditorias_base.py: el pendiente de los fideicomisos judiciales ya no es el del tema: vuelve a cotejarlo')
+    preg = '¿Cuántos asuntos resuelve el Poder Judicial?'
+    banco = json.load(open(os.path.join(os.path.dirname(os.path.abspath(aj.__file__)), 'preguntas_auditor.json'), encoding='utf-8'))['preguntas']
+    if preg not in {p.get('q') for p in banco}:
+        raise SystemExit('auditorias_base.py: «%s» ya no está en el banco del Auditor' % preg)
+    m = re.search(r'\d{4}', rez['ci'][0]['etq'])
+    if not m:
+        raise SystemExit('auditorias_base.py: el tema del rezago ya no dice el año del censo')
+    anio_c = b(m.group())                       # el año que mide el censo del INEGI
+    mill = lambda v: b(aj._mdp(v))              # pesos de la base → «$… millones», como los dice el tema
+    mm = lambda v: b('$%s millones' % format(v, ',.1f'))   # millones del censo, tal como los publica
+    num = lambda v: b(gj._n(v))
+    op = lambda f: b(f['op'])
+    recorte = mill(r03['proyecto'] - r03['aprobado'])
+    ramo = 'Ramo %s' % b(r03['ramo'])
+    est_i, est_c = gj.EST_TOTAL[0], gj.EST_TOTAL[1]
+    est_g = sum(pje[a] for a in sorted(pje))
+    orden = ('oaj', 'scjn', 'tepjf')
+
+    def organo(k):
+        ing, egr, _ = gj.FED[k]
+        g = gj.PRES_FED[k]
+        return {'k': gj.FED_NOMBRE[k], 'v': round(g * 1e6 / egr), 'tx': '%s por asunto' % b(gj._pesos(g * 1e6 / egr)),
+                'sub': 'Ejerció %s en %s; le entraron %s asuntos y resolvió o concluyó %s. Operación: lo ejercido ÷ los asuntos que salieron'
+                       % (mm(g), anio_c, num(ing), num(egr)), 'est': 'derivado', 'url': gj.URL}
+
+    return {
+        'que': ('Para %s, la Cámara de Diputados le aprobó al Poder Judicial de la Federación %s (%s). Había pedido %s, así que le recortaron %s, y %s se va %s. '
+                'Aprobado no es ejercido: lo que de verdad se gastó se lee en la Cuenta Pública. De la Suprema Corte sí hay un corte: llevaba %s de su presupuesto '
+                'modificado (%s). Los fideicomisos: la reforma judicial ordenó, en su transitorio décimo, extinguir los que no estuvieran previstos en una ley y '
+                'entregar su dinero a la Tesorería de la Federación, y en ese mismo transitorio fijó la liquidación de quienes dejaron el cargo por no ser electos; '
+                'desde entonces la Constitución prohíbe crear otros (%s). Consta lo de la Corte: %s %s. Del antiguo Consejo de la Judicatura Federal no hay un '
+                'informe equivalente, y sigue pendiente. El dinero va junto a lo que se resolvió con él, con lo que cada órgano le reportó al INEGI de %s: a los '
+                'juzgados y tribunales federales les entraron %s asuntos y salieron %s; con lo que ejercieron, salen %s %s. Es una división nuestra para comparar, '
+                'no lo que cuesta un juicio: el presupuesto paga todo el órgano y un asunto resuelto puede ser una sentencia o un desechamiento. En los %s poderes '
+                'judiciales de los estados fueron %s %s; esa proporción no es el rezago: como ingresada se cuenta toda demanda, también la que se desecha. El rezago que el '
+                'censo publica completo es el penal: %s %s. Son cifras de órganos: aquí no se califica a ninguna persona juzgadora.'
+                % (b(R['y']), b(R['v']), b(R['fu']['tx']), mill(r03['proyecto']), recorte, b(pres['ci'][1]['v']), b(pres['ci'][1]['etq']),
+                   b(corte['ci'][0]['v']) + ' ejercido', b(corte['fu'][0]['que']).lower(), b(fid['fu'][1]['que']).split('(')[1].rstrip(')'),
+                   b(fid['ci'][0]['v']), b(fid['ci'][0]['etq']), anio_c, num(gj.FED['oaj'][0]), num(gj.FED['oaj'][1]), b(ges['ci'][0]['v']), b(ges['ci'][0]['etq']),
+                   n(len(gj.EST)), b(gest['ci'][0]['v']), b(gest['ci'][0]['etq']), b(rez['ci'][0]['v']), b(rez['ci'][0]['etq']))),
+        'quien': ('La Cámara de Diputados aprueba el presupuesto del Poder Judicial de la Federación. Lo administra el Órgano de Administración Judicial, que '
+                  'sustituyó al Consejo de la Judicatura Federal, y el Tribunal de Disciplina Judicial investiga y sanciona a su personal. La Suprema Corte y el '
+                  'Tribunal Electoral ejercen cada uno su parte. Los fideicomisos extintos se entregan a la Tesorería de la Federación, y cada órgano debe '
+                  'informarlo en el Diario Oficial. Los asuntos que entran y salen los reporta cada órgano de sí mismo al INEGI, en su censo de impartición de '
+                  'justicia; a los poderes judiciales de los estados les aprueba el dinero su propio congreso. La Auditoría Superior de la Federación revisa la '
+                  'Cuenta Pública del Poder Judicial de la Federación.'),
+        'falta': _falta(pend),
+        'pendiente_id': pend[0],
+        'mapaTit': 'El dinero del Poder Judicial y lo que resolvió con él, paso a paso', 'mapaBtn': 'Ver las cifras',
+        'rotulos': ('Qué dicen los documentos', 'Las cifras, cada una con su estado'),
+        'cont': [
+            {'ico': '🏛️', 'tit': 'Presupuesto aprobado al Poder Judicial de la Federación', 'txt': b(R['v']),
+             'etq': '%s; %s, aprobado para %s. Aprobado no es ejercido' % (b(R['fu']['tx']), ramo, b(R['y'])), 'est': R['e']},
+            {'ico': '📉', 'tit': 'Lo que le recortaron a su proyecto', 'txt': recorte,
+             'etq': 'Operación: %s. Es lo pedido menos lo aprobado, no un ahorro' % op(pres['fu'][1]), 'est': pres['fu'][1]['e']},
+            {'ico': '👥', 'tit': 'Lo que se va en sueldos y prestaciones', 'txt': b(pres['ci'][1]['v']),
+             'etq': '%s. Operación: %s' % (b(pres['fu'][2]['que']), op(pres['fu'][2])), 'est': pres['ci'][1]['e']},
+            {'ico': '🧾', 'tit': 'Lo que llevaba ejercido la Suprema Corte', 'txt': b(corte['ci'][0]['v']),
+             'etq': '%s. Operación: %s. «Ejercido» es la palabra de la Corte: no es lo mismo que pagado' % (b(corte['fu'][0]['que']), op(corte['fu'][1])),
+             'est': corte['ci'][0]['e']},
+            {'ico': '🏦', 'tit': 'Fideicomisos de la Suprema Corte, ya extintos', 'txt': b(fid['ci'][0]['v']),
+             'etq': '%s. %s' % (b(fid['ci'][0]['etq']), b(aj.SCJN_FID_DOF['tx'])), 'est': fid['ci'][0]['e']},
+            {'ico': '➗', 'tit': 'Dinero por asunto resuelto en los juzgados federales', 'txt': b(ges['ci'][0]['v']),
+             'etq': ('Operación: %s, con lo ejercido y lo resuelto en %s. No es lo que cuesta un juicio: el presupuesto paga todo el órgano y, en el federal, también la defensoría pública. Sirve para comparar'
+                     % (op(ges['ci'][0]), anio_c)), 'est': ges['ci'][0]['e']},
+            {'ico': '⚖️', 'tit': 'Lo que concluyeron los poderes judiciales de los estados', 'txt': '%s de cada %s' % (b(gest['ci'][0]['v']), n(100)),
+             'etq': ('%s, en %s. Operación: %s ÷ %s × %s. No es el rezago: como ingresada se cuenta toda demanda, también la que se desecha'
+                     % (b(gest['ci'][0]['etq']), anio_c, num(est_c), num(est_i), n(100))), 'est': gest['ci'][0]['e']},
+            {'ico': '📈', 'tit': 'El rezago penal, el único que se publica completo', 'txt': b(rez['ci'][0]['v']),
+             'etq': '%s; %s. En los estados se cuenta a cada persona procesada, no cada expediente' % (b(rez['ci'][0]['etq']), b(rez['ci'][2]['v'] + ' ' + rez['ci'][2]['etq'])),
+             'est': rez['ci'][0]['e']},
+            {'ico': '⏳', 'tit': 'Los fideicomisos del antiguo Consejo de la Judicatura', 'txt': 'Pendiente',
+             'etq': '%s. %s' % (b(_pend(pend[0])['que']), b(_pend(pend[0])['responsable'])), 'est': 'pendiente', 'pend': pend[0]},
+        ],
+        'serieTit': 'Cómo se reparte el presupuesto del Poder Judicial de la Federación',
+        'serieTxt': ('Lo aprobado a cada unidad del %s para %s, en millones de pesos. Es lo que se autorizó gastar, no lo que se gastó; lo que pidió cada una '
+                     'va debajo de su barra.' % (ramo, b(R['y']))),
+        'serie': [{'k': b(pendientes.limpio(u['nombre'])), 'v': round(u['aprobado'] / 1e6, 1), 'tx': mill(u['aprobado']),
+                   'sub': 'Su proyecto pedía %s' % mill(u['proyecto']), 'est': r03['estado'], 'url': F['PEF']['url']}
+                  for u in sorted(r03['unidades'], key=lambda u: (-u['aprobado'], u['id']))],
+        'rastroTit': 'El dinero junto a lo que se resolvió con él, órgano por órgano',
+        'rastroEst': 'derivado',
+        'rastro': [organo(k) for k in orden] + [
+            {'k': 'Poderes judiciales de los estados, juntos', 'v': round(est_g * 1e6 / est_c), 'tx': '%s por asunto' % b(gj._pesos(est_g * 1e6 / est_c)),
+             'sub': 'Ejercieron %s en %s; les entraron %s asuntos y concluyeron %s. No es lo que cuesta un juicio: es una división para comparar'
+                    % (mm(est_g), anio_c, num(est_i), num(est_c)), 'est': 'derivado', 'url': gj.URL}],
+        'fuentes': _fu([(R['fu']['tx'], R['fu']['url']), (F['COG']['tx'], F['COG']['url']), (corte['fu'][0]['fu']['tx'], corte['fu'][0]['fu']['url']),
+                        (aj.SCJN_FID_DOF['tx'], aj.SCJN_FID_DOF['url']), (fid['fu'][1]['fu']['tx'], fid['fu'][1]['fu']['url']), (gj.CENSO, gj.URL),
+                        (rez['fu'][4]['fu']['tx'], rez['fu'][4]['fu']['url']),
+                        ('Pendiente: %s' % _pend(pend[0])['que'], _pend(pend[0])['enlace'])]),
+        'acciones': [
+            {'txt': 'Ver a los poderes judiciales estado por estado en el Planisferio', 'href': 'planisferio.html?d=judicial'},
+            {'txt': 'Leer lo que cuesta y lo que resuelve cada órgano, con el censo del INEGI', 'href': gj.PAGINA},
+            {'txt': 'Leer el presupuesto y lo que pasó con los fideicomisos, con cada documento', 'href': aj.PAGINA_DE['fideicomisos'][0]},
+            {'txt': 'Preguntarle al Auditor: %s' % preg, 'href': _chat(preg)},
+        ],
+        '_ruta': (gj.PAGINA, 'Explora los números', 'Lo que cuesta y lo que resuelve el Poder Judicial: asuntos, rezago y tiempos, junto al dinero de cada órgano',
+                  'Ver las cifras', aj.PAGINA_DE['fideicomisos'][0],
+                  'El presupuesto del Poder Judicial: lo aprobado, en qué se va y los fideicomisos, cada cifra con su documento', 'Leer el presupuesto'),
+    }
+
+
+# ---------------------------------------------------------------- El semáforo de deuda de estados y municipios (Sistema de Alertas)
+def _semaforo():
+    import integrar_expedientes as ie
+    import pendientes
+    import sistema_alertas as sa
+    d = pendientes.db()
+    S = sa.carga()                               # los límites, con la huella de sus tres documentos revisada
+    LE, LM = S['entidades_federativas'], S['municipios']
+    FS = S['fuentes']
+    color = {v[0]: k for k, v in sa.NIVELES.items()}            # Verde → sostenible…
+    orden = sorted(sa.NIVELES, key=lambda k: list(sa.NIVELES).index(k))
+    campo = (('i1', 'deudaIld'), ('i2', 'deudaSd'), ('i3', 'deudaOcp'))
+    E = sorted((e for e in d['estados'] if e.get('deudaSd') is not None), key=lambda e: e['abbr'])
+    NM = sorted((e for e in d['estados'] if e.get('deudaSd') is None), key=lambda e: e['abbr'])
+    if not E or len({e['deudaFuente'] for e in E}) != 1:
+        raise SystemExit('auditorias_base.py: los estados medidos por el Sistema de Alertas ya no tienen una sola evaluación')
+    eval_e = b(E[0]['deudaFuente'])
+    # El color lo da Hacienda; el rango de cada indicador es nuestro, con el límite del Acuerdo.
+    por_color = {k: [e for e in E if color[e['semaforoDeuda']] == k] for k in orden}
+    rng = {i: {r: [e for e in E if sa.rango('e', i, e[c]) == r] for r in ('bajo', 'medio', 'alto')} for i, c in campo}
+    repro = [e for e in E if sa.nivel_de(*[sa.rango('e', i, e[c]) for i, c in campo]) == color[e['semaforoDeuda']]]
+    if len(repro) != len(E):
+        raise SystemExit('auditorias_base.py: la regla del Reglamento ya no reproduce el color de algún estado: corre sistema_alertas.py --prueba')
+    # Los municipios: se cuentan del archivo que escribe anclar_deuda_municipios.py y se comparan con su resumen.
+    M = sa._mun_sda()
+    c = M['campos']
+    js, j1, j2, j3 = (c.index(k) for k in ('sem', 'ildPct', 'sdPct', 'ocpPct'))
+    sem = {1: 'sostenible', 2: 'observacion', 3: 'elevado'}
+    filas = [M['m'][k] for k in sorted(M['m'])]
+    mun = {k: [r for r in filas if sem.get(r[js]) == k] for k in orden}
+    medidos = [r for r in filas if r[js] in sem]
+    sin = [r for r in filas if r[js] not in sem]
+    R = M['resumen']
+    if (len(filas), len(medidos), len(sin)) != (R['inscritos'], R['medidos'], R['sinInfo']) or \
+            [len(mun[k]) for k in orden] != [R['verde'], R['amarillo'], R['rojo']]:
+        raise SystemExit('auditorias_base.py: los municipios del Sistema de Alertas no dan el resumen de su archivo')
+    hueco = [r for r in medidos if sa.nivel_de(sa.rango('m', 'i1', r[j1]), sa.rango('m', 'i2', r[j2]), sa.rango('m', 'i3', r[j3])) is None]
+    rpu_t = open(os.path.join(sa.RAIZ, 'assets', 'auditor', 'data', 'deuda-rpu.js'), encoding='utf-8').read()
+    rpu = json.loads(rpu_t[rpu_t.index('{'):rpu_t.rindex('}') + 1])['meta']
+    pend = ['deuda-municipios']
+    preg = '¿Cuáles son los rangos del semáforo del Sistema de Alertas?'
+    banco = json.load(open(os.path.join(sa.RAIZ, 'herramientas', 'preguntas_auditor.json'), encoding='utf-8'))['preguntas']
+    if preg not in {p.get('q') for p in banco}:
+        raise SystemExit('auditorias_base.py: «%s» ya no está en el banco del Auditor' % preg)
+
+    pct = lambda v: b(sa._pct(v))
+    lim = lambda x, r: b(x[r]['texto'])
+    nom = lambda k: sa.NIVELES[k][0].lower()                      # verde, amarillo, rojo
+    cuantos = lambda L, uno, varios: '%s %s' % (n(len(L)), uno if len(L) == 1 else varios)
+    lista = lambda L: ', '.join(L[:-1]) + (' y ' if len(L) > 1 else '') + L[-1]
+    ild = sorted(E, key=lambda e: (e['deudaIld'], e['abbr']))
+    colores_e = lista(['%s en %s (%s)' % (n(len(por_color[k])), nom(k), sa.NIVELES[k][1].lower()) for k in orden if por_color[k]])
+    colores_m = lista(['%s en %s' % (n(len(mun[k])), nom(k)) for k in orden])
+    saldo = sum(e['deuda'] for e in E)
+    porque = b(NM[0]['deudaFuente'].split('). ', 1)[1].split(': ', 1)[1]).rstrip('.') if NM else ''   # lo que la base dice de quien no se mide
+    no_mide = ('%s no se mide: %s; no es un pendiente ni una calificación. ' % (lista([e['name'] for e in NM]), porque.split(': ')[0])) if NM else ''
+    hueco_tx = b(sa.HUECO)[0].lower() + sa.HUECO[1:]
+    fdoc = lambda k: '%s, DOF %s' % (FS[k]['titulo'], sa._fecha(FS[k]['dof']))
+
+    def ind(ico, tit, i, x, cola):
+        r = rng[i]
+        vals = sorted(e[dict(campo)[i]] for e in E)
+        return {'ico': ico, 'tit': tit, 'txt': '%s en rango bajo' % cuantos(r['bajo'], 'estado', 'estados'),
+                'etq': ('%s en rango medio y %s en rango alto. Límites: bajo %s; medio %s; alto %s (%s). Entre los medidos va de %s a %s. '
+                        'Operación: la cifra de Hacienda comparada con el límite del Acuerdo. %s'
+                        % (n(len(r['medio'])), n(len(r['alto'])), lim(x, 'bajo'), lim(x, 'medio'), lim(x, 'alto'), b(x['articulo']), pct(vals[0]), pct(vals[-1]), cola)),
+                'est': 'derivado'}
+
+    def barra(e):
+        return {'k': b(e['name']), 'v': e['deudaIld'], 'tx': pct(e['deudaIld']),
+                'sub': 'Hacienda le dio %s · saldo: %s · lo que pagó de deuda: %s de sus ingresos de libre disposición'
+                       % (nom(color[e['semaforoDeuda']]), _mdp(e['deuda']), pct(e['deudaSd'])), 'est': 'oficial', 'url': ie.SDA_PAGINA}
+
+    extremos = ild[-6:][::-1] + ild[:6][::-1] if len(ild) > 12 else ild[::-1]
+    return {
+        'que': ('El Sistema de Alertas de la Secretaría de Hacienda mide con tres indicadores a los gobiernos que tienen deuda inscrita en el Registro Público Único '
+                'y les da un color. Su evaluación más reciente de los estados es esta: %s. Midió a %s: %s. %sEl color lo da Hacienda. El rango de cada indicador '
+                'lo ponemos nosotros, al comparar su cifra oficial con el límite que la propia Secretaría publicó en el Diario Oficial; ningún límite sale de otro '
+                'lado. Y el verde junta a estados muy distintos: la deuda frente a los ingresos de libre disposición va de %s en %s a %s en %s, y el rango bajo es '
+                '%s. Además, %s en rango medio por lo que %s de deuda y %s por sus obligaciones de corto plazo, y conservan su color porque así resulta de la regla '
+                'del Reglamento. De los municipios, Hacienda midió a %s de los %s con deuda inscrita: %s; %s no entregaron información suficiente y no tienen color. '
+                'Un rango alto o un color rojo es una señal para revisar, nunca un pronóstico de que ese gobierno dejará de pagar, y el semáforo no califica a nadie: '
+                'mide la deuda inscrita frente al dinero del que se dispone, y lo que se debe por otras vías no entra. Su saldo no se suma ni se compara con el del '
+                'Registro Público Único crédito por crédito (saldo al %s): son cortes distintos. La regla tiene un hueco, y no lo rellenamos: %s'
+                % (eval_e, cuantos(E, 'estado', 'estados'), colores_e, no_mide, pct(ild[0]['deudaIld']), b(ild[0]['name']), pct(ild[-1]['deudaIld']),
+                   b(ild[-1]['name']), lim(LE[0], 'bajo'), cuantos(rng['i2']['medio'], 'estado está', 'estados están'),
+                   'paga' if len(rng['i2']['medio']) == 1 else 'pagan', n(len(rng['i3']['medio'])), n(len(medidos)), n(len(filas)), colores_m,
+                   n(len(sin)), b(rpu['corteTxt']), hueco_tx)),
+        'quien': ('La Secretaría de Hacienda y Crédito Público lleva el Registro Público Único, donde los estados y los municipios inscriben sus financiamientos, '
+                  'y publica el Sistema de Alertas con la información que cada gobierno le entrega. La propia Secretaría fijó en el Diario Oficial los límites de '
+                  'los rangos. Con el nivel que resulta, la Ley de Disciplina Financiera le fija a cada gobierno un techo de financiamiento neto; la deuda la autoriza el congreso de cada '
+                  'estado y la contrata su gobierno o su ayuntamiento. Un municipio que no entrega su información se queda sin medición.'),
+        'falta': _falta(pend),
+        'pendiente_id': pend[0],
+        'mapaTit': 'Del indicador al color, paso a paso', 'mapaBtn': 'Ver las cifras',
+        'rotulos': ('Qué dicen los documentos', 'Las cifras, cada una con su estado'),
+        'cont': [
+            {'ico': '🏛️', 'tit': 'Estados que midió Hacienda', 'txt': cuantos(E, 'estado', 'estados'),
+             'etq': '%s. %s' % (eval_e, ('%s no se mide: %s' % (lista([e['name'] for e in NM]), porque))
+                                if NM else 'Midió a todas las entidades'), 'est': 'oficial'},
+            {'ico': '🛡️', 'tit': 'El color que les dio', 'txt': '%s en %s' % (n(len(por_color[orden[0]])), nom(orden[0])),
+             'etq': ('%s; %s en %s y %s en %s. El color lo da Hacienda, y junta en un mismo color a estados muy distintos'
+                     % (sa.NIVELES[orden[0]][1], n(len(por_color[orden[1]])), nom(orden[1]), n(len(por_color[orden[2]])), nom(orden[2]))), 'est': 'oficial'},
+            ind('🔎', 'Indicador uno: deuda frente a ingresos de libre disposición', 'i1', LE[0], 'El rango es nuestro; la cifra, de Hacienda'),
+            ind('💵', 'Indicador dos: lo que se paga de deuda', 'i2', LE[1], 'Con el primer indicador en rango bajo, uno solo de los otros dos en rango medio no cambia el color'),
+            ind('🧾', 'Indicador tres: corto plazo, proveedores y contratistas', 'i3', LE[2], 'Una cifra negativa quiere decir que la caja es mayor que esas obligaciones'),
+            {'ico': '⚖️', 'tit': 'La regla, al pie de la letra', 'txt': '%s de %s' % (n(len(repro)), n(len(E))),
+             'etq': ('estados cuyo color sale de aplicar la regla a sus tres rangos. Operación: los tres rangos de cada estado, pasados por la regla del Reglamento '
+                     'y comparados con el color de Hacienda. %s En ese caso %s; su color es el que publicó Hacienda'
+                     % (b(sa.HUECO), 'cae %s' % cuantos(hueco, 'municipio medido', 'municipios medidos') if len(hueco) == 1 else 'caen %s' % cuantos(hueco, 'municipio medido', 'municipios medidos'))),
+             'est': 'derivado'},
+            {'ico': '💰', 'tit': 'Deuda y obligaciones de los estados medidos', 'txt': _mdp(saldo),
+             'etq': ('Operación: suma de los saldos de %s. No se suma ni se compara con el Registro Público Único crédito por crédito, que tiene otro corte (%s)'
+                     % (cuantos(E, 'estado', 'estados'), b(rpu['corteTxt']))), 'est': 'derivado'},
+            {'ico': '🏦', 'tit': 'Municipios que midió Hacienda', 'txt': '%s de %s' % (n(len(medidos)), n(len(filas))),
+             'etq': ('%s: %s. Sus límites son otros: en deuda, bajo %s y alto %s (%s)'
+                     % (b(M['fuente']), colores_m, lim(LM[0], 'bajo'), lim(LM[0], 'alto'), b(LM[0]['articulo']))), 'est': 'oficial'},
+            {'ico': '⏳', 'tit': 'Municipios con deuda inscrita y sin medición', 'txt': 'Pendiente',
+             'etq': '%s. %s' % (b(_pend(pend[0])['que']), b(_pend(pend[0])['responsable'])), 'est': 'pendiente', 'pend': pend[0]},
+        ],
+        'serieTit': 'El mismo color, deudas muy distintas',
+        'serieTxt': ('La deuda de cada estado como porcentaje de sus ingresos de libre disposición, según Hacienda: los que más y los que menos. '
+                     'El rango bajo es %s y el alto, %s; cuál rango le toca a cada cifra es una comparación nuestra. No es una calificación ni un orden de mejor a peor: '
+                     'dice cuánto pesa la deuda inscrita frente al dinero libre.' % (lim(LE[0], 'bajo'), lim(LE[0], 'alto'))),
+        'serie': [barra(e) for e in extremos],
+        'rastroTit': 'Los municipios con deuda inscrita, por el color que les dio Hacienda',
+        'rastroEst': 'oficial',
+        'rastro': [{'k': '%s: %s' % (sa.NIVELES[k][0], sa.NIVELES[k][1].lower()), 'v': len(mun[k]), 'tx': cuantos(mun[k], 'municipio', 'municipios'),
+                    'sub': 'Un color es una señal para revisar, no un pronóstico de impago' if k != orden[0] else 'El verde también junta a municipios muy distintos',
+                    'url': M['pagina'], 'est': 'oficial'} for k in orden] + [
+                   {'k': 'Sin color: no entregaron información suficiente', 'v': len(sin), 'tx': cuantos(sin, 'municipio', 'municipios'),
+                    'sub': b(_pend(pend[0])['responsable']), 'url': M['pagina'], 'est': 'pendiente'}],
+        'fuentes': _fu([(E[0]['deudaFuente'], ie.SDA_PAGINA), (M['fuente'], M['pagina']), (fdoc('reglamento'), FS['reglamento']['url']),
+                        (fdoc('acuerdo_entidades'), FS['acuerdo_entidades']['url']), (fdoc('acuerdo_municipios'), FS['acuerdo_municipios']['url']),
+                        ('%s, saldo al %s' % (rpu['fuente'], rpu['corteTxt']), rpu['pagina']),
+                        ('Pendiente: %s' % _pend(pend[0])['que'], _pend(pend[0])['enlace'])]),
+        'acciones': [
+            {'txt': 'Ver la deuda estado por estado, y municipio por municipio, en el Planisferio', 'href': 'planisferio.html?d=deuda'},
+            {'txt': 'Todo lo de la dimensión de deuda, página por página', 'href': 'planisferio-dim-deuda.html'},
+            {'txt': 'Leer las leyes de la deuda en los tres niveles de gobierno', 'href': 'marco-legal-tres-niveles.html'},
+            {'txt': 'Preguntarle al Auditor: %s' % preg, 'href': _chat(preg)},
+        ],
+        '_ruta': ('planisferio.html?d=deuda', 'Explora los números', 'La deuda en el Planisferio: cada estado con sus tres indicadores, sus rangos y el color que le dio Hacienda',
+                  'Abrir el mapa', 'planisferio-dim-deuda.html', 'La dimensión de deuda: el Sistema de Alertas, a quién le debe cada gobierno y las reglas de su deuda',
+                  'Ver las páginas'),
+    }
+
+
+# ---------------------------------------------------------------- El impuesto predial, municipio por municipio
+def _predial():
+    import cc_predial as cp
+    import notas_diciembre as nd
+    import pendientes
+    import seo
+    M = cp.MUNICIPIOS
+    N0 = nd.ley_catastral_predial()         # llama a _cat(): las citas y lo que la ley NO dice (CAT_AUSENTES) siguen en su texto
+    nota = nd.AL_MOMENTO_PAG % N0['id']
+    anio = b(str(cp.ANIO))
+    g = lambda v: b('%g' % v)               # una tasa o un porcentaje, como lo guarda la base
+    limpio = lambda s: b(pendientes.limpio(s))
+
+    # --- los conteos: todos se cuentan de MUNICIPIOS y de ESPERA
+    ents = seo._predial_ents()              # la misma cuenta de la descripción del simulador (de más a menos; el empate, por nombre)
+    por_ent = {}
+    for m in M:
+        por_ent.setdefault(m['ent'], []).append(m)
+    orden = sorted(por_ent, key=lambda e: (-len(por_ent[e]), cp.ENTIDADES[e]))
+    if [cp.ENTIDADES[e] for e in orden] != ents:
+        raise SystemExit('auditorias_base.py: las entidades del predial ya no se cuentan como en seo._predial_ents()')
+    leyes = {}
+    for m in M:
+        leyes.setdefault(m['sha256'], []).append(m)
+    comunes = sorted((v for v in leyes.values() if len(v) > 1), key=lambda v: (-len(v), v[0]['ent']))
+    en_comun = sum(len(v) for v in comunes)
+    rangos = [m for m in M if len(m['tramos']) > 1]
+    millar = [m for m in M if m.get('tarifa') == 'millar']
+    if len(rangos) + len(millar) != len(M) or any(len(m['tramos']) > 1 for m in millar):
+        raise SystemExit('auditorias_base.py: hay un municipio del predial que no cobra ni por rangos ni con una tasa al millar: vuelve a leer esta entrada')
+    minimo = [m for m in M if m.get('minimo')]
+    pronto = [m for m in M if m['pronto']]
+    con_rec = [m for m in M if m.get('recargo')]
+    sin_rec = len(M) - len(con_rec)
+    tasas = sorted({m['recargo']['pct'] for m in con_rec})
+    espera = cp.ESPERA
+    esp_noms = ', '.join(sorted(b(e['nombre']) for e in espera.values()))
+
+    def uno(nombre):
+        x = [m for m in M if m['nombre'] == nombre]
+        if len(x) != 1 or not x[0].get('recargo'):
+            raise SystemExit('auditorias_base.py: %s ya no trae sus recargos del predial como estaban: vuelve a leer esta entrada' % nombre)
+        return x[0]
+    tij, cue = uno('Tijuana'), uno('Cuernavaca')
+    if not tij['recargo'].get('anual') or not cue['recargo'].get('cfm') or 'facultad' not in cue.get('pronto_nota', ''):
+        raise SystemExit('auditorias_base.py: los recargos de Tijuana o los estímulos de Cuernavaca cambiaron en la base: vuelve a leer esta entrada')
+
+    # --- los pendientes: las leyes que faltan (falta de la plataforma) y el calendario de la ley catastral
+    P_LEYES = 'leyes-municipales'
+    p_cat = [p['id'] for p in pendientes.recolectar() if p['id'].startswith('red-%s-' % N0['id'])]
+    if len(p_cat) != 1:
+        raise SystemExit('auditorias_base.py: el pendiente del cotejo de la ley catastral ya no es uno solo: vuelve a cotejar la nota')
+    p_cat = p_cat[0]
+    ley_cat = b(N0['cotejo'][0]['fuente'])
+
+    def nom_ley(m):
+        return b(m.get('ley_corta') or m['ley'])
+
+    def ley_de(v):
+        """Cómo se rige el predial en una entidad: una sola ley para todos sus municipios cotejados, o cada uno con la suya."""
+        if len({m['sha256'] for m in v}) == 1 and len(v) > 1:
+            return 'Una sola ley fija la tarifa para todos: %s' % nom_ley(v[0])
+        if len(v) == 1:
+            return '%s: %s, %s' % (b(v[0]['nombre']), nom_ley(v[0]), b(v[0]['art_tarifa']))
+        return 'Cada municipio con su propia Ley de Ingresos de %s' % anio
+
+    # --- el descuento del primer plazo de pago anticipado, en la primera ley cotejada de cada entidad (en el orden de la base)
+    primeras, vistos = [], set()
+    for m in M:
+        if m['ent'] not in vistos and m['pronto']:
+            vistos.add(m['ent'])
+            primeras.append(m)
+
+    def barra_desc(m):
+        p = m['pronto'][0]
+        pct = round((1 - p['f']) * 100, 2)
+        sub = '%s (%s, %s)' % (b(p['et']), nom_ley(m), b(p['art']))
+        if m is cue:
+            sub += '. La ley dice que el ayuntamiento «podrá conceder» este estímulo: es una facultad, no un derecho'
+        comun = len(leyes[m['sha256']])
+        k = ('%s: la misma ley para sus %s cotejados' % (cp.ENTIDADES[m['ent']], n(comun))) if comun > 1 else '%s, %s' % (b(m['nombre']), cp.ENTIDADES[m['ent']])
+        return {'k': k, 'v': pct, 'tx': '%s %% de descuento' % g(pct), 'sub': sub,
+                'url': m['url'], 'est': 'oficial'}
+
+    return {
+        'que': ('No existe «el predial de México»: existe el de cada municipio. La Constitución deja a cada ayuntamiento proponer a su congreso local las '
+                'cuotas, las tarifas y las tablas de valores, y por eso la cuenta cambia de un lugar a otro. La plataforma tiene cotejadas, con su documento y '
+                'su artículo, las reglas de %s de %s municipios y alcaldías en %s entidades. %s cobran por rangos de valor (una cuota fija más un factor '
+                'sobre el excedente) y %s con una tasa al millar; %s traen además una cuota mínima. No son %s leyes distintas: %s municipios comparten una ley '
+                'o un código estatal que fija la tarifa para todos. Los descuentos y los recargos son de la ley de cada uno, nunca una regla general: %s '
+                'escriben un descuento por pagar el año por adelantado, y en Cuernavaca la ley dice que el ayuntamiento «podrá conceder» ese estímulo, que es '
+                'una facultad y no un derecho. En recargos, Tijuana escribe %s %% por mes o fracción (%s) y Cuernavaca %s %% (%s). Otras %s leyes se leyeron y '
+                'quedaron en espera, porque escriben su tasa o su cobranza de forma ambigua y una ley ambigua no se interpreta. Sobre la ley catastral que circula: no trae '
+                'tasas, tarifas ni cuotas, pero manda a los catastros «%s»; que no cambie la tasa no quiere decir que no cambie el recibo, y la ley no dice '
+                'que vaya a subir ni cuánto. Nada de esto es un recibo ni un avalúo: el adeudo oficial lo da la tesorería de tu municipio, y el predial del '
+                'año que viene no se calcula hasta cotejar su ley.'
+                % (anio, n(len(M)), n(len(ents)), n(len(rangos)), n(len(millar)), n(len(minimo)), n(len(M)), n(en_comun), n(len(pronto)),
+                   g(tij['recargo']['pct']), b(tij['recargo']['art']), g(cue['recargo']['pct']), b(cue['recargo']['art']), n(len(espera)), b(nd.CAT_CART))),
+        'quien': ('El ayuntamiento propone y el congreso de su estado aprueba, cada año, la Ley de Ingresos del municipio y sus tablas de valores de suelo y '
+                  'construcción; en algunas entidades la tarifa la fija una ley o un código estatal para todos sus municipios, y en la Ciudad de México cobra '
+                  'la Tesorería de la Ciudad, no la alcaldía. El catastro anota la superficie y el valor de cada predio, que son la base del cobro. La tesorería '
+                  'municipal cobra, aplica los descuentos y los recargos de su ley y es la única que da el adeudo oficial. La ley catastral encarga a la Agencia '
+                  'de Transformación Digital y Telecomunicaciones publicar el calendario de sus plataformas, y a los congresos locales, adecuar sus leyes. '
+                  'El cotejo de cada ley y las cuentas son de Auditavisión.'),
+        'falta': ('%s Además, %s leyes se leyeron completas y quedaron en espera porque no se pueden calcular sin interpretarlas (%s): la ficha de cada '
+                  'municipio lo dice, con el motivo. En %s de los municipios cotejados la plataforma todavía no calcula los recargos, porque los fija otra '
+                  'ley que falta cotejar o porque su ley no deja calcularlos sin interpretarla: ahí el adeudo se pide a la tesorería.'
+                  % (_falta([P_LEYES, p_cat]), n(len(espera)), esp_noms, n(sin_rec))),
+        'pendiente_id': P_LEYES,
+        'mapaTit': 'El predial, ley por ley', 'mapaBtn': 'Ver la cuenta',
+        'rotulos': ('Qué está cotejado', 'Los conteos, cada uno con su estado'),
+        'cont': [
+            {'ico': '📄', 'tit': 'Municipios y alcaldías con su ley cotejada', 'v': len(M), 'f': 'entero', 'txt': n(len(M)),
+             'etq': 'en %s entidades, con las leyes de %s. Operación: conteo de los municipios que el simulador ya calcula, cada uno con su ley, su huella y '
+                    'el artículo de cada cifra' % (n(len(ents)), anio), 'est': 'derivado'},
+            {'ico': '🏛️', 'tit': 'Leyes y códigos distintos que los rigen', 'v': len(leyes), 'f': 'entero', 'txt': n(len(leyes)),
+             'etq': 'Operación: conteo de documentos distintos, por su huella. %s'
+                    % '; '.join('%s rige a %s en %s' % (nom_ley(v[0]), n(len(v)), cp.ENTIDADES[v[0]['ent']]) for v in comunes), 'est': 'derivado'},
+            {'ico': '📈', 'tit': 'Cobran por rangos de valor', 'v': len(rangos), 'f': 'entero', 'txt': n(len(rangos)),
+             'etq': 'tarifa progresiva: a cada rango del valor fiscal o catastral le toca una cuota fija más un factor sobre el excedente. '
+                    'Operación: conteo de los que traen más de un rango', 'est': 'derivado'},
+            {'ico': '➗', 'tit': 'Cobran con una tasa al millar', 'v': len(millar), 'f': 'entero', 'txt': n(len(millar)),
+             'etq': 'una sola tasa sobre el valor del predio; %s de los %s cotejados traen además una cuota mínima en su ley. Operación: conteo'
+                    % (n(len(minimo)), n(len(M))), 'est': 'derivado'},
+            {'ico': '💵', 'tit': 'Con descuento por pago anticipado en su ley', 'v': len(pronto), 'f': 'entero', 'txt': n(len(pronto)),
+             'etq': 'en los otros %s la ley cotejada no lo trae, lo que no quiere decir que no exista: puede fijarlo otra ley que falta cotejar. '
+                    'Cada descuento es de la ley de su municipio, con sus fechas y condiciones' % n(len(M) - len(pronto)), 'est': 'derivado'},
+            {'ico': '⚖️', 'tit': 'Con recargos que ya se pueden calcular', 'v': len(con_rec), 'f': 'entero', 'txt': n(len(con_rec)),
+             'etq': 'la tasa por mes que escribe cada ley va de %s %% a %s %%, según el municipio; no hay una tasa general. En los otros %s el adeudo se '
+                    'pide a la tesorería' % (g(tasas[0]), g(tasas[-1]), n(sin_rec)), 'est': 'derivado'},
+            {'ico': '🔎', 'tit': 'Leyes leídas que quedaron en espera', 'v': len(espera), 'f': 'entero', 'txt': n(len(espera)),
+             'etq': 'escriben su tasa o su cobranza de forma ambigua, y una ley ambigua no se interpreta para sacar una tasa: %s' % esp_noms,
+             'est': 'derivado'},
+            {'ico': '⏳', 'tit': 'Las leyes de los demás municipios', 'txt': 'Pendiente',
+             'etq': '%s. %s' % (b(_pend(P_LEYES)['que']), b(_pend(P_LEYES)['responsable'])), 'est': 'pendiente', 'pend': P_LEYES},
+            {'ico': '⏳', 'tit': 'El calendario de la ley catastral', 'txt': 'Pendiente',
+             'etq': b(_pend(p_cat)['porque']), 'est': 'pendiente', 'pend': p_cat},
+        ],
+        'serieTit': 'Hasta dónde llega el cotejo: municipios y alcaldías por entidad',
+        'serieTxt': ('Cuántos municipios y alcaldías de cada entidad tienen su ley cotejada en la plataforma. No mide quién cobra más ni qué estado cumple '
+                     'mejor: mide el avance de nuestro cotejo. Donde una sola ley estatal fija la tarifa, cotejarla cubre a todos sus municipios; donde cada '
+                     'municipio tiene su Ley de Ingresos, se avanza de una en una. Lo que falta es falta de la plataforma, no del municipio.'),
+        'serie': [{'k': cp.ENTIDADES[e], 'v': len(por_ent[e]), 'tx': '%s con ley cotejada' % n(len(por_ent[e])), 'sub': ley_de(por_ent[e]),
+                   'url': por_ent[e][0]['url'], 'est': 'derivado'} for e in orden],
+        'rastroTit': 'El descuento del primer plazo de pago anticipado que escribe cada ley: la primera cotejada de cada entidad, no una regla general',
+        'rastroEst': 'oficial',
+        'rastro': [barra_desc(m) for m in primeras],
+        'fuentes': _fu([('%s, %s' % (nom_ley(v[0]), b(v[0]['art_tarifa'])), v[0]['url']) for v in comunes]
+                       + [('%s, %s' % (b(m['ley']), b(m['recargo']['art'])), m['url']) for m in (tij, cue)]
+                       + [(ley_cat, nd.LGFACR),
+                          ('Pendiente: %s (%s)' % (b(_pend(P_LEYES)['que']), b(_pend(P_LEYES)['enlace_txt'])), _pend(P_LEYES)['enlace'])]),
+        'acciones': [
+            {'txt': 'Hacer la cuenta de tu municipio en el simulador del predial, con su ley', 'href': 'herramienta-calculadora-predial.html'},
+            {'txt': 'Leer el cotejo de la ley catastral, afirmación por afirmación', 'href': nota},
+            {'txt': 'Ver el predial junto a la venta de un inmueble, en la Estación Ciudadana y Patrimonial', 'href': 'herramienta-calculadora.html#patrimonio'},
+            {'txt': 'Preguntarle al Auditor: Simulador del impuesto predial', 'href': _chat('Simulador del impuesto predial')},
+        ],
+        '_ruta': ('herramienta-calculadora-predial.html', 'Explora los números',
+                  'El simulador del predial: la tarifa, los descuentos y los recargos que escribe la ley de tu municipio, con el artículo de cada cifra', 'Abrir el simulador',
+                  nota, 'El cotejo de la ley catastral: lo que dice, lo que no dice y lo que falta por publicarse', 'Leer el cotejo'),
+    }
+
+
+# ---------------------------------------------------------------- Obras y concesiones con alerta ambiental: quién las paga y quién vigila
+def _obras():
+    import am_basura
+    import gestion_ambiental as ga
+    import pendientes
+    d = pendientes.db()
+    O = am_basura.OBRAS_MAPA                 # cada proyecto con quién lo paga, su alerta y el estado de su permiso, tal como está en la base
+    u_profepa, FA = ga.chequeo(d)            # los cuadres de los Informes de la PROFEPA; devuelve su unidad del ramo ambiental
+    T = ga.temas(d)['t']
+    PR = d['ambiente']['presupuesto']
+    limpio = lambda s: b(pendientes.limpio(s))
+    pesos = lambda v: _mdp(v / 1e6)
+
+    # --- los proyectos: todos los conteos se cuentan de OBRAS_MAPA
+    pub = [m for m in O if m['paga'] == 'publico']
+    priv = [m for m in O if m['paga'] == 'privado']
+    if len(pub) + len(priv) != len(O):
+        raise SystemExit('auditorias_base.py: hay un proyecto del mapa ambiental que no dice quién lo paga')
+    mia = [m for m in O if m['miaEst'] == 'pendiente']
+    con_costo = [m for m in pub if m.get('realMdp')]
+    costo = sum(m['realMdp'] for m in con_costo)                      # la misma suma del mapa ambiental: solo el gasto público
+    con_exp = [m for m in O if am_basura.EXPEDIENTE.get(m['id']) and m.get('asfEst') == 'derivado']
+    if any(m['paga'] != 'publico' for m in con_exp):
+        raise SystemExit('auditorias_base.py: un proyecto privado trae expediente de la ASF: vuelve a leer esta entrada')
+    aclarar = sum(m['asfMdp'] for m in con_exp)
+    tipos = []
+    for m in O:
+        if m['tipoNom'] not in tipos:
+            tipos.append(m['tipoNom'])
+    por_tipo = ', '.join('%s en «%s»' % (n(sum(1 for m in O if m['tipoNom'] == t)), b(t.lower())) for t in tipos)
+    P_MIA = 'ambiente-0'
+    n_mia0 = sum(1 for m in mia if m['miaPend'] == P_MIA)
+    p_priv = sorted({m['miaPend'] for m in priv if m.get('miaPend')})
+    noms_priv = ' y '.join(limpio(m['nombre']) for m in priv)
+
+    # --- quien vigila: la PROFEPA, con las cifras de sus propios Informes de Actividades
+    den, fgr = ga.DEN[-1], ga.FGR[-1]
+    anio = b(str(den[0]))
+    multas_n, multas_m = ga.MULTAS_IND_2024
+    if fgr[0] != den[0] or not _plano(T['multas']['h']).startswith('En %d' % den[0]) or ga._m(multas_m) not in _plano(T['multas']['h']):
+        raise SystemExit('auditorias_base.py: las multas y las denuncias de la PROFEPA ya no son del mismo informe: vuelve a leer esta entrada')
+    informe = ga.INF[den[0]]
+    P_REZ, P_COBRO, P_FGR, P_INF = ga.PEND_REZ['p'], ga.PEND_COBRO['p'], ga.PEND_FGR['p'], ga.PEND_2025['p']
+    rez = ga.REZ_1923['pendientes']
+    rez_txt = b(_pend(P_REZ)['porque'])
+    if format(rez, ',') not in rez_txt:
+        raise SystemExit('auditorias_base.py: el rezago de la PROFEPA ya no es el de su ficha del Registro: vuelve a leer esta entrada')
+    rez_frase = rez_txt.split('. ')[0] + '.'
+
+    def unidad(ur):
+        x = [u for u in PR['unidades'] if u['ur'] == ur]
+        if len(x) != 1:
+            raise SystemExit('auditorias_base.py: el ramo ambiental ya no trae la unidad %s' % ur)
+        return x[0]
+    vigilan = sorted([u_profepa, unidad('G00'), unidad('F00')], key=lambda u: (-u['aprobado'], u['nombre']))
+    asea = unidad('G00')
+    que_hace = {u_profepa['ur']: 'Inspecciona, atiende las denuncias populares y sanciona',
+                'G00': 'Evalúa y vigila los proyectos del sector hidrocarburos',
+                'F00': 'Cuida las áreas naturales protegidas'}
+
+    def barra_asf(m):
+        return {'k': limpio(m['nombre']), 'v': m['asfMdp'], 'tx': '%s por aclarar' % _mdp(m['asfMdp']),
+                'sub': '%s Por aclarar no es un daño probado ni una sanción' % b(m['asfTxt']), 'url': m['exp'], 'est': 'derivado'}
+
+    return {
+        'que': ('La base sigue %s proyectos por su huella ambiental: %s. Lo primero es separar quién paga. %s son gasto público, del presupuesto federal o de '
+                'una empresa del Estado; %s, inversión privada (%s), que se dice con su nombre y sin monto, porque no hay un documento oficial que lo dé. Solo '
+                'el gasto público se suma: %s en los %s proyectos públicos que tienen su costo en la base, cada uno en pesos de su año. Una alerta ambiental es '
+                'una señal para revisar, no una sanción: describe el ecosistema que toca la obra y lo que conviene preguntar. El documento que debería responder sigue pendiente '
+                'en los %s: en %s es la manifestación de impacto ambiental o su resolutivo, que la plataforma aún no integra, y eso no prueba que la obra no lo '
+                'tenga. Un permiso, una concesión o un comodato tampoco son, por sí mismos, una irregularidad. La Auditoría Superior de la Federación dejó %s por aclarar en los expedientes de %s de esos proyectos; un monto por aclarar '
+                'no es un daño probado. Del otro lado está quien vigila. La PROFEPA tiene aprobados %s; en %s recibió %s denuncias populares, investigó %s y '
+                'turnó %s a otra autoridad, y ese año impuso %s multas en la inspección industrial por %s. Pero imponer no es cobrar: su informe no dice cuánto '
+                'se pagó. Tampoco dice cuántos procedimientos quedaron sin resolver, ni en qué terminaron sus %s denuncias ante la Fiscalía. Lo que la '
+                'institución anuncia se coteja contra sus propias tablas, y lo que no publica se queda como pendiente, con su nombre.'
+                % (n(len(O)), por_tipo, n(len(pub)), n(len(priv)), noms_priv, _mdp(costo), n(len(con_costo)), n(len(mia)), n(n_mia0), _mdp(aclarar), n(len(con_exp)),
+                   pesos(u_profepa['aprobado']), anio, n(den[1]), n(den[3]), n(den[2]), n(multas_n), b(ga._m(multas_m)), n(fgr[1]))),
+        'quien': ('La SEMARNAT evalúa la manifestación de impacto ambiental de cada proyecto y emite su resolutivo; en el sector hidrocarburos lo hace la ASEA, la '
+                  'agencia ambiental de ese sector. La PROFEPA inspecciona, atiende las denuncias populares, impone las sanciones y puede denunciar ante '
+                  'la Fiscalía General de la República; la sanción la decide la autoridad, no una alerta. La Auditoría Superior de la Federación revisa el gasto '
+                  'federal de las obras públicas, no la inversión privada. La Cámara de Diputados aprueba el presupuesto de quienes vigilan. Quién paga cada '
+                  'proyecto, las sumas y los conteos son lectura de Auditavisión sobre esos documentos.'),
+        'falta': '%s %s' % (_falta([P_MIA, P_COBRO, P_REZ, P_FGR, P_INF]),
+                            ' '.join('%s %s.' % (b(_pend(i)['porque']), b(_pend(i)['responsable']).rstrip('.')) for i in p_priv)),
+        'pendiente_id': P_MIA,
+        'mapaTit': 'Quién paga y quién vigila, paso a paso', 'mapaBtn': 'Ver las cifras',
+        'rotulos': ('Qué consta en la base', 'Los proyectos y quien los vigila'),
+        'cont': [
+            {'ico': '📄', 'tit': 'Proyectos con alerta ambiental en la base', 'v': len(O), 'f': 'entero', 'txt': n(len(O)),
+             'etq': '%s. Operación: conteo de los proyectos del mapa ambiental. Una alerta es una señal para revisar, no una sanción' % por_tipo,
+             'est': 'derivado'},
+            {'ico': '🏛️', 'tit': 'De gasto público', 'v': len(pub), 'f': 'entero', 'txt': n(len(pub)),
+             'etq': 'se pagan con el presupuesto federal o con el de una empresa del Estado. Operación: conteo', 'est': 'derivado'},
+            {'ico': '💼', 'tit': 'De inversión privada', 'v': len(priv), 'f': 'entero', 'txt': n(len(priv)),
+             'etq': ' '.join('%s. %s' % (limpio(m['nombre']), b(m['pagaTxt'])) for m in priv) + ' No se suma con el gasto público', 'est': 'derivado'},
+            {'ico': '➕', 'tit': 'Costo de los proyectos de gasto público', 'txt': _mdp(costo),
+             'etq': 'Operación: suma del costo real, o del gasto reportado, de los %s proyectos públicos que lo traen en la base, cada uno en pesos de su año; los otros %s no '
+                    'tienen su costo en un documento integrado' % (n(len(con_costo)), n(len(pub) - len(con_costo))), 'est': 'derivado'},
+            {'ico': '🔎', 'tit': 'Por aclarar ante la ASF', 'txt': _mdp(aclarar),
+             'etq': 'Operación: suma de lo que la ASF dejó por aclarar en los expedientes de %s proyectos de gasto público. '
+                    'Por aclarar no es un daño probado' % n(len(con_exp)), 'est': 'derivado'},
+            {'ico': '⏳', 'tit': 'Permiso ambiental sin integrar', 'txt': '%s de %s' % (n(len(mia)), n(len(O))),
+             'etq': 'En %s falta la manifestación de impacto ambiental o su resolutivo; en los demás, el documento que la base señala en su ficha. %s'
+                    % (n(n_mia0), b(_pend(P_MIA)['porque'])), 'est': 'pendiente', 'pend': P_MIA},
+            {'ico': '🛡️', 'tit': 'Presupuesto aprobado a la PROFEPA', 'txt': pesos(u_profepa['aprobado']),
+             'etq': '%s, Ramo %s; pagado al %s: %s. A la ASEA, que vigila los hidrocarburos: %s'
+                    % (b(FA['PEF']['corto']), b(PR['ramo']), b(PR['pagado2026']['corte']), pesos(u_profepa['pagado']), pesos(asea['aprobado'])),
+             'est': 'oficial'},
+            {'ico': '⚖️', 'tit': 'Multas que impuso en la inspección industrial', 'txt': b(ga._m(multas_m)),
+             'etq': '%s multas en %s (%s). Imponer no es cobrar: el informe no dice cuánto se pagó, se impugnó o se conmutó'
+                    % (n(multas_n), anio, b(informe['tx'])), 'est': 'oficial'},
+            {'ico': '⏳', 'tit': 'Cuánto de esas multas se cobró', 'txt': 'Pendiente',
+             'etq': '%s. %s' % (b(_pend(P_COBRO)['que']), b(_pend(P_COBRO)['responsable'])), 'est': 'pendiente', 'pend': P_COBRO},
+        ],
+        'serieTit': 'Quien vigila: el presupuesto aprobado a tres órganos ambientales',
+        'serieTxt': ('Lo que la Cámara de Diputados aprobó a los tres órganos del ramo ambiental que inspeccionan, evalúan o resguardan, en millones de '
+                     'pesos. Es el dinero para vigilar todo el país, no estos proyectos: no dice cuántas inspecciones se hicieron en cada obra. '
+                     'Del rezago de la PROFEPA, el Registro de pendientes anota: %s' % rez_frase),
+        'serie': [{'k': limpio(u['nombre']), 'v': round(u['aprobado'] / 1e6, 1), 'tx': pesos(u['aprobado']),
+                   'sub': '%s · pagado al %s: %s' % (que_hace[u['ur']], b(PR['pagado2026']['corte']), pesos(u['pagado'])),
+                   'est': 'oficial', 'url': FA['PEF']['url']} for u in vigilan],
+        'rastroTit': 'Lo que la ASF dejó por aclarar, proyecto por proyecto (solo gasto público)',
+        'rastroEst': 'derivado',
+        'rastro': [barra_asf(m) for m in sorted(con_exp, key=lambda m: (-m['asfMdp'], m['id']))],
+        'fuentes': _fu([(informe['tx'], informe['url']), (ga.LGEEPA['tx'], ga.LGEEPA['url']), (FA['PEF']['doc'], FA['PEF']['url']),
+                        (FA['AV2T2026']['doc'], FA['AV2T2026']['url']),
+                        ('Pendiente: %s (%s)' % (b(_pend(P_MIA)['que']), 'portal de la SEMARNAT'), _pend(P_MIA)['enlace']),
+                        ('Pendiente: %s (%s)' % (b(_pend(P_COBRO)['que']), b(_pend(P_COBRO)['enlace_txt'])), _pend(P_COBRO)['enlace'])]),
+        'acciones': [
+            {'txt': 'Ver los proyectos con alerta ambiental, uno por uno, con quién los paga', 'href': 'herramienta-ambiente.html#mapa'},
+            {'txt': 'Leer lo que la PROFEPA resuelve y lo que deja sin resolver, con sus informes', 'href': ga.PORTADA},
+            {'txt': 'Ver las obras con alerta ambiental estado por estado, en el Planisferio', 'href': 'planisferio.html?d=ambiental'},
+            {'txt': 'Preguntarle al Auditor: ¿Cuánto rezago tiene la PROFEPA?', 'href': _chat('¿Cuánto rezago tiene la PROFEPA?')},
+        ],
+        '_ruta': ('herramienta-ambiente.html#mapa', 'Explora los proyectos',
+                  'El Observatorio Ambiental: cada proyecto con su ecosistema, su alerta, el estado de su permiso y quién lo paga', 'Abrir el Observatorio',
+                  ga.PORTADA, 'La justicia ambiental: las denuncias, el rezago, las multas y lo que llega a la Fiscalía, con los informes de la PROFEPA', 'Ver los informes'),
+    }
+
+
 _ARMA = {'antilavado-inmobiliario': _antilavado, 'fraude-mexico': _fraude, 'contratos-69b': _contratos,
          'reforma-fiscal-2027': _reforma, 'publicidad-oficial': _publicidad, 'crisis-ambiental': _ambiental,
-         'imss-bienestar-proveedores': _imss_bienestar, 'salario-recaudacion': _salario, 'imss-viabilidad-2035': _imss_viabilidad}
+         'imss-bienestar-proveedores': _imss_bienestar, 'salario-recaudacion': _salario, 'imss-viabilidad-2035': _imss_viabilidad,
+         'riesgo-penal-compliance': _riesgo_penal, 'congreso-remuneraciones': _congreso, 'poder-judicial-cuentas': _judicial,
+         'semaforo-deuda-estados': _semaforo, 'impuesto-predial-mexico': _predial, 'obras-alerta-ambiental': _obras}
 
 
 def entrada(id_):

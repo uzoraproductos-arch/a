@@ -263,7 +263,7 @@ def _ley_conteos():
 
 
 def lado(actual, n_serv, en_auditor=False, pestana=''):
-    """La barra lateral: en el Auditor, con sus botones («Nueva investigación», «Cómo funciona»); en las demás páginas,
+    """La barra lateral: en el Auditor, con sus botones («Nueva auditoría», «Cómo funciona»); en las demás páginas,
     «Cómo funciona» es una liga al Auditor. Ronda 96: ya ninguna página lleva el desplegable «Tu portafolio»; en el
     Auditor el portafolio es la pestaña «Mi portafolio» del panel derecho, y en las demás, una liga a PORTAFOLIO (el
     renglón «Mi portafolio» y el marcador de la barra compacta). `actual`: el destino de NAV que se marca, o ''."""
@@ -538,7 +538,7 @@ def _mesa(servicios, lineas):
         <button type="button" role="tab" id="avbTabP" aria-controls="avbPanP" aria-selected="false">Mi portafolio <span id="avbPortN"></span></button>
       </div>
       <div class="avb-tabpanel" id="avbPanP" role="tabpanel" aria-labelledby="avbTabP">
-        <button type="button" class="avb-pf-nueva" id="avbNuevaP">%s Nueva investigación</button>
+        <button type="button" class="avb-pf-nueva" id="avbNuevaP">%s Nueva auditoría</button>
         <ol class="avb-pf" id="avbPf" hidden></ol>
         <p class="avb-pf-vacio" id="avbPfVacio">Aún no guardas investigaciones. «Guardar en mi portafolio», bajo cada respuesta del Auditor, en una Auditoría en imágenes, en un expediente o en el Inspector de Servicios, las deja aquí.</p>
         <a class="avb-pf-todo" href="expedientes-investigacion.html#portafolio">Abrir mi portafolio en el Centro de Investigaciones %s</a>

@@ -34,14 +34,16 @@
      todas, como antes. */
   var diario = document.querySelector('.nt-diario');
   var secs = [].slice.call(document.querySelectorAll('.nt-diario .nt-sec'));
-  var tabs = [].slice.call(document.querySelectorAll('.nt-barra a[data-nt-tab]'));
+  var tabs = [].slice.call(document.querySelectorAll('.nt-vistas a[data-nt-ver]'));
+  /* Ronda 99D: sin doble barra. Cada sección dice su vista (data-nt-vista): las de una misma vista se ven juntas
+     («Seguimiento y puntos ciegos»), y la que no está en una vista se abre sola, por su ancla (hemeroteca, cómo
+     trabajamos, réplica y postura). La barra tiene solo las vistas; una vista de otra página es una liga normal. */
+  var juntas = [].slice.call(document.querySelectorAll('.nt-diario [data-nt-vista]'));
   function activa(sec) {
-    secs.forEach(function (s) { s.hidden = s !== sec; });
+    var v = sec.getAttribute('data-nt-vista');
+    juntas.forEach(function (s) { s.hidden = s.getAttribute('data-nt-vista') !== v; });
     tabs.forEach(function (a) {
-      if (a.getAttribute('data-nt-tab') === sec.id) {
-        a.setAttribute('aria-current', 'true');
-        if (a.parentNode.scrollWidth > a.parentNode.clientWidth) a.parentNode.scrollLeft = Math.max(0, a.offsetLeft - 16);
-      } else a.removeAttribute('aria-current');
+      if (a.getAttribute('data-nt-ver') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
   }
   function irA(id, baja) {
@@ -51,18 +53,30 @@
     activa(sec);
     var det = el.matches('details') ? el : el.querySelector(':scope > details') || el.closest('details');
     if (det && el !== sec) det.open = true;
-    /* Las columnas (#col-<id>) las abre y las acomoda columnas.js. */
+    /* Las columnas (#col-<id>) las abre y las acomoda columnas.js. La primera sección de una vista no baja: arriba ya está. */
+    var primera = el === sec && juntas.filter(function (s) { return !s.hidden && s.classList.contains('nt-sec'); })[0] === sec;
     if (baja && id.indexOf('col-') !== 0) {
-      setTimeout(function () { (el === sec ? (document.querySelector('.nt-barra') || sec) : el).scrollIntoView({ block: 'start' }); }, 30);
+      setTimeout(function () { (primera ? (document.querySelector('.nt-vistas') || sec) : el).scrollIntoView({ block: 'start' }); }, 30);
     }
     return true;
   }
   function delHash() { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } }
+  /* Un ancla que se mudó a otra página del Noticiero (la réplica, los puntos ciegos) manda sola a donde vive hoy. */
+  function mudada(id) {
+    var m = null;
+    try { m = JSON.parse(document.getElementById('noticiasDatos').textContent).mudadas; } catch (e) { return false; }
+    if (!m || !id || !/^[a-z0-9-]+$/.test(id)) return false;
+    var pag = m.ids[id] || m.ids[id.replace(/-tit$/, '')] || '';
+    (m.prefijos || []).forEach(function (x) { if (!pag && id.indexOf(x[0]) === 0) pag = x[1]; });
+    if (!pag) return false;
+    location.replace(pag + '#' + id);
+    return true;
+  }
   if (diario && secs.length) {
     diario.classList.add('nt-tabs');
-    if (!irA(delHash(), true)) activa(secs[0]);
-    window.addEventListener('hashchange', function () { irA(delHash(), true); });
-    /* Tocar la pestaña que ya está en la dirección no dispara «hashchange». */
+    if (!irA(delHash(), true) && !mudada(delHash())) activa(secs[0]);
+    window.addEventListener('hashchange', function () { if (!irA(delHash(), true)) mudada(delHash()); });
+    /* Tocar la vista que ya está en la dirección no dispara «hashchange». */
     document.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
       if (a && a.getAttribute('href').slice(1) === delHash()) irA(delHash(), true);
@@ -70,7 +84,7 @@
   }
 
   /* La barra se pega justo debajo de la cabecera del sitio, que cambia de alto. */
-  var barra = document.querySelector('.nt-barra'), cab = document.querySelector('.site-top-nav');
+  var barra = document.querySelector('.nt-vistas'), cab = document.querySelector('.site-top-nav');
   function pegaBarra() {
     if (!barra) return;
     var fija = cab && getComputedStyle(cab).position === 'sticky';

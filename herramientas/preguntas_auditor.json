@@ -1229,7 +1229,7 @@
   },
   {
    "q": "réplicas y posturas",
-   "ir": "noticias-auditavision.html#replica"
+   "ir": "noticias-verifica.html#replica"
   },
   {
    "q": "¿El concuño cuenta como familia?",
@@ -1576,7 +1576,7 @@
   },
   {
    "q": "¿Qué es un punto ciego de una nota?",
-   "ir": "noticias-verifica.html#puntos-ciegos-tit"
+   "ir": "noticias-seguimiento.html#puntos-ciegos-tit"
   },
   {
    "q": "¿Es cierto que el gobierno garantiza hospitales nuevos sin costo y sin deuda?",
@@ -4846,6 +4846,78 @@
   {
    "q": "Expediente de viabilidad financiera del imss",
    "ir": "expediente-imss-viabilidad-2035.html"
+  },
+  {
+   "q": "¿Por qué delitos puede responder penalmente una empresa, qué penas escribe la ley y qué cambia tener un programa de cumplimiento?",
+   "ir": "auditoria-riesgo-penal-compliance.html"
+  },
+  {
+   "q": "Muéstrame la auditoría en imágenes del riesgo penal económico y compliance",
+   "ir": "auditoria-riesgo-penal-compliance.html"
+  },
+  {
+   "q": "Expediente de riesgo penal economico y compliance",
+   "ir": "expediente-riesgo-penal-compliance.html"
+  },
+  {
+   "q": "¿Cuánto recibe una diputación de dieta y de aguinaldo según los documentos, y qué parte del «bono» que circuló sigue sin documento?",
+   "ir": "auditoria-congreso-remuneraciones.html"
+  },
+  {
+   "q": "Muéstrame la auditoría en imágenes de las dietas y bonos de los diputados",
+   "ir": "auditoria-congreso-remuneraciones.html"
+  },
+  {
+   "q": "Expediente de dietas y bonos de los diputados",
+   "ir": "expediente-congreso-remuneraciones.html"
+  },
+  {
+   "q": "¿Cuánto dinero tiene el Poder Judicial, qué resuelve con él y qué falta por documentar de sus fideicomisos?",
+   "ir": "auditoria-poder-judicial-cuentas.html"
+  },
+  {
+   "q": "Muéstrame la auditoría en imágenes de las cuentas del Poder Judicial",
+   "ir": "auditoria-poder-judicial-cuentas.html"
+  },
+  {
+   "q": "Expediente de cuentas del poder judicial",
+   "ir": "expediente-poder-judicial-cuentas.html"
+  },
+  {
+   "q": "¿Qué mide el semáforo de deuda de Hacienda, con qué límites se pinta cada color y cuántos estados y municipios están en cada uno?",
+   "ir": "auditoria-semaforo-deuda-estados.html"
+  },
+  {
+   "q": "Muéstrame la auditoría en imágenes del semáforo de deuda en estados y municipios",
+   "ir": "auditoria-semaforo-deuda-estados.html"
+  },
+  {
+   "q": "Expediente de semaforo de deuda en estados y municipios",
+   "ir": "expediente-semaforo-deuda-estados.html"
+  },
+  {
+   "q": "¿Por qué el predial no se cobra igual en todos los municipios, y qué descuentos y recargos escribe cada Ley de Ingresos?",
+   "ir": "auditoria-impuesto-predial-mexico.html"
+  },
+  {
+   "q": "Muéstrame la auditoría en imágenes del impuesto predial en México",
+   "ir": "auditoria-impuesto-predial-mexico.html"
+  },
+  {
+   "q": "Expediente de impuesto predial en mexico",
+   "ir": "expediente-impuesto-predial-mexico.html"
+  },
+  {
+   "q": "¿Qué obras y proyectos tienen una alerta ambiental, quién los paga y qué vigila la PROFEPA?",
+   "ir": "auditoria-obras-alerta-ambiental.html"
+  },
+  {
+   "q": "Muéstrame la auditoría en imágenes de las obras con alerta ambiental",
+   "ir": "auditoria-obras-alerta-ambiental.html"
+  },
+  {
+   "q": "Expediente de obras con alerta ambiental",
+   "ir": "expediente-obras-alerta-ambiental.html"
   },
   {
    "q": "¿Por qué preguntarte a ti y no a ChatGPT?",

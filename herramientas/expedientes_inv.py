@@ -501,7 +501,7 @@ def _mando(ex):
     abiertos = sum(1 for e in ex if e['abierto'])
     return ('      <div class="ci-mando ci-sin-js" id="ciMando">\n'
             '        <div class="ci-filtra">\n'
-            '          <label class="ci-busca-caja">%s<span class="sr-only">Busca una investigación</span>'
+            '          <label class="ci-busca-caja">%s<span class="sr-only">Busca una auditoría</span>'
             '<input type="search" id="ciBusca" class="ci-busca" placeholder="Busca un caso: tren, deuda, medicamentos…" autocomplete="off"></label>\n'
             '          <div class="ci-canales" role="group" aria-label="Filtra por canal temático">'
             '<button type="button" class="ci-canal" data-ci-canal="" aria-pressed="true"><span>Todos los canales</span><small>%d</small></button>%s</div>\n'
@@ -560,7 +560,7 @@ def indice():
     return dict(_migas(), **{
         'archivo': INDICE, 'menu': CENTRO_NOM, 'icono': '🗂️', 'titulo': CENTRO_NOM + ' Unificado',
         'lema': 'Auditorías en imágenes, expedientes y tu portafolio',
-        'entrada': ('Las grandes investigaciones de la plataforma, en un solo lugar: cada <b>Auditoría en imágenes</b> con su '
+        'entrada': ('Las grandes auditorías de la plataforma, en un solo lugar: cada <b>Auditoría en imágenes</b> con su '
                     '<b>expediente de control interno</b> (su bitácora, lo que sigue y lo que falta) y, junto a ellas, <b>tu portafolio</b>. '
                     'Los expedientes <b>se arman solos con la base de datos</b> y se ponen al día cada día.'),
         'estilos': ESTILOS, 'scripts': SCRIPTS + [__import__('alertas').SCRIPT], 'sin_saltos': True,
@@ -576,12 +576,13 @@ def indice():
             # Ronda 8 (22-11-2026): el portafolio que el lector arma en el Inspector de Servicios, leído de su navegador
             # (av-portafolio). Ronda 61: suma las Auditorías en imágenes y los expedientes guardados, en tres grupos.
             {'id': 'portafolio', 'titulo': 'Mi portafolio', 'atr': ' data-ci-panel',
-             'texto': 'Lo que guardaste: tus revisiones del Inspector y del Auditor, y las investigaciones y expedientes que marcaste.', 'tarjetas': [],
+             'texto': 'Lo que guardaste: tus revisiones del Inspector y del Auditor, y las auditorías y los expedientes que marcaste.', 'tarjetas': [],
              'bloque': ('<div class="xi-port ci-port" id="xiPort" data-revisa="servicios-revisa.html" data-auditor="%s">'
                         '<p class="xi-chico" id="xiPortVacio">Aún no guardas nada. Toca <b>«Guardar en mi portafolio»</b> en una Auditoría en imágenes o en un '
                         'expediente, o revisa un RFC, un municipio o tus facturas en <a href="servicios-revisa.html">el Inspector de Servicios</a> y guárdalo ahí. '
                         'Se guarda solo en este navegador: nadie más lo ve.</p><div id="ciPortGrupos"></div>'
-                        '<noscript><p class="xi-chico">Tu portafolio vive en tu navegador y necesita JavaScript para leerse.</p></noscript></div>') % CHAT},
+                        '<p class="xi-pide-acc"><a class="xi-boton xi-boton-pri" href="%s">+ Nueva auditoría</a></p>'
+                        '<noscript><p class="xi-chico">Tu portafolio vive en tu navegador y necesita JavaScript para leerse.</p></noscript></div>') % (CHAT, CHAT)},
             {'id': 'archivero', 'titulo': '🗃️ El archivero: cómo se construye un expediente',
              'texto': 'Las investigaciones propias y las que nos piden pasan por las mismas cuatro etapas.', 'tarjetas': [], 'bloque': _archivero()},
             {'id': 'pide', 'titulo': '✍️ Pide un expediente', 'texto': 'También investigamos a pedido.', 'tarjetas': [], 'bloque': PIDE},

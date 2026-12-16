@@ -1648,7 +1648,7 @@ def noticias(base, ref):
     'hash_a_pagina': nt.ANCLAS,
     'estilos': nt.ESTILOS,
     # Ronda 50: las notas publicadas desde la mesa de redacción se leen en vivo (noticiero-vivo.js).
-    'scripts': ['noticiero-vivo.js', 'alertas.js'],   # Ronda 72: el recuadro de las alertas por correo
+    'scripts': ['noticiero-vivo.js', 'filtros3.js', 'alertas.js'],   # Ronda 72: el recuadro de las alertas por correo
     'secciones': [dict({'id': i, 'pagina': pag, 'pestana': pest}, **({'grupo': g} if g else {})) for g, i, pag, pest in nt.tablero()],
     'cierre': nt.cierre_indice(),
     }
@@ -1687,7 +1687,7 @@ PILARES_LISTA = [
      'Los medios dan la noticia; nosotros la cotejamos, la cruzamos con nuestra base y no la olvidamos. Nuestra ventaja es una base de '
      'datos que crece con cada nota, y lo «privilegiado» que encontramos es lo que ya es público pero está enterrado en documentos que '
      'casi nadie lee ni cruza: nunca una filtración ni un rumor. Por eso cada nota pasa por el '
-     '<a href="noticias-verifica.html#puntos-ciegos">detector de puntos ciegos</a>, que busca lo que suele esconderse en las promesas, '
+     '<a href="noticias-seguimiento.html#puntos-ciegos">detector de puntos ciegos</a>, que busca lo que suele esconderse en las promesas, '
      'los porcentajes y los adjetivos, y cada cifra que anuncia un gobierno entra a la '
      '<a href="noticias-seguimiento.html#promesas">memoria de promesas</a>, que la sigue hasta el Presupuesto, la Cuenta Pública y la Auditoría.'),
     ('🔥', 'Que la verdad sea incómoda no la vuelve falsa',

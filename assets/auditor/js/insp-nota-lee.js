@@ -294,7 +294,7 @@
     if (!pc.length) return '';
     return '<section class="in-ciegos" aria-labelledby="inCiegosTit"><h3 class="in-sub" id="inCiegosTit">🔦 Puntos ciegos: lo que conviene preguntar (' + pc.length + ')</h3>' +
       '<p class="in-txt">No son errores ni cuentan en el veredicto: son lugares donde una nota sobre el dinero público suele esconder algo. ' +
-      'Los encontramos por las palabras, así que pueden fallar. <a href="noticias-verifica.html#puntos-ciegos">Los ' + (D.ciegos || []).length + ' puntos ciegos</a>.</p><ul class="in-ciegos-l">' +
+      'Los encontramos por las palabras, así que pueden fallar. <a href="noticias-seguimiento.html#puntos-ciegos">Los ' + (D.ciegos || []).length + ' puntos ciegos</a>.</p><ul class="in-ciegos-l">' +
       pc.map(function (x) {
         var de = x.r.de[0];
         return '<li><p class="in-ciego-n"><span aria-hidden="true">' + esc(x.r.ico) + '</span> <b>' + esc(x.r.n) + '</b></p>' +

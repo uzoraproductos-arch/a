@@ -854,7 +854,7 @@
       (sigue.length ? '<p class="pa-rep-s">🗓️ Lo que sigue</p><ul class="pa-lista">' + sigue.join('') + '</ul>' : '') +
       (nada && cie.length ? '<p class="pa-rep-s">🔦 Si lo lees en una nota, pregunta</p><ul class="pa-lista">' + cie.map(function (c) {
         return '<li>' + esc(c.r.ico) + ' <b>' + esc(c.r.n) + '.</b> ' + esc(c.r.pr) + '</li>';
-      }).join('') + '</ul><p class="pa-chico">Son los <a href="noticias-verifica.html#puntos-ciegos">puntos ciegos</a> que las notas suelen esconder: preguntas que conviene hacer, no un juicio sobre nadie. ¿Quieres que lo investiguemos? <a href="noticias-verifica.html#propon">Propón una nota ➔</a></p>' : '') +
+      }).join('') + '</ul><p class="pa-chico">Son los <a href="noticias-seguimiento.html#puntos-ciegos">puntos ciegos</a> que las notas suelen esconder: preguntas que conviene hacer, no un juicio sobre nadie. ¿Quieres que lo investiguemos? <a href="noticias-verifica.html#propon">Propón una nota ➔</a></p>' : '') +
       (nada && !cie.length ? '<p>En la redacción todavía no hay nota sobre esto: no tenemos cotejo de lo que circula ni pendientes señalados. <a href="noticias-verifica.html#propon">¿Lo investigamos? Propón una nota ➔</a></p>' : '') +
       '<p class="pa-chico">Lo que te cuento sale de documentos públicos que casi nadie lee, no de rumores. Una nota de prensa es mi punto de partida, nunca mi fuente' +
       (cols.length ? ', y <b>una acusación no es una condena</b>' : '') + '. A las personas privadas no las nombro.</p></div>';
@@ -3067,7 +3067,7 @@
     if (/ posturas? /.test(p) && !/ postura (de|del) (gobierno|partido|presidenta|presidente) /.test(p))
       return {
         html: '<p>✉️ En <b>Réplica y postura</b> de Noticias están las respuestas de quienes aludimos. La <b>réplica</b> la pide quien considera inexacto o falso un dato nuestro: se publica gratis, íntegra y sin comentarios en la misma columna. La <b>postura</b> es lo que la institución o la persona aludida dijo en su propio documento, con su liga: se publica en sus palabras y no la calificamos.</p>',
-        ir: ['noticias-auditavision.html#replica', 'Noticias · Réplica y postura'], rec: [], sug: ['¿Cómo ejerzo mi derecho de réplica?', 'Noticias de hoy']
+        ir: ['noticias-verifica.html#replica', 'Noticias · Réplica y postura'], rec: [], sug: ['¿Cómo ejerzo mi derecho de réplica?', 'Noticias de hoy']
       };
     /* Noticias reestructurada (28-10-2026): la agenda del erario, la mesa de
        redacción y el seguimiento de casos tienen su sección. */

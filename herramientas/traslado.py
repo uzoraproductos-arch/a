@@ -165,17 +165,19 @@ INSIGNIA = {
 # Ronda 87: las Auditorías en imágenes que tocan cada dimensión, para la banda al pie de planisferio-dim-<id>.html.
 # **Solo sus ids** (lectura nuestra de a qué dimensión toca cada investigación): el título, la página, el expediente y la
 # miniatura salen del catálogo único (mo_observatorio.relacionadas()). Una investigación que no exista detiene la
-# generación; una dimensión sin investigaciones que le toquen de verdad (la judicial) se queda sin banda, no se rellena.
+# generación; una dimensión sin investigaciones que le toquen de verdad se queda sin banda, no se rellena.
 DIM_AUDITORIAS = {
-    'financiera': ['reforma-fiscal-2027', 'salario-recaudacion', 'ramo-33', 'huachicol-fiscal'],
-    'deuda': ['deuda-soberana', 'deuda-congreso-2027', 'fobaproa', 'farac-carretero'],
+    'financiera': ['reforma-fiscal-2027', 'salario-recaudacion', 'ramo-33', 'huachicol-fiscal', 'impuesto-predial-mexico'],
+    'deuda': ['deuda-soberana', 'deuda-congreso-2027', 'fobaproa', 'farac-carretero', 'semaforo-deuda-estados'],
     'inversion': ['inversion-megaobras', 'tren-maya', 'dos-bocas', 'aifa', 'tren-toluca', 'refineria-tula'],
-    'ambiental': ['crisis-ambiental', 'guaymas-gas'],
-    'legislativa': ['deuda-congreso-2027'],
+    'ambiental': ['crisis-ambiental', 'guaymas-gas', 'obras-alerta-ambiental'],
+    'legislativa': ['deuda-congreso-2027', 'congreso-remuneraciones'],
+    # Ronda 99D: la judicial ya tiene una investigación que le toca de verdad.
+    'judicial': ['poder-judicial-cuentas'],
     'salud': ['medicamentos-imss', 'megafarmacia', 'imss-bienestar-proveedores', 'imss-viabilidad-2035', 'seguro-popular'],
     'social': ['ramo-33', 'salario-recaudacion'],
     'administracion': ['contratos-69b', 'publicidad-oficial', 'ine-contratos'],
-    'penal': ['fraude-mexico', 'antilavado-inmobiliario', 'huachicol-fiscal'],
+    'penal': ['riesgo-penal-compliance', 'fraude-mexico', 'antilavado-inmobiliario', 'huachicol-fiscal'],
 }
 
 
