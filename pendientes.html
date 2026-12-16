@@ -29,14 +29,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261216f">
-  <script src="assets/auditor/js/iconos.js?v=20261216f"></script>
-  <script src="assets/auditor/js/acceso.js?v=20261216f"></script>
-  <script src="assets/auditor/js/tokens.js?v=20261216f"></script>
-  <script src="assets/auditor/js/volver-auditor.js?v=20261216f" defer></script>
-  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261216f">
-  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261216f">
-  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261216f">
+  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261216g">
+  <script src="assets/auditor/js/iconos.js?v=20261216g"></script>
+  <script src="assets/auditor/js/acceso.js?v=20261216g"></script>
+  <script src="assets/auditor/js/tokens.js?v=20261216g"></script>
+  <script src="assets/auditor/js/volver-auditor.js?v=20261216g" defer></script>
+  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261216g">
+  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261216g">
+  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261216g">
 </head>
 <body data-pagina="apartado">
   <!--carcasa-->
@@ -218,6 +218,9 @@
           <a href="#tema-justicia">Justicia</a>
           <a href="#tema-presupuesto-2027">Presupuesto 2027</a>
           <a href="#tema-empresas-publicas">Empresas públicas</a>
+          <a href="#tema-seguridad">Seguridad</a>
+          <a href="#tema-educacion">Educación</a>
+          <a href="#tema-responsabilidades">Responsabilidades</a>
           <a href="#tema-grupos-empresariales-y-sus-filiales">Grupos empresariales y sus filiales</a>
           <a href="#tema-lo-que-circula-en-redes">Lo que circula en redes</a>
       </nav>
@@ -226,9 +229,9 @@
         <h2 class="sr-only" id="resumen-tit">Lo que falta, en números</h2>
         <div class="apartado-bloque">
         <div class="pe-resumen">
-          <div><b>167</b><span>pendientes registrados</span></div>
+          <div><b>174</b><span>pendientes registrados</span></div>
           <div class="pe-r-d"><b>139</b><span>🏛️ los debe publicar una dependencia</span></div>
-          <div class="pe-r-p"><b>25</b><span>🧰 los debemos integrar nosotros</span></div>
+          <div class="pe-r-p"><b>32</b><span>🧰 los debemos integrar nosotros</span></div>
           <div class="pe-r-h"><b>3</b><span>📜 son históricos, sin quien responda hoy</span></div>
         </div>
         <p class="pe-regla">Un dato pendiente no se estima ni se rellena: se dice que falta, por qué falta y dónde debería estar. Si la falta es de una dependencia obligada, la nombramos. Si el documento existe y aún no lo integramos, lo decimos: la falta es nuestra. ¿Tienes el documento? <a href="comunidad-error.html" data-puerta="error">Cuéntanos y lo integramos</a>.</p>
@@ -1051,6 +1054,27 @@
             <p class="pe-donde"><a href="https://smn.conagua.gob.mx/es/climatologia/monitor-de-sequia/monitor-de-sequia-en-mexico" target="_blank" rel="noopener">🔗 Dónde debería estar: Servicio Meteorológico Nacional, Monitor de Sequía ↗</a></p>
             <p class="pe-aparece">Aparece en: <a href="auditoria-agua-sequia-estados.html">Auditoría en imágenes · Agua y sequía por estado</a> · <a class="pe-ancla" href="#sequia-monitor" aria-label="Enlace a este pendiente">#</a></p>
           </article>
+          <article class="pe-item pe-plataforma" id="inecc-inventario-emisiones">
+            <h3 class="pe-que"><span class="est-chip est-pendiente">pendiente</span> El inventario nacional de emisiones: cuántas toneladas se emiten al aire y de qué sector salen</h3>
+            <p class="pe-porque"><b>Por qué:</b> Lo elabora el Instituto Nacional de Ecología y Cambio Climático. La plataforma no lo ha integrado con su huella y su cuadre, así que no dice cuánto se emite ni qué sector emite más: lo que tiene es el costo económico que calcula el INEGI, que es otra medición.</p>
+            <p class="pe-quien"><b>🧰 Responsable:</b> Falta de la plataforma: el documento existe y aún no lo integramos</p>
+            <p class="pe-donde"><a href="https://www.gob.mx/inecc" target="_blank" rel="noopener">🔗 Dónde debería estar: Instituto Nacional de Ecología y Cambio Climático ↗</a></p>
+            <p class="pe-aparece">Aparece en: <a href="auditoria-aire-emisiones-transicion.html">Auditoría en imágenes · Aire y emisiones</a> · <a class="pe-ancla" href="#inecc-inventario-emisiones" aria-label="Enlace a este pendiente">#</a></p>
+          </article>
+          <article class="pe-item pe-plataforma" id="aire-calidad-ciudades">
+            <h3 class="pe-que"><span class="est-chip est-pendiente">pendiente</span> La calidad del aire ciudad por ciudad: las mediciones de las estaciones de monitoreo</h3>
+            <p class="pe-porque"><b>Por qué:</b> Las estaciones las operan los gobiernos locales y sus datos se reúnen en el Sistema Nacional de Información de la Calidad del Aire. La plataforma no los ha integrado: no dice en qué ciudad se respira peor ni cuántos días se rebasó una norma.</p>
+            <p class="pe-quien"><b>🧰 Responsable:</b> Falta de la plataforma: el documento existe y aún no lo integramos</p>
+            <p class="pe-donde"><a href="https://sinaica.inecc.gob.mx/" target="_blank" rel="noopener">🔗 Dónde debería estar: Sistema Nacional de Información de la Calidad del Aire ↗</a></p>
+            <p class="pe-aparece">Aparece en: <a href="auditoria-aire-emisiones-transicion.html">Auditoría en imágenes · Aire y emisiones</a> · <a class="pe-ancla" href="#aire-calidad-ciudades" aria-label="Enlace a este pendiente">#</a></p>
+          </article>
+          <article class="pe-item pe-plataforma" id="energia-transicion-gasto">
+            <h3 class="pe-que"><span class="est-chip est-pendiente">pendiente</span> Cuánto del presupuesto federal va a la transición energética y a las energías limpias, programa por programa</h3>
+            <p class="pe-porque"><b>Por qué:</b> La base tiene el presupuesto de la Secretaría de Energía y de la SEMARNAT como ramos completos. Sin el desglose por programa, cotejado contra el Presupuesto de Egresos, la plataforma no afirma cuánto es para transición energética ni si se cumple una meta.</p>
+            <p class="pe-quien"><b>🧰 Responsable:</b> Falta de la plataforma: el documento existe y aún no lo integramos</p>
+            <p class="pe-donde"><a href="https://www.gob.mx/sener" target="_blank" rel="noopener">🔗 Dónde debería estar: Secretaría de Energía ↗</a></p>
+            <p class="pe-aparece">Aparece en: <a href="auditoria-aire-emisiones-transicion.html">Auditoría en imágenes · Aire y emisiones</a> · <a class="pe-ancla" href="#energia-transicion-gasto" aria-label="Enlace a este pendiente">#</a></p>
+          </article>
         </div>
         </div>
       </section>
@@ -1289,6 +1313,67 @@
             <p class="pe-quien"><b>🧰 Responsable:</b> Falta de la plataforma: el documento existe y aún no lo integramos</p>
             <p class="pe-donde"><a href="https://www.bmv.com.mx/" target="_blank" rel="noopener">🔗 Dónde debería estar: Bolsa Mexicana de Valores ↗</a></p>
             <p class="pe-aparece">Aparece en: <a href="auditoria-pemex-cfe-erario.html">Auditoría en imágenes · Pemex y CFE</a> · <a class="pe-ancla" href="#cfe-deuda-financiera" aria-label="Enlace a este pendiente">#</a></p>
+          </article>
+        </div>
+        </div>
+      </section>
+
+      <section class="apartado-seccion" id="tema-seguridad" aria-labelledby="tema-seguridad-tit">
+        <div class="apartado-seccion-cab">
+          <h2 class="apartado-seccion-titulo" id="tema-seguridad-tit"><span class="sr-only"></span>Seguridad</h2>
+          <p class="apartado-seccion-texto"></p>
+        </div>
+        <div class="apartado-bloque">
+        <div class="pe-lista">
+          <article class="pe-item pe-plataforma" id="gn-presupuesto-desglose">
+            <h3 class="pe-que"><span class="est-chip est-pendiente">pendiente</span> El presupuesto de la Guardia Nacional: cuánto tiene aprobado y cuánto ha ejercido</h3>
+            <p class="pe-porque"><b>Por qué:</b> El Presupuesto de Egresos lo trae por unidad responsable dentro de un ramo, no como ramo propio. La plataforma tiene integrado el presupuesto por ramo y todavía no por unidad responsable, así que no afirma ningún monto de la Guardia Nacional ni lo toma de la prensa.</p>
+            <p class="pe-quien"><b>🧰 Responsable:</b> Falta de la plataforma: el documento existe y aún no lo integramos</p>
+            <p class="pe-donde"><a href="https://www.diputados.gob.mx/LeyesBiblio/ref/pef_2026/PEF_2026_orig_21nov25.pdf" target="_blank" rel="noopener">🔗 Dónde debería estar: Decreto de Presupuesto de Egresos de la Federación 2026, DOF 21-11-2025 (edición vespertina) ↗</a></p>
+            <p class="pe-aparece">Aparece en: <a href="auditoria-seguridad-guardia-nacional.html">Auditoría en imágenes · Seguridad y Guardia Nacional</a> · <a class="pe-ancla" href="#gn-presupuesto-desglose" aria-label="Enlace a este pendiente">#</a></p>
+          </article>
+          <article class="pe-item pe-plataforma" id="sesnsp-incidencia-completa">
+            <h3 class="pe-que"><span class="est-chip est-pendiente">pendiente</span> La incidencia delictiva completa: las carpetas de investigación de todos los delitos, por estado y por año</h3>
+            <p class="pe-porque"><b>Por qué:</b> El Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública las publica en datos abiertos. La plataforma solo ha integrado, con su huella y su cuadre, las carpetas por fraude: de homicidio, robo, extorsión y los demás delitos no afirma ninguna cifra.</p>
+            <p class="pe-quien"><b>🧰 Responsable:</b> Falta de la plataforma: el documento existe y aún no lo integramos</p>
+            <p class="pe-donde"><a href="https://www.gob.mx/sesnsp/acciones-y-programas/datos-abiertos-de-incidencia-delictiva" target="_blank" rel="noopener">🔗 Dónde debería estar: SESNSP, datos abiertos de incidencia delictiva ↗</a></p>
+            <p class="pe-aparece">Aparece en: <a href="auditoria-seguridad-guardia-nacional.html">Auditoría en imágenes · Seguridad y Guardia Nacional</a> · <a class="pe-ancla" href="#sesnsp-incidencia-completa" aria-label="Enlace a este pendiente">#</a></p>
+          </article>
+        </div>
+        </div>
+      </section>
+
+      <section class="apartado-seccion" id="tema-educacion" aria-labelledby="tema-educacion-tit">
+        <div class="apartado-seccion-cab">
+          <h2 class="apartado-seccion-titulo" id="tema-educacion-tit"><span class="sr-only"></span>Educación</h2>
+          <p class="apartado-seccion-texto"></p>
+        </div>
+        <div class="apartado-bloque">
+        <div class="pe-lista">
+          <article class="pe-item pe-plataforma" id="univ-subsidio-auditorias">
+            <h3 class="pe-que"><span class="est-chip est-pendiente">pendiente</span> El subsidio federal de cada universidad pública y las auditorías que la ASF les ha hecho, universidad por universidad</h3>
+            <p class="pe-porque"><b>Por qué:</b> El subsidio va dentro del ramo de Educación Pública y cada auditoría tiene su informe individual. La plataforma tiene el ramo completo y un solo caso cotejado con su documento: no afirma cuánto recibe cada universidad ni cuánto le han observado, y no lo toma de la prensa.</p>
+            <p class="pe-quien"><b>🧰 Responsable:</b> Falta de la plataforma: el documento existe y aún no lo integramos</p>
+            <p class="pe-donde"><a href="https://www.asf.gob.mx/" target="_blank" rel="noopener">🔗 Dónde debería estar: Auditoría Superior de la Federación, informes de auditoría ↗</a></p>
+            <p class="pe-aparece">Aparece en: <a href="auditoria-universidades-becas-asf.html">Auditoría en imágenes · Universidades y becas</a> · <a class="pe-ancla" href="#univ-subsidio-auditorias" aria-label="Enlace a este pendiente">#</a></p>
+          </article>
+        </div>
+        </div>
+      </section>
+
+      <section class="apartado-seccion" id="tema-responsabilidades" aria-labelledby="tema-responsabilidades-tit">
+        <div class="apartado-seccion-cab">
+          <h2 class="apartado-seccion-titulo" id="tema-responsabilidades-tit"><span class="sr-only"></span>Responsabilidades</h2>
+          <p class="apartado-seccion-texto"></p>
+        </div>
+        <div class="apartado-bloque">
+        <div class="pe-lista">
+          <article class="pe-item pe-plataforma" id="nepotismo-sanciones">
+            <h3 class="pe-que"><span class="est-chip est-pendiente">pendiente</span> Cuántos servidores públicos han sido sancionados por nepotismo o por actuar con conflicto de interés</h3>
+            <p class="pe-porque"><b>Por qué:</b> Las sanciones a servidores públicos las registra la Secretaría Anticorrupción y Buen Gobierno, y las faltas graves las resuelve el tribunal. La plataforma solo tiene integrado el directorio de proveedores y contratistas sancionados, que son empresas: no afirma cuántas sanciones hay por nepotismo ni las toma de la prensa.</p>
+            <p class="pe-quien"><b>🧰 Responsable:</b> Falta de la plataforma: el documento existe y aún no lo integramos</p>
+            <p class="pe-donde"><a href="https://www.gob.mx/buengobierno" target="_blank" rel="noopener">🔗 Dónde debería estar: Secretaría Anticorrupción y Buen Gobierno ↗</a></p>
+            <p class="pe-aparece">Aparece en: <a href="auditoria-nepotismo-conflictos-interes.html">Auditoría en imágenes · Nepotismo y conflictos de interés</a> · <a class="pe-ancla" href="#nepotismo-sanciones" aria-label="Enlace a este pendiente">#</a></p>
           </article>
         </div>
         </div>
@@ -1709,11 +1794,11 @@
       <a class="apartado-volver apartado-indice" href="indice.html">🗂️ Índice general</a>
       <a class="apartado-volver" href="aviso-de-privacidad.html">🔒 Aviso de privacidad</a>
       <a class="apartado-volver" href="derecho-de-replica.html">✉️ Derecho de réplica</a>
-      <span class="apartado-pie-txt">Auditavisión · Toda cifra lleva su fuente oficial. Versión publicada: <b>20261216f</b></span>
+      <span class="apartado-pie-txt">Auditavisión · Toda cifra lleva su fuente oficial. Versión publicada: <b>20261216g</b></span>
     </div>
   </footer>
 
-  <script src="assets/auditor/js/apartados.js?v=20261216f"></script>
-  <script src="assets/auditor/js/comunidad.js?v=20261216f"></script>
+  <script src="assets/auditor/js/apartados.js?v=20261216g"></script>
+  <script src="assets/auditor/js/comunidad.js?v=20261216g"></script>
 </body>
 </html>

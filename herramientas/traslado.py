@@ -167,17 +167,18 @@ INSIGNIA = {
 # miniatura salen del catálogo único (mo_observatorio.relacionadas()). Una investigación que no exista detiene la
 # generación; una dimensión sin investigaciones que le toquen de verdad se queda sin banda, no se rellena.
 DIM_AUDITORIAS = {
-    'financiera': ['reforma-fiscal-2027', 'salario-recaudacion', 'ramo-33', 'huachicol-fiscal', 'impuesto-predial-mexico', 'nomina-aguinaldo-isr', 'multas-recargos-fiscales-2027'],
+    'financiera': ['reforma-fiscal-2027', 'salario-recaudacion', 'ramo-33', 'huachicol-fiscal', 'impuesto-predial-mexico', 'nomina-aguinaldo-isr', 'multas-recargos-fiscales-2027',
+                   'compras-municipales-ramo33'],
     'deuda': ['deuda-soberana', 'deuda-congreso-2027', 'fobaproa', 'farac-carretero', 'semaforo-deuda-estados'],
     'inversion': ['inversion-megaobras', 'tren-maya', 'dos-bocas', 'aifa', 'tren-toluca', 'refineria-tula', 'pemex-cfe-erario'],
-    'ambiental': ['crisis-ambiental', 'agua-sequia-estados', 'guaymas-gas', 'obras-alerta-ambiental'],
+    'ambiental': ['crisis-ambiental', 'agua-sequia-estados', 'aire-emisiones-transicion', 'guaymas-gas', 'obras-alerta-ambiental'],
     'legislativa': ['deuda-congreso-2027', 'congreso-remuneraciones', 'elecciones-2027-dinero'],
     # Ronda 99D: la judicial ya tiene una investigación que le toca de verdad.
     'judicial': ['poder-judicial-cuentas'],
     'salud': ['medicamentos-imss', 'megafarmacia', 'imss-bienestar-proveedores', 'imss-viabilidad-2035', 'seguro-popular'],
-    'social': ['programas-sociales-2027', 'ramo-33', 'salario-recaudacion'],
-    'administracion': ['contratos-69b', 'publicidad-oficial', 'ine-contratos'],
-    'penal': ['riesgo-penal-compliance', 'fraude-mexico', 'antilavado-inmobiliario', 'huachicol-fiscal'],
+    'social': ['programas-sociales-2027', 'universidades-becas-asf', 'ramo-33', 'salario-recaudacion'],
+    'administracion': ['contratos-69b', 'publicidad-oficial', 'ine-contratos', 'nepotismo-conflictos-interes'],
+    'penal': ['riesgo-penal-compliance', 'fraude-mexico', 'fraudes-financieros-condusef', 'seguridad-guardia-nacional', 'antilavado-inmobiliario', 'huachicol-fiscal'],
 }
 
 

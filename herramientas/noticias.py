@@ -333,26 +333,85 @@ def tablero():
     return out
 
 
-def ultimas(n=8):
-    """«Al momento · Verificaciones recientes» (Ronda 99D): las notas «Al momento» más nuevas, escritas en la página, cada
-    una con liga a su página propia. Una lista limpia: sin carrusel encima y sin botón al formato anterior."""
+# Ronda 99G: el veredicto de una verificación se dice con los mismos rótulos de su página (RES_TX), sin emoji: cuántas de
+# sus afirmaciones constan, cuántas llevan matiz, cuántas no tienen documento y cuántas siguen pendientes. Sin calificación.
+VEREDICTO = (('consta', 'nt-ver-ok', 'consta', 'constan'), ('matiz', 'nt-ver-mat', 'con matices', 'con matices'),
+             ('no consta', 'nt-ver-no', 'sin documento oficial', 'sin documento oficial'), ('pendiente', 'nt-ver-pen', 'pendiente', 'pendientes'))
+
+
+def _veredicto(c):
+    ct = c.get('cotejo') or []
+    falta = sorted({x['res'] for x in ct} - {v[0] for v in VEREDICTO})
+    if falta:
+        raise SystemExit('noticias.py: un resultado del cotejo no tiene rótulo en VEREDICTO: %s' % ', '.join(falta))
+    out = []
+    for res, clase, uno, varios in VEREDICTO:
+        k = sum(1 for x in ct if x['res'] == res)
+        if k:
+            out.append('<span class="nt-ver %s">%d %s</span>' % (clase, k, uno if k == 1 else varios))
+    return ''.join(out)
+
+
+# La investigación que se arma con las mismas citas de una verificación (auditorias_base.py lee esa misma nota o su
+# módulo): se dice aquí para que la liga lleve a la suya y no a otra que solo la menciona. Nota o investigación que no
+# exista detiene la generación. Las demás notas siguen la regla del expediente (expedientes_inv._cita()).
+NOTA_AUDITORIA = {
+    'diputados-bono-aguinaldo-diciembre-2026': 'congreso-remuneraciones',
+    'ley-catastral-predial-valor-catastral': 'impuesto-predial-mexico',
+    'imss-viabilidad-2035-reservas-pasivo-laboral': 'imss-viabilidad-2035',
+    'imss-bienestar-proveedores-adeudos': 'imss-bienestar-proveedores',
+    'oxfam-salario-minimo-recaudacion': 'salario-recaudacion',
+    'publicidad-oficial-televisa-multimedios-jornada': 'publicidad-oficial',
+    'antilavado-inmobiliario-umbrales-calendario': 'antilavado-inmobiliario',
+}
+
+
+def _caso_de(c, cols=None):
+    """La Auditoría en imágenes a la que pertenece una verificación, si la hay: la de NOTA_AUDITORIA o, si no está ahí, la
+    primera del catálogo que cumpla la regla del expediente (la nombra, la cita con su liga o está en VINCULOS)."""
+    import auditorias as au
+    import expedientes_inv
+    ids = [a[0] for a in au.AUDITORIAS]
+    if cols is not None:
+        mal = [k for k, v in NOTA_AUDITORIA.items() if k not in cols or v not in ids]
+        if mal:
+            raise SystemExit('noticias.py: NOTA_AUDITORIA nombra una nota o una investigación que no existe: %s' % ', '.join(mal))
+    if c['id'] in NOTA_AUDITORIA:
+        return NOTA_AUDITORIA[c['id']]
+    for i in ids:
+        if expedientes_inv._cita(i, c):
+            return i
+    return None
+
+
+def ultimas(n=5):
+    """«Últimas verificaciones del día» (Ronda 99G; antes «Verificaciones recientes», Ronda 99D): las notas «Al momento»
+    más nuevas, compactas (cinco como mucho), cada una con su veredicto a la vista (_veredicto()) y, cuando pertenece a
+    una investigación, la liga a su Auditoría en imágenes (directa, servicios_fichas.DIRECTAS) y a su expediente (por el
+    Auditor, como toda liga entre pestañas). La nota completa sigue en su página propia."""
     import html as h
     import asistente_personajes
+    import auditorias as au
+    todas = {c['id'] for c in asistente_personajes.columnas()[0]}
     cols = [c for c in asistente_personajes.columnas()[0] if c['seccion'] == 'Al momento']
     cols.sort(key=lambda c: (_dia(c), c['id']), reverse=True)
 
     def li(c):
-        ct = c.get('cotejo') or []
-        ok = sum(1 for x in ct if x['res'] in ('consta', 'matiz'))
-        pend = sum(1 for x in ct if x['res'] == 'pendiente')
         y, m, d = _dia(c)
-        return ('    <li><a href="%s"><time datetime="%04d-%02d-%02d">%d de %s de %d</time><b>%s</b><small>%d con documento · %d por probar%s</small></a></li>'
-                % (AL_MOMENTO % c['id'], y, m, d, d, _MES[m - 1], y, h.escape(c['titulo']), ok, pend,
-                   (' · a partir de ' + h.escape(c['nota']['medio'])) if c.get('nota') else ''))
-    return ('<section class="nt-ix nt-ix-lista" id="verificaciones" aria-labelledby="ntUltTit">\n'
+        caso = _caso_de(c, todas)
+        pie = ''
+        if caso:
+            v = au.vinculo(caso)
+            pie = ('<p class="nt-ult-pie"><a href="%s" data-directa="seo">Su auditoría en imágenes<span class="nt-vh">: %s</span></a> %s</p>'
+                   % (au.archivo(caso), h.escape(v['tit']), _expediente(caso)))
+        return ('    <li><a class="nt-ult-a" href="%s"><time datetime="%04d-%02d-%02d">%d de %s de %d</time><b>%s</b>'
+                '<span class="nt-ver-fila">%s</span></a>%s</li>'
+                % (AL_MOMENTO % c['id'], y, m, d, d, _MES[m - 1], y, h.escape(c['titulo']), _veredicto(c), pie))
+    return ('<section class="nt-ix nt-ix-lista nt-ix-dia" id="verificaciones" aria-labelledby="ntUltTit">\n'
             '  <p class="nt-kicker">Al momento</p>\n'
-            '  <h2 class="nt-ix-tit" id="ntUltTit">Verificaciones recientes</h2>\n'
-            '  <p class="nt-galeria-txt">Lo que circuló esta semana, puesto junto al documento oficial, afirmación por afirmación.</p>\n'
+            '  <h2 class="nt-ix-tit" id="ntUltTit">Últimas verificaciones del día</h2>\n'
+            '  <p class="nt-galeria-txt">Lo que circuló, puesto junto al documento oficial, afirmación por afirmación. Cada una dice su veredicto '
+            'y, si pertenece a una investigación, lleva a ella.</p>\n'
             # Ronda 50: noticiero-vivo.js pone aquí arriba las notas que la administración publicó desde la mesa de
             # redacción (tabla noticiero_notas). Sin red, la lista queda con estas, escritas en la página.
             '  <ol class="nt-ix-ult" data-nt-vivo>\n%s\n  </ol>\n'
@@ -412,10 +471,11 @@ def _galeria():
     filtro = ob.filtro3('ntGalLista', 'auditorías', [(m, 'Modo ' + nom[m]) for m in sorted(modos, key=orden.index)],
                         [('canal', 'Tema', [(c[0], c[1]) for c in au.CANALES])], 'busca por palabra: tren, deuda, predial', art='las')
     return ('<section class="nt-galeria" id="auditorias" aria-labelledby="ntGalTit">\n'
-            '  <p class="nt-kicker">Auditorías en imágenes</p>\n'
+            # Ronda 99G: el conteo va en el rótulo y se cuenta del catálogo, nunca se escribe.
+            '  <p class="nt-kicker">%d Auditorías en imágenes</p>\n'
             '  <h2 class="nt-ix-tit" id="ntGalTit">Expedientes abiertos</h2>\n'
-            '  <p class="nt-galeria-txt">Nuestras %d auditorías, cada una con su lectura breve, sus cifras, sus documentos y su expediente. '
-            'Leerlas es gratis.</p>\n'
+            '  <p class="nt-galeria-txt">El cuerpo de investigaciones del diario: cada auditoría con su lectura breve, sus cifras, sus documentos '
+            'y su expediente. Fíltralas por modo, por tema o por palabra, y guarda las que quieras seguir. Leerlas es gratis.</p>\n'
             '  %s\n'
             '  <ul id="ntGalLista">\n%s\n  </ul>\n'
             '  <p class="nt-acciones"><a class="nt-btn" href="%s" data-directa="seo">Explorar por tema en el Centro de Investigaciones</a> '
@@ -476,9 +536,12 @@ def _dia(c):
 # Ronda 33 (27-11-2026, encargo del autor: la portada como diario clásico de gran formato). El cabezal lleva la línea de
 # edición (la fecha viva) y la barra de secciones.
 # Ronda 99C (16-12-2026, decisión del autor): la barra queda en tres destinos, y las tarjetas del tablero, en dos bloques
-# (BLOQUES). La tercera liga va directa al Centro de Investigaciones (servicios_fichas.DIRECTAS, data-directa="seo").
+# (BLOQUES).
+# Ronda 99G (16-12-2026, decisión del autor): la barra queda en dos destinos. «Archivo y Mi portafolio» se quitó y no vuelve:
+# duplicaba la galería de la portada, y «Mi portafolio» ya vive en la barra lateral y en el panel del Auditor. El Centro de
+# Investigaciones sigue vivo como archivo: se llega a él desde los botones al pie de la galería (directos, DIRECTAS).
 CENTRO = 'expedientes-investigacion.html'
-CABEZAL_NAV = (('Portada e investigaciones', ARCHIVO), ('Verifica y da seguimiento', VERIFICA), ('Archivo y Mi portafolio', CENTRO))
+CABEZAL_NAV = (('Portada y Auditorías', ARCHIVO), ('Verifica y da seguimiento', VERIFICA))
 # La página interior que marca cada destino del cabezal (Seguimiento vive con Verifica).
 CABEZAL_DE = {SEGUIMIENTO: VERIFICA}
 # Los dos bloques de «Secciones del diario»: (rótulo, título, renglones). Un renglón es el id de una sección de SECCIONES
@@ -552,8 +615,9 @@ def secciones_diario():
 
 def portada():
     """El arranque del portal. Ronda 99D (decisión del autor): bajo la banda del Verificador (prime()) van solo dos bloques,
-    «Al momento · Verificaciones recientes» (ultimas()) y «Auditorías en imágenes · Expedientes abiertos» (_galeria()), sin
-    investigación destacada ni carrusel; cierra el recuadro de las alertas por correo."""
+    «Al momento · Últimas verificaciones del día» (ultimas(): cinco, con su veredicto y su investigación; Ronda 99G) y
+    «Auditorías en imágenes · Expedientes abiertos» (_galeria()), sin investigación destacada ni carrusel; cierra el recuadro
+    de las alertas por correo."""
     return ('<div class="nt-indice nt-portal nt-diario nt-dos">\n%s\n%s\n%s\n%s\n</div>') % (
         prime(), ultimas(), _galeria(), __import__('alertas').recuadro())
 
