@@ -648,3 +648,41 @@ body.nt-papel .nt-col-ligas a:hover { color: var(--ntp-tinta); }
   body.nt-papel .nt-galeria .nt-gal-a img { grid-row: 1 / span 2; }
   body.nt-papel .nt-gal-pie { margin-top: 4px; }
 }
+
+/* ---------- Ronda 99D (16-12-2026): el Noticiero sin doble barra. La portada, en dos bloques (verificaciones recientes y
+   el catálogo de Auditorías en imágenes con el filtro en 3 vías); «Verifica» y «Seguimiento», con una sola barra de dos
+   vistas (.nt-vistas), sin emojis. ---------- */
+body.nt-papel .nt-portal.nt-dos { display: block; }
+body.nt-papel .nt-dos > section { margin: 0 0 36px; }
+body.nt-papel .nt-dos .nt-kicker { margin: 0 0 4px; }
+body.nt-papel .nt-ix-lista .nt-ix-ult { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+body.nt-papel .nt-ix-lista .nt-ix-ult time { font-family: 'JetBrains Mono', monospace; }
+body.nt-papel .nt-galeria li[hidden] { display: none; }
+body.nt-papel .f3 { display: grid; gap: 12px; margin: 0 0 20px; padding: 14px 0; border-top: 1px solid var(--ntp-filete); border-bottom: 1px solid var(--ntp-filete); }
+body.nt-papel .f3[hidden] { display: none; }
+body.nt-papel .f3-via { display: grid; gap: 6px; min-width: 0; }
+body.nt-papel .f3-et { margin: 0; font: 700 14px/1.4 'JetBrains Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ntp-gris); }
+body.nt-papel .f3-bs { display: flex; flex-wrap: wrap; gap: 8px; }
+body.nt-papel .f3-b { min-height: 44px; padding: 8px 14px; border: 1px solid var(--ntp-tinta); border-radius: 0; background: transparent; color: var(--ntp-tinta); font: 500 16px 'Inter', system-ui, sans-serif; cursor: pointer; }
+body.nt-papel .f3-b:hover, body.nt-papel .f3-b:focus-visible { background: var(--ntp-crema); }
+body.nt-papel .f3-b[aria-pressed="true"] { background: var(--ntp-tinta); color: var(--ntp-papel); font-weight: 700; }
+body.nt-papel .f3-q { width: 100%; max-width: 520px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--ntp-tinta); border-radius: 0; background: #ffffff; color: var(--ntp-tinta); font: 400 16px 'Inter', system-ui, sans-serif; box-sizing: border-box; }
+body.nt-papel .f3-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0; font-size: 16px; color: var(--ntp-tinta); }
+body.nt-papel .f3-limpiar { min-height: 44px; padding: 8px 16px; border: 1px solid var(--ntp-rojo); border-radius: 0; background: transparent; color: var(--ntp-rojo); font: 700 16px 'Inter', system-ui, sans-serif; cursor: pointer; }
+body.nt-papel .f3-limpiar[hidden] { display: none; }
+body.nt-papel .f3-b:focus-visible, body.nt-papel .f3-q:focus-visible, body.nt-papel .f3-limpiar:focus-visible { outline: 2px solid var(--ntp-rojo); outline-offset: 2px; }
+
+.nt-vistas { display: flex; flex-wrap: wrap; gap: 0; margin: 0 0 20px; border-bottom: 2px solid #121212; position: sticky; top: 0; z-index: 5; background: #fcfaf5; }
+.nt-vistas a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; font: 700 16px 'Inter', system-ui, sans-serif; color: #121212; text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+.nt-vistas a:hover { background: #f5efe3; }
+.nt-vistas a[aria-current="page"] { border-bottom-color: #9e1f18; color: #9e1f18; }
+.nt-vistas a:focus-visible { outline: 2px solid #9e1f18; outline-offset: -2px; }
+.nt-vista-ix { margin: 0 0 18px; font-size: 16px; color: #57534e; }
+.nt-vista-ix[hidden] { display: none; }
+.nt-vista-ix a { display: inline-flex; align-items: center; min-height: 44px; color: #121212; }
+.nt-tabs .nt-sec + .nt-sec:not([hidden]) { padding-top: 20px; border-top: 3px double #121212; }
+@media (max-width: 760px) {
+  body.nt-papel .nt-ix-lista .nt-ix-ult { grid-template-columns: minmax(0, 1fr); }
+  .nt-vistas a { flex: 1 1 50%; justify-content: center; padding: 6px 8px; text-align: center; box-sizing: border-box; }
+  body.nt-papel .f3-b { padding: 8px 12px; }
+}

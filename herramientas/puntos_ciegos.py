@@ -26,7 +26,7 @@ import re
 import sys
 import unicodedata
 
-PAGINA = 'noticias-verifica.html#puntos-ciegos'
+PAGINA = 'noticias-seguimiento.html#puntos-ciegos'
 AL_MOMENTO = 'noticias-al-momento-%s.html'
 
 REGLAS = [

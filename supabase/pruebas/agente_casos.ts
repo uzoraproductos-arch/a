@@ -269,7 +269,7 @@ export function casos(b: Base): [string, () => void | Promise<void>][] {
     }],
     ["recomendar_herramienta: la página que toca, sin un solo número y sin repetir el tema", () => {
       igual(new Set(CATALOGO_HERRAMIENTAS.map((x) => x.id)).size, CATALOGO_HERRAMIENTAS.length, "ningún id repetido");
-      igual(CATALOGO_HERRAMIENTAS.filter((x) => x.tipo === "auditoria").length, 32, "las Auditorías en imágenes, todas");
+      igual(CATALOGO_HERRAMIENTAS.filter((x) => x.tipo === "auditoria").length, 38, "las Auditorías en imágenes, todas");
       for (const x of CATALOGO_HERRAMIENTAS) {
         cierto(/^[a-z-]+$/.test(x.id) && /^[a-z0-9-]+\.html(#[a-z0-9-]+)?$/.test(x.pag) && x.tit && x.que, "entrada mal formada: " + x.id);
         cierto(!x.dim || DIMENSIONES[x.dim], "dimensión que no existe: " + x.id);

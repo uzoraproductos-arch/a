@@ -29,16 +29,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261216a">
-  <script src="assets/auditor/js/iconos.js?v=20261216a"></script>
-  <script src="assets/auditor/js/acceso.js?v=20261216a"></script>
-  <script src="assets/auditor/js/tokens.js?v=20261216a"></script>
-  <script src="assets/auditor/js/volver-auditor.js?v=20261216a" defer></script>
-  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261216a">
-  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261216a">
-  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261216a">
-  <link rel="stylesheet" href="assets/auditor/css/columnas.css?v=20261216a">
-  <link rel="stylesheet" href="assets/auditor/css/noticias.css?v=20261216a">
+  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261216b">
+  <script src="assets/auditor/js/iconos.js?v=20261216b"></script>
+  <script src="assets/auditor/js/acceso.js?v=20261216b"></script>
+  <script src="assets/auditor/js/tokens.js?v=20261216b"></script>
+  <script src="assets/auditor/js/volver-auditor.js?v=20261216b" defer></script>
+  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261216b">
+  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261216b">
+  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261216b">
+  <link rel="stylesheet" href="assets/auditor/css/columnas.css?v=20261216b">
+  <link rel="stylesheet" href="assets/auditor/css/noticias.css?v=20261216b">
 </head>
 <body data-pagina="apartado" class="nt-papel nt-papel-int">
   <!--carcasa-->
@@ -198,39 +198,25 @@
         <h2 class="sr-only" id="diario-tit">Auditavisión Noticias</h2>
         <div class="apartado-bloque">
         <div class="nt-diario nt-sin-cabezal">
-<nav class="nt-barra" aria-label="Secciones de esta página y las otras dos de Noticias">
-    <a href="#portada" data-nt-tab="portada"><span aria-hidden="true">🗞️</span> Portada</a>
-    <a href="#al-momento" data-nt-tab="al-momento"><span aria-hidden="true">📰</span> Noticias</a>
-    <a href="#columnas" data-nt-tab="columnas"><span aria-hidden="true">✒️</span> Opinión</a>
-    <a href="#replica" data-nt-tab="replica"><span aria-hidden="true">✉️</span> Réplica y postura</a>
-    <a class="nt-barra-otra" href="noticias-verifica.html"><span aria-hidden="true">⚖️</span> Verifica una noticia →</a>
-    <a class="nt-barra-otra" href="noticias-seguimiento.html"><span aria-hidden="true">🔔</span> Seguimiento →</a>
-    <a class="nt-barra-otra" href="periodismo-en-riesgo.html"><span aria-hidden="true">🛡️</span> Periodismo en riesgo →</a>
+<nav class="nt-vistas" aria-label="Secciones de esta página">
+    <a href="#portada" data-nt-ver="portada">Portada</a>
+    <a href="#al-momento" data-nt-ver="al-momento">Noticias</a>
+    <a href="#columnas" data-nt-ver="columnas">Opinión</a>
 </nav>
-<section class="nt-sec nt-sec-portada" id="portada" aria-labelledby="portada-tit">
+<section class="nt-sec nt-sec-portada" id="portada" data-nt-vista="portada" aria-labelledby="portada-tit">
   <header class="nt-sec-cab"><h2 class="nt-tit" id="portada-tit"><span aria-hidden="true">🗞️</span> Portada</h2>
   <p class="nt-entrada">Lo más reciente, en corto: la noticia principal, lo que está pasando «Al momento» y lo último de la Columna.</p></header>
 <div id="noticiasPortada" class="nt-portada-raiz"><noscript><p>La portada necesita JavaScript.</p></noscript></div>
 </section>
-<section class="nt-sec" id="al-momento" aria-labelledby="al-momento-tit">
+<section class="nt-sec" id="al-momento" data-nt-vista="al-momento" aria-labelledby="al-momento-tit">
   <header class="nt-sec-cab"><h2 class="nt-tit" id="al-momento-tit"><span aria-hidden="true">📰</span> Noticias: lo que pasó y lo que consta</h2>
   <p class="nt-entrada">Notas breves del día y el cotejo de lo que circula en redes, afirmación por afirmación. Aquí no opinamos: decimos qué consta en el documento oficial, qué tiene matices y qué falta probar.</p></header>
 <div id="noticiasDiario" class="col-diario"><noscript><p>Las noticias necesitan JavaScript.</p></noscript></div>
 </section>
-<section class="nt-sec nt-sec-opinion" id="columnas" aria-labelledby="columnas-tit">
+<section class="nt-sec nt-sec-opinion" id="columnas" data-nt-vista="columnas" aria-labelledby="columnas-tit">
   <header class="nt-sec-cab"><h2 class="nt-tit" id="columnas-tit"><span aria-hidden="true">✒️</span> La Columna del Erario: nuestra opinión</h2>
   <p class="nt-entrada">Aquí sí argumentamos: lo que pensamos del uso del dinero público y por qué, siempre parados en un documento. Personajes, hechos e historia que vale la pena conocer.</p></header>
 <div id="columnasDiario" class="col-diario col-opinion"><noscript><p>Las columnas necesitan JavaScript.</p></noscript></div>
-</section>
-<section class="nt-sec" id="replica" aria-labelledby="replica-tit">
-  <header class="nt-sec-cab"><h2 class="nt-tit" id="replica-tit"><span aria-hidden="true">✉️</span> Réplica y postura</h2>
-  <p class="nt-entrada">Quien es aludido puede responder, y lo que la parte aludida dijo en su propio documento se publica en sus palabras.</p></header>
-<div class="nt-dos">
-  <div class="nt-caja"><h3 class="nt-sub">✉️ La réplica</h3><p>La pide quien considera que un dato nuestro sobre él es inexacto o falso. Se publica gratis, íntegra y sin comentarios, en la misma nota o columna, y si prueba un error nuestro va además a la <a href="herramienta-inspector-pregunta.html?q=fe%20de%20erratas&amp;modo=inspector&amp;abre=comunidad-erratas.html">fe de erratas</a>.</p><p><a class="nt-btn" href="herramienta-inspector-pregunta.html?q=C%C3%B3mo%20ejercer%20tu%20derecho%20de%20r%C3%A9plica&amp;modo=periodista&amp;abre=derecho-de-replica.html">Cómo ejercer tu derecho de réplica</a></p></div>
-  <div class="nt-caja"><h3 class="nt-sub">🗣️ La postura</h3><p>Lo que la institución o la persona aludida dijo en su propio documento: un comunicado, una respuesta oficial, una tarjeta informativa. Va con su liga y en sus palabras, y no la calificamos.</p></div>
-</div>
-<h3 class="nt-sub">Las que hemos recibido</h3>
-<div class="col-replicas" id="columnasReplicas"><noscript><p>La lista de réplicas necesita JavaScript.</p></noscript></div>
 </section>
 <aside class="nt-puente nt-colofon" aria-label="El modo Periodista y los servicios">
   <div class="nt-pu-modo">
@@ -248,9 +234,9 @@
     <p class="nt-acciones"><a class="nt-btn nt-btn-sec" href="herramienta-inspector-pregunta.html?q=%F0%9F%91%A4%20Servicios%20para%20periodismo&amp;modo=inspector&amp;abre=servicios-tu-perfil.html">👤 Servicios para periodismo</a> <a class="nt-btn nt-btn-sec" href="herramienta-inspector-pregunta.html?q=%F0%9F%93%9D%20Solicita%20una%20cotizaci%C3%B3n&amp;modo=inspector&amp;abre=servicios-cotiza.html">📝 Solicita una cotización</a></p>
     <p class="nt-pie">Leer, verificar y seguir un caso aquí es gratis. Lo de pago es el trabajo a la medida, y nunca cambia lo que publicamos.</p>
   </div>
-  <p class="nt-col-ligas"><span>También en el Noticiero:</span> <a href="garantias.html">Garantías cívicas</a> <span aria-hidden="true">·</span> <a href="periodismo-en-riesgo.html">Periodismo en riesgo</a> <span aria-hidden="true">·</span> <a href="noticias-auditavision.html#replica">Réplica y postura</a> <span aria-hidden="true">·</span> <a href="noticias-verifica.html#metodo">Cómo trabajamos</a></p>
+  <p class="nt-col-ligas"><span>También en el Noticiero:</span> <a href="noticias-verifica.html#hemeroteca">Hemeroteca</a> <span aria-hidden="true">·</span> <a href="noticias-verifica.html#metodo">Cómo trabajamos</a> <span aria-hidden="true">·</span> <a href="noticias-verifica.html#replica">Réplica y postura</a> <span aria-hidden="true">·</span> <a href="garantias.html">Garantías cívicas</a> <span aria-hidden="true">·</span> <a href="periodismo-en-riesgo.html">Periodismo en riesgo</a></p>
 </aside>
-<script type="application/json" id="noticiasDatos">{"agenda": [{"m": 1, "d": 30, "que": "Informe trimestral de Hacienda (octubre a diciembre)", "quien": "SHCP al Congreso", "ley": "LFPRH, art. 107, fr. I", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPRH.pdf", "cuenta": "30 días naturales después del cierre del trimestre"}, {"m": 2, "d": 20, "que": "Informe General e informes individuales de la Cuenta Pública (tercera entrega)", "quien": "ASF a la Cámara de Diputados", "ley": "LFRCF, arts. 33 y 35", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFRCF.pdf"}, {"m": 4, "d": 1, "que": "Precriterios: objetivos y escenarios para el presupuesto del año siguiente", "quien": "SHCP al Congreso", "ley": "LFPRH, art. 42, fr. I", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPRH.pdf"}, {"m": 4, "d": 30, "que": "Cuenta Pública del año anterior: lo que de verdad se gastó", "quien": "Ejecutivo a la Cámara de Diputados", "ley": "Constitución, art. 74, fr. VI", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf"}, {"m": 4, "d": 30, "que": "Informe trimestral de Hacienda (enero a marzo)", "quien": "SHCP al Congreso", "ley": "LFPRH, art. 107, fr. I", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPRH.pdf", "cuenta": "30 días naturales después del cierre del trimestre"}, {"m": 5, "d": 1, "que": "Informe semestral: cómo van las observaciones de la ASF", "quien": "ASF a la Cámara de Diputados", "ley": "LFRCF, art. 38", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFRCF.pdf"}, {"m": 6, "d": 30, "que": "Estructura programática del presupuesto que viene", "quien": "SHCP a la Cámara de Diputados", "ley": "LFPRH, art. 42, fr. II", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPRH.pdf"}, {"m": 6, "ult": true, "que": "Informes individuales de auditoría (primera entrega)", "quien": "ASF a la Cámara de Diputados", "ley": "LFRCF, art. 35", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFRCF.pdf"}, {"m": 7, "d": 30, "que": "Informe trimestral de Hacienda (abril a junio)", "quien": "SHCP al Congreso", "ley": "LFPRH, art. 107, fr. I", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPRH.pdf", "cuenta": "30 días naturales después del cierre del trimestre"}, {"m": 9, "d": 8, "que": "Paquete Económico: Ley de Ingresos, Presupuesto de Egresos y Criterios", "quien": "Ejecutivo al Congreso", "ley": "Constitución, art. 74, fr. IV; LFPRH, art. 42, fr. III", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf", "nota": "El año en que cambia el Presidente, a más tardar el 15 de noviembre (Constitución, art. 74, fr. IV)."}, {"m": 10, "d": 20, "que": "Diputados aprueban la Ley de Ingresos", "quien": "Cámara de Diputados", "ley": "LFPRH, art. 42, fr. IV", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPRH.pdf"}, {"m": 10, "d": 30, "que": "Informe trimestral de Hacienda (julio a septiembre)", "quien": "SHCP al Congreso", "ley": "LFPRH, art. 107, fr. I", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPRH.pdf", "cuenta": "30 días naturales después del cierre del trimestre"}, {"m": 10, "ult": true, "que": "Informes individuales de auditoría (segunda entrega)", "quien": "ASF a la Cámara de Diputados", "ley": "LFRCF, art. 35", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFRCF.pdf"}, {"m": 10, "d": 31, "que": "El Senado aprueba la Ley de Ingresos", "quien": "Cámara de Senadores", "ley": "LFPRH, art. 42, fr. IV", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPRH.pdf"}, {"m": 11, "d": 1, "que": "Informe semestral: cómo van las observaciones de la ASF", "quien": "ASF a la Cámara de Diputados", "ley": "LFRCF, art. 38", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFRCF.pdf"}, {"m": 11, "d": 15, "que": "Diputados aprueban el Presupuesto de Egresos", "quien": "Cámara de Diputados", "ley": "Constitución, art. 74, fr. IV; LFPRH, art. 42, fr. V", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf"}], "mesa": [{"id": "presupuesto", "t": "💰 Presupuesto y Paquete Económico", "q": "presupuesto de egresos Hacienda México"}, {"id": "deuda", "t": "📉 Deuda pública", "q": "deuda pública México Hacienda"}, {"id": "asf", "t": "🔎 Auditoría Superior", "q": "Auditoría Superior de la Federación"}, {"id": "impuestos", "t": "🧾 Impuestos y SAT", "q": "SAT recaudación impuestos México"}, {"id": "contratos", "t": "📑 Contratos y licitaciones", "q": "licitación adjudicación directa gobierno México"}, {"id": "empresas", "t": "🛢️ Pemex y CFE", "q": "Pemex CFE finanzas deuda"}, {"id": "salud", "t": "🏥 IMSS, ISSSTE y salud", "q": "IMSS ISSSTE presupuesto"}, {"id": "estados", "t": "🗺️ Estados y municipios", "q": "participaciones federales estados municipios"}, {"id": "medios", "t": "📰 Lo que publican los medios", "q": "finanzas públicas en los medios que seguimos por nombre"}], "bandeja": "docs/noticias/bandeja.json", "medios": [{"n": "Animal Político", "d": "animalpolitico.com"}, {"n": "La Jornada", "d": "jornada.com.mx"}, {"n": "El Financiero", "d": "elfinanciero.com.mx"}, {"n": "El Informador", "d": "informador.mx"}, {"n": "Latinus", "d": "latinus.us"}, {"n": "El Economista", "d": "eleconomista.com.mx"}, {"n": "Proceso", "d": "proceso.com.mx"}, {"n": "Expansión", "d": "expansion.mx"}], "temasMedios": "presupuesto OR deuda OR \"Auditoría Superior\" OR licitación OR Hacienda OR desvío"}</script>
+<script type="application/json" id="noticiasDatos">{"agenda": [{"m": 1, "d": 30, "que": "Informe trimestral de Hacienda (octubre a diciembre)", "quien": "SHCP al Congreso", "ley": "LFPRH, art. 107, fr. I", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPRH.pdf", "cuenta": "30 días naturales después del cierre del trimestre"}, {"m": 2, "d": 20, "que": "Informe General e informes individuales de la Cuenta Pública (tercera entrega)", "quien": "ASF a la Cámara de Diputados", "ley": "LFRCF, arts. 33 y 35", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFRCF.pdf"}, {"m": 4, "d": 1, "que": "Precriterios: objetivos y escenarios para el presupuesto del año siguiente", "quien": "SHCP al Congreso", "ley": "LFPRH, art. 42, fr. I", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPRH.pdf"}, {"m": 4, "d": 30, "que": "Cuenta Pública del año anterior: lo que de verdad se gastó", "quien": "Ejecutivo a la Cámara de Diputados", "ley": "Constitución, art. 74, fr. VI", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf"}, {"m": 4, "d": 30, "que": "Informe trimestral de Hacienda (enero a marzo)", "quien": "SHCP al Congreso", "ley": "LFPRH, art. 107, fr. I", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPRH.pdf", "cuenta": "30 días naturales después del cierre del trimestre"}, {"m": 5, "d": 1, "que": "Informe semestral: cómo van las observaciones de la ASF", "quien": "ASF a la Cámara de Diputados", "ley": "LFRCF, art. 38", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFRCF.pdf"}, {"m": 6, "d": 30, "que": "Estructura programática del presupuesto que viene", "quien": "SHCP a la Cámara de Diputados", "ley": "LFPRH, art. 42, fr. II", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPRH.pdf"}, {"m": 6, "ult": true, "que": "Informes individuales de auditoría (primera entrega)", "quien": "ASF a la Cámara de Diputados", "ley": "LFRCF, art. 35", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFRCF.pdf"}, {"m": 7, "d": 30, "que": "Informe trimestral de Hacienda (abril a junio)", "quien": "SHCP al Congreso", "ley": "LFPRH, art. 107, fr. I", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPRH.pdf", "cuenta": "30 días naturales después del cierre del trimestre"}, {"m": 9, "d": 8, "que": "Paquete Económico: Ley de Ingresos, Presupuesto de Egresos y Criterios", "quien": "Ejecutivo al Congreso", "ley": "Constitución, art. 74, fr. IV; LFPRH, art. 42, fr. III", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf", "nota": "El año en que cambia el Presidente, a más tardar el 15 de noviembre (Constitución, art. 74, fr. IV)."}, {"m": 10, "d": 20, "que": "Diputados aprueban la Ley de Ingresos", "quien": "Cámara de Diputados", "ley": "LFPRH, art. 42, fr. IV", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPRH.pdf"}, {"m": 10, "d": 30, "que": "Informe trimestral de Hacienda (julio a septiembre)", "quien": "SHCP al Congreso", "ley": "LFPRH, art. 107, fr. I", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPRH.pdf", "cuenta": "30 días naturales después del cierre del trimestre"}, {"m": 10, "ult": true, "que": "Informes individuales de auditoría (segunda entrega)", "quien": "ASF a la Cámara de Diputados", "ley": "LFRCF, art. 35", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFRCF.pdf"}, {"m": 10, "d": 31, "que": "El Senado aprueba la Ley de Ingresos", "quien": "Cámara de Senadores", "ley": "LFPRH, art. 42, fr. IV", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPRH.pdf"}, {"m": 11, "d": 1, "que": "Informe semestral: cómo van las observaciones de la ASF", "quien": "ASF a la Cámara de Diputados", "ley": "LFRCF, art. 38", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFRCF.pdf"}, {"m": 11, "d": 15, "que": "Diputados aprueban el Presupuesto de Egresos", "quien": "Cámara de Diputados", "ley": "Constitución, art. 74, fr. IV; LFPRH, art. 42, fr. V", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf"}], "mesa": [{"id": "presupuesto", "t": "💰 Presupuesto y Paquete Económico", "q": "presupuesto de egresos Hacienda México"}, {"id": "deuda", "t": "📉 Deuda pública", "q": "deuda pública México Hacienda"}, {"id": "asf", "t": "🔎 Auditoría Superior", "q": "Auditoría Superior de la Federación"}, {"id": "impuestos", "t": "🧾 Impuestos y SAT", "q": "SAT recaudación impuestos México"}, {"id": "contratos", "t": "📑 Contratos y licitaciones", "q": "licitación adjudicación directa gobierno México"}, {"id": "empresas", "t": "🛢️ Pemex y CFE", "q": "Pemex CFE finanzas deuda"}, {"id": "salud", "t": "🏥 IMSS, ISSSTE y salud", "q": "IMSS ISSSTE presupuesto"}, {"id": "estados", "t": "🗺️ Estados y municipios", "q": "participaciones federales estados municipios"}, {"id": "medios", "t": "📰 Lo que publican los medios", "q": "finanzas públicas en los medios que seguimos por nombre"}], "bandeja": "docs/noticias/bandeja.json", "medios": [{"n": "Animal Político", "d": "animalpolitico.com"}, {"n": "La Jornada", "d": "jornada.com.mx"}, {"n": "El Financiero", "d": "elfinanciero.com.mx"}, {"n": "El Informador", "d": "informador.mx"}, {"n": "Latinus", "d": "latinus.us"}, {"n": "El Economista", "d": "eleconomista.com.mx"}, {"n": "Proceso", "d": "proceso.com.mx"}, {"n": "Expansión", "d": "expansion.mx"}], "temasMedios": "presupuesto OR deuda OR \"Auditoría Superior\" OR licitación OR Hacienda OR desvío", "mudadas": {"ids": {"verifica": "noticias-verifica.html", "hemeroteca": "noticias-verifica.html", "mesa": "noticias-verifica.html", "metodo": "noticias-verifica.html", "replica": "noticias-verifica.html", "seguir": "noticias-seguimiento.html", "puntos-ciegos": "noticias-seguimiento.html", "promesas": "noticias-seguimiento.html", "agenda": "noticias-seguimiento.html", "propon": "noticias-verifica.html", "seguimientos": "noticias-seguimiento.html"}, "prefijos": [["ciego-", "noticias-seguimiento.html"], ["promesa-", "noticias-seguimiento.html"]]}}</script>
 </div>
         </div>
       </section>
@@ -263,13 +249,13 @@
       <a class="apartado-volver apartado-indice" href="indice.html">🗂️ Índice general</a>
       <a class="apartado-volver" href="aviso-de-privacidad.html">🔒 Aviso de privacidad</a>
       <a class="apartado-volver" href="derecho-de-replica.html">✉️ Derecho de réplica</a>
-      <span class="apartado-pie-txt">Auditavisión · Toda cifra lleva su fuente oficial. Versión publicada: <b>20261216a</b></span>
+      <span class="apartado-pie-txt">Auditavisión · Toda cifra lleva su fuente oficial. Versión publicada: <b>20261216b</b></span>
     </div>
   </footer>
 
-  <script src="assets/auditor/js/apartados.js?v=20261216a"></script>
-  <script src="assets/auditor/js/comunidad.js?v=20261216a"></script>
-  <script src="assets/auditor/js/columnas.js?v=20261216a"></script>
-  <script src="assets/auditor/js/noticias.js?v=20261216a"></script>
+  <script src="assets/auditor/js/apartados.js?v=20261216b"></script>
+  <script src="assets/auditor/js/comunidad.js?v=20261216b"></script>
+  <script src="assets/auditor/js/columnas.js?v=20261216b"></script>
+  <script src="assets/auditor/js/noticias.js?v=20261216b"></script>
 </body>
 </html>

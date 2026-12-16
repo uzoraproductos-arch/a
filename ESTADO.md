@@ -5,7 +5,7 @@ historia completa de cada decisión en [CONTEXT.md](CONTEXT.md), que pasa de
 7,000 renglones: aquí va solo lo que necesitas para no repetir trabajo ni
 pisar el de otro. **Se actualiza en el mismo commit que cambia lo que dice.**
 
-Última actualización: 16-12-2026 · sello `20261216a` · rama `claude/funny-turing-imtm54`.
+Última actualización: 16-12-2026 · sello `20261216b` · rama `claude/funny-turing-imtm54`.
 
 ## Antes de empezar y antes de empujar
 
@@ -41,6 +41,7 @@ que necesita navegador.
 
 ## Lo último que entró
 
+- **16-12-2026, sello 20261216b.** **Ronda 99D: el Noticiero sin doble barra, «Nueva auditoría» y la Oleada 1.** La portada del Noticiero queda en dos bloques bajo el Verificador (verificaciones recientes y el catálogo de Auditorías en imágenes, con filtro por modo, tema y palabra); «Verifica» y «Seguimiento» comparten una barra de dos vistas, sin emojis; ninguna liga pública del Noticiero lleva ya a `noticias-auditavision.html`, que sigue viva. Seis Auditorías en imágenes nuevas, armadas con la base (38 en total), con su expediente, su miniatura, su diapositiva, sus preguntas y su dimensión del Planisferio (la judicial ya tiene banda). Pendiente dicho al autor: las columnas de opinión y los cotejos de «Verificado» solo viven en el formato anterior.
 - **16-12-2026, sello 20261216a.** **Ronda 99C: el Noticiero, fusionado, con el Verificador al frente.** El cabezal queda en tres destinos (Portada e investigaciones, Verifica y da seguimiento, Archivo y Mi portafolio), con un solo botón al Auditor en modo Periodista y un solo «Seguir Canal de WhatsApp». Arriba va la banda «Verifica una noticia»; la primera plana junta la investigación destacada con «Lo último, verificado», y su rotador alterna verificaciones e investigaciones; las Auditorías en imágenes son el cuerpo de investigaciones, cada una con su expediente y «Guardar en mi portafolio». Las cuatro columnas de secciones pasan a dos bloques, y Garantías cívicas y Periodismo en riesgo quedan como ligas del colofón. Cuarta excepción de `DIRECTAS`: del Noticiero al Centro de Investigaciones. El modo Periodista habla de verificación, Auditorías en imágenes y Noticiero. Ninguna dirección se borró ni cambió.
 - **14-12-2026, sello 20261214a.** **Ronda 99B: la nota «Al momento» del «bono navideño» de los diputados.** Coteja lo que circula contra el Manual de remuneraciones 2026, el Anexo 23.3.4 del PEF 2026 y la Constitución (arts. 52, 66 y 127): la dieta y el aguinaldo de 40 días ya estaban fijados; los 15 millones son solo el bono extra por las 500 curules, y ese bono va `pendiente` (falta el acuerdo y el contrato). Dos preguntas nuevas en el banco del Auditor. Detalle en AGENTS.md, Ronda 99B.
 - **13-12-2026, sello 20261213g.** **Ronda 99: el Canal de WhatsApp encendido y «Copiar para Canal de WhatsApp» en la Redacción.** `CANAL_WHATSAPP` trae la liga del canal del autor: «Seguir Canal de WhatsApp» sale en el Noticiero, en Comunidad y al pie de las 32 Auditorías en imágenes (en ellas, solo ese botón y el sello). En la hoja «Redacción» del panel, la nota publicada y el borrador que pasa el candado llevan un botón que copia al portapapeles el mensaje para el canal, armado solo con lo guardado de la nota y la liga pública del Noticiero; la plataforma no envía nada a WhatsApp. La barra lateral de 296 px ya venía de la Ronda 98C.

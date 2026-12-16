@@ -194,7 +194,7 @@ FICHAS = {
              'herramienta-inspector-nota.html', 'Gratis'),
             ('📌', 'La memoria de promesas', 'Cada cifra que anuncia un gobierno, seguida al Presupuesto, la Cuenta Pública y la ASF.',
              'noticias-seguimiento.html#promesas', 'Gratis'),
-            ('👁️', 'Los puntos ciegos', 'Lo que las notas suelen esconder, en reglas que el verificador aplica solo.', 'noticias-verifica.html#puntos-ciegos', 'Gratis'),
+            ('👁️', 'Los puntos ciegos', 'Lo que las notas suelen esconder, en reglas que el verificador aplica solo.', 'noticias-seguimiento.html#puntos-ciegos', 'Gratis'),
             ('🗂️', 'Los expedientes de control interno', 'Cada gran investigación con su bitácora, lo que sigue y lo que falta, al día cada mañana.',
              'expedientes-investigacion.html', 'Nuevo'),
         ],

@@ -154,6 +154,31 @@ AUDITORIAS = [
      'Ilustración de un hospital público junto a una balanza: en un platillo, un reloj de arena y una caja fuerte con monedas; en el otro, una pila de expedientes',
      '🏥 Salud y pensiones · Comunicado e Informe del IMSS', 'El IMSS y su viabilidad: lo guardado frente al pasivo laboral',
      '¿Hasta cuándo alcanza el dinero del IMSS, qué parte de lo guardado ya tiene destino y cuánto debe a su propio personal?'),
+    # Ronda 99D (16-12-2026): la Oleada 1, seis investigaciones armadas con la base (auditorias_base.py). Ilustraciones del autor.
+    ('riesgo-penal-compliance', 'assets/auditor/img/showcase_riesgo_penal_compliance.jpg', 'Ilustración generada con IA',
+     'Ilustración de una balanza frente a una ciudad de oficinas: en un platillo, expedientes atados y un escudo; en el otro, la maqueta de un edificio',
+     '🔎 Riesgo penal económico · Códigos y leyes federales', 'Empresas ante la ley penal: EFOS/EDOS, lavado y compliance',
+     '¿Por qué delitos puede responder penalmente una empresa, qué penas escribe la ley y qué cambia tener un programa de cumplimiento?'),
+    ('congreso-remuneraciones', 'assets/auditor/img/showcase_congreso_remuneraciones.jpg', 'Ilustración generada con IA',
+     'Ilustración de un salón de sesiones vacío, con curules en semicírculo, y al frente un libro de cuentas abierto, un sobre y una lupa',
+     '🏛️ Cámara de Diputados · Manual de remuneraciones y Presupuesto', 'Dietas, aguinaldo y bonos en la Cámara de Diputados',
+     '¿Cuánto recibe una diputación de dieta y de aguinaldo según los documentos, y qué parte del «bono» que circuló sigue sin documento?'),
+    ('poder-judicial-cuentas', 'assets/auditor/img/showcase_poder_judicial_cuentas.jpg', 'Ilustración generada con IA',
+     'Ilustración de un patio de columnas de piedra con una mesa de mármol: un mazo, expedientes atados y una balanza',
+     '⚖️ Poder Judicial · Presupuesto, Diario Oficial e INEGI', 'El Poder Judicial: presupuesto, fideicomisos y cuentas',
+     '¿Cuánto dinero tiene el Poder Judicial, qué resuelve con él y qué falta por documentar de sus fideicomisos?'),
+    ('semaforo-deuda-estados', 'assets/auditor/img/showcase_semaforo_deuda_estados.jpg', 'Ilustración generada con IA',
+     'Ilustración de un mapa de México en relieve sobre una mesa de planos, con alfileres de colores, compases y pilas de expedientes',
+     '🗺️ Deuda local · Sistema de Alertas de la SHCP', 'Semáforo de deuda en estados y municipios',
+     '¿Qué mide el semáforo de deuda de Hacienda, con qué límites se pinta cada color y cuántos estados y municipios están en cada uno?'),
+    ('impuesto-predial-mexico', 'assets/auditor/img/showcase_impuesto_predial_mexico.jpg', 'Ilustración generada con IA',
+     'Ilustración de tres fachadas juntas, una casa colonial, un edificio de departamentos y una casa moderna, sobre un plano con una lupa y una regla',
+     '🧾 Impuesto predial · Leyes de ingresos municipales', 'El impuesto predial en México: municipios frente a frente',
+     '¿Por qué el predial no se cobra igual en todos los municipios, y qué descuentos y recargos escribe cada Ley de Ingresos?'),
+    ('obras-alerta-ambiental', 'assets/auditor/img/showcase_obras_alerta_ambiental.jpg', 'Ilustración generada con IA',
+     'Ilustración partida en dos: de un lado, un viaducto en obra con grúas y planos; del otro, un manglar con garzas; una lupa sobre la línea que los separa',
+     '🌎 Ambiente y obra pública · SEMARNAT, PROFEPA y ASF', 'Obras con alerta ambiental: quién las paga y quién vigila',
+     '¿Qué obras tienen una alerta ambiental, se hacen con dinero público o privado y qué vigila la PROFEPA?'),
 ]
 
 
@@ -167,6 +192,8 @@ TEMAS = [
     ('🔎', 'Antilavado, fraude y contratos con la lista 69-B', ['antilavado-inmobiliario', 'fraude-mexico', 'contratos-69b']),
     ('🧾', 'Reforma fiscal, publicidad oficial y ambiente', ['reforma-fiscal-2027', 'publicidad-oficial', 'crisis-ambiental']),
     ('🏥', 'Salud, salario e impuestos', ['imss-bienestar-proveedores', 'salario-recaudacion', 'imss-viabilidad-2035']),
+    ('🏛️', 'Poderes, deuda local, predial y riesgo penal', ['riesgo-penal-compliance', 'congreso-remuneraciones', 'poder-judicial-cuentas',
+                                                           'semaforo-deuda-estados', 'impuesto-predial-mexico', 'obras-alerta-ambiental']),
 ]
 
 # Ronda 62B: el lote nuevo se listaba solo al pie de sus propias páginas (candado del autor: en las 23 anteriores solo
@@ -188,14 +215,30 @@ CANALES = [
     ('megaobras', 'Megaobras y seguimiento', 'edificio',
      ['inversion-megaobras', 'tren-maya', 'dos-bocas', 'aifa', 'tren-toluca', 'megafarmacia', 'agronitrogenados', 'fertinal',
       'estela-luz', 'refineria-tula', 'enciclomedia']),
-    ('seguridad', 'Seguridad, Defensa y Justicia', 'escudo', ['bunker-garcia-luna']),
-    ('ambiente', 'Ecocidios, Agua y Ambiente', 'hoja', ['guaymas-gas', 'crisis-ambiental']),
+    ('seguridad', 'Seguridad, Defensa y Justicia', 'escudo', ['bunker-garcia-luna', 'poder-judicial-cuentas']),
+    ('ambiente', 'Ecocidios, Agua y Ambiente', 'hoja', ['guaymas-gas', 'crisis-ambiental', 'obras-alerta-ambiental']),
     ('contratos', 'Contratos, 69-B y Compras públicas', 'factura', ['ine-contratos', 'medicamentos-imss', 'contratos-69b', 'publicidad-oficial']),
     ('deuda', 'Deuda, Presupuesto y Salud', 'panel',
-     ['deuda-soberana', 'deuda-congreso-2027', 'ramo-33', 'lego-cienega', 'fobaproa', 'farac-carretero', 'seguro-popular', 'imss-bienestar-proveedores', 'imss-viabilidad-2035']),
-    ('antilavado', 'Antilavado (LFPIORPI), Fiscal y Fraude', 'lupa', ['huachicol-fiscal', 'antilavado-inmobiliario', 'fraude-mexico', 'reforma-fiscal-2027', 'salario-recaudacion']),
+     ['deuda-soberana', 'deuda-congreso-2027', 'ramo-33', 'lego-cienega', 'fobaproa', 'farac-carretero', 'seguro-popular', 'imss-bienestar-proveedores', 'imss-viabilidad-2035',
+      'congreso-remuneraciones', 'semaforo-deuda-estados']),
+    ('antilavado', 'Antilavado (LFPIORPI), Fiscal y Fraude', 'lupa', ['huachicol-fiscal', 'antilavado-inmobiliario', 'fraude-mexico', 'reforma-fiscal-2027', 'salario-recaudacion',
+      'riesgo-penal-compliance', 'impuesto-predial-mexico']),
 ]
 CENTRO = 'expedientes-investigacion.html'
+
+# Ronda 99D (16-12-2026): el modo principal del Auditor de cada investigación, para el filtro del Noticiero y el catálogo
+# del agente lector. Las de la Oleada 1 lo traen dicho por el autor (MODO_PRINCIPAL); las demás toman el de su canal
+# (MODO_CANAL), que es lectura nuestra. El modo cambia la forma de leerla, nunca sus datos.
+MODO_CANAL = {'megaobras': 'inspector', 'seguridad': 'periodista', 'ambiente': 'ambientalista', 'contratos': 'inspector',
+              'deuda': 'ciudadano', 'antilavado': 'inspector'}
+MODO_PRINCIPAL = {'riesgo-penal-compliance': 'inspector', 'congreso-remuneraciones': 'periodista', 'poder-judicial-cuentas': 'periodista',
+                  'semaforo-deuda-estados': 'inspector', 'impuesto-predial-mexico': 'ciudadano', 'obras-alerta-ambiental': 'ambientalista'}
+
+
+def modo_de(id_):
+    """El modo principal del Auditor para una investigación."""
+    return MODO_PRINCIPAL.get(id_) or MODO_CANAL[canal_de(id_)[0]]
+
 
 
 def _valida_canales():
@@ -691,6 +734,13 @@ AUDITORIA_SERVICIO = {
                             '¿Me conviene el RESICO o actividad empresarial?', False),
     'salario-recaudacion': ('simulacion', 'Haz la cuenta de tu sueldo: lo que te retienen y a dónde va.', 'Dame mi estado de cuenta cívico', False),
     'imss-viabilidad-2035': ('simulacion', 'Haz la cuenta de tu nómina: lo que tú y tu patrón aportan al IMSS.', 'Dame mi estado de cuenta cívico', False),
+    # Ronda 99D: la Oleada 1.
+    'riesgo-penal-compliance': ('diligencia', 'Revisa si tu proveedor está en la lista del SAT antes de recibirle una factura.', '¿Mi proveedor está en la lista negra del SAT?', True),
+    'congreso-remuneraciones': ('simulacion', 'Haz la cuenta de tu sueldo y ponla junto a la de un cargo público.', 'Dame mi estado de cuenta cívico', False),
+    'poder-judicial-cuentas': ('expediente', _EXP, '¿Qué me entregan si contrato el expediente de investigación?', False),
+    'semaforo-deuda-estados': ('radiografia', _LUGAR, '¿Cuánto debe Jalisco?', False),
+    'impuesto-predial-mexico': ('simulacion', 'Haz la cuenta de tu predial con la ley de tu municipio, si ya está cotejada.', 'Simulador del impuesto predial', False),
+    'obras-alerta-ambiental': ('escenarios', 'Revisa los proyectos con alerta ambiental y de dónde sale su dinero.', 'Auditor ambiental', False),
 }
 AVISO_SENAL = ('Una coincidencia en una lista oficial es una señal para revisar, nunca una acusación ni una sentencia; '
                'tener contratos con el gobierno no es una irregularidad.')
@@ -901,6 +951,12 @@ TEMA_BOT = {
     'imss-bienestar-proveedores': ['imss bienestar y sus proveedores', 'proveedores del imss bienestar', 'contratos del imss bienestar'],
     'salario-recaudacion': ['salario minimo y quien paga los impuestos', 'salario minimo y recaudacion', 'salario minimo y los impuestos'],
     'imss-viabilidad-2035': ['viabilidad del imss', 'viabilidad financiera del imss', 'suficiencia financiera del imss', 'pasivo laboral del imss', 'reservas del imss y el fondo laboral'],
+    'riesgo-penal-compliance': ['empresas ante la ley penal', 'riesgo penal de las empresas', 'efos edos lavado y compliance'],
+    'congreso-remuneraciones': ['dietas aguinaldo y bonos', 'dietas y bonos de los diputados', 'remuneraciones de la camara de diputados'],
+    'poder-judicial-cuentas': ['presupuesto fideicomisos y cuentas del poder judicial', 'cuentas del poder judicial', 'fideicomisos y cuentas del poder judicial'],
+    'semaforo-deuda-estados': ['semaforo de deuda en estados y municipios', 'semaforo de deuda de estados y municipios'],
+    'impuesto-predial-mexico': ['impuesto predial en mexico', 'predial municipios frente a frente', 'predial municipio por municipio'],
+    'obras-alerta-ambiental': ['obras con alerta ambiental', 'obras y concesiones con alerta ambiental', 'proyectos con alerta ambiental y la profepa'],
 }
 
 

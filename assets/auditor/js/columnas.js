@@ -7771,6 +7771,8 @@
   var raizP = document.getElementById('noticiasPortada');
   var raizS = document.getElementById('noticiasSeguimiento');
   var COL = (raiz || raizN) ? '' : 'noticias-auditavision.html';
+  /* Ronda 99D: fuera del diario, una nota «Al momento» se abre en su página propia, no en el formato anterior. */
+  function ligaCol(c) { return (COL && c && c.seccion === 'Al momento') ? 'noticias-al-momento-' + esc(c.id) + '.html' : COL + '#col-' + esc(c.id); }
   var raizH = document.getElementById('noticiasHemeroteca');
   if (!raiz && !raizN && !raizS && !raizH && !document.getElementById('columnasReplicas')) return;
 
@@ -7814,7 +7816,7 @@
       '<h4 class="col-sigo-tit" id="colSigoTit">🔔 Tus seguimientos' + (nuevos ? ' <span class="col-nuevo">' + nuevos + ' con novedades</span>' : '') + '</h4>' +
       (ids.length ? '<ul>' + ids.map(function (id) {
         var c = porId(id), nov = novedad(c);
-        return '<li' + (nov ? ' class="col-sigo-nuevo"' : '') + '><a href="' + COL + '#col-' + esc(id) + '">' + esc(c.titulo) + '</a> <small>' +
+        return '<li' + (nov ? ' class="col-sigo-nuevo"' : '') + '><a href="' + ligaCol(c) + '">' + esc(c.titulo) + '</a> <small>' +
           (nov ? '🆕 Actualizada al ' + esc(c.actualizado) + '; la seguías desde la versión del ' + esc(sigo[id] || 'sin fecha') : 'Sin cambios desde el ' + esc(sigo[id] || 'sin fecha')) +
           '</small></li>';
       }).join('') + '</ul>'
@@ -7902,7 +7904,7 @@
         return '<details class="nt-hem-medio"><summary>' + esc(md) + ' <small>' + porMedio[md].length + '</small></summary><ul>' +
           porMedio[md].map(function (x) {
             return '<li><a href="' + esc(x.m.url) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(x.m.titulo) + ' ↗</a>' +
-              '<small>' + (x.m.fecha ? esc(x.m.fecha) + ' · ' : '') + 'Nuestro cotejo: <a href="' + (COL || 'noticias-auditavision.html') + '#col-' + esc(x.c.id) + '">' + esc(x.c.titulo) + '</a></small></li>';
+              '<small>' + (x.m.fecha ? esc(x.m.fecha) + ' · ' : '') + 'Nuestro cotejo: <a href="' + (COL ? ligaCol(x.c) : 'noticias-auditavision.html#col-' + esc(x.c.id)) + '">' + esc(x.c.titulo) + '</a></small></li>';
           }).join('') + '</ul></details>';
       }).join('');
   }
@@ -8041,11 +8043,11 @@
       '<h3 class="nt-sub">📂 Casos abiertos: ' + casos.length + ' casos, ' + docs + ' documentos por llegar</h3>' +
       '<ol class="nt-casos">' + casos.map(function (c) {
         return '<li class="nt-caso"><div class="nt-caso-cab"><span class="col-kicker">' + esc(c.seccion === 'Verificado' ? 'Verificamos' : c.seccion) + '</span>' +
-          '<a href="' + COL + '#col-' + esc(c.id) + '"><b>' + esc(c.titulo) + '</b></a>' +
+          '<a href="' + ligaCol(c) + '"><b>' + esc(c.titulo) + '</b></a>' +
           '<small>Revisado al ' + esc(c.actualizado || c.fecha || 'sin fecha') + ' · ' + c.sigue.length + (c.sigue.length === 1 ? ' documento' : ' documentos') + ' por llegar</small></div>' +
           '<details class="nt-caso-det"><summary>Qué falta para cerrarlo</summary><ul class="nt-caso-falta">' + c.sigue.slice(0, 3).map(function (x) {
             return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.que) + ' ↗</a></li>';
-          }).join('') + (c.sigue.length > 3 ? '<li><a href="' + COL + '#col-' + esc(c.id) + '">y ' + (c.sigue.length - 3) + ' más en la nota →</a></li>' : '') + '</ul></details>' +
+          }).join('') + (c.sigue.length > 3 ? '<li><a href="' + ligaCol(c) + '">y ' + (c.sigue.length - 3) + ' más en la nota →</a></li>' : '') + '</ul></details>' +
           btnSeguir(c) + '</li>';
       }).join('') + '</ol>';
   }
@@ -8110,7 +8112,7 @@
     rep.innerHTML = con.length
       ? '<ul class="col-rep-lista">' + con.map(function (c) {
           var n = (c.replica || []).length, m = (c.postura || []).length;
-          return '<li><a href="' + COL + '#col-' + esc(c.id) + '">' + esc(c.titulo) + '</a> <small>' +
+          return '<li><a href="' + ligaCol(c) + '">' + esc(c.titulo) + '</a> <small>' +
             [n ? n + (n > 1 ? ' réplicas' : ' réplica') : '', m ? m + (m > 1 ? ' posturas' : ' postura') : ''].filter(Boolean).join(' · ') + '</small></li>';
         }).join('') + '</ul>'
       : '<p class="col-rep-vacio">Hasta hoy nadie aludido en las ' + COLUMNAS.length + ' notas y columnas nos ha pedido una réplica, ' +

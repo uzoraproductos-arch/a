@@ -380,7 +380,7 @@
     if (hq) hq.addEventListener('input', function () { if (!hq.value.trim()) { hq.classList.remove('avb-q-lista'); listaAviso(false); } });
     var otra = document.getElementById('avbOtra');
     if (otra) otra.addEventListener('click', function () { aLaCaja(false); });
-    /* Ronda 91: «+ Nueva investigación» de la pestaña «Mi portafolio» empieza de cero: limpia la plática (como «Limpiar»),
+    /* Ronda 91: «+ Nueva auditoría» de la pestaña «Mi portafolio» empieza de cero: limpia la plática (como «Limpiar»),
        cierra el panel donde tapa la caja y deja el cursor en ella. Lo guardado en el portafolio no se toca. */
     var nuevaP = document.getElementById('avbNuevaP');
     if (nuevaP) nuevaP.addEventListener('click', function () {
