@@ -9,30 +9,3414 @@
   "total": 15126
  },
  "sat": {
-  "corte": "31 de octubre de 2026",
-  "sha256": "475c99628d90183f76575e0c9c31f198420f570359a1b1df871d465054da1eae",
-  "total": 15126,
+  "corte": "30 de noviembre de 2026",
+  "sha256": "2ed165b27392200ae60cb14d1e478a08c56aa83b30d006d5d9fb4b5b83028831",
+  "total": 15400,
   "porSituacion": {
-   "Sentencia Favorable": 1667,
+   "Sentencia Favorable": 1689,
    "Desvirtuado": 340,
-   "Definitivo": 12290,
-   "Presunto": 829
+   "Definitivo": 12340,
+   "Presunto": 1031
   }
  },
- "mismo_archivo": true,
+ "mismo_archivo": false,
  "resumen": {
-  "altas": 0,
-  "cambios": 0,
-  "bajas": 0,
-  "nombres": 0,
-  "altasPorSituacion": {},
-  "cambiosA": {}
+  "altas": 274,
+  "cambios": 88,
+  "bajas": 1,
+  "nombres": 2,
+  "altasPorSituacion": {
+   "Presunto": 274
+  },
+  "cambiosA": {
+   "Definitivo": 67,
+   "Sentencia Favorable": 21
+  }
  },
  "privacidad": "Personas físicas: RFC recortado y sin nombre. La lista completa está en la liga del SAT.",
  "para_integrar": "python3 herramientas/actualizar_69b.py && python3 herramientas/sello.py --siguiente",
- "altas": [],
- "cambios": [],
- "bajas": [],
- "nombres": [],
- "revisado": "2026-11-21"
+ "altas": [
+  {
+   "rfc": "AAB230906KK4",
+   "persona": "moral",
+   "nombre": "AMGA ABAGA, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "AAFB······8X7",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "AALM······8F6",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "AAN140815TD6",
+   "persona": "moral",
+   "nombre": "ASESORIAS ANFE, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "AAPL······I74",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "AAR201008HL3",
+   "persona": "moral",
+   "nombre": "ASESORIA Y ACOMPAÑAMIENTO RMS, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "AAYF······1A4",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "ACA190919QS7",
+   "persona": "moral",
+   "nombre": "ASESORES COMERCIALES Y ADMINISTRATIVOS LISANT, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "ACM220422CM2",
+   "persona": "moral",
+   "nombre": "ALIANZA COMERCIAL MADSEN, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "ACO2105278F2",
+   "persona": "moral",
+   "nombre": "AMRAVIT CORPORATIVO, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "ADO21030584A",
+   "persona": "moral",
+   "nombre": "ARTE EN DISEÑO OLIVA, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "AEM080409GX6",
+   "persona": "moral",
+   "nombre": "ALTA ESPECIALIZACION EN MERCADOTECNIA Y CONSTRUCCION, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "AEM2407033W1",
+   "persona": "moral",
+   "nombre": "ASESORIA EMPRESARIAL MOVIDOSA, S. DE R.L DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "AICJ······9P7",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "AIG240322KJ1",
+   "persona": "moral",
+   "nombre": "ADMINISTRACION INTELIGENTE GATICA, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "ALM1911229C6",
+   "persona": "moral",
+   "nombre": "ALMITUS, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "AOMC······1H5",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "AOSM······2G1",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "AP&130227R39",
+   "persona": "moral",
+   "nombre": "ADVERTISING P & G, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "APL160412JE0",
+   "persona": "moral",
+   "nombre": "AGENCIA PUBLICITARIA LACO, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "APL220831UU0",
+   "persona": "moral",
+   "nombre": "ASSEMBLY PLANT, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "ARK240311GD5",
+   "persona": "moral",
+   "nombre": "ARK1EDIFICA, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "ARS230427QJ8",
+   "persona": "moral",
+   "nombre": "ARSTOPOL, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "ASV191206ML2",
+   "persona": "moral",
+   "nombre": "ASVALO, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "ATR2006109A3",
+   "persona": "moral",
+   "nombre": "ARKAFLUENCE TRANS RENTAL, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "AUMZ······SE8",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "AYU1705049A9",
+   "persona": "moral",
+   "nombre": "ADMINISTRADORA YUNUEN, S. DE R.L DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "BAGA······129",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "BAGM······1W8",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "BAGR······5L0",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "BARM······HY0",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "BAY191125AL7",
+   "persona": "moral",
+   "nombre": "BARRA DE ABOGADOS YESTLI, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "BCI120827IL1",
+   "persona": "moral",
+   "nombre": "BPM CONSULTANTS INNOVATION & TECHNOLOGY GROUP, S.A.P.I. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "BCN1309171X0",
+   "persona": "moral",
+   "nombre": "BIO COMBUSTIBLES DEL NORTE, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "BMA190315NFA",
+   "persona": "moral",
+   "nombre": "BACK MATERIALES, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "BNT151218D18",
+   "persona": "moral",
+   "nombre": "B2B NEGOCIOS DE TECNOLOGIA Y RED, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "BRE220224639",
+   "persona": "moral",
+   "nombre": "BREITMAYER, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "BSA221013RR2",
+   "persona": "moral",
+   "nombre": "BIENES Y SERVICIOS ALDAMA 345, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "BSE151203JZ6",
+   "persona": "moral",
+   "nombre": "BAVIERA SECURITY ESSENTIALS SEGURIDAD PRIVADA, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "BSO180905U24",
+   "persona": "moral",
+   "nombre": "BALLOON SOLUCIONES, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "BTE210524EP6",
+   "persona": "moral",
+   "nombre": "BIO TECNOLOGIA ESPECIALIZADA, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "BUTJ······3F9",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "BUY141008614",
+   "persona": "moral",
+   "nombre": "BUYUCA, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CAAK······CY0",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CAB190325KC9",
+   "persona": "moral",
+   "nombre": "CONSTRHUCTORA ABARDEM, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CACD······AA4",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CACI······B37",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CAFJ······IU8",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CBI201023SZ1",
+   "persona": "moral",
+   "nombre": "COMERCIALIZADORA DE BIENES E INSUMOS MEGY, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CBO2211253T2",
+   "persona": "moral",
+   "nombre": "CORPORATIVOO BOUDDI, S DE RL DE CV",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CBR2009292H4",
+   "persona": "moral",
+   "nombre": "COMERCIALIZADORA BRIGHTON, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CCO170731787",
+   "persona": "moral",
+   "nombre": "CAREVA CONSULTORES, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CCU210219ID6",
+   "persona": "moral",
+   "nombre": "COMERCIALIZADORA DEL CUYO, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CDI240710698",
+   "persona": "moral",
+   "nombre": "CHAMS DISTRIBUCION, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CDN1808297W2",
+   "persona": "moral",
+   "nombre": "COSTA DISTRIBUCIONES DEL NORTE, S. DE R.L. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CEMJ······1QA",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CENC······GQ9",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CES161109H57",
+   "persona": "moral",
+   "nombre": "COMERCIALIZADORA EMPRESARIAL Y DE SERVICIOS TITANES DEL GOLFO, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CEVM······247",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CGE181101PU6",
+   "persona": "moral",
+   "nombre": "CONSULTORES GET 2.0, S. DE R.L. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CGU220706QD2",
+   "persona": "moral",
+   "nombre": "COMERCIALIZADORA GUTREX, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CHE170317BG0",
+   "persona": "moral",
+   "nombre": "CORPORATIVO HEBKA, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CIJ1802269K0",
+   "persona": "moral",
+   "nombre": "CONSULTORIA INTEGRAL JANDE, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CIK1910228V4",
+   "persona": "moral",
+   "nombre": "CONSTRUCCIONES INNOVADORAS KINOCAL, S. DE R.L DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CIS2202043F7",
+   "persona": "moral",
+   "nombre": "CLINICA ISAMAR, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CLT200116ML3",
+   "persona": "moral",
+   "nombre": "CONEXION DE LOGISTICA Y TEXTILES, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CMI220211NL8",
+   "persona": "moral",
+   "nombre": "CONSTRUCTORA MIGCIN, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CNB1907315WA",
+   "persona": "moral",
+   "nombre": "COMERCIALIZADORA NACIONAL BLEARWOOD, S. DE R.L DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CNO1904087Q2",
+   "persona": "moral",
+   "nombre": "CORPORATIVO NOYOJA, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "COAE······V29",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "COB1508122J2",
+   "persona": "moral",
+   "nombre": "CONSTRUCCIONES OBRAMAX, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CON1302128X7",
+   "persona": "moral",
+   "nombre": "CAPITAL ONLINE, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CON240510EI5",
+   "persona": "moral",
+   "nombre": "CONAKRIL, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "COQB······PE6",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CPA210601EG4",
+   "persona": "moral",
+   "nombre": "CORPORATIVO PALXIMAX, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CPB050126EQ2",
+   "persona": "moral",
+   "nombre": "CONSTRUCTORA PILON BANDALA Y ASOCIADOS, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CQU210708NPA",
+   "persona": "moral",
+   "nombre": "CORPORATIVO QUARTETO, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CRA211109EV7",
+   "persona": "moral",
+   "nombre": "CRAMIHUA, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CSI171221V96",
+   "persona": "moral",
+   "nombre": "COMERCIALIZADORA SIPRIANI, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CSO140325LV9",
+   "persona": "moral",
+   "nombre": "CATAALEJO SOLUCIONES, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CSY170605UT5",
+   "persona": "moral",
+   "nombre": "CONSTRUCCIONES Y SOLUCIONES YASIB, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CTE221205RT8",
+   "persona": "moral",
+   "nombre": "COMERCIALIZADORA TENDERMAX, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CTI2106015P8",
+   "persona": "moral",
+   "nombre": "CORPORATIVO TISGRA, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CTO130902U12",
+   "persona": "moral",
+   "nombre": "CONSTRUCTORA TOZKNA, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "CZI200324SF6",
+   "persona": "moral",
+   "nombre": "COMERCIALIZADORA ZXL INC, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "DAM200114T84",
+   "persona": "moral",
+   "nombre": "DADPIA A&M, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "DCA2208021Q7",
+   "persona": "moral",
+   "nombre": "DISTRIBUIDORA CAMAVINGA, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "DCO180927I13",
+   "persona": "moral",
+   "nombre": "DORHES CONSULTORES, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "DEDC······4I6",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "DIB160822EM1",
+   "persona": "moral",
+   "nombre": "DISTRIBUIDORA INTERNACIONAL BENTOSA, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "DII230130AJ9",
+   "persona": "moral",
+   "nombre": "DESARROLLADORA INMOBILIARIA INHICI, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "DIL1505218A6",
+   "persona": "moral",
+   "nombre": "DOJO INTERACTIVE LABS, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "DIRJ······I7A",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "DOX220812ER7",
+   "persona": "moral",
+   "nombre": "DOXIUB, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "DSE231130DB5",
+   "persona": "moral",
+   "nombre": "DESTINOSSOÑADOS SERVICES, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "DVE111109L66",
+   "persona": "moral",
+   "nombre": "DESARROLLADORA VECTRA, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "EAC160222ML4",
+   "persona": "moral",
+   "nombre": "ELECTRONIC ACCOUNTING, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "EAO2312076S3",
+   "persona": "moral",
+   "nombre": "ESTRUCTURAS AVANZADAS OSIRIS, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "EAUI······GSA",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "ECO200324A77",
+   "persona": "moral",
+   "nombre": "ESPECIALISTAS EN CONSULTORIA OFMAT, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "EIC210224MU7",
+   "persona": "moral",
+   "nombre": "EXELISI INDUSTRIAS DEL CARIBE, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "EIRJ······453",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "EPL210420FL6",
+   "persona": "moral",
+   "nombre": "ECVI PLUS, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "ERT211109743",
+   "persona": "moral",
+   "nombre": "ERTOK, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "ESI2107077X9",
+   "persona": "moral",
+   "nombre": "EDIFICACIONES SIGMALFA, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "FAC1310224W7",
+   "persona": "moral",
+   "nombre": "FIRMA ASESORIA DE CONTABILIDAD Y DESARROLLO FINANCIERO LOZANO, S.C.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "FADB······PK4",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "FAHA······LQ6",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "FCO160217778",
+   "persona": "moral",
+   "nombre": "FIELNET CONSULTING, S. DE R.L. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "FIFL······AQ6",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "FLE250402K30",
+   "persona": "moral",
+   "nombre": "FLEGA, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "FMC160428SE4",
+   "persona": "moral",
+   "nombre": "FDC MEXICO CITY UN, S. DE R.L. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "FPR161125SI2",
+   "persona": "moral",
+   "nombre": "MAXIFLETES, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "FTE211126HU3",
+   "persona": "moral",
+   "nombre": "FEXX TEN, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "GACF······7X2",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "GARF······HP1",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "GBA1508251MA",
+   "persona": "moral",
+   "nombre": "GRUPO BALX, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "GBM101108H11",
+   "persona": "moral",
+   "nombre": "G&R BUSINESS AND MANAGEMENT CONSULTANCY, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "GCC190313IF8",
+   "persona": "moral",
+   "nombre": "GRUPO CONSTRUCTOR CONSULTORES Y ASOCIADOS MARITOR, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "GCZ230504J26",
+   "persona": "moral",
+   "nombre": "GLOBAL CLEAN Z, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "GDO1711178U2",
+   "persona": "moral",
+   "nombre": "GRUPO DISENSA DE OCCIDENTE, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "GEC16121589A",
+   "persona": "moral",
+   "nombre": "GRUPO ENROQUE CONSULTORES, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "GFI180424VD2",
+   "persona": "moral",
+   "nombre": "GRUPO FINEMIN, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "GIL1710121U1",
+   "persona": "moral",
+   "nombre": "GRUPO IUS LABOR, S.C.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "GLO1909187W6",
+   "persona": "moral",
+   "nombre": "GRANORO LOG, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "GOOH······7C6",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "GORE······MX0",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "GPA160524GNA",
+   "persona": "moral",
+   "nombre": "GRUPO PADTHAI S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "GRE1608301X8",
+   "persona": "moral",
+   "nombre": "GASOLINAS Y RENDIMIENTO S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "GUGA······SU4",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "HAC221108GX1",
+   "persona": "moral",
+   "nombre": "HAIZEA ALUMINIO Y COMPLEMENTOS, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "HCN150520EY6",
+   "persona": "moral",
+   "nombre": "HUMAN CAPITAL NET, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "HEAS······912",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "HID180612JY3",
+   "persona": "moral",
+   "nombre": "HIDROSAG, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "IAC150326BC4",
+   "persona": "moral",
+   "nombre": "INDUSTRIAS AZORTEC DEL CENTRO, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "IASJ······3AA",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "IBO181012RH8",
+   "persona": "moral",
+   "nombre": "INF BORDER, S. DE R.L DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "IEG100827L16",
+   "persona": "moral",
+   "nombre": "INTERNACIONAL DE EVENTOS GALVENZ, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "IER070219SF7",
+   "persona": "moral",
+   "nombre": "CONSULTORES EXPERTOS YUCA, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "IEY2109014W1",
+   "persona": "moral",
+   "nombre": "INGENIERIA ESPECIALIZADA YEMAC, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "ILE230818CA3",
+   "persona": "moral",
+   "nombre": "IMPORTACIONES LECATRON, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "IMA240408AU6",
+   "persona": "moral",
+   "nombre": "INDUSTRIAS MAKHUNDEE, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "INM200116SA1",
+   "persona": "moral",
+   "nombre": "INMOBILIARIA NMG, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "ISI2206212NA",
+   "persona": "moral",
+   "nombre": "INGENIERIA EN SISTEMAS INTEGRALES ARC, S.C.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "ISM2109175L2",
+   "persona": "moral",
+   "nombre": "INSUMOS Y SERVICIOS MONCOAH, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "ITE1808218A7",
+   "persona": "moral",
+   "nombre": "IOTA TEXTIL, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "JAFF······UG0",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "JFE200513R46",
+   "persona": "moral",
+   "nombre": "JRV FEANOR, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "JIRG······5DA",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "JPC140929T90",
+   "persona": "moral",
+   "nombre": "JOB PROCESOS DE CALIDAD, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "KAL230504UBA",
+   "persona": "moral",
+   "nombre": "KITCHEN ALESCO, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "KAM191219UR1",
+   "persona": "moral",
+   "nombre": "KAMPANICOMER, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "KTE230509VB2",
+   "persona": "moral",
+   "nombre": "KAPA TEEKS, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "LIC151125IN0",
+   "persona": "moral",
+   "nombre": "LINE INDUSTRIAL Y CONSTRUCCION, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "LIG190708784",
+   "persona": "moral",
+   "nombre": "LIGARDI, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "LLA191023QQ0",
+   "persona": "moral",
+   "nombre": "LAMAT LATAM, S. DE R.L. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "LTE2408201S3",
+   "persona": "moral",
+   "nombre": "LGISTICA DE TRANSPORTES EXPRESS DE CHIGNAHUAPAN, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "LUK210605296",
+   "persona": "moral",
+   "nombre": "LUKYL, S. DE R.L. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "LUN160926EH4",
+   "persona": "moral",
+   "nombre": "LUNFRID, S.C.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "MAA17102545A",
+   "persona": "moral",
+   "nombre": "MISTELA ACCOUNTING AND ADMINISTRATION, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "MAAR······RZ0",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "MAGE······2P5",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "MAR210618U55",
+   "persona": "moral",
+   "nombre": "MARKINGDOS, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "MARJ······451",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "MATS······J93",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "MCO171215EY5",
+   "persona": "moral",
+   "nombre": "MODELO CONTABLE OMB, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "MCT210223A41",
+   "persona": "moral",
+   "nombre": "META CONSTRUCCIONES TECNOLOGICAS, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "MCU190412E57",
+   "persona": "moral",
+   "nombre": "MEGA COMERCIAL UEN, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "MDP230130L29",
+   "persona": "moral",
+   "nombre": "MEDIOS DIGITALES PUBLITEC MX, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "MGH2204074BA",
+   "persona": "moral",
+   "nombre": "MARKETING GLOBAL HILOTRE, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "MIC1602025U4",
+   "persona": "moral",
+   "nombre": "E M I COMERCIO AL POR MAYOR, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "MIS220707KT6",
+   "persona": "moral",
+   "nombre": "MISSERET, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "MLA220323943",
+   "persona": "moral",
+   "nombre": "MANTENIMIENTO LAMERPOW, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "MME191230TN8",
+   "persona": "moral",
+   "nombre": "MESPEC MAQUILADORES ESPECIALIZADOS, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "MMT2008046J5",
+   "persona": "moral",
+   "nombre": "MARKETING MTM, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "MMU2210283AA",
+   "persona": "moral",
+   "nombre": "MANTENIMIENTOS MUSUKAEV, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "MOCF······FF0",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "MOGG······SG4",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "MORE······7K6",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "MPL220825558",
+   "persona": "moral",
+   "nombre": "MARRAKESH PLACE, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "MUAM······D92",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "MUMR······5P8",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "MWH230504JL9",
+   "persona": "moral",
+   "nombre": "MANUFACTURE WILKERSON HDZ, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "NAI240812UG4",
+   "persona": "moral",
+   "nombre": "NAVA ASISTENCIA INTEGRAL JURIDICA, S. DE R.L. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "NAM210512GE0",
+   "persona": "moral",
+   "nombre": "NAMAJAL, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "NSE231017GB7",
+   "persona": "moral",
+   "nombre": "DEL NORTE DEL SUR EDEFER, S.A.P.I. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "OFL201119SS2",
+   "persona": "moral",
+   "nombre": "OIL AND FUEL LOGTICS, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "OIM1506109E9",
+   "persona": "moral",
+   "nombre": "ORGANIZACION E INNOVACION EN MARKETING EVENTS, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "OIMR······P10",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "OIN2505226X7",
+   "persona": "moral",
+   "nombre": "OLIMPO INTEGRANCOORD, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "OIOL······E27",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "OIR210830TN1",
+   "persona": "moral",
+   "nombre": "OBRAS E INGENIERIA RULL, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "OOFF······7L6",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "ORF1403058P3",
+   "persona": "moral",
+   "nombre": "ORFAMAR, S.C.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "OSE2211072U3",
+   "persona": "moral",
+   "nombre": "ORGANIZACIÓN SUSTENTABLE EHUD, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "OSN190731AP8",
+   "persona": "moral",
+   "nombre": "OBRAS SOLIDAS DEL NORTE, S. DE R.L DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "OTB231123S36",
+   "persona": "moral",
+   "nombre": "OPERACIONES Y TECNICISMOS BCN, S. DE R.L. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "OZT231027SA1",
+   "persona": "moral",
+   "nombre": "OZTERBYMOND, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "PAD150218JA2",
+   "persona": "moral",
+   "nombre": "PROFESIONALES EN ALTA DIRECCION CORPORATIVA PRESTOR, S.C.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "PAHM······IM3",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "PCA150805MIA",
+   "persona": "moral",
+   "nombre": "PROYECTOS, CONSTRUCCIONES Y ASESORIA EN OBRA CIVIL VASCO, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "PCB230315E63",
+   "persona": "moral",
+   "nombre": "PROCESADORA DE CUEROS BRAMM, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "PDI150707L51",
+   "persona": "moral",
+   "nombre": "PROYECCION Y DISEÑO INDUSTRIAL MEGAR, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "PEMJ······P19",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "PEMV······L77",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "PRO150602ER9",
+   "persona": "moral",
+   "nombre": "PROCIJA, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "PSS120427PZ0",
+   "persona": "moral",
+   "nombre": "PETRO SOLUCIONES DEL SURESTE, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "PTA220919J77",
+   "persona": "moral",
+   "nombre": "PROVEEDORA DE TORNILLOS Y ANILLOS DE MEXICO, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "PUS181214SR3",
+   "persona": "moral",
+   "nombre": "PUBLICIDAD USB, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "RAAF······1K7",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "RCE230613381",
+   "persona": "moral",
+   "nombre": "RAIDERS CIVIL ENGINEERING, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "RDM171130G69",
+   "persona": "moral",
+   "nombre": "RUBISAN 2017, S. DE R.L. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "RIGM······A67",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "ROHJ······R23",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "ROL190613G60",
+   "persona": "moral",
+   "nombre": "RECICLADOR E OLEO, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "ROMG······C96",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "RURI······QN7",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "RVE011114S46",
+   "persona": "moral",
+   "nombre": "RECUPERACIONES VERACRUZANAS, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SAA2104291G7",
+   "persona": "moral",
+   "nombre": "SERVICES ACCOUNTING AND ADMINISTRATION GDF, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SAVM······9D1",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SBI191219P12",
+   "persona": "moral",
+   "nombre": "SABON BIRNI, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SCD240416EA9",
+   "persona": "moral",
+   "nombre": "SERVICIOS CORASER 2001, S.A.S. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SCE2001246E2",
+   "persona": "moral",
+   "nombre": "SERVICOMBUSTIBLE CESPEDMAN, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SCL2110121NA",
+   "persona": "moral",
+   "nombre": "SERVICIOS COMERCIALES LANUSEI, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SCO230130AX3",
+   "persona": "moral",
+   "nombre": "SERVICIOS COMERCIALES OCRAVII, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SCR130920EQ7",
+   "persona": "moral",
+   "nombre": "SYS CRIVEXA, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SECG······MH0",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SEI171221GJ6",
+   "persona": "moral",
+   "nombre": "SERVICIOS ESTADISTICOS INDATIN, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SER210618HJ1",
+   "persona": "moral",
+   "nombre": "SERTUVEROO, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SIB0807031K0",
+   "persona": "moral",
+   "nombre": "SOLUCIONES IBISATE, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SIC211119KE5",
+   "persona": "moral",
+   "nombre": "SISTEMAS INTEGRALES DE COMUNICACION Y TECNOLOGIAS DE LA PENINSULA, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SIP180312DB0",
+   "persona": "moral",
+   "nombre": "SERVICIOS EN INGENIERIA PRASA, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SIR231208245",
+   "persona": "moral",
+   "nombre": "SERVICIOS INTEGRALES RAMENE, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SKO200225927",
+   "persona": "moral",
+   "nombre": "SERVICIOS KOSTON, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SMA230504545",
+   "persona": "moral",
+   "nombre": "SERVI MEDINA & GENO, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SMO170606G10",
+   "persona": "moral",
+   "nombre": "SUPRACAPITAL MONTERREY, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SOA1606223A9",
+   "persona": "moral",
+   "nombre": "SISTEMAS OPERACIONALES ACTIVOS, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SOHJ······668",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SOI0811146VA",
+   "persona": "moral",
+   "nombre": "SERVICIOS Y OPORTUNIDADES INTEGRALES, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SPA180627967",
+   "persona": "moral",
+   "nombre": "SERVICIOS PROFESIONALES AJ Y TG, S.C.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SPA200401E9A",
+   "persona": "moral",
+   "nombre": "SILCO DEL PACIFICO, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SPC150506SF8",
+   "persona": "moral",
+   "nombre": "SERVICIOS PLUS CYVA, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SPE220929K70",
+   "persona": "moral",
+   "nombre": "SPECULATIO, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SPP171107KD6",
+   "persona": "moral",
+   "nombre": "SERVICIOS PROFESIONALES PEKAR, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "SSN231017D75",
+   "persona": "moral",
+   "nombre": "SEFES SERVICIOS DEL NORTE, S.A.P.I. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "TAC2007072B1",
+   "persona": "moral",
+   "nombre": "TEIX ASESORIA Y CONSULTORIA EMPRESARIAL, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "TCS200213PA0",
+   "persona": "moral",
+   "nombre": "TECCA CONSTRUCCIONES SAVE, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "TPD180523F54",
+   "persona": "moral",
+   "nombre": "TAMEBE PUBLICIDAD Y DISEÑO, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "TPM181115N61",
+   "persona": "moral",
+   "nombre": "TRANSFORMADORA DE PRODUCTOS MADERABLES EL ENCINO, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "TSI160205LZ9",
+   "persona": "moral",
+   "nombre": "TENAY SOLUCIONES INTEGRALES, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "TTG201105R16",
+   "persona": "moral",
+   "nombre": "TESLA TG, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "TTR181026741",
+   "persona": "moral",
+   "nombre": "TTNKA TRANSPORTES, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "VAK2212092UA",
+   "persona": "moral",
+   "nombre": "VIDRIO Y ALUMINIO KABAYE, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "VAS1608127JA",
+   "persona": "moral",
+   "nombre": "VENTOREA Y ASOCIADOS, S.C.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "VCO160526C39",
+   "persona": "moral",
+   "nombre": "VAZTAZ CONSTRUCCIONES, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "VCO171115IP7",
+   "persona": "moral",
+   "nombre": "VEROAX COMERCIALIZADORA, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "VCO220603622",
+   "persona": "moral",
+   "nombre": "VERM COMERCIALIZADORA, S.A.S. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "VEEL······MP3",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "VEM1707063U0",
+   "persona": "moral",
+   "nombre": "VANNEN EMPRESARIAL",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "VIBC······H39",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "VIC190321A21",
+   "persona": "moral",
+   "nombre": "VICTERA, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "VIC2212091H0",
+   "persona": "moral",
+   "nombre": "VICHAP, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "VIGJ······LN0",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "VIM230816L33",
+   "persona": "moral",
+   "nombre": "VIMERIL, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "VINA······675",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "VOD211103EZ6",
+   "persona": "moral",
+   "nombre": "VISION EN OBRAS DELGADO, S. DE R.L. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "WIC1901259A5",
+   "persona": "moral",
+   "nombre": "WICCANTH, S. DE R.L DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "WSG171208GC7",
+   "persona": "moral",
+   "nombre": "WE SHINE GURU, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "YAN220128M24",
+   "persona": "moral",
+   "nombre": "SOCIEDAD YANDRENAR, S.C.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "YNE1407153VA",
+   "persona": "moral",
+   "nombre": "YO NECESITO, S.A.P.I. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "ZAAA······PR7",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "ZAAI······MX4",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "ZACL······B67",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  },
+  {
+   "rfc": "ZMC170511G89",
+   "persona": "moral",
+   "nombre": "ZAPIEN Y MARTINEZ CONSTRUCCIONES, S.A. DE C.V.",
+   "situacion": "Presunto",
+   "oficio": "500-05-00-00-00-2026-34280",
+   "fecha": "13/11/2026",
+   "medio": "SAT"
+  }
+ ],
+ "cambios": [
+  {
+   "rfc": "AACC······JI1",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "AAFJ······247",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "ADR2010131J4",
+   "persona": "moral",
+   "nombre": "ABASTECEDORA Y DESARROLLO ROMAX, S.A. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "AEMR······F82",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "AINE······6R4",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "BAHZ······422",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "BAML······K79",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "BME210208PA3",
+   "persona": "moral",
+   "nombre": "BEST METHODS, S.C.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "CABM······N88",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "CAOC······IP2",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "CEA210629JZ6",
+   "persona": "moral",
+   "nombre": "CONSORCIO EMPRESARIAL ACRAC, S.A. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "CEE2105102M4",
+   "persona": "moral",
+   "nombre": "COMERCIALIZADORA Y EXPORTADORA ESCA DE MEXICO, S. DE R.L. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "CING······166",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "CIS110622PE8",
+   "persona": "moral",
+   "nombre": "COORPORATIVO INTEGRAL Y SERVICIOS COKSA, S.A. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "CML191008R49",
+   "persona": "moral",
+   "nombre": "CUEVAS MOYA Y LOPEZ GROUP, S.A. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "CMN1910016R2",
+   "persona": "moral",
+   "nombre": "CARTAGENA MEDIACION DE NEGOCIOS Y CONSULTORIA, S.A. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "CSU1806266W4",
+   "persona": "moral",
+   "nombre": "CAPRICORNIO DEL SURESTE, S.A. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "DEF161212CV3",
+   "persona": "moral",
+   "nombre": "DESARROLLO EFE, S.A. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34356",
+   "fecha": "24/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "FALJ······3P5",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "GAMA······8VA",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "GARD······T57",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "GCA190627F22",
+   "persona": "moral",
+   "nombre": "GREX CORPORATIVO DE LA ANGELOPOLIS, S.C.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "GCE200401FF1",
+   "persona": "moral",
+   "nombre": "GILSSU CONSULTORIA EMPRESARIAL, S.A. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "GCO240215533",
+   "persona": "moral",
+   "nombre": "GUSAMAC COMERCIALIZADORA, S.A. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "GLC1907223L5",
+   "persona": "moral",
+   "nombre": "GROMEX LAT COMERCIALIZADORA, S.A. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "GOGE······CVA",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "HDI210319D1A",
+   "persona": "moral",
+   "nombre": "HOME DESIGN, INGENIERIA Y DISEÑO, S. DE R.L. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "HERC······CF8",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "HSO2009031G2",
+   "persona": "moral",
+   "nombre": "HOPE SERVICE OIL, S.A. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "JILD······H60",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "LEG170726I28",
+   "persona": "moral",
+   "nombre": "LOGISTICA ENERGETICA GYCAZ, S.A.P.I. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34356",
+   "fecha": "24/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "LELJ······GM7",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "MAR220407S79",
+   "persona": "moral",
+   "nombre": "MARATED, S.C.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "MES151021UXA",
+   "persona": "moral",
+   "nombre": "MMD ESCALONA SERVICIOS EMPRESARIALES, S.A. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "MEZL······I10",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "MIA180122C52",
+   "persona": "moral",
+   "nombre": "MULTISERVICIOS INTERNACIONALES ACBA, S.A. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34356",
+   "fecha": "24/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "MOER······8W2",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "MSS230605MJ6",
+   "persona": "moral",
+   "nombre": "MAXIMA SOLUCION 686, S. DE R.L. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "MURP······JSA",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "OEAN······9S0",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "OEGG······JI0",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "OUEC······MH0",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "OUVY······1W2",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "PELJ······IH3",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "PIGG······GP9",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "PRO220110B1A",
+   "persona": "moral",
+   "nombre": "PROYELIT, S.A. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "PTS171026LK6",
+   "persona": "moral",
+   "nombre": "PQ TECNOLOGIA Y SERVICIOS, S.A. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34356",
+   "fecha": "24/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "RARJ······8K4",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "RECD······HRA",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "RIT190704D2A",
+   "persona": "moral",
+   "nombre": "RSA INDUSTRIAL DE TABASCO, S. DE R.L. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34356",
+   "fecha": "24/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "RMA140728Q50",
+   "persona": "moral",
+   "nombre": "RECICLADORA MALLASEVIRT, S.A. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "ROZE······722",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "RSE2109152G0",
+   "persona": "moral",
+   "nombre": "REINNER SOLUCIONES EMPRESARIALES, S.A. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "RUMD······IN0",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "SAM181127HU1",
+   "persona": "moral",
+   "nombre": "SAMCHA, S.A. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "SAML······QTA",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "SARL······B88",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "STA1809247LA",
+   "persona": "moral",
+   "nombre": "SERVICIOS TECMAR DE ACAPULCO, S.A. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "TDA230228N72",
+   "persona": "moral",
+   "nombre": "TEXTILES DANXIA, S.A. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "TEX100301QA7",
+   "persona": "moral",
+   "nombre": "TEXTICHAVA, S.A. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "TIGR······P73",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "TLS130521NH9",
+   "persona": "moral",
+   "nombre": "TRANSPORTES Y LOGISTICA SANDOVAL K.A.D.A., S.A. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "TPR170823JY3",
+   "persona": "moral",
+   "nombre": "TECNODECO PROYECTOS, S.A. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "VAGJ······3V4",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "VIAM······DD2",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "WCO190830NA4",
+   "persona": "moral",
+   "nombre": "WALTING COMERCIAL, S.A. DE C.V.",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "ZACM······SD7",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34311",
+   "fecha": "17/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "AEAA······9Q5",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Sentencia Favorable",
+   "oficio": "500-05-00-00-00-2026-34224",
+   "fecha": "06/11/2026",
+   "medio": "SAT",
+   "de": "Definitivo"
+  },
+  {
+   "rfc": "ALS090120Q4A",
+   "persona": "moral",
+   "nombre": "ADMIN LAW SERVICES, S.A. DE C.V.",
+   "situacion": "Sentencia Favorable",
+   "oficio": "500-05-00-00-00-2026-34224",
+   "fecha": "06/11/2026",
+   "medio": "SAT",
+   "de": "Definitivo"
+  },
+  {
+   "rfc": "APA880603QP5",
+   "persona": "moral",
+   "nombre": "ALMACENES EL PARDO, S.A. DE C.V.",
+   "situacion": "Sentencia Favorable",
+   "oficio": "500-05-00-00-00-2026-34224",
+   "fecha": "06/11/2026",
+   "medio": "SAT",
+   "de": "Definitivo"
+  },
+  {
+   "rfc": "AULB······745",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Sentencia Favorable",
+   "oficio": "500-05-00-00-00-2026-34223",
+   "fecha": "06/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "COHM······G26",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Sentencia Favorable",
+   "oficio": "500-05-00-00-00-2026-34224",
+   "fecha": "06/11/2026",
+   "medio": "SAT",
+   "de": "Definitivo"
+  },
+  {
+   "rfc": "COLU······956",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Sentencia Favorable",
+   "oficio": "500-05-00-00-00-2026-34223",
+   "fecha": "06/11/2026",
+   "medio": "SAT",
+   "de": "Definitivo"
+  },
+  {
+   "rfc": "DBU150525DJ0",
+   "persona": "moral",
+   "nombre": "DANXIA BUSINESS, S.A. DE C.V.",
+   "situacion": "Sentencia Favorable",
+   "oficio": "500-05-00-00-00-2026-34223",
+   "fecha": "06/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "END100707H8A",
+   "persona": "moral",
+   "nombre": "ENDRIAGO, S.A. DE C.V.",
+   "situacion": "Sentencia Favorable",
+   "oficio": "500-05-00-00-00-2026-34224",
+   "fecha": "06/11/2026",
+   "medio": "SAT",
+   "de": "Definitivo"
+  },
+  {
+   "rfc": "EZI390111PP5",
+   "persona": "moral",
+   "nombre": "EJIDO ZIRAPONDIRO",
+   "situacion": "Sentencia Favorable",
+   "oficio": "500-05-00-00-00-2026-34224",
+   "fecha": "06/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  },
+  {
+   "rfc": "OIL131129VC7",
+   "persona": "moral",
+   "nombre": "OPERADORA ISLA DE LA PASION, S.A. DE C.V.",
+   "situacion": "Sentencia Favorable",
+   "oficio": "500-05-00-00-00-2026-34224",
+   "fecha": "06/11/2026",
+   "medio": "SAT",
+   "de": "Definitivo"
+  },
+  {
+   "rfc": "PEAR······VC5",
+   "persona": "física",
+   "nombre": "",
+   "situacion": "Sentencia Favorable",
+   "oficio": "500-05-00-00-00-2026-34223",
+   "fecha": "06/11/2026",
+   "medio": "SAT",
+   "de": "Definitivo"
+  },
+  {
+   "rfc": "PSE160701AB1",
+   "persona": "moral",
+   "nombre": "PODOVANI SERVICES, S.A. DE C.V.",
+   "situacion": "Sentencia Favorable",
+   "oficio": "500-05-00-00-00-2026-34224",
+   "fecha": "06/11/2026",
+   "medio": "SAT",
+   "de": "Definitivo"
+  },
+  {
+   "rfc": "PVE091126RK1",
+   "persona": "moral",
+   "nombre": "PROVEEDURIA DE VALOR EMPRESARIAL S. DE R.L. DE C.V.",
+   "situacion": "Sentencia Favorable",
+   "oficio": "500-05-00-00-00-2026-34223",
+   "fecha": "06/11/2026",
+   "medio": "SAT",
+   "de": "Definitivo"
+  },
+  {
+   "rfc": "RAS080919J32",
+   "persona": "moral",
+   "nombre": "RACOR Y ASOCIADOS, S.C.",
+   "situacion": "Sentencia Favorable",
+   "oficio": "500-05-2023-4076",
+   "fecha": "13/03/2023",
+   "medio": "DOF",
+   "de": "Definitivo"
+  },
+  {
+   "rfc": "RSA1509182C2",
+   "persona": "moral",
+   "nombre": "RECUPERADORA SANMAS, S. DE R.L. DE C.V.",
+   "situacion": "Sentencia Favorable",
+   "oficio": "500-05-00-00-00-2026-34224",
+   "fecha": "06/11/2026",
+   "medio": "SAT",
+   "de": "Definitivo"
+  },
+  {
+   "rfc": "RSE171114DC3",
+   "persona": "moral",
+   "nombre": "RENOV SERVICIOS, S.A. DE C.V.",
+   "situacion": "Sentencia Favorable",
+   "oficio": "500-05-2022-29291",
+   "fecha": "13/12/2022",
+   "medio": "DOF",
+   "de": "Definitivo"
+  },
+  {
+   "rfc": "SER1911284G9",
+   "persona": "moral",
+   "nombre": "SERTRAYLI, S. DE R.L. DE C.V.",
+   "situacion": "Sentencia Favorable",
+   "oficio": "500-05-00-00-00-2026-34224",
+   "fecha": "06/11/2026",
+   "medio": "SAT",
+   "de": "Definitivo"
+  },
+  {
+   "rfc": "TAF1606094S9",
+   "persona": "moral",
+   "nombre": "TAFALLERA, S.C.",
+   "situacion": "Sentencia Favorable",
+   "oficio": "500-05-00-00-00-2026-34224",
+   "fecha": "06/11/2026",
+   "medio": "SAT",
+   "de": "Definitivo"
+  },
+  {
+   "rfc": "TAJ170130J38",
+   "persona": "moral",
+   "nombre": "TECNOLOGIA ADMINISTRATIVA JS, S.A. DE C.V.",
+   "situacion": "Sentencia Favorable",
+   "oficio": "500-05-2021-5035",
+   "fecha": "02/03/2021",
+   "medio": "DOF",
+   "de": "Definitivo"
+  },
+  {
+   "rfc": "TEI170126G70",
+   "persona": "moral",
+   "nombre": "TURISMO EMPRESARIAL ISLA DIAMANTE, S. DE R.L. DE C.V.",
+   "situacion": "Sentencia Favorable",
+   "oficio": "500-05-00-00-00-2026-34224",
+   "fecha": "06/11/2026",
+   "medio": "SAT",
+   "de": "Definitivo"
+  },
+  {
+   "rfc": "YSO150902J60",
+   "persona": "moral",
+   "nombre": "YIMA SOLUTION, S.A. DE C.V.",
+   "situacion": "Sentencia Favorable",
+   "oficio": "500-05-00-00-00-2026-34223",
+   "fecha": "06/11/2026",
+   "medio": "SAT",
+   "de": "Presunto"
+  }
+ ],
+ "bajas": [
+  {
+   "rfc": "XXXXXXXXXXX",
+   "persona": "moral",
+   "nombre": "Información suprimida en cumplimiento a lo resuelto por el Octavo Tribunal Colegiado en Materia Administrativa del Primer Circuito, a través de la ejecutoria, correspondiente a la sesión ordinaria virtual de 15 de diciembre de 2022, en los autos del Amparo en Revisión 86/2022, en contra de la sentencia dictada en la audiencia constitucional de 25 de octubre de 2022, por el Juzgado Sexto de Distrito en Materia Administrativa en la Ciudad de México, dentro del Juicio de Amparo Indirecto 779/2021-VII",
+   "situacion": "Sentencia Favorable",
+   "oficio": "500-05-2021-10970",
+   "fecha": "07/05/2021 - 19/03/2019",
+   "medio": "DOF"
+  }
+ ],
+ "nombres": [
+  {
+   "rfc": "MCE140410K83",
+   "persona": "moral",
+   "nombre": "MEJORES CONSTRUCTORES EMPRESARIALES, S.A. DE C.V. // En cumplimiento a la sentencia de fecha 01 de agosto de 2024, dictada por la Primera Sala Regional Norte-Este del Estado de México, radicado con el número 1153/22-11-01-4",
+   "situacion": "Definitivo",
+   "oficio": "500-05-00-00-00-2026-34356",
+   "fecha": "24/11/2026",
+   "medio": "SAT",
+   "antes": "MEJORES CONSTRUCTORES EMPRESARIALES, S.A. DE C.V."
+  },
+  {
+   "rfc": "GUS140404KS4",
+   "persona": "moral",
+   "nombre": "GUSTAPIEL, S.A. DE C.V. // En cumplimiento a la ejecutoria pronunciada por el H. Segundo Tribunal Colegiado en Materia Administrativa del Decimosexto Circuito, en el Amparo Directo Administrativo No. 530/2018, dentro del juicio de nulidad 4791/17-10-01-4-OT.",
+   "situacion": "Sentencia Favorable",
+   "oficio": "500-05-00-00-00-2026-34224",
+   "fecha": "06/11/2026",
+   "medio": "SAT",
+   "antes": "GUSTAPIEL, S.A. DE C.V."
+  }
+ ],
+ "revisado": "2026-12-16"
 }
