@@ -54,7 +54,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `auditoria-ramo-33.html` | Ramo 33: el dinero para estados y municipios · Auditavisión | auditorias.py | 129 | 0 | 5 | 2 | 2 |
 | `auditoria-refineria-tula.html` | Refinería Bicentenario en Tula (Barda Perimetral) · Auditavisión | auditorias.py | 129 | 0 | 5 | 4 | 2 |
 | `auditoria-reforma-fiscal-2027.html` | Reforma fiscal y Paquete Económico 2027 · Auditavisión | auditorias.py | 129 | 0 | 8 | 2 | 3 |
-| `auditoria-riesgo-penal-compliance.html` | Riesgo penal económico, EFOS/EDOS y compliance · Auditavisión | auditorias.py | 129 | 0 | 8 | 3 | 4 |
+| `auditoria-riesgo-penal-compliance.html` | Empresas ante la ley penal: EFOS/EDOS, lavado y compliance · Auditavisión | auditorias.py | 129 | 0 | 8 | 3 | 4 |
 | `auditoria-salario-recaudacion.html` | Salario mínimo y quién paga los impuestos · Auditavisión | auditorias.py | 129 | 0 | 6 | 3 | 3 |
 | `auditoria-seguro-popular.html` | Seguro Popular: 53.5 millones de afiliados y lo que pasó después · Auditavisión | auditorias.py | 129 | 0 | 7 | 3 | 3 |
 | `auditoria-semaforo-deuda-estados.html` | Semáforo de deuda en estados y municipios · Auditavisión | auditorias.py | 129 | 0 | 5 | 7 | 3 |
@@ -199,7 +199,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `expediente-ramo-33.html` | Expediente: Ramo 33: el dinero para estados y municipios · Auditavisión | apartados.py | 78 | 0 | 4 | 1 | 1 |
 | `expediente-refineria-tula.html` | Expediente: Refinería Bicentenario en Tula (Barda Perimetral) · Auditavisión | apartados.py | 62 | 0 | 4 | 3 | 1 |
 | `expediente-reforma-fiscal-2027.html` | Expediente: Reforma fiscal y Paquete Económico 2027 · Auditavisión | apartados.py | 64 | 0 | 7 | 1 | 3 |
-| `expediente-riesgo-penal-compliance.html` | Expediente: Riesgo penal económico, EFOS/EDOS y compliance · Auditavisión | apartados.py | 65 | 0 | 7 | 2 | 5 |
+| `expediente-riesgo-penal-compliance.html` | Expediente: Empresas ante la ley penal: EFOS/EDOS, lavado y compliance · Auditavisión | apartados.py | 65 | 0 | 7 | 2 | 5 |
 | `expediente-salario-recaudacion.html` | Expediente: Salario mínimo y quién paga los impuestos · Auditavisión | apartados.py | 69 | 0 | 5 | 2 | 3 |
 | `expediente-seguro-popular.html` | Expediente: Seguro Popular: 53.5 millones de afiliados y lo que pasó después · Auditavisión | apartados.py | 71 | 0 | 6 | 2 | 3 |
 | `expediente-semaforo-deuda-estados.html` | Expediente: Semáforo de deuda en estados y municipios · Auditavisión | apartados.py | 64 | 0 | 4 | 6 | 3 |
@@ -567,7 +567,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-ficha-auditoria-ramo-33.html` | Ramo 33: el dinero para estados y municipios · Auditavisión | auditorias.py | 131 | 0 | 5 | 2 | 2 |
 | `planisferio-ficha-auditoria-refineria-tula.html` | Refinería Bicentenario en Tula (Barda Perimetral) · Auditavisión | auditorias.py | 131 | 0 | 5 | 4 | 2 |
 | `planisferio-ficha-auditoria-reforma-fiscal-2027.html` | Reforma fiscal y Paquete Económico 2027 · Auditavisión | auditorias.py | 131 | 0 | 8 | 2 | 3 |
-| `planisferio-ficha-auditoria-riesgo-penal-compliance.html` | Riesgo penal económico, EFOS/EDOS y compliance · Auditavisión | auditorias.py | 131 | 0 | 8 | 3 | 4 |
+| `planisferio-ficha-auditoria-riesgo-penal-compliance.html` | Empresas ante la ley penal: EFOS/EDOS, lavado y compliance · Auditavisión | auditorias.py | 131 | 0 | 8 | 3 | 4 |
 | `planisferio-ficha-auditoria-salario-recaudacion.html` | Salario mínimo y quién paga los impuestos · Auditavisión | auditorias.py | 131 | 0 | 6 | 3 | 3 |
 | `planisferio-ficha-auditoria-seguro-popular.html` | Seguro Popular: 53.5 millones de afiliados y lo que pasó después · Auditavisión | auditorias.py | 131 | 0 | 7 | 3 | 3 |
 | `planisferio-ficha-auditoria-semaforo-deuda-estados.html` | Semáforo de deuda en estados y municipios · Auditavisión | auditorias.py | 131 | 0 | 5 | 7 | 3 |
@@ -610,7 +610,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-ficha-expediente-ramo-33.html` | Expediente: Ramo 33: el dinero para estados y municipios · Auditavisión | apartados.py | 78 | 0 | 4 | 1 | 1 |
 | `planisferio-ficha-expediente-refineria-tula.html` | Expediente: Refinería Bicentenario en Tula (Barda Perimetral) · Auditavisión | apartados.py | 62 | 0 | 4 | 3 | 1 |
 | `planisferio-ficha-expediente-reforma-fiscal-2027.html` | Expediente: Reforma fiscal y Paquete Económico 2027 · Auditavisión | apartados.py | 64 | 0 | 7 | 1 | 3 |
-| `planisferio-ficha-expediente-riesgo-penal-compliance.html` | Expediente: Riesgo penal económico, EFOS/EDOS y compliance · Auditavisión | apartados.py | 65 | 0 | 7 | 2 | 5 |
+| `planisferio-ficha-expediente-riesgo-penal-compliance.html` | Expediente: Empresas ante la ley penal: EFOS/EDOS, lavado y compliance · Auditavisión | apartados.py | 65 | 0 | 7 | 2 | 5 |
 | `planisferio-ficha-expediente-salario-recaudacion.html` | Expediente: Salario mínimo y quién paga los impuestos · Auditavisión | apartados.py | 69 | 0 | 5 | 2 | 3 |
 | `planisferio-ficha-expediente-seguro-popular.html` | Expediente: Seguro Popular: 53.5 millones de afiliados y lo que pasó después · Auditavisión | apartados.py | 71 | 0 | 6 | 2 | 3 |
 | `planisferio-ficha-expediente-semaforo-deuda-estados.html` | Expediente: Semáforo de deuda en estados y municipios · Auditavisión | apartados.py | 64 | 0 | 4 | 6 | 3 |
