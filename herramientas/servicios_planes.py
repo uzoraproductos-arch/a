@@ -122,14 +122,16 @@ EXPLORA = {
     # Un municipio o un estado: sus presupuestos, lo que debe y cómo lo administra.
     # (Ronda 87: con lo que baja para salud y para lo social, el Ramo 33 de cada entidad.)
     'radiografia': (('financiera', 'deuda', 'administracion', 'salud', 'social'), 'ciudadano'),
-    'temporada': (('legislativa', 'judicial'), 'periodista'),
+    # Ronda 99I: la temporada electoral revisa además lo que se elige en cada entidad.
+    'temporada': (('electoral', 'legislativa', 'judicial'), 'periodista'),
     'entrega': (('deuda', 'financiera', 'administracion'), 'inspector'),
     'revision': (('inversion', 'administracion'), 'periodista'),
     # Los expedientes de investigación ya cubren casos de salud y de gasto social (auditorias.CANALES).
     'expediente': (('inversion', 'administracion', 'salud', 'social'), 'periodista'),
     'capacitacion': ((), 'ciudadano'),
     'licencia': ((), 'inspector'),
-    'simulacion': (('financiera',), 'ciudadano'),
+    # Ronda 99I: los simuladores del predial y de la venta de un inmueble son de la dimensión de vivienda y patrimonio.
+    'simulacion': (('financiera', 'vivienda'), 'ciudadano'),
     'escenarios': (('inversion', 'ambiental', 'financiera'), 'ambientalista'),
 }
 

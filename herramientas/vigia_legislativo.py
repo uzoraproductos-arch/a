@@ -105,6 +105,13 @@ LEYES = [
     ('lgeepa', 'Ley General del Equilibrio Ecológico y la Protección al Ambiente', 'lgeepa', [r'equilibrio ecologico', r'\blgeepa\b']),
     ('lgpgir', 'Ley General para la Prevención y Gestión Integral de los Residuos', 'lgpgir', [r'gestion integral de los residuos', r'\blgpgir\b']),
     ('replica', 'Ley Reglamentaria del artículo 6o. constitucional en materia del Derecho de Réplica', 'lrart6_mdr', [r'derecho de replica']),
+    # Ronda 99I: la Capa 1 de leyes federales (capa1.py)
+    ('lgdfs', 'Ley General de Desarrollo Forestal Sustentable', 'lgdfs', [r'desarrollo forestal sustentable', r'\blgdfs\b']),
+    ('lgvs', 'Ley General de Vida Silvestre', 'lgvs', [r'ley general de vida silvestre', r'\blgvs\b']),
+    ('lgsmime', 'Ley General del Sistema de Medios de Impugnación en Materia Electoral', 'lgsmime', [r'medios de impugnacion en materia electoral', r'\blgsmime\b']),
+    ('lifnvt', 'Ley del Instituto del Fondo Nacional de la Vivienda para los Trabajadores', 'lifnvt', [r'fondo nacional de la vivienda para los trabajadores', r'ley del infonavit']),
+    ('lviv', 'Ley de Vivienda', 'lviv', [r'\bley de vivienda\b']),
+    ('lgahotdu', 'Ley General de Asentamientos Humanos, Ordenamiento Territorial y Desarrollo Urbano', 'lgahotdu', [r'asentamientos humanos, ordenamiento territorial', r'\blgahotdu\b']),
     ('cpf', 'Código Penal Federal', 'cpf', [r'codigo penal federal', r'\bcpf\b']),
     ('ccf', 'Código Civil Federal', 'ccf', [r'codigo civil federal', r'\bccf\b']),
     ('cnpp', 'Código Nacional de Procedimientos Penales', 'cnpp', [r'codigo nacional de procedimientos penales', r'\bcnpp\b']),
@@ -297,7 +304,7 @@ def citas_marco():
     se escriben como «última reforma DOF…» sino en columnas: se cruzan por el
     nombre del PDF, que es el mismo en el índice de Diputados."""
     import leyes_niveles
-    return [(f['pdf'], f['sig'], f['ult'] or f['pub']) for f in leyes_niveles.federales()]
+    return [(f['pdf'].rsplit('/', 1)[-1], f['sig'], f['ult'] or f['pub']) for f in leyes_niveles.federales()]   # Ronda 99I: la Capa 1 trae la liga completa
 
 
 def avisos(indice, lista=None, marco=None):

@@ -160,8 +160,12 @@ RECURSOS = [
     # El precio de la vivienda (21-11-2026): el Índice SHF por estado, la
     # lente que comparte con el simulador del predial.
     ('pl-vivienda', '🏘️', 'Ver el precio de la vivienda en el Planisferio', 'El Índice SHF de precios de la vivienda de los 32 estados, en el Planisferio',
-     'planisferio.html?d=financiera&l=shfI', 'planisferio.html?d=financiera&l=shfI&e=%s', 'mapa',
+     'planisferio.html?d=vivienda&l=shfI', 'planisferio.html?d=vivienda&l=shfI&e=%s', 'mapa',
      'vivienda viviendas precio precios shf sociedad hipotecaria federal indice avaluo avaluos plusvalia inmobiliario hipotecario hipotecaria mercado planisferio mapa'),
+    # Ronda 99I: la dimensión electoral, lo que se elige en cada entidad.
+    ('pl-electoral', '🗳️', 'Ver lo que se elige en el Planisferio', 'Los cargos locales que se eligen en los 32 estados, en el Planisferio', 'planisferio.html?d=electoral',
+     'planisferio.html?d=electoral&e=%s', 'mapa',
+     'elecciones eleccion electoral gubernatura gubernaturas cargos locales ayuntamientos regidurias jornada votar vota planisferio mapa'),
     # La dimensión penal (07-11-2026): la ENVIPE por estado.
     ('pl-penal', '🚨', 'Ver el fraude en el Planisferio', 'El fraude y la cifra oculta de los 32 estados, en el Planisferio', 'planisferio.html?d=penal',
      'planisferio.html?d=penal&e=%s', 'mapa',

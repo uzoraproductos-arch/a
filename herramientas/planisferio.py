@@ -84,6 +84,17 @@ DIMENSIONES = [
      'Lo que la gente dice que sufrió en cada estado, según la encuesta de victimización del INEGI: cuánto fraude hubo por cada 100 mil habitantes '
      'y cuántos delitos no se denunciaron o no se investigaron (la cifra oculta); y las carpetas por fraude que abrieron sus fiscalías (SESNSP).',
      'aprende-fraude-en-numeros.html', None, True),
+    # Ronda 99I (16-12-2026, decisión del autor): el Planisferio crece a doce dimensiones. La electoral se separa de la
+    # legislativa (dimension_electoral.py) y la de vivienda y patrimonio junta el Índice SHF, el predial y el umbral
+    # antilavado de los inmuebles (dimension_vivienda.py). La ambiental sigue primero, como eje rector.
+    ('electoral', '🗳️', 'Electoral',
+     'Lo que se elige en cada estado el día de la jornada: su gubernatura, si toca, sus diputaciones locales, sus ayuntamientos y los demás cargos locales, '
+     'con las reglas federales de las elecciones y lo que todavía falta integrar.',
+     'datos-legislativo-elecciones.html', None, True),
+    ('vivienda', '🏠', 'Vivienda y patrimonio',
+     'Lo que vale la vivienda y lo que se paga por tenerla: el índice de precios de la Sociedad Hipotecaria Federal en cada estado, el predial que cobran sus municipios '
+     'y las reglas para quien compra, vende o construye.',
+     'herramienta-calculadora-predial.html', None, True),
 ]
 
 
@@ -101,6 +112,8 @@ DIM_TRAZO = {
     'social': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
     'administracion': '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>',
     'penal': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4M12 16h.01"/>',
+    'electoral': '<path d="m9 12 2 2 4-4"/><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z"/><path d="M22 19H2"/>',
+    'vivienda': '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
 }
 DIM_CORTA = {
     'financiera': 'Lo que baja de la Federación, lo que cobra el estado y lo que ingresan sus municipios.',
@@ -113,6 +126,8 @@ DIM_CORTA = {
     'social': 'La pobreza y la población de cada estado.',
     'administracion': 'El gobierno que ejecuta: su gente, su gasto y sus contratos.',
     'penal': 'El fraude que la gente reporta y las carpetas que se abren.',
+    'electoral': 'Lo que se elige en cada estado y sus reglas.',
+    'vivienda': 'El precio de la vivienda y el predial de cada estado.',
 }
 
 
@@ -202,6 +217,8 @@ TEMAS = [
     ('social', '🫂', 'Su pobreza y sus carencias', 'Cuántas personas viven en pobreza, sus seis carencias, lo que le aporta la Federación y su gente, municipio por municipio.'),
     ('administracion', '🏢', 'Su administración pública', 'El gobierno que ejecuta: su personal, lo que ejerció y sus contratos sin concurso.'),
     ('penal', '🚨', 'Su fraude y su cifra oculta', 'Cuánto fraude dice sufrir su gente, cuántas carpetas abrió su fiscalía y cuántos delitos no llegan a una.'),
+    ('electoral', '🗳️', 'Sus elecciones', 'Lo que se elige en el estado: su gubernatura, si toca, su congreso, sus ayuntamientos y los demás cargos, con sus reglas federales.'),
+    ('vivienda', '🏠', 'Su vivienda y su predial', 'Lo que vale la vivienda en el estado, el predial que cobran sus municipios y las reglas para quien compra, vende o construye.'),
     ('leyes', '📜', 'Sus leyes del dinero', 'Con qué leyes cobra, compra, se endeuda y rinde cuentas, y dónde se publican.'),
     ('dimensiones', '🚪', 'Sus cuentas y sus otras dimensiones', 'Su estado de cuenta y de resultados, su circuito del dinero, lo que dejó la ASF y sus otras dimensiones, en páginas del Planisferio.'),
 ]
@@ -215,7 +232,7 @@ EJE_ROTULO = 'Eje rector · Derecho ambiental'
 TEMA_CORTO = {
     'ambiental': 'Ambiental', 'presupuestos': 'Presupuestos', 'deuda': 'Deuda', 'inversion': 'Inversión', 'legislativa': 'Congreso',
     'judicial': 'Poder Judicial', 'salud': 'Salud', 'social': 'Social', 'administracion': 'Administración', 'penal': 'Penal',
-    'leyes': 'Leyes', 'dimensiones': 'Cuentas',
+    'electoral': 'Elecciones', 'vivienda': 'Vivienda', 'leyes': 'Leyes', 'dimensiones': 'Cuentas',
 }
 TEMA_TRAZO = {
     'leyes': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/>',
@@ -595,6 +612,10 @@ def _datos(base, padron):
     C = base['fiscalEntidades']['campos']
     sin = set(C['recaudacionPropia'].get('sinFuente', []))
     cuad, obras = tm.cuadre_obras(base)
+    import dimension_electoral as del_
+    import dimension_vivienda as dvi
+    el = del_.estados(base['estados'])
+    vi = dvi.estados(base['estados'], padron)
     filas = []
     for e in E:
         m = padron['ent'].get(e['abbr'])
@@ -676,6 +697,12 @@ def _datos(base, padron):
         k = pc[e['abbr']]
         filas[-1].update({'pnF': w['fraude'], 'pnO': w['oculta'], 'pnN': k['n'], 'pnC': k['t'],
                           'pen': {'d': w['destaca'], 'u': w['url'], 't': w['fraude_de'] == 'tabulado', 'n0': k['n24'], 'cam': k['cam']}})
+        # Ronda 99I: lo que se elige en la entidad (dimension_electoral.py) y su vivienda y su predial (dimension_vivienda.py).
+        z = el[e['abbr']]
+        filas[-1].update({'elT': z['tot'], 'elD': z['dip'], 'elA': z['ayu'],
+                          'ele': {k: z[k] for k in ('gub', 'mr', 'rp', 'pm', 'alc', 'sind', 'reg', 'conc', 'cuarto')}})
+        z = vi[e['abbr']]
+        filas[-1].update({'prT': z['prT'], 'prI': z['prI'], 'viv': {'p25': z['p25'], 'p75': z['p75'], 'cot': len(z['cot']), 'nm': z['nmun']}})
         x = ap[e['abbr']]
         filas[-1].update({'apP': x['per'], 'apK': x['perk'], 'apX': x['pres'], 'apD': x['ad'], 'apG': x['gpa'], 'apM': x['mpres'], 'apA': x['mpa'],
                           'apu': {'tit': x['tit'], 'con': x['con'], 'ga': x['ga'], 'ma': x['ma'], 'presp': x['presp'], 'mpresp': x['mpresp'],
@@ -752,14 +779,14 @@ LENTES = [
              'según el Anexo 14 de la Resolución Miscelánea Fiscal publicado en enero.')},
     # El precio de la vivienda (21-11-2026, el simulador del predial ligado al
     # Planisferio): el Índice SHF de Precios de la Vivienda, por estado.
-    {'id': 'shfI', 'dim': 'financiera', 'fmt': 'dec1', 'nom': 'Índice SHF de precios de la vivienda', 'pal': 'oro', 'est': 'oficial', 'anio': 2026,
+    {'id': 'shfI', 'dim': 'vivienda', 'fmt': 'dec1', 'nom': 'Índice SHF de precios de la vivienda', 'pal': 'oro', 'est': 'oficial', 'anio': 2026,
      'que': ('Cómo ha cambiado el precio de la vivienda con crédito hipotecario en cada estado desde 2017 (2017 = 100), según los avalúos que '
              'registra la Sociedad Hipotecaria Federal. Un índice de 210 quiere decir que la vivienda vale 2.1 veces lo que valía en 2017. '
              'No es el valor de ningún predio ni un avalúo, y no se compara con el valor catastral: es otra medición.')},
-    {'id': 'shfV', 'dim': 'financiera', 'fmt': 'pct', 'nom': 'Cuánto subió la vivienda en un año', 'pal': 'oro', 'est': 'oficial', 'anio': 2026,
+    {'id': 'shfV', 'dim': 'vivienda', 'fmt': 'pct', 'nom': 'Cuánto subió la vivienda en un año', 'pal': 'oro', 'est': 'oficial', 'anio': 2026,
      'que': ('La variación anual del Índice SHF: cuánto cambió el precio de la vivienda frente al mismo trimestre del año anterior, tal como la publica '
              'la SHF (cifras preliminares). No dice cuánto debe subir el predial: el predial lo fija cada ley de ingresos con su tabla de valores.')},
-    {'id': 'shfM', 'dim': 'financiera', 'fmt': 'pesos', 'nom': 'Precio mediano de la vivienda', 'pal': 'oro', 'est': 'oficial', 'anio': 2026,
+    {'id': 'shfM', 'dim': 'vivienda', 'fmt': 'pesos', 'nom': 'Precio mediano de la vivienda', 'pal': 'oro', 'est': 'oficial', 'anio': 2026,
      'que': ('El precio de la vivienda que queda a la mitad de los avalúos del estado en el año: la mitad costó menos y la mitad más. '
              'Son pesos corrientes de viviendas con crédito hipotecario, no de toda la vivienda, y no es el valor de ningún predio.')},
     # La dimensión de la deuda (03-11-2026): lo que debe cada gobierno estatal
@@ -894,6 +921,21 @@ LENTES = [
     {'id': 'soQ', 'dim': 'social', 'fmt': 'pesos', 'nom': 'Aportaciones por persona en pobreza', 'pal': 'rosa', 'est': 'derivado', 'anio': '2026 ÷ 2024',
      'que': ('Las aportaciones federales de 2026 (Ramo 33) ÷ las personas en pobreza de 2024. Sirve para comparar estados, no es lo que le llega a cada persona pobre: '
              'el Ramo 33 paga sobre todo maestros y salud, y solo su fondo de infraestructura social (FAIS) va por ley a la población en pobreza.')},
+    # Ronda 99I: el predial de los municipios de cada estado (dimension_vivienda.py), junto al Índice SHF, que se mudó aquí.
+    {'id': 'prT', 'dim': 'vivienda', 'fmt': 'mdp', 'nom': 'Predial que cobraron sus municipios', 'pal': 'verde', 'est': 'derivado', 'anio': 2024,
+     'que': ('La suma del impuesto predial que reportaron al INEGI los municipios del estado que rindieron su cuenta. Es lo cobrado, no lo que se debía cobrar, '
+             'y no dice si la tasa es alta o baja: depende del catastro, de la base y de cuánta gente paga.')},
+    {'id': 'prI', 'dim': 'vivienda', 'fmt': 'pct', 'nom': 'El predial en el ingreso de sus municipios', 'pal': 'verde', 'est': 'derivado', 'anio': 2024,
+     'que': ('Qué parte de todo lo que ingresaron los municipios del estado fue impuesto predial. Sirve para comparar estados de distinto tamaño; '
+             'un porcentaje bajo puede querer decir un catastro atrasado o mucha dependencia del dinero federal, no una tasa baja.')},
+    # Ronda 99I: lo que se elige en cada entidad el día de la jornada (dimension_electoral.py, con la página oficial del INE).
+    {'id': 'elT', 'dim': 'electoral', 'fmt': 'n', 'nom': 'Cargos locales en juego', 'pal': 'azul', 'est': 'derivado', 'anio': 2027,
+     'que': ('Todos los cargos locales que se eligen en el estado el día de la jornada: su gubernatura, si toca, sus diputaciones locales, sus presidencias municipales '
+             'o alcaldías, sus sindicaturas, sus regidurías y los demás. Más cargos no quiere decir una elección más importante: depende sobre todo de cuántos municipios tiene el estado.')},
+    {'id': 'elD', 'dim': 'electoral', 'fmt': 'n', 'nom': 'Diputaciones locales en juego', 'pal': 'azul', 'est': 'derivado', 'anio': 2027,
+     'que': 'Las curules del congreso del estado que se eligen: las de mayoría relativa más las de representación proporcional.'},
+    {'id': 'elA', 'dim': 'electoral', 'fmt': 'n', 'nom': 'Ayuntamientos o alcaldías que se renuevan', 'pal': 'azul', 'est': 'oficial', 'anio': 2027,
+     'que': 'Cuántas presidencias municipales (en la Ciudad de México, alcaldías) se eligen en el estado, cada una con su ayuntamiento.'},
     # La dimensión penal (05-11-2026, pedido del autor): la ENVIPE 2026 por
     # entidad (dimension_penal.py). Es una encuesta en los hogares.
     {'id': 'pnF', 'dim': 'penal', 'fmt': 'n', 'nom': 'Fraude por cada 100 mil habitantes', 'pal': 'rojo', 'est': 'oficial', 'anio': 2025,
@@ -1127,6 +1169,14 @@ def _fuentes(ref, base=None):
         _sh['fuente'], _sh['corte'], html.escape(_sh['inf']['url']), _sh['inf']['sha256'][:12], html.escape(_sh['dat']['url']), _sh['dat']['base'])
     extra.update({'shfI': fsh + '.', 'shfV': fsh + '. La variación es la que publica la SHF, no una cuenta nuestra.',
                   'shfM': fsh + '. Es la mediana (percentil 50) de su cuadro de distribución de precios por entidad, página %d del informe.' % _sh['inf']['precios_pag']})
+    import dimension_electoral as del_
+    _pad = _padron()
+    _pr = ('Suma del impuesto predial de %d que reportaron los municipios de cada estado que rindieron su cuenta. %s (<a href="%s">fuente</a>). '
+           'La suma es nuestra; los que no rindieron cuenta no se cuentan en cero') % (_pad['anio'], html.escape(_pad['fuente'].split(', consultadas')[0]), html.escape(_pad['url']))
+    extra.update({'prT': _pr + '.', 'prI': _pr + '. El porcentaje divide esa suma entre el ingreso total de esos mismos municipios: la división es nuestra.',
+                  'elT': del_.fuente_txt() + '. El total es la suma de los cargos de cada renglón: la cuenta es nuestra.',
+                  'elD': del_.fuente_txt() + '. Es la suma de las diputaciones de mayoría relativa y de representación proporcional.',
+                  'elA': del_.fuente_txt() + '.'})
     extra.update({'peT': pe + '.', 'peV': pe + '. Miles de pesos ÷ 1,000: la cuenta es nuestra.'})
     extra.update({'incH': ic + '.', 'incN': ic + '.', 'sfT': sf + '.',
                   'incP': 'Superficie afectada por los incendios de 2025 (%s) ÷ superficie forestal (%s) × 100. La división es nuestra.' % (ic, sf)})
@@ -1445,6 +1495,8 @@ TEMAS_LENTES = {
                ('aporta', '💵 Aportaciones', ['soQ'])],
     'administracion': [('gobierno', '🏢 Su gobierno', ['apP', 'apK', 'apX', 'apD', 'apG']),
                        ('municipios', '🏘️ Sus municipios', ['apM', 'apA'])],
+    'vivienda': [('precio', '🏠 Precio de la vivienda', ['shfI', 'shfV', 'shfM']),
+                 ('predial', '🧾 Predial', ['prT', 'prI'])],
     'ambiental': [('agua', '💧 Agua', ['acuP', 'acuD']),
                   ('bosques', '🌲 Bosques e incendios', ['sfT', 'incP', 'incH', 'incN']),
                   ('pesca', '🐟 Pesca', ['peT', 'peV']),
@@ -1589,6 +1641,17 @@ def pagina_mapa(base, ref, tres, padron, cuenta, cuanto='', origenes=''):
         'mun': {'a': sin_mun, 'gris': 'sin cifra', 'pend': 'municipios-sin-cuenta',
                 'txt': 'Las alcaldías de la Ciudad de México no rinden cuenta municipal al INEGI.'},
     }
+    # Ronda 99I: lo que va en gris en las dos dimensiones nuevas, con su porqué (no es un pendiente: no aplica).
+    sin_pr = [f['a'] for f in filas if f['prT'] is None]
+    for i in ('prT', 'prI'):
+        falta[i] = {'a': sin_pr, 'gris': 'sin cuenta municipal', 'pend': None,
+                    'txt': 'Las alcaldías de la Ciudad de México no rinden cuenta municipal al INEGI: su predial lo cobra el gobierno de la ciudad.'}
+    sin_d = [f['a'] for f in filas if f['elD'] is None]
+    falta['elD'] = {'a': sin_d, 'gris': 'no renueva su congreso', 'pend': None,
+                    'txt': '%s no %s su congreso en esta elección: va en gris por eso, no en cero.' % (' ni '.join(nombre[a] for a in sin_d), 'renueva' if len(sin_d) == 1 else 'renuevan')}
+    sin_a = [f['a'] for f in filas if f['elA'] is None]
+    falta['elA'] = {'a': sin_a, 'gris': 'no renueva ayuntamientos', 'pend': None,
+                    'txt': '%s no %s sus ayuntamientos en esta elección: van en gris por eso, no en cero.' % (' ni '.join(nombre[a] for a in sin_a), 'renueva' if len(sin_a) == 1 else 'renuevan')}
     for i in ('ild', 'sd', 'ocp'):
         falta[i] = {'a': no_med, 'gris': 'no se mide', 'pend': None,
                     'txt': ('%s no se mide: no tiene deuda inscrita en el Registro Público Único, y el Sistema de Alertas solo evalúa a quien '
@@ -1653,7 +1716,8 @@ def pagina_mapa(base, ref, tres, padron, cuenta, cuanto='', origenes=''):
                       med[0]['n'], pct(med[0]['ild']), med[-1]['n'], pct(med[-1]['ild']), chip('oficial')))
     datos = {'lentes': [dict(l, fuente=fu[l['id']], falta=falta.get(l['id'])) for l in LENTES], 'e': filas,
              'dims': {i: {'n': nom, 'q': q, 'ir': ir, 'ire': ire, 'pinta': pinta} for i, _, nom, q, ir, ire, pinta in DIMENSIONES}}
-    notas = {'deuda': nota_deuda, 'inversion': nota_inv, 'legislativa': nota_leg, 'judicial': nota_jud, 'ambiental': nota_amb, 'salud': nota_sal, 'administracion': nota_apu, 'social': nota_soc, 'penal': nota_pen}
+    notas = {'deuda': nota_deuda, 'inversion': nota_inv, 'legislativa': nota_leg, 'judicial': nota_jud, 'ambiental': nota_amb, 'salud': nota_sal, 'administracion': nota_apu, 'social': nota_soc, 'penal': nota_pen,
+             'electoral': __import__('dimension_electoral').nota(filas), 'vivienda': __import__('dimension_vivienda').nota(filas, padron)}
     # Lo que antes era un párrafo largo arriba del mapa y una nota debajo
     # (decisión del autor, 03-11-2026: «mucho contenido de narración»): cada
     # dimensión tiene su «Cómo leerla» y su «Lo que el mapa no dice» en la
@@ -1685,6 +1749,12 @@ def pagina_mapa(base, ref, tres, padron, cuenta, cuanto='', origenes=''):
                   'Es una encuesta en los hogares, con su margen de error: sirve para preguntar, no para calificar a un gobierno. '
                   'Junto, lo que llegó a la autoridad: las carpetas de investigación por fraude que su fiscalía reportó al SESNSP en 2025, '
                   'en total y por cada 100 mil habitantes. Una carpeta no es una víctima, y más carpetas puede ser más denuncia.'),
+        'electoral': ('Lo que se elige en cada estado el día de la jornada, según la página oficial del INE: todos sus cargos locales, las curules de su congreso '
+                      'y los ayuntamientos o alcaldías que se renuevan. Son cargos, no dinero ni votos: lo que cuesta cada elección local y su Lista Nominal '
+                      'todavía no están integrados. Una entidad que no renueva su congreso o sus ayuntamientos va en gris, no en cero.'),
+        'vivienda': ('Lo que vale la vivienda y lo que se paga por tenerla. El Índice de Precios de la Vivienda de la Sociedad Hipotecaria Federal: cómo ha cambiado '
+                     'el precio desde 2017, cuánto subió en un año y el precio mediano de lo que se compró con crédito. Y el predial: lo que cobraron los municipios '
+                     'de cada estado y cuánto pesa en su ingreso. El índice no es un avalúo ni se compara con el valor catastral, y el predial cobrado no dice si la tasa es alta.'),
         'ambiental': ('Los recursos naturales: los acuíferos de cada estado y cuántos ya no tienen agua para concesionar, su superficie forestal y sus incendios forestales, '
                       'su pesca y su acuacultura, sus concesiones mineras y las siete refinerías de PEMEX, cuánto crudo procesa cada una frente a su capacidad y cuánto valor '
                       'ganó o perdió en sus libros. En las lentes de refinación, el punto marca la entidad, no el sitio exacto. '
@@ -3164,10 +3234,18 @@ def pagina_portal(base, ref, e, padron, prev, sig, iv, dv):
              'texto': ('Cuánto fraude dice haber sufrido la gente de %s en 2025 y cuántos delitos no se denunciaron o no se investigaron, según la encuesta de '
                        'victimización del INEGI (ENVIPE 2026).') % nom,
              'tarjetas': [], 'bloque': _penal_portal(base, ref, e)},
+            {'id': 'electoral', 'titulo': 'Sus elecciones',
+             'texto': ('Lo que se elige en %s el día de la jornada: su gubernatura, si toca, las curules de su congreso, sus ayuntamientos y los demás cargos locales, '
+                       'según la página oficial del INE; lo que todavía falta integrar, y las reglas federales de la elección con su cita textual.') % nom,
+             'tarjetas': [], 'bloque': __import__('dimension_electoral').portal(base['estados'], e)},
+            {'id': 'vivienda', 'titulo': 'Su vivienda y su predial',
+             'texto': ('Lo que vale la vivienda en %s según el índice de la Sociedad Hipotecaria Federal, el predial que cobraron sus municipios y cuáles tienen ya '
+                       'su ley cotejada en el simulador, y las reglas para quien compra, vende o construye.') % nom,
+             'tarjetas': [], 'bloque': __import__('dimension_vivienda').portal(base['estados'], padron, e)},
             {'id': 'ambiental', 'titulo': 'Sus recursos naturales',
              'texto': ('Quién explota los recursos de %s y quién los audita. Empieza por lo que ya tiene cifra: sus acuíferos y cuántos ya no tienen agua para concesionar, '
                        'su superficie forestal y sus incendios forestales de 2025, su pesca y su acuacultura, sus concesiones mineras y la refinería de PEMEX, si la tiene, con el crudo que procesa y el valor que ganó o perdió en los libros de PEMEX.') % nom,
-             'tarjetas': [], 'bloque': _ambiental_portal(base, ref, e)},
+             'tarjetas': [], 'bloque': _ambiental_portal(base, ref, e) + __import__('capa1').bloque('ambiental', 'El marco federal del eje rector: el derecho ambiental')},
             {'id': 'leyes', 'titulo': 'Sus leyes del dinero',
              'texto': 'Con qué leyes cobra, compra, se endeuda y rinde cuentas %s, quién las aprueba y dónde se publican.' % nom,
              'tarjetas': [], 'bloque': leyes},
@@ -3200,7 +3278,7 @@ def pagina_portal(base, ref, e, padron, prev, sig, iv, dv):
         'archivo': portal(a), 'padre': (ARCHIVO, 'Planisferio'),
         'icono': '📍', 'titulo': nom, 'lema': 'Su portal en el Planisferio',
         'entrada': ('El mapa de los municipios de %s y sus cuentas, uno por uno. Lo demás va en sus temas, cada uno con su página: sus recursos naturales, que son el eje rector, '
-                    'sus tres presupuestos, su deuda, su inversión, su congreso, su Poder Judicial, su salud pública, su pobreza, su administración pública y sus leyes del dinero. '
+                    'sus tres presupuestos, su deuda, su inversión, su congreso, su Poder Judicial, su salud pública, su pobreza, su administración pública, sus elecciones, su vivienda y su predial, y sus leyes del dinero. '
                     'Cada cifra sale de la base de la Enciclopedia, con su fuente oficial y su etiqueta.' % nom),
         'secciones': ([
             {'id': 'mapa-municipios',

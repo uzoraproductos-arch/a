@@ -3250,19 +3250,19 @@
   },
   {
    "q": "¿Cuánto ha subido el precio de la vivienda en Jalisco?",
-   "ir": "planisferio.html?d=financiera&l=shfI&e=JAL"
+   "ir": "planisferio.html?d=vivienda&l=shfI&e=JAL"
   },
   {
    "q": "Índice SHF de precios de la vivienda",
-   "ir": "planisferio.html?d=financiera&l=shfI"
+   "ir": "planisferio.html?d=vivienda&l=shfI"
   },
   {
    "q": "El mapa del precio de la vivienda",
-   "ir": "planisferio.html?d=financiera&l=shfI"
+   "ir": "planisferio.html?d=vivienda&l=shfI"
   },
   {
    "q": "¿En qué estado subió más la vivienda?",
-   "ir": "planisferio.html?d=financiera&l=shfI"
+   "ir": "planisferio.html?d=vivienda&l=shfI"
   },
   {
    "q": "¿El gobierno le compró a empresas de la lista negra del SAT después de que el DOF las publicó?",
@@ -5869,6 +5869,90 @@
    "dice": [
     "encuesta del INEGI"
    ]
+  },
+  {
+   "q": "¿Qué dice el artículo 28 de la LGEEPA?",
+   "ir": "marco-legal-tres-niveles.html#ley-lgeepa",
+   "dice": [
+    "evaluación del impacto ambiental"
+   ]
+  },
+  {
+   "q": "¿Qué dice el artículo 4 de la Constitución?",
+   "ir": "marco-legal-tres-niveles.html#ley-cpeum",
+   "dice": [
+    "medio ambiente sano",
+    "vivienda adecuada"
+   ]
+  },
+  {
+   "q": "¿Qué dice el artículo 87 de la Ley Federal del Trabajo?",
+   "ir": "marco-legal-tres-niveles.html#ley-lft",
+   "dice": [
+    "aguinaldo"
+   ]
+  },
+  {
+   "q": "¿Qué dice el artículo 50 de la Ley General de Partidos Políticos?",
+   "ir": "marco-legal-tres-niveles.html#ley-lgpp",
+   "dice": [
+    "financiamiento público"
+   ]
+  },
+  {
+   "q": "¿Qué dice el artículo 11 de la Ley General de Asentamientos Humanos?",
+   "ir": "marco-legal-tres-niveles.html#ley-lgahotdu",
+   "dice": [
+    "Corresponde a los municipios"
+   ]
+  },
+  {
+   "q": "¿Qué dice el artículo 93 de la Ley General de Desarrollo Forestal Sustentable?",
+   "ir": "marco-legal-tres-niveles.html#ley-lgdfs",
+   "dice": [
+    "cambio de uso de suelo"
+   ]
+  },
+  {
+   "q": "¿Qué dice el artículo 12 del reglamento de la ley antilavado?",
+   "ir": "marco-legal-tres-niveles.html#ley-rlfpiorpi",
+   "dice": [
+    "Actividad Vulnerable ante el SAT"
+   ]
+  },
+  {
+   "q": "Muéstrame las elecciones de Jalisco en el planisferio",
+   "ir": "planisferio.html?d=electoral&e=JAL"
+  },
+  {
+   "q": "El mapa de los cargos que se eligen en cada estado",
+   "ir": "planisferio.html?d=electoral"
+  },
+  {
+   "q": "¿Qué se elige en Jalisco en 2027?",
+   "ir": "planisferio-jal-electoral.html",
+   "dice": [
+    "cargos locales",
+    "No renueva su gubernatura"
+   ]
+  },
+  {
+   "q": "¿Hay elección de gobernador en Sonora?",
+   "ir": "planisferio-son-electoral.html",
+   "dice": [
+    "Sí renueva su gubernatura"
+   ]
+  },
+  {
+   "q": "¿Cuántos cargos se eligen en Coahuila?",
+   "ir": "planisferio-coah-electoral.html",
+   "dice": [
+    "No renueva su congreso"
+   ]
+  },
+  {
+   "q": "Muéstrame la vivienda de Nuevo León en el planisferio",
+   "ir": "planisferio.html?d=vivienda&l=shfI&e=NL"
   },
   {
    "q": "¿Qué dice el artículo 18 de la LFPIORPI?",

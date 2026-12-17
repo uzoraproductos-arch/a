@@ -45,6 +45,11 @@ TEMAS = [
     ('patrimonio', '🏛️', 'Patrimonio', 'Los bienes públicos y los daños que causa el Estado'),
     ('responsabilidades', '⚖️', 'Responsabilidades', 'Qué pasa cuando un servidor público falla'),
     ('cuentas', '🔎', 'Contabilidad, fiscalización y transparencia', 'Cómo se rinde cuenta del dinero'),
+    # Ronda 99I (16-12-2026): la Capa 1 de leyes y reglamentos federales (capa1.py). El ambiental va como eje rector.
+    ('constitucion', '📜', 'La Constitución', 'La ley suprema, de la que salen todas las demás'),
+    ('ambiental', '🌎', 'Medio ambiente · eje rector', 'El derecho a un ambiente sano y las reglas para no dañarlo'),
+    ('electoral', '🗳️', 'Electoral', 'Cómo se organizan las elecciones, se financian los partidos y se impugna'),
+    ('vivienda', '🏠', 'Vivienda, suelo y trabajo', 'El derecho a la vivienda, quién decide el uso del suelo y lo que aporta el patrón'),
 ]
 
 # (id, tema, nombre, siglas, pdf, publicada, última reforma o None, qué hace,
@@ -112,7 +117,11 @@ FEDERALES = [
      'tres'),
 ]
 
+# Ronda 99I: los documentos de la Capa 1 entran desde su base (capa1.py), con las fechas leídas de su PDF: no se escriben aquí.
+FEDERALES += __import__('capa1').filas_niveles()
+
 ALCANCE = {
+    'pais': 'Todo el país: personas, empresas y autoridades',
     'federal': 'Federación',
     'tres': 'Los tres niveles',
     'estados': 'Estados y municipios',
@@ -225,7 +234,7 @@ def _a(url, tx):
 
 
 def pdf(f):
-    return LB + 'pdf/' + f
+    return f if f.startswith('https://') else LB + 'pdf/' + f
 
 
 def federales():
@@ -383,7 +392,10 @@ def fichas(base):
     pal = {'ingresos': ' ley de ingresos cobrar impuestos recaudacion', 'presupuesto': ' presupuesto gasto',
            'deuda': ' deuda prestamos endeudamiento credito', 'adquisiciones': ' adquisiciones compras licitacion contratos obra publica proveedores',
            'patrimonio': ' patrimonio bienes nacionales inmuebles indemnizacion responsabilidad patrimonial', 'responsabilidades': ' responsabilidades sanciones faltas servidores publicos corrupcion declaracion patrimonial',
-           'cuentas': ' contabilidad fiscalizacion transparencia auditoria'}
+           'cuentas': ' contabilidad fiscalizacion transparencia auditoria',
+           'constitucion': ' constitucion carta magna ley suprema', 'ambiental': ' medio ambiente impacto ambiental ecologia bosques vida silvestre derecho ambiental',
+           'electoral': ' elecciones electoral partidos politicos ine ople tribunal electoral impugnacion',
+           'vivienda': ' vivienda infonavit uso de suelo desarrollo urbano trabajo aguinaldo'}
     for f in federales():
         out.append({'t': 'ficha', 'tit': '%s (%s)' % (f['nom'], f['sig']),
                     'txt': '%s A quién alcanza: %s. Publicada en el DOF el %s; %s.' % (

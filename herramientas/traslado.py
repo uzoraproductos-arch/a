@@ -42,6 +42,9 @@ REGLAS = [
     (r'^(numeros-egreso-(adefas|costo-financiero)|numeros-la-deuda)\.html$', 'deuda'),
     (r'^(herramienta-megaobras(-[a-z0-9-]+)?|contratos-publicos)\.html$', 'inversion'),
     (r'^(herramienta-ambiente(-[a-z0-9-]+)?|datos-(medio-ambiente|ambiente-[a-z0-9-]+|justicia-ambiental(-[a-z0-9-]+)?)|aprende-recursos-naturales|contexto-dimensional-ambiental)\.html$', 'ambiental'),
+    # Ronda 99I: las dos dimensiones nuevas van antes que la regla general de su familia.
+    (r'^datos-legislativo-elecciones\.html$', 'electoral'),
+    (r'^herramienta-calculadora-(predial|inmueble)\.html$', 'vivienda'),
     (r'^(datos-(poder-legislativo|legislativo-[a-z0-9-]+)|marco-legal-tres-niveles)\.html$', 'legislativa'),
     (r'^datos-(poder-judicial|judicial-[a-z0-9-]+)\.html$', 'judicial'),
     (r'^datos-salud(-[a-z0-9-]+)?\.html$', 'salud'),
@@ -159,6 +162,9 @@ INSIGNIA = {
     'legislativa': ('datos-poder-legislativo.html', 'El portal de la dimensión: quiénes legislan, cómo se eligen, cuándo sesionan y lo que gastan los congresos de los estados.'),
     'salud': ('datos-salud-publica.html', 'El portal de la dimensión: lo que gasta el sistema público de salud y lo que resuelve con ese dinero, institución por institución.'),
     'social': ('contexto-dimensional-social.html', 'El contexto de la dimensión: a dónde llegan los programas sociales y qué se sabe de sus resultados.'),
+    # Ronda 99I (16-12-2026): las doce dimensiones tienen su destino insignia.
+    'electoral': ('datos-legislativo-elecciones.html', 'El portal de la dimensión: qué se vota en la próxima jornada, las etapas del proceso, cómo evaluar una candidatura y quién puede reelegirse.'),
+    'vivienda': ('herramienta-calculadora-predial.html', 'El simulador de la dimensión: cuánto predial te toca con la Ley de Ingresos de tu municipio, junto al precio de la vivienda en tu estado.'),
 }
 
 
@@ -178,6 +184,9 @@ DIM_AUDITORIAS = {
     'salud': ['medicamentos-imss', 'megafarmacia', 'imss-bienestar-proveedores', 'imss-viabilidad-2035', 'seguro-popular'],
     'social': ['programas-sociales-2027', 'universidades-becas-asf', 'ramo-33', 'salario-recaudacion'],
     'administracion': ['contratos-69b', 'publicidad-oficial', 'ine-contratos', 'nepotismo-conflictos-interes'],
+    # Ronda 99I: las investigaciones que tocan lo electoral y la vivienda.
+    'electoral': ['elecciones-2027-dinero', 'ine-contratos'],
+    'vivienda': ['impuesto-predial-mexico', 'antilavado-inmobiliario'],
     'penal': ['riesgo-penal-compliance', 'fraude-mexico', 'fraudes-financieros-condusef', 'seguridad-guardia-nacional', 'antilavado-inmobiliario', 'huachicol-fiscal'],
 }
 
