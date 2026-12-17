@@ -4856,10 +4856,10 @@ AGORA_MOLDE = '''<script type="application/json" id="agDatos">{datos}</script>
             </section>
             <section class="ag-card" aria-labelledby="agPregTit">
               {t_preg}
-              <p class="ag-card-sub">Elige una y escribe tu respuesta.</p>
+              <details class="ag-reglas-mas"><summary>Elige una pregunta para iniciar un debate</summary>
               <ul class="ag-pregs">
 {preguntas}
-              </ul>
+              </ul></details>
             </section>
           </aside>
         </div>

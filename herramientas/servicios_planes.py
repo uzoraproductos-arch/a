@@ -419,11 +419,12 @@ def comparativa():
         ('Soporte dedicado', no, no, no, si),
     ]
     cols = [L['nombre'], pro['nombre'], pyme['nombre'], med['nombre']]
-    return ('<div class="svp-comp" id="comparativa"><h3 class="svp-comp-tit">Compara los planes</h3>'
+    return ('<details class="svp-consumo svp-comp" id="comparativa"><summary>%s Compara los planes en detalle</summary>'
             '<div class="svp-comp-env" tabindex="0" role="region" aria-label="Tabla comparativa de los planes"><table class="svp-comp-t">'
             '<thead><tr><th scope="col">Qué incluye</th>%s</tr></thead><tbody>%s</tbody></table></div>'
             '<p class="svp-nota">Un lote gasta %d tokens y un dictamen, %d: «hasta» es si los usas solo en eso (auditada). '
-            'Los paquetes de tokens suman saldo a cualquier plan.</p></div>') % (
+            'Los paquetes de tokens suman saldo a cualquier plan.</p></details>') % (
+        ico('panel', 18),
         ''.join('<th scope="col">%s</th>' % html.escape(c) for c in cols),
         ''.join('<tr><th scope="row">%s</th>%s</tr>' % (html.escape(f[0]), ''.join('<td>%s</td>' % c for c in f[1:])) for f in filas),
         lote, dic)
