@@ -323,6 +323,17 @@ def construir(base, ref):
   </section>
 
   <form class="ci-form" id="clForm" novalidate>
+    <div class="cl-rapido" id="clRapido" role="group" aria-label="Elige tu caso en un clic">
+      <p class="cl-rapido-et">Elige tu caso en un clic</p>
+      <div class="cl-rapido-fila">
+        <button type="button" class="cl-rap-btn" data-reg="A" data-tipo="ind" data-causa="renuncia" aria-pressed="true">Renuncia voluntaria</button>
+        <button type="button" class="cl-rap-btn" data-reg="A" data-tipo="ind" data-causa="injustificado" aria-pressed="false">Despido injustificado</button>
+        <button type="button" class="cl-rap-btn" data-reg="A" data-tipo="ind" data-causa="sin_reinstalar" aria-pressed="false">Rescisión por culpa del patrón</button>
+        <button type="button" class="cl-rap-btn" data-reg="A" data-tipo="det" data-causa="injustificado" aria-pressed="false">Contrato eventual</button>
+        <button type="button" class="cl-rap-btn" data-reg="A" data-tipo="plat" data-causa="injustificado" aria-pressed="false">Plataforma digital</button>
+        <button type="button" class="cl-rap-btn" data-reg="B" data-tipo="ind" data-causa="injustificado" aria-pressed="false">Gobierno federal (Apartado B)</button>
+      </div>
+    </div>
     <fieldset class="ci-grupo">
       <legend class="ci-tit"><span class="ci-n" aria-hidden="true">1</span> Tu relación de trabajo</legend>
       <div class="ci-fila">
@@ -400,7 +411,8 @@ def construir(base, ref):
   </section>
 
   <aside class="ci-aviso" aria-labelledby="clLeeTit">
-    <h2 class="ci-tit" id="clLeeTit"><span aria-hidden="true">📐</span> Cómo se calcula</h2>
+    <details class="ci-plega" id="clComo">
+      <summary class="ci-plega-sum"><h2 class="ci-tit" id="clLeeTit">Cómo se calcula, reglas y fundamentos legales</h2></summary>
     <ol class="ci-lista">
       <li><b>El finiquito siempre se paga</b>, sin importar por qué termina el trabajo: los días que no te han pagado, tus <b>vacaciones</b> (las del año en curso en proporción y las que no tomaste: {a76}, {a79}) con su <b>prima vacacional</b> de al menos 25 % ({a80}) y la parte proporcional del <b>aguinaldo</b>, de al menos 15 días ({a87}).</li>
       <li><b>La prima de antigüedad</b> es de 12 días por año ({a162}): se paga a quien despiden, con causa o sin ella, y a quien se va por su voluntad con 15 años o más. Su salario no baja de un salario mínimo ni pasa de dos ({a486}).</li>
@@ -416,6 +428,7 @@ def construir(base, ref):
     <p><b>Lo que no hace:</b> no es asesoría legal ni un convenio. Lo que vale es lo que firmen ante el Centro de Conciliación o resuelva el Tribunal. No calcula el ISR de los intereses del juicio ni la indemnización del apartado B, que fija el laudo. No suma lo que dejamos en espera: la prima de antigüedad de un contrato eventual o de una plataforma ({a162}) y, en una plataforma, los veinte días por año, los salarios vencidos y el ISR. No aplica a quien trabaja para un estado o un municipio (le rige la ley de su estado) ni a un contrato por obra determinada: el art. 50 no lo nombra ({a50i}). Si tienes dudas, la Procuraduría Federal de la Defensa del Trabajo asesora gratis.</p>
     <p class="ci-fuentes">Fuentes: {f_lft} · {f_lftse} · {f_j34} · {f_t28} · {f_sub} · {f_lisr} · {f_rlisr} · {f_cpeum} · UMA: {f_uma} · Salario mínimo: {f_sm} · Tarifa: {f_tarifa} {chip_o}.</p>
     <p class="ci-hermanas">Sigue con la Calculadora: <a href="herramienta-calculadora-ticket-retienen.html">💼 Lo que te retienen y tu nómina completa</a> · <a href="herramienta-calculadora-ticket.html">🧾 Tu estado de cuenta</a></p>
+    </details>
   </aside>
   <script type="application/json" id="clDatos">{datos}</script>
 </div>'''.format(

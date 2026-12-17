@@ -184,9 +184,29 @@
   } catch (e) { /* sin parámetros */ }
   reg(true);
   ley();
-  $('clCausa').addEventListener('change', ley);
-  $('clReg').addEventListener('change', function () { reg(true); ley(); });
-  $('clTipo').addEventListener('change', function () { tipo(); ley(); });
+  $('clCausa').addEventListener('change', function () { ley(); marcaRapido(); });
+  $('clReg').addEventListener('change', function () { reg(true); ley(); marcaRapido(); });
+  $('clTipo').addEventListener('change', function () { tipo(); ley(); marcaRapido(); });
+
+  function marcaRapido() {
+    var r = $('clReg').value, t = $('clTipo').value, c = $('clCausa').value;
+    document.querySelectorAll('.cl-rap-btn').forEach(function (b) {
+      var on = b.getAttribute('data-reg') === r && (r === 'B' || b.getAttribute('data-tipo') === t) && b.getAttribute('data-causa') === c;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  var rap = $('clRapido');
+  if (rap) rap.addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('.cl-rap-btn') : null;
+    if (!b) return;
+    $('clReg').value = b.getAttribute('data-reg');
+    reg(true);
+    if ($('clReg').value === 'A') { $('clTipo').value = b.getAttribute('data-tipo'); tipo(); }
+    $('clCausa').value = b.getAttribute('data-causa');
+    ley(); marcaRapido();
+    if (num('clSd') || num('clP6')) pinta();
+  });
+  marcaRapido();
 
   function pinta(e) {
     if (e) e.preventDefault();
@@ -206,9 +226,38 @@
       ptuU: num('clPtuU') || 0, ptuD: num('clPtuD') || 0, ptuDT: num('clPtuDT') || 0, ptuST: num('clPtuST') || 0, ptuS: num('clPtuS') || 0, ptuP: num('clPtuP') || 0 };
     var r = calcula(D, x);
     if (r.error) { tot.innerHTML = '<p class="ci-error">' + esc(r.error) + '</p>'; $('clPasos').innerHTML = ''; $('clNota').textContent = ''; $('clExtra').innerHTML = ''; return; }
+    var graf = '';
+    if (!r.isr_pend && r.total > 0) {
+      var pctN = Math.max(0, Math.min(100, (r.neto / r.total) * 100));
+      var pctI = Math.max(0, 100 - pctN);
+      var wN = Math.round(pctN * 6);
+      graf = '<div class="cl-graf" aria-label="Distribución entre lo que recibes neto y el ISR estimado">' +
+        '<svg viewBox="0 0 600 28" width="600" height="28" preserveAspectRatio="none" role="img" aria-label="Neto ' + pctN.toFixed(1) + ' %, ISR ' + pctI.toFixed(1) + ' %">' +
+        '<rect x="0" y="0" width="' + wN + '" height="28" rx="6" fill="#0f7b4f"/>' +
+        (600 - wN > 0 ? '<rect x="' + wN + '" y="0" width="' + (600 - wN) + '" height="28" rx="6" fill="#b85a3a"/>' : '') +
+        '</svg>' +
+        '<div class="cl-graf-ley">' +
+        '<span><i class="cl-dot cl-dot-neto"></i>Neto aproximado: <b>' + p2(r.neto) + '</b> (' + pctN.toFixed(1) + ' %)</span>' +
+        '<span><i class="cl-dot cl-dot-isr"></i>ISR aproximado: <b>' + p2(r.isr) + '</b> (' + pctI.toFixed(1) + ' %)</span>' +
+        '<span>Parte exenta de ISR: <b>' + p2(r.exento) + '</b></span>' +
+        '</div></div>';
+      if (r.reg === 'A' && r.tipo === 'ind') {
+        var rRen = x.causa === 'renuncia' ? r : calcula(D, Object.assign({}, x, { causa: 'renuncia', mj: 0 }));
+        var rDes = x.causa === 'injustificado' ? r : calcula(D, Object.assign({}, x, { causa: 'injustificado', mj: 0 }));
+        var mx = Math.max(rRen.neto || 0, rDes.neto || 0, 1);
+        var wR = Math.max(4, Math.round(((rRen.neto || 0) / mx) * 100));
+        var wD = Math.max(4, Math.round(((rDes.neto || 0) / mx) * 100));
+        graf += '<div class="cl-comp" aria-label="Comparación rápida entre renuncia y despido injustificado">' +
+          '<p class="cl-comp-tit">Comparación rápida (neto aproximado con tu mismo salario y antigüedad)</p>' +
+          '<div class="cl-comp-fila"><span>Renuncia voluntaria</span><span class="cl-comp-bar"><i style="width:' + wR + '%"></i></span><b>' + p2(rRen.neto || 0) + '</b></div>' +
+          '<div class="cl-comp-fila"><span>Despido injustificado</span><span class="cl-comp-bar cl-comp-bar-des"><i style="width:' + wD + '%"></i></span><b>' + p2(rDes.neto || 0) + '</b></div>' +
+          '</div>';
+      }
+    }
     tot.innerHTML = '<p class="ci-cifra">Te toca: <b>' + p2(r.total) + '</b> antes de impuestos</p>' +
       (r.isr_pend ? '<p>El ISR no lo calculamos: su exención va por años de servicio, y en una plataforma la relación solo existe en el tiempo efectivamente laborado (LFT, art. 291-D).</p>' :
       '<p>Retención aproximada de ISR: <b>' + p2(r.isr) + '</b> · Lo que recibirías: <b>' + p2(r.neto) + '</b></p>') +
+      graf +
       '<p>Antigüedad: ' + r.anios.toFixed(2) + ' años (' + r.dias + ' días)' + (r.reg === 'B' ? ' · Apartado B.' : r.tipo === 'plat' ? ' · Salario para la indemnización: ' + p2(r.sdi * 30) + ' al mes (art. 291-N).' : ' · Salario integrado: ' + p2(r.sdi) + ' al día.') + '</p>';
     var filas = r.conc.map(function (k) { return '<tr><th scope="row">' + esc(k[1]) + '</th><td>' + p2(k[2]) + '</td><td>' + esc(k[3]) + '</td></tr>'; });
     r.espera.forEach(function (k) { filas.push('<tr><th scope="row">' + esc(k[1]) + ' <span class="est-chip est-pendiente">en espera</span></th><td>—</td><td>' + esc(k[2]) + '</td></tr>'); });
