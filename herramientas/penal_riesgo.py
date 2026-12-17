@@ -255,11 +255,28 @@ def _fuentes_html():
         % (e(f['url'], quote=True), e(f['nombre']), e(f['publicacion']), f['sha256'][:16]) for f in b['fuentes'].values())
 
 
+def _autodiagnostico_html():
+    """Autodiagnóstico interactivo de exposición en los cinco frentes (Ronda 99K).
+    Corre en el navegador (penal-diagnostico.js); sin números escritos a mano en el HTML."""
+    return ('<div class="prd" id="prdRaiz">'
+            '<p class="pr-riesgo">Responde ocho preguntas rápidas sobre tu operación. Tu navegador calcula al instante '
+            'en cuál de los cinco pilares tienes mayor exposición documental y qué herramienta conviene usar primero. '
+            'Nada se guarda ni se envía.</p>'
+            '<p class="prd-prog" id="prdProg" aria-live="polite">Responde las preguntas para ver tu gráfica.</p>'
+            '<div class="prd-lista" id="prdLista"><noscript><p>Activa JavaScript para contestar el autodiagnóstico.</p></noscript></div>'
+            '<div class="prd-res" id="prdRes" aria-live="polite" hidden></div>'
+            '</div>')
+
+
 def pagina():
     import fiscal_simulador as fs
     import pld_simulador as ps
     P = pilares()
-    secc = [{'id': p['id'], 'pestana': (ps.ico(p['ico']), p['nombre'], p['sub']), 'titulo': p['nombre'], 'texto': p['sub'] + '.', 'tarjetas': [], 'bloque': _bloque(p)} for p in P]
+    secc = [{'id': 'autodiagnostico', 'pestana': (ps.ico('escudo'), 'Autodiagnóstico', 'Mide tu exposición en cinco frentes'),
+             'titulo': 'Autodiagnóstico de riesgo penal y compliance',
+             'texto': 'Ocho preguntas de opción múltiple, con gráfica visual y rutas a cada herramienta.', 'tarjetas': [],
+             'bloque': _autodiagnostico_html()}]
+    secc += [{'id': p['id'], 'pestana': (ps.ico(p['ico']), p['nombre'], p['sub']), 'titulo': p['nombre'], 'texto': p['sub'] + '.', 'tarjetas': [], 'bloque': _bloque(p)} for p in P]
     secc.append({'id': 'pendientes', 'pestana': (ps.ico('info'), 'Lo que falta', 'Pendientes y documentos cotejados'), 'titulo': 'Lo que falta y de dónde sale cada cita',
                  'texto': 'Lo que esta página todavía no afirma, y los documentos contra los que se cotejó cada artículo.', 'tarjetas': [],
                  'bloque': '<div class="pr-caja"><h3>Pendientes</h3>%s</div><div class="pr-caja"><h3>Documentos cotejados</h3>%s'
@@ -272,8 +289,8 @@ def pagina():
     return {
         'archivo': ARCHIVO, 'menu': TITULO, 'menu_archivo': 'aprende.html', 'padre': ('aprende.html', 'Aprende'),
         'icono': '', 'sin_icono_lema': True, 'titulo': TITULO, 'lema': '', 'body_clase': 'sim-pag pr-pag', 'auditor_pie': True,
-        'estilos': ['asistente.css', 'fiscal-simulador.css', 'penal-riesgo.css'], 'scripts': [], 'pestanas': True, 'primera': True,
-        'pista': 'Elige un riesgo.',
+        'estilos': ['asistente.css', 'fiscal-simulador.css', 'penal-riesgo.css'], 'scripts': ['penal-diagnostico.js'], 'pestanas': True, 'primera': True,
+        'pista': 'Elige el autodiagnóstico o un riesgo.',
         'entrada': 'Lo que la ley mexicana prevé para una empresa en lavado, facturas falsas, fraude y corrupción, con cada artículo citado.',
         'descripcion': descripcion,
         'cab_bloque': aviso,

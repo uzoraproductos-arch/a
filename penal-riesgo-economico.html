@@ -29,17 +29,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261217a">
-  <script src="assets/auditor/js/iconos.js?v=20261217a"></script>
-  <script src="assets/auditor/js/acceso.js?v=20261217a"></script>
-  <script src="assets/auditor/js/tokens.js?v=20261217a"></script>
-  <script src="assets/auditor/js/volver-auditor.js?v=20261217a" defer></script>
-  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261217a">
-  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261217a">
-  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261217a">
-  <link rel="stylesheet" href="assets/auditor/css/asistente.css?v=20261217a">
-  <link rel="stylesheet" href="assets/auditor/css/fiscal-simulador.css?v=20261217a">
-  <link rel="stylesheet" href="assets/auditor/css/penal-riesgo.css?v=20261217a">
+  <link rel="stylesheet" href="assets/auditor/css/auditavision.css?v=20261217b">
+  <script src="assets/auditor/js/iconos.js?v=20261217b"></script>
+  <script src="assets/auditor/js/acceso.js?v=20261217b"></script>
+  <script src="assets/auditor/js/tokens.js?v=20261217b"></script>
+  <script src="assets/auditor/js/volver-auditor.js?v=20261217b" defer></script>
+  <link rel="stylesheet" href="assets/auditor/css/civico.css?v=20261217b">
+  <link rel="stylesheet" href="assets/auditor/css/apartados.css?v=20261217b">
+  <link rel="stylesheet" href="assets/auditor/css/puerta.css?v=20261217b">
+  <link rel="stylesheet" href="assets/auditor/css/asistente.css?v=20261217b">
+  <link rel="stylesheet" href="assets/auditor/css/fiscal-simulador.css?v=20261217b">
+  <link rel="stylesheet" href="assets/auditor/css/penal-riesgo.css?v=20261217b">
 </head>
 <body data-pagina="apartado" class="sim-pag pr-pag">
   <!--carcasa-->
@@ -193,6 +193,7 @@
 
     <div class="apartado-ancho apartado-cuerpo">
       <nav class="apartado-pestanas" role="tablist" aria-label="Pestañas de esta página" data-primera="1">
+          <a class="apartado-pestana" role="tab" id="pestana-autodiagnostico" href="#autodiagnostico" aria-controls="autodiagnostico" aria-selected="false"><span class="apartado-pestana-ico" aria-hidden="true"><svg class="fsim-ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="apartado-pestana-tx"><b>Autodiagnóstico</b><small>Mide tu exposición en cinco frentes</small></span></a>
           <a class="apartado-pestana" role="tab" id="pestana-empresa" href="#empresa" aria-controls="empresa" aria-selected="false"><span class="apartado-pestana-ico" aria-hidden="true"><svg class="fsim-ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9.5 12 4l8 5.5"/><path d="M3 21h18"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg></span><span class="apartado-pestana-tx"><b>Tu empresa ante un delito</b><small>La persona jurídica como responsable penal</small></span></a>
           <a class="apartado-pestana" role="tab" id="pestana-lavado" href="#lavado" aria-controls="lavado" aria-selected="false"><span class="apartado-pestana-ico" aria-hidden="true"><svg class="fsim-ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.2c0-1 1.1-1.7 2.5-1.7s2.5.7 2.5 1.7-1.1 1.5-2.5 1.8-2.5.8-2.5 1.8 1.1 1.7 2.5 1.7 2.5-.7 2.5-1.7"/></svg></span><span class="apartado-pestana-tx"><b>Lavado de dinero</b><small>Recursos de procedencia ilícita y delitos de la ley antilavado</small></span></a>
           <a class="apartado-pestana" role="tab" id="pestana-fiscal" href="#fiscal" aria-controls="fiscal" aria-selected="false"><span class="apartado-pestana-ico" aria-hidden="true"><svg class="fsim-ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span class="apartado-pestana-tx"><b>Facturas falsas y delitos fiscales</b><small>Empresas fantasma, comprobantes de operaciones inexistentes y defraudación</small></span></a>
@@ -200,8 +201,18 @@
           <a class="apartado-pestana" role="tab" id="pestana-corrupcion" href="#corrupcion" aria-controls="corrupcion" aria-selected="false"><span class="apartado-pestana-ico" aria-hidden="true"><svg class="fsim-ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><span class="apartado-pestana-tx"><b>Corrupción y contratos públicos</b><small>Cohecho, peculado y las faltas graves de particulares</small></span></a>
           <a class="apartado-pestana" role="tab" id="pestana-pendientes" href="#pendientes" aria-controls="pendientes" aria-selected="false"><span class="apartado-pestana-ico" aria-hidden="true"><svg class="fsim-ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5h.01"/></svg></span><span class="apartado-pestana-tx"><b>Lo que falta</b><small>Pendientes y documentos cotejados</small></span></a>
       </nav>
-      <p class="apartado-pestanas-pista" id="pestanasPista">Elige un riesgo.</p>
+      <p class="apartado-pestanas-pista" id="pestanasPista">Elige el autodiagnóstico o un riesgo.</p>
       
+      <section class="apartado-seccion apartado-panel" id="autodiagnostico" aria-labelledby="autodiagnostico-tit" role="tabpanel">
+        <div class="apartado-seccion-cab">
+          <h2 class="apartado-seccion-titulo" id="autodiagnostico-tit"><span class="sr-only"></span>Autodiagnóstico de riesgo penal y compliance</h2>
+          <p class="apartado-seccion-texto">Ocho preguntas de opción múltiple, con gráfica visual y rutas a cada herramienta.</p>
+        </div>
+        <div class="apartado-bloque">
+        <div class="prd" id="prdRaiz"><p class="pr-riesgo">Responde ocho preguntas rápidas sobre tu operación. Tu navegador calcula al instante en cuál de los cinco pilares tienes mayor exposición documental y qué herramienta conviene usar primero. Nada se guarda ni se envía.</p><p class="prd-prog" id="prdProg" aria-live="polite">Responde las preguntas para ver tu gráfica.</p><div class="prd-lista" id="prdLista"><noscript><p>Activa JavaScript para contestar el autodiagnóstico.</p></noscript></div><div class="prd-res" id="prdRes" aria-live="polite" hidden></div></div>
+        </div>
+      </section>
+
       <section class="apartado-seccion apartado-panel" id="empresa" aria-labelledby="empresa-tit" role="tabpanel">
         <div class="apartado-seccion-cab">
           <h2 class="apartado-seccion-titulo" id="empresa-tit"><span class="sr-only"></span>Tu empresa ante un delito</h2>
@@ -274,11 +285,12 @@
       <a class="apartado-volver apartado-indice" href="indice.html">🗂️ Índice general</a>
       <a class="apartado-volver" href="aviso-de-privacidad.html">🔒 Aviso de privacidad</a>
       <a class="apartado-volver" href="derecho-de-replica.html">✉️ Derecho de réplica</a>
-      <span class="apartado-pie-txt">Auditavisión · Toda cifra lleva su fuente oficial. Versión publicada: <b>20261217a</b></span>
+      <span class="apartado-pie-txt">Auditavisión · Toda cifra lleva su fuente oficial. Versión publicada: <b>20261217b</b></span>
     </div>
   </footer>
 
-  <script src="assets/auditor/js/apartados.js?v=20261217a"></script>
-  <script src="assets/auditor/js/comunidad.js?v=20261217a"></script>
+  <script src="assets/auditor/js/apartados.js?v=20261217b"></script>
+  <script src="assets/auditor/js/comunidad.js?v=20261217b"></script>
+  <script src="assets/auditor/js/penal-diagnostico.js?v=20261217b"></script>
 </body>
 </html>
