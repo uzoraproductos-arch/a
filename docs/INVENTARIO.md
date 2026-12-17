@@ -7,7 +7,7 @@ La Enciclopedia queda fuera porque está congelada.
 
 | Concepto | Cantidad |
 |---|---|
-| Páginas revisadas | 983 |
+| Páginas revisadas | 1049 |
 | Páginas que solo redirigen | 30 |
 | Enlaces internos a archivos que no existen | 0 |
 | Módulos del motor que se abren desde páginas (`?ir=`) | 0 destinos |
@@ -91,9 +91,9 @@ La Enciclopedia queda fuera porque está congelada.
 | `contexto-dimensional-ambiental.html` | Dimensión ambiental · Auditavisión | apartados.py | 53 | 0 | 5 | 2 | 1 |
 | `contexto-dimensional-descarga.html` | Descarga y metodología · Auditavisión | apartados.py | 53 | 0 | 1 | 1 | 1 |
 | `contexto-dimensional-financiera.html` | Dimensión financiera · Auditavisión | apartados.py | 53 | 0 | 7 | 2 | 1 |
-| `contexto-dimensional-presupuestaria.html` | Dimensión presupuestaria · Auditavisión | apartados.py | 56 | 0 | 4 | 2 | 1 |
+| `contexto-dimensional-presupuestaria.html` | Dimensión presupuestaria · Auditavisión | apartados.py | 57 | 0 | 4 | 2 | 1 |
 | `contexto-dimensional-renglones.html` | Renglones que no se suman · Auditavisión | apartados.py | 54 | 0 | 5 | 1 | 1 |
-| `contexto-dimensional-social.html` | Dimensión social · Auditavisión | apartados.py | 54 | 0 | 7 | 1 | 2 |
+| `contexto-dimensional-social.html` | Dimensión social · Auditavisión | apartados.py | 55 | 0 | 7 | 1 | 2 |
 | `contratos-publicos.html` | Contratos públicos y RFC en la lista 69-B del SAT · Auditavisión | apartados.py | 72 | 0 | 12 | 8 | 12 |
 | `datos-abiertos.html` | Datos abiertos · Auditavisión | apartados.py | 49 | 0 | 1 | 1 | 1 |
 | `datos-administracion-publica-auditorias.html` | Quién la audita y cómo contrata · Auditavisión | apartados.py | 54 | 0 | 8 | 5 | 1 |
@@ -309,7 +309,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `herramienta-megaobras.html` | Inversión y Megaobras · Auditavisión | apartados.py | 249 | 0 | 81 | 141 | 37 |
 | `herramientas.html` | Herramientas · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
 | `index.html` | Auditavisión — Sistema Cívico de Fiscalización y Geopolítica del Gasto Público en México | a mano | 99 | 0 | 3 | 6 | 1 |
-| `indice.html` | Índice general · Auditavisión | apartados.py | 449 | 0 | 2 | 2 | 2 |
+| `indice.html` | Índice general · Auditavisión | apartados.py | 451 | 0 | 2 | 2 | 2 |
 | `informes-cuenta-publica.html` | Informes de la Cuenta Pública (ASF) · Auditavisión | apartados.py | 53 | 0 | 1 | 1 | 1 |
 | `informes-diccionario.html` | Diccionario de Datos · Auditavisión | apartados.py | 53 | 0 | 1 | 1 | 1 |
 | `informes-documentar-para-sancionar.html` | Informe especial: Documentar para sancionar · Auditavisión | apartados.py | 62 | 0 | 41 | 9 | 3 |
@@ -415,149 +415,171 @@ La Enciclopedia queda fuera porque está congelada.
 | `participa.html` | Comunidad · Auditavisión | apartados.py | 59 | 0 | 1 | 1 | 1 |
 | `pase-del-auditor.html` | Pase del Auditor Cívico · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
 | `penal-riesgo-economico.html` | Riesgo penal de empresas en México y compliance · Auditavisión | apartados.py | 98 | 0 | 108 | 2 | 7 |
-| `pendientes.html` | Registro de pendientes · Auditavisión | apartados.py | 333 | 0 | 1 | 1 | 177 |
+| `pendientes.html` | Registro de pendientes · Auditavisión | apartados.py | 335 | 0 | 1 | 1 | 179 |
 | `periodismo-en-riesgo.html` | Periodismo en riesgo · Auditavisión | apartados.py | 47 | 0 | 12 | 6 | 1 |
 | `pilares.html` | Nuestros pilares · Auditavisión | apartados.py | 60 | 0 | 2 | 1 | 1 |
-| `planisferio-ags-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-ags-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 70 | 0 | 12 | 19 | 4 |
-| `planisferio-ags-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 22 | 3 |
-| `planisferio-ags-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-ags-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-ags-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 2 |
-| `planisferio-ags-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-ags-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-ags-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-ags-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-ags-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 18 | 10 | 4 |
-| `planisferio-ags-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-ags.html` | Aguascalientes · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 2 |
-| `planisferio-bc-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-bc-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 70 | 0 | 12 | 19 | 4 |
-| `planisferio-bc-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 22 | 3 |
-| `planisferio-bc-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-bc-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-bc-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 3 |
-| `planisferio-bc-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-bc-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-bc-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 11 | 1 |
-| `planisferio-bc-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-bc-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 20 | 12 | 4 |
-| `planisferio-bc-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-bc.html` | Baja California · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 2 |
-| `planisferio-bcs-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-bcs-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 70 | 0 | 12 | 19 | 4 |
-| `planisferio-bcs-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 21 | 3 |
-| `planisferio-bcs-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-bcs-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-bcs-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 3 |
-| `planisferio-bcs-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-bcs-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-bcs-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 10 | 1 |
-| `planisferio-bcs-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-bcs-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 20 | 12 | 4 |
-| `planisferio-bcs-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-bcs.html` | Baja California Sur · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 2 |
-| `planisferio-cam-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-cam-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 69 | 0 | 11 | 18 | 4 |
-| `planisferio-cam-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 21 | 3 |
-| `planisferio-cam-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-cam-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-cam-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 2 |
-| `planisferio-cam-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-cam-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-cam-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-cam-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-cam-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 20 | 12 | 4 |
-| `planisferio-cam-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-cam.html` | Campeche · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 2 |
-| `planisferio-cdmx-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-cdmx-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 69 | 0 | 10 | 16 | 3 |
-| `planisferio-cdmx-deuda.html` | Su deuda · Auditavisión | apartados.py | 71 | 0 | 8 | 15 | 3 |
-| `planisferio-cdmx-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-cdmx-inversion.html` | Su inversión · Auditavisión | apartados.py | 72 | 0 | 2 | 2 | 3 |
-| `planisferio-cdmx-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 20 | 18 | 3 |
-| `planisferio-cdmx-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 7 | 6 | 3 |
-| `planisferio-cdmx-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-cdmx-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-cdmx-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 69 | 0 | 3 | 5 | 4 |
-| `planisferio-cdmx-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 21 | 12 | 4 |
-| `planisferio-cdmx-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 70 | 0 | 11 | 4 | 1 |
-| `planisferio-cdmx.html` | Ciudad de México · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 18 |
-| `planisferio-chih-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-chih-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 70 | 0 | 13 | 20 | 3 |
-| `planisferio-chih-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 22 | 4 |
-| `planisferio-chih-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-chih-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-chih-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 3 |
-| `planisferio-chih-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-chih-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-chih-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-chih-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-chih-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 18 | 10 | 4 |
-| `planisferio-chih-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-chih.html` | Chihuahua · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 3 |
-| `planisferio-chis-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-chis-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 69 | 0 | 11 | 18 | 4 |
-| `planisferio-chis-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 22 | 3 |
-| `planisferio-chis-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-chis-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-chis-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 2 |
-| `planisferio-chis-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-chis-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-chis-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-chis-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-chis-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 20 | 12 | 4 |
-| `planisferio-chis-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-chis.html` | Chiapas · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 5 |
-| `planisferio-coah-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-coah-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 70 | 0 | 12 | 19 | 4 |
-| `planisferio-coah-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 22 | 3 |
-| `planisferio-coah-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-coah-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-coah-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 2 |
-| `planisferio-coah-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-coah-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-coah-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-coah-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-coah-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 18 | 10 | 4 |
-| `planisferio-coah-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-coah.html` | Coahuila · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 2 |
-| `planisferio-col-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-col-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 69 | 0 | 11 | 19 | 4 |
-| `planisferio-col-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 22 | 3 |
-| `planisferio-col-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-col-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-col-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 2 |
-| `planisferio-col-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-col-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-col-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-col-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-col-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 20 | 12 | 4 |
-| `planisferio-col-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-col.html` | Colima · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 2 |
-| `planisferio-dgo-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-dgo-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 70 | 0 | 13 | 20 | 3 |
-| `planisferio-dgo-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 22 | 3 |
-| `planisferio-dgo-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-dgo-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-dgo-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 3 |
-| `planisferio-dgo-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-dgo-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-dgo-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-dgo-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-dgo-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 18 | 10 | 4 |
-| `planisferio-dgo-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-dgo.html` | Durango · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 2 |
+| `planisferio-ags-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-ags-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 73 | 0 | 12 | 19 | 4 |
+| `planisferio-ags-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 22 | 3 |
+| `planisferio-ags-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-ags-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-ags-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-ags-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 2 |
+| `planisferio-ags-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-ags-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-ags-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-ags-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-ags-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 18 | 10 | 4 |
+| `planisferio-ags-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-ags-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 73 | 0 | 7 | 5 | 3 |
+| `planisferio-ags.html` | Aguascalientes · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 2 |
+| `planisferio-bc-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-bc-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 73 | 0 | 12 | 19 | 4 |
+| `planisferio-bc-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 22 | 3 |
+| `planisferio-bc-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-bc-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-bc-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-bc-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 3 |
+| `planisferio-bc-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-bc-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-bc-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 11 | 1 |
+| `planisferio-bc-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-bc-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 20 | 12 | 4 |
+| `planisferio-bc-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-bc-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 74 | 0 | 7 | 6 | 2 |
+| `planisferio-bc.html` | Baja California · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 2 |
+| `planisferio-bcs-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-bcs-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 73 | 0 | 12 | 19 | 4 |
+| `planisferio-bcs-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 21 | 3 |
+| `planisferio-bcs-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-bcs-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-bcs-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-bcs-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 3 |
+| `planisferio-bcs-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-bcs-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-bcs-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 10 | 1 |
+| `planisferio-bcs-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-bcs-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 20 | 12 | 4 |
+| `planisferio-bcs-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-bcs-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 73 | 0 | 7 | 5 | 3 |
+| `planisferio-bcs.html` | Baja California Sur · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 2 |
+| `planisferio-cam-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-cam-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 72 | 0 | 11 | 18 | 4 |
+| `planisferio-cam-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 21 | 3 |
+| `planisferio-cam-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-cam-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 8 | 3 | 3 |
+| `planisferio-cam-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-cam-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 2 |
+| `planisferio-cam-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-cam-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-cam-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-cam-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-cam-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 20 | 12 | 4 |
+| `planisferio-cam-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-cam-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 73 | 0 | 7 | 5 | 3 |
+| `planisferio-cam.html` | Campeche · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 2 |
+| `planisferio-cdmx-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-cdmx-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 72 | 0 | 10 | 16 | 3 |
+| `planisferio-cdmx-deuda.html` | Su deuda · Auditavisión | apartados.py | 73 | 0 | 8 | 15 | 3 |
+| `planisferio-cdmx-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-cdmx-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 6 | 3 | 3 |
+| `planisferio-cdmx-inversion.html` | Su inversión · Auditavisión | apartados.py | 74 | 0 | 2 | 2 | 3 |
+| `planisferio-cdmx-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 20 | 18 | 3 |
+| `planisferio-cdmx-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 7 | 6 | 3 |
+| `planisferio-cdmx-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-cdmx-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-cdmx-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 71 | 0 | 3 | 5 | 4 |
+| `planisferio-cdmx-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 21 | 12 | 4 |
+| `planisferio-cdmx-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 72 | 0 | 11 | 4 | 1 |
+| `planisferio-cdmx-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 85 | 0 | 7 | 4 | 2 |
+| `planisferio-cdmx.html` | Ciudad de México · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 18 |
+| `planisferio-chih-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-chih-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 73 | 0 | 13 | 20 | 3 |
+| `planisferio-chih-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 22 | 4 |
+| `planisferio-chih-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-chih-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-chih-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-chih-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 3 |
+| `planisferio-chih-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-chih-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-chih-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-chih-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-chih-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 18 | 10 | 4 |
+| `planisferio-chih-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-chih-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 73 | 0 | 7 | 5 | 3 |
+| `planisferio-chih.html` | Chihuahua · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 3 |
+| `planisferio-chis-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-chis-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 72 | 0 | 11 | 18 | 4 |
+| `planisferio-chis-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 22 | 3 |
+| `planisferio-chis-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-chis-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-chis-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-chis-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 2 |
+| `planisferio-chis-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-chis-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-chis-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-chis-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-chis-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 20 | 12 | 4 |
+| `planisferio-chis-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-chis-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 73 | 0 | 7 | 5 | 3 |
+| `planisferio-chis.html` | Chiapas · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 5 |
+| `planisferio-coah-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-coah-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 73 | 0 | 12 | 19 | 4 |
+| `planisferio-coah-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 22 | 3 |
+| `planisferio-coah-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-coah-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 6 | 3 | 3 |
+| `planisferio-coah-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-coah-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 2 |
+| `planisferio-coah-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-coah-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-coah-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-coah-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-coah-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 18 | 10 | 4 |
+| `planisferio-coah-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-coah-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 74 | 0 | 7 | 6 | 2 |
+| `planisferio-coah.html` | Coahuila · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 2 |
+| `planisferio-col-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-col-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 72 | 0 | 11 | 19 | 4 |
+| `planisferio-col-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 22 | 3 |
+| `planisferio-col-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-col-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-col-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-col-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 2 |
+| `planisferio-col-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-col-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-col-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-col-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-col-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 20 | 12 | 4 |
+| `planisferio-col-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-col-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 73 | 0 | 7 | 5 | 3 |
+| `planisferio-col.html` | Colima · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 2 |
+| `planisferio-dgo-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-dgo-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 73 | 0 | 13 | 20 | 3 |
+| `planisferio-dgo-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 22 | 3 |
+| `planisferio-dgo-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-dgo-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 5 | 3 | 3 |
+| `planisferio-dgo-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-dgo-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 3 |
+| `planisferio-dgo-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-dgo-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-dgo-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-dgo-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-dgo-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 18 | 10 | 4 |
+| `planisferio-dgo-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-dgo-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 73 | 0 | 7 | 5 | 3 |
+| `planisferio-dgo.html` | Durango · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 2 |
 | `planisferio-dim-administracion.html` | Administración pública · todo lo de esta dimensión · Auditavisión | apartados.py | 98 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-ambiental.html` | Ambiental · todo lo de esta dimensión · Auditavisión | apartados.py | 86 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-deuda.html` | Deuda · todo lo de esta dimensión · Auditavisión | apartados.py | 67 | 0 | 1 | 1 | 1 |
-| `planisferio-dim-financiera.html` | Financiera · todo lo de esta dimensión · Auditavisión | apartados.py | 167 | 0 | 1 | 1 | 1 |
+| `planisferio-dim-electoral.html` | Electoral · todo lo de esta dimensión · Auditavisión | apartados.py | 56 | 0 | 1 | 1 | 1 |
+| `planisferio-dim-financiera.html` | Financiera · todo lo de esta dimensión · Auditavisión | apartados.py | 165 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-inversion.html` | Inversión · todo lo de esta dimensión · Auditavisión | apartados.py | 78 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-judicial.html` | Judicial · todo lo de esta dimensión · Auditavisión | apartados.py | 97 | 0 | 1 | 1 | 1 |
-| `planisferio-dim-legislativa.html` | Legislativa · todo lo de esta dimensión · Auditavisión | apartados.py | 64 | 0 | 1 | 1 | 1 |
+| `planisferio-dim-legislativa.html` | Legislativa · todo lo de esta dimensión · Auditavisión | apartados.py | 63 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-penal.html` | Penal · todo lo de esta dimensión · Auditavisión | apartados.py | 70 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-salud.html` | Salud pública · todo lo de esta dimensión · Auditavisión | apartados.py | 67 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-social.html` | Social · todo lo de esta dimensión · Auditavisión | apartados.py | 62 | 0 | 1 | 1 | 1 |
+| `planisferio-dim-vivienda.html` | Vivienda y patrimonio · todo lo de esta dimensión · Auditavisión | apartados.py | 58 | 0 | 1 | 1 | 1 |
 | `planisferio-dinero.html` | Cuánto dinero es · Auditavisión | apartados.py | 103 | 0 | 16 | 29 | 2 |
 | `planisferio-ficha-auditoria-agronitrogenados.html` | Plantas de fertilizantes Agronitrogenados · Auditavisión | auditorias.py | 155 | 0 | 5 | 3 | 3 |
 | `planisferio-ficha-auditoria-agua-sequia-estados.html` | El agua del subsuelo y la sequía, estado por estado · Auditavisión | auditorias.py | 155 | 0 | 5 | 5 | 5 |
@@ -668,293 +690,337 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-ficha-fuentes-oficiales.html` | Referencias · Auditavisión | apartados.py | 55 | 0 | 1 | 1 | 1 |
 | `planisferio-ficha-glosario.html` | Diccionario · Auditavisión | apartados.py | 55 | 0 | 1 | 1 | 1 |
 | `planisferio-ficha-marco-legal.html` | Marco Legal Hacendario · Auditavisión | apartados.py | 58 | 0 | 31 | 4 | 1 |
-| `planisferio-gro-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-gro-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 69 | 0 | 11 | 19 | 4 |
-| `planisferio-gro-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 20 | 4 |
-| `planisferio-gro-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-gro-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-gro-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 2 |
-| `planisferio-gro-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-gro-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-gro-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-gro-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-gro-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 20 | 12 | 4 |
-| `planisferio-gro-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-gro.html` | Guerrero · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 13 |
-| `planisferio-gto-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-gto-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 72 | 0 | 15 | 22 | 4 |
-| `planisferio-gto-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 22 | 3 |
-| `planisferio-gto-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-gto-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-gto-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 2 |
-| `planisferio-gto-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-gto-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-gto-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-gto-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-gto-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 20 | 12 | 4 |
-| `planisferio-gto-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-gto.html` | Guanajuato · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 2 |
-| `planisferio-hgo-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-hgo-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 73 | 0 | 16 | 22 | 4 |
-| `planisferio-hgo-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 10 | 20 | 3 |
-| `planisferio-hgo-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-hgo-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-hgo-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 2 |
-| `planisferio-hgo-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-hgo-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-hgo-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-hgo-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-hgo-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 20 | 12 | 4 |
-| `planisferio-hgo-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-hgo.html` | Hidalgo · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 2 |
-| `planisferio-jal-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-jal-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 70 | 0 | 12 | 19 | 4 |
-| `planisferio-jal-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 22 | 4 |
-| `planisferio-jal-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-jal-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-jal-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 2 |
-| `planisferio-jal-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-jal-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-jal-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-jal-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-jal-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 18 | 10 | 4 |
-| `planisferio-jal-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-jal.html` | Jalisco · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 15 |
-| `planisferio-mex-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-mex-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 69 | 0 | 11 | 19 | 4 |
-| `planisferio-mex-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 22 | 4 |
-| `planisferio-mex-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-mex-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-mex-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 2 |
-| `planisferio-mex-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-mex-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-mex-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-mex-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-mex-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 21 | 12 | 4 |
-| `planisferio-mex-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-mex.html` | Estado de México · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 3 |
-| `planisferio-mich-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-mich-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 69 | 0 | 11 | 19 | 4 |
-| `planisferio-mich-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 22 | 4 |
-| `planisferio-mich-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-mich-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-mich-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 2 |
-| `planisferio-mich-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-mich-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-mich-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-mich-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-mich-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 20 | 12 | 4 |
-| `planisferio-mich-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-mich.html` | Michoacán · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 4 |
-| `planisferio-mor-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-mor-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 69 | 0 | 11 | 19 | 4 |
-| `planisferio-mor-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 21 | 4 |
-| `planisferio-mor-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-mor-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-mor-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 3 |
-| `planisferio-mor-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-mor-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-mor-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-mor-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-mor-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 20 | 12 | 4 |
-| `planisferio-mor-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-mor.html` | Morelos · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 2 |
-| `planisferio-nay-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-nay-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 69 | 0 | 11 | 19 | 4 |
-| `planisferio-nay-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 22 | 3 |
-| `planisferio-nay-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-nay-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-nay-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 2 |
-| `planisferio-nay-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-nay-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-nay-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-nay-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-nay-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 20 | 12 | 4 |
-| `planisferio-nay-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-nay.html` | Nayarit · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 2 |
-| `planisferio-nl-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-nl-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 73 | 0 | 16 | 19 | 4 |
-| `planisferio-nl-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 22 | 4 |
-| `planisferio-nl-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-nl-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-nl-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 2 |
-| `planisferio-nl-legislativa.html` | Su congreso · Auditavisión | apartados.py | 72 | 0 | 12 | 7 | 2 |
-| `planisferio-nl-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-nl-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-nl-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-nl-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 18 | 10 | 4 |
-| `planisferio-nl-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-nl.html` | Nuevo León · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 7 |
-| `planisferio-oax-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-oax-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 72 | 0 | 16 | 22 | 4 |
-| `planisferio-oax-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 10 | 20 | 4 |
-| `planisferio-oax-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-oax-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-oax-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 2 |
-| `planisferio-oax-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-oax-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-oax-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-oax-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-oax-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 20 | 12 | 4 |
-| `planisferio-oax-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-oax.html` | Oaxaca · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 27 |
-| `planisferio-pue-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-pue-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 69 | 0 | 11 | 19 | 4 |
-| `planisferio-pue-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 21 | 3 |
-| `planisferio-pue-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-pue-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-pue-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 3 |
-| `planisferio-pue-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-pue-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-pue-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-pue-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-pue-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 20 | 12 | 4 |
-| `planisferio-pue-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-pue.html` | Puebla · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 18 |
-| `planisferio-qro-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-qro-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 70 | 0 | 12 | 19 | 4 |
-| `planisferio-qro-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 18 | 3 |
-| `planisferio-qro-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-qro-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-qro-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 2 |
-| `planisferio-qro-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-qro-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-qro-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-qro-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-qro-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 18 | 10 | 4 |
-| `planisferio-qro-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-qro.html` | Querétaro · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 2 |
-| `planisferio-qroo-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-qroo-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 68 | 0 | 9 | 15 | 3 |
-| `planisferio-qroo-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 22 | 3 |
-| `planisferio-qroo-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-qroo-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-qroo-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 2 |
-| `planisferio-qroo-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-qroo-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-qroo-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-qroo-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-qroo-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 20 | 12 | 4 |
-| `planisferio-qroo-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-qroo.html` | Quintana Roo · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 2 |
-| `planisferio-sin-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-sin-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 69 | 0 | 11 | 19 | 4 |
-| `planisferio-sin-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 22 | 4 |
-| `planisferio-sin-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-sin-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-sin-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 2 |
-| `planisferio-sin-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-sin-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-sin-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-sin-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-sin-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 20 | 12 | 4 |
-| `planisferio-sin-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-sin.html` | Sinaloa · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 4 |
-| `planisferio-slp-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-slp-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 70 | 0 | 12 | 19 | 4 |
-| `planisferio-slp-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 22 | 3 |
-| `planisferio-slp-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-slp-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-slp-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 2 |
-| `planisferio-slp-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-slp-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-slp-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 14 | 1 |
-| `planisferio-slp-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-slp-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 20 | 12 | 4 |
-| `planisferio-slp-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-slp.html` | San Luis Potosí · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 3 |
-| `planisferio-son-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-son-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 70 | 0 | 13 | 20 | 3 |
-| `planisferio-son-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 22 | 4 |
-| `planisferio-son-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-son-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-son-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 2 |
-| `planisferio-son-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-son-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-son-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-son-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-son-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 20 | 12 | 4 |
-| `planisferio-son-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-son.html` | Sonora · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 2 |
-| `planisferio-tab-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-tab-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 73 | 0 | 14 | 21 | 4 |
-| `planisferio-tab-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 22 | 3 |
-| `planisferio-tab-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-tab-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-tab-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 2 |
-| `planisferio-tab-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-tab-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-tab-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-tab-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-tab-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 20 | 12 | 4 |
-| `planisferio-tab-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-tab.html` | Tabasco · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 2 |
-| `planisferio-tam-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-tam-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 72 | 0 | 16 | 22 | 4 |
-| `planisferio-tam-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 22 | 4 |
-| `planisferio-tam-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-tam-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-tam-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 2 |
-| `planisferio-tam-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-tam-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-tam-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-tam-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-tam-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 20 | 12 | 4 |
-| `planisferio-tam-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-tam.html` | Tamaulipas · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 3 |
-| `planisferio-tlax-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-tlax-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 69 | 0 | 11 | 18 | 4 |
-| `planisferio-tlax-deuda.html` | Su deuda · Auditavisión | apartados.py | 73 | 0 | 6 | 9 | 4 |
-| `planisferio-tlax-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-tlax-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-tlax-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 2 |
-| `planisferio-tlax-legislativa.html` | Su congreso · Auditavisión | apartados.py | 72 | 0 | 13 | 7 | 2 |
-| `planisferio-tlax-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-tlax-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-tlax-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-tlax-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 20 | 12 | 4 |
-| `planisferio-tlax-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-tlax.html` | Tlaxcala · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 2 |
-| `planisferio-ver-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-ver-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 72 | 0 | 16 | 22 | 4 |
-| `planisferio-ver-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 22 | 4 |
-| `planisferio-ver-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-ver-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-ver-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 2 |
-| `planisferio-ver-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-ver-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-ver-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-ver-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-ver-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 21 | 12 | 4 |
-| `planisferio-ver-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-ver.html` | Veracruz · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 4 |
-| `planisferio-yuc-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-yuc-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 69 | 0 | 11 | 18 | 4 |
-| `planisferio-yuc-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 22 | 4 |
-| `planisferio-yuc-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-yuc-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-yuc-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 2 |
-| `planisferio-yuc-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-yuc-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-yuc-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-yuc-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-yuc-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 20 | 12 | 4 |
-| `planisferio-yuc-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-yuc.html` | Yucatán · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 2 |
-| `planisferio-zac-administracion.html` | Su administración pública · Auditavisión | apartados.py | 68 | 0 | 15 | 6 | 1 |
-| `planisferio-zac-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 70 | 0 | 13 | 20 | 3 |
-| `planisferio-zac-deuda.html` | Su deuda · Auditavisión | apartados.py | 74 | 0 | 11 | 19 | 3 |
-| `planisferio-zac-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 77 | 0 | 1 | 2 | 1 |
-| `planisferio-zac-inversion.html` | Su inversión · Auditavisión | apartados.py | 76 | 0 | 6 | 8 | 1 |
-| `planisferio-zac-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 75 | 0 | 21 | 19 | 2 |
-| `planisferio-zac-legislativa.html` | Su congreso · Auditavisión | apartados.py | 71 | 0 | 8 | 7 | 2 |
-| `planisferio-zac-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 65 | 0 | 1 | 2 | 2 |
-| `planisferio-zac-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 69 | 0 | 5 | 15 | 1 |
-| `planisferio-zac-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 74 | 0 | 4 | 11 | 1 |
-| `planisferio-zac-salud.html` | Su salud pública · Auditavisión | apartados.py | 68 | 0 | 20 | 12 | 4 |
-| `planisferio-zac-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 71 | 0 | 11 | 5 | 1 |
-| `planisferio-zac.html` | Zacatecas · Auditavisión | apartados.py | 65 | 0 | 3 | 3 | 2 |
-| `planisferio.html` | Planisferio · Auditavisión | apartados.py | 192 | 0 | 114 | 74 | 9 |
+| `planisferio-gro-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-gro-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 72 | 0 | 11 | 19 | 4 |
+| `planisferio-gro-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 20 | 4 |
+| `planisferio-gro-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-gro-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-gro-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-gro-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 2 |
+| `planisferio-gro-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-gro-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-gro-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-gro-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-gro-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 20 | 12 | 4 |
+| `planisferio-gro-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-gro-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 73 | 0 | 7 | 5 | 3 |
+| `planisferio-gro.html` | Guerrero · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 13 |
+| `planisferio-gto-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-gto-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 75 | 0 | 15 | 22 | 4 |
+| `planisferio-gto-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 22 | 3 |
+| `planisferio-gto-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-gto-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-gto-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-gto-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 2 |
+| `planisferio-gto-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-gto-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-gto-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-gto-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-gto-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 20 | 12 | 4 |
+| `planisferio-gto-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-gto-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 74 | 0 | 7 | 6 | 2 |
+| `planisferio-gto.html` | Guanajuato · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 2 |
+| `planisferio-hgo-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-hgo-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 76 | 0 | 16 | 22 | 4 |
+| `planisferio-hgo-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 10 | 20 | 3 |
+| `planisferio-hgo-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-hgo-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-hgo-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-hgo-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 2 |
+| `planisferio-hgo-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-hgo-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-hgo-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-hgo-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-hgo-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 20 | 12 | 4 |
+| `planisferio-hgo-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-hgo-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 73 | 0 | 7 | 5 | 3 |
+| `planisferio-hgo.html` | Hidalgo · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 2 |
+| `planisferio-jal-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-jal-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 73 | 0 | 12 | 19 | 4 |
+| `planisferio-jal-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 22 | 4 |
+| `planisferio-jal-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-jal-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-jal-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-jal-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 2 |
+| `planisferio-jal-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-jal-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-jal-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-jal-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-jal-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 18 | 10 | 4 |
+| `planisferio-jal-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-jal-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 85 | 0 | 7 | 6 | 2 |
+| `planisferio-jal.html` | Jalisco · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 15 |
+| `planisferio-mex-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-mex-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 72 | 0 | 11 | 19 | 4 |
+| `planisferio-mex-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 22 | 4 |
+| `planisferio-mex-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-mex-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-mex-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-mex-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 2 |
+| `planisferio-mex-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-mex-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-mex-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-mex-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-mex-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 21 | 12 | 4 |
+| `planisferio-mex-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-mex-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 85 | 0 | 7 | 6 | 2 |
+| `planisferio-mex.html` | Estado de México · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 3 |
+| `planisferio-mich-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-mich-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 72 | 0 | 11 | 19 | 4 |
+| `planisferio-mich-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 22 | 4 |
+| `planisferio-mich-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-mich-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-mich-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-mich-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 2 |
+| `planisferio-mich-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-mich-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-mich-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-mich-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-mich-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 20 | 12 | 4 |
+| `planisferio-mich-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-mich-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 73 | 0 | 7 | 5 | 3 |
+| `planisferio-mich.html` | Michoacán · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 4 |
+| `planisferio-mor-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-mor-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 72 | 0 | 11 | 19 | 4 |
+| `planisferio-mor-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 21 | 4 |
+| `planisferio-mor-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-mor-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-mor-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-mor-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 3 |
+| `planisferio-mor-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-mor-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-mor-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-mor-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-mor-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 20 | 12 | 4 |
+| `planisferio-mor-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-mor-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 74 | 0 | 7 | 6 | 2 |
+| `planisferio-mor.html` | Morelos · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 2 |
+| `planisferio-nay-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-nay-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 72 | 0 | 11 | 19 | 4 |
+| `planisferio-nay-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 22 | 3 |
+| `planisferio-nay-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-nay-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-nay-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-nay-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 2 |
+| `planisferio-nay-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-nay-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-nay-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-nay-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-nay-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 20 | 12 | 4 |
+| `planisferio-nay-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-nay-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 73 | 0 | 7 | 5 | 3 |
+| `planisferio-nay.html` | Nayarit · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 2 |
+| `planisferio-nl-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-nl-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 76 | 0 | 16 | 19 | 4 |
+| `planisferio-nl-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 22 | 4 |
+| `planisferio-nl-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-nl-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-nl-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-nl-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 2 |
+| `planisferio-nl-legislativa.html` | Su congreso · Auditavisión | apartados.py | 74 | 0 | 12 | 7 | 2 |
+| `planisferio-nl-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-nl-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-nl-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-nl-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 18 | 10 | 4 |
+| `planisferio-nl-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-nl-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 85 | 0 | 7 | 6 | 2 |
+| `planisferio-nl.html` | Nuevo León · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 7 |
+| `planisferio-oax-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-oax-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 75 | 0 | 16 | 22 | 4 |
+| `planisferio-oax-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 10 | 20 | 4 |
+| `planisferio-oax-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-oax-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-oax-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-oax-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 2 |
+| `planisferio-oax-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-oax-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-oax-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-oax-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-oax-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 20 | 12 | 4 |
+| `planisferio-oax-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-oax-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 73 | 0 | 7 | 5 | 3 |
+| `planisferio-oax.html` | Oaxaca · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 27 |
+| `planisferio-pue-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-pue-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 72 | 0 | 11 | 19 | 4 |
+| `planisferio-pue-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 21 | 3 |
+| `planisferio-pue-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-pue-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-pue-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-pue-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 3 |
+| `planisferio-pue-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-pue-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-pue-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-pue-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-pue-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 20 | 12 | 4 |
+| `planisferio-pue-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-pue-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 74 | 0 | 7 | 6 | 2 |
+| `planisferio-pue.html` | Puebla · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 18 |
+| `planisferio-qro-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-qro-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 73 | 0 | 12 | 19 | 4 |
+| `planisferio-qro-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 18 | 3 |
+| `planisferio-qro-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-qro-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-qro-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-qro-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 2 |
+| `planisferio-qro-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-qro-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-qro-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-qro-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-qro-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 18 | 10 | 4 |
+| `planisferio-qro-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-qro-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 74 | 0 | 7 | 6 | 2 |
+| `planisferio-qro.html` | Querétaro · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 2 |
+| `planisferio-qroo-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-qroo-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 71 | 0 | 9 | 15 | 3 |
+| `planisferio-qroo-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 22 | 3 |
+| `planisferio-qroo-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-qroo-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-qroo-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-qroo-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 2 |
+| `planisferio-qroo-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-qroo-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-qroo-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-qroo-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-qroo-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 20 | 12 | 4 |
+| `planisferio-qroo-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-qroo-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 73 | 0 | 7 | 5 | 3 |
+| `planisferio-qroo.html` | Quintana Roo · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 2 |
+| `planisferio-sin-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-sin-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 72 | 0 | 11 | 19 | 4 |
+| `planisferio-sin-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 22 | 4 |
+| `planisferio-sin-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-sin-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-sin-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-sin-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 2 |
+| `planisferio-sin-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-sin-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-sin-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-sin-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-sin-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 20 | 12 | 4 |
+| `planisferio-sin-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-sin-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 73 | 0 | 7 | 5 | 3 |
+| `planisferio-sin.html` | Sinaloa · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 4 |
+| `planisferio-slp-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-slp-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 73 | 0 | 12 | 19 | 4 |
+| `planisferio-slp-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 22 | 3 |
+| `planisferio-slp-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-slp-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-slp-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-slp-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 2 |
+| `planisferio-slp-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-slp-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-slp-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 14 | 1 |
+| `planisferio-slp-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-slp-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 20 | 12 | 4 |
+| `planisferio-slp-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-slp-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 73 | 0 | 7 | 5 | 3 |
+| `planisferio-slp.html` | San Luis Potosí · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 3 |
+| `planisferio-son-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-son-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 73 | 0 | 13 | 20 | 3 |
+| `planisferio-son-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 22 | 4 |
+| `planisferio-son-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-son-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-son-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-son-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 2 |
+| `planisferio-son-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-son-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-son-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-son-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-son-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 20 | 12 | 4 |
+| `planisferio-son-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-son-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 73 | 0 | 7 | 5 | 3 |
+| `planisferio-son.html` | Sonora · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 2 |
+| `planisferio-tab-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-tab-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 76 | 0 | 14 | 21 | 4 |
+| `planisferio-tab-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 22 | 3 |
+| `planisferio-tab-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-tab-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-tab-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-tab-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 2 |
+| `planisferio-tab-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-tab-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-tab-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-tab-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-tab-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 20 | 12 | 4 |
+| `planisferio-tab-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-tab-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 73 | 0 | 7 | 5 | 3 |
+| `planisferio-tab.html` | Tabasco · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 2 |
+| `planisferio-tam-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-tam-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 75 | 0 | 16 | 22 | 4 |
+| `planisferio-tam-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 22 | 4 |
+| `planisferio-tam-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-tam-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-tam-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-tam-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 2 |
+| `planisferio-tam-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-tam-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-tam-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-tam-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-tam-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 20 | 12 | 4 |
+| `planisferio-tam-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-tam-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 73 | 0 | 7 | 5 | 3 |
+| `planisferio-tam.html` | Tamaulipas · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 3 |
+| `planisferio-tlax-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-tlax-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 72 | 0 | 11 | 18 | 4 |
+| `planisferio-tlax-deuda.html` | Su deuda · Auditavisión | apartados.py | 75 | 0 | 6 | 9 | 4 |
+| `planisferio-tlax-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-tlax-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 8 | 3 | 3 |
+| `planisferio-tlax-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-tlax-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 2 |
+| `planisferio-tlax-legislativa.html` | Su congreso · Auditavisión | apartados.py | 74 | 0 | 13 | 7 | 2 |
+| `planisferio-tlax-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-tlax-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-tlax-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-tlax-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 20 | 12 | 4 |
+| `planisferio-tlax-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-tlax-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 73 | 0 | 7 | 5 | 3 |
+| `planisferio-tlax.html` | Tlaxcala · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 2 |
+| `planisferio-ver-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-ver-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 75 | 0 | 16 | 22 | 4 |
+| `planisferio-ver-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 22 | 4 |
+| `planisferio-ver-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-ver-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 5 | 3 | 3 |
+| `planisferio-ver-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-ver-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 2 |
+| `planisferio-ver-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-ver-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-ver-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-ver-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-ver-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 21 | 12 | 4 |
+| `planisferio-ver-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-ver-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 73 | 0 | 7 | 5 | 3 |
+| `planisferio-ver.html` | Veracruz · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 4 |
+| `planisferio-yuc-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-yuc-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 72 | 0 | 11 | 18 | 4 |
+| `planisferio-yuc-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 22 | 4 |
+| `planisferio-yuc-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-yuc-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-yuc-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-yuc-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 2 |
+| `planisferio-yuc-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-yuc-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-yuc-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-yuc-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-yuc-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 20 | 12 | 4 |
+| `planisferio-yuc-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-yuc-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 74 | 0 | 7 | 6 | 2 |
+| `planisferio-yuc.html` | Yucatán · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 2 |
+| `planisferio-zac-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
+| `planisferio-zac-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 73 | 0 | 13 | 20 | 3 |
+| `planisferio-zac-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 11 | 19 | 3 |
+| `planisferio-zac-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 81 | 0 | 1 | 2 | 1 |
+| `planisferio-zac-electoral.html` | Sus elecciones · Auditavisión | apartados.py | 70 | 0 | 7 | 3 | 3 |
+| `planisferio-zac-inversion.html` | Su inversión · Auditavisión | apartados.py | 78 | 0 | 6 | 8 | 1 |
+| `planisferio-zac-judicial.html` | Su Poder Judicial · Auditavisión | apartados.py | 77 | 0 | 21 | 19 | 2 |
+| `planisferio-zac-legislativa.html` | Su congreso · Auditavisión | apartados.py | 73 | 0 | 8 | 7 | 2 |
+| `planisferio-zac-leyes.html` | Sus leyes del dinero · Auditavisión | apartados.py | 67 | 0 | 1 | 2 | 2 |
+| `planisferio-zac-penal.html` | Su fraude y su cifra oculta · Auditavisión | apartados.py | 71 | 0 | 5 | 15 | 1 |
+| `planisferio-zac-presupuestos.html` | Sus tres presupuestos · Auditavisión | apartados.py | 76 | 0 | 4 | 11 | 1 |
+| `planisferio-zac-salud.html` | Su salud pública · Auditavisión | apartados.py | 70 | 0 | 20 | 12 | 4 |
+| `planisferio-zac-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 73 | 0 | 11 | 5 | 1 |
+| `planisferio-zac-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 73 | 0 | 7 | 5 | 3 |
+| `planisferio-zac.html` | Zacatecas · Auditavisión | apartados.py | 67 | 0 | 3 | 3 | 2 |
+| `planisferio.html` | Planisferio · Auditavisión | apartados.py | 203 | 0 | 116 | 76 | 12 |
 | `pld-simulador-antilavado.html` | Simulador antilavado LFPIORPI para inmobiliarias · Auditavisión | apartados.py | 88 | 0 | 95 | 14 | 6 |
 | `preguntas-frecuentes.html` | Preguntas Frecuentes · Auditavisión | apartados.py | 54 | 0 | 1 | 1 | 1 |
 | `radar-como-leer.html` | Cómo leer estos números · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
@@ -982,8 +1048,8 @@ La Enciclopedia queda fuera porque está congelada.
 | `servicio-radiografia.html` | Radiografía de tu municipio o de tu estado · Auditavisión | apartados.py | 113 | 0 | 1 | 1 | 1 |
 | `servicio-revision.html` | Revisión documental puntual · Auditavisión | apartados.py | 105 | 0 | 1 | 1 | 1 |
 | `servicio-seguimiento.html` | Vigía y seguimiento periódico · Auditavisión | apartados.py | 126 | 0 | 3 | 6 | 1 |
-| `servicio-simulacion.html` | Simulación de tu caso · Auditavisión | apartados.py | 124 | 0 | 1 | 1 | 1 |
-| `servicio-temporada.html` | Licencia de temporada para redacciones · Auditavisión | apartados.py | 105 | 0 | 1 | 1 | 1 |
+| `servicio-simulacion.html` | Simulación de tu caso · Auditavisión | apartados.py | 125 | 0 | 1 | 1 | 1 |
+| `servicio-temporada.html` | Licencia de temporada para redacciones · Auditavisión | apartados.py | 106 | 0 | 1 | 1 | 1 |
 | `servicios-calendario.html` | Calendario · Auditavisión | apartados.py | 56 | 0 | 1 | 1 | 1 |
 | `servicios-catalogo.html` | Catálogo · Auditavisión | apartados.py | 130 | 0 | 1 | 1 | 1 |
 | `servicios-como-se-cobra.html` | Cómo se cobra · Auditavisión | apartados.py | 85 | 0 | 1 | 1 | 1 |
@@ -1050,10 +1116,10 @@ Se abren con `index.html?ir=…`. Cada uno es candidato a mudarse a su propia p�
 
 ## Registro de pendientes
 
-175 fichas, cada una con su porqué, su responsable y su enlace oficial.
+177 fichas, cada una con su porqué, su responsable y su enlace oficial.
 
 ## Bóveda de evidencias
 
-Documentos en `docs/boveda/evidencias.json`: 357 copiado, 11 no abrió, 8 sin copia, 1 sustituida.
+Documentos en `docs/boveda/evidencias.json`: 368 copiado, 11 no abrió, 8 sin copia, 1 sustituida.
 
 Todos los cotejos «consta» y «matiz» tienen su evidencia.
