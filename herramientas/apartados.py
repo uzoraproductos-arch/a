@@ -8432,7 +8432,7 @@ def indice(base, ref):
                                           for m in asistente.MODOS])])
     # Ronda 7 (22-11-2026): la Enciclopedia se volvió Planisferio; cada dimensión, con su página (traslado.py).
     import planisferio as _pl7
-    enciclopedia = _rejilla([_grupo('🧭', 'Las diez dimensiones', [
+    enciclopedia = _rejilla([_grupo('🧭', 'Las doce dimensiones', [
         ('planisferio-dim-%s.html' % d[0], '%s %s' % (d[1], d[2]), d[3]) for d in _pl7.DIMENSIONES] + [
         (NUMEROS_HERR, 'Herramientas del Auditor', 'Las cuatro herramientas y sus aplicaciones'),
         ('numeros-trivia-presidentes.html', 'El examen de los presidentes', 'La trivia con el estado de cuenta de cada presidente')])])
@@ -8502,7 +8502,7 @@ def indice(base, ref):
     secc = [
         ('auditor', '🔍 Auditor Virtual', 'El chat que te contesta todo, en sus cuatro modos, con su dictamen.', auditor),
         ('planisferio', '🗺️ Planisferio', 'El mapa de México y el portal de cada entidad, con sus temas en páginas propias.', mapa_pl),
-        ('enciclopedia', '🧭 Planisferio · las diez dimensiones', 'Lo que era la Enciclopedia (Números, Datos y Aprende), repartido en las dimensiones del Planisferio.', enciclopedia),
+        ('enciclopedia', '🧭 Planisferio · las doce dimensiones', 'Lo que era la Enciclopedia (Números, Datos y Aprende), repartido en las dimensiones del Planisferio.', enciclopedia),
         ('numeros', '💰 Planisferio · el recorrido del dinero', 'Del impuesto a la rendición de cuentas, cada parte en su propia página.', numeros),
         ('herramientas', '🧰 Planisferio · Herramientas del Auditor', 'Cada herramienta y sus aplicaciones, con página propia.', herr),
         ('mas', '📊 Planisferio · los datos', 'Las descargas, el radar, el ambiente, los Poderes de la Unión y la Biblioteca del Erario Público.', _rejilla(datos_aprende)),
@@ -8517,7 +8517,7 @@ def indice(base, ref):
         'icono': '🗂️', 'titulo': 'Índice general', 'lema': 'Todo lo que sabe el Auditor, en una página',
         'entrada': ('El Auditor es la puerta de la plataforma y este es su índice: todo lo que puede contestarte, en el orden de sus pestañas. '
                     'Pregúntale lo que sea en el chat, o abre aquí la página que buscas. Primero el Auditor Virtual y sus modos; el Planisferio, '
-                    'con sus diez dimensiones, el recorrido del dinero, cada herramienta con sus aplicaciones y los datos; '
+                    'con sus doce dimensiones, el recorrido del dinero, cada herramienta con sus aplicaciones y los datos; '
                     'Comunidad, el Noticiero y Servicios. Al final, las investigaciones por tema y cómo verificamos cada cifra. '
                     'Cada enlace abre su propia página.'),
         'secciones': [{'id': i, 'titulo': t, 'texto': x, 'tarjetas': [], 'bloque': b} for i, t, x, b in secc],
@@ -8598,7 +8598,7 @@ REDIRECCIONES = {
     # vive en Auditavisión. Su dirección lleva a la pestaña Enciclopedia; el
     # código original queda en el historial (commit 490233d).
     'enciclopedia.html': ('planisferio.html', 'La Enciclopedia antigua',
-                          'Lo que servía de ella ya vive en el Planisferio, repartido en sus diez dimensiones (Ronda 7, 22-11-2026).'),
+                          'Lo que servía de ella ya vive en el Planisferio, repartido en sus doce dimensiones (Ronda 7, 22-11-2026).'),
     'busca-y-verifica.html': ('herramienta-inspector-entes.html', 'Busca y verifica',
                               'Ahora vive dentro del Modo Inspector, en la parte «Busca y verifica».'),
     # Los dos estantes del Diccionario se fundieron en la Biblioteca del

@@ -60,7 +60,22 @@ ALIAS = {
     'LGA': ['lga', 'ley general de archivos'],
     'CPF': ['cpf', 'codigo penal federal', 'codigo penal'],
     'CNPP': ['cnpp', 'codigo nacional de procedimientos penales', 'codigo de procedimientos penales'],
-    'LGRA': ['lgra', 'ley general de responsabilidades administrativas', 'ley de responsabilidades administrativas', 'ley de responsabilidades'],
+    'LGRA': ['lgra', 'ley general de responsabilidades administrativas', 'ley de responsabilidades administrativas', 'ley de responsabilidades'],    # Ronda 99I: la Capa 1 de leyes y reglamentos federales (capa1.py).
+    'CPEUM': ['cpeum', 'constitucion politica de los estados unidos mexicanos', 'constitucion politica', 'constitucion', 'carta magna'],
+    'LGEEPA': ['lgeepa', 'ley general del equilibrio ecologico y la proteccion al ambiente', 'ley general del equilibrio ecologico', 'ley del equilibrio ecologico', 'ley ambiental'],
+    'RLGEEPA-EIA': ['reglamento de impacto ambiental', 'reglamento de la lgeepa en materia de evaluacion del impacto ambiental', 'reglamento de la lgeepa', 'reglamento de evaluacion del impacto ambiental', 'rlgeepa'],
+    'LGDFS': ['lgdfs', 'ley general de desarrollo forestal sustentable', 'ley forestal'],
+    'LGVS': ['lgvs', 'ley general de vida silvestre', 'ley de vida silvestre'],
+    'LGIPE': ['lgipe', 'legipe', 'ley general de instituciones y procedimientos electorales', 'ley electoral'],
+    'LGPP': ['lgpp', 'ley general de partidos politicos', 'ley de partidos politicos', 'ley de partidos'],
+    'LGSMIME': ['lgsmime', 'ley general del sistema de medios de impugnacion en materia electoral', 'ley de medios de impugnacion', 'ley de medios'],
+    'LINFONAVIT': ['linfonavit', 'ley del infonavit', 'ley del instituto del fondo nacional de la vivienda para los trabajadores', 'ley infonavit'],
+    'LViv': ['lviv', 'ley de vivienda'],
+    'LGAHOTDU': ['lgahotdu', 'ley general de asentamientos humanos ordenamiento territorial y desarrollo urbano', 'ley general de asentamientos humanos', 'ley de asentamientos humanos', 'ley de desarrollo urbano'],
+    'RCFF': ['rcff', 'reglamento del codigo fiscal de la federacion', 'reglamento del codigo fiscal', 'reglamento del cff'],
+    'RLISR': ['rlisr', 'reglamento de la ley del impuesto sobre la renta', 'reglamento de la ley del isr', 'reglamento del isr', 'reglamento de isr'],
+    'RLFPIORPI': ['rlfpiorpi', 'reglamento de la lfpiorpi', 'reglamento de la ley antilavado', 'reglamento antilavado',
+                  'reglamento de la ley federal para la prevencion e identificacion de operaciones con recursos de procedencia ilicita'],
 }
 
 
@@ -164,6 +179,14 @@ def indice():
     for sig, nombre, pub, url in fu_p:
         ley(sig, nombre, pub, url)
     for sig, art, que, cita, pag in filas_p:
+        if sig in leyes:
+            fila(sig, art, que, cita, pag)
+    # 6. La Capa 1 de leyes y reglamentos federales (Ronda 99I): el derecho ambiental, lo electoral, la vivienda y los reglamentos.
+    import capa1
+    fu_c, filas_c = capa1.filas_indice()
+    for sig, nombre, pub, url in fu_c:
+        ley(sig, nombre, pub, url)
+    for sig, art, que, cita, pag in filas_c:
         if sig in leyes:
             fila(sig, art, que, cita, pag)
     return {'ley': leyes, 'a': filas}

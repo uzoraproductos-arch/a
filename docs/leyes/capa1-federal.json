@@ -1,0 +1,379 @@
+{
+ "nota": "Capa 1 de leyes y reglamentos federales (Ronda 99I). Cada cita está recortada del PDF vigente de la Cámara de Diputados, guardado con su huella en investigaciones/leyes/. Las explicaciones en corto («concepto») son nuestras; el texto que manda es el oficial.",
+ "fuentes": {
+  "CPEUM": {
+   "nombre": "Constitución Política de los Estados Unidos Mexicanos",
+   "tipo": "constitucion",
+   "dim": null,
+   "publicada": "05-02-1917",
+   "reforma": "07-10-2026",
+   "publicacion": "texto vigente, última reforma DOF 07-10-2026",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
+   "archivo": "investigaciones/leyes/CPEUM.pdf",
+   "sha256": "cefb525ae8dfc97a7da40597d2ee918fe254d4bfce88301ff3c9959ced9e6e65"
+  },
+  "LGEEPA": {
+   "nombre": "Ley General del Equilibrio Ecológico y la Protección al Ambiente",
+   "tipo": "ley",
+   "dim": "ambiental",
+   "publicada": "28-01-1988",
+   "reforma": "19-01-2026",
+   "publicacion": "texto vigente, última reforma DOF 19-01-2026",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGEEPA.pdf",
+   "archivo": "investigaciones/leyes/LGEEPA.pdf",
+   "sha256": "0574853d06020030188e8aee1eae5dabb2b476ac630cc52be631a48d2b91adbc"
+  },
+  "RLGEEPA-EIA": {
+   "nombre": "Reglamento de la Ley General del Equilibrio Ecológico y la Protección al Ambiente en Materia de Evaluación del Impacto Ambiental",
+   "tipo": "reglamento",
+   "dim": "ambiental",
+   "publicada": "30-05-2000",
+   "reforma": "31-10-2014",
+   "publicacion": "texto vigente, última reforma DOF 31-10-2014",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LGEEPA_MEIA_311014.pdf",
+   "archivo": "investigaciones/leyes/RLGEEPA_MIA.pdf",
+   "sha256": "c7790df38b773b04e4769459d5fd49cca5b7a5b4955f7618632117275259071f"
+  },
+  "LGDFS": {
+   "nombre": "Ley General de Desarrollo Forestal Sustentable",
+   "tipo": "ley",
+   "dim": "ambiental",
+   "publicada": "05-06-2018",
+   "reforma": "01-04-2024",
+   "publicacion": "texto vigente, última reforma DOF 01-04-2024",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGDFS.pdf",
+   "archivo": "investigaciones/leyes/LGDFS.pdf",
+   "sha256": "2c75fd0eab3245aed43a4e1230dcd142b48959a1df09bdd4e70684935a505dd4"
+  },
+  "LGVS": {
+   "nombre": "Ley General de Vida Silvestre",
+   "tipo": "ley",
+   "dim": "ambiental",
+   "publicada": "03-07-2000",
+   "reforma": "16-07-2025",
+   "publicacion": "texto vigente, última reforma DOF 16-07-2025",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGVS.pdf",
+   "archivo": "investigaciones/leyes/LGVS.pdf",
+   "sha256": "b82b6148e235121951a94cb388fe59dbebe4212c8a6c85f26704873150827911"
+  },
+  "LGIPE": {
+   "nombre": "Ley General de Instituciones y Procedimientos Electorales",
+   "tipo": "ley",
+   "dim": "electoral",
+   "publicada": "23-05-2014",
+   "reforma": "02-06-2026",
+   "publicacion": "texto vigente, última reforma DOF 02-06-2026",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGIPE.pdf",
+   "archivo": "investigaciones/leyes/LGIPE.pdf",
+   "sha256": "8d6253c7ac28c654543484bac172ca12bbda8db41564b07f27ca5bbea0b4cf80"
+  },
+  "LGPP": {
+   "nombre": "Ley General de Partidos Políticos",
+   "tipo": "ley",
+   "dim": "electoral",
+   "publicada": "23-05-2014",
+   "reforma": "02-03-2023",
+   "publicacion": "texto vigente, última reforma DOF 02-03-2023",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGPP.pdf",
+   "archivo": "investigaciones/leyes/LGPP.pdf",
+   "sha256": "9163f0826f44c965b6d478e69c2bf0deb8795108104c3d7dddf6d11e511199b3"
+  },
+  "LGSMIME": {
+   "nombre": "Ley General del Sistema de Medios de Impugnación en Materia Electoral",
+   "tipo": "ley",
+   "dim": "electoral",
+   "publicada": "22-11-1996",
+   "reforma": "14-11-2025",
+   "publicacion": "texto vigente, última reforma DOF 14-11-2025",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGSMIME.pdf",
+   "archivo": "investigaciones/leyes/LGSMIME.pdf",
+   "sha256": "fd6621adcf78becb507ef18cdf04d7ea043bf4e55a4f2c31833389c797898fc9"
+  },
+  "LFT": {
+   "nombre": "Ley Federal del Trabajo",
+   "tipo": "ley",
+   "dim": "vivienda",
+   "publicada": "01-04-1970",
+   "reforma": "14-05-2026",
+   "publicacion": "texto vigente, última reforma DOF 14-05-2026",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+   "archivo": "investigaciones/leyes/LFT.pdf",
+   "sha256": "12f09393a1951a91c3f57f579bf611b034edf1a5f78cdbfb828e23ff3a9acbf7"
+  },
+  "LINFONAVIT": {
+   "nombre": "Ley del Instituto del Fondo Nacional de la Vivienda para los Trabajadores",
+   "tipo": "ley",
+   "dim": "vivienda",
+   "publicada": "24-04-1972",
+   "reforma": "21-02-2025",
+   "publicacion": "texto vigente, última reforma DOF 21-02-2025",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIFNVT.pdf",
+   "archivo": "investigaciones/leyes/LIFNVT.pdf",
+   "sha256": "9ee6e5ef336dee5700726bd3c570d24f91fc458136e298ae2e3806bd12217912"
+  },
+  "LViv": {
+   "nombre": "Ley de Vivienda",
+   "tipo": "ley",
+   "dim": "vivienda",
+   "publicada": "27-06-2006",
+   "reforma": "29-04-2026",
+   "publicacion": "texto vigente, última reforma DOF 29-04-2026",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LViv.pdf",
+   "archivo": "investigaciones/leyes/LViv.pdf",
+   "sha256": "f6af373e0f5b95596b4e54f4ccd2e0270fcc85bd4f05fb43da775de2f53c9ff7"
+  },
+  "LGAHOTDU": {
+   "nombre": "Ley General de Asentamientos Humanos, Ordenamiento Territorial y Desarrollo Urbano",
+   "tipo": "ley",
+   "dim": "vivienda",
+   "publicada": "28-11-2016",
+   "reforma": "01-04-2024",
+   "publicacion": "texto vigente, última reforma DOF 01-04-2024",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGAHOTDU.pdf",
+   "archivo": "investigaciones/leyes/LGAHOTDU.pdf",
+   "sha256": "dd294df803cf4a31421f3533f6fd4be308305d6e6f43a89a07e6a30d72d0ddd5"
+  },
+  "RCFF": {
+   "nombre": "Reglamento del Código Fiscal de la Federación",
+   "tipo": "reglamento",
+   "dim": "financiera",
+   "publicada": "02-04-2014",
+   "reforma": null,
+   "publicacion": "texto vigente, sin reforma desde su publicación (DOF 02-04-2014)",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_CFF.pdf",
+   "archivo": "investigaciones/leyes/RCFF.pdf",
+   "sha256": "649a06c9d35578dcf2626ce7961b8eca08e62c7fe97424ab97fce2c92cde4248"
+  },
+  "RLISR": {
+   "nombre": "Reglamento de la Ley del Impuesto sobre la Renta",
+   "tipo": "reglamento",
+   "dim": "financiera",
+   "publicada": "08-10-2015",
+   "reforma": "06-05-2016",
+   "publicacion": "texto vigente, última reforma DOF 06-05-2016",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LISR_060516.pdf",
+   "archivo": "investigaciones/leyes/RLISR.pdf",
+   "sha256": "0538fd2fa3da9705370350b1e25a1656cc681d2c489545334079e1b35360d6e3"
+  },
+  "RLFPIORPI": {
+   "nombre": "Reglamento de la Ley Federal para la Prevención e Identificación de Operaciones con Recursos de Procedencia Ilícita",
+   "tipo": "reglamento",
+   "dim": "penal",
+   "publicada": "16-08-2013",
+   "reforma": "27-03-2026",
+   "publicacion": "texto vigente, última reforma DOF 27-03-2026",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LFPIORPI.pdf",
+   "archivo": "investigaciones/leyes/RLFPIORPI.pdf",
+   "sha256": "8072a83eb174130772570505982e2ed0e6a7f0687db64e5efc309dfb4d2902b9"
+  }
+ },
+ "datos": [
+  {
+   "id": "cpeum-ambiente-sano",
+   "dim": "ambiental",
+   "fuente": "CPEUM",
+   "articulo": "Art. 4 (4o. en el texto)",
+   "concepto": "El derecho de toda persona a un medio ambiente sano, y la responsabilidad de quien lo daña",
+   "estado": "oficial",
+   "cita": "Toda persona tiene derecho a un medio ambiente sano para su desarrollo y bienestar. El Estado garantizará el respeto a este derecho. El daño y deterioro ambiental generará responsabilidad para quien lo provoque en términos de lo dispuesto por la ley."
+  },
+  {
+   "id": "lgeepa-quien-afecta",
+   "dim": "ambiental",
+   "fuente": "LGEEPA",
+   "articulo": "Art. 15, fracción IV",
+   "concepto": "Quien afecta el ambiente con una obra o actividad debe prevenir, minimizar o reparar el daño y asumir su costo",
+   "estado": "oficial",
+   "cita": "Quien realice obras o actividades que afecten o puedan afectar el ambiente, está obligado a prevenir, minimizar o reparar los daños que cause, así como a asumir los costos que dicha afectación implique."
+  },
+  {
+   "id": "lgeepa-impacto-ambiental",
+   "dim": "ambiental",
+   "fuente": "LGEEPA",
+   "articulo": "Art. 28, primer párrafo",
+   "concepto": "Qué es la evaluación del impacto ambiental y que ciertas obras necesitan antes la autorización de la Secretaría",
+   "estado": "oficial",
+   "cita": "La evaluación del impacto ambiental es el procedimiento a través del cual la Secretaría establece las condiciones a que se sujetará la realización de obras y actividades que puedan causar desequilibrio ecológico o rebasar los límites y condiciones establecidos en las disposiciones aplicables para proteger el ambiente y preservar y restaurar los ecosistemas, a fin de evitar o reducir al mínimo sus efectos negativos sobre el medio ambiente. Para ello, en los casos en que determine el Reglamento que al efecto se expida, quienes pretendan llevar a cabo alguna de las siguientes obras o actividades, requerirán previamente la autorización en materia de impacto ambiental de la Secretaría:"
+  },
+  {
+   "id": "rmia-autorizacion-previa",
+   "dim": "ambiental",
+   "fuente": "RLGEEPA-EIA",
+   "articulo": "Art. 5 (5o. en el texto), encabezado",
+   "concepto": "Las obras y actividades de su lista necesitan la autorización de impacto ambiental antes de empezar",
+   "estado": "oficial",
+   "cita": "Quienes pretendan llevar a cabo alguna de las siguientes obras o actividades, requerirán previamente la autorización de la Secretaría en materia de impacto ambiental:"
+  },
+  {
+   "id": "rmia-manifestacion",
+   "dim": "ambiental",
+   "fuente": "RLGEEPA-EIA",
+   "articulo": "Art. 9 (9o. en el texto), primer párrafo",
+   "concepto": "Quien promueve la obra presenta una manifestación de impacto ambiental (MIA) para que la Secretaría la evalúe",
+   "estado": "oficial",
+   "cita": "Los promoventes deberán presentar ante la Secretaría una manifestación de impacto ambiental, en la modalidad que corresponda, para que ésta realice la evaluación del proyecto de la obra o actividad respecto de la que se solicita autorización."
+  },
+  {
+   "id": "lgdfs-cambio-uso-suelo",
+   "dim": "ambiental",
+   "fuente": "LGDFS",
+   "articulo": "Art. 93, primer párrafo",
+   "concepto": "El cambio de uso de suelo en terrenos forestales solo se autoriza por excepción y con estudios técnicos",
+   "estado": "oficial",
+   "cita": "La Secretaría solo podrá autorizar el cambio de uso de suelo en terrenos forestales por excepción, previa opinión técnica de los miembros del Consejo Estatal Forestal de que se trate y con base en los estudios técnicos justificativos cuyo contenido se establecerá en el Reglamento, los cuales demuestren que la biodiversidad de los ecosistemas que se verán afectados se mantenga, y que la erosión de los suelos, la capacidad de almacenamiento de carbono, el deterioro de la calidad del agua o la disminución en su captación se mitiguen en las áreas afectadas por la remoción de la vegetación forestal."
+  },
+  {
+   "id": "lgvs-deber-conservar",
+   "dim": "ambiental",
+   "fuente": "LGVS",
+   "articulo": "Art. 4 (4o. en el texto), primer párrafo",
+   "concepto": "Conservar la vida silvestre es deber de todos; se prohíbe destruirla, dañarla o perturbarla",
+   "estado": "oficial",
+   "cita": "Es deber de todos los habitantes del país conservar la vida silvestre; queda prohibido cualquier acto que implique su destrucción, daño o perturbación, en perjuicio de los intereses de la Nación."
+  },
+  {
+   "id": "cpeum-funcion-electoral",
+   "dim": "electoral",
+   "fuente": "CPEUM",
+   "articulo": "Art. 41, fracción V, primer párrafo",
+   "concepto": "Organizar las elecciones es función del Estado: la hacen el INE y los organismos públicos locales",
+   "estado": "oficial",
+   "cita": "La organización de las elecciones es una función estatal que se realiza a través del Instituto Nacional Electoral y de los organismos públicos locales, en los términos que establece esta Constitución."
+  },
+  {
+   "id": "lgipe-jornada",
+   "dim": "electoral",
+   "fuente": "LGIPE",
+   "articulo": "Art. 22, párrafo 1",
+   "concepto": "Las elecciones ordinarias son el primer domingo de junio del año que corresponda",
+   "estado": "oficial",
+   "cita": "Las elecciones ordinarias deberán celebrarse el primer domingo de junio del año que corresponda, para elegir: a) Diputados federales, cada tres años; b) Senadores, cada seis años, y c) Presidente de los Estados Unidos Mexicanos, cada seis años."
+  },
+  {
+   "id": "lgipe-organismos-locales",
+   "dim": "electoral",
+   "fuente": "LGIPE",
+   "articulo": "Art. 98, párrafo 1",
+   "concepto": "Los organismos públicos locales electorales (OPLE): autónomos, con patrimonio propio y con sus principios rectores",
+   "estado": "oficial",
+   "cita": "Los Organismos Públicos Locales están dotados de personalidad jurídica y patrimonio propios. Gozarán de autonomía en su funcionamiento e independencia en sus decisiones, en los términos previstos en la Constitución, esta Ley, las constituciones y leyes locales. Serán profesionales en su desempeño. Se regirán por los principios de certeza, imparcialidad, independencia, legalidad, máxima publicidad y objetividad."
+  },
+  {
+   "id": "lgipe-campanas-intermedia",
+   "dim": "electoral",
+   "fuente": "LGIPE",
+   "articulo": "Art. 251, párrafo 2",
+   "concepto": "Cuando solo se renueva la Cámara de Diputados, las campañas duran sesenta días",
+   "estado": "oficial",
+   "cita": "Las campañas electorales para diputados, en el año en que solamente se renueve la Cámara respectiva, tendrán una duración de sesenta días."
+  },
+  {
+   "id": "lgpp-financiamiento-publico",
+   "dim": "electoral",
+   "fuente": "LGPP",
+   "articulo": "Art. 50",
+   "concepto": "Los partidos tienen derecho a financiamiento público, que debe prevalecer sobre el privado",
+   "estado": "oficial",
+   "cita": "Los partidos políticos tienen derecho a recibir, para desarrollar sus actividades, financiamiento público que se distribuirá de manera equitativa, conforme a lo establecido en el artículo 41, Base II de la Constitución, así como lo dispuesto en las constituciones locales. 2. El financiamiento público deberá prevalecer sobre otros tipos de financiamiento y será destinado para el sostenimiento de actividades ordinarias permanentes, gastos de procesos electorales y para actividades específicas como entidades de interés público."
+  },
+  {
+   "id": "lgsmime-sin-suspension",
+   "dim": "electoral",
+   "fuente": "LGSMIME",
+   "articulo": "Art. 6, párrafo 2",
+   "concepto": "Impugnar un acto electoral no lo suspende",
+   "estado": "oficial",
+   "cita": "En ningún caso la interposición de los medios de impugnación previstos en esta ley producirá efectos suspensivos sobre el acto o la resolución impugnado."
+  },
+  {
+   "id": "cpeum-vivienda-adecuada",
+   "dim": "vivienda",
+   "fuente": "CPEUM",
+   "articulo": "Art. 4 (4o. en el texto)",
+   "concepto": "El derecho de toda persona a disfrutar de vivienda adecuada",
+   "estado": "oficial",
+   "cita": "Toda persona tiene derecho a disfrutar de vivienda adecuada. La Ley establecerá los instrumentos y apoyos necesarios a fin de alcanzar tal objetivo."
+  },
+  {
+   "id": "lviv-asequibilidad",
+   "dim": "vivienda",
+   "fuente": "LViv",
+   "articulo": "Art. 2, fracción III",
+   "concepto": "Uno de los elementos de la vivienda adecuada: que su costo no comprometa otras necesidades básicas",
+   "estado": "oficial",
+   "cita": "Asequibilidad: Es la condición en la que los costos financieros personales o del hogar asociados con la vivienda son de un nivel tal que no amenazan ni comprometen la obtención y satisfacción de otras necesidades básicas;"
+  },
+  {
+   "id": "lft-habitaciones",
+   "dim": "vivienda",
+   "fuente": "LFT",
+   "articulo": "Art. 136",
+   "concepto": "Las empresas aportan al Fondo Nacional de la Vivienda el cinco por ciento de los salarios",
+   "estado": "oficial",
+   "cita": "Toda empresa agrícola, industrial, minera o de cualquier otra clase de trabajo, está obligada a proporcionar a los trabajadores habitaciones cómodas e higiénicas. Para dar cumplimiento a esta obligación, las empresas deberán aportar al Fondo Nacional de la Vivienda el cinco por ciento sobre los salarios de los trabajadores a su servicio."
+  },
+  {
+   "id": "linfonavit-aportacion",
+   "dim": "vivienda",
+   "fuente": "LINFONAVIT",
+   "articulo": "Art. 29, fracción II, primer párrafo",
+   "concepto": "El patrón determina y paga la aportación del cinco por ciento del salario a la subcuenta de vivienda",
+   "estado": "oficial",
+   "cita": "Determinar el monto de las aportaciones del cinco por ciento sobre el salario de los trabajadores a su servicio y efectuar el pago en las entidades receptoras que actúen por cuenta y orden del Instituto, para su abono en la subcuenta de vivienda de las cuentas individuales de los trabajadores previstas en los sistemas de ahorro para el retiro, en los términos de la presente Ley y sus reglamentos, así como en lo conducente, conforme a lo previsto en la Ley del Seguro Social y en la Ley Federal del Trabajo."
+  },
+  {
+   "id": "lgahotdu-municipios",
+   "dim": "vivienda",
+   "fuente": "LGAHOTDU",
+   "articulo": "Art. 11, fracciones I y II",
+   "concepto": "El desarrollo urbano y los usos del suelo los decide y vigila cada municipio",
+   "estado": "oficial",
+   "cita": "Corresponde a los municipios: I. Formular, aprobar, administrar y ejecutar los planes o programas municipales de Desarrollo Urbano, de Centros de Población y los demás que de éstos deriven, adoptando normas o criterios de congruencia, coordinación y ajuste con otros niveles superiores de planeación, las normas oficiales mexicanas, así como evaluar y vigilar su cumplimiento; II. Regular, controlar y vigilar las Reservas, Usos del Suelo y Destinos de áreas y predios, así como las zonas de alto riesgo en los Centros de Población que se encuentren dentro del municipio;"
+  },
+  {
+   "id": "lgahotdu-zonificacion",
+   "dim": "vivienda",
+   "fuente": "LGAHOTDU",
+   "articulo": "Art. 59, primer párrafo",
+   "concepto": "La zonificación de cada centro de población la formula, aprueba y administra su municipio",
+   "estado": "oficial",
+   "cita": "Corresponderá a los municipios formular, aprobar y administrar la Zonificación de los Centros de Población ubicados en su territorio."
+  },
+  {
+   "id": "lft-aguinaldo",
+   "dim": "financiera",
+   "fuente": "LFT",
+   "articulo": "Art. 87, primer párrafo",
+   "concepto": "El aguinaldo: al menos quince días de salario, antes del veinte de diciembre",
+   "estado": "oficial",
+   "cita": "Los trabajadores tendrán derecho a un aguinaldo anual que deberá pagarse antes del día veinte de diciembre, equivalente a quince días de salario, por lo menos."
+  },
+  {
+   "id": "rcff-contabilidad",
+   "dim": "financiera",
+   "fuente": "RCFF",
+   "articulo": "Art. 33, apartado A, fracción I",
+   "concepto": "Qué documentos integran la contabilidad para efectos fiscales (empieza por los registros, el catálogo de cuentas y las pólizas)",
+   "estado": "oficial",
+   "cita": "Para los efectos del artículo 28, fracciones I y II del Código, se estará a lo siguiente: A. Los documentos e información que integran la contabilidad son: I. Los registros o asientos contables auxiliares, incluyendo el catálogo de cuentas que se utilice para tal efecto, así como las pólizas de dichos registros y asientos;"
+  },
+  {
+   "id": "rlisr-registro-deducciones",
+   "dim": "financiera",
+   "fuente": "RLISR",
+   "articulo": "Art. 44",
+   "concepto": "Una deducción cumple con estar registrada en contabilidad también cuando se lleva en cuentas de orden",
+   "estado": "oficial",
+   "cita": "Para efectos del artículo 27, fracción IV de la Ley, se entenderá que se cumple con el requisito de que las deducciones estén debidamente registradas en contabilidad inclusive cuando se lleven en cuentas de orden."
+  },
+  {
+   "id": "rlfpiorpi-alta",
+   "dim": "penal",
+   "fuente": "RLFPIORPI",
+   "articulo": "Art. 12, primer párrafo",
+   "concepto": "Quien realiza una Actividad Vulnerable se da de alta ante el SAT, con RFC y firma electrónica vigente",
+   "estado": "oficial",
+   "cita": "Quienes realicen las Actividades Vulnerables establecidas en el artículo 17 de la Ley, incluidos los fideicomisos o cualquier otra figura jurídica, deberán estar inscritos en el Registro Federal de Contribuyentes y contar con el certificado vigente de la Firma Electrónica Avanzada correspondiente, a fin de realizar el trámite de alta y registro como quien realiza Actividad Vulnerable ante el SAT."
+  }
+ ]
+}

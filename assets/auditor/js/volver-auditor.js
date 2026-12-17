@@ -42,6 +42,8 @@
     [/^(numeros-egreso-(adefas|costo-financiero)|numeros-la-deuda)\.html$/, 'deuda'],
     [/^(herramienta-megaobras(-[a-z0-9-]+)?|contratos-publicos)\.html$/, 'inversion'],
     [/^(herramienta-ambiente(-[a-z0-9-]+)?|datos-(medio-ambiente|ambiente-[a-z0-9-]+|justicia-ambiental(-[a-z0-9-]+)?)|aprende-recursos-naturales|contexto-dimensional-ambiental)\.html$/, 'ambiental'],
+    [/^datos-legislativo-elecciones\.html$/, 'electoral'],
+    [/^herramienta-calculadora-(predial|inmueble)\.html$/, 'vivienda'],
     [/^(datos-(poder-legislativo|legislativo-[a-z0-9-]+)|marco-legal-tres-niveles)\.html$/, 'legislativa'],
     [/^datos-(poder-judicial|judicial-[a-z0-9-]+)\.html$/, 'judicial'],
     [/^datos-salud(-[a-z0-9-]+)?\.html$/, 'salud'],

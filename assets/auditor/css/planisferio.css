@@ -215,6 +215,17 @@ p.pl-ficha-ir a:hover, p.pl-ficha-ir a:focus-visible { background: #16408c; }
 .pl-dim[data-dim="salud"], .pl-tablero[data-dim="salud"] { --dim: #d2661a; }
 .pl-dim[data-dim="social"], .pl-tablero[data-dim="social"] { --dim: #b8327f; }
 .pl-dim[data-dim="penal"], .pl-tablero[data-dim="penal"] { --dim: #6e1510; }
+/* Ronda 99I: las dos dimensiones nuevas. */
+.pl-dim[data-dim="electoral"], .pl-tablero[data-dim="electoral"] { --dim: #6a3fa0; }
+.pl-dim[data-dim="vivienda"], .pl-tablero[data-dim="vivienda"] { --dim: #0f7480; }
+/* El marco federal de una dimensión (capa1.bloque()): cada artículo con su cita textual plegada. */
+.pl-piso-ley { margin: 16px 0; }
+.pl-ley-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.pl-ley-l > li { min-width: 0; }
+.pl-ley-l > li { border-left: 3px solid var(--dim, #1f3a5f); padding-left: 12px; }
+.pl-ley-l small { display: block; opacity: .8; }
+.pl-ley-cita > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+.pl-ley-cita blockquote { margin: 0 0 8px; padding: 10px 12px; background: rgba(127, 127, 127, .1); border-radius: 8px; }
 /* Administración pública: gris pizarra (elegido por el autor, 04-11-2026). Más oscuro que el gris claro
    de «sin cifra» del mapa (#d5dae3), para no confundirse con él; en modo oscuro su título se aclara. */
 .pl-dim[data-dim="administracion"], .pl-tablero[data-dim="administracion"] { --dim: #4a5a6a; }

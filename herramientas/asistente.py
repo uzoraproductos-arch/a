@@ -586,6 +586,8 @@ def _charla(d):
             'dif': __import__('diferencia').chat(),
             # Ronda 99H: la Evaluación Territorial de Inversión y Desarrollo (territorial.py): la expresión, el recordatorio antilavado y su pendiente.
             'ter': __import__('territorial').chat(),
+            # Ronda 99I: lo que se elige en cada entidad (dimension_electoral.py), para «¿qué se elige en Jalisco?».
+            'ele': __import__('dimension_electoral').chat(d['estados']),
             # Ronda 64: el Auditor contesta sobre la propia plataforma (negocio, guía, independencia y privacidad).
             'ide': __import__('identidad_auditor').chat(),
             # Ronda 59: la respuesta de despacho de los demás temas troncales (troncales.py) y el seguimiento contextual por tema y por modo.

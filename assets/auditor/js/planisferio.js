@@ -11,7 +11,7 @@
 
   var SEG = 31536000;
   // Cada tema del portal vive en su página (04-11-2026): planisferio-<clave>-<tema>.html.
-  var TEMAS = ['ambiental', 'presupuestos', 'deuda', 'inversion', 'legislativa', 'judicial', 'salud', 'social', 'administracion', 'penal', 'leyes', 'dimensiones'];
+  var TEMAS = ['ambiental', 'presupuestos', 'deuda', 'inversion', 'legislativa', 'judicial', 'salud', 'social', 'administracion', 'penal', 'electoral', 'vivienda', 'leyes', 'dimensiones'];
   function sub(e, d) { return e.p.replace(/\.html$/, '-' + (d === 'financiera' ? 'presupuestos' : d) + '.html'); }
   (function () {
     // Una liga vieja a un tema del portal (planisferio-jal.html#deuda) lleva a su página.
@@ -472,6 +472,37 @@
         '<a class="pl-ficha-ir" href="' + esc(sub(e, 'penal')) + '">Ver su fraude y su cifra oculta en su portal ➔</a>' +
         (fijo ? '' : '<p class="pl-ficha-pista">Toca la entidad para fijarla; tócala otra vez para entrar.</p>');
     }
+    /* Ronda 99I · Sus elecciones (dimension_electoral.py): los cargos locales que se eligen, de la página oficial del INE. */
+    function electoral(e, fijo) {
+      var c = e.ele, d = function (id, nom) {
+        var l = lenteDe(id);
+        return '<dt data-l="' + id + '">' + nom + '</dt><dd>' + (e[id] == null ? esc(l.falta.gris) : '<b class="num-tabular">' + fmt(e[id], l) + '</b> ' + chip(l.est)) + '</dd>';
+      }, r = function (v, nom) { return v ? '<dt>' + nom + '</dt><dd><b class="num-tabular">' + num(v, 0) + '</b> ' + chip('oficial') + '</dd>' : ''; };
+      ficha.innerHTML = '<h3>' + esc(e.n) + '</h3><p class="pl-ficha-sub">Lo que se elige · INE, Elecciones ' + lenteDe('elT').anio + '</p><dl class="pl-ficha-dl">' +
+        '<dt>Gubernatura</dt><dd>' + (c.gub ? 'Sí se renueva' : 'No se renueva en esta elección') + ' ' + chip('oficial') + '</dd>' +
+        d('elT', 'Cargos locales en juego') + d('elD', 'Diputaciones locales') +
+        (e.elD == null ? '' : '<dt>Mayoría relativa · representación proporcional</dt><dd><b class="num-tabular">' + num(c.mr, 0) + ' · ' + num(c.rp, 0) + '</b> ' + chip('oficial') + '</dd>') +
+        d('elA', c.alc ? 'Alcaldías' : 'Presidencias municipales') +
+        r(c.sind, 'Sindicaturas') + r(c.reg, 'Regidurías') + r(c.conc, 'Concejalías') + r(c.cuarto, 'Cuarto orden de gobierno') + '</dl>' +
+        '<p class="pl-ficha-mun pl-ficha-gen">Son cargos, no dinero ni votos. Más cargos no es una elección más importante: depende de cuántos municipios tiene el estado.</p>' +
+        '<a class="pl-ficha-ir" href="' + esc(sub(e, 'electoral')) + '">Ver sus elecciones en su portal ➔</a>' +
+        (fijo ? '' : '<p class="pl-ficha-pista">Toca la entidad para fijarla; tócala otra vez para entrar.</p>');
+    }
+    /* Ronda 99I · Su vivienda y su predial (dimension_vivienda.py): el Índice SHF y el predial de sus municipios. */
+    function vivienda(e, fijo) {
+      var v = e.viv, d = function (id, nom) {
+        var l = lenteDe(id);
+        return '<dt data-l="' + id + '">' + nom + '</dt><dd>' + (e[id] == null ? esc(l.falta.gris) : '<b class="num-tabular">' + fmt(e[id], l) + '</b> ' + chip(l.est)) + '</dd>';
+      };
+      ficha.innerHTML = '<h3>' + esc(e.n) + '</h3><p class="pl-ficha-sub">Vivienda y predial · SHF e INEGI</p><dl class="pl-ficha-dl">' +
+        d('shfI', 'Índice SHF de precios') + d('shfV', 'Subió en un año') + d('shfM', 'Precio mediano') +
+        '<dt>La cuarta parte más barata · la más cara</dt><dd><b class="num-tabular">$' + num(v.p25, 0) + ' · $' + num(v.p75, 0) + '</b> ' + chip('oficial') + '</dd>' +
+        d('prT', 'Predial que cobraron sus municipios') + d('prI', 'El predial en su ingreso municipal') +
+        '<dt>Con su ley del predial cotejada</dt><dd>' + (v.cot ? '<b class="num-tabular">' + num(v.cot, 0) + '</b> de ' + num(v.nm, 0) + ' ' + chip('derivado') : 'Todavía ninguno ' + chip('pendiente', 'leyes-municipales')) + '</dd></dl>' +
+        '<p class="pl-ficha-mun pl-ficha-gen">El Índice SHF no es un avalúo ni se compara con el valor catastral, y el predial cobrado no dice si la tasa es alta.</p>' +
+        '<a class="pl-ficha-ir" href="' + esc(sub(e, 'vivienda')) + '">Ver su vivienda y su predial en su portal ➔</a>' +
+        (fijo ? '' : '<p class="pl-ficha-pista">Toca la entidad para fijarla; tócala otra vez para entrar.</p>');
+    }
     /* Todas las fichas llevan su estado de cuenta y de resultados (04-11-2026). */
     function cuentas(e) {
       ficha.insertAdjacentHTML('beforeend', '<a class="pl-ficha-ir" href="herramienta-inspector-entes.html#ente=estatal:' + esc(e.a) + '">🏢 Su estado de cuenta y de resultados ➔</a>');
@@ -568,6 +599,8 @@
       if (!e) return;
       if (dimP === 'social') { social(e, fijo); return; }
       if (dimP === 'penal') { penal(e, fijo); return; }
+      if (dimP === 'electoral') { electoral(e, fijo); return; }
+      if (dimP === 'vivienda') { vivienda(e, fijo); return; }
       if (dimP === 'ambiental') { ambiental(e, fijo); return; }
       if (dimP === 'judicial') { judicial(e, fijo); return; }
       if (dimP === 'salud') { salud(e, fijo); return; }

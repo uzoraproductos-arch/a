@@ -1875,7 +1875,7 @@
       return { html: h, fu: [vivFu(e.n), { que: 'Cuántas veces el precio de 2017', e: 'derivado', op: 'índice ' + n(r[1], 2) + ' ÷ 100', fu: { tx: VIV.fu.tx, url: VIV.fu.url } }],
         tit: 'El precio de la vivienda en ' + e.n,
         ci: [{ v: n(r[3], 1) + ' %', etq: 'subió en un año', e: 'oficial' }, { v: '$' + n(r[4]), etq: 'precio mediano', e: 'oficial' }],
-        ir: ['planisferio.html?d=financiera&l=shfI&e=' + encodeURIComponent(e.a), 'el precio de la vivienda en el Planisferio'],
+        ir: ['planisferio.html?d=vivienda&l=shfI&e=' + encodeURIComponent(e.a), 'el precio de la vivienda en el Planisferio'],
         sug: ['Simulador del impuesto predial', '¿En qué estado subió más la vivienda?', 'Estado de cuenta de ' + e.n] };
     }
     function vivTodos() {
@@ -1889,8 +1889,38 @@
         '<p class="pa-chico">Son avalúos de viviendas con crédito hipotecario: no es el valor de ningún predio ni el valor catastral con que se cobra el predial. El orden no califica a ningún estado.</p>';
       return { html: h, fu: [vivFu('')], tit: 'El precio de la vivienda en los 32 estados',
         ci: [{ v: n(VIV.nac[0], 2), etq: 'índice SHF del país', e: 'oficial' }],
-        ir: ['planisferio.html?d=financiera&l=shfI', 'el precio de la vivienda de los 32 estados, en el Planisferio'],
+        ir: ['planisferio.html?d=vivienda&l=shfI', 'el precio de la vivienda de los 32 estados, en el Planisferio'],
         sug: ['¿Cuánto ha subido el precio de la vivienda en Jalisco?', 'Simulador del impuesto predial', '¿Cuánto pago de predial en Zapopan?'] };
+    }
+    /* Ronda 99I · Lo que se elige en una entidad (dimension_electoral.py): los cargos locales de la página oficial del INE.
+       Solo con un estado en la pregunta; sin estado, contesta el tema «elecciones» de siempre. */
+    var ELE = D.ele || null;
+    var ELE_RX = /(que|cuales|cuantos|cuantas) (cargos |puestos )?(se )?(elige|eligen|vota|votan|renueva|renuevan)|cargos (locales )?(en juego|a elegir|que se eligen|de eleccion)|(hay|habra) elecci|elig\w* (gobernador|gobernadora|gubernatura)|renueva\w* (la |su )?(gubernatura|congreso|ayuntamientos)|(cambia|cambian) de gobernador/;
+    function eleEdo(t) {
+      if (!ELE || !ELE_RX.test(t) || /planisferio|mapa|juez|jueces|judicial|magistrad/.test(t)) return null;
+      var sEs = estados(t).e;
+      if (sEs.length !== 1) return null;
+      var e = sEs[0], r = ELE.est.filter(function (x) { return x[0] === e.a; })[0];
+      if (!r) return null;
+      var NOM = ['', 'gubernatura', 'diputaciones locales de mayoría relativa', 'diputaciones locales de representación proporcional', 'presidencias municipales', 'alcaldías',
+        'sindicaturas', 'regidurías', 'concejalías', 'cargos del cuarto orden de gobierno'];
+      var li = '';
+      for (var i = 2; i <= 9; i++) if (r[i]) li += '<li><b>' + n(r[i]) + '</b> ' + NOM[i] + '</li>';
+      var dip = r[2] + r[3], ayu = r[4] + r[5];
+      var h = '<p><b>En ' + esc(e.n) + ' se eligen ' + n(r[10]) + ' cargos locales el ' + esc(ELE.j) + '</b>, según la página oficial del INE. ' +
+        (r[1] ? '<b>Sí renueva su gubernatura.</b>' : 'No renueva su gubernatura en esta elección.') + '</p><ul class="pa-lista">' + li + '</ul>' +
+        (dip ? '' : '<p>No renueva su congreso en esta elección.</p>') + (ayu ? '' : '<p>No renueva sus ayuntamientos en esta elección.</p>') +
+        '<p>Ese mismo día todo el país vota además la Cámara de Diputados federal. En el país están en juego ' + n(ELE.tot) + ' cargos locales.</p>' +
+        '<p class="pa-chico">Son cargos, no dinero ni votos: más cargos no quiere decir una elección más importante, depende de cuántos municipios tiene el estado. ' +
+        'El financiamiento público local y la Lista Nominal de la entidad todavía no están integrados <span class="est-chip est-pendiente" data-pend="' + esc(ELE.pend[0]) + '">pendiente</span>.</p>';
+      var clave = e.a.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      var ci = [{ v: n(r[10]), etq: 'cargos locales en juego', e: 'derivado', op: 'suma de los cargos de cada renglón' }, { v: r[1] ? 'Sí' : 'No', etq: 'renueva su gubernatura', e: 'oficial' }];
+      if (dip) ci.push({ v: n(dip), etq: 'diputaciones locales', e: 'derivado', op: n(r[2]) + ' + ' + n(r[3]) });
+      if (ayu) ci.push({ v: n(ayu), etq: r[5] ? 'alcaldías' : 'presidencias municipales', e: 'oficial' });
+      return { html: h, fu: [{ que: 'Cargos locales a elegir en ' + e.n, e: 'oficial', fu: { tx: ELE.fu.tx, url: ELE.fu.url } }],
+        tit: 'Lo que se elige en ' + e.n, ci: ci,
+        ir: ['planisferio-' + clave + '-electoral.html', 'las elecciones de ' + e.n + ', en su portal del Planisferio'],
+        sug: ['¿Cuándo son las próximas elecciones?', '¿Se pueden reelegir los diputados?', 'Estado de cuenta de ' + e.n] };
     }
     function vivEdo(t) {
       if (!VIV || !VIV_RX.test(t) || /predial|\bisr\b|impuesto|vend[eoí]|credito infonavit/.test(t)) return null;
@@ -3061,6 +3091,7 @@
       /* Ronda 99H: la Evaluación Territorial; sus dos resúmenes (para los modos que no son el Inspector) llevan las mismas fuentes. */
       territorial: function (q) { var r = territorial(q); if (!r) return null; ultima = q; var f = fin(r, { tipo: 'ter' }); if (r.ter) f.ter = { breve: r.ter.breve + deDonde(r.fu), amb: r.ter.amb + deDonde(r.fu) }; return f; },
       vivienda: function (q) { var r = vivEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'viv' }); },
+      electoral: function (q) { var r = eleEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'ele' }); },
       administracion: function (q) { var r = apuEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'apu' }); },
       saludEstado: function (q) { var r = salEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'sal' }); },
       nepotismo: function (q) { var r = nepResp(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'nep' }); },
