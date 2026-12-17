@@ -22,3 +22,24 @@ body.pr-pag .pr-caja a, body.pr-pag .pr-cita a, body.pr-pag .fis-tabla a { overf
 html[data-theme="dark"] body.pr-pag .pr-caja { background: #121c30; border-color: #2c3a52; border-left-color: #9cc3f0; color: #e6edf7; }
 html[data-theme="dark"] body.pr-pag .pr-ojo { border-left-color: #e8c86a; }
 html[data-theme="dark"] body.pr-pag .pr-cita { border-top-color: #2c3a52; }
+
+/* Ronda 99K: Autodiagnóstico de exposición en cinco frentes (penal-diagnostico.js) */
+body.pr-pag .prd-lista { display: grid; gap: 12px; margin: 14px 0; }
+body.pr-pag .prd-q { border: 1px solid #d5dbe6; border-radius: 12px; padding: 12px 14px; background: #fff; margin: 0; }
+body.pr-pag .prd-q legend { display: flex; gap: 10px; align-items: baseline; font-weight: 600; font-size: 1rem; line-height: 1.45; color: #0b2a63; padding: 0; margin-bottom: 10px; }
+body.pr-pag .prd-num { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 999px; background: #eef3fc; color: #0b2a63; font-size: 13px; font-weight: 700; }
+body.pr-pag .prd-ops { display: flex; flex-wrap: wrap; gap: 8px; }
+body.pr-pag .prd-op { font: inherit; font-size: 14.5px; font-weight: 600; min-height: 44px; min-width: 82px; padding: 8px 16px; border-radius: 999px; border: 1px solid #c5d1e6; background: #f8fafd; color: #0b2a63; cursor: pointer; }
+body.pr-pag .prd-op:hover, body.pr-pag .prd-op:focus-visible { border-color: #0b2a63; background: #eef3fc; }
+body.pr-pag .prd-op[aria-pressed="true"] { background: #0b2a63; border-color: #0b2a63; color: #fff; }
+body.pr-pag .prd-prog { font-size: 14.5px; font-weight: 600; color: #44526b; margin: 0 0 8px; }
+body.pr-pag .prd-svg-env { overflow-x: auto; max-width: 100%; margin: 10px 0 14px; }
+body.pr-pag .prd-svg-env svg { display: block; width: 100%; max-width: 650px; height: auto; color: #1d2a44; }
+body.pr-pag .prd-acc { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0 0; }
+body.pr-pag .prd-reset { font: inherit; font-size: 14.5px; font-weight: 600; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid #c5d1e6; background: #fff; color: #1d2a44; cursor: pointer; }
+body.pr-pag .prd-reset:hover { border-color: #0b2a63; }
+html[data-theme="dark"] body.pr-pag .prd-q { background: #121c30; border-color: #2c3a52; }
+html[data-theme="dark"] body.pr-pag .prd-q legend { color: #e6edf7; }
+html[data-theme="dark"] body.pr-pag .prd-op { background: #17233b; border-color: #364966; color: #e6edf7; }
+html[data-theme="dark"] body.pr-pag .prd-op[aria-pressed="true"] { background: #9cc3f0; border-color: #9cc3f0; color: #0b1628; }
+html[data-theme="dark"] body.pr-pag .prd-svg-env svg { color: #e6edf7; }
