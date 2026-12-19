@@ -1919,6 +1919,33 @@
         ir: ['planisferio-' + clave + '-laboral.html', 'el empleo y la informalidad de ' + e.n + ', en su portal del Planisferio'],
         sug: ['¿Cuánto le cuesta a una empresa contratar a una persona?', 'Me despidieron, ¿cuánto me toca de liquidación?', 'Estado de cuenta de ' + e.n] };
     }
+    /* Ronda 101 · El rezago educativo y el Rezago Social de una entidad (dimension_educacion.py). Solo con un estado en la pregunta;
+       el gasto en educación sigue siendo de la respuesta de despacho, y la pobreza, de la dimensión social. */
+    var EDU = D.edu || null;
+    var EDU_RX = /rezago educativo|rezago social|grado de rezago|indice de rezago|analfabet|educacion basica incompleta|como esta la educacion|situacion de la educacion|(la )?educacion (en|de) /;
+    function eduEdo(t) {
+      if (!EDU || !EDU_RX.test(t) || /planisferio|mapa|pobreza|pobres|presupuesto|gasto|gasta|cuanto se|cuanto cuesta|fone|sep\b|universidad|beca|nomina|invertir|negocio|judicial|juzgad|profepa/.test(t)) return null;
+      var sEs = estados(t).e;
+      if (sEs.length !== 1) return null;
+      var e = sEs[0], r = EDU.est.filter(function (x) { return x[0] === e.a; })[0];
+      if (!r) return null;
+      var p = function (v) { return n(v, 1) + ' %'; };
+      var h = '<p><b>En ' + esc(e.n) + ', ' + p(r[1]) + ' de la población tiene la carencia por rezago educativo</b> (INEGI, Pobreza multidimensional 2024), ' +
+        'y el INEGI clasifica a la entidad con un <b>Grado de Rezago Social ' + esc(r[3].toLowerCase()) + '</b>: lugar ' + n(r[4]) + ' de 32, donde el 1 es el de mayor rezago (' + esc(EDU.corte) + ').</p>' +
+        '<p>Su Índice de Rezago Social es de <b>' + n(r[2], 3) + '</b>. Ese índice resume once indicadores, de los que tres son de educación. En el país, ' +
+        p(EDU.nac[0]) + ' de la población de 15 años o más era analfabeta, ' + p(EDU.nac[1]) + ' de 6 a 14 años no asistía a la escuela y ' + p(EDU.nac[2]) + ' de 15 años y más tenía la educación básica incompleta.</p>' +
+        '<p class="pa-chico">Son dos mediciones distintas (otra fuente, otro año y otro método): no se mezclan. El Rezago Social ordena a las entidades entre sí en ese año: no se compara con años previos, ' +
+        'no mide la pobreza ni la calidad de la escuela, y no califica a ningún gobierno. ' +
+        'La matrícula, el abandono escolar y la escolaridad por entidad todavía no están integrados <span class="est-chip est-pendiente" data-pend="' + esc(EDU.pend[0]) + '">pendiente</span>.</p>';
+      var clave = e.a.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      return { html: h, fu: [{ que: 'Carencia por rezago educativo en ' + e.n, e: 'oficial', fu: { tx: EDU.pm.tx, url: EDU.pm.url } },
+          { que: 'Índice y Grado de Rezago Social de ' + e.n, e: 'oficial', fu: { tx: EDU.fu.tx, url: EDU.fu.url } }],
+        tit: 'La educación y el rezago social en ' + e.n,
+        ci: [{ v: p(r[1]), etq: 'carencia por rezago educativo (2024)', e: 'oficial' }, { v: r[3], etq: 'Grado de Rezago Social (2025)', e: 'oficial' },
+          { v: n(r[4]) + ' de 32', etq: 'lugar en rezago social (1 = mayor)', e: 'oficial' }, { v: n(r[2], 3), etq: 'Índice de Rezago Social', e: 'oficial' }],
+        ir: ['planisferio-' + clave + '-educacion.html', 'la educación y el rezago social de ' + e.n + ', en su portal del Planisferio'],
+        sug: ['¿Cuánto se gasta en educación?', '¿Cuánta pobreza hay en ' + e.n + '?', 'Estado de cuenta de ' + e.n] };
+    }
     /* Ronda 99I · Lo que se elige en una entidad (dimension_electoral.py): los cargos locales de la página oficial del INE.
        Solo con un estado en la pregunta; sin estado, contesta el tema «elecciones» de siempre. */
     var ELE = D.ele || null;
@@ -3120,6 +3147,7 @@
       vivienda: function (q) { var r = vivEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'viv' }); },
       electoral: function (q) { var r = eleEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'ele' }); },
       laboral: function (q) { var r = labEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'lab' }); },
+      educacion: function (q) { var r = eduEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'edu' }); },
       administracion: function (q) { var r = apuEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'apu' }); },
       saludEstado: function (q) { var r = salEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'sal' }); },
       nepotismo: function (q) { var r = nepResp(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'nep' }); },

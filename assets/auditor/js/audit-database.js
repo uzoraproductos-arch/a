@@ -6852,8 +6852,8 @@ window.AUDIT_DB = {
     },
     {
       "termino": "FONE (Fondo de Aportaciones para la Nómina Educativa)",
-      "definicion": "El fondo más grande del Ramo 33. Administrado centralmente por la SEP y Hacienda para pagar los sueldos y prestaciones del magisterio federalizado en las 32 entidades.",
-      "ley": "Art. 26 y 27 Ley de Coordinación Fiscal",
+      "definicion": "Fondo de Aportaciones para la Nómina Educativa y Gasto Operativo, el primero de los fondos del Ramo 33. Con él la Federación apoya a los estados y a la Ciudad de México para la educación básica y normal: cubre el pago de servicios personales del personal que ocupa las plazas transferidas a los estados y registradas por la Secretaría de Educación Pública, e incluye recursos para gastos de operación. Lo administra la Secretaría de Hacienda; los pagos de la nómina se hacen por un sistema de administración de nómina que establece la SEP. Su monto se fija cada año en el Presupuesto de Egresos, a partir de las plazas registradas. Entró en vigor en el ejercicio fiscal 2015, en lugar del Fondo de Aportaciones para la Educación Básica y Normal.",
+      "ley": "Arts. 25, 26, 26-A y 27 Ley de Coordinación Fiscal (última reforma DOF 03-01-2024) · Tercero transitorio del decreto DOF 09-12-2013",
       "categoria": "🏛️ Presupuesto & ASF"
     },
     {
@@ -8373,6 +8373,12 @@ window.AUDIT_DB = {
       "definicion": "El porcentaje de la población ocupada que trabaja en condiciones críticas. El INEGI incluye a quienes trabajan menos de 35 horas a la semana por razones ajenas a su decisión, a quienes trabajan más de 35 horas con ingresos mensuales inferiores al salario mínimo y a quienes laboran más de 48 horas semanales y ganan hasta dos salarios mínimos. Como se mide contra el salario mínimo, cambia cuando el salario mínimo cambia: para compararla en el tiempo, el INEGI publica una serie con salarios mínimos equivalentes. Su cuadro por entidad federativa usa salarios mínimos nominales.",
       "ley": "INEGI · Encuesta Nacional de Ocupación y Empleo (ENOE), Boletín de Indicador 703/26, tercer trimestre de 2026",
       "categoria": "👷 Trabajo y Salario"
+    },
+    {
+      "termino": "Índice y Grado de Rezago Social (IRS / GRS)",
+      "definicion": "La medida con que se ordena a las entidades, los municipios y las demarcaciones territoriales por su rezago social. Resume en un solo índice once indicadores de educación, acceso a los servicios de salud, calidad y espacios de la vivienda, servicios básicos en la vivienda y bienes en la vivienda; tres son de educación: la población de 15 años o más analfabeta, la de 6 a 14 años que no asiste a la escuela y la de 15 años y más con educación básica incompleta. El índice se clasifica en cinco grados: muy alto, alto, medio, bajo y muy bajo. Se genera cada cinco años; hasta 2020 lo generó el CONEVAL y desde 2025, el INEGI. El grado mide la posición de cada lugar frente a los demás en ese año: no es comparable de un año a otro y no mide la pobreza multidimensional. Apoya la definición de las Zonas de Atención Prioritaria.",
+      "ley": "INEGI · Rezago Social (RS) 2025, Reporte de Resultados 72/26 (14-12-2026) · Art. 29 Ley General de Desarrollo Social",
+      "categoria": "🎓 Educación y Rezago Social"
     }
   ],
   "legislativo": {

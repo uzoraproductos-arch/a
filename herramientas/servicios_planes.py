@@ -122,7 +122,8 @@ EXPLORA = {
     'gobernanza': (('penal', 'financiera'), 'inspector'),
     # Un municipio o un estado: sus presupuestos, lo que debe y cómo lo administra.
     # (Ronda 87: con lo que baja para salud y para lo social, el Ramo 33 de cada entidad.)
-    'radiografia': (('financiera', 'deuda', 'administracion', 'salud', 'social'), 'ciudadano'),
+    # Ronda 101: la radiografía de un gobierno toca también su educación (lo que baja del Ramo 33 y su rezago).
+    'radiografia': (('financiera', 'deuda', 'administracion', 'salud', 'social', 'educacion'), 'ciudadano'),
     # Ronda 99I: la temporada electoral revisa además lo que se elige en cada entidad.
     'temporada': (('electoral', 'legislativa', 'judicial'), 'periodista'),
     'entrega': (('deuda', 'financiera', 'administracion'), 'inspector'),

@@ -100,6 +100,11 @@ DIMENSIONES = [
      'El trabajo en cada estado, según la encuesta de ocupación y empleo del INEGI: cuánta gente trabaja, cuánta busca trabajo y no lo encuentra, '
      'y en qué condiciones se trabaja: la informalidad, la subocupación y las condiciones críticas de ocupación.',
      'herramienta-calculadora-laboral.html', None, True),
+    # Ronda 101 (19-12-2026, decisión del autor): la dimensión de educación (dimension_educacion.py).
+    ('educacion', '🎓', 'Educación',
+     'El rezago educativo de cada estado y su lugar en el Rezago Social del INEGI: cuánta gente no terminó la educación obligatoria '
+     'y cómo queda la entidad frente a las demás en educación, salud, vivienda, servicios y bienes.',
+     'numeros-ramos-y-dependencias.html', None, True),
 ]
 
 
@@ -128,6 +133,7 @@ DIM_TRAZO = {
     'electoral': '<path d="m9 12 2 2 4-4"/><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z"/><path d="M22 19H2"/>',
     'vivienda': '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
     'laboral': '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+    'educacion': '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
 }
 DIM_CORTA = {
     'financiera': 'Lo que baja de la Federación, lo que cobra el estado y lo que ingresan sus municipios.',
@@ -143,6 +149,7 @@ DIM_CORTA = {
     'electoral': 'Lo que se elige en cada estado y sus reglas.',
     'vivienda': 'El precio de la vivienda y el predial de cada estado.',
     'laboral': 'El empleo, la desocupación y la informalidad de cada estado.',
+    'educacion': 'El rezago educativo y el rezago social de cada estado.',
 }
 
 
@@ -235,6 +242,7 @@ TEMAS = [
     ('electoral', '🗳️', 'Sus elecciones', 'Lo que se elige en el estado: su gubernatura, si toca, su congreso, sus ayuntamientos y los demás cargos, con sus reglas federales.'),
     ('vivienda', '🏠', 'Su vivienda y su predial', 'Lo que vale la vivienda en el estado, el predial que cobran sus municipios y las reglas para quien compra, vende o construye.'),
     ('laboral', '👷', 'Su empleo y su informalidad', 'Cuánta gente trabaja en el estado, cuánta busca trabajo y en qué condiciones se trabaja, según la encuesta del INEGI.'),
+    ('educacion', '🎓', 'Su educación y su rezago social', 'Cuánta gente del estado tiene rezago educativo y en qué grado de rezago social lo clasifica el INEGI frente a las demás entidades.'),
     ('leyes', '📜', 'Sus leyes del dinero', 'Con qué leyes cobra, compra, se endeuda y rinde cuentas, y dónde se publican.'),
     ('dimensiones', '🚪', 'Sus cuentas y sus otras dimensiones', 'Su estado de cuenta y de resultados, su circuito del dinero, lo que dejó la ASF y sus otras dimensiones, en páginas del Planisferio.'),
 ]
@@ -248,7 +256,7 @@ EJE_ROTULO = 'Eje rector · Derecho ambiental'
 TEMA_CORTO = {
     'ambiental': 'Ambiental', 'presupuestos': 'Presupuestos', 'deuda': 'Deuda', 'inversion': 'Inversión', 'legislativa': 'Congreso',
     'judicial': 'Poder Judicial', 'salud': 'Salud', 'social': 'Social', 'administracion': 'Administración', 'penal': 'Penal',
-    'electoral': 'Elecciones', 'vivienda': 'Vivienda', 'laboral': 'Empleo', 'leyes': 'Leyes', 'dimensiones': 'Cuentas',
+    'electoral': 'Elecciones', 'vivienda': 'Vivienda', 'laboral': 'Empleo', 'educacion': 'Educación', 'leyes': 'Leyes', 'dimensiones': 'Cuentas',
 }
 TEMA_TRAZO = {
     'leyes': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/>',
@@ -634,6 +642,8 @@ def _datos(base, padron):
     vi = dvi.estados(base['estados'], padron)
     import dimension_laboral as dla
     la = dla.estados(base['estados'])
+    import dimension_educacion as ded
+    ed = ded.estados(base['estados'])
     filas = []
     for e in E:
         m = padron['ent'].get(e['abbr'])
@@ -726,6 +736,9 @@ def _datos(base, padron):
         filas[-1].update({'labOcu': z['ocupada'], 'labPar': z['participacion'], 'labDes': z['desocupacion'], 'labAsa': z['asalariado'],
                           'labInf': z['informalidad'], 'labSi': z['sector_informal'], 'labSub': z['subocupacion'], 'labTc': z['tcco'],
                           'lab': {'des': z['desocupada']}})
+        # Ronda 101: la educación en la entidad (dimension_educacion.py): la carencia de 2024 y el Rezago Social 2025.
+        z = ed[e['abbr']]
+        filas[-1].update({'eduRez': z['rez_edu'], 'eduIrs': z['irs'], 'edu': {'grs': z['grs'], 'lug': z['lugar_rs']}})
         x = ap[e['abbr']]
         filas[-1].update({'apP': x['per'], 'apK': x['perk'], 'apX': x['pres'], 'apD': x['ad'], 'apG': x['gpa'], 'apM': x['mpres'], 'apA': x['mpa'],
                           'apu': {'tit': x['tit'], 'con': x['con'], 'ga': x['ga'], 'ma': x['ma'], 'presp': x['presp'], 'mpresp': x['mpresp'],
@@ -959,6 +972,15 @@ LENTES = [
      'que': 'Las curules del congreso del estado que se eligen: las de mayoría relativa más las de representación proporcional.'},
     {'id': 'elA', 'dim': 'electoral', 'fmt': 'n', 'nom': 'Ayuntamientos o alcaldías que se renuevan', 'pal': 'azul', 'est': 'oficial', 'anio': 2027,
      'que': 'Cuántas presidencias municipales (en la Ciudad de México, alcaldías) se eligen en el estado, cada una con su ayuntamiento.'},
+    # Ronda 101: la educación en cada entidad (dimension_educacion.py). Dos mediciones del INEGI que no se mezclan.
+    {'id': 'eduRez', 'dim': 'educacion', 'fmt': 'pct', 'nom': 'Carencia por rezago educativo', 'pal': 'cafe', 'est': 'oficial', 'anio': 2024,
+     'que': ('De cada 100 personas del estado, cuántas tienen la carencia por rezago educativo en la medición de la pobreza multidimensional. '
+             'Es la misma cifra de la dimensión social. No mide la calidad de la escuela ni califica a ningún gobierno.')},
+    {'id': 'eduIrs', 'dim': 'educacion', 'fmt': 'dec3', 'nom': 'Índice de Rezago Social', 'pal': 'rojo', 'est': 'oficial', 'anio': 2025,
+     'que': ('El índice con que el INEGI ordena a las entidades por su rezago social: resume once indicadores, de los que tres son de educación '
+             '(analfabetismo, inasistencia escolar y educación básica incompleta) y los demás, de salud, vivienda, servicios y bienes. '
+             'Más alto quiere decir más rezago frente a las demás entidades en ese año; no se compara con años previos ni mide la pobreza. '
+             'El color del mapa reparte a los estados en cinco grupos del mismo tamaño: el grado oficial, de muy alto a muy bajo, lo fija el INEGI con otro método y se lee en la ficha.')},
     # Ronda 99M: el trabajo en cada entidad, de la ENOE del INEGI (dimension_laboral.py). Todas son encuesta, con su margen de error.
     {'id': 'labInf', 'dim': 'laboral', 'fmt': 'pct', 'nom': 'Informalidad laboral (TIL1)', 'pal': 'naranja', 'est': 'oficial', 'anio': 2026,
      'que': ('De cada 100 personas ocupadas, cuántas trabajan en la informalidad: en un negocio no registrado, por cuenta propia en la agricultura de subsistencia '
@@ -1224,6 +1246,7 @@ def _fuentes(ref, base=None):
                   'elA': del_.fuente_txt() + '.'})
     _la = __import__('dimension_laboral').fuente_txt()
     extra.update({i: _la + '. Es una encuesta en los hogares: cada cifra tiene su margen de error.' for i in ('labInf', 'labSi', 'labTc', 'labSub', 'labDes', 'labPar', 'labAsa', 'labOcu')})
+    extra.update({'eduRez': soc + '.', 'eduIrs': __import__('dimension_educacion').fuente_txt() + '.'})
     extra.update({'peT': pe + '.', 'peV': pe + '. Miles de pesos ÷ 1,000: la cuenta es nuestra.'})
     extra.update({'incH': ic + '.', 'incN': ic + '.', 'sfT': sf + '.',
                   'incP': 'Superficie afectada por los incendios de 2025 (%s) ÷ superficie forestal (%s) × 100. La división es nuestra.' % (ic, sf)})
@@ -1767,7 +1790,7 @@ def pagina_mapa(base, ref, tres, padron, cuenta, cuanto='', origenes=''):
              'dims': {i: {'n': nom, 'q': q, 'ir': ir, 'ire': ire, 'pinta': pinta} for i, _, nom, q, ir, ire, pinta in DIMENSIONES}}
     notas = {'deuda': nota_deuda, 'inversion': nota_inv, 'legislativa': nota_leg, 'judicial': nota_jud, 'ambiental': nota_amb, 'salud': nota_sal, 'administracion': nota_apu, 'social': nota_soc, 'penal': nota_pen,
              'electoral': __import__('dimension_electoral').nota(filas), 'vivienda': __import__('dimension_vivienda').nota(filas, padron),
-             'laboral': __import__('dimension_laboral').nota(filas)}
+             'laboral': __import__('dimension_laboral').nota(filas), 'educacion': __import__('dimension_educacion').nota(filas)}
     # Lo que antes era un párrafo largo arriba del mapa y una nota debajo
     # (decisión del autor, 03-11-2026: «mucho contenido de narración»): cada
     # dimensión tiene su «Cómo leerla» y su «Lo que el mapa no dice» en la
@@ -1802,6 +1825,10 @@ def pagina_mapa(base, ref, tres, padron, cuenta, cuanto='', origenes=''):
         'electoral': ('Lo que se elige en cada estado el día de la jornada, según la página oficial del INE: todos sus cargos locales, las curules de su congreso '
                       'y los ayuntamientos o alcaldías que se renuevan. Son cargos, no dinero ni votos: lo que cuesta cada elección local y su Lista Nominal '
                       'todavía no están integrados. Una entidad que no renueva su congreso o sus ayuntamientos va en gris, no en cero.'),
+        'educacion': ('Dos mediciones del INEGI, lado a lado y sin mezclarse. La carencia por rezago educativo (Pobreza multidimensional 2024) dice cuánta gente del estado la tiene. '
+                      'El Índice de Rezago Social 2025 ordena a las entidades entre sí con once indicadores, de los que tres son de educación: no es una medida de la escuela. '
+                      'Su grado, de muy alto a muy bajo, dice el lugar de la entidad frente a las demás en ese año: no se compara con años previos y no mide la pobreza. '
+                      'El INEGI lo calculó sin siete municipios cuya muestra fue insuficiente. Ninguna de las dos cifras califica a un gobierno.'),
         'laboral': ('El trabajo en cada estado, según la Encuesta Nacional de Ocupación y Empleo del INEGI: la informalidad laboral, la ocupación en el sector informal, '
                     'las condiciones críticas de ocupación y la subocupación, que dicen cómo se trabaja; y la desocupación, la participación económica, el trabajo asalariado '
                     'y la población ocupada, que dicen cuánta gente trabaja. Es una encuesta, con su margen de error: sirve para preguntar, no para calificar a un gobierno. '
@@ -3300,6 +3327,10 @@ def pagina_portal(base, ref, e, padron, prev, sig, iv, dv):
              'texto': ('Cuánta gente trabaja en %s, cuánta busca trabajo y no lo encuentra y en qué condiciones se trabaja, según la Encuesta Nacional de Ocupación y Empleo '
                        'del INEGI; las herramientas para hacer tus cuentas, lo que todavía falta integrar y el marco federal del trabajo con su cita textual.') % nom,
              'tarjetas': [], 'bloque': __import__('dimension_laboral').portal(base['estados'], e)},
+            {'id': 'educacion', 'titulo': 'Su educación y su rezago social',
+             'texto': ('Cuánta gente de %s tiene la carencia por rezago educativo, en qué grado de rezago social clasifica el INEGI a la entidad frente a las demás, '
+                       'la referencia del país en educación y lo que todavía falta integrar.') % nom,
+             'tarjetas': [], 'bloque': __import__('dimension_educacion').portal(base['estados'], e)},
             {'id': 'ambiental', 'titulo': 'Sus recursos naturales',
              'texto': ('Quién explota los recursos de %s y quién los audita. Empieza por lo que ya tiene cifra: sus acuíferos y cuántos ya no tienen agua para concesionar, '
                        'su superficie forestal y sus incendios forestales de 2025, su pesca y su acuacultura, sus concesiones mineras y la refinería de PEMEX, si la tiene, con el crudo que procesa y el valor que ganó o perdió en los libros de PEMEX.') % nom,
@@ -3336,7 +3367,7 @@ def pagina_portal(base, ref, e, padron, prev, sig, iv, dv):
         'archivo': portal(a), 'padre': (ARCHIVO, 'Planisferio'),
         'icono': '📍', 'titulo': nom, 'lema': 'Su portal en el Planisferio',
         'entrada': ('El mapa de los municipios de %s y sus cuentas, uno por uno. Lo demás va en sus temas, cada uno con su página: sus recursos naturales, que son el eje rector, '
-                    'sus tres presupuestos, su deuda, su inversión, su congreso, su Poder Judicial, su salud pública, su pobreza, su administración pública, sus elecciones, su vivienda y su predial, su empleo y sus leyes del dinero. '
+                    'sus tres presupuestos, su deuda, su inversión, su congreso, su Poder Judicial, su salud pública, su pobreza, su administración pública, sus elecciones, su vivienda y su predial, su empleo, su educación y sus leyes del dinero. '
                     'Cada cifra sale de la base de la Enciclopedia, con su fuente oficial y su etiqueta.' % nom),
         'secciones': ([
             {'id': 'mapa-municipios',

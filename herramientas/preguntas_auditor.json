@@ -5975,6 +5975,29 @@
    ]
   },
   {
+   "q": "¿Cuál es el rezago educativo en Chiapas?",
+   "ir": "planisferio-chis-educacion.html",
+   "dice": [
+    "carencia por rezago educativo",
+    "no se mezclan"
+   ]
+  },
+  {
+   "q": "¿Cuál es el grado de rezago social de Nuevo León?",
+   "ir": "planisferio-nl-educacion.html",
+   "dice": [
+    "Grado de Rezago Social",
+    "no califica a ningún gobierno"
+   ]
+  },
+  {
+   "q": "¿Cómo está la educación en Oaxaca?",
+   "ir": "planisferio-oax-educacion.html",
+   "dice": [
+    "once indicadores"
+   ]
+  },
+  {
    "q": "¿Cuál es la informalidad laboral en Oaxaca?",
    "ir": "planisferio-oax-laboral.html",
    "dice": [

@@ -1,0 +1,57 @@
+{
+  "fuente": {
+    "nombre": "INEGI · Rezago Social (RS) 2025, Reporte de Resultados 72/26 (Cuadros 3, 4 y 5; con base en la Encuesta Intercensal 2025)",
+    "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rs/RS2026_RR.pdf",
+    "publicado": "2026-12-14",
+    "consultado": "2026-12-17",
+    "corte": "2025 (Encuesta Intercensal 2025)",
+    "archivo": "investigaciones/educacion/inegi-rezago-social-2025.pdf",
+    "sha256": "040eb163d676505c7b0f139159f005bbdf4b9f42969f9034130b540870f38ab1"
+  },
+  "nacional_educacion": {
+    "analfabetismo_15_mas": 3.7,
+    "inasistencia_6_14": 3.7,
+    "basica_incompleta_15_mas": 25.1
+  },
+  "distribucion_grs": {
+    "Muy alto": 4,
+    "Alto": 7,
+    "Medio": 8,
+    "Bajo": 7,
+    "Muy bajo": 6
+  },
+  "entidades": [
+    {"nombre": "Aguascalientes", "irs": -1.039, "grs": "Muy bajo", "lugar": 29},
+    {"nombre": "Baja California", "irs": -0.512, "grs": "Bajo", "lugar": 23},
+    {"nombre": "Baja California Sur", "irs": -0.284, "grs": "Medio", "lugar": 16},
+    {"nombre": "Campeche", "irs": 0.325, "grs": "Alto", "lugar": 8},
+    {"nombre": "Coahuila de Zaragoza", "irs": -1.136, "grs": "Muy bajo", "lugar": 30},
+    {"nombre": "Colima", "irs": -0.738, "grs": "Muy bajo", "lugar": 28},
+    {"nombre": "Chiapas", "irs": 2.717, "grs": "Muy alto", "lugar": 1},
+    {"nombre": "Chihuahua", "irs": -0.433, "grs": "Bajo", "lugar": 20},
+    {"nombre": "Ciudad de México", "irs": -1.149, "grs": "Muy bajo", "lugar": 31},
+    {"nombre": "Durango", "irs": -0.109, "grs": "Medio", "lugar": 13},
+    {"nombre": "Guanajuato", "irs": -0.298, "grs": "Medio", "lugar": 17},
+    {"nombre": "Guerrero", "irs": 2.441, "grs": "Muy alto", "lugar": 3},
+    {"nombre": "Hidalgo", "irs": 0.253, "grs": "Alto", "lugar": 9},
+    {"nombre": "Jalisco", "irs": -0.684, "grs": "Muy bajo", "lugar": 27},
+    {"nombre": "México", "irs": -0.300, "grs": "Medio", "lugar": 18},
+    {"nombre": "Michoacán de Ocampo", "irs": 0.474, "grs": "Alto", "lugar": 6},
+    {"nombre": "Morelos", "irs": -0.156, "grs": "Medio", "lugar": 14},
+    {"nombre": "Nayarit", "irs": 0.158, "grs": "Alto", "lugar": 11},
+    {"nombre": "Nuevo León", "irs": -1.240, "grs": "Muy bajo", "lugar": 32},
+    {"nombre": "Oaxaca", "irs": 2.546, "grs": "Muy alto", "lugar": 2},
+    {"nombre": "Puebla", "irs": 0.715, "grs": "Alto", "lugar": 5},
+    {"nombre": "Querétaro", "irs": -0.588, "grs": "Bajo", "lugar": 25},
+    {"nombre": "Quintana Roo", "irs": -0.471, "grs": "Bajo", "lugar": 21},
+    {"nombre": "San Luis Potosí", "irs": 0.349, "grs": "Alto", "lugar": 7},
+    {"nombre": "Sinaloa", "irs": -0.555, "grs": "Bajo", "lugar": 24},
+    {"nombre": "Sonora", "irs": -0.601, "grs": "Bajo", "lugar": 26},
+    {"nombre": "Tabasco", "irs": -0.004, "grs": "Medio", "lugar": 12},
+    {"nombre": "Tamaulipas", "irs": -0.506, "grs": "Bajo", "lugar": 22},
+    {"nombre": "Tlaxcala", "irs": -0.209, "grs": "Medio", "lugar": 15},
+    {"nombre": "Veracruz de Ignacio de la Llave", "irs": 1.193, "grs": "Muy alto", "lugar": 4},
+    {"nombre": "Yucatán", "irs": 0.208, "grs": "Alto", "lugar": 10},
+    {"nombre": "Zacatecas", "irs": -0.368, "grs": "Medio", "lugar": 19}
+  ]
+}
