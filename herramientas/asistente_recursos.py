@@ -166,6 +166,10 @@ RECURSOS = [
     ('pl-electoral', '🗳️', 'Ver lo que se elige en el Planisferio', 'Los cargos locales que se eligen en los 32 estados, en el Planisferio', 'planisferio.html?d=electoral',
      'planisferio.html?d=electoral&e=%s', 'mapa',
      'elecciones eleccion electoral gubernatura gubernaturas cargos locales ayuntamientos regidurias jornada votar vota planisferio mapa'),
+    # Ronda 99M: la dimensión laboral, la ENOE del INEGI por entidad.
+    ('pl-laboral', '👷', 'Ver el empleo y la informalidad en el Planisferio', 'El empleo, la desocupación y la informalidad de los 32 estados, en el Planisferio', 'planisferio.html?d=laboral',
+     'planisferio.html?d=laboral&e=%s', 'mapa',
+     'empleo desempleo desocupacion informalidad informal subocupacion ocupacion enoe mercado laboral trabajo planisferio mapa'),
     # La dimensión penal (07-11-2026): la ENVIPE por estado.
     ('pl-penal', '🚨', 'Ver el fraude en el Planisferio', 'El fraude y la cifra oculta de los 32 estados, en el Planisferio', 'planisferio.html?d=penal',
      'planisferio.html?d=penal&e=%s', 'mapa',

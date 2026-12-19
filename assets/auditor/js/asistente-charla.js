@@ -1892,6 +1892,33 @@
         ir: ['planisferio.html?d=vivienda&l=shfI', 'el precio de la vivienda de los 32 estados, en el Planisferio'],
         sug: ['¿Cuánto ha subido el precio de la vivienda en Jalisco?', 'Simulador del impuesto predial', '¿Cuánto pago de predial en Zapopan?'] };
     }
+    /* Ronda 99M · El empleo y la informalidad de una entidad (dimension_laboral.py): la ENOE del INEGI, Cuadro 5.
+       Solo con un estado en la pregunta, y nunca para una cuenta (finiquito, nómina, costo patronal) ni para los puestos del IMSS. */
+    var LAB = D.lab || null;
+    var LAB_RX = /informalidad|empleo informal|trabajo informal|sector informal|desocupacion|desemple|subocupa|condiciones criticas|mercado (laboral|de trabajo)|poblacion ocupada|participacion economica|tasa de ocupacion|como esta el (empleo|trabajo)|(empleo|trabajo) en\b/;
+    function labEdo(t) {
+      if (!LAB || !LAB_RX.test(t) || /planisferio|mapa|imss|puestos|finiquito|liquidacion|despid|aguinaldo|patronal|nomina|salario minimo|seguro de desempleo|contrat|cuanto (gano|cuesta|pago)|invertir|negocio/.test(t)) return null;
+      var sEs = estados(t).e;
+      if (sEs.length !== 1) return null;
+      var e = sEs[0], r = LAB.est.filter(function (x) { return x[0] === e.a; })[0];
+      if (!r) return null;
+      var N = LAB.nac, p = function (v) { return n(v, 1) + ' %'; };
+      var fila = function (nom, i) { return '<tr><td>' + nom + '</td><td class="num">' + p(r[i]) + '</td><td class="num">' + p(N[i - 1]) + '</td></tr>'; };
+      var h = '<p><b>En ' + esc(e.n) + ', ' + p(r[8]) + ' de las personas ocupadas trabaja en la informalidad y la desocupación es de ' + p(r[4]) + '</b>, según la encuesta de ocupación y empleo del INEGI (' + esc(LAB.corte) + ').</p>' +
+        '<div class="pa-tabla"><table><thead><tr><th>Indicador</th><th>' + esc(e.n) + '</th><th>País</th></tr></thead><tbody>' +
+        fila('Informalidad laboral (TIL1)', 8) + fila('Ocupación en el sector informal', 9) + fila('Condiciones críticas de ocupación', 7) + fila('Subocupación', 6) +
+        fila('Desocupación', 4) + fila('Participación económica', 3) + fila('Trabajo asalariado', 5) + '</tbody></table></div>' +
+        '<p>Población ocupada: <b>' + n(r[1]) + '</b> personas; desocupada: <b>' + n(r[2]) + '</b>.</p>' +
+        '<p class="pa-chico">Es una encuesta en los hogares, con su margen de error: no califica a ningún gobierno. Las tasas no se suman entre sí, y una desocupación baja no quiere decir buenos empleos: quien trabaja en la informalidad cuenta como ocupado. ' +
+        'Los puestos y el salario del IMSS por entidad todavía no están integrados <span class="est-chip est-pendiente" data-pend="' + esc(LAB.pend[0]) + '">pendiente</span>.</p>';
+      var clave = e.a.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      return { html: h, fu: [{ que: 'Empleo, desocupación e informalidad en ' + e.n, e: 'oficial', fu: { tx: LAB.fu.tx, url: LAB.fu.url } }],
+        tit: 'El empleo y la informalidad en ' + e.n,
+        ci: [{ v: p(r[8]), etq: 'informalidad laboral', e: 'oficial' }, { v: p(r[4]), etq: 'desocupación', e: 'oficial' },
+          { v: p(r[7]), etq: 'condiciones críticas de ocupación', e: 'oficial' }, { v: n(r[1]), etq: 'personas ocupadas', e: 'oficial' }],
+        ir: ['planisferio-' + clave + '-laboral.html', 'el empleo y la informalidad de ' + e.n + ', en su portal del Planisferio'],
+        sug: ['¿Cuánto le cuesta a una empresa contratar a una persona?', 'Me despidieron, ¿cuánto me toca de liquidación?', 'Estado de cuenta de ' + e.n] };
+    }
     /* Ronda 99I · Lo que se elige en una entidad (dimension_electoral.py): los cargos locales de la página oficial del INE.
        Solo con un estado en la pregunta; sin estado, contesta el tema «elecciones» de siempre. */
     var ELE = D.ele || null;
@@ -3092,6 +3119,7 @@
       territorial: function (q) { var r = territorial(q); if (!r) return null; ultima = q; var f = fin(r, { tipo: 'ter' }); if (r.ter) f.ter = { breve: r.ter.breve + deDonde(r.fu), amb: r.ter.amb + deDonde(r.fu) }; return f; },
       vivienda: function (q) { var r = vivEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'viv' }); },
       electoral: function (q) { var r = eleEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'ele' }); },
+      laboral: function (q) { var r = labEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'lab' }); },
       administracion: function (q) { var r = apuEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'apu' }); },
       saludEstado: function (q) { var r = salEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'sal' }); },
       nepotismo: function (q) { var r = nepResp(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'nep' }); },

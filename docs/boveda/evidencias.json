@@ -4857,6 +4857,18 @@
    "http": 200,
    "copiado": "2026-10-27"
   },
+  "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/enoe/enoe2026_11.pdf": {
+   "primera_vez": "2026-12-19",
+   "historial": [],
+   "usos": [],
+   "consultado": "2026-12-19",
+   "estado": "copiado",
+   "sha256": "8b2fbffac5ade784aed9b0b0262f5fa2ac31bfc3058d30578a7f306d8b2b448e",
+   "bytes": 538524,
+   "tipo": "application/pdf",
+   "http": 200,
+   "copiado": "2026-12-19"
+  },
   "https://www.inegi.org.mx/programas/cnijf/": {
    "primera_vez": "2026-10-27",
    "historial": [],

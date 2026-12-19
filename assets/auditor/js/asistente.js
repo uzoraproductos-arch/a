@@ -3574,6 +3574,7 @@
     var ssa = charla && charla.sda && charla.sda(q); if (ssa) return ssa;
     var svi = charla && charla.vivienda && charla.vivienda(q); if (svi) return svi;
     var sel_ = charla && charla.electoral && charla.electoral(q); if (sel_) return sel_;   /* Ronda 99I */
+    var slb = charla && charla.laboral && charla.laboral(q); if (slb) return slb;   /* Ronda 99M */
     var sap = charla && charla.administracion && charla.administracion(q); if (sap) return sap;
     /* La base fiscal 2026-2027 (Ronda 39): la reforma, la anual, los topes y los mitos del SAT, antes que la columna o la aplicación del mismo tema. */
     var sfi = charla && charla.fiscal && charla.fiscal(q); if (sfi) return sfi;

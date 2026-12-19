@@ -168,8 +168,8 @@ FICHAS = {
     },
     'radiografia': {
         'hace': [
-            ('🗺️', 'El Planisferio', 'Tu estado y sus municipios en doce dimensiones: dinero, deuda, inversión, congreso, justicia, ambiente, salud, '
-             'administración, pobreza, fraude, elecciones y vivienda.', 'planisferio.html', 'Gratis'),
+            ('🗺️', 'El Planisferio', 'Tu estado y sus municipios, dimensión por dimensión: dinero, deuda, inversión, congreso, justicia, ambiente, salud, '
+             'administración, pobreza, fraude, elecciones, vivienda y trabajo.', 'planisferio.html', 'Gratis'),
             ('🏦', 'A quién le debe', 'El Registro Público Único de Hacienda, crédito por crédito: el acreedor, la tasa, el destino y la fuente de pago.',
              'planisferio.html?d=deuda', 'Nuevo'),
             ('💰', 'Cuánto dinero es', 'Lo que baja de la Federación, lo que cobra el estado y lo que ingresan sus municipios.', 'planisferio-dinero.html', 'Gratis'),
@@ -273,7 +273,7 @@ FICHAS = {
             ('🧰', 'Las herramientas del Auditor', 'Megaobras, Calculadora Cívica, Modo Inspector y Costo Ambiental.', 'numeros-herramientas-del-auditor.html', 'Gratis'),
             ('⬇️', 'Descarga los datos', 'Los datos de la plataforma en archivos abiertos, con su fuente.', 'descarga-los-datos.html', 'Gratis'),
             ('🗓️', 'La base al día', 'Cada fuente con quién la publica, cada cuándo y cómo entra.', 'base-al-dia.html', 'Nuevo'),
-            ('🗺️', 'El Planisferio', 'El mapa de México en doce dimensiones, con sus 2,478 municipios y alcaldías.', 'planisferio.html', 'Gratis'),
+            ('🗺️', 'El Planisferio', 'El mapa de México por dimensiones, con sus 2,478 municipios y alcaldías.', 'planisferio.html', 'Gratis'),
         ],
         'auditor': [('¿Cada cuándo se actualiza la base de datos?', 'ciudadano'), ('Dame mi estado de cuenta cívico', 'ciudadano')],
         'enciclopedia': [('enciclopedia-auditavision.html', 'La Enciclopedia'), ('pilares.html', 'Nuestros pilares')],

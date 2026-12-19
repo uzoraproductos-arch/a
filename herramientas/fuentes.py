@@ -194,6 +194,12 @@ FUENTES = [
      'modo': 'mano', 'script': 'anclar_elecciones_2027.py', 'datos': 'docs/electoral/cargos-2027-entidades.json',
      'corte': lambda: 'consultada el ' + _fecha(_lee('docs/electoral/cargos-2027-entidades.json', r'"consultado": "([^"]+)"', 3000)), 'revisar': '2027-03-01',
      'url': 'https://ine.mx/voto-y-elecciones/elecciones-2027/'},
+    # Ronda 99M: la ENOE por entidad, para la dimensión laboral del Planisferio.
+    {'id': 'inegi-enoe', 'que': 'Empleo, desocupación e informalidad por entidad (Encuesta Nacional de Ocupación y Empleo)', 'quien': 'INEGI',
+     'cada': 'trimestral', 'publica': 'El INEGI publica el boletín trimestral de la ENOE con su cuadro por entidad federativa; el siguiente lo anuncia en la primera página del boletín.',
+     'modo': 'mano', 'script': 'dimension_laboral.py', 'datos': 'docs/laboral/enoe-3t2026-entidades.json',
+     'corte': lambda: _lee('docs/laboral/enoe-3t2026-entidades.json', r'"corte": "([^"]+)"', 3000), 'revisar': '2027-02-25',
+     'url': 'https://www.inegi.org.mx/programas/enoe/15ymas/'},
     {'id': 'sesnsp', 'que': 'Carpetas de investigación por fraude, por estado', 'quien': 'SESNSP',
      'cada': 'mensual', 'publica': 'El Secretariado publica sus datos abiertos de incidencia cada mes, alrededor del día 20.',
      'modo': 'mano', 'script': 'anclar_sesnsp_fraude.py', 'datos': 'docs/seguridad/sesnsp-fraude-estatal.json',

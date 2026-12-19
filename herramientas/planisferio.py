@@ -95,7 +95,20 @@ DIMENSIONES = [
      'Lo que vale la vivienda y lo que se paga por tenerla: el índice de precios de la Sociedad Hipotecaria Federal en cada estado, el predial que cobran sus municipios '
      'y las reglas para quien compra, vende o construye.',
      'herramienta-calculadora-predial.html', None, True),
+    # Ronda 99M (19-12-2026, decisión del autor): la dimensión laboral, con la ENOE del INEGI por entidad (dimension_laboral.py).
+    ('laboral', '👷', 'Laboral',
+     'El trabajo en cada estado, según la encuesta de ocupación y empleo del INEGI: cuánta gente trabaja, cuánta busca trabajo y no lo encuentra, '
+     'y en qué condiciones se trabaja: la informalidad, la subocupación y las condiciones críticas de ocupación.',
+     'herramienta-calculadora-laboral.html', None, True),
 ]
+
+
+def cuantas():
+    """El número de dimensiones, con letra: se cuenta de DIMENSIONES, nunca se escribe (Ronda 99M)."""
+    letra = {10: 'diez', 11: 'once', 12: 'doce', 13: 'trece', 14: 'catorce', 15: 'quince', 16: 'dieciséis'}
+    if len(DIMENSIONES) not in letra:
+        raise SystemExit('planisferio: cuantas() no sabe decir %d dimensiones con letra' % len(DIMENSIONES))
+    return letra[len(DIMENSIONES)]
 
 
 # Ronda 31 (27-11-2026): cada dimensión es una tarjeta cerrada con su ícono de trazo (sin emojis) y su línea corta.
@@ -114,6 +127,7 @@ DIM_TRAZO = {
     'penal': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4M12 16h.01"/>',
     'electoral': '<path d="m9 12 2 2 4-4"/><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z"/><path d="M22 19H2"/>',
     'vivienda': '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    'laboral': '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
 }
 DIM_CORTA = {
     'financiera': 'Lo que baja de la Federación, lo que cobra el estado y lo que ingresan sus municipios.',
@@ -128,6 +142,7 @@ DIM_CORTA = {
     'penal': 'El fraude que la gente reporta y las carpetas que se abren.',
     'electoral': 'Lo que se elige en cada estado y sus reglas.',
     'vivienda': 'El precio de la vivienda y el predial de cada estado.',
+    'laboral': 'El empleo, la desocupación y la informalidad de cada estado.',
 }
 
 
@@ -219,6 +234,7 @@ TEMAS = [
     ('penal', '🚨', 'Su fraude y su cifra oculta', 'Cuánto fraude dice sufrir su gente, cuántas carpetas abrió su fiscalía y cuántos delitos no llegan a una.'),
     ('electoral', '🗳️', 'Sus elecciones', 'Lo que se elige en el estado: su gubernatura, si toca, su congreso, sus ayuntamientos y los demás cargos, con sus reglas federales.'),
     ('vivienda', '🏠', 'Su vivienda y su predial', 'Lo que vale la vivienda en el estado, el predial que cobran sus municipios y las reglas para quien compra, vende o construye.'),
+    ('laboral', '👷', 'Su empleo y su informalidad', 'Cuánta gente trabaja en el estado, cuánta busca trabajo y en qué condiciones se trabaja, según la encuesta del INEGI.'),
     ('leyes', '📜', 'Sus leyes del dinero', 'Con qué leyes cobra, compra, se endeuda y rinde cuentas, y dónde se publican.'),
     ('dimensiones', '🚪', 'Sus cuentas y sus otras dimensiones', 'Su estado de cuenta y de resultados, su circuito del dinero, lo que dejó la ASF y sus otras dimensiones, en páginas del Planisferio.'),
 ]
@@ -232,7 +248,7 @@ EJE_ROTULO = 'Eje rector · Derecho ambiental'
 TEMA_CORTO = {
     'ambiental': 'Ambiental', 'presupuestos': 'Presupuestos', 'deuda': 'Deuda', 'inversion': 'Inversión', 'legislativa': 'Congreso',
     'judicial': 'Poder Judicial', 'salud': 'Salud', 'social': 'Social', 'administracion': 'Administración', 'penal': 'Penal',
-    'electoral': 'Elecciones', 'vivienda': 'Vivienda', 'leyes': 'Leyes', 'dimensiones': 'Cuentas',
+    'electoral': 'Elecciones', 'vivienda': 'Vivienda', 'laboral': 'Empleo', 'leyes': 'Leyes', 'dimensiones': 'Cuentas',
 }
 TEMA_TRAZO = {
     'leyes': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/>',
@@ -616,6 +632,8 @@ def _datos(base, padron):
     import dimension_vivienda as dvi
     el = del_.estados(base['estados'])
     vi = dvi.estados(base['estados'], padron)
+    import dimension_laboral as dla
+    la = dla.estados(base['estados'])
     filas = []
     for e in E:
         m = padron['ent'].get(e['abbr'])
@@ -703,6 +721,11 @@ def _datos(base, padron):
                           'ele': {k: z[k] for k in ('gub', 'mr', 'rp', 'pm', 'alc', 'sind', 'reg', 'conc', 'cuarto')}})
         z = vi[e['abbr']]
         filas[-1].update({'prT': z['prT'], 'prI': z['prI'], 'viv': {'p25': z['p25'], 'p75': z['p75'], 'cot': len(z['cot']), 'nm': z['nmun']}})
+        # Ronda 99M: el trabajo en la entidad (dimension_laboral.py, ENOE del INEGI).
+        z = la[e['abbr']]
+        filas[-1].update({'labOcu': z['ocupada'], 'labPar': z['participacion'], 'labDes': z['desocupacion'], 'labAsa': z['asalariado'],
+                          'labInf': z['informalidad'], 'labSi': z['sector_informal'], 'labSub': z['subocupacion'], 'labTc': z['tcco'],
+                          'lab': {'des': z['desocupada']}})
         x = ap[e['abbr']]
         filas[-1].update({'apP': x['per'], 'apK': x['perk'], 'apX': x['pres'], 'apD': x['ad'], 'apG': x['gpa'], 'apM': x['mpres'], 'apA': x['mpa'],
                           'apu': {'tit': x['tit'], 'con': x['con'], 'ga': x['ga'], 'ma': x['ma'], 'presp': x['presp'], 'mpresp': x['mpresp'],
@@ -936,6 +959,28 @@ LENTES = [
      'que': 'Las curules del congreso del estado que se eligen: las de mayoría relativa más las de representación proporcional.'},
     {'id': 'elA', 'dim': 'electoral', 'fmt': 'n', 'nom': 'Ayuntamientos o alcaldías que se renuevan', 'pal': 'azul', 'est': 'oficial', 'anio': 2027,
      'que': 'Cuántas presidencias municipales (en la Ciudad de México, alcaldías) se eligen en el estado, cada una con su ayuntamiento.'},
+    # Ronda 99M: el trabajo en cada entidad, de la ENOE del INEGI (dimension_laboral.py). Todas son encuesta, con su margen de error.
+    {'id': 'labInf', 'dim': 'laboral', 'fmt': 'pct', 'nom': 'Informalidad laboral (TIL1)', 'pal': 'naranja', 'est': 'oficial', 'anio': 2026,
+     'que': ('De cada 100 personas ocupadas, cuántas trabajan en la informalidad: en un negocio no registrado, por cuenta propia en la agricultura de subsistencia '
+             'o sin seguridad social aunque su fuente de trabajo sí esté registrada. Es la tasa de informalidad laboral 1 del INEGI. No califica a ningún gobierno.')},
+    {'id': 'labSi', 'dim': 'laboral', 'fmt': 'pct', 'nom': 'Ocupación en el sector informal (TOSI1)', 'pal': 'naranja', 'est': 'oficial', 'anio': 2026,
+     'que': ('De cada 100 personas ocupadas, cuántas trabajan para una unidad económica que opera con los recursos del hogar, sin constituirse como empresa. '
+             'Es una parte de la informalidad laboral, no otra cifra que se le sume.')},
+    {'id': 'labTc', 'dim': 'laboral', 'fmt': 'pct', 'nom': 'Condiciones críticas de ocupación (TCCO)', 'pal': 'rojo', 'est': 'oficial', 'anio': 2026,
+     'que': ('De cada 100 personas ocupadas, cuántas trabajan pocas horas por razones ajenas a su decisión, o muchas horas con ingresos bajos frente al salario mínimo. '
+             'El cuadro por entidad del INEGI usa salarios mínimos nominales: sirve para comparar estados en este trimestre, no para comparar con otros años.')},
+    {'id': 'labSub', 'dim': 'laboral', 'fmt': 'pct', 'nom': 'Subocupación', 'pal': 'cafe', 'est': 'oficial', 'anio': 2026,
+     'que': 'De cada 100 personas ocupadas, cuántas necesitan y pueden trabajar más tiempo del que su ocupación actual les permite.'},
+    {'id': 'labDes', 'dim': 'laboral', 'fmt': 'pct', 'nom': 'Desocupación', 'pal': 'azul', 'est': 'oficial', 'anio': 2026,
+     'que': ('De cada 100 personas económicamente activas, cuántas no tienen trabajo y lo buscan. Una tasa baja no quiere decir buenos empleos: '
+             'quien trabaja en la informalidad cuenta como ocupado.')},
+    {'id': 'labPar', 'dim': 'laboral', 'fmt': 'pct', 'nom': 'Participación económica', 'pal': 'azul', 'est': 'oficial', 'anio': 2026,
+     'que': 'De cada 100 personas de 15 años y más, cuántas trabajan o buscan trabajo (la población económicamente activa).'},
+    {'id': 'labAsa', 'dim': 'laboral', 'fmt': 'pct', 'nom': 'Trabajo asalariado', 'pal': 'verde', 'est': 'oficial', 'anio': 2026,
+     'que': 'De cada 100 personas ocupadas, cuántas reciben un sueldo, salario o jornal de la unidad económica para la que trabajan.'},
+    {'id': 'labOcu', 'dim': 'laboral', 'fmt': 'n', 'nom': 'Población ocupada', 'pal': 'verde', 'est': 'oficial', 'anio': 2026,
+     'que': ('Las personas de 15 años y más que trabajaron en el trimestre, según la encuesta. Depende sobre todo del tamaño del estado: '
+             'para comparar estados sirven las tasas.')},
     # La dimensión penal (05-11-2026, pedido del autor): la ENVIPE 2026 por
     # entidad (dimension_penal.py). Es una encuesta en los hogares.
     {'id': 'pnF', 'dim': 'penal', 'fmt': 'n', 'nom': 'Fraude por cada 100 mil habitantes', 'pal': 'rojo', 'est': 'oficial', 'anio': 2025,
@@ -1177,6 +1222,8 @@ def _fuentes(ref, base=None):
                   'elT': del_.fuente_txt() + '. El total es la suma de los cargos de cada renglón: la cuenta es nuestra.',
                   'elD': del_.fuente_txt() + '. Es la suma de las diputaciones de mayoría relativa y de representación proporcional.',
                   'elA': del_.fuente_txt() + '.'})
+    _la = __import__('dimension_laboral').fuente_txt()
+    extra.update({i: _la + '. Es una encuesta en los hogares: cada cifra tiene su margen de error.' for i in ('labInf', 'labSi', 'labTc', 'labSub', 'labDes', 'labPar', 'labAsa', 'labOcu')})
     extra.update({'peT': pe + '.', 'peV': pe + '. Miles de pesos ÷ 1,000: la cuenta es nuestra.'})
     extra.update({'incH': ic + '.', 'incN': ic + '.', 'sfT': sf + '.',
                   'incP': 'Superficie afectada por los incendios de 2025 (%s) ÷ superficie forestal (%s) × 100. La división es nuestra.' % (ic, sf)})
@@ -1497,6 +1544,8 @@ TEMAS_LENTES = {
                        ('municipios', '🏘️ Sus municipios', ['apM', 'apA'])],
     'vivienda': [('precio', '🏠 Precio de la vivienda', ['shfI', 'shfV', 'shfM']),
                  ('predial', '🧾 Predial', ['prT', 'prI'])],
+    'laboral': [('calidad', '🧰 Cómo se trabaja', ['labInf', 'labSi', 'labTc', 'labSub']),
+                ('empleo', '👷 Empleo y desocupación', ['labDes', 'labPar', 'labAsa', 'labOcu'])],
     'ambiental': [('agua', '💧 Agua', ['acuP', 'acuD']),
                   ('bosques', '🌲 Bosques e incendios', ['sfT', 'incP', 'incH', 'incN']),
                   ('pesca', '🐟 Pesca', ['peT', 'peV']),
@@ -1717,7 +1766,8 @@ def pagina_mapa(base, ref, tres, padron, cuenta, cuanto='', origenes=''):
     datos = {'lentes': [dict(l, fuente=fu[l['id']], falta=falta.get(l['id'])) for l in LENTES], 'e': filas,
              'dims': {i: {'n': nom, 'q': q, 'ir': ir, 'ire': ire, 'pinta': pinta} for i, _, nom, q, ir, ire, pinta in DIMENSIONES}}
     notas = {'deuda': nota_deuda, 'inversion': nota_inv, 'legislativa': nota_leg, 'judicial': nota_jud, 'ambiental': nota_amb, 'salud': nota_sal, 'administracion': nota_apu, 'social': nota_soc, 'penal': nota_pen,
-             'electoral': __import__('dimension_electoral').nota(filas), 'vivienda': __import__('dimension_vivienda').nota(filas, padron)}
+             'electoral': __import__('dimension_electoral').nota(filas), 'vivienda': __import__('dimension_vivienda').nota(filas, padron),
+             'laboral': __import__('dimension_laboral').nota(filas)}
     # Lo que antes era un párrafo largo arriba del mapa y una nota debajo
     # (decisión del autor, 03-11-2026: «mucho contenido de narración»): cada
     # dimensión tiene su «Cómo leerla» y su «Lo que el mapa no dice» en la
@@ -1752,6 +1802,10 @@ def pagina_mapa(base, ref, tres, padron, cuenta, cuanto='', origenes=''):
         'electoral': ('Lo que se elige en cada estado el día de la jornada, según la página oficial del INE: todos sus cargos locales, las curules de su congreso '
                       'y los ayuntamientos o alcaldías que se renuevan. Son cargos, no dinero ni votos: lo que cuesta cada elección local y su Lista Nominal '
                       'todavía no están integrados. Una entidad que no renueva su congreso o sus ayuntamientos va en gris, no en cero.'),
+        'laboral': ('El trabajo en cada estado, según la Encuesta Nacional de Ocupación y Empleo del INEGI: la informalidad laboral, la ocupación en el sector informal, '
+                    'las condiciones críticas de ocupación y la subocupación, que dicen cómo se trabaja; y la desocupación, la participación económica, el trabajo asalariado '
+                    'y la población ocupada, que dicen cuánta gente trabaja. Es una encuesta, con su margen de error: sirve para preguntar, no para calificar a un gobierno. '
+                    'Las tasas no se suman entre sí, y una desocupación baja no quiere decir buenos empleos.'),
         'vivienda': ('Lo que vale la vivienda y lo que se paga por tenerla. El Índice de Precios de la Vivienda de la Sociedad Hipotecaria Federal: cómo ha cambiado '
                      'el precio desde 2017, cuánto subió en un año y el precio mediano de lo que se compró con crédito. Y el predial: lo que cobraron los municipios '
                      'de cada estado y cuánto pesa en su ingreso. El índice no es un avalúo ni se compara con el valor catastral, y el predial cobrado no dice si la tasa es alta.'),
@@ -3242,6 +3296,10 @@ def pagina_portal(base, ref, e, padron, prev, sig, iv, dv):
              'texto': ('Lo que vale la vivienda en %s según el índice de la Sociedad Hipotecaria Federal, el predial que cobraron sus municipios y cuáles tienen ya '
                        'su ley cotejada en el simulador, y las reglas para quien compra, vende o construye.') % nom,
              'tarjetas': [], 'bloque': __import__('dimension_vivienda').portal(base['estados'], padron, e)},
+            {'id': 'laboral', 'titulo': 'Su empleo y su informalidad',
+             'texto': ('Cuánta gente trabaja en %s, cuánta busca trabajo y no lo encuentra y en qué condiciones se trabaja, según la Encuesta Nacional de Ocupación y Empleo '
+                       'del INEGI; las herramientas para hacer tus cuentas, lo que todavía falta integrar y el marco federal del trabajo con su cita textual.') % nom,
+             'tarjetas': [], 'bloque': __import__('dimension_laboral').portal(base['estados'], e)},
             {'id': 'ambiental', 'titulo': 'Sus recursos naturales',
              'texto': ('Quién explota los recursos de %s y quién los audita. Empieza por lo que ya tiene cifra: sus acuíferos y cuántos ya no tienen agua para concesionar, '
                        'su superficie forestal y sus incendios forestales de 2025, su pesca y su acuacultura, sus concesiones mineras y la refinería de PEMEX, si la tiene, con el crudo que procesa y el valor que ganó o perdió en los libros de PEMEX.') % nom,
@@ -3278,7 +3336,7 @@ def pagina_portal(base, ref, e, padron, prev, sig, iv, dv):
         'archivo': portal(a), 'padre': (ARCHIVO, 'Planisferio'),
         'icono': '📍', 'titulo': nom, 'lema': 'Su portal en el Planisferio',
         'entrada': ('El mapa de los municipios de %s y sus cuentas, uno por uno. Lo demás va en sus temas, cada uno con su página: sus recursos naturales, que son el eje rector, '
-                    'sus tres presupuestos, su deuda, su inversión, su congreso, su Poder Judicial, su salud pública, su pobreza, su administración pública, sus elecciones, su vivienda y su predial, y sus leyes del dinero. '
+                    'sus tres presupuestos, su deuda, su inversión, su congreso, su Poder Judicial, su salud pública, su pobreza, su administración pública, sus elecciones, su vivienda y su predial, su empleo y sus leyes del dinero. '
                     'Cada cifra sale de la base de la Enciclopedia, con su fuente oficial y su etiqueta.' % nom),
         'secciones': ([
             {'id': 'mapa-municipios',

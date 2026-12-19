@@ -50,6 +50,8 @@ CONTEXTO = {
     # Ronda 99I: las dos dimensiones nuevas.
     'electoral': [('contexto-dimensional-presupuestaria.html', 'Dimensión presupuestaria: el gasto de los órganos autónomos en el total')],
     'vivienda': [('contexto-dimensional-social.html', 'Dimensión social: a dónde llegan los programas y qué se sabe de sus resultados')],
+    # Ronda 99M: la dimensión laboral.
+    'laboral': [('contexto-dimensional-social.html', 'Dimensión social: a dónde llegan los programas y qué se sabe de sus resultados')],
 }
 RESULTADOS = ('numeros-estado-de-resultados.html', 'El estado de resultados del Gobierno Federal: lo que entró, lo que gastó y lo que quedó')
 # El de cada estado vive en su ficha del Auditor de entes.

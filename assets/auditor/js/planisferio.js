@@ -11,7 +11,7 @@
 
   var SEG = 31536000;
   // Cada tema del portal vive en su página (04-11-2026): planisferio-<clave>-<tema>.html.
-  var TEMAS = ['ambiental', 'presupuestos', 'deuda', 'inversion', 'legislativa', 'judicial', 'salud', 'social', 'administracion', 'penal', 'electoral', 'vivienda', 'leyes', 'dimensiones'];
+  var TEMAS = ['ambiental', 'presupuestos', 'deuda', 'inversion', 'legislativa', 'judicial', 'salud', 'social', 'administracion', 'penal', 'electoral', 'vivienda', 'laboral', 'leyes', 'dimensiones'];
   function sub(e, d) { return e.p.replace(/\.html$/, '-' + (d === 'financiera' ? 'presupuestos' : d) + '.html'); }
   (function () {
     // Una liga vieja a un tema del portal (planisferio-jal.html#deuda) lleva a su página.
@@ -503,6 +503,20 @@
         '<a class="pl-ficha-ir" href="' + esc(sub(e, 'vivienda')) + '">Ver su vivienda y su predial en su portal ➔</a>' +
         (fijo ? '' : '<p class="pl-ficha-pista">Toca la entidad para fijarla; tócala otra vez para entrar.</p>');
     }
+    /* Ronda 99M · Su empleo y su informalidad (dimension_laboral.py): la ENOE del INEGI por entidad. */
+    function laboral(e, fijo) {
+      var d = function (id, nom) {
+        var l = lenteDe(id);
+        return '<dt data-l="' + id + '">' + nom + '</dt><dd><b class="num-tabular">' + fmt(e[id], l) + '</b> ' + chip(l.est) + '</dd>';
+      };
+      ficha.innerHTML = '<h3>' + esc(e.n) + '</h3><p class="pl-ficha-sub">Empleo e informalidad · INEGI, ENOE</p><dl class="pl-ficha-dl">' +
+        d('labInf', 'Informalidad laboral') + d('labSi', 'Ocupación en el sector informal') + d('labTc', 'Condiciones críticas de ocupación') + d('labSub', 'Subocupación') +
+        d('labDes', 'Desocupación') + d('labPar', 'Participación económica') + d('labAsa', 'Trabajo asalariado') + d('labOcu', 'Población ocupada') +
+        '<dt>Población desocupada</dt><dd><b class="num-tabular">' + num(e.lab.des, 0) + '</b> ' + chip('oficial') + '</dd></dl>' +
+        '<p class="pl-ficha-mun pl-ficha-gen">Es una encuesta, con su margen de error. Las tasas no se suman, y una desocupación baja no quiere decir buenos empleos.</p>' +
+        '<a class="pl-ficha-ir" href="' + esc(sub(e, 'laboral')) + '">Ver su empleo y su informalidad en su portal ➔</a>' +
+        (fijo ? '' : '<p class="pl-ficha-pista">Toca la entidad para fijarla; tócala otra vez para entrar.</p>');
+    }
     /* Todas las fichas llevan su estado de cuenta y de resultados (04-11-2026). */
     function cuentas(e) {
       ficha.insertAdjacentHTML('beforeend', '<a class="pl-ficha-ir" href="herramienta-inspector-entes.html#ente=estatal:' + esc(e.a) + '">🏢 Su estado de cuenta y de resultados ➔</a>');
@@ -601,6 +615,7 @@
       if (dimP === 'penal') { penal(e, fijo); return; }
       if (dimP === 'electoral') { electoral(e, fijo); return; }
       if (dimP === 'vivienda') { vivienda(e, fijo); return; }
+      if (dimP === 'laboral') { laboral(e, fijo); return; }
       if (dimP === 'ambiental') { ambiental(e, fijo); return; }
       if (dimP === 'judicial') { judicial(e, fijo); return; }
       if (dimP === 'salud') { salud(e, fijo); return; }
