@@ -5,7 +5,7 @@ historia completa de cada decisión en [CONTEXT.md](CONTEXT.md), que pasa de
 7,000 renglones: aquí va solo lo que necesitas para no repetir trabajo ni
 pisar el de otro. **Se actualiza en el mismo commit que cambia lo que dice.**
 
-Última actualización: 17-12-2026 · sello `20261217b` · rama `claude/funny-turing-imtm54`.
+Última actualización: 19-12-2026 · sello `20261219e` · rama `claude/funny-turing-imtm54`.
 
 ## Antes de empezar y antes de empujar
 
@@ -41,6 +41,7 @@ que necesita navegador.
 
 ## Lo último que entró
 
+- **19-12-2026, sello 20261219e.** **Ronda 103: el Analizador de evolución patrimonial.** Herramienta del Modo Inspector que compara dos declaraciones públicas de un mismo cargo (patrimonio declarado frente a ingresos netos, y la remuneración frente al tope del art. 127, aparte), 100 % en el navegador; el bloque «Rendición de cuentas y declaraciones patrimoniales» en el estado de cuenta administrativo y en la administración pública de los 32 portales; doce citas de la Constitución y la LGRA ancladas. Pendientes: el corte de interconexión al Sistema 1 de la PDN por entidad y la liga de la PNT, que no respondió al cotejo.
 - **19-12-2026, sello 20261219d.** **Ronda 102: economía y energía, decimoquinta dimensión; el Planisferio cierra en quince.** El ITAEE del INEGI (segundo trimestre de 2026) por entidad: siete lentes en el mapa, una página por entidad, su respuesta en el chat y el término ITAEE en el Diccionario. El mosaico va en 3 × 5, y la Biblioteca cuenta las dimensiones. Pendientes: el PIB estatal en pesos, la inversión extranjera y la energía por estado (de la energía todavía no hay cifra por entidad).
 - **19-12-2026, sello 20261219c.** **Ronda 101: la dimensión de educación, decimocuarta del Planisferio.** Dos mediciones del INEGI por entidad, lado a lado y sin mezclarse: la carencia por rezago educativo (2024) y el Índice y Grado de Rezago Social 2025 (Reporte 72/26). Dos lentes en el mapa, una página por entidad, su respuesta en el chat, el término nuevo del Diccionario y la ficha del FONE al día con la Ley de Coordinación Fiscal. Pendientes: la matrícula de la SEP, la escolaridad por entidad y el FONE por estado.
 - **19-12-2026, sello 20261219b.** **Ronda 99M: la dimensión laboral, decimotercera del Planisferio.** La ENOE del INEGI (tercer trimestre de 2026) por entidad: ocho lentes en el mapa, una página por entidad, su respuesta en el chat y dos términos en el Diccionario (TIL1 y TCCO). El número de dimensiones ya se cuenta solo. Pendientes nuevos: IMSS por entidad, Observatorio Laboral y justicia laboral estatal. Integrar despliega `auditor-ia`.

@@ -183,6 +183,12 @@ FUENTES = [
      'modo': 'mano', 'script': 'anclar_penal_riesgo.py', 'datos': 'docs/penal/riesgo-penal-economico.json',
      'corte': lambda: 'cotejo del ' + _lee('docs/penal/riesgo-penal-economico.json', r'"corte": "([^"]+)"', 3000), 'revisar': '2027-06-01',
      'url': 'https://www.diputados.gob.mx/LeyesBiblio/index.htm'},
+    # Ronda 103: las reglas de las declaraciones patrimoniales y de intereses.
+    {'id': 'declaraciones-patrimoniales', 'que': 'Las declaraciones patrimoniales y de intereses: LGRA (arts. 26 a 37, 46 y 60) y Constitución (arts. 108 y 127), con la cita de cada artículo', 'quien': 'Cámara de Diputados',
+     'cada': 'anual', 'publica': 'La Cámara publica el texto vigente de cada ley con la fecha de su última reforma. Los PDF se guardan con su huella en investigaciones/leyes/ y cada cita se recorta del texto, palabra por palabra.',
+     'modo': 'mano', 'script': 'anclar_declaraciones.py', 'datos': 'docs/patrimonial/declaraciones.json',
+     'corte': lambda: 'cotejo del ' + _lee('docs/patrimonial/declaraciones.json', r'"corte": "([^"]+)"', 3000), 'revisar': '2027-06-01',
+     'url': 'https://www.diputados.gob.mx/LeyesBiblio/index.htm'},
     # Ronda 99I: la Capa 1 de leyes y reglamentos federales y los cargos de la elección por entidad.
     {'id': 'capa1-leyes', 'que': 'Capa 1 de leyes y reglamentos federales: Constitución, LGEEPA y su reglamento de impacto ambiental, LGDFS, LGVS, LGIPE, LGPP, LGSMIME, LFT, Ley del INFONAVIT, Ley de Vivienda, LGAHOTDU y los reglamentos del CFF, de la LISR y de la ley antilavado', 'quien': 'Cámara de Diputados',
      'cada': 'anual', 'publica': 'La Cámara publica el texto vigente de cada ley y reglamento con la fecha de su última reforma. Los PDF se guardan con su huella en investigaciones/leyes/ y cada cita se recorta del texto, palabra por palabra.',

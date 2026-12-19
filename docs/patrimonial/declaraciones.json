@@ -1,0 +1,120 @@
+{
+ "nota": "Reglas de las declaraciones patrimoniales y de intereses (Ronda 103). Cada dato lleva la cita textual de su artículo, recortada del texto vigente de la Cámara de Diputados guardado con su huella; herramientas/evolucion_patrimonial.py --prueba la vuelve a buscar palabra por palabra.",
+ "corte": "2026-12-19",
+ "fuentes": {
+  "CPEUM": {
+   "nombre": "Constitución Política de los Estados Unidos Mexicanos",
+   "publicacion": "texto vigente, última reforma DOF 07-10-2026",
+   "reforma": "07-10-2026",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
+   "archivo": "investigaciones/leyes/CPEUM.pdf",
+   "sha256": "cefb525ae8dfc97a7da40597d2ee918fe254d4bfce88301ff3c9959ced9e6e65"
+  },
+  "LGRA": {
+   "nombre": "Ley General de Responsabilidades Administrativas",
+   "publicacion": "texto vigente, última reforma DOF 15-12-2025",
+   "reforma": "15-12-2025",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGRA.pdf",
+   "archivo": "investigaciones/leyes/LGRA.pdf",
+   "sha256": "1289ec6964e48c84990572ca6080ca05c9d6210e5b0ff5af6d8c9d935fc5fcc8"
+  }
+ },
+ "datos": [
+  {
+   "id": "obligacion-constitucional",
+   "fuente": "CPEUM",
+   "articulo": "Art. 108, último párrafo",
+   "concepto": "La Constitución obliga a las personas servidoras públicas a presentar su declaración patrimonial y de intereses",
+   "estado": "oficial",
+   "cita": "Los servidores públicos a que se refiere el presente artículo estarán obligados a presentar, bajo protesta de decir verdad, su declaración patrimonial y de intereses ante las autoridades competentes y en los términos que determine la ley."
+  },
+  {
+   "id": "obligacion-lgra",
+   "fuente": "LGRA",
+   "articulo": "Art. 32",
+   "concepto": "Quién declara: todas las personas servidoras públicas, bajo protesta de decir verdad, ante su Secretaría o su órgano interno de control",
+   "estado": "oficial",
+   "cita": "Estarán obligados a presentar las declaraciones de situación patrimonial y de intereses, bajo protesta de decir verdad y ante las Secretarías o su respectivo Órgano interno de control, todos los Servidores Públicos, en los términos previstos en la presente Ley."
+  },
+  {
+   "id": "publicidad",
+   "fuente": "LGRA",
+   "articulo": "Art. 29",
+   "concepto": "Las declaraciones son públicas, salvo los rubros que afecten la vida privada o los datos personales; por eso se consultan en versión pública",
+   "estado": "oficial",
+   "cita": "Las declaraciones patrimoniales y de intereses serán públicas salvo los rubros cuya publicidad pueda afectar la vida privada o los datos personales protegidos por la Constitución. Para tal efecto, el Comité Coordinador, a propuesta del Comité de Participación Ciudadana, emitirá los formatos respectivos, garantizando que los rubros que pudieran afectar los derechos aludidos queden en resguardo de las autoridades competentes."
+  },
+  {
+   "id": "plataforma",
+   "fuente": "LGRA",
+   "articulo": "Art. 26",
+   "concepto": "Dónde vive el sistema: en la Plataforma Digital Nacional, que lleva la Secretaría Ejecutiva del Sistema Nacional Anticorrupción",
+   "estado": "oficial",
+   "cita": "La Secretaría Ejecutiva del Sistema Nacional Anticorrupción, llevará el sistema de evolución patrimonial, de declaración de intereses y constancia de presentación de declaración fiscal, a través de la Plataforma digital nacional que al efecto se establezca, de conformidad con lo previsto en la Ley General del Sistema Nacional Anticorrupción, así como las bases, principios y lineamientos que apruebe el Comité Coordinador del Sistema Nacional Anticorrupción."
+  },
+  {
+   "id": "datos-publicos",
+   "fuente": "LGRA",
+   "articulo": "Art. 27, tercer párrafo",
+   "concepto": "En ese sistema se inscriben los datos públicos de quienes están obligados a declarar",
+   "estado": "oficial",
+   "cita": "En el sistema de evolución patrimonial, de declaración de intereses y de constancias de presentación de la declaración fiscal de la Plataforma digital nacional, se inscribirán los datos públicos de los Servidores Públicos obligados a presentar declaraciones de situación patrimonial y de intereses."
+  },
+  {
+   "id": "plazos",
+   "fuente": "LGRA",
+   "articulo": "Art. 33, fracciones I a III",
+   "concepto": "Los tres momentos: la declaración inicial, la de modificación cada mes de mayo y la de conclusión del encargo",
+   "estado": "oficial",
+   "cita": "La declaración de situación patrimonial deberá presentarse en los siguientes plazos: I. Declaración inicial, dentro de los sesenta días naturales siguientes a la toma de posesión con motivo del: a) Ingreso al servicio público por primera vez; b) Reingreso al servicio público después de sesenta días naturales de la conclusión de su último encargo; II. Declaración de modificación patrimonial, durante el mes de mayo de cada año, y III. Declaración de conclusión del encargo, dentro de los sesenta días naturales siguientes a la conclusión."
+  },
+  {
+   "id": "intereses",
+   "fuente": "LGRA",
+   "articulo": "Art. 46, primer párrafo",
+   "concepto": "Quien presenta la declaración patrimonial presenta también la de intereses",
+   "estado": "oficial",
+   "cita": "Se encuentran obligados a presentar declaración de intereses todos los Servidores Públicos que deban presentar la declaración patrimonial en términos de esta Ley."
+  },
+  {
+   "id": "verificacion",
+   "fuente": "LGRA",
+   "articulo": "Art. 30",
+   "concepto": "Quién revisa: las Secretarías y los órganos internos de control verifican al azar las declaraciones y la evolución del patrimonio",
+   "estado": "oficial",
+   "cita": "Las Secretarías y los Órganos internos de control, según sea el caso, deberán realizar una verificación aleatoria de las declaraciones patrimoniales que obren en el sistema de evolución patrimonial, de declaración de intereses y constancia de presentación de declaración fiscal, así como de la evolución del patrimonio de los Servidores Públicos. De no existir ninguna anomalía expedirán la certificación correspondiente, la cual se anotará en dicho sistema. En caso contrario, iniciarán la investigación que corresponda."
+  },
+  {
+   "id": "investigacion",
+   "fuente": "LGRA",
+   "articulo": "Art. 36",
+   "concepto": "Esas mismas autoridades pueden investigar o auditar la evolución del patrimonio de quien declara",
+   "estado": "oficial",
+   "cita": "Las Secretarías y los Órganos internos de control, estarán facultadas para llevar a cabo investigaciones o auditorías para verificar la evolución del patrimonio de los Declarantes."
+  },
+  {
+   "id": "aclaracion",
+   "fuente": "LGRA",
+   "articulo": "Art. 37, primer párrafo",
+   "concepto": "Si el patrimonio crece más de lo que explica la remuneración, la autoridad pide que se aclare el origen; si no se justifica, integra el expediente y, en su caso, denuncia",
+   "estado": "oficial",
+   "cita": "En los casos en que la declaración de situación patrimonial del Declarante refleje un incremento en su patrimonio que no sea explicable o justificable en virtud de su remuneración como Persona Servidora Pública, las Secretarías y los Órganos internos de control inmediatamente solicitarán sea aclarado el origen de dicho enriquecimiento. De no justificarse la procedencia de dicho enriquecimiento, las Secretarías y los Órganos internos de control procederán a integrar el expediente correspondiente para darle trámite conforme a lo establecido en esta Ley, y formularán, en su caso, la denuncia correspondiente ante el Ministerio Público."
+  },
+  {
+   "id": "ocultamiento",
+   "fuente": "LGRA",
+   "articulo": "Art. 60",
+   "concepto": "La falta grave de enriquecimiento oculto u ocultamiento de conflicto de interés: faltar a la verdad en las declaraciones para ocultar un incremento o un conflicto",
+   "estado": "oficial",
+   "cita": "Incurrirá en enriquecimiento oculto u ocultamiento de Conflicto de Interés el servidor público que falte a la veracidad en la presentación de las declaraciones de situación patrimonial o de intereses, que tenga como fin ocultar, respectivamente, el incremento en su patrimonio o el uso y disfrute de bienes o servicios que no sea explicable o justificable, o un Conflicto de Interés."
+  },
+  {
+   "id": "tope-remuneracion",
+   "fuente": "CPEUM",
+   "articulo": "Art. 127, fracción II",
+   "concepto": "El tope constitucional es a la remuneración del cargo, no al patrimonio: nadie en el servicio público gana más que la persona titular del Ejecutivo Federal",
+   "estado": "oficial",
+   "cita": "Ninguna persona servidora pública podrá recibir remuneración, en términos de la fracción anterior, por el desempeño de su función, empleo, cargo o comisión, mayor a la establecida para la persona titular del Ejecutivo Federal en el presupuesto correspondiente."
+  }
+ ]
+}

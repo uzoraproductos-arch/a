@@ -189,6 +189,14 @@ def indice():
     for sig, art, que, cita, pag in filas_c:
         if sig in leyes:
             fila(sig, art, que, cita, pag)
+    # 7. Las declaraciones patrimoniales y de intereses (Ronda 103): la LGRA y los arts. 108 y 127 de la Constitución.
+    import evolucion_patrimonial as ep
+    fu_e, filas_e = ep.filas_indice()
+    for sig, nombre, pub, url in fu_e:
+        ley(sig, nombre, pub, url)
+    for sig, art, que, cita, pag in filas_e:
+        if sig in leyes:
+            fila(sig, art, que, cita, pag)
     return {'ley': leyes, 'a': filas}
 
 

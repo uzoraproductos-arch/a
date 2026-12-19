@@ -242,6 +242,8 @@ FICHAS = {
             ('📁', 'Los casos de la ASF', 'Los expedientes de casos por aclarar, con su documento.', 'expedientes.html', 'Gratis'),
             ('🔗', 'Nepotismo y parentesco', 'Qué ley alcanza a cada parentesco en un cargo público; un apellido igual nunca es prueba.',
              'herramienta-inspector-nepotismo.html', 'Gratis'),
+            ('📈', 'Analizador de evolución patrimonial', 'Dos declaraciones patrimoniales públicas de un mismo cargo, comparadas en tu navegador: la variación del patrimonio '
+             'frente a los ingresos del periodo, como señal para revisar y nunca como acusación.', 'herramienta-inspector-patrimonial.html', 'Nuevo'),
             ('🏢', 'Los grupos y sus filiales', 'Las empresas con que contrata cada grupo, por RFC.', 'contratos-publicos.html#grupos', 'Nuevo'),
         ],
         'auditor': [('Expediente del Tren Maya', 'inspector'), ('Expediente de Segalmex', 'inspector'), ('Contratos de Grupo Carso', 'inspector')],

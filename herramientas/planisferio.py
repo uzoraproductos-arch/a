@@ -3042,7 +3042,9 @@ def _administracion_portal(base, ref, e):
     ir = ('<p class="pl-ficha-ir"><a href="planisferio.html?d=administracion&amp;e=%s">Las 32 administraciones, en el mapa ➔</a> '
           '<a href="datos-administracion-publica-niveles.html#adm-estados">La tabla completa, en la Enciclopedia ➔</a> '
           '<a href="datos-administracion-publica-auditorias.html">Quién la audita y cómo contrata ➔</a></p>') % quote(a)
-    return '<div class="pl-pisos">%s%s%s</div>%s%s%s' % (p1, p2, p3, fu, ciego, ir)
+    # Ronda 103: la puerta a las declaraciones patrimoniales, sin cifras (evolucion_patrimonial.puertas()).
+    import evolucion_patrimonial
+    return '<div class="pl-pisos">%s%s%s</div>%s%s%s%s' % (p1, p2, p3, fu, ciego, evolucion_patrimonial.puertas(), ir)
 
 
 def _ambiental_portal(base, ref, e):
