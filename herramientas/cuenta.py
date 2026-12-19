@@ -109,6 +109,10 @@ def privacidad():
                 'Mercado Pago trata tus datos de pago con su propio aviso de privacidad. La factura (CFDI) entrará cuando se abran los cobros: hoy no se emite ni se promete.</p>\n'
                 '<p><b>Quién lo ve.</b> Tú ves solo tu cuenta y tus movimientos. La administración, con sesión de dos factores, ve conteos (cuántas cuentas, cuántos tokens, cuántos pagos por estado), '
                 'no tu correo junto a lo que preguntas: las preguntas no se guardan con la cuenta.</p>\n'
+                # Ronda 104: la Tesorería privada del panel.
+                '<p><b>La contabilidad de la plataforma.</b> Para llevar sus cuentas, la administración ve además, de cada cobro aprobado, su fecha, el producto y el monto, '
+                '<b>sin tu cuenta ni tu correo</b>, y lleva un registro privado de sus propios gastos e ingresos (el proveedor o el cliente como lo dice su comprobante, el concepto, '
+                'los importes y el folio). Ese registro solo abre con la sesión de dos factores de la administración y no se publica.</p>\n'
                 '<p><b>Cómo darte de baja.</b> «Cerrar sesión» borra la sesión de ese navegador y deja tu cuenta guardada. Para <b>borrar la cuenta</b>, escribe al responsable desde el correo de la cuenta '
                 '(abajo, en «Tus derechos»): se borran tu correo, tu saldo y tu historial de movimientos. Del registro de un pago se conserva la operación sin tu cuenta, '
                 'por el plazo que piden las leyes fiscales. En tu navegador quedan las llaves de la sesión mientras esté abierta (abajo, en lo que guarda tu navegador).</p>') % {'pag': ARCHIVO}}

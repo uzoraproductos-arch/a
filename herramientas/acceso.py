@@ -390,6 +390,8 @@ HOJAS = [
     ('agora', 'personas', 'Ágora'),
     # Ronda 86: las cuentas, la billetera en la nube y los pagos con Mercado Pago, en modo pruebas.
     ('pagos', 'moneda', 'Pagos'),
+    # Ronda 104: la tesorería privada (gastos e ingresos para la contabilidad), solo con dos factores.
+    ('tesoreria', 'factura', 'Tesorería'),
     ('bitacora', 'documento', 'Bitácora'),
     ('acceso', 'escudo', 'Mi acceso'),
     # Ronda 7 (22-11-2026): la antigua Enciclopedia, solo para la administración (traslado.py).
@@ -602,6 +604,121 @@ def _pagos():
             '      <div class="ac-nt-lista" id="acMpResumen"></div>\n') % botones
 
 
+# Ronda 104 (19-12-2026): la hoja privada «Tesorería». Las columnas van en el orden del archivo CSV de la administración
+# (movimientos_AAAA.csv) y son las de la tabla tesoreria_movimientos (migración 20261219000001): prueba_tesoreria.py
+# detiene la revisión si dejan de decir lo mismo. Ningún movimiento, proveedor ni monto se escribe aquí ni en el
+# repositorio: solo viven en la base, tras es_admin() con dos factores.
+TESORERIA = {
+    'cols': ['id', 'fecha', 'tipo', 'categoria', 'proveedor_cliente', 'concepto', 'moneda', 'monto_original', 'tipo_cambio',
+             'subtotal_mxn', 'iva_mxn', 'total_mxn', 'comprobante', 'deducible_isr', 'acreditable_iva', 'medio_pago',
+             'folio_o_archivo', 'estatus', 'notas', 'creado_en'],
+    # Las que la base pone sola si el archivo no las trae.
+    'opcionales': ['id', 'creado_en', 'subtotal_mxn', 'total_mxn'],
+    'opciones': {
+        'tipo': ['gasto', 'ingreso'],
+        'moneda': ['USD', 'MXN'],
+        'comprobante': ['CFDI', 'INVOICE_EXTRANJERO', 'RECIBO_SIN_RFC', 'PENDIENTE'],
+        'deducible_isr': ['SI', 'NO', 'REVISAR'],
+        'acreditable_iva': ['SI', 'NO'],
+        'estatus': ['ESTIMADO', 'CONFIRMADO'],
+    },
+    'defecto': {'moneda': 'MXN', 'comprobante': 'PENDIENTE', 'deducible_isr': 'REVISAR', 'acreditable_iva': 'NO', 'estatus': 'ESTIMADO'},
+    'textos': {'categoria': 80, 'proveedor_cliente': 160, 'concepto': 300, 'medio_pago': 80, 'folio_o_archivo': 200, 'notas': 1000},
+}
+TS_ROTULO = {
+    'gasto': 'Gasto', 'ingreso': 'Ingreso', 'USD': 'Dólares (USD)', 'MXN': 'Pesos (MXN)',
+    'CFDI': 'CFDI', 'INVOICE_EXTRANJERO': 'Invoice del extranjero', 'RECIBO_SIN_RFC': 'Recibo sin RFC', 'PENDIENTE': 'Pendiente',
+    'SI': 'Sí', 'NO': 'No', 'REVISAR': 'Por revisar', 'ESTIMADO': 'Estimado', 'CONFIRMADO': 'Confirmado',
+}
+
+
+def _tesoreria():
+    """Ronda 104: gastos e ingresos de la plataforma, para la contabilidad. Solo arma el formulario y los huecos:
+    los movimientos los trae acceso-paginas.js de la base, con la sesión de dos factores, y nunca se escriben aquí."""
+    T = TESORERIA
+
+    def ops(col):
+        pre = T['defecto'].get(col)
+        return ''.join('<option value="%s"%s>%s</option>' % (v, ' selected' if v == pre else '', TS_ROTULO[v]) for v in T['opciones'][col])
+    cat = html.escape(json.dumps(T, ensure_ascii=False, separators=(',', ':')), quote=True)
+    rot = html.escape(json.dumps(TS_ROTULO, ensure_ascii=False, separators=(',', ':')), quote=True)
+    return ('      <h3>Tesorería <span class="ac-chip ac-sin_usar" id="acTsCuenta"></span></h3>\n'
+            '      <details class="ac-nota"><summary>Qué es esta hoja y qué no</summary>\n'
+            '      <p class="ac-ayuda">El registro de los gastos y los ingresos de la plataforma, para entregarle un reporte limpio a quien lleva tu contabilidad. '
+            'Vive solo en la base de datos y solo abre con tu sesión de dos factores: nada de esto se publica, se guarda en este navegador ni llega al repositorio.</p>\n'
+            '      <p class="ac-ayuda"><b>Es un control de gestión, no la contabilidad ni una declaración.</b> Las columnas «Deducible ISR» y «Acreditable IVA» son como tú las marcaste: '
+            'qué se deduce y qué se acredita lo decide tu contador con el comprobante en la mano. El flujo suma el total de cada movimiento (con IVA); lo deducible, su subtotal (sin IVA).</p>\n'
+            '      <p class="ac-ayuda">«Invoice del extranjero» separa los comprobantes de proveedores sin domicilio en México. El encargo de esta hoja los refiere a la regla 2.7.1.14 de la '
+            'Resolución Miscelánea Fiscal: esa regla <b>no está cotejada</b> en la base de la plataforma, así que confírmala con tu contador antes de deducir con ella.</p>\n'
+            '      <p class="ac-ayuda">En «Proveedor o cliente» escribe la razón social o «Público en general»: no anotes datos de una persona más allá de lo que lleva su comprobante. '
+            'Cada alta, cambio y baja queda en la Bitácora, sin montos ni nombres.</p></details>\n'
+            '      <div class="ac-orden">\n'
+            '        <label class="ac-busca ac-ts-anio">Año <select class="ac-campo" id="acTsAnio"></select></label>\n'
+            '        <button class="sz-btn ac-chico ac-claro" type="button" id="acTsRecargar">Actualizar</button>\n'
+            '        <button class="sz-btn ac-chico ac-claro" type="button" id="acTsImportar">Importar CSV</button>\n'
+            '        <input type="file" id="acTsArchivo" accept=".csv,text/csv" hidden>\n'
+            '        <button class="sz-btn ac-chico ac-claro" type="button" id="acTsExportar">Exportar CSV para contador</button>\n'
+            '      </div>\n'
+            '      <p class="ac-estado" id="acTsAviso" role="status" aria-live="polite"></p>\n'
+            '      <div class="ac-ts-previa" id="acTsPrevia" hidden></div>\n'
+            '      <div class="ac-kpis" id="acTsKpis"></div>\n'
+            '      <div class="ac-ts-dos">\n'
+            '        <section class="ac-ts-caja" aria-labelledby="acTsDedTit"><h4 id="acTsDedTit">Deducible de ISR, como lo marcaste</h4><div id="acTsDed"></div></section>\n'
+            '        <section class="ac-ts-caja" aria-labelledby="acTsIvaTit"><h4 id="acTsIvaTit">Balance de IVA</h4><div id="acTsIva"></div></section>\n'
+            '      </div>\n'
+            '      <h4 class="ac-ts-tit">Mes por mes</h4>\n'
+            '      <div class="ac-tabla-caja"><table class="ac-tabla" id="acTsMes">\n'
+            '        <thead><tr><th>Mes</th><th>Ingresos</th><th>Gastos</th><th>Flujo neto</th><th>Movimientos</th></tr></thead>\n'
+            '        <tbody></tbody></table></div>\n'
+            '      <form class="ac-generar ac-ts-form" id="acTsForm" novalidate data-ts="%s" data-ts-rotulos="%s">\n'
+            '        <h4 id="acTsFormTit">Alta rápida</h4>\n'
+            '        <div class="ac-fila">\n'
+            '          <label>Tipo <select class="ac-campo" name="tipo">%s</select></label>\n'
+            '          <label>Fecha <input class="ac-campo" name="fecha" type="date" required></label>\n'
+            '          <label>Moneda <select class="ac-campo" name="moneda">%s</select></label>\n'
+            '          <label>Monto original, sin IVA <input class="ac-campo" name="monto_original" inputmode="decimal" autocomplete="off" required></label>\n'
+            '          <label class="ac-ts-cambio" hidden>Tipo de cambio (pesos por dólar) <input class="ac-campo" name="tipo_cambio" inputmode="decimal" autocomplete="off"></label>\n'
+            '          <label>IVA en pesos <input class="ac-campo" name="iva_mxn" inputmode="decimal" autocomplete="off"></label>\n'
+            '          <label>Calcular el IVA con un porcentaje <input class="ac-campo" name="iva_pct" inputmode="decimal" autocomplete="off" placeholder="Opcional"></label>\n'
+            '          <label class="ac-ancho">Proveedor o cliente <input class="ac-campo" name="proveedor_cliente" maxlength="%d" autocomplete="off"></label>\n'
+            '          <label class="ac-ancho">Concepto <input class="ac-campo" name="concepto" maxlength="%d" autocomplete="off"></label>\n'
+            '          <label>Categoría <input class="ac-campo" name="categoria" maxlength="%d" list="acTsCategorias" autocomplete="off"></label>\n'
+            '          <label>Medio de pago <input class="ac-campo" name="medio_pago" maxlength="%d" list="acTsMedios" autocomplete="off"></label>\n'
+            '          <label>Comprobante <select class="ac-campo" name="comprobante">%s</select></label>\n'
+            '          <label>Deducible ISR <select class="ac-campo" name="deducible_isr">%s</select></label>\n'
+            '          <label>Acreditable IVA <select class="ac-campo" name="acreditable_iva">%s</select></label>\n'
+            '          <label>Estatus <select class="ac-campo" name="estatus">%s</select></label>\n'
+            '          <label class="ac-ancho">Folio o archivo del comprobante <input class="ac-campo" name="folio_o_archivo" maxlength="%d" autocomplete="off"></label>\n'
+            '          <label class="ac-ancho">Notas <input class="ac-campo" name="notas" maxlength="%d" autocomplete="off"></label>\n'
+            '        </div>\n'
+            '        <datalist id="acTsCategorias"></datalist><datalist id="acTsMedios"></datalist>\n'
+            '        <p class="ac-ts-cuenta" id="acTsCalculo" aria-live="polite"></p>\n'
+            '        <p class="ac-acciones"><button class="sz-btn sz-btn-of" type="submit" id="acTsGuardar">Guardar movimiento</button> '
+            '<button class="sz-btn ac-chico ac-claro" type="button" id="acTsCancelar" hidden>Cancelar la edición</button></p>\n'
+            '        <p class="ac-estado" id="acTsFormEstado" role="status" aria-live="polite"></p>\n'
+            '      </form>\n'
+            '      <h4 class="ac-ts-tit">Movimientos del año</h4>\n'
+            '      <div class="ac-orden">\n'
+            '        <label class="ac-busca ac-ts-anio">Ver <select class="ac-campo" id="acTsFiltro"><option value="">Todos</option><option value="gasto">Gastos</option>'
+            '<option value="ingreso">Ingresos</option><option value="ojo">Estimados o sin comprobante</option></select></label>\n'
+            '        <label class="ac-busca">Buscar <input class="ac-campo" id="acTsBusca" type="search" placeholder="Proveedor, concepto, categoría o folio" autocomplete="off"></label>\n'
+            '      </div>\n'
+            '      <div class="ac-tabla-caja"><table class="ac-tabla" id="acTsMov">\n'
+            '        <thead><tr><th>Fecha</th><th>Tipo</th><th>Proveedor o cliente y concepto</th><th>Total en pesos</th><th>Comprobante</th><th>Estatus</th><th>Acciones</th></tr></thead>\n'
+            '        <tbody></tbody></table></div>\n'
+            '      <details class="ac-nota ac-ts-cobros"><summary>Cobros aprobados en Mercado Pago (solo consulta)</summary>\n'
+            '      <p class="ac-ayuda">Referencia para cruzar tus ingresos: los cobros que Mercado Pago aprobó y que acreditaron tokens, sin la cuenta ni el correo de nadie. '
+            'No se copian solos a tus movimientos: el ingreso lo registras tú, con su comprobante. Un plan de cobro mensual aparece en un solo renglón, con la fecha de su último cobro; '
+            'los cobros de prueba van marcados y no son ingresos.</p>\n'
+            '      <p class="ac-estado" id="acTsCobrosAviso" role="status" aria-live="polite"></p>\n'
+            '      <div class="ac-tabla-caja"><table class="ac-tabla" id="acTsCobros">\n'
+            '        <thead><tr><th>Fecha</th><th>Producto</th><th>Flujo</th><th>Monto en pesos</th><th>Modo</th></tr></thead>\n'
+            '        <tbody></tbody></table></div></details>\n'
+            ) % (cat, rot, ops('tipo'), ops('moneda'), T['textos']['proveedor_cliente'], T['textos']['concepto'], T['textos']['categoria'],
+                 T['textos']['medio_pago'], ops('comprobante'), ops('deducible_isr'), ops('acreditable_iva'), ops('estatus'),
+                 T['textos']['folio_o_archivo'], T['textos']['notas'])
+
+
 def pagina_panel():
     import auditor_bento
     opciones = ''.join('<option value="%s"%s>%s</option>' % (v, ' selected' if v == '7 days' else '', t) for v, t in DURACIONES)
@@ -662,6 +779,9 @@ def pagina_panel():
               '    </section>\n'
               '    <section class="ac-hoja" id="ac-hoja-pagos" role="tabpanel" aria-labelledby="ac-tab-pagos" hidden>\n'
               + _pagos() +
+              '    </section>\n'
+              '    <section class="ac-hoja" id="ac-hoja-tesoreria" role="tabpanel" aria-labelledby="ac-tab-tesoreria" hidden>\n'
+              + _tesoreria() +
               '    </section>\n'
               '    <section class="ac-hoja" id="ac-hoja-bitacora" role="tabpanel" aria-labelledby="ac-tab-bitacora" hidden>\n'
               + _bitacora() +
@@ -755,7 +875,7 @@ def pagina_panel():
         'cab_extra': 'ac-cab', 'sin_icono_lema': True,
         'noindex': True,
         'estilos': ['acceso.css'],
-        'scripts': ['acceso-paginas.js'],
+        'scripts': ['tesoreria.js', 'acceso-paginas.js'],
         'secciones': [{'id': 'panel', 'titulo': 'Control interno', 'texto': 'Tablero, códigos, solicitudes, bitácora y tu acceso, cada uno en su pestaña.', 'tarjetas': [], 'bloque': bloque}],
     }
 

@@ -447,3 +447,40 @@ main.apartado:has(.ac-cab) .apartado-cuerpo { padding-top: 16px; }
   .ac-nt, .ac-nt-caja { padding: 14px; }
   .ac-nt .ac-acciones .sz-btn { flex: 1 1 140px; }
 }
+/* Ronda 104: la hoja privada «Tesorería». Usa las tarjetas, las tablas y los formularios del panel; aquí solo lo suyo. */
+.ac-ts-anio { flex: none !important; max-width: none; }
+.ac-ts-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin: 4px 0 14px; }
+.ac-ts-caja { background: #fff; border: 1px solid #dfe5f0; border-radius: 14px; padding: 14px 16px; min-width: 0; }
+.ac-ts-caja h4, .ac-ts-tit, .ac-ts-form h4 { margin: 0 0 8px; font: 700 17px/1.3 Inter, sans-serif; color: #0b2a63; }
+.ac-ts-tit { margin-top: 18px; }
+.ac-ts-ren { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 6px 0; border-top: 1px solid #eef2f8; font-size: 16px; color: #24324d; }
+.ac-ts-ren:first-child { border-top: 0; }
+.ac-ts-ren b { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; white-space: nowrap; color: #0b2a63; }
+.ac-ts-fuerte { font-weight: 700; }
+.ac-ts-ojo, .ac-ts-ojo b { color: #8f1d1d; }
+#acTsMes td:not(:first-child), #acTsMov td:nth-child(4), #acTsCobros td:nth-child(4) { font-variant-numeric: tabular-nums; white-space: nowrap; }
+#acTsMes .ac-ts-total td { background: #f2f6fc; font-weight: 700; }
+#acTsMov small, #acTsCobros small { color: #5a6782; font-size: 14px; }
+.ac-ts-form { margin-top: 18px; }
+.ac-ts-cuenta { margin: 10px 0 0; padding: 10px 12px; background: #f2f6fc; border-radius: 10px; font-size: 16px; color: #24324d; font-variant-numeric: tabular-nums; }
+.ac-ts-cuenta:empty { display: none; }
+.ac-ts-previa { background: #fff8db; border: 1px solid #ecd98a; border-radius: 14px; padding: 12px 16px; margin: 8px 0; font-size: 16px; color: #24324d; }
+.ac-ts-previa p { margin: 0 0 8px; }
+.ac-ts-errores { margin: 0 0 8px; padding-left: 20px; display: grid; gap: 2px; overflow-wrap: anywhere; }
+.ac-ts-cobros { margin-top: 18px; }
+@media (max-width: 760px) {
+  #acTsMes td:nth-child(2):not([colspan])::before { content: "Ingresos"; }
+  #acTsMes td:nth-child(3):not([colspan])::before { content: "Gastos"; }
+  #acTsMes td:nth-child(4):not([colspan])::before { content: "Flujo neto"; }
+  #acTsMes td:nth-child(5):not([colspan])::before { content: "Movimientos"; }
+  #acTsMov td:nth-child(1):not([colspan])::before { content: "Fecha"; }
+  #acTsMov td:nth-child(4):not([colspan])::before { content: "Total en pesos"; }
+  #acTsMov td:nth-child(5):not([colspan])::before { content: "Comprobante"; }
+  #acTsMov td .sz-btn { min-height: 44px; }
+  #acTsCobros td:nth-child(1):not([colspan])::before { content: "Fecha"; }
+  #acTsCobros td:nth-child(2):not([colspan])::before { content: "Producto"; }
+  #acTsCobros td:nth-child(4):not([colspan])::before { content: "Monto en pesos"; }
+  .ac-ts-ren { flex-wrap: wrap; }
+  /* En celular, los meses sin movimientos no ocupan una tarjeta: el total del año sigue al final. */
+  #acTsMes tr.ac-ts-vacio { display: none; }
+}

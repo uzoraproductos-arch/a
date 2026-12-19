@@ -161,6 +161,8 @@ def main():
     revisiones.append(('las alertas por correo', lambda: corre('prueba_alertas.py')))
     # Ronda 86: cuentas, billetera en la nube y pagos con Mercado Pago (firma, montos, idempotencia y paridad con el Precio Fundador).
     revisiones.append(('cuentas y pagos con Mercado Pago', lambda: corre('prueba_pagos_mp.py')))
+    # Ronda 104: la hoja privada «Tesorería» (la tabla y el panel dicen lo mismo, solo es_admin(), y el CSV y las sumas en Python y en el navegador).
+    revisiones.append(('la Tesorería privada', lambda: corre('prueba_tesoreria.py')))
     if not a.rapida:
         revisiones.append(('preguntas del Auditor', lambda: corre('prueba_auditor.py')))
         # Ronda 57: el Inspector no cobra dos veces la herramienta de su tarjeta; los otros modos sí la cobran.

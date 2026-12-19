@@ -1023,4 +1023,56 @@ delete from auth.users where id = '00000000-0000-0000-0000-0000000000b3';
 select pg_temp.igual((select count(*) from public.movimientos_tokens where user_id = '00000000-0000-0000-0000-0000000000b3'), 0, 'la baja de la cuenta borra su libro');
 select pg_temp.igual((select count(*) from public.pagos_mp where user_id is null), 2, 'y el registro del pago se queda, sin la cuenta');
 
+
+-- Ronda 104. La Tesorería (20261219000001_tesoreria.sql): solo la administración con dos factores lee o escribe.
+-- Los renglones de esta prueba son de mentira (un proveedor y un importe redondos): ningún movimiento real vive aquí.
+select count(*) as bit0 from public.bitacora_admin where accion like 'tesorería:%' \gset
+set role authenticated;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000ad';
+set request.jwt.claims = '{"aal":"aal2"}';
+insert into public.tesoreria_movimientos (fecha, tipo, proveedor_cliente, concepto, moneda, monto_original, tipo_cambio, subtotal_mxn, iva_mxn, total_mxn)
+  values ('2026-01-15', 'gasto', 'Proveedor de prueba', 'Renglón de prueba', 'USD', 10, 20, 200, 0, 200),
+         ('2026-02-01', 'ingreso', 'Público en general', 'Renglón de prueba', 'MXN', 100, 1, 100, 16, 116);
+select pg_temp.igual((select count(*) from public.tesoreria_movimientos), 2, 'la administración con dos factores ve sus movimientos');
+select pg_temp.igual((select count(*) from public.tesoreria_movimientos where comprobante = 'PENDIENTE' and estatus = 'ESTIMADO' and deducible_isr = 'REVISAR'), 2, 'un movimiento nace estimado, sin comprobante y por revisar');
+update public.tesoreria_movimientos set estatus = 'CONFIRMADO' where tipo = 'ingreso';
+select pg_temp.debe_fallar($$insert into public.tesoreria_movimientos (fecha, tipo) values ('2026-01-01', 'otro')$$, 'un tipo que no es gasto ni ingreso');
+select pg_temp.debe_fallar($$insert into public.tesoreria_movimientos (fecha, tipo, moneda) values ('2026-01-01', 'gasto', 'EUR')$$, 'una moneda que no es USD ni MXN');
+select pg_temp.debe_fallar($$insert into public.tesoreria_movimientos (fecha, tipo, comprobante) values ('2026-01-01', 'gasto', 'TICKET')$$, 'un comprobante fuera de la lista');
+select pg_temp.debe_fallar($$insert into public.tesoreria_movimientos (fecha, tipo, total_mxn) values ('2026-01-01', 'gasto', -1)$$, 'un total negativo');
+select pg_temp.debe_fallar($$insert into public.tesoreria_movimientos (fecha, tipo, moneda, tipo_cambio) values ('2026-01-01', 'gasto', 'MXN', 18)$$, 'un movimiento en pesos con tipo de cambio');
+select pg_temp.igual((select count(*) from public.tesoreria_cobros(null)), 2, 'la administración consulta los cobros aprobados (los dos de la prueba de pagos)');
+select pg_temp.igual((select count(*) from public.tesoreria_cobros(null) where monto_mxn > 0 and fecha is not null), 2, 'cada cobro con su fecha y su monto');
+select pg_temp.igual((select count(*) from public.pagos_mp), 0, 'sin que la administración lea la tabla de pagos de otras cuentas');
+select pg_temp.igual((select count(*) from public.tesoreria_cobros(1999)), 0, 'y ninguno de un año sin cobros');
+-- Con un solo factor, la administración no ve ni escribe nada.
+set request.jwt.claims = '{"aal":"aal1"}';
+select pg_temp.igual((select count(*) from public.tesoreria_movimientos), 0, 'movimientos que ve la administración con un solo factor');
+select pg_temp.debe_fallar($$insert into public.tesoreria_movimientos (fecha, tipo) values ('2026-03-01', 'gasto')$$, 'que la administración con un solo factor registre un movimiento');
+select pg_temp.debe_fallar($$select * from public.tesoreria_cobros(null)$$, 'que consulte los cobros sin el segundo factor');
+-- Una cuenta común, aun con dos factores: nada.
+set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000a';
+set request.jwt.claims = '{"aal":"aal2"}';
+select pg_temp.igual((select count(*) from public.tesoreria_movimientos), 0, 'movimientos que ve una cuenta común');
+select pg_temp.debe_fallar($$insert into public.tesoreria_movimientos (fecha, tipo) values ('2026-03-01', 'gasto')$$, 'que una cuenta común registre un movimiento');
+update public.tesoreria_movimientos set notas = 'x';
+delete from public.tesoreria_movimientos;
+select pg_temp.debe_fallar($$select * from public.tesoreria_cobros(null)$$, 'que una cuenta común consulte los cobros');
+reset role;
+reset request.jwt.claim.sub;
+reset request.jwt.claims;
+select pg_temp.igual((select count(*) from public.tesoreria_movimientos where notas = ''), 2, 'una cuenta común no cambió ni borró nada');
+-- El público: sin permiso sobre la tabla ni sobre la función.
+set role anon;
+select pg_temp.debe_fallar($$select count(*) from public.tesoreria_movimientos$$, 'que el público lea la tesorería');
+select pg_temp.debe_fallar($$insert into public.tesoreria_movimientos (fecha, tipo) values ('2026-03-01', 'gasto')$$, 'que el público registre un movimiento');
+select pg_temp.debe_fallar($$delete from public.tesoreria_movimientos$$, 'que el público borre la tesorería');
+select pg_temp.debe_fallar($$select * from public.tesoreria_cobros(null)$$, 'que el público consulte los cobros');
+reset role;
+-- La Bitácora: el acto y cuántos, sin montos ni nombres.
+select pg_temp.igual((select count(*) from public.bitacora_admin where accion like 'tesorería:%') - :bit0, 2, 'el alta y el cambio quedaron en la Bitácora');
+select pg_temp.igual((select count(*) from public.bitacora_admin where accion = 'tesorería: alta' and detalle = '{"movimientos": 2}'::jsonb), 1, 'el alta dice cuántos movimientos');
+select pg_temp.igual((select count(*) from public.bitacora_admin where accion like 'tesorería:%' and (detalle::text ~* 'prueba|general' or detalle::text ~ '\d{3}')), 0, 'y ningún monto, proveedor ni concepto');
+delete from public.tesoreria_movimientos;
+
 \echo 'Todas las pruebas de permisos pasaron.'
