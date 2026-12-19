@@ -294,7 +294,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `herramienta-inspector-nota.html` | Contrasta una nota · Auditavisión | apartados.py | 62 | 0 | 1 | 1 | 1 |
 | `herramienta-inspector-padron.html` | Revisa a tu contraparte · Auditavisión | apartados.py | 56 | 0 | 13 | 1 | 1 |
 | `herramienta-inspector-patrimonial.html` | Analizador de evolución patrimonial · Auditavisión | apartados.py | 54 | 0 | 15 | 2 | 2 |
-| `herramienta-inspector-pregunta.html` | Auditavisión · Auditor del gasto público con documentos oficiales | apartados.py | 95 | 0 | 2 | 3 | 2 |
+| `herramienta-inspector-pregunta.html` | Auditavisión · Auditor del gasto público con documentos oficiales | apartados.py | 96 | 0 | 2 | 3 | 2 |
 | `herramienta-inspector-radar.html` | Radar por entidad · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
 | `herramienta-inspector-resultados.html` | Revisa tu estado de resultados · Auditavisión | apartados.py | 55 | 0 | 1 | 3 | 1 |
 | `herramienta-inspector-riesgos.html` | Tu matriz de riesgos documentales · Auditavisión | apartados.py | 61 | 0 | 3 | 2 | 1 |
@@ -419,7 +419,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `numeros-trivia-presidentes.html` | El examen de los presidentes · Auditavisión | apartados.py | 47 | 0 | 1 | 1 | 1 |
 | `participa.html` | Comunidad · Auditavisión | apartados.py | 59 | 0 | 1 | 1 | 1 |
 | `pase-del-auditor.html` | Pase del Auditor Cívico · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
-| `penal-riesgo-economico.html` | Riesgo penal de empresas en México y compliance · Auditavisión | apartados.py | 98 | 0 | 108 | 2 | 7 |
+| `penal-riesgo-economico.html` | Riesgo penal de empresas en México y compliance · Auditavisión | apartados.py | 99 | 0 | 108 | 2 | 7 |
 | `pendientes.html` | Registro de pendientes · Auditavisión | apartados.py | 349 | 0 | 1 | 1 | 191 |
 | `periodismo-en-riesgo.html` | Periodismo en riesgo · Auditavisión | apartados.py | 47 | 0 | 12 | 6 | 1 |
 | `pilares.html` | Nuestros pilares · Auditavisión | apartados.py | 60 | 0 | 2 | 1 | 1 |
@@ -1168,7 +1168,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `servicios-respuesta.html` | La respuesta completa · Auditavisión | apartados.py | 49 | 0 | 1 | 1 | 1 |
 | `servicios-revisa.html` | El Inspector de tu servicio · Auditavisión | apartados.py | 49 | 0 | 1 | 1 | 1 |
 | `servicios-tu-perfil.html` | Tu perfil · Auditavisión | apartados.py | 126 | 0 | 1 | 1 | 1 |
-| `servicios.html` | Servicios de investigación · Auditavisión | apartados.py | 163 | 0 | 7 | 2 | 1 |
+| `servicios.html` | Servicios de investigación · Auditavisión | apartados.py | 164 | 0 | 7 | 2 | 1 |
 | `sigue-el-dinero.html` | Números · Auditavisión | apartados.py | 51 | 0 | 1 | 1 | 1 |
 | `simulador-presupuesto.html` | Reparte el presupuesto · Auditavisión | apartados.py | 52 | 0 | 1 | 1 | 1 |
 
