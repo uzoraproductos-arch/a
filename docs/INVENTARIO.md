@@ -7,7 +7,7 @@ La Enciclopedia queda fuera porque está congelada.
 
 | Concepto | Cantidad |
 |---|---|
-| Páginas revisadas | 1049 |
+| Páginas revisadas | 1054 |
 | Páginas que solo redirigen | 30 |
 | Enlaces internos a archivos que no existen | 0 |
 | Módulos del motor que se abren desde páginas (`?ir=`) | 0 destinos |
@@ -22,56 +22,57 @@ La Enciclopedia queda fuera porque está congelada.
 | `aprende-fraude-en-numeros.html` | El fraude en números · Auditavisión | apartados.py | 56 | 0 | 15 | 4 | 9 |
 | `aprende-recursos-naturales.html` | Los recursos naturales · Auditavisión | apartados.py | 72 | 0 | 128 | 67 | 2 |
 | `aprende.html` | Aprende · Auditavisión | apartados.py | 52 | 0 | 1 | 1 | 1 |
-| `auditoria-agronitrogenados.html` | Plantas de fertilizantes Agronitrogenados · Auditavisión | auditorias.py | 153 | 0 | 5 | 3 | 3 |
-| `auditoria-agua-sequia-estados.html` | El agua del subsuelo y la sequía, estado por estado · Auditavisión | auditorias.py | 153 | 0 | 5 | 5 | 5 |
-| `auditoria-aifa.html` | Aeropuerto Internacional Felipe Ángeles (AIFA) · Auditavisión | auditorias.py | 153 | 0 | 3 | 5 | 2 |
-| `auditoria-aire-emisiones-transicion.html` | El aire, las emisiones y el gasto en energía y ambiente · Auditavisión | auditorias.py | 153 | 0 | 7 | 3 | 5 |
-| `auditoria-antilavado-inmobiliario.html` | Ley antilavado en inmuebles: umbrales, calendario y multas · Auditavisión | auditorias.py | 153 | 0 | 2 | 8 | 3 |
-| `auditoria-bunker-garcia-luna.html` | El Búnker de Seguridad de García Luna (SSPC) · Auditavisión | auditorias.py | 153 | 0 | 5 | 3 | 3 |
-| `auditoria-compras-municipales-ramo33.html` | Compras municipales y obra con los fondos del Ramo 33 · Auditavisión | auditorias.py | 153 | 0 | 6 | 4 | 4 |
-| `auditoria-congreso-remuneraciones.html` | Dietas, aguinaldo y bonos en la Cámara de Diputados · Auditavisión | auditorias.py | 153 | 0 | 7 | 4 | 3 |
-| `auditoria-contratos-69b.html` | Contratos públicos y la lista 69-B del SAT · Auditavisión | auditorias.py | 153 | 0 | 2 | 8 | 3 |
-| `auditoria-crisis-ambiental.html` | Agua, fuego y presupuesto ambiental · Auditavisión | auditorias.py | 153 | 0 | 8 | 3 | 3 |
-| `auditoria-deuda-congreso-2027.html` | Diputados aprobó la deuda de 2027: Ley de Ingresos y nota soberana · Auditavisión | auditorias.py | 153 | 0 | 7 | 2 | 2 |
-| `auditoria-deuda-soberana.html` | Los intereses de la deuda pública · Auditavisión | auditorias.py | 153 | 0 | 3 | 4 | 2 |
-| `auditoria-dos-bocas.html` | Refinería Olmeca (Dos Bocas) · Auditavisión | auditorias.py | 153 | 0 | 3 | 5 | 2 |
-| `auditoria-elecciones-2027-dinero.html` | El dinero de las elecciones: el INE, los partidos y las reglas · Auditavisión | auditorias.py | 153 | 0 | 7 | 3 | 5 |
-| `auditoria-enciclomedia.html` | Programa Enciclomedia · Auditoría en imágenes · Auditavisión | auditorias.py | 153 | 0 | 6 | 3 | 2 |
-| `auditoria-estela-luz.html` | Estela de Luz (Bicentenario) · Auditavisión | auditorias.py | 153 | 0 | 5 | 3 | 3 |
-| `auditoria-farac-carretero.html` | FARAC (Rescate Carretero de 1997) · Auditavisión | auditorias.py | 153 | 0 | 5 | 4 | 2 |
-| `auditoria-fertinal.html` | Compra de Grupo Fertinal · Auditoría en imágenes · Auditavisión | auditorias.py | 153 | 0 | 7 | 2 | 2 |
-| `auditoria-fobaproa.html` | FOBAPROA / IPAB (Rescate Bancario de 1998) · Auditavisión | auditorias.py | 153 | 0 | 5 | 4 | 2 |
-| `auditoria-fraude-mexico.html` | El fraude en México: víctimas y carpetas · Auditavisión | auditorias.py | 153 | 0 | 6 | 3 | 3 |
-| `auditoria-fraudes-financieros-condusef.html` | Fraudes financieros y bancarios: lo que estima el INEGI y lo que falta de la CONDUSEF · Auditavisión | auditorias.py | 153 | 0 | 8 | 2 | 4 |
-| `auditoria-guaymas-gas.html` | Guaymas y la Gaceta Parlamentaria: el proyecto de gas y su revisión ambiental · Auditavisión | auditorias.py | 153 | 0 | 5 | 3 | 3 |
-| `auditoria-huachicol-fiscal.html` | Huachicol fiscal: el impuesto que no entra · Auditavisión | auditorias.py | 153 | 0 | 3 | 3 | 3 |
-| `auditoria-impuesto-predial-mexico.html` | El impuesto predial en México: municipios frente a frente · Auditavisión | auditorias.py | 153 | 0 | 2 | 9 | 4 |
-| `auditoria-imss-bienestar-proveedores.html` | El IMSS-Bienestar y sus proveedores · Auditavisión | auditorias.py | 153 | 0 | 3 | 5 | 3 |
-| `auditoria-imss-viabilidad-2035.html` | El IMSS y su viabilidad: lo guardado frente al pasivo laboral · Auditavisión | auditorias.py | 153 | 0 | 7 | 4 | 4 |
-| `auditoria-ine-contratos.html` | El INE: su presupuesto, lo auditado y los contratos en revisión · Auditavisión | auditorias.py | 153 | 0 | 5 | 2 | 3 |
-| `auditoria-inversion-megaobras.html` | Inversión en megaobras y rescates: 11 obras, 2 rescates y 6 sexenios · Auditavisión | auditorias.py | 153 | 0 | 2 | 6 | 3 |
-| `auditoria-lego-cienega.html` | Ciénega de Flores: el dinero público alrededor de LEGO · Auditavisión | auditorias.py | 153 | 0 | 3 | 4 | 2 |
-| `auditoria-medicamentos-imss.html` | Compras de medicamentos y contratos del sector salud · Auditavisión | auditorias.py | 153 | 0 | 5 | 3 | 3 |
-| `auditoria-megafarmacia.html` | Megafarmacia del Bienestar (Huehuetoca) · Auditavisión | auditorias.py | 153 | 0 | 5 | 3 | 2 |
-| `auditoria-multas-recargos-fiscales-2027.html` | Multas, recargos y mitos fiscales: lo que dice el texto oficial · Auditavisión | auditorias.py | 153 | 0 | 7 | 4 | 5 |
-| `auditoria-nepotismo-conflictos-interes.html` | Nepotismo y conflictos de interés: qué prohíbe la ley y qué revisa la ASF · Auditavisión | auditorias.py | 153 | 0 | 6 | 3 | 4 |
-| `auditoria-nomina-aguinaldo-isr.html` | Tu nómina, el aguinaldo y el ISR: la cuenta pieza por pieza · Auditavisión | auditorias.py | 153 | 0 | 4 | 6 | 5 |
-| `auditoria-obras-alerta-ambiental.html` | Obras con alerta ambiental: quién las paga y quién vigila · Auditavisión | auditorias.py | 153 | 0 | 4 | 7 | 4 |
-| `auditoria-pemex-cfe-erario.html` | Pemex y la CFE frente al erario: presupuesto, deuda y apoyos · Auditavisión | auditorias.py | 153 | 0 | 9 | 3 | 4 |
-| `auditoria-poder-judicial-cuentas.html` | El Poder Judicial: presupuesto, fideicomisos y cuentas · Auditavisión | auditorias.py | 153 | 0 | 5 | 7 | 3 |
-| `auditoria-programas-sociales-2027.html` | Programas sociales: lo gastado, lo aprobado y lo propuesto · Auditavisión | auditorias.py | 153 | 0 | 6 | 3 | 5 |
-| `auditoria-publicidad-oficial.html` | Publicidad oficial en los contratos públicos · Auditavisión | auditorias.py | 153 | 0 | 2 | 6 | 3 |
-| `auditoria-ramo-33.html` | Ramo 33: el dinero para estados y municipios · Auditavisión | auditorias.py | 153 | 0 | 5 | 2 | 2 |
-| `auditoria-refineria-tula.html` | Refinería Bicentenario en Tula (Barda Perimetral) · Auditavisión | auditorias.py | 153 | 0 | 5 | 4 | 2 |
-| `auditoria-reforma-fiscal-2027.html` | Reforma fiscal y Paquete Económico 2027 · Auditavisión | auditorias.py | 153 | 0 | 8 | 2 | 3 |
-| `auditoria-riesgo-penal-compliance.html` | Empresas ante la ley penal: EFOS/EDOS, lavado y compliance · Auditavisión | auditorias.py | 153 | 0 | 8 | 3 | 4 |
-| `auditoria-salario-recaudacion.html` | Salario mínimo y quién paga los impuestos · Auditavisión | auditorias.py | 153 | 0 | 6 | 3 | 3 |
-| `auditoria-seguridad-guardia-nacional.html` | El presupuesto de seguridad y la Guardia Nacional frente a la incidencia delictiva · Auditavisión | auditorias.py | 153 | 0 | 8 | 4 | 4 |
-| `auditoria-seguro-popular.html` | Seguro Popular: 53.5 millones de afiliados y lo que pasó después · Auditavisión | auditorias.py | 153 | 0 | 7 | 3 | 3 |
-| `auditoria-semaforo-deuda-estados.html` | Semáforo de deuda en estados y municipios · Auditavisión | auditorias.py | 153 | 0 | 5 | 7 | 3 |
-| `auditoria-tren-maya.html` | Tren Maya · Auditoría en imágenes · Auditavisión | auditorias.py | 153 | 0 | 3 | 4 | 2 |
-| `auditoria-tren-toluca.html` | Tren Interurbano México-Toluca «El Insurgente» · Auditavisión | auditorias.py | 153 | 0 | 3 | 5 | 2 |
-| `auditoria-universidades-becas-asf.html` | Universidades públicas, becas y lo que observó la ASF · Auditavisión | auditorias.py | 153 | 0 | 9 | 2 | 5 |
+| `auditoria-agronitrogenados.html` | Plantas de fertilizantes Agronitrogenados · Auditavisión | auditorias.py | 155 | 0 | 5 | 3 | 3 |
+| `auditoria-agua-sequia-estados.html` | El agua del subsuelo y la sequía, estado por estado · Auditavisión | auditorias.py | 155 | 0 | 5 | 5 | 5 |
+| `auditoria-aifa.html` | Aeropuerto Internacional Felipe Ángeles (AIFA) · Auditavisión | auditorias.py | 155 | 0 | 3 | 5 | 2 |
+| `auditoria-aire-emisiones-transicion.html` | El aire, las emisiones y el gasto en energía y ambiente · Auditavisión | auditorias.py | 155 | 0 | 7 | 3 | 5 |
+| `auditoria-antilavado-inmobiliario.html` | Ley antilavado en inmuebles: umbrales, calendario y multas · Auditavisión | auditorias.py | 155 | 0 | 2 | 8 | 3 |
+| `auditoria-bunker-garcia-luna.html` | El Búnker de Seguridad de García Luna (SSPC) · Auditavisión | auditorias.py | 155 | 0 | 5 | 3 | 3 |
+| `auditoria-compras-municipales-ramo33.html` | Compras municipales y obra con los fondos del Ramo 33 · Auditavisión | auditorias.py | 155 | 0 | 6 | 4 | 4 |
+| `auditoria-congreso-remuneraciones.html` | Dietas, aguinaldo y bonos en la Cámara de Diputados · Auditavisión | auditorias.py | 155 | 0 | 7 | 4 | 3 |
+| `auditoria-contratos-69b.html` | Contratos públicos y la lista 69-B del SAT · Auditavisión | auditorias.py | 155 | 0 | 2 | 8 | 3 |
+| `auditoria-crisis-ambiental.html` | Agua, fuego y presupuesto ambiental · Auditavisión | auditorias.py | 155 | 0 | 8 | 3 | 3 |
+| `auditoria-deuda-congreso-2027.html` | Diputados aprobó la deuda de 2027: Ley de Ingresos y nota soberana · Auditavisión | auditorias.py | 155 | 0 | 7 | 2 | 2 |
+| `auditoria-deuda-soberana.html` | Los intereses de la deuda pública · Auditavisión | auditorias.py | 155 | 0 | 3 | 4 | 2 |
+| `auditoria-dos-bocas.html` | Refinería Olmeca (Dos Bocas) · Auditavisión | auditorias.py | 155 | 0 | 3 | 5 | 2 |
+| `auditoria-elecciones-2027-dinero.html` | El dinero de las elecciones: el INE, los partidos y las reglas · Auditavisión | auditorias.py | 155 | 0 | 7 | 3 | 5 |
+| `auditoria-empleo-formal-costo-patronal.html` | Empleo formal en México: costo patronal, bolsillo y puestos del IMSS · Auditavisión | auditorias.py | 155 | 0 | 8 | 4 | 5 |
+| `auditoria-enciclomedia.html` | Programa Enciclomedia · Auditoría en imágenes · Auditavisión | auditorias.py | 155 | 0 | 6 | 3 | 2 |
+| `auditoria-estela-luz.html` | Estela de Luz (Bicentenario) · Auditavisión | auditorias.py | 155 | 0 | 5 | 3 | 3 |
+| `auditoria-farac-carretero.html` | FARAC (Rescate Carretero de 1997) · Auditavisión | auditorias.py | 155 | 0 | 5 | 4 | 2 |
+| `auditoria-fertinal.html` | Compra de Grupo Fertinal · Auditoría en imágenes · Auditavisión | auditorias.py | 155 | 0 | 7 | 2 | 2 |
+| `auditoria-fobaproa.html` | FOBAPROA / IPAB (Rescate Bancario de 1998) · Auditavisión | auditorias.py | 155 | 0 | 5 | 4 | 2 |
+| `auditoria-fraude-mexico.html` | El fraude en México: víctimas y carpetas · Auditavisión | auditorias.py | 155 | 0 | 6 | 3 | 3 |
+| `auditoria-fraudes-financieros-condusef.html` | Fraudes financieros y bancarios: lo que estima el INEGI y lo que falta de la CONDUSEF · Auditavisión | auditorias.py | 155 | 0 | 8 | 2 | 4 |
+| `auditoria-guaymas-gas.html` | Guaymas y la Gaceta Parlamentaria: el proyecto de gas y su revisión ambiental · Auditavisión | auditorias.py | 155 | 0 | 5 | 3 | 3 |
+| `auditoria-huachicol-fiscal.html` | Huachicol fiscal: el impuesto que no entra · Auditavisión | auditorias.py | 155 | 0 | 3 | 3 | 3 |
+| `auditoria-impuesto-predial-mexico.html` | El impuesto predial en México: municipios frente a frente · Auditavisión | auditorias.py | 155 | 0 | 2 | 9 | 4 |
+| `auditoria-imss-bienestar-proveedores.html` | El IMSS-Bienestar y sus proveedores · Auditavisión | auditorias.py | 155 | 0 | 3 | 5 | 3 |
+| `auditoria-imss-viabilidad-2035.html` | El IMSS y su viabilidad: lo guardado frente al pasivo laboral · Auditavisión | auditorias.py | 155 | 0 | 7 | 4 | 4 |
+| `auditoria-ine-contratos.html` | El INE: su presupuesto, lo auditado y los contratos en revisión · Auditavisión | auditorias.py | 155 | 0 | 5 | 2 | 3 |
+| `auditoria-inversion-megaobras.html` | Inversión en megaobras y rescates: 11 obras, 2 rescates y 6 sexenios · Auditavisión | auditorias.py | 155 | 0 | 2 | 6 | 3 |
+| `auditoria-lego-cienega.html` | Ciénega de Flores: el dinero público alrededor de LEGO · Auditavisión | auditorias.py | 155 | 0 | 3 | 4 | 2 |
+| `auditoria-medicamentos-imss.html` | Compras de medicamentos y contratos del sector salud · Auditavisión | auditorias.py | 155 | 0 | 5 | 3 | 3 |
+| `auditoria-megafarmacia.html` | Megafarmacia del Bienestar (Huehuetoca) · Auditavisión | auditorias.py | 155 | 0 | 5 | 3 | 2 |
+| `auditoria-multas-recargos-fiscales-2027.html` | Multas, recargos y mitos fiscales: lo que dice el texto oficial · Auditavisión | auditorias.py | 155 | 0 | 7 | 4 | 5 |
+| `auditoria-nepotismo-conflictos-interes.html` | Nepotismo y conflictos de interés: qué prohíbe la ley y qué revisa la ASF · Auditavisión | auditorias.py | 155 | 0 | 6 | 3 | 4 |
+| `auditoria-nomina-aguinaldo-isr.html` | Tu nómina, el aguinaldo y el ISR: la cuenta pieza por pieza · Auditavisión | auditorias.py | 155 | 0 | 4 | 6 | 5 |
+| `auditoria-obras-alerta-ambiental.html` | Obras con alerta ambiental: quién las paga y quién vigila · Auditavisión | auditorias.py | 155 | 0 | 4 | 7 | 4 |
+| `auditoria-pemex-cfe-erario.html` | Pemex y la CFE frente al erario: presupuesto, deuda y apoyos · Auditavisión | auditorias.py | 155 | 0 | 9 | 3 | 4 |
+| `auditoria-poder-judicial-cuentas.html` | El Poder Judicial: presupuesto, fideicomisos y cuentas · Auditavisión | auditorias.py | 155 | 0 | 5 | 7 | 3 |
+| `auditoria-programas-sociales-2027.html` | Programas sociales: lo gastado, lo aprobado y lo propuesto · Auditavisión | auditorias.py | 155 | 0 | 6 | 3 | 5 |
+| `auditoria-publicidad-oficial.html` | Publicidad oficial en los contratos públicos · Auditavisión | auditorias.py | 155 | 0 | 2 | 6 | 3 |
+| `auditoria-ramo-33.html` | Ramo 33: el dinero para estados y municipios · Auditavisión | auditorias.py | 155 | 0 | 5 | 2 | 2 |
+| `auditoria-refineria-tula.html` | Refinería Bicentenario en Tula (Barda Perimetral) · Auditavisión | auditorias.py | 155 | 0 | 5 | 4 | 2 |
+| `auditoria-reforma-fiscal-2027.html` | Reforma fiscal y Paquete Económico 2027 · Auditavisión | auditorias.py | 155 | 0 | 8 | 2 | 3 |
+| `auditoria-riesgo-penal-compliance.html` | Empresas ante la ley penal: EFOS/EDOS, lavado y compliance · Auditavisión | auditorias.py | 155 | 0 | 8 | 3 | 4 |
+| `auditoria-salario-recaudacion.html` | Salario mínimo y quién paga los impuestos · Auditavisión | auditorias.py | 155 | 0 | 6 | 3 | 3 |
+| `auditoria-seguridad-guardia-nacional.html` | El presupuesto de seguridad y la Guardia Nacional frente a la incidencia delictiva · Auditavisión | auditorias.py | 155 | 0 | 8 | 4 | 4 |
+| `auditoria-seguro-popular.html` | Seguro Popular: 53.5 millones de afiliados y lo que pasó después · Auditavisión | auditorias.py | 155 | 0 | 7 | 3 | 3 |
+| `auditoria-semaforo-deuda-estados.html` | Semáforo de deuda en estados y municipios · Auditavisión | auditorias.py | 155 | 0 | 5 | 7 | 3 |
+| `auditoria-tren-maya.html` | Tren Maya · Auditoría en imágenes · Auditavisión | auditorias.py | 155 | 0 | 3 | 4 | 2 |
+| `auditoria-tren-toluca.html` | Tren Interurbano México-Toluca «El Insurgente» · Auditavisión | auditorias.py | 155 | 0 | 3 | 5 | 2 |
+| `auditoria-universidades-becas-asf.html` | Universidades públicas, becas y lo que observó la ASF · Auditavisión | auditorias.py | 155 | 0 | 9 | 2 | 5 |
 | `aviso-de-privacidad.html` | Aviso de privacidad · Auditavisión | apartados.py | 48 | 0 | 2 | 1 | 1 |
 | `base-al-dia.html` | La base al día · Auditavisión | apartados.py | 46 | 0 | 1 | 2 | 1 |
 | `biblioteca-base.html` | La base en números · Biblioteca del Erario Público · Auditavisión | apartados.py | 67 | 0 | 2 | 2 | 1 |
@@ -193,6 +194,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `expediente-deuda-soberana.html` | Expediente: Los intereses de la deuda pública · Auditavisión | apartados.py | 64 | 0 | 2 | 3 | 2 |
 | `expediente-dos-bocas.html` | Expediente: Refinería Olmeca (Dos Bocas) · Auditavisión | apartados.py | 74 | 0 | 2 | 4 | 4 |
 | `expediente-elecciones-2027-dinero.html` | Expediente: El dinero de las elecciones: el INE, los partidos y las reglas · Auditavisión | apartados.py | 66 | 0 | 6 | 2 | 7 |
+| `expediente-empleo-formal-costo-patronal.html` | Expediente: Empleo formal en México: costo patronal, bolsillo y puestos del IMSS · Auditavisión | apartados.py | 66 | 0 | 7 | 3 | 7 |
 | `expediente-enciclomedia.html` | Expediente: Programa Enciclomedia · Auditavisión | apartados.py | 62 | 0 | 5 | 2 | 1 |
 | `expediente-estela-luz.html` | Expediente: Estela de Luz (Bicentenario) · Auditavisión | apartados.py | 64 | 0 | 4 | 2 | 3 |
 | `expediente-farac-carretero.html` | Expediente: FARAC (Rescate Carretero de 1997) · Auditavisión | apartados.py | 62 | 0 | 4 | 3 | 1 |
@@ -229,7 +231,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `expediente-tren-maya.html` | Expediente: Tren Maya · Auditavisión | apartados.py | 71 | 0 | 2 | 3 | 2 |
 | `expediente-tren-toluca.html` | Expediente: Tren Interurbano México-Toluca «El Insurgente» · Auditavisión | apartados.py | 65 | 0 | 2 | 4 | 2 |
 | `expediente-universidades-becas-asf.html` | Expediente: Universidades públicas, becas y lo que observó la ASF · Auditavisión | apartados.py | 66 | 0 | 8 | 1 | 7 |
-| `expedientes-investigacion.html` | Centro de Investigaciones · Auditavisión | apartados.py | 376 | 0 | 1 | 1 | 1 |
+| `expedientes-investigacion.html` | Centro de Investigaciones · Auditavisión | apartados.py | 382 | 0 | 1 | 1 | 1 |
 | `expedientes.html` | Los casos por aclarar · Auditavisión | apartados.py | 51 | 0 | 1 | 1 | 1 |
 | `fiscal-reforma-2027.html` | Reforma fiscal 2027: RESICO, IVA y calendario SAT · Auditavisión | apartados.py | 50 | 0 | 93 | 26 | 23 |
 | `fiscal-simulador-2027.html` | Simulador RESICO 2027, IVA y declaración anual · Auditavisión | apartados.py | 58 | 0 | 40 | 16 | 25 |
@@ -253,6 +255,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `herramienta-calculadora-compara.html` | Tú contra ellos · Auditavisión | apartados.py | 63 | 0 | 47 | 20 | 10 |
 | `herramienta-calculadora-inmueble.html` | Vendes una casa o un terreno · Auditavisión | apartados.py | 55 | 0 | 4 | 3 | 1 |
 | `herramienta-calculadora-laboral.html` | Tu finiquito o tu liquidación · Auditavisión | apartados.py | 55 | 0 | 2 | 3 | 1 |
+| `herramienta-calculadora-patronal.html` | Lo que cuesta una plaza formal · Auditavisión | apartados.py | 53 | 0 | 2 | 2 | 2 |
 | `herramienta-calculadora-predial.html` | Calcula tu impuesto predial 2026 por municipio · Auditavisión | apartados.py | 61 | 0 | 4 | 5 | 4 |
 | `herramienta-calculadora-reloj.html` | El reloj de la deuda · Auditavisión | apartados.py | 67 | 0 | 7 | 9 | 2 |
 | `herramienta-calculadora-ticket-estado.html` | Tu estado de cuenta · Auditavisión | apartados.py | 81 | 0 | 20 | 23 | 1 |
@@ -260,7 +263,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `herramienta-calculadora-ticket-reparto.html` | A dónde va cada peso · Auditavisión | apartados.py | 83 | 0 | 20 | 23 | 1 |
 | `herramienta-calculadora-ticket-retienen.html` | Lo que te retienen · Auditavisión | apartados.py | 83 | 0 | 20 | 23 | 1 |
 | `herramienta-calculadora-ticket.html` | Tu estado de cuenta · Auditavisión | apartados.py | 65 | 0 | 1 | 1 | 1 |
-| `herramienta-calculadora.html` | Calculadora Cívica · Auditavisión | apartados.py | 153 | 0 | 33 | 40 | 5 |
+| `herramienta-calculadora.html` | Calculadora Cívica · Auditavisión | apartados.py | 154 | 0 | 33 | 40 | 5 |
 | `herramienta-inspector-asf-2025.html` | La Cuenta Pública 2025 · Auditavisión | apartados.py | 53 | 0 | 13 | 1 | 1 |
 | `herramienta-inspector-asf-acciones.html` | Qué significa cada acción · Auditavisión | apartados.py | 53 | 0 | 2 | 1 | 1 |
 | `herramienta-inspector-asf-autoridades.html` | Quién fiscaliza · Auditavisión | apartados.py | 64 | 0 | 1 | 1 | 1 |
@@ -270,7 +273,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `herramienta-inspector-asf-documentos.html` | Documentos y descarga · Auditavisión | apartados.py | 53 | 0 | 1 | 1 | 1 |
 | `herramienta-inspector-asf-donde.html` | Dónde se concentra · Auditavisión | apartados.py | 53 | 0 | 2 | 3 | 1 |
 | `herramienta-inspector-asf-estado.html` | Tu estado · Auditavisión | apartados.py | 53 | 0 | 2 | 9 | 1 |
-| `herramienta-inspector-asf-imagenes.html` | Auditoría en imágenes · Auditavisión | apartados.py | 258 | 0 | 1 | 1 | 1 |
+| `herramienta-inspector-asf-imagenes.html` | Auditoría en imágenes · Auditavisión | apartados.py | 262 | 0 | 1 | 1 | 1 |
 | `herramienta-inspector-asf-serie.html` | Seis años de revisiones · Auditavisión | apartados.py | 52 | 0 | 11 | 5 | 2 |
 | `herramienta-inspector-asf.html` | Expedientes de casos de la ASF · Auditavisión | apartados.py | 68 | 0 | 4 | 4 | 1 |
 | `herramienta-inspector-conservacion.html` | ¿Hasta cuándo guardas tus papeles? · Auditavisión | apartados.py | 57 | 0 | 3 | 2 | 1 |
@@ -308,8 +311,8 @@ La Enciclopedia queda fuera porque está congelada.
 | `herramienta-megaobras-tabla.html` | En qué invirtió cada presidente · Auditavisión | apartados.py | 103 | 0 | 20 | 39 | 7 |
 | `herramienta-megaobras.html` | Inversión y Megaobras · Auditavisión | apartados.py | 249 | 0 | 81 | 141 | 37 |
 | `herramientas.html` | Herramientas · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
-| `index.html` | Auditavisión — Sistema Cívico de Fiscalización y Geopolítica del Gasto Público en México | a mano | 99 | 0 | 3 | 6 | 1 |
-| `indice.html` | Índice general · Auditavisión | apartados.py | 451 | 0 | 2 | 2 | 2 |
+| `index.html` | Auditavisión — Sistema Cívico de Fiscalización y Geopolítica del Gasto Público en México | a mano | 100 | 0 | 3 | 6 | 1 |
+| `indice.html` | Índice general · Auditavisión | apartados.py | 453 | 0 | 2 | 2 | 2 |
 | `informes-cuenta-publica.html` | Informes de la Cuenta Pública (ASF) · Auditavisión | apartados.py | 53 | 0 | 1 | 1 | 1 |
 | `informes-diccionario.html` | Diccionario de Datos · Auditavisión | apartados.py | 53 | 0 | 1 | 1 | 1 |
 | `informes-documentar-para-sancionar.html` | Informe especial: Documentar para sancionar · Auditavisión | apartados.py | 62 | 0 | 41 | 9 | 3 |
@@ -343,7 +346,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `noticias-al-momento-veracruz-cuentas-nomina-sofomes.html` | Veracruz: las cuentas congeladas de trabajadores del estado vienen de un pleito con una financiera; el expediente y el número de afectados siguen sin documento · Auditavisión | apartados.py | 68 | 0 | 1 | 1 | 3 |
 | `noticias-al-momento-veracruz-dano-moral-juicio-civil-14-millones.html` | Veracruz: la condena de 14 millones no es por un «delito»; es un juicio civil por daño moral, y su sentencia no es pública · Auditavisión | apartados.py | 68 | 0 | 1 | 1 | 3 |
 | `noticias-auditavision.html` | Auditavisión Noticias · Auditavisión | apartados.py | 62 | 0 | 1 | 1 | 1 |
-| `noticias-relevantes.html` | Noticiero · Auditavisión | apartados.py | 186 | 0 | 1 | 1 | 1 |
+| `noticias-relevantes.html` | Noticiero · Auditavisión | apartados.py | 188 | 0 | 1 | 1 | 1 |
 | `noticias-seguimiento.html` | Seguimiento: el caso no se olvida · Auditavisión | apartados.py | 92 | 0 | 9 | 5 | 7 |
 | `noticias-verifica.html` | Verifica una noticia · Auditavisión | apartados.py | 79 | 0 | 1 | 1 | 1 |
 | `numeros-a-que-equivale.html` | ¿A qué equivale? · Auditavisión | apartados.py | 66 | 0 | 1 | 6 | 2 |
@@ -415,7 +418,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `participa.html` | Comunidad · Auditavisión | apartados.py | 59 | 0 | 1 | 1 | 1 |
 | `pase-del-auditor.html` | Pase del Auditor Cívico · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
 | `penal-riesgo-economico.html` | Riesgo penal de empresas en México y compliance · Auditavisión | apartados.py | 98 | 0 | 108 | 2 | 7 |
-| `pendientes.html` | Registro de pendientes · Auditavisión | apartados.py | 335 | 0 | 1 | 1 | 179 |
+| `pendientes.html` | Registro de pendientes · Auditavisión | apartados.py | 338 | 0 | 1 | 1 | 181 |
 | `periodismo-en-riesgo.html` | Periodismo en riesgo · Auditavisión | apartados.py | 47 | 0 | 12 | 6 | 1 |
 | `pilares.html` | Nuestros pilares · Auditavisión | apartados.py | 60 | 0 | 2 | 1 | 1 |
 | `planisferio-ags-administracion.html` | Su administración pública · Auditavisión | apartados.py | 70 | 0 | 15 | 6 | 1 |
@@ -572,65 +575,66 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-dim-ambiental.html` | Ambiental · todo lo de esta dimensión · Auditavisión | apartados.py | 86 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-deuda.html` | Deuda · todo lo de esta dimensión · Auditavisión | apartados.py | 67 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-electoral.html` | Electoral · todo lo de esta dimensión · Auditavisión | apartados.py | 56 | 0 | 1 | 1 | 1 |
-| `planisferio-dim-financiera.html` | Financiera · todo lo de esta dimensión · Auditavisión | apartados.py | 165 | 0 | 1 | 1 | 1 |
+| `planisferio-dim-financiera.html` | Financiera · todo lo de esta dimensión · Auditavisión | apartados.py | 169 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-inversion.html` | Inversión · todo lo de esta dimensión · Auditavisión | apartados.py | 78 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-judicial.html` | Judicial · todo lo de esta dimensión · Auditavisión | apartados.py | 97 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-legislativa.html` | Legislativa · todo lo de esta dimensión · Auditavisión | apartados.py | 63 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-penal.html` | Penal · todo lo de esta dimensión · Auditavisión | apartados.py | 70 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-salud.html` | Salud pública · todo lo de esta dimensión · Auditavisión | apartados.py | 67 | 0 | 1 | 1 | 1 |
-| `planisferio-dim-social.html` | Social · todo lo de esta dimensión · Auditavisión | apartados.py | 62 | 0 | 1 | 1 | 1 |
+| `planisferio-dim-social.html` | Social · todo lo de esta dimensión · Auditavisión | apartados.py | 65 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-vivienda.html` | Vivienda y patrimonio · todo lo de esta dimensión · Auditavisión | apartados.py | 58 | 0 | 1 | 1 | 1 |
 | `planisferio-dinero.html` | Cuánto dinero es · Auditavisión | apartados.py | 103 | 0 | 16 | 29 | 2 |
-| `planisferio-ficha-auditoria-agronitrogenados.html` | Plantas de fertilizantes Agronitrogenados · Auditavisión | auditorias.py | 155 | 0 | 5 | 3 | 3 |
-| `planisferio-ficha-auditoria-agua-sequia-estados.html` | El agua del subsuelo y la sequía, estado por estado · Auditavisión | auditorias.py | 155 | 0 | 5 | 5 | 5 |
-| `planisferio-ficha-auditoria-aifa.html` | Aeropuerto Internacional Felipe Ángeles (AIFA) · Auditavisión | auditorias.py | 155 | 0 | 3 | 5 | 2 |
-| `planisferio-ficha-auditoria-aire-emisiones-transicion.html` | El aire, las emisiones y el gasto en energía y ambiente · Auditavisión | auditorias.py | 155 | 0 | 7 | 3 | 5 |
-| `planisferio-ficha-auditoria-antilavado-inmobiliario.html` | Ley antilavado en inmuebles: umbrales, calendario y multas · Auditavisión | auditorias.py | 155 | 0 | 2 | 8 | 3 |
-| `planisferio-ficha-auditoria-bunker-garcia-luna.html` | El Búnker de Seguridad de García Luna (SSPC) · Auditavisión | auditorias.py | 155 | 0 | 5 | 3 | 3 |
-| `planisferio-ficha-auditoria-compras-municipales-ramo33.html` | Compras municipales y obra con los fondos del Ramo 33 · Auditavisión | auditorias.py | 155 | 0 | 6 | 4 | 4 |
-| `planisferio-ficha-auditoria-congreso-remuneraciones.html` | Dietas, aguinaldo y bonos en la Cámara de Diputados · Auditavisión | auditorias.py | 155 | 0 | 7 | 4 | 3 |
-| `planisferio-ficha-auditoria-contratos-69b.html` | Contratos públicos y la lista 69-B del SAT · Auditavisión | auditorias.py | 155 | 0 | 2 | 8 | 3 |
-| `planisferio-ficha-auditoria-crisis-ambiental.html` | Agua, fuego y presupuesto ambiental · Auditavisión | auditorias.py | 155 | 0 | 8 | 3 | 3 |
-| `planisferio-ficha-auditoria-deuda-congreso-2027.html` | Diputados aprobó la deuda de 2027: Ley de Ingresos y nota soberana · Auditavisión | auditorias.py | 155 | 0 | 7 | 2 | 2 |
-| `planisferio-ficha-auditoria-deuda-soberana.html` | Los intereses de la deuda pública · Auditavisión | auditorias.py | 155 | 0 | 3 | 4 | 2 |
-| `planisferio-ficha-auditoria-dos-bocas.html` | Refinería Olmeca (Dos Bocas) · Auditavisión | auditorias.py | 155 | 0 | 3 | 5 | 2 |
-| `planisferio-ficha-auditoria-elecciones-2027-dinero.html` | El dinero de las elecciones: el INE, los partidos y las reglas · Auditavisión | auditorias.py | 155 | 0 | 7 | 3 | 5 |
-| `planisferio-ficha-auditoria-enciclomedia.html` | Programa Enciclomedia · Auditoría en imágenes · Auditavisión | auditorias.py | 155 | 0 | 6 | 3 | 2 |
-| `planisferio-ficha-auditoria-estela-luz.html` | Estela de Luz (Bicentenario) · Auditavisión | auditorias.py | 155 | 0 | 5 | 3 | 3 |
-| `planisferio-ficha-auditoria-farac-carretero.html` | FARAC (Rescate Carretero de 1997) · Auditavisión | auditorias.py | 155 | 0 | 5 | 4 | 2 |
-| `planisferio-ficha-auditoria-fertinal.html` | Compra de Grupo Fertinal · Auditoría en imágenes · Auditavisión | auditorias.py | 155 | 0 | 7 | 2 | 2 |
-| `planisferio-ficha-auditoria-fobaproa.html` | FOBAPROA / IPAB (Rescate Bancario de 1998) · Auditavisión | auditorias.py | 155 | 0 | 5 | 4 | 2 |
-| `planisferio-ficha-auditoria-fraude-mexico.html` | El fraude en México: víctimas y carpetas · Auditavisión | auditorias.py | 155 | 0 | 6 | 3 | 3 |
-| `planisferio-ficha-auditoria-fraudes-financieros-condusef.html` | Fraudes financieros y bancarios: lo que estima el INEGI y lo que falta de la CONDUSEF · Auditavisión | auditorias.py | 155 | 0 | 8 | 2 | 4 |
-| `planisferio-ficha-auditoria-guaymas-gas.html` | Guaymas y la Gaceta Parlamentaria: el proyecto de gas y su revisión ambiental · Auditavisión | auditorias.py | 155 | 0 | 5 | 3 | 3 |
-| `planisferio-ficha-auditoria-huachicol-fiscal.html` | Huachicol fiscal: el impuesto que no entra · Auditavisión | auditorias.py | 155 | 0 | 3 | 3 | 3 |
-| `planisferio-ficha-auditoria-impuesto-predial-mexico.html` | El impuesto predial en México: municipios frente a frente · Auditavisión | auditorias.py | 155 | 0 | 2 | 9 | 4 |
-| `planisferio-ficha-auditoria-imss-bienestar-proveedores.html` | El IMSS-Bienestar y sus proveedores · Auditavisión | auditorias.py | 155 | 0 | 3 | 5 | 3 |
-| `planisferio-ficha-auditoria-imss-viabilidad-2035.html` | El IMSS y su viabilidad: lo guardado frente al pasivo laboral · Auditavisión | auditorias.py | 155 | 0 | 7 | 4 | 4 |
-| `planisferio-ficha-auditoria-ine-contratos.html` | El INE: su presupuesto, lo auditado y los contratos en revisión · Auditavisión | auditorias.py | 155 | 0 | 5 | 2 | 3 |
-| `planisferio-ficha-auditoria-inversion-megaobras.html` | Inversión en megaobras y rescates: 11 obras, 2 rescates y 6 sexenios · Auditavisión | auditorias.py | 155 | 0 | 2 | 6 | 3 |
-| `planisferio-ficha-auditoria-lego-cienega.html` | Ciénega de Flores: el dinero público alrededor de LEGO · Auditavisión | auditorias.py | 155 | 0 | 3 | 4 | 2 |
-| `planisferio-ficha-auditoria-medicamentos-imss.html` | Compras de medicamentos y contratos del sector salud · Auditavisión | auditorias.py | 155 | 0 | 5 | 3 | 3 |
-| `planisferio-ficha-auditoria-megafarmacia.html` | Megafarmacia del Bienestar (Huehuetoca) · Auditavisión | auditorias.py | 155 | 0 | 5 | 3 | 2 |
-| `planisferio-ficha-auditoria-multas-recargos-fiscales-2027.html` | Multas, recargos y mitos fiscales: lo que dice el texto oficial · Auditavisión | auditorias.py | 155 | 0 | 7 | 4 | 5 |
-| `planisferio-ficha-auditoria-nepotismo-conflictos-interes.html` | Nepotismo y conflictos de interés: qué prohíbe la ley y qué revisa la ASF · Auditavisión | auditorias.py | 155 | 0 | 6 | 3 | 4 |
-| `planisferio-ficha-auditoria-nomina-aguinaldo-isr.html` | Tu nómina, el aguinaldo y el ISR: la cuenta pieza por pieza · Auditavisión | auditorias.py | 155 | 0 | 4 | 6 | 5 |
-| `planisferio-ficha-auditoria-obras-alerta-ambiental.html` | Obras con alerta ambiental: quién las paga y quién vigila · Auditavisión | auditorias.py | 155 | 0 | 4 | 7 | 4 |
-| `planisferio-ficha-auditoria-pemex-cfe-erario.html` | Pemex y la CFE frente al erario: presupuesto, deuda y apoyos · Auditavisión | auditorias.py | 155 | 0 | 9 | 3 | 4 |
-| `planisferio-ficha-auditoria-poder-judicial-cuentas.html` | El Poder Judicial: presupuesto, fideicomisos y cuentas · Auditavisión | auditorias.py | 155 | 0 | 5 | 7 | 3 |
-| `planisferio-ficha-auditoria-programas-sociales-2027.html` | Programas sociales: lo gastado, lo aprobado y lo propuesto · Auditavisión | auditorias.py | 155 | 0 | 6 | 3 | 5 |
-| `planisferio-ficha-auditoria-publicidad-oficial.html` | Publicidad oficial en los contratos públicos · Auditavisión | auditorias.py | 155 | 0 | 2 | 6 | 3 |
-| `planisferio-ficha-auditoria-ramo-33.html` | Ramo 33: el dinero para estados y municipios · Auditavisión | auditorias.py | 155 | 0 | 5 | 2 | 2 |
-| `planisferio-ficha-auditoria-refineria-tula.html` | Refinería Bicentenario en Tula (Barda Perimetral) · Auditavisión | auditorias.py | 155 | 0 | 5 | 4 | 2 |
-| `planisferio-ficha-auditoria-reforma-fiscal-2027.html` | Reforma fiscal y Paquete Económico 2027 · Auditavisión | auditorias.py | 155 | 0 | 8 | 2 | 3 |
-| `planisferio-ficha-auditoria-riesgo-penal-compliance.html` | Empresas ante la ley penal: EFOS/EDOS, lavado y compliance · Auditavisión | auditorias.py | 155 | 0 | 8 | 3 | 4 |
-| `planisferio-ficha-auditoria-salario-recaudacion.html` | Salario mínimo y quién paga los impuestos · Auditavisión | auditorias.py | 155 | 0 | 6 | 3 | 3 |
-| `planisferio-ficha-auditoria-seguridad-guardia-nacional.html` | El presupuesto de seguridad y la Guardia Nacional frente a la incidencia delictiva · Auditavisión | auditorias.py | 155 | 0 | 8 | 4 | 4 |
-| `planisferio-ficha-auditoria-seguro-popular.html` | Seguro Popular: 53.5 millones de afiliados y lo que pasó después · Auditavisión | auditorias.py | 155 | 0 | 7 | 3 | 3 |
-| `planisferio-ficha-auditoria-semaforo-deuda-estados.html` | Semáforo de deuda en estados y municipios · Auditavisión | auditorias.py | 155 | 0 | 5 | 7 | 3 |
-| `planisferio-ficha-auditoria-tren-maya.html` | Tren Maya · Auditoría en imágenes · Auditavisión | auditorias.py | 155 | 0 | 3 | 4 | 2 |
-| `planisferio-ficha-auditoria-tren-toluca.html` | Tren Interurbano México-Toluca «El Insurgente» · Auditavisión | auditorias.py | 155 | 0 | 3 | 5 | 2 |
-| `planisferio-ficha-auditoria-universidades-becas-asf.html` | Universidades públicas, becas y lo que observó la ASF · Auditavisión | auditorias.py | 155 | 0 | 9 | 2 | 5 |
+| `planisferio-ficha-auditoria-agronitrogenados.html` | Plantas de fertilizantes Agronitrogenados · Auditavisión | auditorias.py | 157 | 0 | 5 | 3 | 3 |
+| `planisferio-ficha-auditoria-agua-sequia-estados.html` | El agua del subsuelo y la sequía, estado por estado · Auditavisión | auditorias.py | 157 | 0 | 5 | 5 | 5 |
+| `planisferio-ficha-auditoria-aifa.html` | Aeropuerto Internacional Felipe Ángeles (AIFA) · Auditavisión | auditorias.py | 157 | 0 | 3 | 5 | 2 |
+| `planisferio-ficha-auditoria-aire-emisiones-transicion.html` | El aire, las emisiones y el gasto en energía y ambiente · Auditavisión | auditorias.py | 157 | 0 | 7 | 3 | 5 |
+| `planisferio-ficha-auditoria-antilavado-inmobiliario.html` | Ley antilavado en inmuebles: umbrales, calendario y multas · Auditavisión | auditorias.py | 157 | 0 | 2 | 8 | 3 |
+| `planisferio-ficha-auditoria-bunker-garcia-luna.html` | El Búnker de Seguridad de García Luna (SSPC) · Auditavisión | auditorias.py | 157 | 0 | 5 | 3 | 3 |
+| `planisferio-ficha-auditoria-compras-municipales-ramo33.html` | Compras municipales y obra con los fondos del Ramo 33 · Auditavisión | auditorias.py | 157 | 0 | 6 | 4 | 4 |
+| `planisferio-ficha-auditoria-congreso-remuneraciones.html` | Dietas, aguinaldo y bonos en la Cámara de Diputados · Auditavisión | auditorias.py | 157 | 0 | 7 | 4 | 3 |
+| `planisferio-ficha-auditoria-contratos-69b.html` | Contratos públicos y la lista 69-B del SAT · Auditavisión | auditorias.py | 157 | 0 | 2 | 8 | 3 |
+| `planisferio-ficha-auditoria-crisis-ambiental.html` | Agua, fuego y presupuesto ambiental · Auditavisión | auditorias.py | 157 | 0 | 8 | 3 | 3 |
+| `planisferio-ficha-auditoria-deuda-congreso-2027.html` | Diputados aprobó la deuda de 2027: Ley de Ingresos y nota soberana · Auditavisión | auditorias.py | 157 | 0 | 7 | 2 | 2 |
+| `planisferio-ficha-auditoria-deuda-soberana.html` | Los intereses de la deuda pública · Auditavisión | auditorias.py | 157 | 0 | 3 | 4 | 2 |
+| `planisferio-ficha-auditoria-dos-bocas.html` | Refinería Olmeca (Dos Bocas) · Auditavisión | auditorias.py | 157 | 0 | 3 | 5 | 2 |
+| `planisferio-ficha-auditoria-elecciones-2027-dinero.html` | El dinero de las elecciones: el INE, los partidos y las reglas · Auditavisión | auditorias.py | 157 | 0 | 7 | 3 | 5 |
+| `planisferio-ficha-auditoria-empleo-formal-costo-patronal.html` | Empleo formal en México: costo patronal, bolsillo y puestos del IMSS · Auditavisión | auditorias.py | 157 | 0 | 8 | 4 | 5 |
+| `planisferio-ficha-auditoria-enciclomedia.html` | Programa Enciclomedia · Auditoría en imágenes · Auditavisión | auditorias.py | 157 | 0 | 6 | 3 | 2 |
+| `planisferio-ficha-auditoria-estela-luz.html` | Estela de Luz (Bicentenario) · Auditavisión | auditorias.py | 157 | 0 | 5 | 3 | 3 |
+| `planisferio-ficha-auditoria-farac-carretero.html` | FARAC (Rescate Carretero de 1997) · Auditavisión | auditorias.py | 157 | 0 | 5 | 4 | 2 |
+| `planisferio-ficha-auditoria-fertinal.html` | Compra de Grupo Fertinal · Auditoría en imágenes · Auditavisión | auditorias.py | 157 | 0 | 7 | 2 | 2 |
+| `planisferio-ficha-auditoria-fobaproa.html` | FOBAPROA / IPAB (Rescate Bancario de 1998) · Auditavisión | auditorias.py | 157 | 0 | 5 | 4 | 2 |
+| `planisferio-ficha-auditoria-fraude-mexico.html` | El fraude en México: víctimas y carpetas · Auditavisión | auditorias.py | 157 | 0 | 6 | 3 | 3 |
+| `planisferio-ficha-auditoria-fraudes-financieros-condusef.html` | Fraudes financieros y bancarios: lo que estima el INEGI y lo que falta de la CONDUSEF · Auditavisión | auditorias.py | 157 | 0 | 8 | 2 | 4 |
+| `planisferio-ficha-auditoria-guaymas-gas.html` | Guaymas y la Gaceta Parlamentaria: el proyecto de gas y su revisión ambiental · Auditavisión | auditorias.py | 157 | 0 | 5 | 3 | 3 |
+| `planisferio-ficha-auditoria-huachicol-fiscal.html` | Huachicol fiscal: el impuesto que no entra · Auditavisión | auditorias.py | 157 | 0 | 3 | 3 | 3 |
+| `planisferio-ficha-auditoria-impuesto-predial-mexico.html` | El impuesto predial en México: municipios frente a frente · Auditavisión | auditorias.py | 157 | 0 | 2 | 9 | 4 |
+| `planisferio-ficha-auditoria-imss-bienestar-proveedores.html` | El IMSS-Bienestar y sus proveedores · Auditavisión | auditorias.py | 157 | 0 | 3 | 5 | 3 |
+| `planisferio-ficha-auditoria-imss-viabilidad-2035.html` | El IMSS y su viabilidad: lo guardado frente al pasivo laboral · Auditavisión | auditorias.py | 157 | 0 | 7 | 4 | 4 |
+| `planisferio-ficha-auditoria-ine-contratos.html` | El INE: su presupuesto, lo auditado y los contratos en revisión · Auditavisión | auditorias.py | 157 | 0 | 5 | 2 | 3 |
+| `planisferio-ficha-auditoria-inversion-megaobras.html` | Inversión en megaobras y rescates: 11 obras, 2 rescates y 6 sexenios · Auditavisión | auditorias.py | 157 | 0 | 2 | 6 | 3 |
+| `planisferio-ficha-auditoria-lego-cienega.html` | Ciénega de Flores: el dinero público alrededor de LEGO · Auditavisión | auditorias.py | 157 | 0 | 3 | 4 | 2 |
+| `planisferio-ficha-auditoria-medicamentos-imss.html` | Compras de medicamentos y contratos del sector salud · Auditavisión | auditorias.py | 157 | 0 | 5 | 3 | 3 |
+| `planisferio-ficha-auditoria-megafarmacia.html` | Megafarmacia del Bienestar (Huehuetoca) · Auditavisión | auditorias.py | 157 | 0 | 5 | 3 | 2 |
+| `planisferio-ficha-auditoria-multas-recargos-fiscales-2027.html` | Multas, recargos y mitos fiscales: lo que dice el texto oficial · Auditavisión | auditorias.py | 157 | 0 | 7 | 4 | 5 |
+| `planisferio-ficha-auditoria-nepotismo-conflictos-interes.html` | Nepotismo y conflictos de interés: qué prohíbe la ley y qué revisa la ASF · Auditavisión | auditorias.py | 157 | 0 | 6 | 3 | 4 |
+| `planisferio-ficha-auditoria-nomina-aguinaldo-isr.html` | Tu nómina, el aguinaldo y el ISR: la cuenta pieza por pieza · Auditavisión | auditorias.py | 157 | 0 | 4 | 6 | 5 |
+| `planisferio-ficha-auditoria-obras-alerta-ambiental.html` | Obras con alerta ambiental: quién las paga y quién vigila · Auditavisión | auditorias.py | 157 | 0 | 4 | 7 | 4 |
+| `planisferio-ficha-auditoria-pemex-cfe-erario.html` | Pemex y la CFE frente al erario: presupuesto, deuda y apoyos · Auditavisión | auditorias.py | 157 | 0 | 9 | 3 | 4 |
+| `planisferio-ficha-auditoria-poder-judicial-cuentas.html` | El Poder Judicial: presupuesto, fideicomisos y cuentas · Auditavisión | auditorias.py | 157 | 0 | 5 | 7 | 3 |
+| `planisferio-ficha-auditoria-programas-sociales-2027.html` | Programas sociales: lo gastado, lo aprobado y lo propuesto · Auditavisión | auditorias.py | 157 | 0 | 6 | 3 | 5 |
+| `planisferio-ficha-auditoria-publicidad-oficial.html` | Publicidad oficial en los contratos públicos · Auditavisión | auditorias.py | 157 | 0 | 2 | 6 | 3 |
+| `planisferio-ficha-auditoria-ramo-33.html` | Ramo 33: el dinero para estados y municipios · Auditavisión | auditorias.py | 157 | 0 | 5 | 2 | 2 |
+| `planisferio-ficha-auditoria-refineria-tula.html` | Refinería Bicentenario en Tula (Barda Perimetral) · Auditavisión | auditorias.py | 157 | 0 | 5 | 4 | 2 |
+| `planisferio-ficha-auditoria-reforma-fiscal-2027.html` | Reforma fiscal y Paquete Económico 2027 · Auditavisión | auditorias.py | 157 | 0 | 8 | 2 | 3 |
+| `planisferio-ficha-auditoria-riesgo-penal-compliance.html` | Empresas ante la ley penal: EFOS/EDOS, lavado y compliance · Auditavisión | auditorias.py | 157 | 0 | 8 | 3 | 4 |
+| `planisferio-ficha-auditoria-salario-recaudacion.html` | Salario mínimo y quién paga los impuestos · Auditavisión | auditorias.py | 157 | 0 | 6 | 3 | 3 |
+| `planisferio-ficha-auditoria-seguridad-guardia-nacional.html` | El presupuesto de seguridad y la Guardia Nacional frente a la incidencia delictiva · Auditavisión | auditorias.py | 157 | 0 | 8 | 4 | 4 |
+| `planisferio-ficha-auditoria-seguro-popular.html` | Seguro Popular: 53.5 millones de afiliados y lo que pasó después · Auditavisión | auditorias.py | 157 | 0 | 7 | 3 | 3 |
+| `planisferio-ficha-auditoria-semaforo-deuda-estados.html` | Semáforo de deuda en estados y municipios · Auditavisión | auditorias.py | 157 | 0 | 5 | 7 | 3 |
+| `planisferio-ficha-auditoria-tren-maya.html` | Tren Maya · Auditoría en imágenes · Auditavisión | auditorias.py | 157 | 0 | 3 | 4 | 2 |
+| `planisferio-ficha-auditoria-tren-toluca.html` | Tren Interurbano México-Toluca «El Insurgente» · Auditavisión | auditorias.py | 157 | 0 | 3 | 5 | 2 |
+| `planisferio-ficha-auditoria-universidades-becas-asf.html` | Universidades públicas, becas y lo que observó la ASF · Auditavisión | auditorias.py | 157 | 0 | 9 | 2 | 5 |
 | `planisferio-ficha-aviso-de-privacidad.html` | Aviso de privacidad · Auditavisión | apartados.py | 50 | 0 | 2 | 1 | 1 |
 | `planisferio-ficha-comunidad-erratas.html` | Fe de erratas · Auditavisión | apartados.py | 60 | 0 | 1 | 1 | 1 |
 | `planisferio-ficha-comunidad-tema.html` | Un tema que deberíamos investigar · Auditavisión | apartados.py | 56 | 0 | 1 | 1 | 1 |
@@ -651,6 +655,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-ficha-expediente-deuda-soberana.html` | Expediente: Los intereses de la deuda pública · Auditavisión | apartados.py | 64 | 0 | 2 | 3 | 2 |
 | `planisferio-ficha-expediente-dos-bocas.html` | Expediente: Refinería Olmeca (Dos Bocas) · Auditavisión | apartados.py | 74 | 0 | 2 | 4 | 4 |
 | `planisferio-ficha-expediente-elecciones-2027-dinero.html` | Expediente: El dinero de las elecciones: el INE, los partidos y las reglas · Auditavisión | apartados.py | 66 | 0 | 6 | 2 | 7 |
+| `planisferio-ficha-expediente-empleo-formal-costo-patronal.html` | Expediente: Empleo formal en México: costo patronal, bolsillo y puestos del IMSS · Auditavisión | apartados.py | 66 | 0 | 7 | 3 | 7 |
 | `planisferio-ficha-expediente-enciclomedia.html` | Expediente: Programa Enciclomedia · Auditavisión | apartados.py | 62 | 0 | 5 | 2 | 1 |
 | `planisferio-ficha-expediente-estela-luz.html` | Expediente: Estela de Luz (Bicentenario) · Auditavisión | apartados.py | 64 | 0 | 4 | 2 | 3 |
 | `planisferio-ficha-expediente-farac-carretero.html` | Expediente: FARAC (Rescate Carretero de 1997) · Auditavisión | apartados.py | 62 | 0 | 4 | 3 | 1 |
@@ -686,7 +691,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-ficha-expediente-tren-maya.html` | Expediente: Tren Maya · Auditavisión | apartados.py | 71 | 0 | 2 | 3 | 2 |
 | `planisferio-ficha-expediente-tren-toluca.html` | Expediente: Tren Interurbano México-Toluca «El Insurgente» · Auditavisión | apartados.py | 65 | 0 | 2 | 4 | 2 |
 | `planisferio-ficha-expediente-universidades-becas-asf.html` | Expediente: Universidades públicas, becas y lo que observó la ASF · Auditavisión | apartados.py | 66 | 0 | 8 | 1 | 7 |
-| `planisferio-ficha-expedientes-investigacion.html` | Centro de Investigaciones · Auditavisión | apartados.py | 377 | 0 | 1 | 1 | 1 |
+| `planisferio-ficha-expedientes-investigacion.html` | Centro de Investigaciones · Auditavisión | apartados.py | 383 | 0 | 1 | 1 | 1 |
 | `planisferio-ficha-fuentes-oficiales.html` | Referencias · Auditavisión | apartados.py | 55 | 0 | 1 | 1 | 1 |
 | `planisferio-ficha-glosario.html` | Diccionario · Auditavisión | apartados.py | 55 | 0 | 1 | 1 | 1 |
 | `planisferio-ficha-marco-legal.html` | Marco Legal Hacendario · Auditavisión | apartados.py | 58 | 0 | 31 | 4 | 1 |
@@ -1048,7 +1053,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `servicio-radiografia.html` | Radiografía de tu municipio o de tu estado · Auditavisión | apartados.py | 113 | 0 | 1 | 1 | 1 |
 | `servicio-revision.html` | Revisión documental puntual · Auditavisión | apartados.py | 105 | 0 | 1 | 1 | 1 |
 | `servicio-seguimiento.html` | Vigía y seguimiento periódico · Auditavisión | apartados.py | 126 | 0 | 3 | 6 | 1 |
-| `servicio-simulacion.html` | Simulación de tu caso · Auditavisión | apartados.py | 125 | 0 | 1 | 1 | 1 |
+| `servicio-simulacion.html` | Simulación de tu caso · Auditavisión | apartados.py | 126 | 0 | 1 | 1 | 1 |
 | `servicio-temporada.html` | Licencia de temporada para redacciones · Auditavisión | apartados.py | 106 | 0 | 1 | 1 | 1 |
 | `servicios-calendario.html` | Calendario · Auditavisión | apartados.py | 56 | 0 | 1 | 1 | 1 |
 | `servicios-catalogo.html` | Catálogo · Auditavisión | apartados.py | 130 | 0 | 1 | 1 | 1 |
@@ -1062,7 +1067,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `servicios-respuesta.html` | La respuesta completa · Auditavisión | apartados.py | 49 | 0 | 1 | 1 | 1 |
 | `servicios-revisa.html` | El Inspector de tu servicio · Auditavisión | apartados.py | 49 | 0 | 1 | 1 | 1 |
 | `servicios-tu-perfil.html` | Tu perfil · Auditavisión | apartados.py | 126 | 0 | 1 | 1 | 1 |
-| `servicios.html` | Servicios de investigación · Auditavisión | apartados.py | 161 | 0 | 7 | 2 | 1 |
+| `servicios.html` | Servicios de investigación · Auditavisión | apartados.py | 162 | 0 | 7 | 2 | 1 |
 | `sigue-el-dinero.html` | Números · Auditavisión | apartados.py | 51 | 0 | 1 | 1 | 1 |
 | `simulador-presupuesto.html` | Reparte el presupuesto · Auditavisión | apartados.py | 52 | 0 | 1 | 1 | 1 |
 
@@ -1116,7 +1121,7 @@ Se abren con `index.html?ir=…`. Cada uno es candidato a mudarse a su propia p�
 
 ## Registro de pendientes
 
-177 fichas, cada una con su porqué, su responsable y su enlace oficial.
+179 fichas, cada una con su porqué, su responsable y su enlace oficial.
 
 ## Bóveda de evidencias
 
