@@ -474,6 +474,10 @@ def recolectar():
     import dimension_electoral
     for x in dimension_electoral.pendientes():
         out.append(e(x['id'], x['tema'], x['que'], x['porque'], x['responsable'], x['enlace'], x['enlace_txt'], x['aparece']))
+    # La dimensión de economía y energía del Planisferio (Ronda 102).
+    import dimension_economia
+    for x in dimension_economia.pendientes():
+        out.append(e(x['id'], x['tema'], x['que'], x['porque'], x['responsable'], x['enlace'], x['enlace_txt'], x['aparece']))
     # La dimensión de educación del Planisferio (Ronda 101).
     import dimension_educacion
     for x in dimension_educacion.pendientes():

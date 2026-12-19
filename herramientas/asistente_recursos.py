@@ -166,6 +166,10 @@ RECURSOS = [
     ('pl-electoral', '🗳️', 'Ver lo que se elige en el Planisferio', 'Los cargos locales que se eligen en los 32 estados, en el Planisferio', 'planisferio.html?d=electoral',
      'planisferio.html?d=electoral&e=%s', 'mapa',
      'elecciones eleccion electoral gubernatura gubernaturas cargos locales ayuntamientos regidurias jornada votar vota planisferio mapa'),
+    # Ronda 102: la dimensión de economía y energía, el ITAEE del INEGI por entidad.
+    ('pl-economia', '📈', 'Ver la actividad económica en el Planisferio', 'La actividad económica de los 32 estados, por trimestre y por sector, en el Planisferio', 'planisferio.html?d=economia',
+     'planisferio.html?d=economia&e=%s', 'mapa',
+     'economia actividad economica crecimiento economico itaee sectores industria energia planisferio mapa'),
     # Ronda 101: la dimensión de educación, el rezago educativo y el Rezago Social del INEGI por entidad.
     ('pl-educacion', '🎓', 'Ver la educación y el rezago social en el Planisferio', 'El rezago educativo y el rezago social de los 32 estados, en el Planisferio', 'planisferio.html?d=educacion',
      'planisferio.html?d=educacion&e=%s', 'mapa',

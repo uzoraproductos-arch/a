@@ -11,7 +11,7 @@
 
   var SEG = 31536000;
   // Cada tema del portal vive en su página (04-11-2026): planisferio-<clave>-<tema>.html.
-  var TEMAS = ['ambiental', 'presupuestos', 'deuda', 'inversion', 'legislativa', 'judicial', 'salud', 'social', 'administracion', 'penal', 'electoral', 'vivienda', 'laboral', 'educacion', 'leyes', 'dimensiones'];
+  var TEMAS = ['ambiental', 'presupuestos', 'deuda', 'inversion', 'legislativa', 'judicial', 'salud', 'social', 'administracion', 'penal', 'electoral', 'vivienda', 'laboral', 'educacion', 'economia', 'leyes', 'dimensiones'];
   function sub(e, d) { return e.p.replace(/\.html$/, '-' + (d === 'financiera' ? 'presupuestos' : d) + '.html'); }
   (function () {
     // Una liga vieja a un tema del portal (planisferio-jal.html#deuda) lleva a su página.
@@ -533,6 +533,20 @@
         '<a class="pl-ficha-ir" href="' + esc(sub(e, 'educacion')) + '">Ver su educación y su rezago social en su portal ➔</a>' +
         (fijo ? '' : '<p class="pl-ficha-pista">Toca la entidad para fijarla; tócala otra vez para entrar.</p>');
     }
+    /* Ronda 102 · Su economía y su energía (dimension_economia.py): el ITAEE del INEGI por entidad. */
+    function economia(e, fijo) {
+      var d = function (id, nom) {
+        var l = lenteDe(id);
+        return '<dt data-l="' + id + '">' + nom + '</dt><dd><b class="num-tabular">' + fmt(e[id], l) + '</b> ' + chip(l.est) + '</dd>';
+      };
+      ficha.innerHTML = '<h3>' + esc(e.n) + '</h3><p class="pl-ficha-sub">Actividad económica · INEGI, ITAEE</p><dl class="pl-ficha-dl">' +
+        d('ecoAn', 'Variación anual (desestacionalizada)') + d('ecoTr', 'Variación trimestral (desestacionalizada)') +
+        d('ecoOr', 'Variación anual (cifras originales)') + d('ecoCt', 'Contribución a la variación nacional (puntos)') +
+        d('ecoPri', 'Actividades primarias') + d('ecoSec', 'Actividades secundarias') + d('ecoTer', 'Actividades terciarias') + '</dl>' +
+        '<p class="pl-ficha-mun pl-ficha-gen">Cifras preliminares de tendencia: no dicen el tamaño de la economía ni califican a un gobierno. La energía va dentro de las actividades secundarias. No es una recomendación de inversión.</p>' +
+        '<a class="pl-ficha-ir" href="' + esc(sub(e, 'economia')) + '">Ver su economía y su energía en su portal ➔</a>' +
+        (fijo ? '' : '<p class="pl-ficha-pista">Toca la entidad para fijarla; tócala otra vez para entrar.</p>');
+    }
     /* Todas las fichas llevan su estado de cuenta y de resultados (04-11-2026). */
     function cuentas(e) {
       ficha.insertAdjacentHTML('beforeend', '<a class="pl-ficha-ir" href="herramienta-inspector-entes.html#ente=estatal:' + esc(e.a) + '">🏢 Su estado de cuenta y de resultados ➔</a>');
@@ -633,6 +647,7 @@
       if (dimP === 'vivienda') { vivienda(e, fijo); return; }
       if (dimP === 'laboral') { laboral(e, fijo); return; }
       if (dimP === 'educacion') { educacion(e, fijo); return; }
+      if (dimP === 'economia') { economia(e, fijo); return; }
       if (dimP === 'ambiental') { ambiental(e, fijo); return; }
       if (dimP === 'judicial') { judicial(e, fijo); return; }
       if (dimP === 'salud') { salud(e, fijo); return; }

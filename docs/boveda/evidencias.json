@@ -4869,6 +4869,18 @@
    "http": 200,
    "copiado": "2026-12-19"
   },
+  "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/itaee/itaee2026_10.pdf": {
+   "primera_vez": "2026-12-19",
+   "historial": [],
+   "usos": [],
+   "consultado": "2026-12-19",
+   "estado": "copiado",
+   "sha256": "71f5a72c8376c3c039901b992c1687bad10c804584b103d1433ce4ddb67f3aa7",
+   "bytes": 383154,
+   "tipo": "application/pdf",
+   "http": 200,
+   "copiado": "2026-12-19"
+  },
   "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rs/RS2026_RR.pdf": {
    "primera_vez": "2026-12-19",
    "historial": [],

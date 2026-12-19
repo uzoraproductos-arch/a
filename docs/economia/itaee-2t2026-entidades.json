@@ -1,0 +1,51 @@
+{
+  "fuente": {
+    "nombre": "INEGI · Indicador Trimestral de la Actividad Económica Estatal (ITAEE), Boletín de Indicador 640/26, 2do trimestre de 2026 (Cuadro 1 y Gráficas 2 a 5)",
+    "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/itaee/itaee2026_10.pdf",
+    "publicado": "2026-10-29",
+    "consultado": "2026-12-17",
+    "corte": "2do trimestre de 2026 (cifras preliminares)",
+    "archivo": "investigaciones/economia/inegi-itaee-2t2026.pdf",
+    "sha256": "71f5a72c8376c3c039901b992c1687bad10c804584b103d1433ce4ddb67f3aa7"
+  },
+  "nacional": {
+    "var_anual_orig": 2.0,
+    "prim": 4.8,
+    "sec": 1.1,
+    "terc": 2.3
+  },
+  "entidades": [
+    {"nombre": "Aguascalientes", "var_trim": 1.4, "var_anual_desest": -1.2, "var_anual_orig": -0.8, "contrib": -0.01, "prim": -13.0, "sec": -4.4, "terc": 3.7},
+    {"nombre": "Baja California", "var_trim": 1.2, "var_anual_desest": -0.3, "var_anual_orig": -0.2, "contrib": -0.01, "prim": -2.6, "sec": -2.8, "terc": 2.4},
+    {"nombre": "Baja California Sur", "var_trim": 1.3, "var_anual_desest": 2.9, "var_anual_orig": 2.8, "contrib": 0.02, "prim": 86.9, "sec": -9.3, "terc": 2.9},
+    {"nombre": "Campeche", "var_trim": 0.9, "var_anual_desest": -2.4, "var_anual_orig": -2.4, "contrib": -0.04, "prim": 55.3, "sec": -4.2, "terc": 1.5},
+    {"nombre": "Coahuila de Zaragoza", "var_trim": 3.2, "var_anual_desest": -1.1, "var_anual_orig": -1.0, "contrib": -0.03, "prim": 8.5, "sec": -5.0, "terc": 3.5},
+    {"nombre": "Colima", "var_trim": 1.3, "var_anual_desest": 5.8, "var_anual_orig": 5.8, "contrib": 0.04, "prim": -8.1, "sec": 10.7, "terc": 5.4},
+    {"nombre": "Chiapas", "var_trim": 1.5, "var_anual_desest": 3.2, "var_anual_orig": 3.3, "contrib": 0.05, "prim": 2.8, "sec": 3.6, "terc": 3.3},
+    {"nombre": "Chihuahua", "var_trim": 2.0, "var_anual_desest": 0.8, "var_anual_orig": 0.8, "contrib": 0.03, "prim": 11.3, "sec": -2.7, "terc": 2.8},
+    {"nombre": "Ciudad de México", "var_trim": 2.7, "var_anual_desest": 2.3, "var_anual_orig": 2.4, "contrib": 0.37, "prim": -10.8, "sec": 0.5, "terc": 2.6},
+    {"nombre": "Durango", "var_trim": 0.5, "var_anual_desest": 0.3, "var_anual_orig": 0.3, "contrib": 0.00, "prim": 2.1, "sec": -4.4, "terc": 3.6},
+    {"nombre": "Guanajuato", "var_trim": 1.1, "var_anual_desest": 0.0, "var_anual_orig": 0.4, "contrib": 0.02, "prim": -7.7, "sec": -0.5, "terc": 2.0},
+    {"nombre": "Guerrero", "var_trim": 1.3, "var_anual_desest": 2.7, "var_anual_orig": 2.7, "contrib": 0.03, "prim": -1.6, "sec": 2.4, "terc": 3.0},
+    {"nombre": "Hidalgo", "var_trim": 2.1, "var_anual_desest": 8.5, "var_anual_orig": 9.5, "contrib": 0.17, "prim": 7.8, "sec": 19.1, "terc": 3.2},
+    {"nombre": "Jalisco", "var_trim": 3.2, "var_anual_desest": 2.2, "var_anual_orig": 2.4, "contrib": 0.17, "prim": 19.3, "sec": 1.4, "terc": 1.6},
+    {"nombre": "México", "var_trim": 1.2, "var_anual_desest": 3.5, "var_anual_orig": 3.7, "contrib": 0.34, "prim": 4.6, "sec": 8.2, "terc": 2.0},
+    {"nombre": "Michoacán de Ocampo", "var_trim": 1.2, "var_anual_desest": 0.7, "var_anual_orig": 0.8, "contrib": 0.02, "prim": -5.4, "sec": 3.4, "terc": 1.6},
+    {"nombre": "Morelos", "var_trim": -2.0, "var_anual_desest": -5.8, "var_anual_orig": -5.7, "contrib": -0.06, "prim": -38.6, "sec": -19.8, "terc": 2.5},
+    {"nombre": "Nayarit", "var_trim": -2.5, "var_anual_desest": -0.6, "var_anual_orig": -0.9, "contrib": -0.01, "prim": -33.9, "sec": 7.0, "terc": -0.1},
+    {"nombre": "Nuevo León", "var_trim": 1.3, "var_anual_desest": 1.9, "var_anual_orig": 2.0, "contrib": 0.16, "prim": 3.5, "sec": 2.1, "terc": 1.9},
+    {"nombre": "Oaxaca", "var_trim": 3.0, "var_anual_desest": 3.9, "var_anual_orig": 3.8, "contrib": 0.07, "prim": -5.1, "sec": 5.7, "terc": 3.3},
+    {"nombre": "Puebla", "var_trim": -2.3, "var_anual_desest": -2.3, "var_anual_orig": -1.6, "contrib": -0.06, "prim": -4.3, "sec": -6.3, "terc": 1.3},
+    {"nombre": "Querétaro", "var_trim": 1.3, "var_anual_desest": 1.6, "var_anual_orig": 2.0, "contrib": 0.05, "prim": 7.6, "sec": 0.5, "terc": 2.9},
+    {"nombre": "Quintana Roo", "var_trim": -0.4, "var_anual_desest": -3.7, "var_anual_orig": -3.5, "contrib": -0.05, "prim": -13.0, "sec": -20.6, "terc": -0.8},
+    {"nombre": "San Luis Potosí", "var_trim": 3.6, "var_anual_desest": 1.6, "var_anual_orig": 1.9, "contrib": 0.04, "prim": 13.3, "sec": 0.2, "terc": 2.6},
+    {"nombre": "Sinaloa", "var_trim": 2.3, "var_anual_desest": 4.8, "var_anual_orig": 5.0, "contrib": 0.10, "prim": 23.5, "sec": 4.1, "terc": 3.3},
+    {"nombre": "Sonora", "var_trim": 0.3, "var_anual_desest": 1.5, "var_anual_orig": 2.3, "contrib": 0.08, "prim": 7.9, "sec": 0.9, "terc": 3.0},
+    {"nombre": "Tabasco", "var_trim": 0.1, "var_anual_desest": 3.3, "var_anual_orig": 3.3, "contrib": 0.07, "prim": -0.1, "sec": 3.5, "terc": 3.1},
+    {"nombre": "Tamaulipas", "var_trim": 1.4, "var_anual_desest": 4.3, "var_anual_orig": 4.4, "contrib": 0.14, "prim": 19.8, "sec": 6.6, "terc": 2.1},
+    {"nombre": "Tlaxcala", "var_trim": 0.2, "var_anual_desest": 2.2, "var_anual_orig": 2.1, "contrib": 0.01, "prim": 11.4, "sec": 3.0, "terc": 1.0},
+    {"nombre": "Veracruz de Ignacio de la Llave", "var_trim": 3.6, "var_anual_desest": 5.1, "var_anual_orig": 5.1, "contrib": 0.21, "prim": 12.7, "sec": 9.3, "terc": 2.4},
+    {"nombre": "Yucatán", "var_trim": 1.8, "var_anual_desest": 4.2, "var_anual_orig": 4.3, "contrib": 0.07, "prim": -0.8, "sec": 7.8, "terc": 3.2},
+    {"nombre": "Zacatecas", "var_trim": 1.4, "var_anual_desest": 2.5, "var_anual_orig": 2.5, "contrib": 0.02, "prim": 17.3, "sec": 0.4, "terc": 1.9}
+  ]
+}

@@ -311,6 +311,7 @@ def _mas():
     pred = cc_predial.MUNICIPIOS
     nent = len({m['ent'] for m in pred})
     ofac = sum(1 for r in I['r'] if r[0] == 'ofac')
+    import planisferio as _pl
     return [
         ('sancionados', len(S['r']), 'empresas proveedoras y contratistas sancionadas, con su expediente',
          'personas morales del Directorio al %s (las personas físicas solo se cuentan)' % S['corte'], S['fuente'], S['url'], 'herramienta-inspector-padron.html'),
@@ -329,6 +330,9 @@ def _mas():
         ('ofac-onu', len(I['r']), 'registros de las listas de sanciones de la OFAC y la ONU',
          '%s de la OFAC y %s de la ONU, en sanciones-int.js' % (format(ofac, ','), format(len(I['r']) - ofac, ',')), 'OFAC (EE. UU.) y Consejo de Seguridad de la ONU',
          'https://sanctionslist.ofac.treas.gov/', 'herramienta-inspector-padron.html'),
+        # Ronda 102: las dimensiones del Planisferio y sus lentes, contadas de planisferio.py (nunca escritas).
+        ('dimensiones', len(_pl.DIMENSIONES), 'dimensiones del Planisferio, cada una con su mapa de las 32 entidades',
+         'dimensiones de planisferio.py, con %d lentes del mapa entre todas' % len(_pl.LENTES), 'Planisferio de Auditavisión', 'planisferio.html', 'planisferio.html'),
     ]
 
 
