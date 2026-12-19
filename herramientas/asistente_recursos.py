@@ -166,6 +166,10 @@ RECURSOS = [
     ('pl-electoral', '🗳️', 'Ver lo que se elige en el Planisferio', 'Los cargos locales que se eligen en los 32 estados, en el Planisferio', 'planisferio.html?d=electoral',
      'planisferio.html?d=electoral&e=%s', 'mapa',
      'elecciones eleccion electoral gubernatura gubernaturas cargos locales ayuntamientos regidurias jornada votar vota planisferio mapa'),
+    # Ronda 101: la dimensión de educación, el rezago educativo y el Rezago Social del INEGI por entidad.
+    ('pl-educacion', '🎓', 'Ver la educación y el rezago social en el Planisferio', 'El rezago educativo y el rezago social de los 32 estados, en el Planisferio', 'planisferio.html?d=educacion',
+     'planisferio.html?d=educacion&e=%s', 'mapa',
+     'educacion rezago educativo rezago social analfabetismo escolaridad escuela planisferio mapa'),
     # Ronda 99M: la dimensión laboral, la ENOE del INEGI por entidad.
     ('pl-laboral', '👷', 'Ver el empleo y la informalidad en el Planisferio', 'El empleo, la desocupación y la informalidad de los 32 estados, en el Planisferio', 'planisferio.html?d=laboral',
      'planisferio.html?d=laboral&e=%s', 'mapa',

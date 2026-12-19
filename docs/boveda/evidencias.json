@@ -4869,6 +4869,18 @@
    "http": 200,
    "copiado": "2026-12-19"
   },
+  "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rs/RS2026_RR.pdf": {
+   "primera_vez": "2026-12-19",
+   "historial": [],
+   "usos": [],
+   "consultado": "2026-12-19",
+   "estado": "copiado",
+   "sha256": "040eb163d676505c7b0f139159f005bbdf4b9f42969f9034130b540870f38ab1",
+   "bytes": 1175246,
+   "tipo": "application/pdf",
+   "http": 200,
+   "copiado": "2026-12-19"
+  },
   "https://www.inegi.org.mx/programas/cnijf/": {
    "primera_vez": "2026-10-27",
    "historial": [],

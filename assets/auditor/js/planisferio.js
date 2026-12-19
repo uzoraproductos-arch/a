@@ -11,7 +11,7 @@
 
   var SEG = 31536000;
   // Cada tema del portal vive en su página (04-11-2026): planisferio-<clave>-<tema>.html.
-  var TEMAS = ['ambiental', 'presupuestos', 'deuda', 'inversion', 'legislativa', 'judicial', 'salud', 'social', 'administracion', 'penal', 'electoral', 'vivienda', 'laboral', 'leyes', 'dimensiones'];
+  var TEMAS = ['ambiental', 'presupuestos', 'deuda', 'inversion', 'legislativa', 'judicial', 'salud', 'social', 'administracion', 'penal', 'electoral', 'vivienda', 'laboral', 'educacion', 'leyes', 'dimensiones'];
   function sub(e, d) { return e.p.replace(/\.html$/, '-' + (d === 'financiera' ? 'presupuestos' : d) + '.html'); }
   (function () {
     // Una liga vieja a un tema del portal (planisferio-jal.html#deuda) lleva a su página.
@@ -128,6 +128,7 @@
       if (l.fmt === 'hm3') return num(v, 1) + ' hm³';
       if (l.fmt === 't') return num(v, 0) + ' t';
       if (l.fmt === 'dec2') return num(v, 2);
+      if (l.fmt === 'dec3') return num(v, 3);
       if (l.fmt === 'dec1') return num(v, 1);
       return mdp(v);
     }
@@ -517,6 +518,21 @@
         '<a class="pl-ficha-ir" href="' + esc(sub(e, 'laboral')) + '">Ver su empleo y su informalidad en su portal ➔</a>' +
         (fijo ? '' : '<p class="pl-ficha-pista">Toca la entidad para fijarla; tócala otra vez para entrar.</p>');
     }
+    /* Ronda 101 · Su educación y su rezago social (dimension_educacion.py): dos mediciones del INEGI que no se mezclan. */
+    function educacion(e, fijo) {
+      var d = function (id, nom) {
+        var l = lenteDe(id);
+        return '<dt data-l="' + id + '">' + nom + '</dt><dd><b class="num-tabular">' + fmt(e[id], l) + '</b> ' + chip(l.est) + '</dd>';
+      };
+      ficha.innerHTML = '<h3>' + esc(e.n) + '</h3><p class="pl-ficha-sub">Educación y rezago social · INEGI</p><dl class="pl-ficha-dl">' +
+        d('eduRez', 'Carencia por rezago educativo · 2024') +
+        '<dt>Grado de Rezago Social · 2025</dt><dd><b>' + esc(e.edu.grs) + '</b> ' + chip('oficial') + '</dd>' +
+        '<dt>Lugar entre las 32 (1 = mayor rezago)</dt><dd><b class="num-tabular">' + num(e.edu.lug, 0) + '</b> ' + chip('oficial') + '</dd>' +
+        d('eduIrs', 'Índice de Rezago Social · 2025') + '</dl>' +
+        '<p class="pl-ficha-mun pl-ficha-gen">Son dos mediciones distintas y no se mezclan. El Rezago Social resume once indicadores (tres de educación): no mide la escuela ni la pobreza, y no califica a ningún gobierno.</p>' +
+        '<a class="pl-ficha-ir" href="' + esc(sub(e, 'educacion')) + '">Ver su educación y su rezago social en su portal ➔</a>' +
+        (fijo ? '' : '<p class="pl-ficha-pista">Toca la entidad para fijarla; tócala otra vez para entrar.</p>');
+    }
     /* Todas las fichas llevan su estado de cuenta y de resultados (04-11-2026). */
     function cuentas(e) {
       ficha.insertAdjacentHTML('beforeend', '<a class="pl-ficha-ir" href="herramienta-inspector-entes.html#ente=estatal:' + esc(e.a) + '">🏢 Su estado de cuenta y de resultados ➔</a>');
@@ -616,6 +632,7 @@
       if (dimP === 'electoral') { electoral(e, fijo); return; }
       if (dimP === 'vivienda') { vivienda(e, fijo); return; }
       if (dimP === 'laboral') { laboral(e, fijo); return; }
+      if (dimP === 'educacion') { educacion(e, fijo); return; }
       if (dimP === 'ambiental') { ambiental(e, fijo); return; }
       if (dimP === 'judicial') { judicial(e, fijo); return; }
       if (dimP === 'salud') { salud(e, fijo); return; }

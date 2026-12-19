@@ -3570,6 +3570,7 @@
     /* El IMSS y el ISSSTE de un estado (03-11-2026): «¿qué estado tiene menos camas del IMSS?» no es la columna del IMSS. */
     var sae = charla && charla.saludEstado && charla.saludEstado(q);
     if (sae) return sae;
+    var sed = charla && charla.educacion && charla.educacion(q); if (sed) return sed;   /* Ronda 101: antes que la social, que también oye «rezago educativo» */
     var sso = charla && charla.social && charla.social(q); if (sso) return sso;
     var ssa = charla && charla.sda && charla.sda(q); if (ssa) return ssa;
     var svi = charla && charla.vivienda && charla.vivienda(q); if (svi) return svi;

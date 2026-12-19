@@ -48,7 +48,7 @@ MODOS = {
     'mano': ('✋', 'Se integra a mano', 'La dependencia la publica en un PDF, un Excel o detrás de un botón: se baja, se corre su script '
              '(que guarda la huella y se detiene si no cuadra) y se publica.'),
 }
-CADA = {'semanal': 7, 'mensual': 31, 'trimestral': 92, 'semestral': 183, 'anual': 366, 'bienal': 731}
+CADA = {'semanal': 7, 'mensual': 31, 'trimestral': 92, 'semestral': 183, 'anual': 366, 'bienal': 731, 'quinquenal': 1827}
 
 
 def _lee(ruta, patron, tope=6000):
@@ -200,6 +200,12 @@ FUENTES = [
      'modo': 'mano', 'script': 'dimension_laboral.py', 'datos': 'docs/laboral/enoe-3t2026-entidades.json',
      'corte': lambda: _lee('docs/laboral/enoe-3t2026-entidades.json', r'"corte": "([^"]+)"', 3000), 'revisar': '2027-02-25',
      'url': 'https://www.inegi.org.mx/programas/enoe/15ymas/'},
+    # Ronda 101: el Rezago Social por entidad, para la dimensión de educación del Planisferio.
+    {'id': 'inegi-rezago-social', 'que': 'Índice y Grado de Rezago Social por entidad', 'quien': 'INEGI',
+     'cada': 'quinquenal', 'publica': 'El INEGI lo genera cada cinco años, con el Censo o la Encuesta Intercensal; hasta 2020 lo generó el CONEVAL.',
+     'modo': 'mano', 'script': 'dimension_educacion.py', 'datos': 'docs/educacion/rezago-social-2025-entidades.json',
+     'corte': lambda: _lee('docs/educacion/rezago-social-2025-entidades.json', r'"corte": "([^"]+)"', 3000), 'revisar': '2031-12-15',
+     'url': 'https://www.inegi.org.mx/programas/rs/2025/'},
     {'id': 'sesnsp', 'que': 'Carpetas de investigación por fraude, por estado', 'quien': 'SESNSP',
      'cada': 'mensual', 'publica': 'El Secretariado publica sus datos abiertos de incidencia cada mes, alrededor del día 20.',
      'modo': 'mano', 'script': 'anclar_sesnsp_fraude.py', 'datos': 'docs/seguridad/sesnsp-fraude-estatal.json',
