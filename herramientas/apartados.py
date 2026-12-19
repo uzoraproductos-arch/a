@@ -1459,7 +1459,7 @@ def herramienta_asistente(bloque):
         'entrada': '<b>%s.</b> %s' % (ASISTENTE[2], ASISTENTE[3]),
         'fondo': FOTO_AUDITOR, 'rubro': rubro, 'foto_clase': 'foto-auditor',
         # Ronda 21 (25-11-2026, diseño D + F del autor): barra lateral y lienzo modular (auditor_bento.py).
-        'secciones': [{'id': 'chat', 'titulo': ASISTENTE[1], 'texto': '', 'sin_cab': True, 'tarjetas': [], 'bloque': __import__('auditor_bento').bloque(bloque, [s[0] for s in SERVICIOS], SERVICIOS, LINEAS)}],
+        'secciones': [{'id': 'chat', 'titulo': ASISTENTE[1], 'texto': '', 'sin_cab': True, 'tarjetas': [], 'bloque': __import__('auditor_bento').bloque(bloque, [s[0] for s in SERVICIOS], SERVICIOS, LINEAS, herr_titulos())}],
         'bento': True,
         # Ronda 26B (26-11-2026): la raíz del sitio abre aquí; el título y la descripción dicen qué es la plataforma hoy.
         'titulo_doc': 'Auditavisión · Auditor del gasto público con documentos oficiales',
