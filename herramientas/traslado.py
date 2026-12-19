@@ -174,7 +174,7 @@ INSIGNIA = {
 # generación; una dimensión sin investigaciones que le toquen de verdad se queda sin banda, no se rellena.
 DIM_AUDITORIAS = {
     'financiera': ['reforma-fiscal-2027', 'salario-recaudacion', 'ramo-33', 'huachicol-fiscal', 'impuesto-predial-mexico', 'nomina-aguinaldo-isr', 'multas-recargos-fiscales-2027',
-                   'compras-municipales-ramo33'],
+                   'compras-municipales-ramo33', 'empleo-formal-costo-patronal'],
     'deuda': ['deuda-soberana', 'deuda-congreso-2027', 'fobaproa', 'farac-carretero', 'semaforo-deuda-estados'],
     'inversion': ['inversion-megaobras', 'tren-maya', 'dos-bocas', 'aifa', 'tren-toluca', 'refineria-tula', 'pemex-cfe-erario'],
     'ambiental': ['crisis-ambiental', 'agua-sequia-estados', 'aire-emisiones-transicion', 'guaymas-gas', 'obras-alerta-ambiental'],
@@ -182,7 +182,7 @@ DIM_AUDITORIAS = {
     # Ronda 99D: la judicial ya tiene una investigación que le toca de verdad.
     'judicial': ['poder-judicial-cuentas'],
     'salud': ['medicamentos-imss', 'megafarmacia', 'imss-bienestar-proveedores', 'imss-viabilidad-2035', 'seguro-popular'],
-    'social': ['programas-sociales-2027', 'universidades-becas-asf', 'ramo-33', 'salario-recaudacion'],
+    'social': ['programas-sociales-2027', 'universidades-becas-asf', 'ramo-33', 'salario-recaudacion', 'empleo-formal-costo-patronal'],
     'administracion': ['contratos-69b', 'publicidad-oficial', 'ine-contratos', 'nepotismo-conflictos-interes'],
     # Ronda 99I: las investigaciones que tocan lo electoral y la vivienda.
     'electoral': ['elecciones-2027-dinero', 'ine-contratos'],

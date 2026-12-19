@@ -499,6 +499,10 @@ def recolectar():
     import penal_riesgo
     for x in penal_riesgo.pendientes():
         out.append(e(x['id'], x['tema'], x['que'], x['porque'], x['responsable'], x['enlace'], x['enlace_txt'], x['aparece']))
+    # Ronda 99L: la tasa del impuesto sobre nóminas de cada estado, que la calculadora patronal no afirma.
+    import cc_patronal
+    for x in cc_patronal.pendientes():
+        out.append(e(x['id'], x['tema'], x['que'], x['porque'], x['responsable'], x['enlace'], x['enlace_txt'], x['aparece']))
     # Ronda 99E: lo que la Oleada 2 de Auditorías en imágenes todavía no puede afirmar (auditorias_base.pendientes()).
     import auditorias_base
     for x in auditorias_base.pendientes():

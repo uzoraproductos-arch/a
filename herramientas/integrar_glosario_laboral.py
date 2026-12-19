@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Agrega al glosario el Salario Base de Cotización y el Impuesto Sobre Nóminas
+(Ronda 99L: la calculadora de costo patronal los usa y el lector debe poder
+leerlos en el Diccionario).
+
+Uso:
+    python3 herramientas/integrar_glosario_laboral.py
+
+Cada definición sale de su ley, citada en «ley»: la Ley del Seguro Social
+(texto vigente de la Cámara de Diputados, última reforma DOF 15-01-2026,
+arts. 27 a 30) y la Constitución (arts. 31, fr. IV, y 124). El impuesto sobre
+nóminas no tiene ley federal: su tasa y su base las fija el congreso de cada
+entidad, y la plataforma todavía no las coteja (pendiente
+«isn-tasas-estatales»): por eso la definición no escribe ninguna tasa. Usa las
+mismas funciones de integrar_glosario_fiscalizacion.py: es idempotente.
+"""
+import integrar_glosario_fiscalizacion as g
+
+g.FIS = '👷 Trabajo y Salario'
+
+g.TERMINOS = [
+    {'termino': 'Salario Base de Cotización (SBC)',
+     'definicion': 'El salario con el que se calculan las cuotas al IMSS y las aportaciones al INFONAVIT. No es solo el sueldo: la ley lo integra con '
+                   'los pagos en efectivo por cuota diaria, las gratificaciones, percepciones, alimentación, habitación, primas, comisiones, '
+                   'prestaciones en especie y cualquier otra cantidad que se entregue a quien trabaja por su trabajo, salvo lo que la propia ley '
+                   'excluye. Por eso suele ser mayor que el salario diario: lleva dentro la parte proporcional del aguinaldo y de la prima '
+                   'vacacional. Tiene un límite inferior, el salario mínimo del área, y uno superior, de veinticinco veces, que la ley escribe en '
+                   'salarios mínimos y hoy se lee en UMA por la desindexación. Cotizar con un salario menor al real baja la pensión, la incapacidad '
+                   'y el crédito de vivienda de quien trabaja.',
+     'ley': 'Arts. 27 a 30 Ley del Seguro Social (última reforma DOF 15-01-2026) · Art. 29, fr. II Ley del INFONAVIT (última reforma DOF 21-02-2025)'},
+    {'termino': 'Impuesto Sobre Nóminas (ISN)',
+     'definicion': 'El impuesto local que paga el patrón sobre los sueldos y demás remuneraciones al trabajo personal subordinado. No lo cobra la '
+                   'Federación ni se le descuenta a quien trabaja: lo establece el congreso de cada entidad en su ley de hacienda o en su código '
+                   'fiscal, así que la tasa, la base y las exenciones cambian de un estado a otro. Es parte del costo de una plaza formal, junto '
+                   'con las cuotas al IMSS y la aportación al INFONAVIT. Auditavisión todavía no tiene cotejadas las tasas de cada entidad: en sus '
+                   'calculadoras la tasa la eliges tú, con la ley de tu estado en la mano.',
+     'ley': 'Arts. 31, fr. IV, y 124 Constitución (facultad de las entidades) · ley de hacienda o código fiscal de cada entidad (por cotejar)'},
+]
+g.CORRECCIONES_GLOSARIO = []
+g.REF_NUEVAS = []
+g.CORRECCIONES_REF = []
+
+if __name__ == '__main__':
+    g.main()

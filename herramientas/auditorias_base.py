@@ -27,6 +27,7 @@ vez que se genera el sitio, de los módulos que ya cotejan esas cifras:
   compras-municipales-ramo33     los dos fondos municipales del Presupuesto, el catálogo de contratos por nivel y la ASF
   aire-emisiones-transicion      las cuentas económicas y ecológicas del INEGI y los ramos de ambiente y de energía
   nepotismo-conflictos-interes   nepotismo.py (las tres leyes y la calculadora), el Directorio de sancionados y el informe semestral de la ASF
+  empleo-formal-costo-patronal   cc_patronal.py (las cuotas de la base) y empleo_formal.py (los boletines del IMSS y el acuerdo del IEPS, con sus citas)
 
 Ninguna cifra, fecha ni artículo se escribe aquí: se piden a su módulo, y todo texto que llega de la base pasa por b(),
 que anota sus números. `--prueba` (corre en revision.py) detiene la revisión si en una entrada aparece un número que no
@@ -49,7 +50,7 @@ IDS = ('antilavado-inmobiliario', 'fraude-mexico', 'contratos-69b', 'reforma-fis
        'obras-alerta-ambiental',
        'elecciones-2027-dinero', 'programas-sociales-2027', 'nomina-aguinaldo-isr', 'agua-sequia-estados', 'pemex-cfe-erario', 'multas-recargos-fiscales-2027',
        'fraudes-financieros-condusef', 'seguridad-guardia-nacional', 'universidades-becas-asf', 'compras-municipales-ramo33', 'aire-emisiones-transicion',
-       'nepotismo-conflictos-interes')
+       'nepotismo-conflictos-interes', 'empleo-formal-costo-patronal')
 NUM = re.compile(r'\d[\d,]*(?:\.\d+)?')
 FIJOS = {'69'}   # «lista 69-B» es el nombre de la lista, no una cifra
 _OK = set()
@@ -1628,7 +1629,13 @@ def pendientes():
          'porque': ('La CFE los reporta en los estados financieros que envía a la Bolsa. La plataforma solo tiene cotejado el trimestre de Pemex: de la CFE '
                     'no afirma cuánto debe ni cuánto ganó o perdió.'),
          'responsable': pe.PLATAFORMA, 'enlace': im.BMV, 'enlace_txt': 'Bolsa Mexicana de Valores', 'aparece': [pc]},
-    ] + _pendientes_o3(pe)
+    ] + _pendientes_o3(pe) + _pendientes_empleo()
+
+
+def _pendientes_empleo():
+    """Ronda 99L: lo que circuló sobre el empleo formal y no tiene documento (empleo_formal.pendientes())."""
+    import empleo_formal
+    return empleo_formal.pendientes()
 
 
 def _pendientes_o3(pe):
@@ -2988,6 +2995,131 @@ def _nepotismo():
     }
 
 
+# ---------------------------------------------------------------- Empleo formal: lo que cuesta una plaza, lo que llega al bolsillo y los puestos del IMSS (Ronda 99L)
+def _empleo():
+    import inspect
+    import cc_laboral as cl
+    import cc_patronal as cp
+    import cc_ticket
+    import empleo_formal as ef
+    import fiscal_temas as ft
+    import notas_diciembre as nd
+    import pendientes
+    d = pendientes.db()
+    C = d['calculadora_civica']
+    ip, sm = C['imss_patronal'], C['parametros']['salario_minimo']
+    E = {k: b(v) for k, v in ef.cifras().items()}
+    nd._doc('bol', nd.CITA_2027)                 # el salario mínimo anunciado sigue en el boletín de la CONASAMI, palabra por palabra
+    if sm['general'] != nd._sm_2026():
+        raise SystemExit('auditorias_base.py: el salario mínimo de la Calculadora ya no es el de la base fiscal: vuelve a leer esta entrada')
+    m = re.search(r'no se retiene ISR \((art\. [^)]+)\)', inspect.getsource(cc_ticket))
+    if not m:
+        raise SystemExit('auditorias_base.py: la Calculadora Cívica ya no dice por qué un salario mínimo no lleva retención: vuelve a leer esta entrada')
+    art_isr, art36 = b(m.group(1)), b(ip['art36'])
+    D = cp.datos(d)
+    sal = round(D['sm']['general'] * D['baseDias'], 2)
+    # La plaza de un salario mínimo, sin impuesto sobre nóminas (cada estado fija el suyo y aquí no está cotejado) y en la clase de menor riesgo.
+    r = cp.calcula(D, {'salM': sal, 'zona': 'gen', 'n': 1, 'anios': 1, 'rt': D['patron']['rt'][0]['pct'], 'isn': 0, 'escalon': False})
+    if not r['esSm'] or r['isrM'] or r['imssOTrab'] or r['isnM'] or r['netoM'] != r['salM']:
+        raise SystemExit('auditorias_base.py: la plaza de un salario mínimo ya no sale como la describe esta entrada: vuelve a leerla')
+    p2 = lambda v: b('$' + format(v, ',.2f'))
+    g = lambda v: b('%g' % v)
+    cuotas = round(r['imssP'] + r['imssOPatron'], 2)
+    de_cien = lambda v: b(format(v / r['costoM'] * 100, '.1f'))
+    P_SM, P_ISN, P_PROY = 'fiscal-salario-minimo-2027', cp.ISN_PEND, ef.PROY_PEND
+    proy, proy_a = b(ef.PROY_COLUMNA), b(ef.PROY_ANIO)
+    preg = _banco(cp.PREGUNTA)
+    f_sm = ft.fu('salario-minimo-general-2026')[0]['fu']
+    n014, n583, nieps = b(ef.N_014), b(ef.N_583), b(ef.N_IEPS)
+    gas = b(ef.E_CERO.rsplit(' ', 1)[0]).lower()   # el combustible, como lo nombra el Acuerdo
+    lss = b(ip['fuente'])
+    supone = ('Supuestos: mes de %s días, primer año de antigüedad, prestaciones mínimas de la Ley Federal del Trabajo, la prima media de riesgos de trabajo '
+              'de la clase %s y sin impuesto sobre nóminas' % (n(D['baseDias']), b(D['patron']['rt'][0]['id'])))
+
+    def parte(k, v, sub):
+        return {'k': k, 'v': v, 'tx': p2(v), 'sub': '%s. Son $%s de cada cien pesos del costo' % (sub, de_cien(v)), 'url': ip['url'], 'est': 'derivado'}
+
+    return {
+        'que': ('Tres cuentas que suelen contarse como una sola. La primera, lo que cuesta una plaza: contratar a una persona con el salario mínimo general, '
+                'que es de %s al mes, le cuesta a la empresa %s al mes, %s %% más que el salario, antes del impuesto sobre nóminas de su estado. La diferencia no '
+                'es un impuesto: son las cuotas al Seguro Social (%s), la aportación al INFONAVIT (%s) y la provisión del aguinaldo y de la prima vacacional (%s). '
+                'Es una cuenta nuestra con las cuotas de la ley, no la liquidación de ninguna empresa. La segunda, el bolsillo: esa persona recibe íntegros sus %s, '
+                'porque con un salario mínimo no se retiene ISR (%s) y la cuota obrera la paga el patrón. %s Lo que sí paga son impuestos al consumo: por ejemplo, '
+                'el IEPS de la %s, la que se vende como Magna, que el Diario Oficial fijó en %s pesos por litro para la semana del %s, '
+                'sin estímulo. La tercera, los puestos: el IMSS reportó %s puestos de trabajo afiliados al %s, %s más que al cierre del año anterior; %s %% son '
+                'permanentes. Un puesto de trabajo no es lo mismo que una afiliación, y el propio Instituto advierte que «%s». Para el año que viene, la CONASAMI '
+                'anunció un salario mínimo de %s diarios: mientras su resolución no esté en el Diario Oficial va como anuncio, y aquí no mueve ninguna cuenta de hoy. '
+                'Y la proyección de «%s» a %s que circula sobre el empleo formal es de una columna de opinión: no es un dato del IMSS ni de ninguna autoridad. '
+                'Nada de esto es asesoría.'
+                % (p2(sal), p2(r['costoM']), g(r['sobrecostoPct']), p2(cuotas), p2(r['infonavit']), p2(r['prestaM']), p2(r['netoM']), art_isr, art36,
+                   gas, E['ieps'], E['ieps_semana'], E['puestos'], E['corte'], E['anio'], E['perm'], b(ef.C_PAT_NO), p2(nd.SM_2027), proy, proy_a)),
+        'quien': ('El Congreso fija en la Ley del Seguro Social las cuotas que pagan el patrón y quien trabaja, y en la Ley Federal del Trabajo, las prestaciones '
+                  'mínimas. La CONASAMI fija el salario mínimo. El IMSS cobra las cuotas y publica cada mes cuántos puestos de trabajo tiene afiliados. Hacienda '
+                  'publica cada semana, en el Diario Oficial, la cuota del IEPS de los combustibles y su estímulo. Cada congreso local fija el impuesto sobre '
+                  'nóminas de su estado. Las cuentas de esta página son de Auditavisión, con esos documentos.'),
+        'falta': _falta([P_ISN, P_SM, P_PROY]),
+        'pendiente_id': P_ISN,
+        'mapaTit': 'La plaza, el bolsillo y los puestos', 'mapaBtn': 'Ver las cifras',
+        'rotulos': ('Qué consta en los documentos', 'Lo que cuesta, lo que llega y lo que reporta el IMSS'),
+        'cont': [
+            {'ico': '🏢', 'tit': 'Costo mensual de una plaza con salario mínimo', 'txt': p2(r['costoM']),
+             'etq': '%s %% más que el salario de %s. Operación: salario, cuotas al Seguro Social, INFONAVIT y provisión de aguinaldo y prima vacacional. %s'
+                    % (g(r['sobrecostoPct']), p2(sal), supone), 'est': 'derivado'},
+            {'ico': '🙋', 'tit': 'Lo que recibe esa persona', 'txt': p2(r['netoM']),
+             'etq': 'Íntegro: con un salario mínimo no se retiene ISR (%s) y la cuota obrera la paga el patrón. El salario mínimo general es de %s diarios (%s)'
+                    % (art_isr, p2(sm['general']), b(f_sm['tx'])), 'est': 'oficial'},
+            {'ico': '🏥', 'tit': 'Cuotas al Seguro Social por esa plaza', 'txt': p2(cuotas),
+             'etq': 'al mes. Operación: %s de cuotas patronales más %s de cuota obrera que, en un salario mínimo, también paga el patrón. %s'
+                    % (p2(r['imssP']), p2(r['imssOPatron']), lss), 'est': 'derivado'},
+            {'ico': '👷', 'tit': 'Puestos de trabajo afiliados al IMSS', 'txt': E['puestos'],
+             'etq': 'al %s; %s %% permanentes y %s %% eventuales (%s)' % (E['corte'], E['perm'], E['even'], n583), 'est': 'oficial'},
+            {'ico': '📈', 'tit': 'Puestos creados en lo que va del año', 'txt': E['anio'],
+             'etq': 'Cuadra con los dos boletines: %s al %s más %s da %s. En doce meses, el aumento fue de %s puestos (%s %%)'
+                    % (E['puestos0'], E['corte0'], E['anio'], E['puestos'], E['doce'], E['tasa']), 'est': 'oficial'},
+            {'ico': '💵', 'tit': 'Salario base de cotización promedio', 'txt': '$%s diarios' % E['sbc'],
+             'etq': 'de los puestos de trabajo afiliados al IMSS, al %s (%s). Es un promedio: no dice cuánto gana la mayoría' % (E['corte'], n583), 'est': 'oficial'},
+            {'ico': '🏭', 'tit': 'Registros patronales', 'txt': E['patrones'],
+             'etq': '%s %% menos que un año antes. El IMSS advierte que «%s» y que «%s»' % (E['pat_anual'], b(ef.C_PAT_NO), b(ef.C_PAT_NO2)), 'est': 'oficial'},
+            {'ico': '⛽', 'tit': 'IEPS por litro de %s' % gas, 'txt': '$%s' % E['ieps'],
+             'etq': 'La cuota de la semana del %s, sin estímulo (%s). Hacienda puede bajarla cada semana con un estímulo; va dentro del precio que pagas'
+                    % (E['ieps_semana'], nieps), 'est': 'oficial'},
+            {'ico': '📣', 'tit': 'Salario mínimo anunciado para el año que viene', 'txt': p2(nd.SM_2027),
+             'etq': 'diarios, %s %% más. Lo anunció la CONASAMI en su boletín; mientras su resolución no esté en el Diario Oficial, va como anuncio y no mueve las cuentas de hoy'
+                    % g(nd.SM_ALZA), 'est': 'pendiente', 'pend': P_SM},
+            {'ico': '⏳', 'tit': 'El impuesto sobre nóminas de cada estado', 'txt': 'Pendiente',
+             'etq': '%s. %s' % (b(_pend(P_ISN)['que']), b(_pend(P_ISN)['responsable'])), 'est': 'pendiente', 'pend': P_ISN},
+            {'ico': '⏳', 'tit': 'La proyección de «%s» a %s' % (proy, proy_a), 'txt': 'Sin documento oficial',
+             'etq': 'Es lo que circuló, no un dato de la plataforma. %s' % b(_pend(P_PROY)['responsable']), 'est': 'pendiente', 'pend': P_PROY},
+        ],
+        'serieTit': 'De qué está hecho el costo de una plaza con salario mínimo',
+        'serieTxt': ('Lo que la empresa desembolsa cada mes por una persona que gana el salario mínimo general, pieza por pieza. El salario llega íntegro a la '
+                     'persona; las cuotas y el INFONAVIT financian su atención médica, su pensión y su vivienda; el aguinaldo y la prima vacacional se le pagan '
+                     'después. %s. Con otro salario, otra clase de riesgo o el impuesto de tu estado, la cuenta cambia: hazla en la calculadora.' % supone),
+        'serie': [parte('Salario mensual', r['salM'], 'Lo que recibe la persona, íntegro'),
+                  parte('Cuotas patronales al Seguro Social', r['imssP'], 'Enfermedades y maternidad, invalidez y vida, retiro, cesantía y vejez, guarderías y riesgos de trabajo'),
+                  parte('Cuota obrera que paga el patrón', r['imssOPatron'], 'Solo en un salario mínimo'),
+                  parte('Aportación al INFONAVIT', r['infonavit'], 'Va a la subcuenta de vivienda de la persona'),
+                  parte('Aguinaldo y prima vacacional', r['prestaM'], 'La provisión mensual de las dos prestaciones mínimas')],
+        'rastroTit': 'Los puestos de trabajo afiliados al IMSS, en sus dos cortes',
+        'rastroEst': 'oficial',
+        'rastro': [{'k': 'Al %s' % E['corte0'], 'v': int(E['puestos0'].replace(',', '')), 'tx': E['puestos0'], 'sub': n014, 'url': ef.IMSS_014, 'est': 'oficial'},
+                   {'k': 'Al %s' % E['corte'], 'v': int(E['puestos'].replace(',', '')), 'tx': E['puestos'],
+                    'sub': '%s. De ellos, %s son personas de plataformas digitales que superaron el umbral de ingreso' % (n583, E['plataformas']),
+                    'url': ef.IMSS_583, 'est': 'oficial'}],
+        'fuentes': _fu([(n583, ef.IMSS_583), (n014, ef.IMSS_014), (ip['fuente'], ip['url']), (cl.LFT['tx'], cl.LFT['url']),
+                        (f_sm['tx'], f_sm['url']), ('CONASAMI, boletín del salario mínimo del año que viene', nd.CONASAMI_BOL), (ef.N_IEPS, ef.DOF_IEPS),
+                        ('Pendiente: %s (%s)' % (b(_pend(P_ISN)['que']), b(_pend(P_ISN)['enlace_txt'])), _pend(P_ISN)['enlace'])]),
+        'acciones': [
+            {'txt': 'Calcular lo que cuesta una plaza con tu salario, tu clase de riesgo y el impuesto de tu estado', 'href': cp.ARCHIVO},
+            {'txt': 'Hacer la cuenta de tu sueldo: lo que te retienen y lo que pone tu patrón', 'href': 'herramienta-calculadora.html#sueldo'},
+            {'txt': 'Calcular un finiquito o una liquidación, con la Ley Federal del Trabajo', 'href': 'herramienta-calculadora-laboral.html'},
+            {'txt': 'Preguntarle al Auditor: %s' % preg, 'href': _chat(preg)},
+        ],
+        '_ruta': (cp.ARCHIVO, 'Haz tu cuenta', 'La calculadora de costo patronal: lo que desembolsa la empresa y lo que recibe la persona, con tu salario', 'Abrir la calculadora',
+                  'herramienta-calculadora.html#sueldo', 'La Estación Ciudadana: tu estado de cuenta cívico, con la retención, las cuotas y lo que pone tu patrón', 'Abrir la Estación'),
+    }
+
+
 _ARMA = {'antilavado-inmobiliario': _antilavado, 'fraude-mexico': _fraude, 'contratos-69b': _contratos,
          'reforma-fiscal-2027': _reforma, 'publicidad-oficial': _publicidad, 'crisis-ambiental': _ambiental,
          'imss-bienestar-proveedores': _imss_bienestar, 'salario-recaudacion': _salario, 'imss-viabilidad-2035': _imss_viabilidad,
@@ -2996,7 +3128,9 @@ _ARMA = {'antilavado-inmobiliario': _antilavado, 'fraude-mexico': _fraude, 'cont
          'elecciones-2027-dinero': _elecciones, 'programas-sociales-2027': _programas, 'nomina-aguinaldo-isr': _nomina, 'agua-sequia-estados': _agua, 'pemex-cfe-erario': _pemex_cfe, 'multas-recargos-fiscales-2027': _multas,
          # Ronda 99G: la Oleada 3.
          'fraudes-financieros-condusef': _fraudes_fin, 'seguridad-guardia-nacional': _seguridad, 'universidades-becas-asf': _universidades,
-         'compras-municipales-ramo33': _compras_mun, 'aire-emisiones-transicion': _aire, 'nepotismo-conflictos-interes': _nepotismo}
+         'compras-municipales-ramo33': _compras_mun, 'aire-emisiones-transicion': _aire, 'nepotismo-conflictos-interes': _nepotismo,
+         # Ronda 99L: el empleo formal.
+         'empleo-formal-costo-patronal': _empleo}
 
 
 def entrada(id_):

@@ -65,6 +65,7 @@ PORTAL = {
     'herramienta-calculadora-inmueble.html': ('simulacion', 'sim'),
     'herramienta-calculadora-bolsa.html': ('simulacion', 'sim'),
     'herramienta-calculadora-laboral.html': ('simulacion', 'sim'),
+    'herramienta-calculadora-patronal.html': ('simulacion', 'sim'),
     'herramienta-calculadora-compara.html': ('simulacion', 'sim'),
     'herramienta-ambiente-ticket.html': ('simulacion', 'sim'),
     # Prevención: con quién tratas.

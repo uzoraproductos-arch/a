@@ -229,6 +229,11 @@ AUDITORIAS = [
      'Ilustración de un escritorio azul bajo una lámpara: fichas en blanco unidas por hilos rojos con alfileres, carpetas y una lupa dorada al centro',
      '🧬 Responsabilidades · LGRA, Código Penal Federal y Constitución', 'Nepotismo y conflictos de interés: qué prohíbe la ley y qué revisa la ASF',
      '¿Qué parentescos alcanza la ley de nepotismo, cuándo es delito darle un contrato a un familiar y qué no se publica de las sanciones?'),
+    # Ronda 99L: el empleo formal (51 investigaciones). La ilustración es del autor (rama assets/exp-051-empleo-formal).
+    ('empleo-formal-costo-patronal', 'assets/auditor/img/showcase_empleo_formal_costo_imss.jpg', 'Ilustración generada con IA',
+     'Ilustración de una mesa azul con una balanza dorada, tres pilas de monedas y legajos atados con listón, frente a un puente por el que camina gente con casco y portafolio hacia una ciudad',
+     '👷 Empleo formal · IMSS, Ley del Seguro Social y Ley Federal del Trabajo', 'Empleo formal en México: costo patronal, bolsillo y puestos del IMSS',
+     '¿Cuánto le cuesta a una empresa una plaza formal, cuánto llega al bolsillo de quien trabaja y cuántos puestos reporta el IMSS?'),
 ]
 
 
@@ -241,7 +246,7 @@ TEMAS = [
     ('🔍', 'Contratos, salud y órganos autónomos', ['ine-contratos', 'medicamentos-imss', 'seguro-popular']),
     ('🔎', 'Antilavado, fraude y contratos con la lista 69-B', ['antilavado-inmobiliario', 'fraude-mexico', 'contratos-69b']),
     ('🧾', 'Reforma fiscal, publicidad oficial y ambiente', ['reforma-fiscal-2027', 'publicidad-oficial', 'crisis-ambiental']),
-    ('🏥', 'Salud, salario e impuestos', ['imss-bienestar-proveedores', 'salario-recaudacion', 'imss-viabilidad-2035']),
+    ('🏥', 'Salud, salario, empleo e impuestos', ['imss-bienestar-proveedores', 'salario-recaudacion', 'imss-viabilidad-2035', 'empleo-formal-costo-patronal']),
     ('🏛️', 'Poderes, deuda local, predial y riesgo penal', ['riesgo-penal-compliance', 'congreso-remuneraciones', 'poder-judicial-cuentas',
                                                            'semaforo-deuda-estados', 'impuesto-predial-mexico', 'obras-alerta-ambiental']),
     ('🗳️', 'Elecciones, programas sociales, nómina, agua, energía y reglas fiscales', ['elecciones-2027-dinero', 'programas-sociales-2027', 'nomina-aguinaldo-isr',
@@ -277,7 +282,7 @@ CANALES = [
      ['deuda-soberana', 'deuda-congreso-2027', 'ramo-33', 'lego-cienega', 'fobaproa', 'farac-carretero', 'seguro-popular', 'imss-bienestar-proveedores', 'imss-viabilidad-2035',
       'congreso-remuneraciones', 'semaforo-deuda-estados', 'elecciones-2027-dinero', 'programas-sociales-2027', 'universidades-becas-asf']),
     ('antilavado', 'Antilavado (LFPIORPI), Fiscal y Fraude', 'lupa', ['huachicol-fiscal', 'antilavado-inmobiliario', 'fraude-mexico', 'reforma-fiscal-2027', 'salario-recaudacion',
-      'riesgo-penal-compliance', 'impuesto-predial-mexico', 'nomina-aguinaldo-isr', 'multas-recargos-fiscales-2027', 'fraudes-financieros-condusef']),
+      'riesgo-penal-compliance', 'impuesto-predial-mexico', 'nomina-aguinaldo-isr', 'multas-recargos-fiscales-2027', 'fraudes-financieros-condusef', 'empleo-formal-costo-patronal']),
 ]
 CENTRO = 'expedientes-investigacion.html'
 
@@ -293,7 +298,9 @@ MODO_PRINCIPAL = {'riesgo-penal-compliance': 'inspector', 'congreso-remuneracion
                   'agua-sequia-estados': 'ambientalista', 'pemex-cfe-erario': 'inspector', 'multas-recargos-fiscales-2027': 'inspector',
                   # Ronda 99G: la Oleada 3, dicho por el autor.
                   'fraudes-financieros-condusef': 'ciudadano', 'seguridad-guardia-nacional': 'periodista', 'universidades-becas-asf': 'ciudadano',
-                  'compras-municipales-ramo33': 'inspector', 'aire-emisiones-transicion': 'ambientalista', 'nepotismo-conflictos-interes': 'inspector'}
+                  'compras-municipales-ramo33': 'inspector', 'aire-emisiones-transicion': 'ambientalista', 'nepotismo-conflictos-interes': 'inspector',
+                  # Ronda 99L: dicho por el autor.
+                  'empleo-formal-costo-patronal': 'ciudadano'}
 
 
 def modo_de(id_):
@@ -819,6 +826,9 @@ AUDITORIA_SERVICIO = {
     'aire-emisiones-transicion': ('escenarios', 'Revisa las crisis ambientales de tu entidad y lo que se gasta frente a lo que cuesta el daño.', 'Crisis ambientales', False),
     'nepotismo-conflictos-interes': ('expediente', 'Revisa qué ley alcanza a un parentesco antes de señalar un cargo, con su artículo.',
                                      '¿Hasta qué grado de parentesco es nepotismo?', False),
+    # Ronda 99L.
+    'empleo-formal-costo-patronal': ('simulacion', 'Haz la cuenta de una plaza: lo que desembolsa la empresa y lo que recibe la persona.',
+                                     '¿Cuánto le cuesta a una empresa contratar a una persona?', False),
 }
 AVISO_SENAL = ('Una coincidencia en una lista oficial es una señal para revisar, nunca una acusación ni una sentencia; '
                'tener contratos con el gobierno no es una irregularidad.')
@@ -1048,6 +1058,8 @@ TEMA_BOT = {
     'compras-municipales-ramo33': ['compras municipales y obra con el ramo 33', 'compras publicas municipales', 'fismdf y fortamun en los municipios'],
     'aire-emisiones-transicion': ['aire las emisiones y el gasto en energia', 'calidad del aire y emisiones', 'emisiones al aire y transicion energetica'],
     'nepotismo-conflictos-interes': ['nepotismo y conflictos de interes', 'nepotismo y conflicto de interes en el servicio publico'],
+    # Ronda 99L.
+    'empleo-formal-costo-patronal': ['empleo formal en mexico', 'empleo formal y costo patronal', 'puestos de trabajo del imss'],
 }
 
 

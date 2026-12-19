@@ -66,6 +66,7 @@ AUDITORIAS = ['salario-recaudacion', 'reforma-fiscal-2027', 'deuda-soberana', 'd
 FISCAL = 'fiscal-simulador-2027.html'
 PLD = 'pld-simulador-antilavado.html'
 COMPARA = 'herramienta-calculadora-compara.html'
+PATRONAL = 'herramienta-calculadora-patronal.html'
 RADAR = 'radar-estado-de-cuenta.html'
 PAQUETE = 'numeros-paquete-2027-simulador.html'
 DINERO = 'planisferio-dinero.html'
@@ -115,7 +116,8 @@ def construir(base, ref, reparte):
     p1 = (ob.vistas('Los dos motores de tu sueldo', [
               ('ticket', 'ctRaiz', 'Estado de cuenta cívico', ticket + ob.propia(cc_ticket.PORTADA)),
               ('finiquito', 'clRaiz', 'Finiquito o liquidación', laboral + ob.propia('herramienta-calculadora-laboral.html'))]) +
-          _tarjetas([(COMPARA, 'personas', 'Tú contra ellos', 'Tu ingreso frente al de quienes legislan, juzgan y gobiernan, cargo por cargo'),
+          _tarjetas([(PATRONAL, 'edificio', 'Lo que cuesta una plaza formal', 'El costo patronal real: cuotas, prestaciones e impuestos, junto a lo que recibe la persona'),
+                     (COMPARA, 'personas', 'Tú contra ellos', 'Tu ingreso frente al de quienes legislan, juzgan y gobiernan, cargo por cargo'),
                      (FISCAL, 'moneda', 'Simulador y Blindaje Fiscal', 'RESICO, tu declaración anual y qué régimen te conviene')], 'mobMas-sueldo'))
     p2 = (ob.vistas('Los tres motores de tu patrimonio', [
               ('predial', 'cpRaiz', 'Predial', predial + ob.propia('herramienta-calculadora-predial.html')),

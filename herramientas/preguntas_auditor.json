@@ -3229,6 +3229,18 @@
    "ir": "herramienta-calculadora-laboral.html"
   },
   {
+   "q": "¿Cuánto le cuesta a una empresa contratar a una persona?",
+   "ir": "herramienta-calculadora-patronal.html"
+  },
+  {
+   "q": "Calculadora de costo patronal",
+   "ir": "herramienta-calculadora-patronal.html"
+  },
+  {
+   "q": "¿Cuánto pago de cuotas patronales por un salario mínimo?",
+   "ir": "herramienta-calculadora-patronal.html"
+  },
+  {
    "q": "¿Cuántos salarios caídos me tocan si voy a juicio?",
    "ir": "herramienta-calculadora-laboral.html"
   },
@@ -5062,6 +5074,18 @@
   {
    "q": "Expediente de nepotismo y conflictos de interes",
    "ir": "expediente-nepotismo-conflictos-interes.html"
+  },
+  {
+   "q": "¿Cuánto le cuesta a una empresa una plaza formal, cuánto llega al bolsillo de quien trabaja y cuántos puestos reporta el IMSS?",
+   "ir": "auditoria-empleo-formal-costo-patronal.html"
+  },
+  {
+   "q": "Muéstrame la auditoría en imágenes del empleo formal en México",
+   "ir": "auditoria-empleo-formal-costo-patronal.html"
+  },
+  {
+   "q": "Expediente de empleo formal y costo patronal",
+   "ir": "expediente-empleo-formal-costo-patronal.html"
   },
   {
    "q": "¿Por qué preguntarte a ti y no a ChatGPT?",
