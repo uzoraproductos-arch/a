@@ -29,6 +29,8 @@ RAIZ = fb.RAIZ
 e = html.escape
 ARCHIVO = 'penal-riesgo-economico.html'
 TITULO = 'Riesgo penal económico, fiscal y de compliance en México'
+# Ronda 104C: el nombre con que la página sale como herramienta del portal (PORTAL de servicios_planes.py).
+TITULO_PORTAL = 'Autodiagnóstico de riesgo penal y compliance'
 JSON = os.path.join(RAIZ, 'docs', 'penal', 'riesgo-penal-economico.json')
 PRE = 'penal-'
 AVISO = ('Es información documental para prevenir y cumplir, con la cita de cada artículo: no es asesoría legal ni sustituye la defensa de un abogado penalista. '

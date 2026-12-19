@@ -59,6 +59,8 @@ PORTAL = {
     'herramienta-inspector-cumplimiento.html': ('gobernanza', 'rev'),
     'herramienta-inspector-conservacion.html': ('gobernanza', 'rev'),
     'herramienta-inspector-riesgos.html': ('gobernanza', 'rev'),
+    # Ronda 104C: el Autodiagnóstico de riesgo penal y compliance (la primera pestaña del portal penal, Ronda 99K).
+    'penal-riesgo-economico.html': ('gobernanza', 'sim'),
     'fiscal-simulador-2027.html': ('simulacion', 'sim'),
     'herramienta-calculadora-predial.html': ('simulacion', 'sim'),
     'herramienta-calculadora-ticket.html': ('simulacion', 'sim'),
