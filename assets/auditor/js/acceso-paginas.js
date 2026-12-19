@@ -611,7 +611,7 @@
       });
       try { sessionStorage.setItem('av-admin-hoja', id); } catch (e) {}
       if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
-      if (s && !admin.hidden) { if (id === 'tablero' && !cargado.tablero) tablero(); if (id === 'bitacora' && !cargado.bitacora) bitacora(); if (id === 'aprendizaje' && !cargado.aprendizaje) aprendizaje(); if (id === 'redaccion' && !cargado.redaccion) redaccion(); if (id === 'agora' && !cargado.agora) agoraHoja(); if (id === 'pagos' && !cargado.pagos) pagosHoja(); }
+      if (s && !admin.hidden) { if (id === 'tablero' && !cargado.tablero) tablero(); if (id === 'bitacora' && !cargado.bitacora) bitacora(); if (id === 'aprendizaje' && !cargado.aprendizaje) aprendizaje(); if (id === 'redaccion' && !cargado.redaccion) redaccion(); if (id === 'agora' && !cargado.agora) agoraHoja(); if (id === 'pagos' && !cargado.pagos) pagosHoja(); if (id === 'tesoreria' && !cargado.tesoreria) tesoreriaHoja(); }
     }
     raiz.querySelectorAll('[data-hoja]').forEach(function (b, i, todas) {
       b.addEventListener('click', function () { hoja(b.dataset.hoja); });
@@ -1111,6 +1111,221 @@
       }).catch(function (e) { $('acMpAviso').textContent = (e && e.error) || ('No se pudo abrir la prueba' + motivo(e) + '.'); })
         .then(function () { b.disabled = false; });
     });
+    /* Ronda 104: la hoja privada «Tesorería». Los movimientos se leen y se escriben directo en tesoreria_movimientos, que
+       solo responde a es_admin() con dos factores; aquí no se guarda nada en el navegador. Las cuentas (CSV, sumas) son de
+       tesoreria.js, y las columnas y sus valores llegan del catálogo que escribe acceso.py en el formulario. */
+    var TS = window.AvTesoreria, tsForm = $('acTsForm'), tsMovs = [], tsEdita = null, tsLote = null, TC = null, TR = {};
+    try { TC = JSON.parse(tsForm.dataset.ts); TR = JSON.parse(tsForm.dataset.tsRotulos); } catch (e) { TC = null; }
+    var MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+    function pesos(n) { return (+n || 0).toLocaleString('es-MX', { style: 'currency', currency: 'MXN' }); }
+    function tsTabla(metodo, consulta, cuerpo, prefer) {
+      return token().then(function (t) {
+        var h = { 'Content-Type': 'application/json', 'apikey': C.anon, 'Authorization': 'Bearer ' + t };
+        if (prefer) h.Prefer = prefer;
+        return fetch(C.supabase + '/rest/v1/tesoreria_movimientos' + (consulta || ''), { method: metodo, headers: h, body: cuerpo ? JSON.stringify(cuerpo) : undefined })
+          .then(function (r) { return r.text().then(function (x) { var j = x ? JSON.parse(x) : null; if (!r.ok) throw j; return j; }); });
+      });
+    }
+    function tsTodo(desde, junto) {
+      junto = junto || []; desde = desde || 0;
+      return tsTabla('GET', '?select=*&order=fecha.desc,creado_en.desc&limit=1000&offset=' + desde).then(function (f) {
+        junto = junto.concat(f || []);
+        return (f || []).length === 1000 && junto.length < 20000 ? tsTodo(desde + 1000, junto) : junto;
+      });
+    }
+    function tsAnio() { return +$('acTsAnio').value || new Date().getFullYear(); }
+    function tsAnios() {
+      var hoy = new Date().getFullYear(), set = {}, sel = $('acTsAnio'), antes = +sel.value || hoy;
+      set[hoy] = 1; set[hoy + 1] = 1;
+      tsMovs.forEach(function (m) { set[+String(m.fecha).slice(0, 4)] = 1; });
+      sel.textContent = '';
+      Object.keys(set).map(Number).sort().forEach(function (a) { var o = document.createElement('option'); o.value = a; o.textContent = a; if (a === antes) o.selected = true; sel.appendChild(o); });
+    }
+    function tsDelAnio() { var a = tsAnio(); return tsMovs.filter(function (m) { return +String(m.fecha).slice(0, 4) === a; }); }
+    function tsRenglones(caja, filas) {
+      caja.textContent = '';
+      filas.forEach(function (f) {
+        var p = document.createElement('p'); p.className = 'ac-ts-ren' + (f[2] ? ' ' + f[2] : '');
+        var a = document.createElement('span'); a.textContent = f[0]; var b = document.createElement('b'); b.textContent = f[1];
+        p.appendChild(a); p.appendChild(b); caja.appendChild(p);
+      });
+    }
+    function tsPinta() {
+      if (!TS || !TC) return;
+      var a = tsAnio(), R = TS.resumen(tsMovs, a), k = $('acTsKpis'), ojo = R.ojo.estimados + R.ojo.pendientes;
+      $('acTsCuenta').textContent = R.n + (R.n === 1 ? ' movimiento en ' : ' movimientos en ') + a;
+      k.innerHTML = [['Ingresos', pesos(R.ingresos), 'total cobrado, con IVA'], ['Gastos', pesos(R.gastos), 'total pagado, con IVA'],
+        ['Flujo neto', pesos(R.neto), 'ingresos menos gastos'],
+        ['Por confirmar', String(ojo), R.ojo.estimados + ' estimados · ' + R.ojo.pendientes + ' sin comprobante']].map(function (x) {
+        return '<div class="ac-kpi"><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b><small>' + esc(x[2]) + '</small></div>';
+      }).join('');
+      tsRenglones($('acTsDed'), [['Con CFDI nacional', pesos(R.ded.cfdi)], ['Con invoice del extranjero', pesos(R.ded.extranjero)],
+        ['Marcado deducible, sin CFDI ni invoice', pesos(R.ded.sin_respaldo), R.ded.sin_respaldo ? 'ac-ts-ojo' : ''],
+        ['Por revisar con tu contador', pesos(R.ded.revisar)], ['Marcado no deducible', pesos(R.ded.no)]]);
+      tsRenglones($('acTsIva'), [['IVA trasladado (ingresos)', pesos(R.iva.trasladado)], ['IVA acreditable (gastos marcados «Sí»)', pesos(R.iva.acreditable)],
+        ['Diferencia: trasladado menos acreditable', pesos(R.iva.balance), 'ac-ts-fuerte'], ['IVA de gastos no acreditable', pesos(R.iva.no_acreditable)],
+        ['Recibos sin RFC', String(R.ojo.sin_rfc)], ['Movimientos donde el total no es subtotal más IVA', String(R.ojo.descuadre), R.ojo.descuadre ? 'ac-ts-ojo' : '']]);
+      $('acTsMes').tBodies[0].innerHTML = R.meses.map(function (m, i) {
+        return '<tr' + (m.n ? '' : ' class="ac-ts-vacio"') + '><td><b>' + MESES[i] + '</b></td><td>' + pesos(m.ingresos) + '</td><td>' + pesos(m.gastos) + '</td><td>' + pesos(m.neto) + '</td><td>' + m.n + '</td></tr>';
+      }).join('') + '<tr class="ac-ts-total"><td><b>Año ' + a + '</b></td><td>' + pesos(R.ingresos) + '</td><td>' + pesos(R.gastos) + '</td><td>' + pesos(R.neto) + '</td><td>' + R.n + '</td></tr>';
+      tsLista();
+      [['acTsCategorias', 'categoria'], ['acTsMedios', 'medio_pago']].forEach(function (d) {
+        var vistos = {}, caja = $(d[0]); caja.textContent = '';
+        tsMovs.forEach(function (m) { var v = m[d[1]]; if (v && !vistos[v]) { vistos[v] = 1; var o = document.createElement('option'); o.value = v; caja.appendChild(o); } });
+      });
+    }
+    function tsLista() {
+      var f = $('acTsFiltro').value, q = limpiaBusca($('acTsBusca').value);
+      var ver = tsDelAnio().filter(function (m) {
+        if (f === 'ojo') { if (m.estatus !== 'ESTIMADO' && m.comprobante !== 'PENDIENTE') return false; } else if (f && m.tipo !== f) return false;
+        return !q || limpiaBusca([m.proveedor_cliente, m.concepto, m.categoria, m.folio_o_archivo, m.notas].join(' ')).indexOf(q) >= 0;
+      });
+      $('acTsMov').tBodies[0].innerHTML = ver.map(function (m) {
+        return '<tr data-ts-id="' + esc(m.id) + '"><td>' + esc(m.fecha) + '</td><td><span class="ac-chip ' + (m.tipo === 'ingreso' ? 'ac-nt-ok' : 'ac-sin_usar') + '">' + esc(TR[m.tipo] || m.tipo) + '</span></td>' +
+          '<td><b>' + esc(m.proveedor_cliente || 'Sin proveedor o cliente') + '</b><br>' + esc(m.concepto) + (m.categoria ? ' <small>· ' + esc(m.categoria) + '</small>' : '') +
+          (m.moneda !== 'MXN' ? '<br><small>' + esc((+m.monto_original).toFixed(2) + ' ' + m.moneda + ' × ' + m.tipo_cambio) + '</small>' : '') + '</td>' +
+          '<td>' + pesos(m.total_mxn) + (+m.iva_mxn ? '<br><small>IVA ' + pesos(m.iva_mxn) + '</small>' : '') + '</td>' +
+          '<td>' + esc(TR[m.comprobante] || m.comprobante) + (m.folio_o_archivo ? '<br><small>' + esc(m.folio_o_archivo) + '</small>' : '') + '</td>' +
+          '<td><span class="ac-chip ' + (m.estatus === 'CONFIRMADO' ? 'ac-nt-ok' : 'ac-nt-mal') + '">' + esc(TR[m.estatus] || m.estatus) + '</span></td>' +
+          '<td><button class="sz-btn ac-chico ac-claro" type="button" data-ts-editar>Editar</button> <button class="sz-btn ac-chico ac-claro" type="button" data-ts-borrar>Borrar</button></td></tr>';
+      }).join('') || '<tr><td colspan="7">' + (tsDelAnio().length ? 'Nada coincide con el filtro.' : 'Todavía no hay movimientos de este año.') + '</td></tr>';
+    }
+    function tsCobros() {
+      var av = $('acTsCobrosAviso'); av.textContent = 'Leyendo los cobros…';
+      return rpc('tesoreria_cobros', { p_anio: tsAnio() }).then(function (f) {
+        f = f || []; av.textContent = '';
+        $('acTsCobros').tBodies[0].innerHTML = f.map(function (x) {
+          return '<tr><td>' + esc(x.fecha) + '</td><td>' + esc(x.producto_id) + '</td><td>' + (x.tipo_flujo === 'preapproval' ? 'Plan mensual' : 'Pago único') + '</td><td>' + pesos(x.monto_mxn) + '</td><td>' + (x.modo_prueba ? 'Prueba (no es ingreso)' : 'Real') + '</td></tr>';
+        }).join('') || '<tr><td colspan="5">Ningún cobro aprobado en este año.</td></tr>';
+      }).catch(function (e) { av.textContent = 'No se pudieron leer los cobros' + motivo(e) + '.'; });
+    }
+    function tesoreriaHoja() {
+      if (!tsForm) return Promise.resolve();
+      if (!TS || !TC) { $('acTsAviso').textContent = 'No cargó el guion de la Tesorería: recarga la página.'; return Promise.resolve(); }
+      cargado.tesoreria = true;
+      $('acTsAviso').textContent = 'Leyendo los movimientos…';
+      if (!tsForm.elements.fecha.value) tsForm.elements.fecha.value = fechaCampo(new Date().toISOString());
+      return tsTodo().then(function (f) {
+        tsMovs = f; $('acTsAviso').textContent = ''; tsAnios(); tsPinta(); return tsCobros();
+      }).catch(function (e) {
+        cargado.tesoreria = false; tsAnios();
+        $('acTsAviso').textContent = 'No se pudieron leer los movimientos' + motivo(e) + '. Si la migración de la Tesorería (20261219000001) todavía no llega a Supabase, se sube sola con el flujo «Sube la base de datos».';
+      });
+    }
+    function tsDelForm() {
+      var o = {}, el = tsForm.elements;
+      TC.cols.forEach(function (c) { if (el[c]) o[c] = el[c].value; });
+      o.subtotal_mxn = ''; o.total_mxn = '';
+      return TS.limpia(o, TC);
+    }
+    function tsCalculo() {
+      if (!TS || !TC) return;
+      var el = tsForm.elements, usd = el.moneda.value !== 'MXN';
+      tsForm.querySelector('.ac-ts-cambio').hidden = !usd;
+      var monto = TS.numero(el.monto_original.value), tc = usd ? TS.numero(el.tipo_cambio.value) : 1, pct = TS.numero(el.iva_pct.value);
+      if (monto === null || tc === null) { $('acTsCalculo').textContent = 'Escribe los importes con números.'; return; }
+      if (el.iva_pct.value.trim() && pct !== null && pct >= 0) el.iva_mxn.value = TS.r2(TS.calcula(el.moneda.value, monto, tc, 0).subtotal_mxn * pct / 100).toFixed(2);
+      var c = TS.calcula(el.moneda.value, monto, tc, TS.numero(el.iva_mxn.value) || 0);
+      $('acTsCalculo').textContent = 'Subtotal en pesos: ' + pesos(c.subtotal_mxn) + ' · IVA: ' + pesos(TS.numero(el.iva_mxn.value) || 0) + ' · Total en pesos: ' + pesos(c.total_mxn) +
+        (usd ? ' · ' + (monto || 0).toFixed(2) + ' ' + el.moneda.value + ' × ' + (tc || 0) : '');
+    }
+    function tsLimpiaForm() {
+      var f = tsForm.elements.fecha.value; tsForm.reset(); tsForm.elements.fecha.value = f; tsEdita = null;
+      $('acTsFormTit').textContent = 'Alta rápida'; $('acTsGuardar').textContent = 'Guardar movimiento'; $('acTsCancelar').hidden = true; tsCalculo();
+    }
+    if (tsForm) {
+      tsForm.addEventListener('input', tsCalculo); tsForm.addEventListener('change', tsCalculo);
+      $('acTsCancelar').addEventListener('click', function () { tsLimpiaForm(); $('acTsFormEstado').textContent = ''; });
+      tsForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var est = $('acTsFormEstado'), r = tsDelForm(), b = $('acTsGuardar');
+        if (r.error) { est.textContent = 'No se guardó: ' + r.error + '.'; return; }
+        if (!(r.mov.monto_original > 0)) { est.textContent = 'No se guardó: falta el monto.'; return; }
+        delete r.mov.id; b.disabled = true; est.textContent = 'Guardando…';
+        (tsEdita ? tsTabla('PATCH', '?id=eq.' + encodeURIComponent(tsEdita), r.mov, 'return=representation') : tsTabla('POST', '', r.mov, 'return=representation')).then(function (f) {
+          var m = f && f[0]; if (!m) throw { message: 'la base no devolvió el movimiento' };
+          tsMovs = tsMovs.filter(function (x) { return x.id !== m.id; }); tsMovs.unshift(m);
+          tsMovs.sort(function (x, y) { return x.fecha < y.fecha ? 1 : x.fecha > y.fecha ? -1 : 0; });
+          var era = tsEdita; tsLimpiaForm(); cargado.bitacora = false;
+          if ($('acTsAnio').value !== String(m.fecha).slice(0, 4)) { tsAnios(); $('acTsAnio').value = String(m.fecha).slice(0, 4); }
+          tsPinta(); est.textContent = era ? 'Movimiento actualizado.' : 'Movimiento guardado.';
+        }).catch(function (e) { est.textContent = 'No se guardó' + motivo(e) + '.'; }).then(function () { b.disabled = false; });
+      });
+      $('acTsAnio').addEventListener('change', function () { tsPinta(); tsCobros(); });
+      $('acTsFiltro').addEventListener('change', tsLista); $('acTsBusca').addEventListener('input', tsLista);
+      $('acTsRecargar').addEventListener('click', function () { tesoreriaHoja(); });
+      $('acTsMov').addEventListener('click', function (ev) {
+        var b = ev.target.closest('button'), tr = ev.target.closest('tr[data-ts-id]'); if (!b || !tr) return;
+        var id = tr.dataset.tsId, m = tsMovs.filter(function (x) { return x.id === id; })[0]; if (!m) return;
+        if (b.hasAttribute('data-ts-editar')) {
+          var el = tsForm.elements; TC.cols.forEach(function (c) { if (el[c]) el[c].value = m[c] == null ? '' : m[c]; });
+          el.iva_pct.value = ''; tsEdita = id;
+          $('acTsFormTit').textContent = 'Editar movimiento'; $('acTsGuardar').textContent = 'Guardar los cambios'; $('acTsCancelar').hidden = false;
+          $('acTsFormEstado').textContent = 'Al guardar, el subtotal y el total se vuelven a calcular con el monto, el tipo de cambio y el IVA.';
+          tsCalculo(); tsForm.scrollIntoView({ block: 'start' }); el.monto_original.focus();
+        } else if (b.hasAttribute('data-ts-borrar')) {
+          if (!b.dataset.seguro) { b.dataset.seguro = '1'; b.textContent = 'Confirma: borrar'; setTimeout(function () { if (b.isConnected) { delete b.dataset.seguro; b.textContent = 'Borrar'; } }, 5000); return; }
+          b.disabled = true;
+          tsTabla('DELETE', '?id=eq.' + encodeURIComponent(id)).then(function () {
+            tsMovs = tsMovs.filter(function (x) { return x.id !== id; }); if (tsEdita === id) tsLimpiaForm();
+            cargado.bitacora = false; tsPinta(); $('acTsAviso').textContent = 'Movimiento borrado.';
+          }).catch(function (e) { b.disabled = false; $('acTsAviso').textContent = 'No se borró' + motivo(e) + '.'; });
+        }
+      });
+      $('acTsExportar').addEventListener('click', function () {
+        var f = tsDelAnio().slice().sort(function (x, y) { return x.fecha < y.fecha ? -1 : x.fecha > y.fecha ? 1 : 0; });
+        if (!f.length) { $('acTsAviso').textContent = 'No hay movimientos de ' + tsAnio() + ' que exportar.'; return; }
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob(['\ufeff' + TS.escribe(f, TC)], { type: 'text/csv;charset=utf-8' }));
+        a.download = 'movimientos_' + tsAnio() + '.csv'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+        $('acTsAviso').textContent = 'Se descargó movimientos_' + tsAnio() + '.csv con ' + f.length + (f.length === 1 ? ' movimiento.' : ' movimientos.') + ' Es un archivo con tus cifras: guárdalo fuera del repositorio.';
+      });
+      $('acTsImportar').addEventListener('click', function () { $('acTsArchivo').value = ''; $('acTsArchivo').click(); });
+      $('acTsArchivo').addEventListener('change', function () {
+        var arch = this.files && this.files[0]; if (!arch) return;
+        var lector = new FileReader();
+        lector.onload = function () {
+          var txt;
+          // Excel en Windows a veces guarda el CSV en su página de códigos: si no es UTF-8 válido, se lee así.
+          try { txt = new TextDecoder('utf-8', { fatal: true }).decode(lector.result); } catch (e) { txt = new TextDecoder('windows-1252').decode(lector.result); }
+          var L = TS.lee(txt, TC), ids = {}, claves = {}, nuevos = [], cambian = [], repetidos = 0;
+          tsMovs.forEach(function (m) { ids[m.id] = 1; claves[TS.clave(m)] = 1; });
+          L.movs.forEach(function (m) {
+            if (m.id && ids[m.id]) cambian.push(m);
+            else if (!m.id && claves[TS.clave(m)]) repetidos++;
+            else { nuevos.push(m); claves[TS.clave(m)] = 1; }
+          });
+          tsLote = { nuevos: nuevos, cambian: cambian };
+          var caja = $('acTsPrevia'); caja.hidden = false;
+          caja.innerHTML = '<p><b>' + esc(arch.name) + '</b>: ' + nuevos.length + ' por dar de alta · ' + cambian.length + ' que actualizan uno que ya existe (mismo id) · ' +
+            repetidos + ' repetidos que no se importan · ' + L.errores.length + ' con error.</p>' +
+            (L.sobran.length ? '<p class="ac-ayuda">Columnas que no se usan: ' + esc(L.sobran.join(', ')) + '.</p>' : '') +
+            (L.errores.length ? '<ul class="ac-ts-errores">' + L.errores.slice(0, 30).map(function (x) { return '<li>Línea ' + x.linea + ': ' + esc(x.motivo) + '</li>'; }).join('') +
+              (L.errores.length > 30 ? '<li>… y ' + (L.errores.length - 30) + ' más.</li>' : '') + '</ul>' : '') +
+            '<p class="ac-acciones">' + (nuevos.length + cambian.length ? '<button class="sz-btn sz-btn-of" type="button" data-ts-lote="si">Importar ' + (nuevos.length + cambian.length) + (nuevos.length + cambian.length === 1 ? ' movimiento' : ' movimientos') + '</button> ' : '') +
+            '<button class="sz-btn ac-chico ac-claro" type="button" data-ts-lote="no">Cancelar</button></p>';
+        };
+        lector.readAsArrayBuffer(arch);
+      });
+      $('acTsPrevia').addEventListener('click', function (ev) {
+        var b = ev.target.closest('[data-ts-lote]'); if (!b) return;
+        var caja = $('acTsPrevia'), lote = tsLote; tsLote = null;
+        if (b.dataset.tsLote !== 'si' || !lote) { caja.hidden = true; caja.textContent = ''; return; }
+        b.disabled = true; $('acTsAviso').textContent = 'Importando…';
+        // Los que traen su id (un archivo exportado de aquí) lo conservan: así volver a importarlo no duplica.
+        var tandas = [], i, conId = lote.nuevos.filter(function (m) { return m.id; });
+        var sinId = lote.nuevos.filter(function (m) { return !m.id; }), con = conId.concat(lote.cambian);
+        for (i = 0; i < sinId.length; i += 200) tandas.push(['', sinId.slice(i, i + 200), 'return=minimal']);
+        for (i = 0; i < con.length; i += 200) tandas.push(['?on_conflict=id', con.slice(i, i + 200), 'resolution=merge-duplicates,return=minimal']);
+        tandas.reduce(function (p, t) { return p.then(function () { return tsTabla('POST', t[0], t[1], t[2]); }); }, Promise.resolve()).then(function () {
+          caja.hidden = true; caja.textContent = ''; cargado.bitacora = false;
+          return tesoreriaHoja().then(function () { $('acTsAviso').textContent = 'Importación terminada: ' + (sinId.length + con.length) + ' movimientos.'; });
+        }).catch(function (e) {
+          $('acTsAviso').textContent = 'La importación se detuvo' + motivo(e) + '. Lo que ya había entrado se queda: pulsa «Actualizar» y vuelve a importar el archivo (lo repetido no se duplica).';
+          caja.hidden = true; caja.textContent = ''; tesoreriaHoja();
+        });
+      });
+    }
     function agoraHoja() {
       cargado.agora = true;
       $('acAgAviso').textContent = 'Leyendo la cola del Ágora…';
