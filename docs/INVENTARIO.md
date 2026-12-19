@@ -7,8 +7,8 @@ La Enciclopedia queda fuera porque está congelada.
 
 | Concepto | Cantidad |
 |---|---|
-| Páginas revisadas | 1153 |
-| Páginas que solo redirigen | 30 |
+| Páginas revisadas | 1155 |
+| Páginas que solo redirigen | 31 |
 | Enlaces internos a archivos que no existen | 0 |
 | Módulos del motor que se abren desde páginas (`?ir=`) | 0 destinos |
 
@@ -264,6 +264,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `herramienta-calculadora-ticket-retienen.html` | Lo que te retienen · Auditavisión | apartados.py | 83 | 0 | 20 | 23 | 1 |
 | `herramienta-calculadora-ticket.html` | Tu estado de cuenta · Auditavisión | apartados.py | 65 | 0 | 1 | 1 | 1 |
 | `herramienta-calculadora.html` | Calculadora Cívica · Auditavisión | apartados.py | 154 | 0 | 33 | 40 | 5 |
+| `herramienta-evolucion-patrimonial.html` | Analizador de evolución patrimonial · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
 | `herramienta-inspector-asf-2025.html` | La Cuenta Pública 2025 · Auditavisión | apartados.py | 53 | 0 | 13 | 1 | 1 |
 | `herramienta-inspector-asf-acciones.html` | Qué significa cada acción · Auditavisión | apartados.py | 53 | 0 | 2 | 1 | 1 |
 | `herramienta-inspector-asf-autoridades.html` | Quién fiscaliza · Auditavisión | apartados.py | 64 | 0 | 1 | 1 | 1 |
@@ -292,12 +293,13 @@ La Enciclopedia queda fuera porque está congelada.
 | `herramienta-inspector-nota-veredicto.html` | Contrasta una nota · el veredicto · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
 | `herramienta-inspector-nota.html` | Contrasta una nota · Auditavisión | apartados.py | 62 | 0 | 1 | 1 | 1 |
 | `herramienta-inspector-padron.html` | Revisa a tu contraparte · Auditavisión | apartados.py | 56 | 0 | 13 | 1 | 1 |
+| `herramienta-inspector-patrimonial.html` | Analizador de evolución patrimonial · Auditavisión | apartados.py | 54 | 0 | 15 | 2 | 2 |
 | `herramienta-inspector-pregunta.html` | Auditavisión · Auditor del gasto público con documentos oficiales | apartados.py | 76 | 0 | 2 | 3 | 2 |
 | `herramienta-inspector-radar.html` | Radar por entidad · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
 | `herramienta-inspector-resultados.html` | Revisa tu estado de resultados · Auditavisión | apartados.py | 55 | 0 | 1 | 3 | 1 |
 | `herramienta-inspector-riesgos.html` | Tu matriz de riesgos documentales · Auditavisión | apartados.py | 61 | 0 | 3 | 2 | 1 |
 | `herramienta-inspector-verifica.html` | Verifica un estado de cuenta · Auditavisión | apartados.py | 55 | 0 | 1 | 1 | 1 |
-| `herramienta-inspector.html` | Modo Inspector · Auditavisión | apartados.py | 123 | 0 | 1 | 1 | 1 |
+| `herramienta-inspector.html` | Modo Inspector · Auditavisión | apartados.py | 127 | 0 | 1 | 1 | 1 |
 | `herramienta-megaobras-cero.html` | Las cuatro cifras y los rescates · Auditavisión | apartados.py | 65 | 0 | 36 | 56 | 8 |
 | `herramienta-megaobras-investiga.html` | Haz tu propia investigación · Auditavisión | apartados.py | 126 | 0 | 60 | 95 | 23 |
 | `herramienta-megaobras-pulso-calculo.html` | Cómo se calcula · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
@@ -312,7 +314,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `herramienta-megaobras.html` | Inversión y Megaobras · Auditavisión | apartados.py | 249 | 0 | 81 | 141 | 37 |
 | `herramientas.html` | Herramientas · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
 | `index.html` | Auditavisión — Sistema Cívico de Fiscalización y Geopolítica del Gasto Público en México | a mano | 100 | 0 | 3 | 6 | 1 |
-| `indice.html` | Índice general · Auditavisión | apartados.py | 456 | 0 | 2 | 2 | 2 |
+| `indice.html` | Índice general · Auditavisión | apartados.py | 457 | 0 | 2 | 2 | 2 |
 | `informes-cuenta-publica.html` | Informes de la Cuenta Pública (ASF) · Auditavisión | apartados.py | 53 | 0 | 1 | 1 | 1 |
 | `informes-diccionario.html` | Diccionario de Datos · Auditavisión | apartados.py | 53 | 0 | 1 | 1 | 1 |
 | `informes-documentar-para-sancionar.html` | Informe especial: Documentar para sancionar · Auditavisión | apartados.py | 62 | 0 | 41 | 9 | 3 |
@@ -418,10 +420,10 @@ La Enciclopedia queda fuera porque está congelada.
 | `participa.html` | Comunidad · Auditavisión | apartados.py | 59 | 0 | 1 | 1 | 1 |
 | `pase-del-auditor.html` | Pase del Auditor Cívico · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
 | `penal-riesgo-economico.html` | Riesgo penal de empresas en México y compliance · Auditavisión | apartados.py | 98 | 0 | 108 | 2 | 7 |
-| `pendientes.html` | Registro de pendientes · Auditavisión | apartados.py | 347 | 0 | 1 | 1 | 190 |
+| `pendientes.html` | Registro de pendientes · Auditavisión | apartados.py | 349 | 0 | 1 | 1 | 191 |
 | `periodismo-en-riesgo.html` | Periodismo en riesgo · Auditavisión | apartados.py | 47 | 0 | 12 | 6 | 1 |
 | `pilares.html` | Nuestros pilares · Auditavisión | apartados.py | 60 | 0 | 2 | 1 | 1 |
-| `planisferio-ags-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-ags-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-ags-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 76 | 0 | 12 | 19 | 4 |
 | `planisferio-ags-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 22 | 3 |
 | `planisferio-ags-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -439,7 +441,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-ags-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-ags-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 76 | 0 | 7 | 5 | 3 |
 | `planisferio-ags.html` | Aguascalientes · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 2 |
-| `planisferio-bc-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-bc-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-bc-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 76 | 0 | 12 | 19 | 4 |
 | `planisferio-bc-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 22 | 3 |
 | `planisferio-bc-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -457,7 +459,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-bc-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-bc-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 77 | 0 | 7 | 6 | 2 |
 | `planisferio-bc.html` | Baja California · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 2 |
-| `planisferio-bcs-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-bcs-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-bcs-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 76 | 0 | 12 | 19 | 4 |
 | `planisferio-bcs-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 21 | 3 |
 | `planisferio-bcs-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -475,7 +477,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-bcs-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-bcs-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 76 | 0 | 7 | 5 | 3 |
 | `planisferio-bcs.html` | Baja California Sur · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 2 |
-| `planisferio-cam-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-cam-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-cam-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 75 | 0 | 11 | 18 | 4 |
 | `planisferio-cam-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 21 | 3 |
 | `planisferio-cam-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -493,7 +495,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-cam-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-cam-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 76 | 0 | 7 | 5 | 3 |
 | `planisferio-cam.html` | Campeche · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 2 |
-| `planisferio-cdmx-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-cdmx-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-cdmx-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 75 | 0 | 10 | 16 | 3 |
 | `planisferio-cdmx-deuda.html` | Su deuda · Auditavisión | apartados.py | 76 | 0 | 8 | 15 | 3 |
 | `planisferio-cdmx-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -511,7 +513,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-cdmx-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 75 | 0 | 11 | 4 | 1 |
 | `planisferio-cdmx-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 88 | 0 | 7 | 4 | 2 |
 | `planisferio-cdmx.html` | Ciudad de México · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 18 |
-| `planisferio-chih-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-chih-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-chih-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 76 | 0 | 13 | 20 | 3 |
 | `planisferio-chih-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 22 | 4 |
 | `planisferio-chih-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -529,7 +531,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-chih-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-chih-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 76 | 0 | 7 | 5 | 3 |
 | `planisferio-chih.html` | Chihuahua · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 3 |
-| `planisferio-chis-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-chis-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-chis-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 75 | 0 | 11 | 18 | 4 |
 | `planisferio-chis-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 22 | 3 |
 | `planisferio-chis-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -547,7 +549,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-chis-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-chis-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 76 | 0 | 7 | 5 | 3 |
 | `planisferio-chis.html` | Chiapas · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 5 |
-| `planisferio-coah-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-coah-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-coah-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 76 | 0 | 12 | 19 | 4 |
 | `planisferio-coah-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 22 | 3 |
 | `planisferio-coah-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -565,7 +567,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-coah-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-coah-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 77 | 0 | 7 | 6 | 2 |
 | `planisferio-coah.html` | Coahuila · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 2 |
-| `planisferio-col-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-col-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-col-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 75 | 0 | 11 | 19 | 4 |
 | `planisferio-col-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 22 | 3 |
 | `planisferio-col-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -583,7 +585,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-col-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-col-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 76 | 0 | 7 | 5 | 3 |
 | `planisferio-col.html` | Colima · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 2 |
-| `planisferio-dgo-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-dgo-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-dgo-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 76 | 0 | 13 | 20 | 3 |
 | `planisferio-dgo-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 22 | 3 |
 | `planisferio-dgo-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -601,7 +603,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-dgo-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-dgo-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 76 | 0 | 7 | 5 | 3 |
 | `planisferio-dgo.html` | Durango · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 2 |
-| `planisferio-dim-administracion.html` | Administración pública · todo lo de esta dimensión · Auditavisión | apartados.py | 98 | 0 | 1 | 1 | 1 |
+| `planisferio-dim-administracion.html` | Administración pública · todo lo de esta dimensión · Auditavisión | apartados.py | 99 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-ambiental.html` | Ambiental · todo lo de esta dimensión · Auditavisión | apartados.py | 86 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-deuda.html` | Deuda · todo lo de esta dimensión · Auditavisión | apartados.py | 67 | 0 | 1 | 1 | 1 |
 | `planisferio-dim-economia.html` | Economía y energía · todo lo de esta dimensión · Auditavisión | apartados.py | 53 | 0 | 1 | 1 | 1 |
@@ -728,7 +730,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-ficha-fuentes-oficiales.html` | Referencias · Auditavisión | apartados.py | 55 | 0 | 1 | 1 | 1 |
 | `planisferio-ficha-glosario.html` | Diccionario · Auditavisión | apartados.py | 55 | 0 | 1 | 1 | 1 |
 | `planisferio-ficha-marco-legal.html` | Marco Legal Hacendario · Auditavisión | apartados.py | 58 | 0 | 31 | 4 | 1 |
-| `planisferio-gro-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-gro-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-gro-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 75 | 0 | 11 | 19 | 4 |
 | `planisferio-gro-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 20 | 4 |
 | `planisferio-gro-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -746,7 +748,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-gro-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-gro-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 76 | 0 | 7 | 5 | 3 |
 | `planisferio-gro.html` | Guerrero · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 13 |
-| `planisferio-gto-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-gto-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-gto-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 78 | 0 | 15 | 22 | 4 |
 | `planisferio-gto-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 22 | 3 |
 | `planisferio-gto-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -764,7 +766,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-gto-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-gto-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 77 | 0 | 7 | 6 | 2 |
 | `planisferio-gto.html` | Guanajuato · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 2 |
-| `planisferio-hgo-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-hgo-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-hgo-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 79 | 0 | 16 | 22 | 4 |
 | `planisferio-hgo-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 10 | 20 | 3 |
 | `planisferio-hgo-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -782,7 +784,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-hgo-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-hgo-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 76 | 0 | 7 | 5 | 3 |
 | `planisferio-hgo.html` | Hidalgo · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 2 |
-| `planisferio-jal-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-jal-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-jal-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 76 | 0 | 12 | 19 | 4 |
 | `planisferio-jal-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 22 | 4 |
 | `planisferio-jal-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -800,7 +802,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-jal-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-jal-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 88 | 0 | 7 | 6 | 2 |
 | `planisferio-jal.html` | Jalisco · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 15 |
-| `planisferio-mex-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-mex-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-mex-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 75 | 0 | 11 | 19 | 4 |
 | `planisferio-mex-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 22 | 4 |
 | `planisferio-mex-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -818,7 +820,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-mex-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-mex-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 88 | 0 | 7 | 6 | 2 |
 | `planisferio-mex.html` | Estado de México · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 3 |
-| `planisferio-mich-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-mich-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-mich-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 75 | 0 | 11 | 19 | 4 |
 | `planisferio-mich-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 22 | 4 |
 | `planisferio-mich-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -836,7 +838,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-mich-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-mich-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 76 | 0 | 7 | 5 | 3 |
 | `planisferio-mich.html` | Michoacán · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 4 |
-| `planisferio-mor-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-mor-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-mor-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 75 | 0 | 11 | 19 | 4 |
 | `planisferio-mor-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 21 | 4 |
 | `planisferio-mor-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -854,7 +856,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-mor-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-mor-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 77 | 0 | 7 | 6 | 2 |
 | `planisferio-mor.html` | Morelos · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 2 |
-| `planisferio-nay-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-nay-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-nay-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 75 | 0 | 11 | 19 | 4 |
 | `planisferio-nay-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 22 | 3 |
 | `planisferio-nay-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -872,7 +874,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-nay-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-nay-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 76 | 0 | 7 | 5 | 3 |
 | `planisferio-nay.html` | Nayarit · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 2 |
-| `planisferio-nl-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-nl-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-nl-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 79 | 0 | 16 | 19 | 4 |
 | `planisferio-nl-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 22 | 4 |
 | `planisferio-nl-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -890,7 +892,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-nl-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-nl-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 88 | 0 | 7 | 6 | 2 |
 | `planisferio-nl.html` | Nuevo León · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 7 |
-| `planisferio-oax-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-oax-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-oax-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 78 | 0 | 16 | 22 | 4 |
 | `planisferio-oax-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 10 | 20 | 4 |
 | `planisferio-oax-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -908,7 +910,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-oax-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-oax-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 76 | 0 | 7 | 5 | 3 |
 | `planisferio-oax.html` | Oaxaca · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 27 |
-| `planisferio-pue-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-pue-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-pue-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 75 | 0 | 11 | 19 | 4 |
 | `planisferio-pue-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 21 | 3 |
 | `planisferio-pue-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -926,7 +928,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-pue-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-pue-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 77 | 0 | 7 | 6 | 2 |
 | `planisferio-pue.html` | Puebla · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 18 |
-| `planisferio-qro-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-qro-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-qro-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 76 | 0 | 12 | 19 | 4 |
 | `planisferio-qro-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 18 | 3 |
 | `planisferio-qro-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -944,7 +946,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-qro-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-qro-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 77 | 0 | 7 | 6 | 2 |
 | `planisferio-qro.html` | Querétaro · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 2 |
-| `planisferio-qroo-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-qroo-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-qroo-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 74 | 0 | 9 | 15 | 3 |
 | `planisferio-qroo-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 22 | 3 |
 | `planisferio-qroo-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -962,7 +964,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-qroo-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-qroo-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 76 | 0 | 7 | 5 | 3 |
 | `planisferio-qroo.html` | Quintana Roo · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 2 |
-| `planisferio-sin-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-sin-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-sin-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 75 | 0 | 11 | 19 | 4 |
 | `planisferio-sin-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 22 | 4 |
 | `planisferio-sin-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -980,7 +982,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-sin-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-sin-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 76 | 0 | 7 | 5 | 3 |
 | `planisferio-sin.html` | Sinaloa · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 4 |
-| `planisferio-slp-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-slp-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-slp-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 76 | 0 | 12 | 19 | 4 |
 | `planisferio-slp-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 22 | 3 |
 | `planisferio-slp-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -998,7 +1000,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-slp-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-slp-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 76 | 0 | 7 | 5 | 3 |
 | `planisferio-slp.html` | San Luis Potosí · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 3 |
-| `planisferio-son-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-son-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-son-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 76 | 0 | 13 | 20 | 3 |
 | `planisferio-son-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 22 | 4 |
 | `planisferio-son-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -1016,7 +1018,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-son-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-son-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 76 | 0 | 7 | 5 | 3 |
 | `planisferio-son.html` | Sonora · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 2 |
-| `planisferio-tab-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-tab-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-tab-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 79 | 0 | 14 | 21 | 4 |
 | `planisferio-tab-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 22 | 3 |
 | `planisferio-tab-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -1034,7 +1036,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-tab-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-tab-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 76 | 0 | 7 | 5 | 3 |
 | `planisferio-tab.html` | Tabasco · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 2 |
-| `planisferio-tam-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-tam-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-tam-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 78 | 0 | 16 | 22 | 4 |
 | `planisferio-tam-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 22 | 4 |
 | `planisferio-tam-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -1052,7 +1054,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-tam-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-tam-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 76 | 0 | 7 | 5 | 3 |
 | `planisferio-tam.html` | Tamaulipas · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 3 |
-| `planisferio-tlax-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-tlax-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-tlax-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 75 | 0 | 11 | 18 | 4 |
 | `planisferio-tlax-deuda.html` | Su deuda · Auditavisión | apartados.py | 78 | 0 | 6 | 9 | 4 |
 | `planisferio-tlax-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -1070,7 +1072,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-tlax-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-tlax-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 76 | 0 | 7 | 5 | 3 |
 | `planisferio-tlax.html` | Tlaxcala · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 2 |
-| `planisferio-ver-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-ver-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-ver-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 78 | 0 | 16 | 22 | 4 |
 | `planisferio-ver-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 22 | 4 |
 | `planisferio-ver-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -1088,7 +1090,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-ver-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-ver-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 76 | 0 | 7 | 5 | 3 |
 | `planisferio-ver.html` | Veracruz · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 4 |
-| `planisferio-yuc-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-yuc-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-yuc-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 75 | 0 | 11 | 18 | 4 |
 | `planisferio-yuc-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 22 | 4 |
 | `planisferio-yuc-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -1106,7 +1108,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `planisferio-yuc-social.html` | Su pobreza y sus carencias · Auditavisión | apartados.py | 76 | 0 | 11 | 5 | 1 |
 | `planisferio-yuc-vivienda.html` | Su vivienda y su predial · Auditavisión | apartados.py | 77 | 0 | 7 | 6 | 2 |
 | `planisferio-yuc.html` | Yucatán · Auditavisión | apartados.py | 70 | 0 | 3 | 3 | 2 |
-| `planisferio-zac-administracion.html` | Su administración pública · Auditavisión | apartados.py | 73 | 0 | 15 | 6 | 1 |
+| `planisferio-zac-administracion.html` | Su administración pública · Auditavisión | apartados.py | 74 | 0 | 16 | 6 | 2 |
 | `planisferio-zac-ambiental.html` | Sus recursos naturales · Auditavisión | apartados.py | 76 | 0 | 13 | 20 | 3 |
 | `planisferio-zac-deuda.html` | Su deuda · Auditavisión | apartados.py | 79 | 0 | 11 | 19 | 3 |
 | `planisferio-zac-dimensiones.html` | Sus cuentas y sus otras dimensiones · Auditavisión | apartados.py | 87 | 0 | 1 | 2 | 1 |
@@ -1129,7 +1131,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `preguntas-frecuentes.html` | Preguntas Frecuentes · Auditavisión | apartados.py | 54 | 0 | 1 | 1 | 1 |
 | `radar-como-leer.html` | Cómo leer estos números · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
 | `radar-duelo.html` | Duelo de administraciones · Auditavisión | apartados.py | 54 | 0 | 1 | 1 | 1 |
-| `radar-estado-de-cuenta.html` | Estado de cuenta administrativo · Auditavisión | apartados.py | 53 | 0 | 1 | 1 | 1 |
+| `radar-estado-de-cuenta.html` | Estado de cuenta administrativo · Auditavisión | apartados.py | 54 | 0 | 2 | 1 | 2 |
 | `radar-hacendario.html` | Radar hacendario · Auditavisión | apartados.py | 52 | 0 | 1 | 1 | 1 |
 | `radar-hoy.html` | Hoy y los estados de cuenta · Auditavisión | apartados.py | 6 | 0 | 0 | 0 | 0 |
 | `radar-peso-maquina.html` | La máquina del tiempo del peso · Auditavisión | apartados.py | 55 | 0 | 1 | 1 | 1 |
@@ -1144,7 +1146,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `servicio-diligencia.html` | Revisión de un proveedor · Auditavisión | apartados.py | 127 | 0 | 1 | 1 | 1 |
 | `servicio-entrega.html` | Lo que recibes: kit de entrega-recepción · Auditavisión | apartados.py | 107 | 0 | 1 | 1 | 1 |
 | `servicio-escenarios.html` | Escenarios del presupuesto y de las obras · Auditavisión | apartados.py | 110 | 0 | 1 | 1 | 1 |
-| `servicio-expediente.html` | Expediente de investigación · Auditavisión | apartados.py | 113 | 0 | 1 | 1 | 1 |
+| `servicio-expediente.html` | Expediente de investigación · Auditavisión | apartados.py | 114 | 0 | 1 | 1 | 1 |
 | `servicio-facturas.html` | Revisión de facturas por lote · Auditavisión | apartados.py | 120 | 0 | 1 | 1 | 1 |
 | `servicio-gobernanza.html` | Gobernanza documental y cumplimiento · Auditavisión | apartados.py | 131 | 0 | 1 | 1 | 1 |
 | `servicio-licencia.html` | Licencia de las herramientas · Auditavisión | apartados.py | 103 | 0 | 1 | 1 | 1 |
@@ -1166,7 +1168,7 @@ La Enciclopedia queda fuera porque está congelada.
 | `servicios-respuesta.html` | La respuesta completa · Auditavisión | apartados.py | 49 | 0 | 1 | 1 | 1 |
 | `servicios-revisa.html` | El Inspector de tu servicio · Auditavisión | apartados.py | 49 | 0 | 1 | 1 | 1 |
 | `servicios-tu-perfil.html` | Tu perfil · Auditavisión | apartados.py | 126 | 0 | 1 | 1 | 1 |
-| `servicios.html` | Servicios de investigación · Auditavisión | apartados.py | 162 | 0 | 7 | 2 | 1 |
+| `servicios.html` | Servicios de investigación · Auditavisión | apartados.py | 163 | 0 | 7 | 2 | 1 |
 | `sigue-el-dinero.html` | Números · Auditavisión | apartados.py | 51 | 0 | 1 | 1 | 1 |
 | `simulador-presupuesto.html` | Reparte el presupuesto · Auditavisión | apartados.py | 52 | 0 | 1 | 1 | 1 |
 
@@ -1182,6 +1184,7 @@ Los chips que pinta el motor al abrir un módulo no se cuentan aquí: solo los e
 | `enciclopedia.html` | `planisferio.html` |
 | `fuentes-del-auditor.html` | `diccionario.html` |
 | `herramienta-ambiente-basura.html` | `datos-medio-ambiente.html` |
+| `herramienta-evolucion-patrimonial.html` | `herramienta-inspector-patrimonial.html` |
 | `herramienta-inspector-entes-directorio.html` | `herramienta-inspector-entes.html` |
 | `herramienta-inspector-investigaciones.html` | `herramienta-inspector.html` |
 | `herramienta-inspector-nota-cifras.html` | `herramienta-inspector-nota.html` |
@@ -1220,7 +1223,7 @@ Se abren con `index.html?ir=…`. Cada uno es candidato a mudarse a su propia p�
 
 ## Registro de pendientes
 
-188 fichas, cada una con su porqué, su responsable y su enlace oficial.
+189 fichas, cada una con su porqué, su responsable y su enlace oficial.
 
 ## Bóveda de evidencias
 
