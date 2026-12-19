@@ -105,6 +105,11 @@ DIMENSIONES = [
      'El rezago educativo de cada estado y su lugar en el Rezago Social del INEGI: cuánta gente no terminó la educación obligatoria '
      'y cómo queda la entidad frente a las demás en educación, salud, vivienda, servicios y bienes.',
      'numeros-ramos-y-dependencias.html', None, True),
+    # Ronda 102 (19-12-2026, decisión del autor): economía y energía, la decimoquinta (dimension_economia.py). Con ella el mosaico cierra en 3 × 5.
+    ('economia', '📈', 'Economía y energía',
+     'La actividad económica de cada estado, según el indicador trimestral del INEGI: cuánto creció o cayó frente al trimestre anterior y frente al año anterior, '
+     'cuánto aportó al país y cómo les fue a sus actividades primarias, secundarias (donde va la energía) y terciarias.',
+     'numeros-egreso-desarrollo-economico.html', None, True),
 ]
 
 
@@ -133,6 +138,7 @@ DIM_TRAZO = {
     'electoral': '<path d="m9 12 2 2 4-4"/><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z"/><path d="M22 19H2"/>',
     'vivienda': '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
     'laboral': '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+    'economia': '<path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/>',
     'educacion': '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
 }
 DIM_CORTA = {
@@ -150,6 +156,7 @@ DIM_CORTA = {
     'vivienda': 'El precio de la vivienda y el predial de cada estado.',
     'laboral': 'El empleo, la desocupación y la informalidad de cada estado.',
     'educacion': 'El rezago educativo y el rezago social de cada estado.',
+    'economia': 'La actividad económica de cada estado, por trimestre y por sector.',
 }
 
 
@@ -243,6 +250,7 @@ TEMAS = [
     ('vivienda', '🏠', 'Su vivienda y su predial', 'Lo que vale la vivienda en el estado, el predial que cobran sus municipios y las reglas para quien compra, vende o construye.'),
     ('laboral', '👷', 'Su empleo y su informalidad', 'Cuánta gente trabaja en el estado, cuánta busca trabajo y en qué condiciones se trabaja, según la encuesta del INEGI.'),
     ('educacion', '🎓', 'Su educación y su rezago social', 'Cuánta gente del estado tiene rezago educativo y en qué grado de rezago social lo clasifica el INEGI frente a las demás entidades.'),
+    ('economia', '📈', 'Su economía y su energía', 'Cuánto creció o cayó la actividad económica del estado, cuánto aportó al país y cómo les fue a sus tres grandes sectores, según el INEGI.'),
     ('leyes', '📜', 'Sus leyes del dinero', 'Con qué leyes cobra, compra, se endeuda y rinde cuentas, y dónde se publican.'),
     ('dimensiones', '🚪', 'Sus cuentas y sus otras dimensiones', 'Su estado de cuenta y de resultados, su circuito del dinero, lo que dejó la ASF y sus otras dimensiones, en páginas del Planisferio.'),
 ]
@@ -256,7 +264,7 @@ EJE_ROTULO = 'Eje rector · Derecho ambiental'
 TEMA_CORTO = {
     'ambiental': 'Ambiental', 'presupuestos': 'Presupuestos', 'deuda': 'Deuda', 'inversion': 'Inversión', 'legislativa': 'Congreso',
     'judicial': 'Poder Judicial', 'salud': 'Salud', 'social': 'Social', 'administracion': 'Administración', 'penal': 'Penal',
-    'electoral': 'Elecciones', 'vivienda': 'Vivienda', 'laboral': 'Empleo', 'educacion': 'Educación', 'leyes': 'Leyes', 'dimensiones': 'Cuentas',
+    'electoral': 'Elecciones', 'vivienda': 'Vivienda', 'laboral': 'Empleo', 'educacion': 'Educación', 'economia': 'Economía', 'leyes': 'Leyes', 'dimensiones': 'Cuentas',
 }
 TEMA_TRAZO = {
     'leyes': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/>',
@@ -644,6 +652,8 @@ def _datos(base, padron):
     la = dla.estados(base['estados'])
     import dimension_educacion as ded
     ed = ded.estados(base['estados'])
+    import dimension_economia as dec
+    ec = dec.estados(base['estados'])
     filas = []
     for e in E:
         m = padron['ent'].get(e['abbr'])
@@ -739,6 +749,10 @@ def _datos(base, padron):
         # Ronda 101: la educación en la entidad (dimension_educacion.py): la carencia de 2024 y el Rezago Social 2025.
         z = ed[e['abbr']]
         filas[-1].update({'eduRez': z['rez_edu'], 'eduIrs': z['irs'], 'edu': {'grs': z['grs'], 'lug': z['lugar_rs']}})
+        # Ronda 102: la actividad económica de la entidad (dimension_economia.py, ITAEE del INEGI).
+        z = ec[e['abbr']]
+        filas[-1].update({'ecoAn': z['var_anual_desest'], 'ecoTr': z['var_trim'], 'ecoOr': z['var_anual_orig'], 'ecoCt': z['contrib'],
+                          'ecoPri': z['prim'], 'ecoSec': z['sec'], 'ecoTer': z['terc']})
         x = ap[e['abbr']]
         filas[-1].update({'apP': x['per'], 'apK': x['perk'], 'apX': x['pres'], 'apD': x['ad'], 'apG': x['gpa'], 'apM': x['mpres'], 'apA': x['mpa'],
                           'apu': {'tit': x['tit'], 'con': x['con'], 'ga': x['ga'], 'ma': x['ma'], 'presp': x['presp'], 'mpresp': x['mpresp'],
@@ -972,6 +986,25 @@ LENTES = [
      'que': 'Las curules del congreso del estado que se eligen: las de mayoría relativa más las de representación proporcional.'},
     {'id': 'elA', 'dim': 'electoral', 'fmt': 'n', 'nom': 'Ayuntamientos o alcaldías que se renuevan', 'pal': 'azul', 'est': 'oficial', 'anio': 2027,
      'que': 'Cuántas presidencias municipales (en la Ciudad de México, alcaldías) se eligen en el estado, cada una con su ayuntamiento.'},
+    # Ronda 102: la actividad económica de cada entidad (dimension_economia.py, ITAEE del INEGI). Cifras preliminares.
+    {'id': 'ecoAn', 'dim': 'economia', 'fmt': 'pct', 'nom': 'Variación anual (desestacionalizada)', 'pal': 'verde', 'est': 'oficial', 'anio': 2026,
+     'que': ('Cuánto creció o cayó la actividad económica del estado frente al mismo trimestre del año anterior, con cifras ajustadas por estacionalidad. '
+             'Es un indicador preliminar de tendencia: no dice el tamaño de la economía ni califica a ningún gobierno.')},
+    {'id': 'ecoTr', 'dim': 'economia', 'fmt': 'pct', 'nom': 'Variación trimestral (desestacionalizada)', 'pal': 'verde', 'est': 'oficial', 'anio': 2026,
+     'que': 'Cuánto creció o cayó la actividad económica del estado frente al trimestre anterior, con cifras ajustadas por estacionalidad.'},
+    {'id': 'ecoOr', 'dim': 'economia', 'fmt': 'pct', 'nom': 'Variación anual (cifras originales)', 'pal': 'azul', 'est': 'oficial', 'anio': 2026,
+     'que': ('La variación frente al mismo trimestre del año anterior con cifras originales, sin el ajuste estacional. '
+             'No se mezcla con la desestacionalizada: son dos series del mismo boletín.')},
+    {'id': 'ecoCt', 'dim': 'economia', 'fmt': 'dec2', 'nom': 'Contribución a la variación nacional (puntos)', 'pal': 'oro', 'est': 'oficial', 'anio': 2026,
+     'que': ('Cuántos puntos porcentuales aportó el estado a la variación de la actividad económica del país, con cifras originales. '
+             'El INEGI la obtiene ponderando la tasa de cada estado con su participación en la economía nacional: por eso una economía grande con una tasa moderada aporta más que una chica con una tasa alta.')},
+    {'id': 'ecoPri', 'dim': 'economia', 'fmt': 'pct', 'nom': 'Actividades primarias · variación anual', 'pal': 'cafe', 'est': 'oficial', 'anio': 2026,
+     'que': 'La variación anual de las actividades primarias (el campo, la ganadería, la pesca y lo forestal), con cifras originales. Cambia mucho de un trimestre a otro.'},
+    {'id': 'ecoSec', 'dim': 'economia', 'fmt': 'pct', 'nom': 'Actividades secundarias · variación anual', 'pal': 'naranja', 'est': 'oficial', 'anio': 2026,
+     'que': ('La variación anual de las actividades secundarias, con cifras originales: la minería, la energía eléctrica, el agua y el gas, la construcción y las manufacturas. '
+             'Aquí va la energía, pero el boletín no la separa: de la energía del estado no dice nada por sí sola.')},
+    {'id': 'ecoTer', 'dim': 'economia', 'fmt': 'pct', 'nom': 'Actividades terciarias · variación anual', 'pal': 'azul', 'est': 'oficial', 'anio': 2026,
+     'que': 'La variación anual de las actividades terciarias (el comercio y los servicios), con cifras originales.'},
     # Ronda 101: la educación en cada entidad (dimension_educacion.py). Dos mediciones del INEGI que no se mezclan.
     {'id': 'eduRez', 'dim': 'educacion', 'fmt': 'pct', 'nom': 'Carencia por rezago educativo', 'pal': 'cafe', 'est': 'oficial', 'anio': 2024,
      'que': ('De cada 100 personas del estado, cuántas tienen la carencia por rezago educativo en la medición de la pobreza multidimensional. '
@@ -1247,6 +1280,8 @@ def _fuentes(ref, base=None):
     _la = __import__('dimension_laboral').fuente_txt()
     extra.update({i: _la + '. Es una encuesta en los hogares: cada cifra tiene su margen de error.' for i in ('labInf', 'labSi', 'labTc', 'labSub', 'labDes', 'labPar', 'labAsa', 'labOcu')})
     extra.update({'eduRez': soc + '.', 'eduIrs': __import__('dimension_educacion').fuente_txt() + '.'})
+    _ec = __import__('dimension_economia').fuente_txt()
+    extra.update({i: _ec + '. Cifras preliminares, que el INEGI revisa.' for i in ('ecoAn', 'ecoTr', 'ecoOr', 'ecoCt', 'ecoPri', 'ecoSec', 'ecoTer')})
     extra.update({'peT': pe + '.', 'peV': pe + '. Miles de pesos ÷ 1,000: la cuenta es nuestra.'})
     extra.update({'incH': ic + '.', 'incN': ic + '.', 'sfT': sf + '.',
                   'incP': 'Superficie afectada por los incendios de 2025 (%s) ÷ superficie forestal (%s) × 100. La división es nuestra.' % (ic, sf)})
@@ -1567,6 +1602,8 @@ TEMAS_LENTES = {
                        ('municipios', '🏘️ Sus municipios', ['apM', 'apA'])],
     'vivienda': [('precio', '🏠 Precio de la vivienda', ['shfI', 'shfV', 'shfM']),
                  ('predial', '🧾 Predial', ['prT', 'prI'])],
+    'economia': [('total', '📈 La actividad del estado', ['ecoAn', 'ecoTr', 'ecoOr', 'ecoCt']),
+                 ('sectores', '🏭 Por gran sector', ['ecoPri', 'ecoSec', 'ecoTer'])],
     'laboral': [('calidad', '🧰 Cómo se trabaja', ['labInf', 'labSi', 'labTc', 'labSub']),
                 ('empleo', '👷 Empleo y desocupación', ['labDes', 'labPar', 'labAsa', 'labOcu'])],
     'ambiental': [('agua', '💧 Agua', ['acuP', 'acuD']),
@@ -1790,7 +1827,8 @@ def pagina_mapa(base, ref, tres, padron, cuenta, cuanto='', origenes=''):
              'dims': {i: {'n': nom, 'q': q, 'ir': ir, 'ire': ire, 'pinta': pinta} for i, _, nom, q, ir, ire, pinta in DIMENSIONES}}
     notas = {'deuda': nota_deuda, 'inversion': nota_inv, 'legislativa': nota_leg, 'judicial': nota_jud, 'ambiental': nota_amb, 'salud': nota_sal, 'administracion': nota_apu, 'social': nota_soc, 'penal': nota_pen,
              'electoral': __import__('dimension_electoral').nota(filas), 'vivienda': __import__('dimension_vivienda').nota(filas, padron),
-             'laboral': __import__('dimension_laboral').nota(filas), 'educacion': __import__('dimension_educacion').nota(filas)}
+             'laboral': __import__('dimension_laboral').nota(filas), 'educacion': __import__('dimension_educacion').nota(filas),
+             'economia': __import__('dimension_economia').nota(filas)}
     # Lo que antes era un párrafo largo arriba del mapa y una nota debajo
     # (decisión del autor, 03-11-2026: «mucho contenido de narración»): cada
     # dimensión tiene su «Cómo leerla» y su «Lo que el mapa no dice» en la
@@ -1825,6 +1863,11 @@ def pagina_mapa(base, ref, tres, padron, cuenta, cuanto='', origenes=''):
         'electoral': ('Lo que se elige en cada estado el día de la jornada, según la página oficial del INE: todos sus cargos locales, las curules de su congreso '
                       'y los ayuntamientos o alcaldías que se renuevan. Son cargos, no dinero ni votos: lo que cuesta cada elección local y su Lista Nominal '
                       'todavía no están integrados. Una entidad que no renueva su congreso o sus ayuntamientos va en gris, no en cero.'),
+        'economia': ('La actividad económica de cada estado, según el Indicador Trimestral de la Actividad Económica Estatal del INEGI. Con cifras desestacionalizadas, '
+                     'la variación frente al trimestre anterior y frente al año anterior; con cifras originales, la variación anual, lo que cada estado aportó a la del país '
+                     'y sus tres grandes sectores. Las dos series no se mezclan. Son cifras preliminares de tendencia, que el INEGI revisa: no dicen el tamaño de la economía '
+                     'en pesos ni califican a un gobierno. La energía va dentro de las actividades secundarias, junto con la minería, la construcción y las manufacturas: '
+                     'el boletín no la separa. Nada de esto es una recomendación de inversión.'),
         'educacion': ('Dos mediciones del INEGI, lado a lado y sin mezclarse. La carencia por rezago educativo (Pobreza multidimensional 2024) dice cuánta gente del estado la tiene. '
                       'El Índice de Rezago Social 2025 ordena a las entidades entre sí con once indicadores, de los que tres son de educación: no es una medida de la escuela. '
                       'Su grado, de muy alto a muy bajo, dice el lugar de la entidad frente a las demás en ese año: no se compara con años previos y no mide la pobreza. '
@@ -3331,6 +3374,10 @@ def pagina_portal(base, ref, e, padron, prev, sig, iv, dv):
              'texto': ('Cuánta gente de %s tiene la carencia por rezago educativo, en qué grado de rezago social clasifica el INEGI a la entidad frente a las demás, '
                        'la referencia del país en educación y lo que todavía falta integrar.') % nom,
              'tarjetas': [], 'bloque': __import__('dimension_educacion').portal(base['estados'], e)},
+            {'id': 'economia', 'titulo': 'Su economía y su energía',
+             'texto': ('Cuánto creció o cayó la actividad económica de %s, cuánto aportó a la del país y cómo les fue a sus tres grandes sectores, '
+                       'según el indicador trimestral del INEGI, y lo que todavía falta integrar: su PIB en pesos, la inversión extranjera y su energía.') % nom,
+             'tarjetas': [], 'bloque': __import__('dimension_economia').portal(base['estados'], e)},
             {'id': 'ambiental', 'titulo': 'Sus recursos naturales',
              'texto': ('Quién explota los recursos de %s y quién los audita. Empieza por lo que ya tiene cifra: sus acuíferos y cuántos ya no tienen agua para concesionar, '
                        'su superficie forestal y sus incendios forestales de 2025, su pesca y su acuacultura, sus concesiones mineras y la refinería de PEMEX, si la tiene, con el crudo que procesa y el valor que ganó o perdió en los libros de PEMEX.') % nom,
@@ -3367,7 +3414,7 @@ def pagina_portal(base, ref, e, padron, prev, sig, iv, dv):
         'archivo': portal(a), 'padre': (ARCHIVO, 'Planisferio'),
         'icono': '📍', 'titulo': nom, 'lema': 'Su portal en el Planisferio',
         'entrada': ('El mapa de los municipios de %s y sus cuentas, uno por uno. Lo demás va en sus temas, cada uno con su página: sus recursos naturales, que son el eje rector, '
-                    'sus tres presupuestos, su deuda, su inversión, su congreso, su Poder Judicial, su salud pública, su pobreza, su administración pública, sus elecciones, su vivienda y su predial, su empleo, su educación y sus leyes del dinero. '
+                    'sus tres presupuestos, su deuda, su inversión, su congreso, su Poder Judicial, su salud pública, su pobreza, su administración pública, sus elecciones, su vivienda y su predial, su empleo, su educación, su economía y sus leyes del dinero. '
                     'Cada cifra sale de la base de la Enciclopedia, con su fuente oficial y su etiqueta.' % nom),
         'secciones': ([
             {'id': 'mapa-municipios',

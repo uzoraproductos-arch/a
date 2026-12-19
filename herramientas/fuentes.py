@@ -200,6 +200,12 @@ FUENTES = [
      'modo': 'mano', 'script': 'dimension_laboral.py', 'datos': 'docs/laboral/enoe-3t2026-entidades.json',
      'corte': lambda: _lee('docs/laboral/enoe-3t2026-entidades.json', r'"corte": "([^"]+)"', 3000), 'revisar': '2027-02-25',
      'url': 'https://www.inegi.org.mx/programas/enoe/15ymas/'},
+    # Ronda 102: el ITAEE por entidad, para la dimensión de economía y energía del Planisferio.
+    {'id': 'inegi-itaee', 'que': 'Actividad económica por entidad (Indicador Trimestral de la Actividad Económica Estatal)', 'quien': 'INEGI',
+     'cada': 'trimestral', 'publica': 'El INEGI publica el boletín del ITAEE cada trimestre; la fecha del siguiente va en su primera página.',
+     'modo': 'mano', 'script': 'dimension_economia.py', 'datos': 'docs/economia/itaee-2t2026-entidades.json',
+     'corte': lambda: _lee('docs/economia/itaee-2t2026-entidades.json', r'"corte": "([^"]+)"', 3000), 'revisar': '2027-01-28',
+     'url': 'https://www.inegi.org.mx/programas/itaee/2018/'},
     # Ronda 101: el Rezago Social por entidad, para la dimensión de educación del Planisferio.
     {'id': 'inegi-rezago-social', 'que': 'Índice y Grado de Rezago Social por entidad', 'quien': 'INEGI',
      'cada': 'quinquenal', 'publica': 'El INEGI lo genera cada cinco años, con el Censo o la Encuesta Intercensal; hasta 2020 lo generó el CONEVAL.',

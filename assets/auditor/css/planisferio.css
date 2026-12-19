@@ -222,9 +222,12 @@ p.pl-ficha-ir a:hover, p.pl-ficha-ir a:focus-visible { background: #16408c; }
 .pl-dim[data-dim="laboral"], .pl-tablero[data-dim="laboral"] { --dim: #1d6b8f; }
 /* Ronda 101: la dimensión de educación. */
 .pl-dim[data-dim="educacion"], .pl-tablero[data-dim="educacion"] { --dim: #5d7a1f; }
+/* Ronda 102: la dimensión de economía y energía. */
+.pl-dim[data-dim="economia"], .pl-tablero[data-dim="economia"] { --dim: #7b2d5e; }
 /* Sus rótulos son largos y sus cifras, cortas: la columna del rótulo va más ancha para no partir palabras. */
 .pl-tablero[data-dim="laboral"] .pl-sec .pl-ficha-dl,
-.pl-tablero[data-dim="educacion"] .pl-sec .pl-ficha-dl { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.pl-tablero[data-dim="educacion"] .pl-sec .pl-ficha-dl,
+.pl-tablero[data-dim="economia"] .pl-sec .pl-ficha-dl { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 /* El marco federal de una dimensión (capa1.bloque()): cada artículo con su cita textual plegada. */
 .pl-piso-ley { margin: 16px 0; }
 .pl-ley-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
@@ -567,6 +570,8 @@ section.pl-todo[hidden], .pl-mas > [hidden] { display: none; }
 @media (max-width: 1100px) {
   .pl-dims { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pl-dims.pl-abierta { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  /* Ronda 102: con quince dimensiones en dos columnas, el eje rector ocupa el renglón entero y ninguna queda suelta. */
+  .pl-dims:not(.pl-abierta) .pl-dim-eje { grid-column: 1 / -1; }
 }
 @media (max-width: 700px) {
   .pl-dims { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }

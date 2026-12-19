@@ -50,6 +50,8 @@ CONTEXTO = {
     # Ronda 99I: las dos dimensiones nuevas.
     'electoral': [('contexto-dimensional-presupuestaria.html', 'Dimensión presupuestaria: el gasto de los órganos autónomos en el total')],
     'vivienda': [('contexto-dimensional-social.html', 'Dimensión social: a dónde llegan los programas y qué se sabe de sus resultados')],
+    # Ronda 102: la dimensión de economía y energía mira el contexto financiero.
+    'economia': [('contexto-dimensional-presupuestaria.html', 'Dimensión presupuestaria: lo que entra, lo que se gasta y lo que falta')],
     # Ronda 101: la dimensión de educación.
     'educacion': [('contexto-dimensional-social.html', 'Dimensión social: a dónde llegan los programas y qué se sabe de sus resultados')],
     # Ronda 99M: la dimensión laboral.

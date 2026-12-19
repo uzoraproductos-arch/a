@@ -166,6 +166,8 @@ INSIGNIA = {
     'social': ('contexto-dimensional-social.html', 'El contexto de la dimensión: a dónde llegan los programas sociales y qué se sabe de sus resultados.'),
     # Ronda 99I (16-12-2026): las doce dimensiones tienen su destino insignia.
     'electoral': ('datos-legislativo-elecciones.html', 'El portal de la dimensión: qué se vota en la próxima jornada, las etapas del proceso, cómo evaluar una candidatura y quién puede reelegirse.'),
+    # Ronda 102: la economía tampoco tiene observatorio propio; su puerta es donde ya vive el gasto federal en desarrollo económico.
+    'economia': ('numeros-egreso-desarrollo-economico.html', 'La consulta de la dimensión: lo que el Gobierno federal gasta en desarrollo económico, de la energía y los combustibles al campo, el transporte y la ciencia.'),
     # Ronda 101: la educación todavía no tiene observatorio propio; su puerta es donde ya vive el gasto federal en educación.
     'educacion': ('numeros-ramos-y-dependencias.html', 'La consulta de la dimensión: en qué ramos y dependencias está el gasto federal en educación, de la Secretaría de Educación Pública al fondo de la nómina educativa.'),
     'laboral': ('herramienta-calculadora-laboral.html', 'El simulador de la dimensión: tu finiquito o tu liquidación con la Ley Federal del Trabajo, renglón por renglón, junto al empleo y la informalidad de tu estado.'),
@@ -194,6 +196,8 @@ DIM_AUDITORIAS = {
     'vivienda': ['impuesto-predial-mexico', 'antilavado-inmobiliario'],
     # Ronda 99M: las investigaciones que tocan el trabajo.
     'laboral': ['empleo-formal-costo-patronal', 'nomina-aguinaldo-isr', 'salario-recaudacion'],
+    # Ronda 102: la investigación que toca la economía y la energía.
+    'economia': ['pemex-cfe-erario'],
     # Ronda 101: la investigación que toca la educación.
     'educacion': ['universidades-becas-asf'],
     'penal': ['riesgo-penal-compliance', 'fraude-mexico', 'fraudes-financieros-condusef', 'seguridad-guardia-nacional', 'antilavado-inmobiliario', 'huachicol-fiscal'],

@@ -1919,6 +1919,36 @@
         ir: ['planisferio-' + clave + '-laboral.html', 'el empleo y la informalidad de ' + e.n + ', en su portal del Planisferio'],
         sug: ['¿Cuánto le cuesta a una empresa contratar a una persona?', 'Me despidieron, ¿cuánto me toca de liquidación?', 'Estado de cuenta de ' + e.n] };
     }
+    /* Ronda 102 · La actividad económica de una entidad (dimension_economia.py): el ITAEE del INEGI. Solo con un estado en la pregunta,
+       y nunca para una decisión de inversión (eso es la Evaluación Territorial) ni para el presupuesto o la deuda. */
+    var ECO = D.eco || null;
+    var ECO_RX = /actividad economica|\bitaee\b|crecimiento economico|(crecio|crece|cayo|cae|va|esta|anda) (la )?economia|(la )?economia (de|en|del) |actividades (primarias|secundarias|terciarias)|sector (primario|secundario|terciario|industrial)/;
+    function ecoEdo(t) {
+      if (!ECO || !ECO_RX.test(t) || /planisferio|mapa|invertir|inversion|negocio|conviene|presupuesto|deuda|gasto|gasta|pib|informal|empleo|desemple|salud financiera|estado de cuenta|predial|vivienda/.test(t)) return null;
+      var sEs = estados(t).e;
+      if (sEs.length !== 1) return null;
+      var e = sEs[0], r = ECO.est.filter(function (x) { return x[0] === e.a; })[0];
+      if (!r) return null;
+      var p = function (v) { return (v > 0 ? '+' : '') + n(v, 1) + ' %'; };
+      var N = ECO.nac;
+      var fila = function (nom, v, nac) { return '<tr><td>' + nom + '</td><td class="num">' + p(v) + '</td><td class="num">' + (nac == null ? '—' : p(nac)) + '</td></tr>'; };
+      var h = '<p><b>En ' + esc(e.n) + ', la actividad económica varió ' + p(r[2]) + ' frente al año anterior y ' + p(r[1]) + ' frente al trimestre anterior</b>, con cifras desestacionalizadas, ' +
+        'según el indicador trimestral del INEGI (' + esc(ECO.corte) + ').</p>' +
+        '<div class="pa-tabla"><table><thead><tr><th>Con cifras originales, variación anual</th><th>' + esc(e.n) + '</th><th>País</th></tr></thead><tbody>' +
+        fila('Actividad económica total', r[3], N[0]) + fila('Actividades primarias', r[5], N[1]) + fila('Actividades secundarias', r[6], N[2]) + fila('Actividades terciarias', r[7], N[3]) +
+        '</tbody></table></div>' +
+        '<p>A la variación del país aportó <b>' + (r[4] > 0 ? '+' : '') + n(r[4], 2) + '</b> puntos porcentuales.</p>' +
+        '<p class="pa-chico">Son cifras preliminares de tendencia, que el INEGI revisa: no dicen el tamaño de la economía del estado ni califican a su gobierno, y las desestacionalizadas no se mezclan con las originales. ' +
+        'La energía va dentro de las actividades secundarias, junto con la minería, la construcción y las manufacturas: el boletín no la separa. Esto no es una recomendación de inversión. ' +
+        'El PIB del estado en pesos todavía no está integrado <span class="est-chip est-pendiente" data-pend="' + esc(ECO.pend[0]) + '">pendiente</span>.</p>';
+      var clave = e.a.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      return { html: h, fu: [{ que: 'Actividad económica de ' + e.n, e: 'oficial', fu: { tx: ECO.fu.tx, url: ECO.fu.url } }],
+        tit: 'La actividad económica en ' + e.n,
+        ci: [{ v: p(r[2]), etq: 'variación anual (desestacionalizada)', e: 'oficial' }, { v: p(r[1]), etq: 'variación trimestral (desestacionalizada)', e: 'oficial' },
+          { v: p(r[6]), etq: 'actividades secundarias, anual', e: 'oficial' }, { v: (r[4] > 0 ? '+' : '') + n(r[4], 2) + ' puntos', etq: 'aportó a la variación del país', e: 'oficial' }],
+        ir: ['planisferio-' + clave + '-economia.html', 'la actividad económica de ' + e.n + ', en su portal del Planisferio'],
+        sug: ['¿Cuál es la informalidad laboral en ' + e.n + '?', 'Estado de cuenta de ' + e.n, 'Muéstrame la auditoría en imágenes de Pemex y la CFE frente al erario'] };
+    }
     /* Ronda 101 · El rezago educativo y el Rezago Social de una entidad (dimension_educacion.py). Solo con un estado en la pregunta;
        el gasto en educación sigue siendo de la respuesta de despacho, y la pobreza, de la dimensión social. */
     var EDU = D.edu || null;
@@ -3148,6 +3178,7 @@
       electoral: function (q) { var r = eleEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'ele' }); },
       laboral: function (q) { var r = labEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'lab' }); },
       educacion: function (q) { var r = eduEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'edu' }); },
+      economia: function (q) { var r = ecoEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'eco' }); },
       administracion: function (q) { var r = apuEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'apu' }); },
       saludEstado: function (q) { var r = salEdo(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'sal' }); },
       nepotismo: function (q) { var r = nepResp(plano(q)); if (!r) return null; ultima = q; return fin(r, { tipo: 'nep' }); },

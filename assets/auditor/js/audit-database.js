@@ -8379,6 +8379,12 @@ window.AUDIT_DB = {
       "definicion": "La medida con que se ordena a las entidades, los municipios y las demarcaciones territoriales por su rezago social. Resume en un solo índice once indicadores de educación, acceso a los servicios de salud, calidad y espacios de la vivienda, servicios básicos en la vivienda y bienes en la vivienda; tres son de educación: la población de 15 años o más analfabeta, la de 6 a 14 años que no asiste a la escuela y la de 15 años y más con educación básica incompleta. El índice se clasifica en cinco grados: muy alto, alto, medio, bajo y muy bajo. Se genera cada cinco años; hasta 2020 lo generó el CONEVAL y desde 2025, el INEGI. El grado mide la posición de cada lugar frente a los demás en ese año: no es comparable de un año a otro y no mide la pobreza multidimensional. Apoya la definición de las Zonas de Atención Prioritaria.",
       "ley": "INEGI · Rezago Social (RS) 2025, Reporte de Resultados 72/26 (14-12-2026) · Art. 29 Ley General de Desarrollo Social",
       "categoria": "🎓 Educación y Rezago Social"
+    },
+    {
+      "termino": "ITAEE (Indicador Trimestral de la Actividad Económica Estatal)",
+      "definicion": "El indicador con que el INEGI da un panorama de la evolución económica de cada entidad federativa, trimestre a trimestre. Se expresa en índices de volumen físico con base en el año 2018 y se publica, en promedio, 120 días después del trimestre. Trae la variación frente al trimestre anterior y frente al año anterior con cifras desestacionalizadas, y con cifras originales la variación anual, la contribución de cada estado a la variación nacional y los tres grandes grupos de actividades: primarias, secundarias y terciarias. Incorpora información preliminar, así que debe leerse como un indicador de tendencia o dirección de la economía de cada estado en el corto plazo, y sus cifras se revisan cuando llega información más reciente. Sigue los mismos conceptos del PIB trimestral y del PIB por Entidad Federativa, pero no es el PIB del estado en pesos.",
+      "ley": "INEGI · Sistema de Cuentas Nacionales de México, Indicador Trimestral de la Actividad Económica Estatal (ITAEE), Boletín de Indicador 640/26 (29-10-2026), ficha metodológica",
+      "categoria": "📈 Economía y Energía"
     }
   ],
   "legislativo": {

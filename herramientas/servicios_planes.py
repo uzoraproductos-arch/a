@@ -129,7 +129,8 @@ EXPLORA = {
     'entrega': (('deuda', 'financiera', 'administracion'), 'inspector'),
     'revision': (('inversion', 'administracion'), 'periodista'),
     # Los expedientes de investigación ya cubren casos de salud y de gasto social (auditorias.CANALES).
-    'expediente': (('inversion', 'administracion', 'salud', 'social'), 'periodista'),
+    # Ronda 102: los expedientes de investigación tocan también la economía y la energía (Pemex y la CFE).
+    'expediente': (('inversion', 'administracion', 'salud', 'social', 'economia'), 'periodista'),
     'capacitacion': ((), 'ciudadano'),
     'licencia': ((), 'inspector'),
     # Ronda 99I: los simuladores del predial y de la venta de un inmueble son de la dimensión de vivienda y patrimonio.

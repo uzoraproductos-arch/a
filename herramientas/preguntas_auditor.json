@@ -5975,6 +5975,29 @@
    ]
   },
   {
+   "q": "¿Cómo va la economía de Hidalgo?",
+   "ir": "planisferio-hgo-economia.html",
+   "dice": [
+    "actividad económica",
+    "no es una recomendación de inversión"
+   ]
+  },
+  {
+   "q": "¿Cuánto creció la actividad económica de Jalisco?",
+   "ir": "planisferio-jal-economia.html",
+   "dice": [
+    "cifras desestacionalizadas",
+    "puntos porcentuales"
+   ]
+  },
+  {
+   "q": "ITAEE de Morelos",
+   "ir": "planisferio-mor-economia.html",
+   "dice": [
+    "cifras preliminares"
+   ]
+  },
+  {
    "q": "¿Cuál es el rezago educativo en Chiapas?",
    "ir": "planisferio-chis-educacion.html",
    "dice": [

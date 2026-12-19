@@ -592,6 +592,8 @@ def _charla(d):
             'lab': __import__('dimension_laboral').chat(d['estados']),
             # Ronda 101: el rezago educativo y el Rezago Social de cada entidad (dimension_educacion.py).
             'edu': __import__('dimension_educacion').chat(d['estados']),
+            # Ronda 102: la actividad económica de cada entidad (dimension_economia.py, ITAEE del INEGI).
+            'eco': __import__('dimension_economia').chat(d['estados']),
             # Ronda 64: el Auditor contesta sobre la propia plataforma (negocio, guía, independencia y privacidad).
             'ide': __import__('identidad_auditor').chat(),
             # Ronda 59: la respuesta de despacho de los demás temas troncales (troncales.py) y el seguimiento contextual por tema y por modo.
