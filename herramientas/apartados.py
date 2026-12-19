@@ -838,6 +838,10 @@ HERRAMIENTAS = [
          # laboral»): el finiquito y la liquidación con la LFT (cc_laboral.py).
          ('cclaboral', '💼', 'Tu finiquito o tu liquidación', 'Lo que te toca al salir',
           'Cuánto te toca al terminar tu trabajo: salario pendiente, vacaciones, prima vacacional y aguinaldo, y según la causa, la indemnización y la prima de antigüedad, con lo exento de ISR y la retención aproximada, renglón por renglón y con su artículo.'),
+         # Décima desde el 19-12-2026 (Ronda 99L, pedido del autor, programada por Antigravity): lo que cuesta una plaza
+         # formal, con las cuotas de la Ley del Seguro Social y las prestaciones de la LFT (cc_patronal.py).
+         ('ccpatronal', '🏢', 'Lo que cuesta una plaza formal', 'El costo patronal real',
+          'Cuánto desembolsa una empresa por una persona en nómina y cuánto recibe esa persona: cuotas al Seguro Social, INFONAVIT, aguinaldo, prima vacacional, ISR e impuesto sobre nóminas, en mes de 30 días, con sus escenarios oficiales de un clic.'),
          ('simulador-presupuesto.html', '🧮', 'Reparte el presupuesto', 'Desde cero',
           'Empieza en $0: agrega lo que entra, reparte a dónde va, carga el ejemplo oficial de 2026 o 2027, compara dos escenarios y descarga la cuenta. Tiene su propia página.'),
          # Quinta aplicacion desde el 22-10-2026 (pedido del autor): venia de
@@ -993,7 +997,7 @@ INSP_NATIVAS = {'inspasf': 'insp_asf', 'inspentes': 'insp_entes',
                 'inspnota': 'insp_nota', 'inspefos': 'insp_efos', 'insppadron': 'insp_padron', 'inspnepotismo': 'nepotismo', 'inspfactura': 'insp_factura', 'inspresultados': 'insp_resultados', 'inspmia': 'insp_mia', 'inspconservacion': 'insp_conservacion', 'inspcumplimiento': 'insp_cumplimiento', 'inspriesgos': 'insp_riesgos', 'inspcruce': 'cruce_contratos',
                 # Calculadora Civica (pedido del autor, 12-10-2026): sus tres
                 # aplicaciones que abrian el motor en un marco.
-                'ccticket': 'cc_ticket', 'cccompara': 'cc_compara', 'ccreloj': 'cc_reloj', 'ccinmueble': 'cc_inmueble', 'ccbolsa': 'cc_bolsa', 'ccpredial': 'cc_predial', 'cclaboral': 'cc_laboral',
+                'ccticket': 'cc_ticket', 'cccompara': 'cc_compara', 'ccreloj': 'cc_reloj', 'ccinmueble': 'cc_inmueble', 'ccbolsa': 'cc_bolsa', 'ccpredial': 'cc_predial', 'cclaboral': 'cc_laboral', 'ccpatronal': 'cc_patronal',
                 # Inversion y Megaobras (pedido del autor, 13-10-2026).
                 'pulso': 'mo_pulso', 'sector': 'mo_sector', 'sexenios': 'mo_sexenios', 'cero': 'mo_cero',
                 'tabla': 'mo_tabla', 'investiga': 'mo_investiga',
@@ -8517,7 +8521,7 @@ def indice(base, ref):
         'icono': '🗂️', 'titulo': 'Índice general', 'lema': 'Todo lo que sabe el Auditor, en una página',
         'entrada': ('El Auditor es la puerta de la plataforma y este es su índice: todo lo que puede contestarte, en el orden de sus pestañas. '
                     'Pregúntale lo que sea en el chat, o abre aquí la página que buscas. Primero el Auditor Virtual y sus modos; el Planisferio, '
-                    'con sus doce dimensiones, el recorrido del dinero, cada herramienta con sus aplicaciones y los datos; '
+                    'con sus doce dimensiones, el recorrido del dinero, las herramientas y los datos; '
                     'Comunidad, el Noticiero y Servicios. Al final, las investigaciones por tema y cómo verificamos cada cifra. '
                     'Cada enlace abre su propia página.'),
         'secciones': [{'id': i, 'titulo': t, 'texto': x, 'tarjetas': [], 'bloque': b} for i, t, x, b in secc],

@@ -1,0 +1,68 @@
+/* Auditavisión · Calculadora de Costo Patronal Real (Ronda 99L).
+   Estilos responsivos a 1440 y 390 px, táctiles >= 44 px, sin desborde. */
+.cpat { max-width: 960px; margin: 0 auto; color: #142033; }
+.cpat .cp-kicker { margin: 0 0 6px; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #1a56b8; }
+.cpat .cp-grande { margin: 0 0 8px; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(24px, 3vw, 34px); color: #0b2a63; line-height: 1.2; }
+.cpat .cp-txt { margin: 0 0 18px; font-size: 16px; line-height: 1.55; color: #33415c; max-width: 72ch; }
+.cpat .cp-rapido { margin: 0 0 16px; padding: 14px 16px; background: #f5f7fb; border: 1px solid #d9e1f0; border-radius: 14px; }
+.cpat .cp-rapido-et { margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #3a4a6b; }
+.cpat .cp-rapido-fila { display: flex; flex-wrap: wrap; gap: 8px; }
+.cpat .cp-rap-btn { font: inherit; font-size: 16px; font-weight: 600; min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid #c5d1e6; background: #fff; color: #0b2a63; cursor: pointer; }
+.cpat .cp-rap-btn[aria-pressed="true"] { background: #0b2a63; border-color: #0b2a63; color: #fff; }
+.cpat .cp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; margin-bottom: 12px; }
+.cpat .cp-campo label { display: block; font-size: 16px; font-weight: 600; color: #24324d; margin-bottom: 5px; }
+.cpat .cp-campo input, .cpat .cp-campo select { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; min-height: 44px; padding: 8px 12px; border: 1px solid #c5d1e6; border-radius: 10px; background: #fff; color: #142033; }
+.cpat .cp-check { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.45; color: #33415c; margin: 10px 0 14px; cursor: pointer; }
+.cpat .cp-check input { width: 18px; height: 18px; margin-top: 2px; flex: none; }
+.cpat .cp-btn { font: inherit; font-size: 16px; font-weight: 700; min-height: 46px; padding: 10px 22px; border-radius: 12px; border: 0; background: #0b2a63; color: #fff; cursor: pointer; }
+.cpat .cp-tarjetas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 18px 0 16px; }
+.cpat .cp-tar { background: #fff; border: 1px solid #d9e1f0; border-top: 4px solid #0b2a63; border-radius: 14px; padding: 14px 16px; display: grid; gap: 4px; }
+.cpat .cp-tar-neto { border-top-color: #0f7b4f; }
+.cpat .cp-tar small { font-size: 13px; font-weight: 600; color: #44526b; }
+.cpat .cp-tar b { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: clamp(20px, 2.2vw, 26px); color: #0b2a63; }
+.cpat .cp-tar span { font-size: 13.5px; color: #44526b; }
+.cpat .cp-graf { background: #fff; border: 1px solid #d9e1f0; border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; }
+.cpat .cp-graf-t { margin: 0 0 10px; font-size: 16px; font-weight: 700; color: #0b2a63; }
+.cpat .cp-graf svg { display: block; width: 100%; height: 24px; border-radius: 8px; overflow: hidden; background: #e8edf5; }
+.cpat .cp-graf-ley { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; font-size: 16px; }
+.cpat .cp-graf-ley li { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; justify-content: space-between; }
+.cpat .cp-graf-ley li span { flex: 1; min-width: 180px; }
+.cpat .cp-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; flex: none; }
+.cpat .cp-tabla-env { overflow-x: auto; max-width: 100%; background: #fff; border: 1px solid #d9e1f0; border-radius: 14px; }
+.cpat .cp-tabla { width: 100%; border-collapse: collapse; font-size: 16px; }
+.cpat .cp-tabla caption { text-align: left; font-weight: 700; color: #0b2a63; padding: 12px 14px 6px; }
+.cpat .cp-tabla th, .cpat .cp-tabla td { padding: 10px 14px; border-top: 1px solid #eaedf4; text-align: left; vertical-align: top; }
+.cpat .cp-tabla td:nth-child(2) { font-family: 'JetBrains Mono', ui-monospace, monospace; white-space: nowrap; text-align: right; }
+.cpat .cp-fuerte th, .cpat .cp-fuerte td { font-weight: 700; background: #f5f7fb; color: #0b2a63; }
+.cpat .cp-plega { margin-top: 18px; background: #fff; border: 1px solid #d9e1f0; border-radius: 12px; padding: 10px 14px; }
+.cpat .cp-plega summary { cursor: pointer; font-weight: 700; color: #0b2a63; min-height: 44px; display: flex; align-items: center; }
+.cpat .cp-plega-cuerpo ul { margin: 8px 0 4px; padding-left: 18px; line-height: 1.55; font-size: 16px; color: #33415c; }
+.cpat .cp-err { color: #9e2a2b; font-weight: 600; }
+@media (max-width: 720px) {
+  .cpat .cp-grid, .cpat .cp-tarjetas { grid-template-columns: minmax(0, 1fr); }
+}
+.cpat .cp-nota { margin: 4px 0 12px; font-size: 16px; line-height: 1.5; color: #33415c; max-width: 72ch; }
+.cpat .cp-check span { flex: 1; min-width: 0; }
+.cpat .cp-det { margin: 14px 0; }
+.cpat .cp-fu-t { margin: 14px 0 4px; font-weight: 700; color: #0b2a63; font-size: 16px; }
+.cpat .cp-fu { margin: 0; padding-left: 18px; font-size: 16px; line-height: 1.55; color: #33415c; overflow-wrap: anywhere; }
+.cpat .cp-plega-cuerpo li { margin-bottom: 6px; }
+.cpat a { color: #1a56b8; }
+/* Tema oscuro: las mismas cajas, sobre azul marino. */
+html[data-theme="dark"] .cpat { color: #e6edf7; }
+html[data-theme="dark"] .cpat .cp-grande, html[data-theme="dark"] .cpat .cp-graf-t, html[data-theme="dark"] .cpat .cp-tar b,
+html[data-theme="dark"] .cpat .cp-tabla caption, html[data-theme="dark"] .cpat .cp-plega summary, html[data-theme="dark"] .cpat .cp-fu-t { color: #e6edf7; }
+html[data-theme="dark"] .cpat .cp-kicker, html[data-theme="dark"] .cpat a { color: #9cc3f0; }
+html[data-theme="dark"] .cpat .cp-txt, html[data-theme="dark"] .cpat .cp-nota, html[data-theme="dark"] .cpat .cp-check, html[data-theme="dark"] .cpat .cp-campo label,
+html[data-theme="dark"] .cpat .cp-rapido-et, html[data-theme="dark"] .cpat .cp-tar small, html[data-theme="dark"] .cpat .cp-tar span,
+html[data-theme="dark"] .cpat .cp-plega-cuerpo ul, html[data-theme="dark"] .cpat .cp-fu { color: #c3cfe2; }
+html[data-theme="dark"] .cpat .cp-rapido, html[data-theme="dark"] .cpat .cp-tar, html[data-theme="dark"] .cpat .cp-graf, html[data-theme="dark"] .cpat .cp-tabla-env,
+html[data-theme="dark"] .cpat .cp-plega { background: #121c30; border-color: #2c3a52; }
+html[data-theme="dark"] .cpat .cp-tar { border-top-color: #9cc3f0; }
+html[data-theme="dark"] .cpat .cp-tar-neto { border-top-color: #4fc08d; }
+html[data-theme="dark"] .cpat .cp-campo input, html[data-theme="dark"] .cpat .cp-campo select, html[data-theme="dark"] .cpat .cp-rap-btn { background: #17233b; border-color: #364966; color: #e6edf7; }
+html[data-theme="dark"] .cpat .cp-rap-btn[aria-pressed="true"], html[data-theme="dark"] .cpat .cp-btn { background: #9cc3f0; border-color: #9cc3f0; color: #0b1628; }
+html[data-theme="dark"] .cpat .cp-tabla th, html[data-theme="dark"] .cpat .cp-tabla td { border-top-color: #2c3a52; }
+html[data-theme="dark"] .cpat .cp-fuerte th, html[data-theme="dark"] .cpat .cp-fuerte td { background: #17233b; color: #e6edf7; }
+html[data-theme="dark"] .cpat .cp-graf svg { background: #2c3a52; }
+html[data-theme="dark"] .cpat .cp-err { color: #ff9c9c; }

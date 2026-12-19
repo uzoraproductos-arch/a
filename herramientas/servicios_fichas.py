@@ -296,6 +296,8 @@ FICHAS = {
              'ISSSTE y FOVISSSTE en el gobierno, con el costo de la plaza y su artículo.', 'herramienta-calculadora-ticket-retienen.html', 'Nuevo'),
             ('🤝', 'Tu finiquito o tu liquidación', 'Lo que te toca al terminar tu trabajo según la causa: vacaciones, aguinaldo, indemnización y prima '
              'de antigüedad, con lo exento de ISR y la retención aproximada, cada renglón con su artículo de la LFT.', 'herramienta-calculadora-laboral.html', 'Nuevo'),
+            ('🏢', 'Lo que cuesta una plaza formal', 'El costo patronal real de una persona en nómina: cuotas al Seguro Social, INFONAVIT, prestaciones de ley, '
+             'ISR e impuesto sobre nóminas, junto a lo que recibe quien trabaja.', 'herramienta-calculadora-patronal.html', 'Nuevo'),
             ('🏠', 'Vendes una casa o un terreno', 'El ISR de la ganancia con el factor del INPC, la exención de la casa habitación y el pago ante notario, '
              'cada paso con su artículo.', 'herramienta-calculadora-inmueble.html', 'Nuevo'),
             ('📈', 'Inviertes en la bolsa', 'El 10 % de los artículos 129 y 140 sobre tu ganancia y tus dividendos, y lo que el simulador no calcula.',
