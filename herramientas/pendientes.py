@@ -474,6 +474,10 @@ def recolectar():
     import dimension_electoral
     for x in dimension_electoral.pendientes():
         out.append(e(x['id'], x['tema'], x['que'], x['porque'], x['responsable'], x['enlace'], x['enlace_txt'], x['aparece']))
+    # La dimensión laboral del Planisferio (Ronda 99M).
+    import dimension_laboral
+    for x in dimension_laboral.pendientes():
+        out.append(e(x['id'], x['tema'], x['que'], x['porque'], x['responsable'], x['enlace'], x['enlace_txt'], x['aparece']))
     # El fraude en números (05-11-2026).
     import fraude
     for x in fraude.pendientes():

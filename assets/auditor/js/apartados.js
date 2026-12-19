@@ -459,7 +459,7 @@
       ['💳', 'Calculadora Cívica', 'herramienta-calculadora.html', 'lo que pagas de impuestos según tu ingreso y a qué rubros equivale.'],
       ['🔍', 'Modo Inspector', 'herramienta-inspector.html', 'lo que la Auditoría Superior revisó y lo que quedó por aclarar.'],
       ['🌎', 'Costo Ambiental', 'herramienta-ambiente.html', 'lo que el deterioro del ambiente cuesta y lo que se destina a protegerlo.'],
-      ['📊', 'Datos', 'planisferio.html', 'las doce dimensiones del Planisferio, con sus mapas, sus bases y los informes oficiales.']
+      ['📊', 'Datos', 'planisferio.html', 'las dimensiones del Planisferio, con sus mapas, sus bases y los informes oficiales.']
     ];
     var dr = cajon(cabCajon('📖', 'Qué significa', 'Cerrar la nota') +
       '<div class="glos-drawer-cuerpo">' +

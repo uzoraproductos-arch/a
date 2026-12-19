@@ -5975,6 +5975,33 @@
    ]
   },
   {
+   "q": "¿Cuál es la informalidad laboral en Oaxaca?",
+   "ir": "planisferio-oax-laboral.html",
+   "dice": [
+    "trabaja en la informalidad",
+    "encuesta"
+   ]
+  },
+  {
+   "q": "¿Cuál es la tasa de desocupación en Jalisco?",
+   "ir": "planisferio-jal-laboral.html",
+   "dice": [
+    "desocupación",
+    "no quiere decir buenos empleos"
+   ]
+  },
+  {
+   "q": "¿Cómo está el empleo en Chiapas?",
+   "ir": "planisferio-chis-laboral.html",
+   "dice": [
+    "Condiciones críticas de ocupación"
+   ]
+  },
+  {
+   "q": "Muéstrame el empleo de Nuevo León en el planisferio",
+   "ir": "planisferio.html?d=laboral&e=NL"
+  },
+  {
    "q": "Muéstrame la vivienda de Nuevo León en el planisferio",
    "ir": "planisferio.html?d=vivienda&l=shfI&e=NL"
   },

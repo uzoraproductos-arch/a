@@ -132,7 +132,8 @@ EXPLORA = {
     'capacitacion': ((), 'ciudadano'),
     'licencia': ((), 'inspector'),
     # Ronda 99I: los simuladores del predial y de la venta de un inmueble son de la dimensión de vivienda y patrimonio.
-    'simulacion': (('financiera', 'vivienda'), 'ciudadano'),
+    # Ronda 99M: el simulador laboral y la calculadora de costo patronal son de la dimensión laboral.
+    'simulacion': (('financiera', 'vivienda', 'laboral'), 'ciudadano'),
     'escenarios': (('inversion', 'ambiental', 'financiera'), 'ambientalista'),
 }
 

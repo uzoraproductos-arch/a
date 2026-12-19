@@ -45,6 +45,8 @@ REGLAS = [
     # Ronda 99I: las dos dimensiones nuevas van antes que la regla general de su familia.
     (r'^datos-legislativo-elecciones\.html$', 'electoral'),
     (r'^herramienta-calculadora-(predial|inmueble)\.html$', 'vivienda'),
+    # Ronda 99M: el simulador laboral y la calculadora de costo patronal son de la dimensión laboral.
+    (r'^herramienta-calculadora-(laboral|patronal)\.html$', 'laboral'),
     (r'^(datos-(poder-legislativo|legislativo-[a-z0-9-]+)|marco-legal-tres-niveles)\.html$', 'legislativa'),
     (r'^datos-(poder-judicial|judicial-[a-z0-9-]+)\.html$', 'judicial'),
     (r'^datos-salud(-[a-z0-9-]+)?\.html$', 'salud'),
@@ -164,6 +166,7 @@ INSIGNIA = {
     'social': ('contexto-dimensional-social.html', 'El contexto de la dimensión: a dónde llegan los programas sociales y qué se sabe de sus resultados.'),
     # Ronda 99I (16-12-2026): las doce dimensiones tienen su destino insignia.
     'electoral': ('datos-legislativo-elecciones.html', 'El portal de la dimensión: qué se vota en la próxima jornada, las etapas del proceso, cómo evaluar una candidatura y quién puede reelegirse.'),
+    'laboral': ('herramienta-calculadora-laboral.html', 'El simulador de la dimensión: tu finiquito o tu liquidación con la Ley Federal del Trabajo, renglón por renglón, junto al empleo y la informalidad de tu estado.'),
     'vivienda': ('herramienta-calculadora-predial.html', 'El simulador de la dimensión: cuánto predial te toca con la Ley de Ingresos de tu municipio, junto al precio de la vivienda en tu estado.'),
 }
 
@@ -187,6 +190,8 @@ DIM_AUDITORIAS = {
     # Ronda 99I: las investigaciones que tocan lo electoral y la vivienda.
     'electoral': ['elecciones-2027-dinero', 'ine-contratos'],
     'vivienda': ['impuesto-predial-mexico', 'antilavado-inmobiliario'],
+    # Ronda 99M: las investigaciones que tocan el trabajo.
+    'laboral': ['empleo-formal-costo-patronal', 'nomina-aguinaldo-isr', 'salario-recaudacion'],
     'penal': ['riesgo-penal-compliance', 'fraude-mexico', 'fraudes-financieros-condusef', 'seguridad-guardia-nacional', 'antilavado-inmobiliario', 'huachicol-fiscal'],
 }
 

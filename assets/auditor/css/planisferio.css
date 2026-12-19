@@ -218,6 +218,10 @@ p.pl-ficha-ir a:hover, p.pl-ficha-ir a:focus-visible { background: #16408c; }
 /* Ronda 99I: las dos dimensiones nuevas. */
 .pl-dim[data-dim="electoral"], .pl-tablero[data-dim="electoral"] { --dim: #6a3fa0; }
 .pl-dim[data-dim="vivienda"], .pl-tablero[data-dim="vivienda"] { --dim: #0f7480; }
+/* Ronda 99M: la dimensión laboral. */
+.pl-dim[data-dim="laboral"], .pl-tablero[data-dim="laboral"] { --dim: #1d6b8f; }
+/* Sus rótulos son largos y sus cifras, cortas: la columna del rótulo va más ancha para no partir palabras. */
+.pl-tablero[data-dim="laboral"] .pl-sec .pl-ficha-dl { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 /* El marco federal de una dimensión (capa1.bloque()): cada artículo con su cita textual plegada. */
 .pl-piso-ley { margin: 16px 0; }
 .pl-ley-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }

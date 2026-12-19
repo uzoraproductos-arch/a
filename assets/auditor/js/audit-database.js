@@ -8361,6 +8361,18 @@ window.AUDIT_DB = {
       "definicion": "El impuesto local que paga el patrón sobre los sueldos y demás remuneraciones al trabajo personal subordinado. No lo cobra la Federación ni se le descuenta a quien trabaja: lo establece el congreso de cada entidad en su ley de hacienda o en su código fiscal, así que la tasa, la base y las exenciones cambian de un estado a otro. Es parte del costo de una plaza formal, junto con las cuotas al IMSS y la aportación al INFONAVIT. Auditavisión todavía no tiene cotejadas las tasas de cada entidad: en sus calculadoras la tasa la eliges tú, con la ley de tu estado en la mano.",
       "ley": "Arts. 31, fr. IV, y 124 Constitución (facultad de las entidades) · ley de hacienda o código fiscal de cada entidad (por cotejar)",
       "categoria": "👷 Trabajo y Salario"
+    },
+    {
+      "termino": "Tasa de Informalidad Laboral (TIL1)",
+      "definicion": "El porcentaje de la población ocupada que trabaja en la informalidad. El INEGI suma, sin duplicar, a quienes son laboralmente vulnerables por la naturaleza de la unidad económica para la que trabajan y a quienes tienen un vínculo laboral que su fuente de trabajo no reconoce. Incluye a quien trabaja en micronegocios no registrados (el sector informal), a quien trabaja por cuenta propia en la agricultura de subsistencia y a quien labora sin la protección de la seguridad social aunque la empresa o la institución que lo ocupa esté registrada. Por eso es mayor que la tasa de ocupación en el sector informal, que es solo una de sus partes. Sale de una encuesta en los hogares, con su margen de error.",
+      "ley": "INEGI · Encuesta Nacional de Ocupación y Empleo (ENOE), Boletín de Indicador 703/26, tercer trimestre de 2026",
+      "categoria": "👷 Trabajo y Salario"
+    },
+    {
+      "termino": "Tasa de Condiciones Críticas de Ocupación (TCCO)",
+      "definicion": "El porcentaje de la población ocupada que trabaja en condiciones críticas. El INEGI incluye a quienes trabajan menos de 35 horas a la semana por razones ajenas a su decisión, a quienes trabajan más de 35 horas con ingresos mensuales inferiores al salario mínimo y a quienes laboran más de 48 horas semanales y ganan hasta dos salarios mínimos. Como se mide contra el salario mínimo, cambia cuando el salario mínimo cambia: para compararla en el tiempo, el INEGI publica una serie con salarios mínimos equivalentes. Su cuadro por entidad federativa usa salarios mínimos nominales.",
+      "ley": "INEGI · Encuesta Nacional de Ocupación y Empleo (ENOE), Boletín de Indicador 703/26, tercer trimestre de 2026",
+      "categoria": "👷 Trabajo y Salario"
     }
   ],
   "legislativo": {
