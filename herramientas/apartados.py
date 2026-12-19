@@ -3356,9 +3356,11 @@ def sv_most_boton(sid):
 def herr_titulos():
     """{página: nombre} de cada aplicación de las cuatro herramientas (Ronda 56): el nombre de HERRAMIENTAS, nunca otro."""
     import mo_observatorio
+    import penal_riesgo
     # Ronda 83: el Observatorio (la portada de Inversión y Megaobras) también es una herramienta del portal.
     return dict({modulo_archivo(h[0], t[0]): t[2] for h in HERRAMIENTAS for t in h[7]}, **{mo_observatorio.ARCHIVO: mo_observatorio.TITULO, 'herramienta-ambiente.html': 'Observatorio Ambiental',
-                   'herramienta-calculadora.html': 'Estación Ciudadana y Patrimonial'})
+                   'herramienta-calculadora.html': 'Estación Ciudadana y Patrimonial',
+                   penal_riesgo.ARCHIVO: penal_riesgo.TITULO_PORTAL})
 
 
 def herr_servicio(archivo):
