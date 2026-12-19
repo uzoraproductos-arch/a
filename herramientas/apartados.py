@@ -906,6 +906,10 @@ HERRAMIENTAS = [
          # calculadora de parentesco (herramientas/nepotismo.py).
          ('inspnepotismo', '👪', 'Nepotismo y parentesco', 'Busca y verifica',
           'Elige un parentesco y ve qué grado es y qué ley lo alcanza: plaza, contrato o candidatura. Con el árbol de grados, cómo se investiga un cargo y por qué un apellido igual no prueba nada.'),
+         # Ronda 103 (19-12-2026, encargo del autor): dos declaraciones patrimoniales públicas de un mismo cargo, comparadas
+         # en el navegador, sin subir ni guardar nada (herramientas/evolucion_patrimonial.py).
+         ('insppatrimonial', '📈', 'Analizador de evolución patrimonial', 'Rendición de cuentas',
+          'Captura los rubros públicos de dos declaraciones patrimoniales de un mismo cargo y ve cuánto cambió el patrimonio declarado frente a los ingresos del periodo, la remuneración frente al tope del artículo 127 y dónde consultar la declaración oficial. Todo en tu navegador: nada se sube ni se guarda.'),
          # Desde el 04-11-2026 (pedido del autor; traída del PR #137 el 22-11-2026): contratos ×
          # lista 69-B × ASF, año por año (herramientas/cruce_contratos.py).
          ('inspcruce', '🔗', 'Contratos, lista 69-B y ASF', 'Año por año',
@@ -994,7 +998,7 @@ MODULOS_PROPIOS = {'inspverifica'}
 # modulo de herramientas/ arma su pagina con construir(base, ref) y dice
 # sus ESTILOS y SCRIPTS (assets/auditor/css y js).
 INSP_NATIVAS = {'inspasf': 'insp_asf', 'inspentes': 'insp_entes',
-                'inspnota': 'insp_nota', 'inspefos': 'insp_efos', 'insppadron': 'insp_padron', 'inspnepotismo': 'nepotismo', 'inspfactura': 'insp_factura', 'inspresultados': 'insp_resultados', 'inspmia': 'insp_mia', 'inspconservacion': 'insp_conservacion', 'inspcumplimiento': 'insp_cumplimiento', 'inspriesgos': 'insp_riesgos', 'inspcruce': 'cruce_contratos',
+                'inspnota': 'insp_nota', 'inspefos': 'insp_efos', 'insppadron': 'insp_padron', 'inspnepotismo': 'nepotismo', 'insppatrimonial': 'evolucion_patrimonial', 'inspfactura': 'insp_factura', 'inspresultados': 'insp_resultados', 'inspmia': 'insp_mia', 'inspconservacion': 'insp_conservacion', 'inspcumplimiento': 'insp_cumplimiento', 'inspriesgos': 'insp_riesgos', 'inspcruce': 'cruce_contratos',
                 # Calculadora Civica (pedido del autor, 12-10-2026): sus tres
                 # aplicaciones que abrian el motor en un marco.
                 'ccticket': 'cc_ticket', 'cccompara': 'cc_compara', 'ccreloj': 'cc_reloj', 'ccinmueble': 'cc_inmueble', 'ccbolsa': 'cc_bolsa', 'ccpredial': 'cc_predial', 'cclaboral': 'cc_laboral', 'ccpatronal': 'cc_patronal',
@@ -4689,7 +4693,7 @@ AGORA_COLORES = ['#1a56b8', '#0f7b4f', '#b45309', '#b3261e', '#6d28d9', '#be185d
 # Ronda 26D: páginas rediseñadas sin un solo emoji dentro de <main> (pagina() los limpia).
 SIN_EMOJI = tuple(b[0] for b in BIB_PARTES) + ('participa.html', 'agora.html', 'diccionario.html', 'administracion-codigos.html', 'noticias-relevantes.html', 'fiscal-simulador-2027.html', 'penal-riesgo-economico.html', 'pld-simulador-antilavado.html',
              # Ronda 83: el Observatorio de Megaobras va sin emojis dentro de <main>.
-             'herramienta-megaobras.html', 'herramienta-ambiente.html',
+             'herramienta-megaobras.html', 'herramienta-ambiente.html', 'herramienta-inspector-patrimonial.html',
              # Ronda 85: la Estación Ciudadana y Patrimonial, igual.
              'herramienta-calculadora.html',
              # Ronda 86: la página de la cuenta por correo.
@@ -6647,7 +6651,7 @@ def radar():
         'entrada': EXPIDE_TEXTO + ' Cualquiera puede comprobar que no se alteró.',
         'estilos': ['radar.css', 'estado-administracion.css'], 'scripts': ['radar.js', 'estado-administracion.js'],
         'secciones': [{'id': 'expide', 'titulo': 'Expide un estado de cuenta', 'texto': '', 'sin_cab': True, 'tarjetas': [],
-                       'bloque': datos_js + cargos_js + expide_html}],
+                       'bloque': datos_js + cargos_js + expide_html + __import__('evolucion_patrimonial').puertas()}],
     })
     h = next(x for x in HERRAMIENTAS if x[1] == 'inspector')
     i = [t[0] for t in h[7]].index('inspverifica')
@@ -8536,6 +8540,9 @@ REDIRECCIONES = {
     'herramientas.html': (NUMEROS_HERR, 'Herramientas', 'Las cuatro herramientas viven ahora en la Enciclopedia: Números › Herramientas del Auditor.'),
     # El nepotismo fue pagina de Aprende la tarde del 28-10-2026; esa noche
     # (pedido del autor) paso a ser la septima aplicacion del Modo Inspector.
+    # Ronda 103: el nombre con que se encargó el analizador lleva a su página del Modo Inspector.
+    'herramienta-evolucion-patrimonial.html': ('herramienta-inspector-patrimonial.html', 'Analizador de evolución patrimonial',
+                                               'Es una herramienta del Modo Inspector: Analizador de evolución patrimonial.'),
     'nepotismo-y-cargos-publicos.html': ('herramienta-inspector-nepotismo.html', 'Nepotismo y cargos públicos',
                                          'Es ahora una aplicación del Modo Inspector: Nepotismo y parentesco.'),
     # El Pase del Auditor Civico se retiro el 24-10-2026 (decision del autor).

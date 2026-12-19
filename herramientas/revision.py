@@ -115,6 +115,7 @@ def main():
     revisiones.append(('simulador del predial', lambda: corre('cc_predial.py', '--prueba')))
     revisiones.append(('simulador laboral', lambda: corre('cc_laboral.py', '--prueba')))
     revisiones.append(('calculadora de costo patronal', lambda: corre('cc_patronal.py', '--prueba')))
+    revisiones.append(('analizador de evolución patrimonial', lambda: corre('evolucion_patrimonial.py', '--prueba')))
     revisiones.append(('empleo formal: boletines del IMSS y cuota del IEPS', lambda: corre('empleo_formal.py', '--prueba')))
     # Ronda 14 (24-11-2026): la regla del art. 14 reproduce el color que Hacienda dio a cada estado y municipio.
     revisiones.append(('rangos del Sistema de Alertas', lambda: corre('sistema_alertas.py', '--prueba')))

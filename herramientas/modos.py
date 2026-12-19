@@ -71,6 +71,8 @@ PREGUNTA = {'descarga-los-datos.html': 'Descarga los datos',
             'noticias-relevantes.html': 'Noticias de hoy',
             # Ronda 98B: el portal de riesgo penal abre el Auditor con su pregunta de despacho (está en el banco).
             'penal-riesgo-economico.html': '¿Pueden sancionar penalmente a mi empresa en México si no tengo compliance?',
+            # Ronda 103: el analizador patrimonial abre el Auditor con su pregunta del banco.
+            'herramienta-inspector-patrimonial.html': '¿Cómo reviso la evolución patrimonial de un servidor público?',
             # Ronda 83: el Observatorio conserva la pregunta de su herramienta (está en el banco).
             'herramienta-megaobras.html': 'Inversión y Megaobras',
             # Ronda 84: igual el Observatorio Ambiental.

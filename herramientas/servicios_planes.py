@@ -83,6 +83,7 @@ PORTAL = {
     'herramienta-inspector-verifica.html': ('revision', 'rev'),
     'herramienta-inspector-asf.html': ('expediente', 'rev'),
     'herramienta-inspector-nepotismo.html': ('expediente', 'rev'),
+    'herramienta-inspector-patrimonial.html': ('expediente', 'sim'),
     # Escenarios del presupuesto, de las obras y del ambiente.
     'simulador-presupuesto.html': ('escenarios', 'sim'),
     'herramienta-calculadora-reloj.html': ('escenarios', 'sim'),
