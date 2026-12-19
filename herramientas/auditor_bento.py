@@ -160,7 +160,7 @@ TOUR = [('avbForm', 'La caja del Auditor y sus cuatro modos',
         ('avbAdjuntos', 'Tus archivos, sin Contraseña del SAT',
          'Adjunta tus XML o un CSV de RFC, o prueba con el XML de muestra. Se leen en este navegador: nada se sube.'),
         ('avbMesa', 'Herramientas y Mi portafolio',
-         'En «Herramientas» están los accesos directos y todos los servicios, por familia, con lo que gasta cada uno. «Guardar en '
+         'En «Herramientas» están los accesos directos, cada simulador por su nombre y todos los servicios, con lo que gasta cada uno. «Guardar en '
          'mi portafolio», bajo cada respuesta, deja la investigación en la pestaña «Mi portafolio», solo en este navegador. '
          'Se abre con el botón «Herramientas».')]
 # Los conteos de la base que enseña el Auditor (claves de monetizacion.contadores()). Ronda 91: ya no van en el pie, sino en
@@ -492,11 +492,42 @@ def tipo(destino):
     return k, TIPOS[k]
 
 
-def _todos(servicios, lineas):
+def _sims(servicios, titulos):
+    """Ronda 104B (encargo del autor: «intégralos como herramientas»): **cada simulador de la plataforma, por su nombre,
+    dentro de «Herramientas»**. Salen solos de servicios_planes.PORTAL (los de clase 'sim'), agrupados por su servicio, con
+    el nombre de apartados.herr_titulos(), su portal en el Inspector (portal_liga()) y lo que gasta (etiqueta_de()):
+    ningún nombre, liga ni número se escribe aquí, y un simulador nuevo de PORTAL entra solo."""
+    import servicios_planes as sp
+    nom = {s[0]: s[2] for s in servicios}
+    orden, por = [], {}
+    for pag, (sid, clase) in sp.PORTAL.items():
+        if clase != 'sim':
+            continue
+        if pag not in titulos:
+            raise SystemExit('auditor_bento.py: el simulador %s de PORTAL no tiene nombre en herr_titulos()' % pag)
+        if sid not in por:
+            orden.append(sid)
+            por[sid] = []
+        por[sid].append(pag)
+    if not orden:
+        raise SystemExit('auditor_bento.py: PORTAL no trae simuladores para la Mesa de Trabajo')
+    grupos = '\n'.join(
+        '          <section class="avb-srvs-g" data-avb-g><h4>%s</h4><ul>%s</ul></section>' % (
+            html.escape(nom[sid]), ''.join(
+                '<li data-avb-s="%s"><a href="%s"><span><b>%s</b><small>%s</small></span><em class="avb-et">%s</em></a></li>' % (
+                    _e((titulos[p] + ' simulador ' + nom[sid]).lower()), _e(sp.portal_liga(p)), html.escape(titulos[p]),
+                    html.escape(TIPOS['sim']), html.escape(sp.etiqueta_de(sid)))
+                for p in por[sid]))
+        for sid in orden)
+    return sum(len(v) for v in por.values()), grupos
+
+
+def _todos(servicios, lineas, titulos):
     """Ronda 73 (encargo del autor): **todos los servicios, dentro de la Mesa**, por familia y con los pilares al frente
     (servicios_planes.familias(), el mismo orden del selector del Inspector). Cada uno abre su revisión en el Inspector
     (servicios-revisa.html?s=<id>) y dice lo que gasta, leído de la tabla del Precio Fundador: ningún número se escribe
-    aquí, ni el de la cuenta. El buscador filtra en el navegador (auditor-bento.js); sin JavaScript se ven todos."""
+    aquí, ni el de la cuenta. El buscador filtra en el navegador (auditor-bento.js); sin JavaScript se ven todos.
+    Ronda 104B: arriba van los simuladores, uno por uno (_sims()), y el mismo buscador filtra las dos listas."""
     import servicios_planes as sp
     import servicios_fichas as sf
     nom = {s[0]: s[2] for s in servicios}
@@ -504,6 +535,7 @@ def _todos(servicios, lineas):
     if sorted(i for _t, ids in fams for i in ids) != sorted(nom):
         raise SystemExit('auditor_bento.py: la Mesa de Trabajo no trae todos los servicios de SERVICIOS')
     pil = {x[3] for x in sp.PILARES}
+    n_sims, sims = _sims(servicios, titulos)
     grupos = '\n'.join(
         '          <section class="avb-srvs-g" data-avb-g><h4>%s</h4><ul>%s</ul></section>' % (
             html.escape(t), ''.join(
@@ -513,17 +545,21 @@ def _todos(servicios, lineas):
                 for i in ids))
         for t, ids in fams)
     return '''<div class="avb-srvs" id="avbSrvs">
-          <h3 id="avbSrvsT">Todos los servicios <span class="avb-srvs-n">%d</span></h3>
-          <label class="avb-srvs-b">%s<input type="search" id="avbSrvsQ" aria-label="Buscar un servicio" placeholder="Buscar un servicio" autocomplete="off" aria-controls="avbSrvsL"></label>
-          <div id="avbSrvsL" aria-labelledby="avbSrvsT">
+          <label class="avb-srvs-b">%s<input type="search" id="avbSrvsQ" aria-label="Buscar un simulador o un servicio" placeholder="Buscar un simulador o un servicio" autocomplete="off" aria-controls="avbSimsL avbSrvsL"></label>
+          <h3 id="avbSimsT">Simuladores <span class="avb-srvs-n">%d</span></h3>
+          <div id="avbSimsL" class="avb-srvs-l" aria-labelledby="avbSimsT">
 %s
           </div>
-          <p class="avb-srvs-vacio" id="avbSrvsVacio" hidden>Ningún servicio con esas palabras.</p>
-          <p class="avb-srvs-nota">Cada uno abre su revisión en el Inspector, que dice lo que gasta antes de empezar.</p>
-        </div>''' % (len(nom), ico('lupa', 16), grupos)
+          <h3 id="avbSrvsT">Todos los servicios <span class="avb-srvs-n">%d</span></h3>
+          <div id="avbSrvsL" class="avb-srvs-l" aria-labelledby="avbSrvsT">
+%s
+          </div>
+          <p class="avb-srvs-vacio" id="avbSrvsVacio" hidden>Ningún simulador ni servicio con esas palabras.</p>
+          <p class="avb-srvs-nota">Cada uno abre en el Inspector, que dice lo que gasta antes de empezar. Leer la página propia de un simulador sigue siendo gratis.</p>
+        </div>''' % (ico('lupa', 16), n_sims, sims, len(nom), grupos)
 
 
-def _mesa(servicios, lineas):
+def _mesa(servicios, lineas, titulos):
     tarjetas = '\n'.join('''          <a class="avb-acc" href="%s">
             <span class="avb-acc-ico">%s</span>
             <span class="avb-acc-tx"><small>%s</small><b>%s</b><span>%s</span><i class="avb-acc-tipo avb-acc-tipo-%s">%s</i></span>
@@ -554,7 +590,7 @@ def _mesa(servicios, lineas):
         %s
       </div>
     </aside>
-    <div class="avb-velo" id="avbVelo" hidden></div>''' % (ico('cerrar'), ico('mas', 16), ico('flecha', 14), CANJE, tarjetas, _todos(servicios, lineas), _planes())
+    <div class="avb-velo" id="avbVelo" hidden></div>''' % (ico('cerrar'), ico('mas', 16), ico('flecha', 14), CANJE, tarjetas, _todos(servicios, lineas, titulos), _planes())
 
 
 def _tour():
@@ -594,9 +630,10 @@ def pie(sello):
   </footer>''' % (ico('info', 18), sello)
 
 
-def bloque(chat, servicios, todos, lineas):
+def bloque(chat, servicios, todos, lineas, titulos):
     """La Estación completa alrededor del chat del Auditor. `servicios`: los id de SERVICIOS de apartados.py; `todos` y
-    `lineas`: SERVICIOS y LINEAS enteros, para la lista de la Mesa de Trabajo (Ronda 73)."""
+    `lineas`: SERVICIOS y LINEAS enteros, para la lista de la Mesa de Trabajo (Ronda 73); `titulos`: apartados.herr_titulos(),
+    para los simuladores (Ronda 104B)."""
     revisa(servicios)
     return '''<div class="avb avb-sin-mesa" id="avb">
     %s
@@ -615,4 +652,4 @@ def bloque(chat, servicios, todos, lineas):
     </div>
     %s
     %s
-  </div>''' % (_lado(len(servicios)), _barra(), _cab(), _caja(), _chat(chat), _mesa(todos, lineas), _tour())
+  </div>''' % (_lado(len(servicios)), _barra(), _cab(), _caja(), _chat(chat), _mesa(todos, lineas, titulos), _tour())
