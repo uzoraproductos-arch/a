@@ -1,7 +1,520 @@
 {
- "actualizado": "20 de diciembre de 2026",
+ "actualizado": "21 de diciembre de 2026",
  "nota": "Titulares que junta herramientas/recolectar_noticias.py, sin verificar. Solo titular, medio, fecha y liga; nunca el texto de la nota.",
  "notas": [
+  {
+   "titulo": "Presupuesto 2027 y el peso frente al espejo",
+   "medio": "El Economista",
+   "fecha": "20 de diciembre de 2026",
+   "url": "https://www.eleconomista.com.mx/opinion/presupuesto-2027-peso-frente-espejo-20261221-849962.html",
+   "tema": "presupuesto",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://www.eleconomista.com.mx/opinion/presupuesto-2027-peso-frente-espejo-20261221-849962.html"
+  },
+  {
+   "titulo": "¿Por qué la deuda de México alcanzó su mayor nivel en décadas?",
+   "medio": "Cambio de Michoacán",
+   "fecha": "21 de diciembre de 2026",
+   "url": "https://cambiodemichoacan.com.mx/2026/12/21/por-que-la-deuda-de-mexico-alcanzo-su-mayor-nivel-en-decadas/",
+   "tema": "deuda",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://cambiodemichoacan.com.mx/2026/12/21/por-que-la-deuda-de-mexico-alcanzo-su-mayor-nivel-en-decadas/"
+  },
+  {
+   "titulo": "Deuda pública de México alcanzaría 21.8 billones de…",
+   "medio": "Potosí Noticias",
+   "fecha": "20 de diciembre de 2026",
+   "url": "https://potosinoticias.com/2026/12/20/deuda-publica-de-mexico-alcanzaria-21-8-billones-de-pesos-en-2027/",
+   "tema": "deuda",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://xeva.com.mx/nacional/301246/deuda-publica-de-mexico-alcanzaria-el-55-del-pib-en-2027-llegaria-a-218-billones-de-pesos"
+  },
+  {
+   "titulo": "Una semana después de desatar la tormenta, la ASF se va de vacaciones y pausa investigación sobre gobernadores",
+   "medio": "La Jornada",
+   "fecha": "20 de diciembre de 2026",
+   "url": "https://www.jornada.com.mx/noticia/2026/12/20/politica/una-semana-despues-de-desatar-la-tormenta-la-asf-se-va-de-vacaciones-y-pausa-investigacion-sobre-gobernadores",
+   "tema": "asf",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://www.jornada.com.mx/noticia/2026/12/20/politica/una-semana-despues-de-desatar-la-tormenta-la-asf-se-va-de-vacaciones-y-pausa-investigacion-sobre-gobernadores"
+  },
+  {
+   "titulo": "La opacidad no tiene colores partidistas",
+   "medio": "El Heraldo de México",
+   "fecha": "20 de diciembre de 2026",
+   "url": "https://heraldodemexico.com.mx/opinion/2026/12/21/la-opacidad-no-tiene-colores-partidistas-2935559.html",
+   "tema": "asf",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://heraldodemexico.com.mx/opinion/2026/12/21/la-opacidad-no-tiene-colores-partidistas-2935559.html"
+  },
+  {
+   "titulo": "¡La ASF se va de vacaciones! Pausa investigaciones sobre gobernadores y el INE",
+   "medio": "López-Dóriga Digital",
+   "fecha": "20 de diciembre de 2026",
+   "url": "https://lopezdoriga.com/nacional/la-asf-se-va-de-vacaciones-pausa-investigaciones-sobre-gobernadores-y-el-ine/",
+   "tema": "asf",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://lopezdoriga.com/nacional/la-asf-se-va-de-vacaciones-pausa-investigaciones-sobre-gobernadores-y-el-ine/"
+  },
+  {
+   "titulo": "ISR en México 2026: trabajadores pagan más impuestos que las empresas",
+   "medio": "MVS Noticias",
+   "fecha": "21 de diciembre de 2026",
+   "url": "https://mvsnoticias.com/entrevistas/2026/12/21/isr-en-mexico-2026-trabajadores-pagan-mas-impuestos-que-las-empresas-757598.html",
+   "tema": "impuestos",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://mvsnoticias.com/entrevistas/2026/12/21/isr-en-mexico-2026-trabajadores-pagan-mas-impuestos-que-las-empresas-757598.html"
+  },
+  {
+   "titulo": "Aduanas cobran 164,000 mdp en impuestos a la importación; agentes aduanales con mayor vigilancia sobre mercancías",
+   "medio": "EL CEO",
+   "fecha": "20 de diciembre de 2026",
+   "url": "https://elceo.com/economia/aduanas-cobran-impuestos-importacion-agentes-aduanales-mayor-vigilancia-sobre-mercancias/",
+   "tema": "impuestos",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://elceo.com/economia/aduanas-cobran-impuestos-importacion-agentes-aduanales-mayor-vigilancia-sobre-mercancias/"
+  },
+  {
+   "titulo": "SAT busca recuperar más de 4 mil mdp de empresas que omitieron retener IVA",
+   "medio": "Grupo SIPSE",
+   "fecha": "8 de diciembre de 2026",
+   "url": "https://sipse.com/mexico/sat-busca-recuperar-4-mil-mdp-empresas-omitieron-retener-iva-518750.html",
+   "tema": "impuestos",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://sipse.com/mexico/sat-busca-recuperar-4-mil-mdp-empresas-omitieron-retener-iva-518750.html"
+  },
+  {
+   "titulo": "SAT va por 3 mil 100 millones de pesos de menos de 30 empresas",
+   "medio": "El Tiempo - Coahuila México",
+   "fecha": "9 de diciembre de 2026",
+   "url": "https://eltiempomx.com/noticia/2026/sat-va-por-3-mil-100-millones-de-pesos-de-menos-de-30-empresas.html",
+   "tema": "impuestos",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://eltiempomx.com/noticia/2026/sat-va-por-3-mil-100-millones-de-pesos-de-menos-de-30-empresas.html"
+  },
+  {
+   "titulo": "Con el fallo sobre el IVA, el SAT recuperará 4 mil 500 mdp de casos de 2014-18",
+   "medio": "La Jornada Zacatecas",
+   "fecha": "9 de diciembre de 2026",
+   "url": "https://ljz.mx/09/12/2026/con-el-fallo-sobre-el-iva-el-sat-recuperara-4-mil-500-mdp-de-casos-de-2014-18/",
+   "tema": "impuestos",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://ljz.mx/09/12/2026/con-el-fallo-sobre-el-iva-el-sat-recuperara-4-mil-500-mdp-de-casos-de-2014-18/"
+  },
+  {
+   "titulo": "Suprema Corte emite importante fallo sobre IVA a maquiladoras: SAT explica en qué consiste",
+   "medio": "Radio Fórmula",
+   "fecha": "8 de diciembre de 2026",
+   "url": "https://www.radioformula.com.mx/economia/suprema-corte-emite-importante-fallo-sobre-iva-a-maquiladoras-sat-explica-en-que-consiste-20261208-0002.html",
+   "tema": "impuestos",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://www.radioformula.com.mx/economia/suprema-corte-emite-importante-fallo-sobre-iva-a-maquiladoras-sat-explica-en-que-consiste-20261208-0002.html"
+  },
+  {
+   "titulo": "Fijan el monto para adjudicación directa",
+   "medio": "Pulso Diario de San Luis",
+   "fecha": "20 de diciembre de 2026",
+   "url": "https://pulsoslp.com.mx/slp/san-luis-potosi-decreto-contratacion-obras-2027-aprobado/2120781",
+   "tema": "contratos",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://pulsoslp.com.mx/slp/san-luis-potosi-decreto-contratacion-obras-2027-aprobado/2120781"
+  },
+  {
+   "titulo": "SLP sube topes para contratar obra sin licitación: hasta 1.57 mdp directa en 2027",
+   "medio": "ANTENA SAN LUIS",
+   "fecha": "20 de diciembre de 2026",
+   "url": "https://antenasanluis.mx/montos-obra-publica-sin-licitacion-slp-2027/",
+   "tema": "contratos",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://antenasanluis.mx/montos-obra-publica-sin-licitacion-slp-2027/"
+  },
+  {
+   "titulo": "Adjudicación directa en Zacatecas | Senado plantea investigar contratos de David Monreal",
+   "medio": "Reporte Índigo",
+   "fecha": "21 de diciembre de 2026",
+   "url": "https://www.reporteindigo.com/nacional/adjudicacion-directa-en-zacatecas--senado-plantea-investigar-contratos-de-david-monreal-20261221-0003.html",
+   "tema": "contratos",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://www.reporteindigo.com/nacional/adjudicacion-directa-en-zacatecas--senado-plantea-investigar-contratos-de-david-monreal-20261221-0003.html"
+  },
+  {
+   "titulo": "SHCP informa que contrato con Broxel fue licitación pública nacional",
+   "medio": "Crónica",
+   "fecha": "16 de diciembre de 2026",
+   "url": "https://www.cronica.com.mx/nacional/2026/12/16/shcp-informa-que-contrato-con-broxel-fue-licitacion-publica-nacional/",
+   "tema": "contratos",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://www.cronica.com.mx/nacional/2026/12/16/shcp-informa-que-contrato-con-broxel-fue-licitacion-publica-nacional/"
+  },
+  {
+   "titulo": "Bajo sospecha de corrupción, licitaciones de la SICT",
+   "medio": "El Financiero",
+   "fecha": "20 de diciembre de 2026",
+   "url": "https://www.elfinanciero.com.mx/nacional/2026/12/20/bajo-sospecha-de-corrupcion-licitaciones-de-la-sict/",
+   "tema": "contratos",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://www.elfinanciero.com.mx/nacional/2026/12/20/bajo-sospecha-de-corrupcion-licitaciones-de-la-sict/"
+  },
+  {
+   "titulo": "El gobierno de Kuri adjudica directamente 97% de sus contratos",
+   "medio": "La Razón de México",
+   "fecha": "10 de diciembre de 2026",
+   "url": "https://www.razon.com.mx/estados/2026/12/11/el-gobierno-de-kuri-adjudica-directamente-97-de-sus-contratos/",
+   "tema": "contratos",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://www.razon.com.mx/estados/2026/12/11/el-gobierno-de-kuri-adjudica-directamente-97-de-sus-contratos/"
+  },
+  {
+   "titulo": "82.9% de los contratos estatales en SLP se asignaron por adjudicación directa en 2025",
+   "medio": "Astrolabio",
+   "fecha": "9 de diciembre de 2026",
+   "url": "https://www.astrolabio.com.mx/82-9-de-los-contratos-estatales-en-slp-se-asignaron-por-adjudicacion-directa-en-2025/",
+   "tema": "contratos",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://www.astrolabio.com.mx/82-9-de-los-contratos-estatales-en-slp-se-asignaron-por-adjudicacion-directa-en-2025/"
+  },
+  {
+   "titulo": "Querétaro asignó 97% de contratos por adjudicación directa entre 2022 y 2025: MCCI",
+   "medio": "La Razón de México",
+   "fecha": "9 de diciembre de 2026",
+   "url": "https://www.razon.com.mx/estados/2026/12/09/queretaro-asigno-97-de-contratos-por-adjudicacion-directa-entre-2022-y-2025-mcci/",
+   "tema": "contratos",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://www.razon.com.mx/estados/2026/12/09/queretaro-asigno-97-de-contratos-por-adjudicacion-directa-entre-2022-y-2025-mcci/"
+  },
+  {
+   "titulo": "Banxico alerta sobre más problemas para Pemex en 2027: sin recursos para nuevos proyectos en minería petrolera",
+   "medio": "Infobae",
+   "fecha": "12 de diciembre de 2026",
+   "url": "https://www.infobae.com/mexico/2026/12/13/banxico-alerta-sobre-mas-problemas-para-pemex-en-2027-sin-recursos-para-nuevos-proyectos-en-mineria-petrolera/",
+   "tema": "empresas",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://www.infobae.com/mexico/2026/12/13/banxico-alerta-sobre-mas-problemas-para-pemex-en-2027-sin-recursos-para-nuevos-proyectos-en-mineria-petrolera/"
+  },
+  {
+   "titulo": "Gasto de Pemex cayó 56%; se sacrificaron recursos para infraestructura",
+   "medio": "El Economista",
+   "fecha": "14 de abril de 2026",
+   "url": "https://www.eleconomista.com.mx/economia/gasto-pemex-cayo-56-sacrificaron-recursos-infraestructura-20260415-808970.html",
+   "tema": "empresas",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://www.eleconomista.com.mx/economia/gasto-pemex-cayo-56-sacrificaron-recursos-infraestructura-20260415-808970.html"
+  },
+  {
+   "titulo": "En 2027 se invertirán 10 mil mdp para equipar hospitales del IMSS Bienestar, anuncia Sheinbaum",
+   "medio": "La Jornada",
+   "fecha": "21 de diciembre de 2026",
+   "url": "https://www.jornada.com.mx/noticia/2026/12/21/politica/en-2027-se-invertiran-10-mil-mdp-para-equipar-hospitales-del-imss-bienestar-anuncia-sheinbaum",
+   "tema": "salud",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://www.jornada.com.mx/noticia/2026/12/21/politica/en-2027-se-invertiran-10-mil-mdp-para-equipar-hospitales-del-imss-bienestar-anuncia-sheinbaum"
+  },
+  {
+   "titulo": "Sin presupuesto, IMSS no saldrá de terapia intensiva: trabajadores",
+   "medio": "La Jornada",
+   "fecha": "21 de diciembre de 2026",
+   "url": "https://www.jornada.com.mx/2026/12/21/politica/012n1pol",
+   "tema": "salud",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://www.jornada.com.mx/2026/12/21/politica/012n1pol"
+  },
+  {
+   "titulo": "Gobernador de Durango pide apoyar a trabajadores del IMSS ante crisis del sistema de salud",
+   "medio": "Milenio on MSN",
+   "fecha": "20 de octubre de 2026",
+   "url": "https://www.msn.com/es-mx/noticias/other/gobernador-de-durango-pide-apoyar-a-trabajadores-del-imss-ante-crisis-del-sistema-de-salud/ar-AA2fHmy6",
+   "tema": "salud",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://www.msn.com/es-mx/noticias/other/gobernador-de-durango-pide-apoyar-a-trabajadores-del-imss-ante-crisis-del-sistema-de-salud/ar-AA2fHmy6"
+  },
+  {
+   "titulo": "Calendario de pagos IMSS e ISSSTE: cuándo depositan la pensión de septiembre",
+   "medio": "Sin Embargo",
+   "fecha": "19 de agosto de 2026",
+   "url": "https://www.sinembargo.mx/4856802/calendario-de-pagos-imss-e-issste-cuando-depositan-la-pension-de-septiembre/",
+   "tema": "salud",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://www.sinembargo.mx/4856802/calendario-de-pagos-imss-e-issste-cuando-depositan-la-pension-de-septiembre/"
+  },
+  {
+   "titulo": "Solicitan 21 municipios adelanto de participaciones federales, informa gobernadora",
+   "medio": "guanajuatoinforma",
+   "fecha": "20 de diciembre de 2026",
+   "url": "https://guanajuatoinforma.com/solicitan-21-municipios-adelanto-de-participaciones-federales-informa-gobernadora/",
+   "tema": "estados",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://guanajuatoinforma.com/solicitan-21-municipios-adelanto-de-participaciones-federales-informa-gobernadora/"
+  },
+  {
+   "titulo": "21 municipios piden adelanto de participaciónes",
+   "medio": "MEGANOTICIAS",
+   "fecha": "21 de diciembre de 2026",
+   "url": "https://www.meganoticias.mx/leon/noticia/21-municipios-piden-adelanto-de-participaci%C3%B3nes/799958",
+   "tema": "estados",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://www.meganoticias.mx/leon/noticia/21-municipios-piden-adelanto-de-participaci%C3%B3nes/799958"
+  },
+  {
+   "titulo": "Caen 26.15% participaciones federales a municipios en el tercer trimestre de 2025",
+   "medio": "Milenio",
+   "fecha": "22 de octubre de 2025",
+   "url": "https://www.milenio.com/politica/caen-26-participaciones-federales-a-municipios-tercer-trimestre-2025",
+   "tema": "estados",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://www.milenio.com/politica/caen-26-participaciones-federales-a-municipios-tercer-trimestre-2025"
+  },
+  {
+   "titulo": "Lo que se dijeron EPN y Calderón ayer en Los Pinos",
+   "medio": "Grupo Animal",
+   "fecha": "6 de septiembre de 2012",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOdkEycThQNGJmb3NZR0lSZU5QOHVyZlJwMXdIc0dWZVdNZ011NExlUDhVdXZJS2ktcjE1bUtFc0J5MDNYSE90ZmVhMF9seFdSZ1JVUWhZal92UFZJUTlDOXFwcFQ1SS1CWDR2aUJDYXR0X244U0lDbnI5TzY2cl9wZE5HYkFiZw?oc=5",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOdkEycThQNGJmb3NZR0lSZU5QOHVyZlJwMXdIc0dWZVdNZ011NExlUDhVdXZJS2ktcjE1bUtFc0J5MDNYSE90ZmVhMF9seFdSZ1JVUWhZal92UFZJUTlDOXFwcFQ1SS1CWDR2aUJDYXR0X244U0lDbnI5TzY2cl9wZE5HYkFiZw?oc=5"
+  },
+  {
+   "titulo": "¿A qué se compromete y a qué no Peña Nieto con las ONG?",
+   "medio": "Animal Político MX",
+   "fecha": "24 de agosto de 2012",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNdE1WaFhYak1qUERwWXhqcjEtN0hzTm9TVkZVSXk0WS0zU3ZsY0lTU0FCMXJTMEphMUY5UzJZX21sOW5UYktYdlUzZ2s3UXRnTllrUV9BV2tpSWdyQ2FHSTRQc296b1c2UEh3VzlQRDgwMmF2OVV3Vm5aNUpyTFVPR3RpRXJqLWIzRnhUT1VFaGRITGs5eXk5NHNIZUJubHFHQmFF?oc=5",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNdE1WaFhYak1qUERwWXhqcjEtN0hzTm9TVkZVSXk0WS0zU3ZsY0lTU0FCMXJTMEphMUY5UzJZX21sOW5UYktYdlUzZ2s3UXRnTllrUV9BV2tpSWdyQ2FHSTRQc296b1c2UEh3VzlQRDgwMmF2OVV3Vm5aNUpyTFVPR3RpRXJqLWIzRnhUT1VFaGRITGs5eXk5NHNIZUJubHFHQmFF?oc=5"
+  },
+  {
+   "titulo": "Sheinbaum intensifica sus críticas al INE: “Ya es el momento de cambiarlo”",
+   "medio": "Animal Político MX",
+   "fecha": "4 de abril de 2022",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNY191NmpRdEZ1YXhhc2VremVHM0dzcHJLUFpIUUFpWUMwdzV3TUhGTXFlLWJJNUVVaXRBR2xYeVA4ZHhFREJCTEVYdEVQV09xVU1KQ3N4alhScXZZaXdsalhjSk1KUE5MQmpZcm5nOFZZMzN3c0dtNUJYYmw0MVJhMGd2NTdWMEE?oc=5",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNY191NmpRdEZ1YXhhc2VremVHM0dzcHJLUFpIUUFpWUMwdzV3TUhGTXFlLWJJNUVVaXRBR2xYeVA4ZHhFREJCTEVYdEVQV09xVU1KQ3N4alhScXZZaXdsalhjSk1KUE5MQmpZcm5nOFZZMzN3c0dtNUJYYmw0MVJhMGd2NTdWMEE?oc=5"
+  },
+  {
+   "titulo": "Virgilio Andrade es designado para investigar a EPN, pero dice que carece de facultades",
+   "medio": "Grupo Animal",
+   "fecha": "5 de febrero de 2015",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQWkVFTkU5NDVmck5LdUpvT3ZBNHlHa0FtQnh5bWExdF9qNGliZ1lyaTk0LTAxcUVGeDJuTnl5WmF0Vkl5ME9NcEhwbmNWbHhXbVJMcjBZaE5ZQ2ZBOWh0Y0VRMjV4WGl1MFdfeXVpSXk1UEZkaURVcHlKaEJ4NEtXb1E1RjhrOXRIRExDaUF0SjZyd05qaFJNS1NWQktsNGpJeHRlaEw0UVhDNjZLeWpxRHBlR2FnaF9SSk5qaWJMX081aXJaSU1DaA?oc=5",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQWkVFTkU5NDVmck5LdUpvT3ZBNHlHa0FtQnh5bWExdF9qNGliZ1lyaTk0LTAxcUVGeDJuTnl5WmF0Vkl5ME9NcEhwbmNWbHhXbVJMcjBZaE5ZQ2ZBOWh0Y0VRMjV4WGl1MFdfeXVpSXk1UEZkaURVcHlKaEJ4NEtXb1E1RjhrOXRIRExDaUF0SjZyd05qaFJNS1NWQktsNGpJeHRlaEw0UVhDNjZLeWpxRHBlR2FnaF9SSk5qaWJMX081aXJaSU1DaA?oc=5"
+  },
+  {
+   "titulo": "Salud en Chiapas: solo para la foto",
+   "medio": "Animal Político MX",
+   "fecha": "12 de mayo de 2017",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9wN2Q1WEpPd3h5NXJQaFF2al9FQ0F0WmNlZ3Z1ZHBRbnJsWVlKR0NvbEJZMVkxVWxMbEEzSFR5T2JlbFIwaEsyYXNoWnh4UVpaa0VWeGRR?oc=5",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9wN2Q1WEpPd3h5NXJQaFF2al9FQ0F0WmNlZ3Z1ZHBRbnJsWVlKR0NvbEJZMVkxVWxMbEEzSFR5T2JlbFIwaEsyYXNoWnh4UVpaa0VWeGRR?oc=5"
+  },
+  {
+   "titulo": "Lo que dice la gente en Nuevo León // La ASF y la UIF le da la razón // Samuel, en la tablita - Ciudad Perdida",
+   "medio": "La Jornada",
+   "fecha": "20 de diciembre de 2026",
+   "url": "https://www.jornada.com.mx/noticia/2026/12/21/columnas/lo-que-dice-la-gente-en-nuevo-leon-la-asf-y-la-uif-le-da-la-razon-samuel-en-la-tablita-ciudad-perdida",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://www.jornada.com.mx/noticia/2026/12/21/columnas/lo-que-dice-la-gente-en-nuevo-leon-la-asf-y-la-uif-le-da-la-razon-samuel-en-la-tablita-ciudad-perdida"
+  },
+  {
+   "titulo": "Difunden fotos de ropa y convocan a la toma de muestras de adn",
+   "medio": "La Jornada",
+   "fecha": "20 de diciembre de 2026",
+   "url": "https://www.jornada.com.mx/2026/12/21/estados",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://www.jornada.com.mx/2026/12/21/estados"
+  },
+  {
+   "titulo": "Un millonario encubierto y 12 famosos: ¿Quiénes compiten por 2 millones de pesos en ‘Secreto Millonario’?",
+   "medio": "El Financiero",
+   "fecha": "19 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQemE2OVpPYlNMQWx0dnFFZDh4MVE3bDFTZlQyNnUxbXNVSUNKNmtzSVktczV6elo1QUlZWER0WUV1TWMtMmw0MkVqWXNJQ1l5S1hDS2JOSHgtZkpGbG5ZeHZXenpsNHgyc09PN3NCdm5KQUVJbmZ3UUJSY0txSHh4SVJnbmtlbzNldzVNa1lQb1NIRU5SbGRfZndIdXBrMlBNdFEzcmVQY2d2ZVFGUkRTc20yNlA3azhtLWFwdWhrdERwQzhTaFZ4MjZWZVRIOWh0SWdYSA?oc=5",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQemE2OVpPYlNMQWx0dnFFZDh4MVE3bDFTZlQyNnUxbXNVSUNKNmtzSVktczV6elo1QUlZWER0WUV1TWMtMmw0MkVqWXNJQ1l5S1hDS2JOSHgtZkpGbG5ZeHZXenpsNHgyc09PN3NCdm5KQUVJbmZ3UUJSY0txSHh4SVJnbmtlbzNldzVNa1lQb1NIRU5SbGRfZndIdXBrMlBNdFEzcmVQY2d2ZVFGUkRTc20yNlA3azhtLWFwdWhrdERwQzhTaFZ4MjZWZVRIOWh0SWdYSA?oc=5"
+  },
+  {
+   "titulo": "El lavado de dinero, la deuda pendiente",
+   "medio": "El Financiero",
+   "fecha": "18 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORzRBWVctT0tQdjFnZFJlVnRkRXgwSV9rODc3akluSEdiek5QVkhfMVNQVXRjbDBUbHc3QlFtVTVwbGlpekNMaDlzMF9HeUZLc3VpQmtoa2paZ21CYkVkYmR1MldyX2w0ZXJXWUdTUWxhSWxEb0NUaGxTQ1Vvek5FcWl3b1RfZDdLblh1U1pZNGJjNTVNeUNrSU82d29ybjNoUjJnTFZxRUY?oc=5",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORzRBWVctT0tQdjFnZFJlVnRkRXgwSV9rODc3akluSEdiek5QVkhfMVNQVXRjbDBUbHc3QlFtVTVwbGlpekNMaDlzMF9HeUZLc3VpQmtoa2paZ21CYkVkYmR1MldyX2w0ZXJXWUdTUWxhSWxEb0NUaGxTQ1Vvek5FcWl3b1RfZDdLblh1U1pZNGJjNTVNeUNrSU82d29ybjNoUjJnTFZxRUY?oc=5"
+  },
+  {
+   "titulo": "Gobierno del Edomex aprueba presupuesto récord de 433 mil 802 mdp para 2027",
+   "medio": "El Financiero",
+   "fecha": "18 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQRnRaTkJYZkxMWUpsN3ZJWngyY2Z1TnlsNEpMNkZFWjQ1Y2lEOUJ0YkVKaG1BM3VwZTAzRGVjZ3RPZWdZUnFpa1BkMXlteFpEN1QyTS1JWk0tMXlOSFJrWHg4a2JPRFJrY002aGFybUo3elY1X2wyaFJoZ01qcnZ2cTdnaHpnQ2RreVV3MkJ1aEN5SmdzX0IwaTBWQ2tGV3l1aVgyd3NrWW9NWE5uSTY4M1pzREE0a09Yd1lCZHVVZG9uWVRB?oc=5",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQRnRaTkJYZkxMWUpsN3ZJWngyY2Z1TnlsNEpMNkZFWjQ1Y2lEOUJ0YkVKaG1BM3VwZTAzRGVjZ3RPZWdZUnFpa1BkMXlteFpEN1QyTS1JWk0tMXlOSFJrWHg4a2JPRFJrY002aGFybUo3elY1X2wyaFJoZ01qcnZ2cTdnaHpnQ2RreVV3MkJ1aEN5SmdzX0IwaTBWQ2tGV3l1aVgyd3NrWW9NWE5uSTY4M1pzREE0a09Yd1lCZHVVZG9uWVRB?oc=5"
+  },
+  {
+   "titulo": "¿Cuánto debe Pemex a sus proveedores? Concamin calcula adeudos por 700 mil mdp",
+   "medio": "El Financiero",
+   "fecha": "18 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQOElESXFQcFNPSlAyMVg2SnhmR1Nla3VsSy1JSUUxTVFOamNjWFZIN3FNSDFVLVQ3LU1jOWtKNzc2X3kwQXhNUVhDdUQycTFjTnVQVHFZM19ub2lVMHFzdndQYXhxOGlUY1c0LXRFczB4UmNEdFhJOEpMWXk2MndUQkc3WC04dkdfZ3VPcF9UdHRVOXpGWnpCTmZFN1RtemlVa3hpMGVLYWJ4OTltSGY2N0xLdW9zX1JIemxRQzBhTTZnYTctaVhRVg?oc=5",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQOElESXFQcFNPSlAyMVg2SnhmR1Nla3VsSy1JSUUxTVFOamNjWFZIN3FNSDFVLVQ3LU1jOWtKNzc2X3kwQXhNUVhDdUQycTFjTnVQVHFZM19ub2lVMHFzdndQYXhxOGlUY1c0LXRFczB4UmNEdFhJOEpMWXk2MndUQkc3WC04dkdfZ3VPcF9UdHRVOXpGWnpCTmZFN1RtemlVa3hpMGVLYWJ4OTltSGY2N0xLdW9zX1JIemxRQzBhTTZnYTctaVhRVg?oc=5"
+  },
+  {
+   "titulo": "La piñata de 15 mil millones de pesos del IMSS",
+   "medio": "El Financiero",
+   "fecha": "18 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQVVMyb0RHWHlsZ3J1OGZtWlVWdFhaai0zeEYxdFpiVVhrVkVNUms3bDYwV21VVmdzVm5kMHdTNWNDc2RGakJrRWgxRElWd2k5MHhMSVZwM0tsZW9BYmxxS0lJdVFJUldyZXY0cEZ4ZzBpRlJGWlFmc3ZrMDVGRXBQaUhCTnhGODZ1MVZYTFVSMWNtZGc5ZXlOTjQyUnhDc0d2R1BYWm1wYzI0V2RRbVVka2JJODg?oc=5",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQVVMyb0RHWHlsZ3J1OGZtWlVWdFhaai0zeEYxdFpiVVhrVkVNUms3bDYwV21VVmdzVm5kMHdTNWNDc2RGakJrRWgxRElWd2k5MHhMSVZwM0tsZW9BYmxxS0lJdVFJUldyZXY0cEZ4ZzBpRlJGWlFmc3ZrMDVGRXBQaUhCTnhGODZ1MVZYTFVSMWNtZGc5ZXlOTjQyUnhDc0d2R1BYWm1wYzI0V2RRbVVka2JJODg?oc=5"
+  },
+  {
+   "titulo": "‘Ando jalando en Nuevo León’: Samuel García niega viaje a Texas luego de que la UIF congelara sus cuentas",
+   "medio": "El Financiero",
+   "fecha": "18 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxONnNjVTRHaDMwNVd3VTBlZjJIV3JHVHNidk9mc2VLRW1HT2prWDZkRmJrRGJOd2FOUFFlZzZiQ0g3SWRjWl8zYThvS0JCbVI5TXBnZndZaXF5ZEhyN1N2OHNFb2dNOWZvWklIOEE5ZE9DVnZCaFNKUU1XQkhiYXpkeFFJVDAxQUo1Uk4weXR3QkpRY2tSVnExNWM5RU5PRUQ1NXNCRzM0dTBsMFQwRlQxVXpma2lkQlZqM1dGNjZaRDdfYkxFMGIzeXZBQUZ4N3RKazdlUDVmWmNQekExUE1scVRmRlFPUQ?oc=5",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxONnNjVTRHaDMwNVd3VTBlZjJIV3JHVHNidk9mc2VLRW1HT2prWDZkRmJrRGJOd2FOUFFlZzZiQ0g3SWRjWl8zYThvS0JCbVI5TXBnZndZaXF5ZEhyN1N2OHNFb2dNOWZvWklIOEE5ZE9DVnZCaFNKUU1XQkhiYXpkeFFJVDAxQUo1Uk4weXR3QkpRY2tSVnExNWM5RU5PRUQ1NXNCRzM0dTBsMFQwRlQxVXpma2lkQlZqM1dGNjZaRDdfYkxFMGIzeXZBQUZ4N3RKazdlUDVmWmNQekExUE1scVRmRlFPUQ?oc=5"
+  },
+  {
+   "titulo": "Trump reacciona al bloqueo demócrata de la Ley de Autorización de Defensa 2027",
+   "medio": "El Informador",
+   "fecha": "21 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQaXBUcWVtNG1FbjJWU2R6MERYYWZ1V2JQMEk5RkpRejhXRTQ2SC1IV2ZydmxrV29vY3lMbkN5bmVPS01fd2xiWUxJOW9qM0s2a3hza0lxUkw4QXJUTHEwYXJOTDhSdDR1REpYRkpNdVg2QW9rYlhJbWFjRmZGUmZwa3h0YlVMNjNMNGh2NHdSMmcwSURaR2Q1eU5XMWswd1E5eVdPRDlzUENaRnQ3NVBWWDM3bWFLZnlFc0p1eDd3NXQxbHQyeWxUN0dETTd0ajYxR0tZ0gHYAUFVX3lxTE1PVEkxYVZZVTZid2x4MTFHTjlWalI0NUF0OU1mVWtwT1ZzTFRlejZqYnRDOXRUdWw2eDFWd1FZelB6MHJCM29oRGhjcUZDcF9LYVdlRkx5SmItNGZVMTRNdFVRWU5yU1R3X19GcWVKbW9ydHRpNWVVcWEzYlN6RG9qNEJaSHNMS1RKZW0wbkZRSHR3OXdNcmZRaTUxUjRYbHZPMnp5WHdqRjJCU0p0SG9FbEd1bFY3R3FMclExcWRaUXd3TG9FcTR6VzRCbV9LSHdnemJHNktfTw?oc=5",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQaXBUcWVtNG1FbjJWU2R6MERYYWZ1V2JQMEk5RkpRejhXRTQ2SC1IV2ZydmxrV29vY3lMbkN5bmVPS01fd2xiWUxJOW9qM0s2a3hza0lxUkw4QXJUTHEwYXJOTDhSdDR1REpYRkpNdVg2QW9rYlhJbWFjRmZGUmZwa3h0YlVMNjNMNGh2NHdSMmcwSURaR2Q1eU5XMWswd1E5eVdPRDlzUENaRnQ3NVBWWDM3bWFLZnlFc0p1eDd3NXQxbHQyeWxUN0dETTd0ajYxR0tZ0gHYAUFVX3lxTE1PVEkxYVZZVTZid2x4MTFHTjlWalI0NUF0OU1mVWtwT1ZzTFRlejZqYnRDOXRUdWw2eDFWd1FZelB6MHJCM29oRGhjcUZDcF9LYVdlRkx5SmItNGZVMTRNdFVRWU5yU1R3X19GcWVKbW9ydHRpNWVVcWEzYlN6RG9qNEJaSHNMS1RKZW0wbkZRSHR3OXdNcmZRaTUxUjRYbHZPMnp5WHdqRjJCU0p0SG9FbEd1bFY3R3FMclExcWRaUXd3TG9FcTR6VzRCbV9LSHdnemJHNktfTw?oc=5"
+  },
+  {
+   "titulo": "Una película depende de la actitud no del presupuesto: Lisandro Alonso",
+   "medio": "El Informador",
+   "fecha": "16 de diciembre de 2015",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOZy1QVDk3dU1QMktoc2VBb2Y0ckpiTmtaeUVtM1o2SVhVbzlSLWFlTExKSS1qeWYyU1N3X3ZJeFJiTTZTVHZ5dm9xQXgwcVFmTHBwM0dXbkNaSnlsbVRHTm44MnhtSVA4eHhNUFQ4S0ZxWk54bmF6UGFpVFlsbm1sNFVObW5ZY0U0Tk5qZHhPQndVSndZWFI4TFFDNkNPT2ZvM1dkYzc5ZHV0Sk0wSVFOSXFUcW4takFMRDdXbW8zWEplVTg0d3NUaVFR0gHPAUFVX3lxTE5KUHdfb2EyX014d2dlWnFsbFFsSTlDaVhSeVdEREhiWldFbnFrMlJualNiQWlUbFFVVFlfUzdJS1FzZjVwdEJid1NxdERsUGxFNEN5YjlmdTRnSTB1RXdYdUc3Q29fYVlfUGpDZC1YWTM2RHBQWklRZ0dfWlNyTDdtUzdEeGZKLTltSGFnZWd1TkNldnJzcEpCQS1BVWhWQnhNZmtzQ0YxUTV6eXd4Sm1tNE1Kb2NZRWR0ck9xb05HbXdLWXQ2RUdfbHNfcVl2NA?oc=5",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOZy1QVDk3dU1QMktoc2VBb2Y0ckpiTmtaeUVtM1o2SVhVbzlSLWFlTExKSS1qeWYyU1N3X3ZJeFJiTTZTVHZ5dm9xQXgwcVFmTHBwM0dXbkNaSnlsbVRHTm44MnhtSVA4eHhNUFQ4S0ZxWk54bmF6UGFpVFlsbm1sNFVObW5ZY0U0Tk5qZHhPQndVSndZWFI4TFFDNkNPT2ZvM1dkYzc5ZHV0Sk0wSVFOSXFUcW4takFMRDdXbW8zWEplVTg0d3NUaVFR0gHPAUFVX3lxTE5KUHdfb2EyX014d2dlWnFsbFFsSTlDaVhSeVdEREhiWldFbnFrMlJualNiQWlUbFFVVFlfUzdJS1FzZjVwdEJid1NxdERsUGxFNEN5YjlmdTRnSTB1RXdYdUc3Q29fYVlfUGpDZC1YWTM2RHBQWklRZ0dfWlNyTDdtUzdEeGZKLTltSGFnZWd1TkNldnJzcEpCQS1BVWhWQnhNZmtzQ0YxUTV6eXd4Sm1tNE1Kb2NZRWR0ck9xb05HbXdLWXQ2RUdfbHNfcVl2NA?oc=5"
+  },
+  {
+   "titulo": "UIF congela más de mil 800 MDP ligados a presuntas irregularidades en NL",
+   "medio": "El Informador",
+   "fecha": "18 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNenlJUmNqOWxQZUxwX05Eam9oRXBHZFhtbTU3V2pwVm1DVjREZnVnZko3Q1VSV3h3dDNia1pMaGNnaEJYRXZMc2NrYWZ6aHQ0djFZd2xPQjJOdWJsUkVNNjFlaU1hUVJqOXYxTHNwYXR4UHJpeGhJd1dZM2w0SVRuWmhxREZXWVZxREgyc2JRcGh1czJNX1MxdGI3Z0J0VlJvVVZCQS1SdWltY3dZZFFXOEFwRTJjQzNiVS1ZX3daQnpyU29qX1R2MWlzbVhwbHJxRHdBV05oTXVzUzNITHZraTJUN0dEaWRsS29RRFg4U3BUbVZjWnJJ0gH8AUFVX3lxTFBXRzBON0ctTzg0YTdnLURpeGkxQkcwUzNiVjIzNUsxVHFmNTFTRVRzc0JVYzdJWVlLclVGdHRwaHktd0s2UFRQSVJWc1NtVXNXZU5yQldDRkRob21rdkpIclBocTVtdFB3a3JCN1FPS0NDM2VTT3NORHhHMi1iWHBsSmwwV0NSLUhYUHdkNi1GRHd4cTZZQnNnamd3MWdYd1AzZEFnb19DSmxQc3hOMzR0REszbmZnUkNGbDJpUnZuc2tLNFZVYzB4cGxRR3NIblBmWXlqYTNzcnhWNzVRdGxvTkhWYWQ5aHlNdlVrU0pLQkl5cDFhcGlPdlRCRw?oc=5",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNenlJUmNqOWxQZUxwX05Eam9oRXBHZFhtbTU3V2pwVm1DVjREZnVnZko3Q1VSV3h3dDNia1pMaGNnaEJYRXZMc2NrYWZ6aHQ0djFZd2xPQjJOdWJsUkVNNjFlaU1hUVJqOXYxTHNwYXR4UHJpeGhJd1dZM2w0SVRuWmhxREZXWVZxREgyc2JRcGh1czJNX1MxdGI3Z0J0VlJvVVZCQS1SdWltY3dZZFFXOEFwRTJjQzNiVS1ZX3daQnpyU29qX1R2MWlzbVhwbHJxRHdBV05oTXVzUzNITHZraTJUN0dEaWRsS29RRFg4U3BUbVZjWnJJ0gH8AUFVX3lxTFBXRzBON0ctTzg0YTdnLURpeGkxQkcwUzNiVjIzNUsxVHFmNTFTRVRzc0JVYzdJWVlLclVGdHRwaHktd0s2UFRQSVJWc1NtVXNXZU5yQldDRkRob21rdkpIclBocTVtdFB3a3JCN1FPS0NDM2VTT3NORHhHMi1iWHBsSmwwV0NSLUhYUHdkNi1GRHd4cTZZQnNnamd3MWdYd1AzZEFnb19DSmxQc3hOMzR0REszbmZnUkNGbDJpUnZuc2tLNFZVYzB4cGxRR3NIblBmWXlqYTNzcnhWNzVRdGxvTkhWYWQ5aHlNdlVrU0pLQkl5cDFhcGlPdlRCRw?oc=5"
+  },
+  {
+   "titulo": "Samuel García afirma que un juez ordenó el descongelamiento de sus cuentas",
+   "medio": "El Informador",
+   "fecha": "18 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQMl8yOWFISlRQTkJiOFZ0M041WWxBTTdyeU9haHRVQTk3SERwV0pCbW1vckFNS2dPVUE1U3FzNURzdFpVbmpwYnB3cEJzaXVRWUt6bWVaR0JUcWJBMWhPcTU0cTk5OENDd3Q5WUJBdW1uQ01TcUJCcU5GbEMybmYxejVrUzR5WENsQU9pcW1KcEZlZlNtZ0xyUFZXbnVqV2RnWmdzSkE4b1h4d1RiQVFWX2ZZNnE1UHJMTWJRRndiMEZEeWVi0gHKAUFVX3lxTE1VUF9WaENjb1BTaWxkUzFrVUdtT2tDWG5rMVU3aGZYSV8taG0tQ1BIcy1BdFNwdnJpQ1hJd0lxU0thVTNpWklGby1QZVRNMzR2dlFuWmxFTnplOG9TRERiZWhrVUowd1pHZVA3RHVCZHVBUUdFV1p3Mjk4bWQxem9lM0N1TEtsd19lWXZvdEktVnFxc3V5SEhxWGt6LWEyeWppb0hERTNNWGR1cXEtTlU3dUNqRmctTko1SFdpMk5OTnA1WmppX0oweWc?oc=5",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQMl8yOWFISlRQTkJiOFZ0M041WWxBTTdyeU9haHRVQTk3SERwV0pCbW1vckFNS2dPVUE1U3FzNURzdFpVbmpwYnB3cEJzaXVRWUt6bWVaR0JUcWJBMWhPcTU0cTk5OENDd3Q5WUJBdW1uQ01TcUJCcU5GbEMybmYxejVrUzR5WENsQU9pcW1KcEZlZlNtZ0xyUFZXbnVqV2RnWmdzSkE4b1h4d1RiQVFWX2ZZNnE1UHJMTWJRRndiMEZEeWVi0gHKAUFVX3lxTE1VUF9WaENjb1BTaWxkUzFrVUdtT2tDWG5rMVU3aGZYSV8taG0tQ1BIcy1BdFNwdnJpQ1hJd0lxU0thVTNpWklGby1QZVRNMzR2dlFuWmxFTnplOG9TRERiZWhrVUowd1pHZVA3RHVCZHVBUUdFV1p3Mjk4bWQxem9lM0N1TEtsd19lWXZvdEktVnFxc3V5SEhxWGt6LWEyeWppb0hERTNNWGR1cXEtTlU3dUNqRmctTko1SFdpMk5OTnA1WmppX0oweWc?oc=5"
+  },
+  {
+   "titulo": "¿Fin del efectivo? La fecha en la que dejarán de aceptar este método de pago en gasolineras y casetas",
+   "medio": "El Informador",
+   "fecha": "18 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOYTN1ajlnbl9fYndNdGg1UU1sQXBiWk1RWWx2aUVEVkdWMEwwbVNfSlNKNGdScEhYeFdyRjE2LW9IRTVudm4xSV9iQVVsYTdiVEt3OUJEQ2lhci1yUWd6UGhWY0N0Y2F4UEM2VFZ3N3h2eC1Rdl9MYnk1S05KR2w0ejBxdTRtaEpqWnZmWW9ia2RCZ0FFVWJxR0Y1Tm9hbnlhb0JZWW9vMmppXzRYUDJybTdTdUFFLUxVZ1gzaTg3X3NRb1lZemtSTjJNb1lna1dvbkYyYllSMXhnMUgxUUV0SlJidm1ib3ZP0gHuAUFVX3lxTFBKZUlMSlZQOWV1MDNFSjh1cDlIRFE2RFBIbG9KM2h0NkphMWQ2RDM2d2x2b2ZaM2xTNkFtWGJ4VjBiZkRPSXpqZHZiYl9IY0NFRTRLR1VrZVprbUg0czh5Ymd0djBvVlMxY1hIMl80Q2swRHM0Nm5LRlVUVzdWSWhtLUNadTdJdmJTa0NqOTQxOGQ4NnVEWlMyazJyTENQdDhoX1dKYm5zakFtSG9VbW9HVTZRalFKTXRpWkQ5RnJNMVZXNVNYYjhrR01vQzZsQkJOWThjbDFjTXBFS3Bra3Qzd1VnU0RGRTR2NGlUUFE?oc=5",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOYTN1ajlnbl9fYndNdGg1UU1sQXBiWk1RWWx2aUVEVkdWMEwwbVNfSlNKNGdScEhYeFdyRjE2LW9IRTVudm4xSV9iQVVsYTdiVEt3OUJEQ2lhci1yUWd6UGhWY0N0Y2F4UEM2VFZ3N3h2eC1Rdl9MYnk1S05KR2w0ejBxdTRtaEpqWnZmWW9ia2RCZ0FFVWJxR0Y1Tm9hbnlhb0JZWW9vMmppXzRYUDJybTdTdUFFLUxVZ1gzaTg3X3NRb1lZemtSTjJNb1lna1dvbkYyYllSMXhnMUgxUUV0SlJidm1ib3ZP0gHuAUFVX3lxTFBKZUlMSlZQOWV1MDNFSjh1cDlIRFE2RFBIbG9KM2h0NkphMWQ2RDM2d2x2b2ZaM2xTNkFtWGJ4VjBiZkRPSXpqZHZiYl9IY0NFRTRLR1VrZVprbUg0czh5Ymd0djBvVlMxY1hIMl80Q2swRHM0Nm5LRlVUVzdWSWhtLUNadTdJdmJTa0NqOTQxOGQ4NnVEWlMyazJyTENQdDhoX1dKYm5zakFtSG9VbW9HVTZRalFKTXRpWkQ5RnJNMVZXNVNYYjhrR01vQzZsQkJOWThjbDFjTXBFS3Bra3Qzd1VnU0RGRTR2NGlUUFE?oc=5"
+  },
+  {
+   "titulo": "UIF bloquea cuentas de 16 personas físicas y morales en 5 estados",
+   "medio": "El Informador",
+   "fecha": "15 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNMXRLZGJXcXRCUFZwUXVEX2VLUlBHQkg3UXphM21zTGhOaEFLWWxISkpFSXltLUJFb0t3VGhGRi1nM1ZkdjEzZTZRZ1NnSGpkWGxodGFUbm5NbkpNLThHazhXVDIzbE5zTHo4WEo1Rk8tb0ttNlBLQU1vZ0xTYkt4WUNXck1FQlBta2VWbTAzQS1iTzVoVVRwRjVqVDhBcndERXB6emZ3c0JLTVlCUU5tcXY0ZGFJY3poT1pnZlpTVnhJa1pPUGdrUGFlWHp4NkpJUDRwVVF3YlZ2TFVCWFN4eU1KeExVYUg2MnNmbC1WYTRUV2dlaXIwZNIB_gFBVV95cUxNZmZpbi14ZlEzMTF4ZU15OVlCaEI0dDItVFM1QkJjQTVFZkpQZ1QtYVpGd0hXVDJBZkE4M1RKQ1FfMFJnbjZDRHZFVEYxUk9Xd2N5aU1xMlZ4WmhoWGRweVdfWFNYV181Ty1CeWh0V2VnV3QxcGJLUWRGMEd5RVlrY3ZlZ05CdG1GcnpVTDlNdUU1Q2VZU0pFMjE1R05tdlBQRFRUOHJBaTBxU1RuZ05QU3RBWVJ5b3B3Z3VOZVVRcWVNbnNZaWY4c0ZoSlozam03OENxOWdHV2dUNzZlVzNCT0RQRTF4eXVEejFxZVlvYXFuQ01UMHJIX3VLT01VZw?oc=5",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNMXRLZGJXcXRCUFZwUXVEX2VLUlBHQkg3UXphM21zTGhOaEFLWWxISkpFSXltLUJFb0t3VGhGRi1nM1ZkdjEzZTZRZ1NnSGpkWGxodGFUbm5NbkpNLThHazhXVDIzbE5zTHo4WEo1Rk8tb0ttNlBLQU1vZ0xTYkt4WUNXck1FQlBta2VWbTAzQS1iTzVoVVRwRjVqVDhBcndERXB6emZ3c0JLTVlCUU5tcXY0ZGFJY3poT1pnZlpTVnhJa1pPUGdrUGFlWHp4NkpJUDRwVVF3YlZ2TFVCWFN4eU1KeExVYUg2MnNmbC1WYTRUV2dlaXIwZNIB_gFBVV95cUxNZmZpbi14ZlEzMTF4ZU15OVlCaEI0dDItVFM1QkJjQTVFZkpQZ1QtYVpGd0hXVDJBZkE4M1RKQ1FfMFJnbjZDRHZFVEYxUk9Xd2N5aU1xMlZ4WmhoWGRweVdfWFNYV181Ty1CeWh0V2VnV3QxcGJLUWRGMEd5RVlrY3ZlZ05CdG1GcnpVTDlNdUU1Q2VZU0pFMjE1R05tdlBQRFRUOHJBaTBxU1RuZ05QU3RBWVJ5b3B3Z3VOZVVRcWVNbnNZaWY4c0ZoSlozam03OENxOWdHV2dUNzZlVzNCT0RQRTF4eXVEejFxZVlvYXFuQ01UMHJIX3VLT01VZw?oc=5"
+  },
+  {
+   "titulo": "presupuesto de egresos 2027",
+   "medio": "LatinUS",
+   "fecha": "11 de noviembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFA1ZXRKMjRjbm5lQ2ZoZW0yMnpDNUgxNHdIQ2FzdkdkWHRmd0JlOVhSZzIyT3JLU183MHJvU3RQY21NMHBqcHZrbm9lTjNiUmQ4TXd4OHJJUUQ4OXo2X1hzdWVsSFJ6MkZaWjBTWDR4UUc?oc=5",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://imagendeveracruz.mx/estado/aprueba-congreso-de-veracruz-el-presupuesto-de-egresos-para-2027-20261215-0097.html"
+  },
+  {
+   "titulo": "Auditoría Superior de Guerrero",
+   "medio": "LatinUS",
+   "fecha": "10 de marzo de 2026",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFAzYzQyRnhQd1FQYmtjY29GbnlDSDBtcXNwcGxrdXp2N2xleFVkaTN1UDQwYW9WRXVzXzRuX1lna2N4MTFzOEJYb0xkSDZtRGhleGEySG1ETklPcWhXNkEwMDVqX1N2OGNxa0JXVnd0a3AwekJs?oc=5",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMidEFVX3lxTFAzYzQyRnhQd1FQYmtjY29GbnlDSDBtcXNwcGxrdXp2N2xleFVkaTN1UDQwYW9WRXVzXzRuX1lna2N4MTFzOEJYb0xkSDZtRGhleGEySG1ETklPcWhXNkEwMDVqX1N2OGNxa0JXVnd0a3AwekJs?oc=5"
+  },
+  {
+   "titulo": "deuda pública de EU",
+   "medio": "LatinUS",
+   "fecha": "20 de agosto de 2026",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1MZVVrcTRJYXJBLWwtZFBTTGJmRWdtSVZfSmlQRzM3YXppY3FFZHUtTUVoWHhxSTJONFBVZkdVS1hIX3k2M19vbVVnT3Yzb1ZQNmtnanFTVVlFZEw4UEhTRXFpbFo1Zw?oc=5",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://pulsoslp.com.mx/valores/crecera-la-deuda-publica-en-el-2027/2120116"
+  },
+  {
+   "titulo": "Diputados lanzan convocatoria para elegir al titular de la Auditoría Superior de la Federación",
+   "medio": "LatinUS",
+   "fecha": "18 de febrero de 2026",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNVWxPbUhlNjQtUXlmYk1wZHBWYUU2dUo4eVp5ck5BZkYyNnUyNFVaRVhya250cXBqUXhON0RSa1ltN3VQVW5qa0x3UDRiYkF5MlU1dzNBR1Rja0tncjhpZVRWRHZtclAxSURMMnQ0MXNESFVPN1lCcENtYllLTTBvT3ptcm00NmR5V1NCT3RtejV4VlVTV0FHdWlFYVNKUHI2eFByWUpOQmtWVTlHbUVVYTNWNFU5Nm5ONzE5WVdtMmFRbllkdzdjb0ZQLWlEQXlUc2plMHlNWmVpdw?oc=5",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNVWxPbUhlNjQtUXlmYk1wZHBWYUU2dUo4eVp5ck5BZkYyNnUyNFVaRVhya250cXBqUXhON0RSa1ltN3VQVW5qa0x3UDRiYkF5MlU1dzNBR1Rja0tncjhpZVRWRHZtclAxSURMMnQ0MXNESFVPN1lCcENtYllLTTBvT3ptcm00NmR5V1NCT3RtejV4VlVTV0FHdWlFYVNKUHI2eFByWUpOQmtWVTlHbUVVYTNWNFU5Nm5ONzE5WVdtMmFRbllkdzdjb0ZQLWlEQXlUc2plMHlNWmVpdw?oc=5"
+  },
+  {
+   "titulo": "A un año de la fase más crítica de la pandemia, Hacienda destina 27.6% más en 2022 al presupuesto de la Secretaría de Salud",
+   "medio": "LatinUS",
+   "fecha": "8 de septiembre de 2021",
+   "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOY25wUHdubzdoRlNjNDVyb0tXbnhnTmg2OEZYYWZrMDhIRmZXT1V1amx4VVdpMzJyeWQtajJET1Fhd0lwOWU4Q194bW4wU0dFYWh3cFlyNGhPTlNmZlVPNHhtX2t5SWN6eHVXaW9MTm15V09oUkFURDV1TGZkWHluRTdYTEhZcjhrM1EwdUQtb2dHTWQ0MHlTT1JDd093aVdqRDJWWHVFRW5NWGQ3cFowZ1ZYTUp2NURDOHk4TGdSUzQ2akh5SG52X2R0UnpuemU4aXNEN0lWY29vZzdOalU4dmtQRTFiVGNJR0Z5UTI3cV9mc2FRWFpRcmtB?oc=5",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOY25wUHdubzdoRlNjNDVyb0tXbnhnTmg2OEZYYWZrMDhIRmZXT1V1amx4VVdpMzJyeWQtajJET1Fhd0lwOWU4Q194bW4wU0dFYWh3cFlyNGhPTlNmZlVPNHhtX2t5SWN6eHVXaW9MTm15V09oUkFURDV1TGZkWHluRTdYTEhZcjhrM1EwdUQtb2dHTWQ0MHlTT1JDd093aVdqRDJWWHVFRW5NWGQ3cFowZ1ZYTUp2NURDOHk4TGdSUzQ2akh5SG52X2R0UnpuemU4aXNEN0lWY29vZzdOalU4dmtQRTFiVGNJR0Z5UTI3cV9mc2FRWFpRcmtB?oc=5"
+  },
+  {
+   "titulo": "Problemas operativos y falta de presupuesto inmovilizan a los sistemas estatales anticorrupción",
+   "medio": "LatinUS",
+   "fecha": "30 de diciembre de 2021",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOeE9Pb29nOWE2RGk2SlBOckdzM3JLZS1qY3RMOW5oRDIyeDM2X2tWU2RpMThtZ05Zb3JLZEItWmZtNVBJZUptOFlnc2hGLU43ci1Wam1fMVljeW1hVjlXS1lSaHhBOVFOTmJCV0RTMmJSb2c1Xzl0bU81bWxVa0xraFJfeHRxeFdpS0JWZVhRLVpsZUFQejBVb3VTRHJsTUNLc3N4UjVvNlBNMWdURENrbk90M1cyUkpRSXdTOURMbzJmMUdKTnMwZlFPSGlscG9QNFh5czdB?oc=5",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOeE9Pb29nOWE2RGk2SlBOckdzM3JLZS1qY3RMOW5oRDIyeDM2X2tWU2RpMThtZ05Zb3JLZEItWmZtNVBJZUptOFlnc2hGLU43ci1Wam1fMVljeW1hVjlXS1lSaHhBOVFOTmJCV0RTMmJSb2c1Xzl0bU81bWxVa0xraFJfeHRxeFdpS0JWZVhRLVpsZUFQejBVb3VTRHJsTUNLc3N4UjVvNlBNMWdURENrbk90M1cyUkpRSXdTOURMbzJmMUdKTnMwZlFPSGlscG9QNFh5czdB?oc=5"
+  },
+  {
+   "titulo": "Trump critica a los demócratas por rechazar ley de defensa en el Congreso",
+   "medio": "El Economista",
+   "fecha": "21 de diciembre de 2026",
+   "url": "https://www.eleconomista.com.mx/internacionales/trump-critica-democratas-rechazar-ley-defensa-congreso-20261221-850100.html",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://www.eleconomista.com.mx/internacionales/trump-critica-democratas-rechazar-ley-defensa-congreso-20261221-850100.html"
+  },
+  {
+   "titulo": "Gobierno francés aprueba presupuesto del 2027 con fuerte ajuste fiscal",
+   "medio": "El Economista",
+   "fecha": "20 de diciembre de 2026",
+   "url": "https://www.eleconomista.com.mx/economia/gobierno-frances-aprueba-presupuesto-2027-fuerte-ajuste-fiscal-20261220-849978.html",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://www.eleconomista.com.mx/economia/gobierno-frances-aprueba-presupuesto-2027-fuerte-ajuste-fiscal-20261220-849978.html"
+  },
+  {
+   "titulo": "El Servicio Universal de Salud en México arrancará en enero 2027 con pendientes financieros y operativos",
+   "medio": "Expansión Política",
+   "fecha": "21 de diciembre de 2026",
+   "url": "https://politica.expansion.mx/mexico/2026/12/21/servicio-universal-de-salud-en-mexico-2027",
+   "tema": "medios",
+   "visto": "21 de diciembre de 2026",
+   "grupo": "https://politica.expansion.mx/mexico/2026/12/21/servicio-universal-de-salud-en-mexico-2027"
+  },
   {
    "titulo": "Presupuesto de Egresos de la Federación (PEF) 2027: Claves de cómo quedó el paquete económico",
    "medio": "El Economista",
@@ -3088,519 +3601,6 @@
    "tema": "medios",
    "visto": "15 de diciembre de 2026",
    "grupo": "https://www.jornada.com.mx/noticia/2026/12/14/economia/uif-promueve-bloqueo-preventivo-de-cuentas-de-samuel-garcia-gobernador-afirma-que-siguen-activas"
-  },
-  {
-   "titulo": "Merilyn Gómez Pozos será coordinadora de Morena en Guadalajara; Carlos Lomelí queda fuera",
-   "medio": "La Jornada",
-   "fecha": "14 de diciembre de 2026",
-   "url": "https://www.jornada.com.mx/noticia/2026/12/14/politica/merilyn-gomez-pozos-sera-coordinadora-de-morena-en-guadalajara-carlos-lomeli-queda-fuera",
-   "tema": "medios",
-   "visto": "15 de diciembre de 2026",
-   "grupo": "https://www.jornada.com.mx/noticia/2026/12/14/politica/merilyn-gomez-pozos-sera-coordinadora-de-morena-en-guadalajara-carlos-lomeli-queda-fuera"
-  },
-  {
-   "titulo": "Jubilados y asalariados de Pemex protestan en SHCP frente a rezago salarial",
-   "medio": "La Jornada",
-   "fecha": "14 de diciembre de 2026",
-   "url": "https://www.jornada.com.mx/noticia/2026/12/14/sociedad/jubilados-y-trabajadores-en-activo-de-pemex-protestan-en-shcp-frente-a-rezago-salarial",
-   "tema": "medios",
-   "visto": "15 de diciembre de 2026",
-   "grupo": "https://www.jornada.com.mx/noticia/2026/12/14/sociedad/jubilados-y-trabajadores-en-activo-de-pemex-protestan-en-shcp-frente-a-rezago-salarial"
-  },
-  {
-   "titulo": "Solicitud de ASF para congelar cuentas de Samuel García no obedece a intenciones electorales: Rosa Icela Rodríguez",
-   "medio": "La Jornada",
-   "fecha": "14 de diciembre de 2026",
-   "url": "https://www.jornada.com.mx/noticia/2026/12/14/politica/solicitud-para-congelar-cuentas-de-samuel-garcia-no-obedece-a-intenciones-electorales-rosa-icela-rodriguez",
-   "tema": "medios",
-   "visto": "15 de diciembre de 2026",
-   "grupo": "https://www.jornada.com.mx/noticia/2026/12/14/politica/solicitud-para-congelar-cuentas-de-samuel-garcia-no-obedece-a-intenciones-electorales-rosa-icela-rodriguez"
-  },
-  {
-   "titulo": "Critica EU añejo rezago salarial; admite avances a partir de 2019",
-   "medio": "La Jornada",
-   "fecha": "14 de diciembre de 2026",
-   "url": "https://www.jornada.com.mx/2026/12/14/economia/017n1eco",
-   "tema": "medios",
-   "visto": "15 de diciembre de 2026",
-   "grupo": "https://www.jornada.com.mx/2026/12/14/economia/017n1eco"
-  },
-  {
-   "titulo": "Gran deuda en la IA",
-   "medio": "La Jornada",
-   "fecha": "13 de diciembre de 2026",
-   "url": "https://www.jornada.com.mx/noticia/2026/12/14/opinion/gran-deuda-en-la-ia",
-   "tema": "medios",
-   "visto": "15 de diciembre de 2026",
-   "grupo": "https://www.jornada.com.mx/noticia/2026/12/14/opinion/gran-deuda-en-la-ia"
-  },
-  {
-   "titulo": "¿Samuel García o Rocha Moya pueden abrir una nueva cuenta bancaria? Estas medidas se aplican",
-   "medio": "El Financiero",
-   "fecha": "14 de diciembre de 2026",
-   "url": "https://www.elfinanciero.com.mx/nacional/2026/12/14/samuel-garcia-o-rocha-moya-pueden-abrir-una-nueva-cuenta-bancaria-estas-medidas-se-aplican/",
-   "tema": "medios",
-   "visto": "15 de diciembre de 2026",
-   "grupo": "https://www.elfinanciero.com.mx/nacional/2026/12/14/samuel-garcia-o-rocha-moya-pueden-abrir-una-nueva-cuenta-bancaria-estas-medidas-se-aplican/"
-  },
-  {
-   "titulo": "Netanyahu amenaza con volver al poder en Israel: Pasará a la oposición para ‘derrocar’ al Gobierno",
-   "medio": "El Financiero",
-   "fecha": "11 de diciembre de 2026",
-   "url": "https://www.elfinanciero.com.mx/mundo/2026/12/11/netanyahu-amenaza-con-volver-al-poder-en-israel-pasara-a-la-oposicion-para-derrocar-al-gobierno/",
-   "tema": "medios",
-   "visto": "15 de diciembre de 2026",
-   "grupo": "https://www.elfinanciero.com.mx/mundo/2026/12/11/netanyahu-amenaza-con-volver-al-poder-en-israel-pasara-a-la-oposicion-para-derrocar-al-gobierno/"
-  },
-  {
-   "titulo": "ASF solicita bloqueo de cuentas contra Samuel García, gobernador de Nuevo León, por presunto desvío de recursos",
-   "medio": "LatinUS",
-   "fecha": "12 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNOUQ3Vmx6WjdaMksxdmJidE43Y3MyOTJwOS1qWktaN3MzcmloU0ZVc2J6TEVUeEVqdkJfSEdpVXhmVmRuejFzZUNLUXliVU9RREhqVHBzN1Q1Wm9sX1ZlYXZwV180VnlhMjBNUXlnRFFTMWxuRXRrV05HdzYzUGFOeXdvNnpPeTgwR1dvdmd5LS1CQlJHcURWaE1KODFnYjRuMDFyY3hXN2lURE1MbXd0cGpsU254RDh2cnpxRF9lRC0zbndyNG9idnJXZ3Brd2lYbWxrOXQ1enhNYm9YRWliemRGNlhHVnZMVkdkRU1lUQ?oc=5",
-   "tema": "medios",
-   "visto": "15 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNOUQ3Vmx6WjdaMksxdmJidE43Y3MyOTJwOS1qWktaN3MzcmloU0ZVc2J6TEVUeEVqdkJfSEdpVXhmVmRuejFzZUNLUXliVU9RREhqVHBzN1Q1Wm9sX1ZlYXZwV180VnlhMjBNUXlnRFFTMWxuRXRrV05HdzYzUGFOeXdvNnpPeTgwR1dvdmd5LS1CQlJHcURWaE1KODFnYjRuMDFyY3hXN2lURE1MbXd0cGpsU254RDh2cnpxRF9lRC0zbndyNG9idnJXZ3Brd2lYbWxrOXQ1enhNYm9YRWliemRGNlhHVnZMVkdkRU1lUQ?oc=5"
-  },
-  {
-   "titulo": "Confirman el congelamiento de cuentas del gobernador Samuel García, su papá y su despacho",
-   "medio": "LatinUS",
-   "fecha": "14 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOOHRUbV9Nc2tDQm5oNjFoU2kxRGdYamthZUxDZ2xaQmFWTjVZYkNyczAtV09wUHNrWDBUSVN4VUtZOUIxSkJGdlJpY1VUMVRQS1U5bE9VYjEwVDFmcHFlQmlfRVpEMWppUl9ydmM2RHNPNEg4dGRFYTBmYURQUTZvdnJHSHNiZ2RienhCeWNVSml4U21WWHBvajFYNWFsSEpWOXRubzdaZHN4RXEzbXZwS2xQRmN2ZEpvOEM4UWRNUkVOSUctUHNqU1l3eWljWllra0I4?oc=5",
-   "tema": "medios",
-   "visto": "15 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOOHRUbV9Nc2tDQm5oNjFoU2kxRGdYamthZUxDZ2xaQmFWTjVZYkNyczAtV09wUHNrWDBUSVN4VUtZOUIxSkJGdlJpY1VUMVRQS1U5bE9VYjEwVDFmcHFlQmlfRVpEMWppUl9ydmM2RHNPNEg4dGRFYTBmYURQUTZvdnJHSHNiZ2RienhCeWNVSml4U21WWHBvajFYNWFsSEpWOXRubzdaZHN4RXEzbXZwS2xQRmN2ZEpvOEM4UWRNUkVOSUctUHNqU1l3eWljWllra0I4?oc=5"
-  },
-  {
-   "titulo": "La ASF sí solicitó el bloqueo de cuentas de Guadalupe Taddei; Loret revela nombres de otros investigados",
-   "medio": "LatinUS",
-   "fecha": "14 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNMzhtVTVKOUNIbGd3R1RLOFh0V25URDRNM2I3SVFlWkZVcU9SWFJydlRNVkRoRzVCZlVLOFFfY2xPemlNYTk2VmNkWEU4X29ZU0FWdzJVcTdjc1JVcnVtUEFRZmdkV0JzZFVMNFF3VEoyTEhSMnU2Z2lsM3F6YlFKTnA0QWFUTGMtZTgtaEx5bGJzS0g1VmpGQVIyR1Bwd2oyZ0hxeDFqNmZrc1NGLU5IZFhqNE0xcVRVMnd4dzBKOTB0RENPdXR6VlUzZXd0bW56cVhSc1NoMWZQRkhkU1hpblFkZVFJMzg?oc=5",
-   "tema": "medios",
-   "visto": "15 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNMzhtVTVKOUNIbGd3R1RLOFh0V25URDRNM2I3SVFlWkZVcU9SWFJydlRNVkRoRzVCZlVLOFFfY2xPemlNYTk2VmNkWEU4X29ZU0FWdzJVcTdjc1JVcnVtUEFRZmdkV0JzZFVMNFF3VEoyTEhSMnU2Z2lsM3F6YlFKTnA0QWFUTGMtZTgtaEx5bGJzS0g1VmpGQVIyR1Bwd2oyZ0hxeDFqNmZrc1NGLU5IZFhqNE0xcVRVMnd4dzBKOTB0RENPdXR6VlUzZXd0bW56cVhSc1NoMWZQRkhkU1hpblFkZVFJMzg?oc=5"
-  },
-  {
-   "titulo": "Fraude en la Megafarmacia del Bienestar: denuncian a Birmex por adeudo millonario en sistemas de vigilancia y datos",
-   "medio": "LatinUS",
-   "fecha": "12 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPZk5WZTRuQlB1ZzZSTzJEbkVId3UzSERMc2lkaW40cVdPOW90bGhrbi1CRC03dENNTlFWQms3S1NBYXZSeVh2OS1iZ0g5WXlPbDNKcnhiZ0NiaTM2YldCRGJ5bTNqX0FrZndhTS11TkJhdG5Va3VHVHBNOXluVEg4VFhRVE5wclVlSjZoazZLQmp1NkxRVjhGM1hWbWNzTjhnWF9SMGZ5TWt2RmJESHFOaXR1NWh2alZVWmRDOWtra19vRDg5QnJnSEFVU0xJN1RTR09QcFk3ZEhOc1JnNktwcURWekJZRXE5U28xSXlEbjZhbEVrUmc?oc=5",
-   "tema": "medios",
-   "visto": "15 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPZk5WZTRuQlB1ZzZSTzJEbkVId3UzSERMc2lkaW40cVdPOW90bGhrbi1CRC03dENNTlFWQms3S1NBYXZSeVh2OS1iZ0g5WXlPbDNKcnhiZ0NiaTM2YldCRGJ5bTNqX0FrZndhTS11TkJhdG5Va3VHVHBNOXluVEg4VFhRVE5wclVlSjZoazZLQmp1NkxRVjhGM1hWbWNzTjhnWF9SMGZ5TWt2RmJESHFOaXR1NWh2alZVWmRDOWtra19vRDg5QnJnSEFVU0xJN1RTR09QcFk3ZEhOc1JnNktwcURWekJZRXE5U28xSXlEbjZhbEVrUmc?oc=5"
-  },
-  {
-   "titulo": "Mueren dos jóvenes y hospitalizan a tres más en festival musical de Sídney; investigan las causas",
-   "medio": "LatinUS",
-   "fecha": "13 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPdFpGa051UndQMzhNZGswZE1BTEVRSVdueWRSbGtjbjVkQXBKd0UtWGRVMjlyUWdIRGo1b2xCYU9wRHcwRkZoS2RMSHJiVHpzcEJuUHVBV2lMNjhFX3RJaE0yaEpTaW1GczBzTTl0WElJTDc4LVBzbndkMy1fUm1odmktVU9qeG5tZGY0ZlhNMzFoejVheVEtN29IbTVEV05scFNtN3JsT1BHckg4OGtSNXBSZkNaa0MtR1N1NkhjY3VhQ2VOWnhUNHVKVGllWk9oS3JaaVZIeGk0ZW5v?oc=5",
-   "tema": "medios",
-   "visto": "15 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPdFpGa051UndQMzhNZGswZE1BTEVRSVdueWRSbGtjbjVkQXBKd0UtWGRVMjlyUWdIRGo1b2xCYU9wRHcwRkZoS2RMSHJiVHpzcEJuUHVBV2lMNjhFX3RJaE0yaEpTaW1GczBzTTl0WElJTDc4LVBzbndkMy1fUm1odmktVU9qeG5tZGY0ZlhNMzFoejVheVEtN29IbTVEV05scFNtN3JsT1BHckg4OGtSNXBSZkNaa0MtR1N1NkhjY3VhQ2VOWnhUNHVKVGllWk9oS3JaaVZIeGk0ZW5v?oc=5"
-  },
-  {
-   "titulo": "“Morena se topó con las aseguradoras, negocio de 1.1 billones de pesos”, asegura Moreira tras la aprobación de la reforma de gastos médicos",
-   "medio": "LatinUS",
-   "fecha": "10 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNSzJKWjhMNkRzeDQ1cnVnZkVfVWEwek1xbUhvSVJvWTloZXJ2Z3p1RVU5WWJjRWFjMVQxcHp3aTBwMWJmUjg5YmdIbTJOQ2FaM1JfSGFvb1JmMExvRGphM2VrY1VHUFVFZlF2aWs1WVYtNV9yRnVDR3dVeEtEb3FraW1BRnlVX2FfOEZzOGxKclRjTTMtM1U2Ny1VdVM4dUhxeHlFc2NMWExtZEJaQl9UMzFVQklBb3VuWVA4MUFxUG8tRHhwT25qNk9MelcwSVVqNXFveHlTVmhISHZGQTdIblQzLUI5WnlRTzhLUnIyYWxGdVo3eVVrczM4bm1uYkU5SUFidU5sVFdCZGc?oc=5",
-   "tema": "medios",
-   "visto": "15 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNSzJKWjhMNkRzeDQ1cnVnZkVfVWEwek1xbUhvSVJvWTloZXJ2Z3p1RVU5WWJjRWFjMVQxcHp3aTBwMWJmUjg5YmdIbTJOQ2FaM1JfSGFvb1JmMExvRGphM2VrY1VHUFVFZlF2aWs1WVYtNV9yRnVDR3dVeEtEb3FraW1BRnlVX2FfOEZzOGxKclRjTTMtM1U2Ny1VdVM4dUhxeHlFc2NMWExtZEJaQl9UMzFVQklBb3VuWVA4MUFxUG8tRHhwT25qNk9MelcwSVVqNXFveHlTVmhISHZGQTdIblQzLUI5WnlRTzhLUnIyYWxGdVo3eVVrczM4bm1uYkU5SUFidU5sVFdCZGc?oc=5"
-  },
-  {
-   "titulo": "Hacienda cierra la llave y los proveedores pagan la cuenta",
-   "medio": "El Economista",
-   "fecha": "13 de diciembre de 2026",
-   "url": "https://www.eleconomista.com.mx/opinion/hacienda-cierra-llave-proveedores-pagan-cuenta-20261214-848812.html",
-   "tema": "medios",
-   "visto": "15 de diciembre de 2026",
-   "grupo": "https://www.eleconomista.com.mx/opinion/hacienda-cierra-llave-proveedores-pagan-cuenta-20261214-848812.html"
-  },
-  {
-   "titulo": "La inflación aprieta el presupuesto de las posadas y lleva a las empresas a cambiar la cena por el desayuno",
-   "medio": "Expansión",
-   "fecha": "14 de diciembre de 2026",
-   "url": "https://expansion.mx/empresas/2026/12/14/posada-oficina-costo-regalos-2026",
-   "tema": "medios",
-   "visto": "15 de diciembre de 2026",
-   "grupo": "https://expansion.mx/empresas/2026/12/14/posada-oficina-costo-regalos-2026"
-  },
-  {
-   "titulo": "Aprueban Paquete Económico 2027 para Ciudad de México",
-   "medio": "El Tiempo - Coahuila México",
-   "fecha": "13 de diciembre de 2026",
-   "url": "https://eltiempomx.com/noticia/2026/aprueban-paquete-economico-2027-para-ciudad-de-mexico.html",
-   "tema": "presupuesto",
-   "visto": "14 de diciembre de 2026",
-   "grupo": "https://eltiempomx.com/noticia/2026/aprueban-paquete-economico-2027-para-ciudad-de-mexico.html"
-  },
-  {
-   "titulo": "Comisiones del Congreso de la CDMX aprueban paquete económico 2027; contempla 325 mil mdp en ingresos",
-   "medio": "El Universal on MSN",
-   "fecha": "13 de diciembre de 2026",
-   "url": "https://www.msn.com/es-mx/noticias/otras/comisiones-del-congreso-de-la-cdmx-aprueban-paquete-econ%C3%B3mico-2027-contempla-325-mil-mdp-en-ingresos/ar-AA2jtCZY",
-   "tema": "presupuesto",
-   "visto": "14 de diciembre de 2026",
-   "grupo": "https://www.msn.com/es-mx/noticias/otras/comisiones-del-congreso-de-la-cdmx-aprueban-paquete-econ%C3%B3mico-2027-contempla-325-mil-mdp-en-ingresos/ar-AA2jtCZY"
-  },
-  {
-   "titulo": "Presupuesto 2027 de CDMX llega al pleno este lunes tras avanzar en comisiones",
-   "medio": "Expansión Política on MSN",
-   "fecha": "13 de diciembre de 2026",
-   "url": "https://www.msn.com/es-mx/noticias/other/presupuesto-2027-de-cdmx-llega-al-pleno-este-lunes-tras-avanzar-en-comisiones/ar-AA2jumkN",
-   "tema": "presupuesto",
-   "visto": "14 de diciembre de 2026",
-   "grupo": "https://www.msn.com/es-mx/noticias/other/presupuesto-2027-de-cdmx-llega-al-pleno-este-lunes-tras-avanzar-en-comisiones/ar-AA2jumkN"
-  },
-  {
-   "titulo": "ASF presuntamente pidió congelar cuentas de exsecretario de Salud, Adrián Medina Amarillas",
-   "medio": "Semanario ZETA",
-   "fecha": "12 de diciembre de 2026",
-   "url": "https://zetatijuana.com/2026/12/asf-presuntamente-pidio-congelar-cuentas-de-exsecretario-de-salud-adrian-medina-amarillas/",
-   "tema": "asf",
-   "visto": "14 de diciembre de 2026",
-   "grupo": "https://zetatijuana.com/2026/12/asf-presuntamente-pidio-congelar-cuentas-de-exsecretario-de-salud-adrian-medina-amarillas/"
-  },
-  {
-   "titulo": "Segob reafirma el respeto a la autonomía de la ASF y el compromiso del Gobierno de México con la democracia y cero corrupción",
-   "medio": "laquerelladigital.com",
-   "fecha": "13 de diciembre de 2026",
-   "url": "https://www.laquerelladigital.com/segob-reafirma-el-respeto-a-la-autonomia-de-la-asf-y-el-compromiso-del-gobierno-de-mexico-con-la-democracia-y-cero-corrupcion/",
-   "tema": "asf",
-   "visto": "14 de diciembre de 2026",
-   "grupo": "https://www.laquerelladigital.com/segob-reafirma-el-respeto-a-la-autonomia-de-la-asf-y-el-compromiso-del-gobierno-de-mexico-con-la-democracia-y-cero-corrupcion/"
-  },
-  {
-   "titulo": "Auditoría Superior solicita bloqueo de cuentas de Samuel García",
-   "medio": "Pulso Diario de San Luis",
-   "fecha": "12 de diciembre de 2026",
-   "url": "https://pulsoslp.com.mx/nacional/auditoria-superior-bloquea-cuentas-de-samuel-garcia-en-slp/2117813",
-   "tema": "asf",
-   "visto": "14 de diciembre de 2026",
-   "grupo": "https://pulsoslp.com.mx/nacional/auditoria-superior-bloquea-cuentas-de-samuel-garcia-en-slp/2117813"
-  },
-  {
-   "titulo": "Auditoría federal: ASF denuncia a alcaldías de Veracruz antes de concluir fiscalización",
-   "medio": "Diario del Istmo",
-   "fecha": "13 de diciembre de 2026",
-   "url": "https://diariodelistmo.com/estatal/auditoria-federal-asf-denuncia-a-alcaldias-de-veracruz-antes-de-concluir-fiscalizacion-20261213-0040.html",
-   "tema": "asf",
-   "visto": "14 de diciembre de 2026",
-   "grupo": "https://diariodelistmo.com/estatal/auditoria-federal-asf-denuncia-a-alcaldias-de-veracruz-antes-de-concluir-fiscalizacion-20261213-0040.html"
-  },
-  {
-   "titulo": "Va la Auditoría Superior de la Federación contra Rocha y Samuel",
-   "medio": "El Siglo de Durango",
-   "fecha": "12 de diciembre de 2026",
-   "url": "https://www.elsiglodedurango.com.mx/noticia/2026/va-la-asf-contra-rocha-y-samuel.html",
-   "tema": "asf",
-   "visto": "14 de diciembre de 2026",
-   "grupo": "https://www.elsiglodedurango.com.mx/noticia/2026/va-la-asf-contra-rocha-y-samuel.html"
-  },
-  {
-   "titulo": "Segob respalda a la Auditoría Superior, quien solicitó bloquear cuentas de Samuel García y Rocha; niega intervención de Sheinbaum",
-   "medio": "El Universal on MSN",
-   "fecha": "12 de diciembre de 2026",
-   "url": "https://www.msn.com/es-mx/noticias/other/segob-respalda-a-la-auditor%C3%ADa-superior-quien-solicit%C3%B3-bloquear-cuentas-de-samuel-garc%C3%ADa-y-rocha-niega-intervenci%C3%B3n-de-sheinbaum/ar-AA2jqh73",
-   "tema": "asf",
-   "visto": "14 de diciembre de 2026",
-   "grupo": "https://www.msn.com/es-mx/noticias/other/segob-respalda-a-la-auditor%C3%ADa-superior-quien-solicit%C3%B3-bloquear-cuentas-de-samuel-garc%C3%ADa-y-rocha-niega-intervenci%C3%B3n-de-sheinbaum/ar-AA2jqh73"
-  },
-  {
-   "titulo": "SAT logra nuevo récord en recaudación de impuestos en noviembre con 4.9 billones de pesos",
-   "medio": "El Universal",
-   "fecha": "9 de diciembre de 2025",
-   "url": "https://www.eluniversal.com.mx/cartera/sat-logra-nuevo-record-en-recaudacion-de-impuestos-en-noviembre-con-49-billones-de-pesos/",
-   "tema": "impuestos",
-   "visto": "14 de diciembre de 2026",
-   "grupo": "https://www.eluniversal.com.mx/cartera/sat-logra-nuevo-record-en-recaudacion-de-impuestos-en-noviembre-con-49-billones-de-pesos/"
-  },
-  {
-   "titulo": "S&P contradice a Sheinbaum: Pemex seguirá dependiendo del Gobierno hasta 2029",
-   "medio": "petroleoenergia",
-   "fecha": "13 de diciembre de 2026",
-   "url": "https://petroleoenergia.com/noticias/sp-contradice-a-sheinbaum-pemex-seguira-dependiendo-del-gobierno-hasta-2029/",
-   "tema": "empresas",
-   "visto": "14 de diciembre de 2026",
-   "grupo": "https://petroleoenergia.com/noticias/sp-contradice-a-sheinbaum-pemex-seguira-dependiendo-del-gobierno-hasta-2029/"
-  },
-  {
-   "titulo": "Municipios del Edomex accederán a más de 72 mmdp, adicional a FEFOM",
-   "medio": "La Jornada Estado de México",
-   "fecha": "13 de diciembre de 2026",
-   "url": "https://lajornadaestadodemexico.com/municipios-del-edomex-accederan-a-mas-de-72-mmdp-adicional-a-fefom/",
-   "tema": "estados",
-   "visto": "14 de diciembre de 2026",
-   "grupo": "https://lajornadaestadodemexico.com/municipios-del-edomex-accederan-a-mas-de-72-mmdp-adicional-a-fefom/"
-  },
-  {
-   "titulo": "Los 73 contratos que entregó el gobierno de Veracruz, a detalle",
-   "medio": "Grupo Animal",
-   "fecha": "24 de mayo de 2016",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQMldJdkdJRm1VamxlRVdfaktDWDJQNjVJLTZCSVVQS28za015Vlk1TmE4R01XRW0tQjA3OWtRMGpIbl81bEpGVks3UlJkemRsZ0pObnl3aWFrNy1VamVzQURMZFVhZElWQmFaQmFLYU1GOWpNbGhCbkRXTExTaVdPMEszcTdZeWVNZExWaEtWaVhvenJSRzdEWGlidHdGUQ?oc=5",
-   "tema": "medios",
-   "visto": "14 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMingFBVV95cUxQMldJdkdJRm1VamxlRVdfaktDWDJQNjVJLTZCSVVQS28za015Vlk1TmE4R01XRW0tQjA3OWtRMGpIbl81bEpGVks3UlJkemRsZ0pObnl3aWFrNy1VamVzQURMZFVhZElWQmFaQmFLYU1GOWpNbGhCbkRXTExTaVdPMEszcTdZeWVNZExWaEtWaVhvenJSRzdEWGlidHdGUQ?oc=5"
-  },
-  {
-   "titulo": "Tren Maya",
-   "medio": "Grupo Animal",
-   "fecha": "10 de marzo de 2025",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOVExIVEZsN3c0ZmJSZ21OLU5tWVYyWFZHNWVpRm53VVdhbTNhZndueS0wUFFlM2VwcnA1YzRhVGJkY1ItakJCc1FBWTAxcFhmMVJSYXY4VW52THFKUDRCZ29WQkdjSEVFdXRRODhER2R6SWZweWk0bzlWWTVuYV8wZUgyaU5KeUVyT05HeXhuSlhlQQ?oc=5",
-   "tema": "medios",
-   "visto": "14 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOVExIVEZsN3c0ZmJSZ21OLU5tWVYyWFZHNWVpRm53VVdhbTNhZndueS0wUFFlM2VwcnA1YzRhVGJkY1ItakJCc1FBWTAxcFhmMVJSYXY4VW52THFKUDRCZ29WQkdjSEVFdXRRODhER2R6SWZweWk0bzlWWTVuYV8wZUgyaU5KeUVyT05HeXhuSlhlQQ?oc=5"
-  },
-  {
-   "titulo": "Presenta el PAN plan de reforma energética",
-   "medio": "Grupo Animal",
-   "fecha": "1 de agosto de 2013",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQazlUbHpaa3RYd2xjQUFUVTRsNmptemNhTmRENGxKU1VCS3Vma05BMEw4X0VIZWxCbkgwU3doNk1WMmpjVWtyekhZbjZuRHltSHNIZXNFQWM2aHM2OVI5Wi1FNGJHbE93eTVMMEJ5OW9Zd2EwRUlnemlzNWcwOGt4bEplWEs?oc=5",
-   "tema": "medios",
-   "visto": "14 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQazlUbHpaa3RYd2xjQUFUVTRsNmptemNhTmRENGxKU1VCS3Vma05BMEw4X0VIZWxCbkgwU3doNk1WMmpjVWtyekhZbjZuRHltSHNIZXNFQWM2aHM2OVI5Wi1FNGJHbE93eTVMMEJ5OW9Zd2EwRUlnemlzNWcwOGt4bEplWEs?oc=5"
-  },
-  {
-   "titulo": "El Congreso se pone fácil: conoce lo aprobado de último minuto",
-   "medio": "Grupo Animal",
-   "fecha": "28 de abril de 2011",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOdG9oTXgxYW9BbGVRM2FGT1ZDVTZuMjZIQnB2VHd3N0VNNHE2bndKZmFsR2FVa3BSTkZVZVpaVFI3UUxRRkVtcVVaNmxjb0otVUp5RnhmWVZWMC13SV9FNTdtNUVoaVYzYmlJM2I4LTF5cUQ0Vk5YRlRrWnVVSnpMZUU2OXJZdDJmV1JwZklsZWtobkk?oc=5",
-   "tema": "medios",
-   "visto": "14 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOdG9oTXgxYW9BbGVRM2FGT1ZDVTZuMjZIQnB2VHd3N0VNNHE2bndKZmFsR2FVa3BSTkZVZVpaVFI3UUxRRkVtcVVaNmxjb0otVUp5RnhmWVZWMC13SV9FNTdtNUVoaVYzYmlJM2I4LTF5cUQ0Vk5YRlRrWnVVSnpMZUU2OXJZdDJmV1JwZklsZWtobkk?oc=5"
-  },
-  {
-   "titulo": "Los 5 grupos que le dieron el triunfo a Jair Bolsonaro en Brasil",
-   "medio": "Grupo Animal",
-   "fecha": "29 de octubre de 2018",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQalNCU0FzeTcyS0NNRVk2R3dhUTdOTjNTeDVBTjVyY3RuanhUYnlLcXJlSFB1WFZjWkRQX1pzX1Zia0ZYTmZ6MlAyajNReWp0V2V1X2lXaDJrMlRUUXJNWFNxdFZTOFA4RFhTT2NsaE1ZYk80SUtqMFc5cV9CUVE5VTJNTnBTdDhhdmF5Sll1Sk0zSVBZRUpSbG1JS3llbmM2?oc=5",
-   "tema": "medios",
-   "visto": "14 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQalNCU0FzeTcyS0NNRVk2R3dhUTdOTjNTeDVBTjVyY3RuanhUYnlLcXJlSFB1WFZjWkRQX1pzX1Zia0ZYTmZ6MlAyajNReWp0V2V1X2lXaDJrMlRUUXJNWFNxdFZTOFA4RFhTT2NsaE1ZYk80SUtqMFc5cV9CUVE5VTJNTnBTdDhhdmF5Sll1Sk0zSVBZRUpSbG1JS3llbmM2?oc=5"
-  },
-  {
-   "titulo": "En 2012 Duarte entregó millonarios recursos a los mismos empresarios que financiaron ilegalmente al PRI",
-   "medio": "Grupo Animal",
-   "fecha": "14 de julio de 2023",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPLUtSOXZRMGl4UWYyRzAxeVdHdHVWclRidnhCbW9ZUUdiVzAyQXpoUUtVX0ZHc1U5c3dOS1ptYUZVbTFVa0lQQWpSckd3VDliUHZXS20xSzIwdWpyVkkwYlVSZjVROUtLVWZfQWFqaWZtNmtudldicmFsTXRHS3JlRlEyZF9TdFNGcUQ1U2l1YUhSRjgyYXc?oc=5",
-   "tema": "medios",
-   "visto": "14 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPLUtSOXZRMGl4UWYyRzAxeVdHdHVWclRidnhCbW9ZUUdiVzAyQXpoUUtVX0ZHc1U5c3dOS1ptYUZVbTFVa0lQQWpSckd3VDliUHZXS20xSzIwdWpyVkkwYlVSZjVROUtLVWZfQWFqaWZtNmtudldicmFsTXRHS3JlRlEyZF9TdFNGcUQ1U2l1YUhSRjgyYXc?oc=5"
-  },
-  {
-   "titulo": "Fue territorio de obrajes, molinos, hacienda y hasta un jardín japonés que dieron paso a condominios",
-   "medio": "La Jornada",
-   "fecha": "12 de diciembre de 2026",
-   "url": "https://www.jornada.com.mx/2026/12/13/capital",
-   "tema": "medios",
-   "visto": "14 de diciembre de 2026",
-   "grupo": "https://www.jornada.com.mx/2026/12/13/capital"
-  },
-  {
-   "titulo": "Dimite premier de Bélgica por desacuerdo presupuestal",
-   "medio": "La Jornada",
-   "fecha": "13 de diciembre de 2026",
-   "url": "https://www.jornada.com.mx/2026/12/13/mundo/017n3mun",
-   "tema": "medios",
-   "visto": "14 de diciembre de 2026",
-   "grupo": "https://www.jornada.com.mx/2026/12/13/mundo/017n3mun"
-  },
-  {
-   "titulo": "Ley de Economía Digital: Hacienda quiere que pagues con tarjeta… pero clonan más de 100 por hora",
-   "medio": "El Financiero",
-   "fecha": "12 de diciembre de 2026",
-   "url": "https://www.elfinanciero.com.mx/mis-finanzas/2026/12/13/ley-de-economia-digital-hacienda-quiere-que-pagues-con-tarjeta-pero-clonan-mas-de-100-por-hora/",
-   "tema": "medios",
-   "visto": "14 de diciembre de 2026",
-   "grupo": "https://www.elfinanciero.com.mx/mis-finanzas/2026/12/13/ley-de-economia-digital-hacienda-quiere-que-pagues-con-tarjeta-pero-clonan-mas-de-100-por-hora/"
-  },
-  {
-   "titulo": "¿Cuánto gastarán los mexicanos en regalos de Navidad 2026? Este es el promedio",
-   "medio": "El Informador",
-   "fecha": "13 de diciembre de 2026",
-   "url": "https://www.informador.mx/economia/cuanto-gastaran-los-mexicanos-en-regalos-de-navidad-2026-este-es-el-promedio-20261209-0206.html",
-   "tema": "medios",
-   "visto": "14 de diciembre de 2026",
-   "grupo": "https://www.informador.mx/economia/cuanto-gastaran-los-mexicanos-en-regalos-de-navidad-2026-este-es-el-promedio-20261209-0206.html"
-  },
-  {
-   "titulo": "Presupuesto de Egresos 2026: Pensión para Adultos Mayores y Pensión para Mujeres, los programas más beneficiados",
-   "medio": "SDPnoticias",
-   "fecha": "10 de septiembre de 2025",
-   "url": "https://www.sdpnoticias.com/mexico/presupuesto-de-egresos-2026-pension-para-adultos-mayores-y-pension-para-mujeres-los-programas-mas-beneficiados/",
-   "tema": "presupuesto",
-   "visto": "13 de diciembre de 2026",
-   "grupo": "https://www.sdpnoticias.com/mexico/presupuesto-de-egresos-2026-pension-para-adultos-mayores-y-pension-para-mujeres-los-programas-mas-beneficiados/"
-  },
-  {
-   "titulo": "¡MÉXICO DESTINA 4.13 CENTAVOS DE CADA 100 PESOS DE GASTO PÚBLICO A ATENDER DESAPARICIONES!",
-   "medio": "Notiver",
-   "fecha": "11 de diciembre de 2026",
-   "url": "https://www.notiver.com/nacionales/mexico-destina-4-13-centavos-de-cada-100-pesos-de-gasto-publico-a-atender-desapariciones/",
-   "tema": "presupuesto",
-   "visto": "13 de diciembre de 2026",
-   "grupo": "https://www.notiver.com/nacionales/mexico-destina-4-13-centavos-de-cada-100-pesos-de-gasto-publico-a-atender-desapariciones/"
-  },
-  {
-   "titulo": "Hacienda: pagos por intereses a la deuda pública bajaron 3.6%",
-   "medio": "La Jornada",
-   "fecha": "1 de diciembre de 2026",
-   "url": "https://www.jornada.com.mx/noticia/2026/12/01/economia/hacienda-pagos-por-intereses-a-la-deuda-publica-bajaron-36",
-   "tema": "deuda",
-   "visto": "13 de diciembre de 2026",
-   "grupo": "https://www.jornada.com.mx/noticia/2026/12/01/economia/hacienda-pagos-por-intereses-a-la-deuda-publica-bajaron-36"
-  },
-  {
-   "titulo": "México realiza canje de deuda por valor de 195,900 millones pesos, extiende vencimientos hasta 2047",
-   "medio": "El Economista",
-   "fecha": "1 de diciembre de 2026",
-   "url": "https://www.eleconomista.com.mx/economia/mexico-realiza-canje-deuda-valor-195-900-millones-pesos-extiende-vencimientos-20261201-846758.html",
-   "tema": "deuda",
-   "visto": "13 de diciembre de 2026",
-   "grupo": "https://www.eleconomista.com.mx/economia/mexico-realiza-canje-deuda-valor-195-900-millones-pesos-extiende-vencimientos-20261201-846758.html"
-  },
-  {
-   "titulo": "Refinancia México 195,862 mdp de deuda pública en mercado local",
-   "medio": "El Comentario",
-   "fecha": "1 de diciembre de 2026",
-   "url": "https://elcomentario.ucol.mx/?p=372296",
-   "tema": "deuda",
-   "visto": "13 de diciembre de 2026",
-   "grupo": "https://www.msn.com/es-es/noticias/otras/m%C3%A9xico-refinancia-9942-millones-de-d%C3%B3lares-de-deuda-p%C3%BAblica-en-mercado-local/ar-AA2iEv5e"
-  },
-  {
-   "titulo": "Auditoría Superior de la Federación pide a la UIF congelar cuentas de Rubén Rocha Moya y otro gobernador",
-   "medio": "El Financiero",
-   "fecha": "12 de diciembre de 2026",
-   "url": "https://www.elfinanciero.com.mx/nacional/2026/12/12/auditoria-superior-de-la-federacion-pide-a-la-uif-congelar-cuentas-de-ruben-rocha-moya-y-otro-gobernador/",
-   "tema": "asf",
-   "visto": "13 de diciembre de 2026",
-   "grupo": "https://centralmunicipal.mx/politica/2026/12/12/auditoria-superior-de-la-federacion-pide-a-uif-congelar-cuentas-de-samuel-garcia-y-ruben-rocha-moya/"
-  },
-  {
-   "titulo": "Auditoría Superior de la Federación presenta denuncias penales contra exmunícipes, incluido Juchitán, Oaxaca, tras millonarias irregularidades financieras",
-   "medio": "Tiempo Digital MX",
-   "fecha": "12 de diciembre de 2026",
-   "url": "https://tiempodigital.mx/auditoria-superior-de-la-federacion-presenta-denuncias-penales-contra-exmunicipes-incluido-juchitan-oaxaca-tras-millonarias-irregularidades-financieras/",
-   "tema": "asf",
-   "visto": "13 de diciembre de 2026",
-   "grupo": "https://tiempodigital.mx/auditoria-superior-de-la-federacion-presenta-denuncias-penales-contra-exmunicipes-incluido-juchitan-oaxaca-tras-millonarias-irregularidades-financieras/"
-  },
-  {
-   "titulo": "Irapuato responde a la ASF tras anuncio de acciones penales; colaborará en investigaciones",
-   "medio": "Periódico AM",
-   "fecha": "12 de diciembre de 2026",
-   "url": "https://www.am.com.mx/irapuato/2026/12/12/irapuato-responde-a-la-asf-tras-anuncio-de-acciones-penales-colaborara-en-investigaciones-1876879.html",
-   "tema": "asf",
-   "visto": "13 de diciembre de 2026",
-   "grupo": "https://www.am.com.mx/irapuato/2026/12/12/irapuato-responde-a-la-asf-tras-anuncio-de-acciones-penales-colaborara-en-investigaciones-1876879.html"
-  },
-  {
-   "titulo": "ASF presenta denuncias penales contra Taddei y empresarios por corrupción",
-   "medio": "Ovaciones on MSN",
-   "fecha": "12 de diciembre de 2026",
-   "url": "https://www.msn.com/es-mx/noticias/otras/asf-presenta-denuncias-penales-contra-taddei-y-empresarios-por-corrupci%C3%B3n/ar-AA2jqVYS",
-   "tema": "asf",
-   "visto": "13 de diciembre de 2026",
-   "grupo": "https://www.msn.com/es-mx/noticias/otras/asf-presenta-denuncias-penales-contra-taddei-y-empresarios-por-corrupci%C3%B3n/ar-AA2jqVYS"
-  },
-  {
-   "titulo": "Samuel García responde a señalamientos de la ASF: “No tengo nada que esconder”",
-   "medio": "sdpnoticias",
-   "fecha": "12 de diciembre de 2026",
-   "url": "https://www.sdpnoticias.com/estados/nuevo-leon/samuel-garcia-responde-a-senalamientos-de-la-asf-no-tengo-nada-que-esconder/",
-   "tema": "asf",
-   "visto": "13 de diciembre de 2026",
-   "grupo": "https://www.sdpnoticias.com/estados/nuevo-leon/samuel-garcia-responde-a-senalamientos-de-la-asf-no-tengo-nada-que-esconder/"
-  },
-  {
-   "titulo": "Auditoría Superior de la Federación pide a la UIF bloquear cuentas de Samuel García y de Rocha Moya",
-   "medio": "Forbes México",
-   "fecha": "12 de diciembre de 2026",
-   "url": "https://forbes.com.mx/auditoria-superior-de-la-federacion-pide-a-la-uif-bloquear-cuentas-de-samuel-garcia-y-de-rocha-moya/",
-   "tema": "asf",
-   "visto": "13 de diciembre de 2026",
-   "grupo": "https://centralmunicipal.mx/politica/2026/12/12/auditoria-superior-de-la-federacion-pide-a-uif-congelar-cuentas-de-samuel-garcia-y-ruben-rocha-moya/"
-  },
-  {
-   "titulo": "Analiza la UIF solicitud de la ASF para integrar a personas físicas y morales en la Lista de Personas Bloqueadas",
-   "medio": "El Heraldo de México",
-   "fecha": "12 de diciembre de 2026",
-   "url": "https://heraldodemexico.com.mx/nacional/2026/12/12/analiza-la-uif-solicitud-de-la-asf-para-integrar-a-personas-fisicas-y-morales-en-la-lista-de-personas-bloqueadas-2931619.html",
-   "tema": "asf",
-   "visto": "13 de diciembre de 2026",
-   "grupo": "https://heraldodemexico.com.mx/nacional/2026/12/12/analiza-la-uif-solicitud-de-la-asf-para-integrar-a-personas-fisicas-y-morales-en-la-lista-de-personas-bloqueadas-2931619.html"
-  },
-  {
-   "titulo": "Auditoría Superior de la Federación investiga a servidores públicos de Irapuato",
-   "medio": "Periódico Correo",
-   "fecha": "12 de diciembre de 2026",
-   "url": "https://periodicocorreo.com.mx/irapuato/2026/dec/12/auditoria-superior-de-la-federacion-investiga-a-servidores-publicos-de-irapuato-173787.html",
-   "tema": "asf",
-   "visto": "13 de diciembre de 2026",
-   "grupo": "https://periodicocorreo.com.mx/irapuato/2026/dec/12/auditoria-superior-de-la-federacion-investiga-a-servidores-publicos-de-irapuato-173787.html"
-  },
-  {
-   "titulo": "Caso Taddei: Auditoría Superior presenta denuncias ante la FGR contra exfuncionarios del INE",
-   "medio": "El Financiero",
-   "fecha": "12 de diciembre de 2026",
-   "url": "https://www.elfinanciero.com.mx/nacional/2026/12/12/caso-taddei-auditoria-superior-presenta-denuncias-ante-la-fgr-contra-exfuncionarios-del-ine/",
-   "tema": "asf",
-   "visto": "13 de diciembre de 2026",
-   "grupo": "https://www.elfinanciero.com.mx/nacional/2026/12/12/caso-taddei-auditoria-superior-presenta-denuncias-ante-la-fgr-contra-exfuncionarios-del-ine/"
-  },
-  {
-   "titulo": "Auditoría Superior de la Federación pide a UIF congelar cuentas de Samuel García y Rubén Rocha Moya",
-   "medio": "Central Municipal",
-   "fecha": "12 de diciembre de 2026",
-   "url": "https://centralmunicipal.mx/politica/2026/12/12/auditoria-superior-de-la-federacion-pide-a-uif-congelar-cuentas-de-samuel-garcia-y-ruben-rocha-moya/",
-   "tema": "asf",
-   "visto": "13 de diciembre de 2026",
-   "grupo": "https://centralmunicipal.mx/politica/2026/12/12/auditoria-superior-de-la-federacion-pide-a-uif-congelar-cuentas-de-samuel-garcia-y-ruben-rocha-moya/"
-  },
-  {
-   "titulo": "Auditoría Superior de la Federación anuncia denuncia penal contra Ayuntamiento de Juchitán ante posibles delitos hallados en fiscalización",
-   "medio": "Primera Línea",
-   "fecha": "11 de diciembre de 2026",
-   "url": "https://www.primeralinea.mx/2026/12/12/auditoria-superior-de-la-federacion-anuncia-denuncia-penal-contra-ayuntamiento-de-juchitan-ante-posibles-delitos-hallados-en-fiscalizacion/",
-   "tema": "asf",
-   "visto": "13 de diciembre de 2026",
-   "grupo": "https://www.primeralinea.mx/2026/12/12/auditoria-superior-de-la-federacion-anuncia-denuncia-penal-contra-ayuntamiento-de-juchitan-ante-posibles-delitos-hallados-en-fiscalizacion/"
-  },
-  {
-   "titulo": "UIF analiza solicitudes de la ASF contra empresas y funcionarios por contratos públicos",
-   "medio": "Milenio",
-   "fecha": "12 de diciembre de 2026",
-   "url": "https://www.milenio.com/negocios/uif-analiza-solicitudes-asf-empresas-y-funcionarios-contratos-publicos",
-   "tema": "asf",
-   "visto": "13 de diciembre de 2026",
-   "grupo": "https://www.milenio.com/negocios/uif-analiza-solicitudes-asf-empresas-y-funcionarios-contratos-publicos"
-  },
-  {
-   "titulo": "SAT logra aumentar recaudación fiscal en el primer semestre de 2026, por cobro de impuestos como el IEPS, ISR e IVA; obtuvo 2.96 billones de pesos",
-   "medio": "El Imparcial",
-   "fecha": "31 de julio de 2026",
-   "url": "https://www.elimparcial.com/dinero/2026/07/31/sat-logra-aumentar-recaudacion-fiscal-en-el-primer-semestre-de-2026-por-cobro-de-impuestos-como-el-ieps-isr-e-iva-obtuvo-296-billones-de-pesos/",
-   "tema": "impuestos",
-   "visto": "13 de diciembre de 2026",
-   "grupo": "https://www.elimparcial.com/dinero/2026/07/31/sat-logra-aumentar-recaudacion-fiscal-en-el-primer-semestre-de-2026-por-cobro-de-impuestos-como-el-ieps-isr-e-iva-obtuvo-296-billones-de-pesos/"
-  },
-  {
-   "titulo": "México logra recaudación récord de impuestos en 2025 sin aumentar tasas fiscales",
-   "medio": "La Crónica de Hoy",
-   "fecha": "19 de enero de 2026",
-   "url": "https://www.cronica.com.mx/negocios/2026/01/19/mexico-logra-recaudacion-record-de-impuestos-en-2025-sin-aumentar-tasas-fiscales/",
-   "tema": "impuestos",
-   "visto": "13 de diciembre de 2026",
-   "grupo": "https://www.cronica.com.mx/negocios/2026/01/19/mexico-logra-recaudacion-record-de-impuestos-en-2025-sin-aumentar-tasas-fiscales/"
-  },
-  {
-   "titulo": "Recaudación de impuestos cayó 1% durante enero-julio de 2026 por disminución de ingresos por ISR",
-   "medio": "El Economista",
-   "fecha": "27 de agosto de 2026",
-   "url": "https://www.eleconomista.com.mx/economia/recaudacion-impuestos-cayo-1-anual-enero-julio-2026-caida-ingresos-isr-20260827-830581.html",
-   "tema": "impuestos",
-   "visto": "13 de diciembre de 2026",
-   "grupo": "https://www.eleconomista.com.mx/economia/recaudacion-impuestos-cayo-1-anual-enero-julio-2026-caida-ingresos-isr-20260827-830581.html"
   }
  ]
 }
