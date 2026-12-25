@@ -1,7 +1,385 @@
 {
- "actualizado": "24 de diciembre de 2026",
+ "actualizado": "25 de diciembre de 2026",
  "nota": "Titulares que junta herramientas/recolectar_noticias.py, sin verificar. Solo titular, medio, fecha y liga; nunca el texto de la nota.",
  "notas": [
+  {
+   "titulo": "Cabildo aprobará el viernes el Presupuesto de Egresos 2027: Pepe Chedraui",
+   "medio": "Intolerancia Diario",
+   "fecha": "16 de diciembre de 2026",
+   "url": "https://intoleranciadiario.com/articles/ciudad/2026/12/16/1061741-el-presupuesto-de-egresos-2027-se-aprueba-el-viernes-jose-chedraui-budib.html",
+   "tema": "presupuesto",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://intoleranciadiario.com/articles/ciudad/2026/12/16/1061741-el-presupuesto-de-egresos-2027-se-aprueba-el-viernes-jose-chedraui-budib.html"
+  },
+  {
+   "titulo": "Darán más recursos a obras, metro, vivienda social; presupuesto de egresos 2027",
+   "medio": "Excélsior on MSN",
+   "fecha": "15 de diciembre de 2026",
+   "url": "https://www.msn.com/es-mx/noticias/otras/dar%C3%A1n-m%C3%A1s-recursos-a-obras-metro-vivienda-social-presupuesto-de-egresos-2027/ar-AA2jEJbh",
+   "tema": "presupuesto",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://www.msn.com/es-mx/noticias/otras/dar%C3%A1n-m%C3%A1s-recursos-a-obras-metro-vivienda-social-presupuesto-de-egresos-2027/ar-AA2jEJbh"
+  },
+  {
+   "titulo": "Aprueban proyectos de dictamen de la Ley de Ingresos y del Presupuesto de Egresos del Ejercicio 2027 de la Administración Estatal.",
+   "medio": "Al Contacto",
+   "fecha": "16 de diciembre de 2026",
+   "url": "https://www.alcontacto.com.mx/2026/12/16/aprueban-proyectos-de-dictamen-de-la-ley-de-ingresos-y-del-presupuesto-de-egresos-del-ejercicio-2027-de-la-administracion-estatal/",
+   "tema": "presupuesto",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://www.alcontacto.com.mx/2026/12/16/aprueban-proyectos-de-dictamen-de-la-ley-de-ingresos-y-del-presupuesto-de-egresos-del-ejercicio-2027-de-la-administracion-estatal/"
+  },
+  {
+   "titulo": "Deuda pública alcanza casi 54% del PIB, su nivel más alto en 30 años",
+   "medio": "xpectrofm",
+   "fecha": "24 de diciembre de 2026",
+   "url": "https://xpectrofm.com/deuda-publica-alcanza-casi-54-del-pib-su-nivel-mas-alto-en-30-anos/",
+   "tema": "deuda",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://vanguardia.com.mx/noticias/mexico/alcanza-la-deuda-publica-de-mexico-su-mayor-nivel-en-30-anos-AB25717250"
+  },
+  {
+   "titulo": "OPLES, bajo lupa de la Auditoría Superior de la Federación",
+   "medio": "El Siglo de Torreón",
+   "fecha": "31 de octubre de 2026",
+   "url": "https://www.elsiglodetorreon.com.mx/noticia/2026/oples-bajo-lupa-de-asf.html",
+   "tema": "asf",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://www.elsiglodetorreon.com.mx/noticia/2026/oples-bajo-lupa-de-asf.html"
+  },
+  {
+   "titulo": "Samuel García acude a la Auditoría Superior de la Federación para aclarar señalamientos",
+   "medio": "Excelsior on MSN",
+   "fecha": "15 de diciembre de 2026",
+   "url": "https://www.msn.com/es-mx/noticias/other/samuel-garc%C3%ADa-acude-a-la-auditor%C3%ADa-superior-de-la-federaci%C3%B3n-para-aclarar-se%C3%B1alamientos/ar-AA2jCNmY",
+   "tema": "asf",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://www.msn.com/es-mx/noticias/other/samuel-garc%C3%ADa-acude-a-la-auditor%C3%ADa-superior-de-la-federaci%C3%B3n-para-aclarar-se%C3%B1alamientos/ar-AA2jCNmY"
+  },
+  {
+   "titulo": "Observa Auditoría Superior de la Federación más de 85 mdp al proyecto Agua Saludable para La Laguna",
+   "medio": "El Siglo de Torreón",
+   "fecha": "22 de febrero de 2026",
+   "url": "https://www.elsiglodetorreon.com.mx/noticia/2026/observa-auditoria-superior-de-la-federacion-mas-de-85-mdp-al-proyecto-agua-saludable-para-la-laguna.html",
+   "tema": "asf",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://www.elsiglodetorreon.com.mx/noticia/2026/observa-auditoria-superior-de-la-federacion-mas-de-85-mdp-al-proyecto-agua-saludable-para-la-laguna.html"
+  },
+  {
+   "titulo": "Cámara de Diputados registra 92 candidatos a la Auditoría Superior de la Federación",
+   "medio": "Aristegui Noticias",
+   "fecha": "1 de marzo de 2026",
+   "url": "https://aristeguinoticias.com/0103/mexico/camara-de-diputados-registra-92-candidatos-a-la-auditoria-superior-de-la-federacion/",
+   "tema": "asf",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://aristeguinoticias.com/0103/mexico/camara-de-diputados-registra-92-candidatos-a-la-auditoria-superior-de-la-federacion/"
+  },
+  {
+   "titulo": "Auditoría Superior de la Federación pide a la UIF bloquear cuentas de Samuel García y de Rocha Moya",
+   "medio": "Forbes México",
+   "fecha": "12 de diciembre de 2026",
+   "url": "https://forbes.com.mx/auditoria-superior-de-la-federacion-pide-a-la-uif-bloquear-cuentas-de-samuel-garcia-y-de-rocha-moya/",
+   "tema": "asf",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://www.elfinanciero.com.mx/nacional/2026/12/12/auditoria-superior-de-la-federacion-pide-a-la-uif-congelar-cuentas-de-ruben-rocha-moya-y-otro-gobernador/"
+  },
+  {
+   "titulo": "En México, los trabajadores ya aportan más ISR que las empresas: no ocurría desde 2014",
+   "medio": "Xataka MX on MSN",
+   "fecha": "25 de diciembre de 2026",
+   "url": "https://www.msn.com/es-mx/noticias/tecnologia/en-m%C3%A9xico-los-trabajadores-ya-aportan-m%C3%A1s-isr-que-las-empresas-no-ocurr%C3%ADa-desde-2014/ar-AA2kkVQH",
+   "tema": "impuestos",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://www.msn.com/es-mx/noticias/tecnologia/en-m%C3%A9xico-los-trabajadores-ya-aportan-m%C3%A1s-isr-que-las-empresas-no-ocurr%C3%ADa-desde-2014/ar-AA2kkVQH"
+  },
+  {
+   "titulo": "5 movimientos que la gente cree que el SAT vigila en tu cuenta bancaria, pero no generan impuestos ni multa: qué pasa con tandas, préstamos personales, transferencias SPEI y ...",
+   "medio": "EL IMPARCIAL",
+   "fecha": "19 de diciembre de 2026",
+   "url": "https://www.elimparcial.com/dinero/2026/12/19/5-movimientos-que-la-gente-cree-que-el-sat-vigila-en-tu-cuenta-bancaria-pero-no-generan-impuestos-ni-multa-que-pasa-con-tandas-prestamos-personales-transferencias-spei-y-depositos-familiares-en-mexico/",
+   "tema": "impuestos",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://www.elimparcial.com/dinero/2026/12/19/5-movimientos-que-la-gente-cree-que-el-sat-vigila-en-tu-cuenta-bancaria-pero-no-generan-impuestos-ni-multa-que-pasa-con-tandas-prestamos-personales-transferencias-spei-y-depositos-familiares-en-mexico/"
+  },
+  {
+   "titulo": "Deuda, pensiones y Pemex presionan las finanzas públicas de México rumbo a 2027: Cepal",
+   "medio": "Milenio",
+   "fecha": "16 de diciembre de 2026",
+   "url": "https://www.milenio.com/negocios/cepal-deuda-pensiones-y-pemex-presionan-finanzas-publicas-mexico-2027",
+   "tema": "empresas",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://www.milenio.com/negocios/cepal-deuda-pensiones-y-pemex-presionan-finanzas-publicas-mexico-2027"
+  },
+  {
+   "titulo": "TelevisaUnivision apuesta por un exfinanciero de Pemex para sanear sus finanzas",
+   "medio": "Expansión on MSN",
+   "fecha": "15 de diciembre de 2026",
+   "url": "https://www.msn.com/es-mx/dinero/liderazgo-y-administraci%C3%B3n-ejecutiva/televisaunivision-apuesta-por-un-exfinanciero-de-pemex-para-sanear-sus-finanzas/ar-AA2jCrjT",
+   "tema": "empresas",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://www.msn.com/es-mx/dinero/liderazgo-y-administraci%C3%B3n-ejecutiva/televisaunivision-apuesta-por-un-exfinanciero-de-pemex-para-sanear-sus-finanzas/ar-AA2jCrjT"
+  },
+  {
+   "titulo": "Pemex y CFE, dos años después",
+   "medio": "El Universal",
+   "fecha": "11 de noviembre de 2026",
+   "url": "https://www.eluniversal.com.mx/opinion/claudia-ruiz-massieu/pemex-y-cfe-dos-anos-despues/",
+   "tema": "empresas",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://www.eluniversal.com.mx/opinion/claudia-ruiz-massieu/pemex-y-cfe-dos-anos-despues/"
+  },
+  {
+   "titulo": "Inaugura Sheinbaum planta de gas en Veracruz: 'Buscamos hacer contratos mixtos en beneficio de Pemex'",
+   "medio": "ABC Noticias",
+   "fecha": "27 de noviembre de 2026",
+   "url": "https://abcnoticias.mx/nacional/2026/11/27/sheinbaum-inaugura-planta-de-gas-y-gasoducto-de-pemex-en-veracruz-296854.html",
+   "tema": "empresas",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://abcnoticias.mx/nacional/2026/11/27/sheinbaum-inaugura-planta-de-gas-y-gasoducto-de-pemex-en-veracruz-296854.html"
+  },
+  {
+   "titulo": "IMSS e ISSSTE: por disposición de la ley de adultos mayores, todos los pensionados tienen derecho a solicitar asesoría jurídica gratis",
+   "medio": "Ámbito Financiero",
+   "fecha": "25 de diciembre de 2026",
+   "url": "https://www.ambito.com/mexico/informacion-general/imss-e-issste-disposicion-la-ley-adultos-mayores-todos-los-pensionados-tienen-derecho-solicitar-asesoria-juridica-gratis-n6359683",
+   "tema": "salud",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://www.ambito.com/mexico/informacion-general/imss-e-issste-disposicion-la-ley-adultos-mayores-todos-los-pensionados-tienen-derecho-solicitar-asesoria-juridica-gratis-n6359683"
+  },
+  {
+   "titulo": "IMSS e ISSSTE se unen con IMSS-Bienestar y cambian para siempre la atención de todos los trabajadores y pensionados a partir del 1 de enero 2027: esto debes saber",
+   "medio": "Ámbito Financiero",
+   "fecha": "25 de diciembre de 2026",
+   "url": "https://www.ambito.com/mexico/informacion-general/imss-e-issste-se-unen-imss-bienestar-y-cambian-siempre-la-atencion-todos-los-trabajadores-y-pensionados-partir-del-1-enero-2027-esto-debes-saber-n6359669",
+   "tema": "salud",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://www.ambito.com/mexico/informacion-general/imss-e-issste-se-unen-imss-bienestar-y-cambian-siempre-la-atencion-todos-los-trabajadores-y-pensionados-partir-del-1-enero-2027-esto-debes-saber-n6359669"
+  },
+  {
+   "titulo": "ISSSTE vs IMSS: diferencias clave en el pago de diciembre y aguinaldo que no entendiste",
+   "medio": "Debate",
+   "fecha": "24 de diciembre de 2026",
+   "url": "https://www.debate.com.mx/consejos/issste-vs-imss-diferencias-clave-en-el-pago-de-diciembre-y-aguinaldo-que-no-entendiste-20261224-0210.html",
+   "tema": "salud",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://www.debate.com.mx/consejos/issste-vs-imss-diferencias-clave-en-el-pago-de-diciembre-y-aguinaldo-que-no-entendiste-20261224-0210.html"
+  },
+  {
+   "titulo": "IMSS, ISSSTE y Pensión del Bienestar: quienes son los adultos mayores cobrarán dos veces en enero",
+   "medio": "UnoTV",
+   "fecha": "23 de diciembre de 2026",
+   "url": "https://www.unotv.com/pensiones/imss-issste-y-pension-del-bienestar-quienes-son-los-adultos-mayores-cobraran-dos-veces-en-enero/",
+   "tema": "salud",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://www.unotv.com/pensiones/imss-issste-y-pension-del-bienestar-quienes-son-los-adultos-mayores-cobraran-dos-veces-en-enero/"
+  },
+  {
+   "titulo": "Así quedarían las pensiones de 2027 tras el aumento al salario mínimo: del IMSS y el ISSSTE a la Pensión para el Bienestar",
+   "medio": "Infobae",
+   "fecha": "15 de diciembre de 2026",
+   "url": "https://www.infobae.com/mexico/2026/12/15/asi-quedarian-las-pensiones-de-2027-tras-el-aumento-al-salario-minimo-del-imss-y-el-issste-a-la-pension-para-el-bienestar/",
+   "tema": "salud",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://www.infobae.com/mexico/2026/12/15/asi-quedarian-las-pensiones-de-2027-tras-el-aumento-al-salario-minimo-del-imss-y-el-issste-a-la-pension-para-el-bienestar/"
+  },
+  {
+   "titulo": "Gobierno de NL liquida 118.9 mdp de fondos federales a municipios",
+   "medio": "Milenio",
+   "fecha": "28 de septiembre de 2026",
+   "url": "https://www.milenio.com/politica/estado-transfiere-118-mdp-feief-municipios-nuevo-leon",
+   "tema": "estados",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://www.milenio.com/politica/estado-transfiere-118-mdp-feief-municipios-nuevo-leon"
+  },
+  {
+   "titulo": "Estados tendrán mayor liquidez para el costo de la deuda: Fitch",
+   "medio": "El Economista",
+   "fecha": "19 de enero de 2026",
+   "url": "https://www.eleconomista.com.mx/estados/estados-tendran-mayor-liquidez-costo-deuda-fitch-20260120-796283.html",
+   "tema": "estados",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://www.eleconomista.com.mx/estados/estados-tendran-mayor-liquidez-costo-deuda-fitch-20260120-796283.html"
+  },
+  {
+   "titulo": "Alcaldes panistas urgen a gobierno entregar a estados y municipios 26 mmdp en participaciones federales antes de que concluya el actual ejercicio fiscal",
+   "medio": "Indigo",
+   "fecha": "13 de octubre de 2026",
+   "url": "https://www.reporteindigo.com/nacional/alcaldes-panistas-urgen-a-gobierno-entregar-a-estados-y-municipios-26-mmdp-en-participaciones-federales-antes-de-que-concluya-el-actual-ejercicio-fiscal-20261013-0114.html",
+   "tema": "estados",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://www.reporteindigo.com/nacional/alcaldes-panistas-urgen-a-gobierno-entregar-a-estados-y-municipios-26-mmdp-en-participaciones-federales-antes-de-que-concluya-el-actual-ejercicio-fiscal-20261013-0114.html"
+  },
+  {
+   "titulo": "- Grupo Animal",
+   "medio": "Grupo Animal",
+   "fecha": "3 de marzo de 2024",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNU01pb3B1OU9zdGJEb0Z0MzhYMFE0ZVYyY2NvMkllTkV6WjhtVm1ETEhHaHB0RVpMc1NoSy10VVVDaTUxU3RSWWlVZkhGeVYyR2lILW84NDhmOHdNb3VrLUFyX3dTY1hDdWh1d28wRXJCNDQ5WWlPdFhZQ1VTV0VOaFdoWWZ1WGRjVWhJa1NDYW85RVNock1ZUW5Cd2xubzFwYzd5Nlp3?oc=5",
+   "tema": "medios",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNU01pb3B1OU9zdGJEb0Z0MzhYMFE0ZVYyY2NvMkllTkV6WjhtVm1ETEhHaHB0RVpMc1NoSy10VVVDaTUxU3RSWWlVZkhGeVYyR2lILW84NDhmOHdNb3VrLUFyX3dTY1hDdWh1d28wRXJCNDQ5WWlPdFhZQ1VTV0VOaFdoWWZ1WGRjVWhJa1NDYW85RVNock1ZUW5Cd2xubzFwYzd5Nlp3?oc=5"
+  },
+  {
+   "titulo": "Hacienda y Agricultura atribuyen alza del jitomate a menor siembra; supermercados renuncian a ganancias para contener precios",
+   "medio": "La Jornada",
+   "fecha": "24 de diciembre de 2026",
+   "url": "https://www.jornada.com.mx/noticia/2026/12/24/economia/hacienda-y-agricultura-atribuyen-alza-del-jitomate-a-menor-siembra-supermercados-renuncian-a-ganancias-para-contener-precios",
+   "tema": "medios",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://www.jornada.com.mx/noticia/2026/12/24/economia/hacienda-y-agricultura-atribuyen-alza-del-jitomate-a-menor-siembra-supermercados-renuncian-a-ganancias-para-contener-precios"
+  },
+  {
+   "titulo": "UAEM: ante falta de recursos para aguinaldos, la universidad adelanta la última catorcena y vales de despensa",
+   "medio": "La Jornada",
+   "fecha": "24 de diciembre de 2026",
+   "url": "https://www.jornada.com.mx/noticia/2026/12/24/estados/uaem-ante-falta-de-recursos-para-aguinaldos-la-universidad-adelanta-la-ultima-catorcena-y-vales-de-despensa",
+   "tema": "medios",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://www.jornada.com.mx/noticia/2026/12/24/estados/uaem-ante-falta-de-recursos-para-aguinaldos-la-universidad-adelanta-la-ultima-catorcena-y-vales-de-despensa"
+  },
+  {
+   "titulo": "La justicia en tu idioma",
+   "medio": "El Informador",
+   "fecha": "23 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOSEFZRWYxRUVVZDc1WG9yNWJZQUsydV9JeWZabzN0ejljTUZLUEJzVUhtak5NUWVscEw2c0wwR2V4a3hFRkwtNmh5elJCQm5kM1BDQ05RaXgtWnFaUWdIN1VtQW5oVzMtT1IwRExpOXUzcF95cXhiUllab0hjbWp6NNIBhgFBVV95cUxPT3BSTW5oT0N3aXdNX2dBc2Z3RjlETHhteG9BUVV6djFoMzQxclh3TzRSdDd5M2xyRWstZjAyMnQxOVBXMmNITThxaHRRanpYSWVCSGpEOGdfVmU1dWdUVU9qdzZWRUdDQ19LV0ZZTmdjdEJpTW9MWXZYUXZHLV93Q2R2RTAyUQ?oc=5",
+   "tema": "medios",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOSEFZRWYxRUVVZDc1WG9yNWJZQUsydV9JeWZabzN0ejljTUZLUEJzVUhtak5NUWVscEw2c0wwR2V4a3hFRkwtNmh5elJCQm5kM1BDQ05RaXgtWnFaUWdIN1VtQW5oVzMtT1IwRExpOXUzcF95cXhiUllab0hjbWp6NNIBhgFBVV95cUxPT3BSTW5oT0N3aXdNX2dBc2Z3RjlETHhteG9BUVV6djFoMzQxclh3TzRSdDd5M2xyRWstZjAyMnQxOVBXMmNITThxaHRRanpYSWVCSGpEOGdfVmU1dWdUVU9qdzZWRUdDQ19LV0ZZTmdjdEJpTW9MWXZYUXZHLV93Q2R2RTAyUQ?oc=5"
+  },
+  {
+   "titulo": "SAT promete multas para quien rente un inmueble y no cumpla estas condiciones",
+   "medio": "El Informador",
+   "fecha": "24 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOMEMtR0xzbXBhbFAxam9XSEp6cjlWWEJsRjZwRTU2MjN1TktnMnI4Y190LUVUMTZMdjBvNUN2YThTOXpCWTBuSzJpYVc2azZpazIyblRFR1RETGxHVExHQzVmdkZ4WnRfTno1VTk0bERYdWJhOFcwOTlteFJXY3FBTzQwYUVfdWRVS01iazloR0xaVmhDeEVYQ3N5NmZLSkNHTml1bzFIRlFXbG1vU3ZZX1FaRmQyXzdQc0dDS3ZQMHZiOURXS1pGaURDWdIB0AFBVV95cUxNNWxUVzhBVk5Ua0hYdXFwNDBXZUkyYWNENjgyTHFDcGFieWMyM0pmWmM0bkphVnRnZXNuS3V6ZjIyaE5OanBDTzh5OHZoa0NrNVZZYWxsMEJjU1l5VkJrcG9DeTVUSF9YRFRFMkkwTE1wZHZJWEFQelJxTmlaUGo1WEd0ZGVJUGl6VFc0M2QwaWFmSlZZUTlFT0k4R3A1ZVFmWmM0bml6RXNiU0tUUUgxRElQUzVXdGJoYXRHenpZdnZ1ckpfS0JyNHNCcXY2U0ZB?oc=5",
+   "tema": "medios",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOMEMtR0xzbXBhbFAxam9XSEp6cjlWWEJsRjZwRTU2MjN1TktnMnI4Y190LUVUMTZMdjBvNUN2YThTOXpCWTBuSzJpYVc2azZpazIyblRFR1RETGxHVExHQzVmdkZ4WnRfTno1VTk0bERYdWJhOFcwOTlteFJXY3FBTzQwYUVfdWRVS01iazloR0xaVmhDeEVYQ3N5NmZLSkNHTml1bzFIRlFXbG1vU3ZZX1FaRmQyXzdQc0dDS3ZQMHZiOURXS1pGaURDWdIB0AFBVV95cUxNNWxUVzhBVk5Ua0hYdXFwNDBXZUkyYWNENjgyTHFDcGFieWMyM0pmWmM0bkphVnRnZXNuS3V6ZjIyaE5OanBDTzh5OHZoa0NrNVZZYWxsMEJjU1l5VkJrcG9DeTVUSF9YRFRFMkkwTE1wZHZJWEFQelJxTmlaUGo1WEd0ZGVJUGl6VFc0M2QwaWFmSlZZUTlFT0k4R3A1ZVFmWmM0bml6RXNiU0tUUUgxRElQUzVXdGJoYXRHenpZdnZ1ckpfS0JyNHNCcXY2U0ZB?oc=5"
+  },
+  {
+   "titulo": "¿Qué estudió Ricardo Salinas Pliego? Este es el nivel académico del empresario",
+   "medio": "El Informador",
+   "fecha": "19 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPdFN1VHRISlhEVWUybU8wTEkxdUJ3VHJxOExKRDBSSjFuT0ZHcDgyTWxQeGN3YzVDblM5TDZORjVmbXRpOGlMQW9LWnZRdkpKTEE0V0k3dFlPcnZBM3JfNGxGYWtKeDVyMmZvMGhjeGlvcFRjaC1BUl94NWhwTHhWRFpXWGFBTGxoSHZlNDd2TlRTMDVGV2dPeUpFRGJySzVrTl9iU3QxSnRGMElaYkZsdmQteHhReFNYenNHMG9oc1I5MXR5dDBZ0gHMAUFVX3lxTE5JeU54bnFaejg5TVRfWTFLekxjS1JXbmxwT1F1U1hmOGdYMDBWMEF3dllaNVNYZEl1U05vcFM3RFBnWHd5VTVxUTBJRnM2OWItUU9vT0lfT0FSMzhJZW14TUloZWIzMmdjM3B0b0pnTThKaUFzN1FMNXBuM0gyYlQwdmJSc1Vubzg0ZkEtcC1jM3o2ME1xTW94UVB0OUFub1FmUmNNeFN2WDFDZko1T2tOZHJJWmFySk82YS1GLXd5NThCNXhJOUtlRlExTw?oc=5",
+   "tema": "medios",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPdFN1VHRISlhEVWUybU8wTEkxdUJ3VHJxOExKRDBSSjFuT0ZHcDgyTWxQeGN3YzVDblM5TDZORjVmbXRpOGlMQW9LWnZRdkpKTEE0V0k3dFlPcnZBM3JfNGxGYWtKeDVyMmZvMGhjeGlvcFRjaC1BUl94NWhwTHhWRFpXWGFBTGxoSHZlNDd2TlRTMDVGV2dPeUpFRGJySzVrTl9iU3QxSnRGMElaYkZsdmQteHhReFNYenNHMG9oc1I5MXR5dDBZ0gHMAUFVX3lxTE5JeU54bnFaejg5TVRfWTFLekxjS1JXbmxwT1F1U1hmOGdYMDBWMEF3dllaNVNYZEl1U05vcFM3RFBnWHd5VTVxUTBJRnM2OWItUU9vT0lfT0FSMzhJZW14TUloZWIzMmdjM3B0b0pnTThKaUFzN1FMNXBuM0gyYlQwdmJSc1Vubzg0ZkEtcC1jM3o2ME1xTW94UVB0OUFub1FmUmNNeFN2WDFDZko1T2tOZHJJWmFySk82YS1GLXd5NThCNXhJOUtlRlExTw?oc=5"
+  },
+  {
+   "titulo": "HBO Max tiene las mejores películas de Navidad para ver este 25 de diciembre",
+   "medio": "El Informador",
+   "fecha": "21 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNc25uT2c0bHRfaWlyLUxRTk5SZlRCS2dkcl9lTExnU21ua3VjTUZkRjZER3BzcXR2V09oYjVRaS1uWEdkb2lra1R0LU9DR0dOalZ6LVl5QVV3WTdxQnZWVWRSVEpzVUtlampKZE1KS2g2YU1QR0VzMjhVU3BpQW94ZlFIQnFZWTRNamFrTkJndmlHUUF0cGRRT01JaVpaWHEzM2xvZk4zUU5feENqQlhrdXlhTXdDbVlvX1V5QnhVMGlHeGZnMmt0bWxvTmJwb29hVDFZ0gHYAUFVX3lxTE9pR1JTZmdWUVpYQzVQNTJRbXAtZ2NRMUllVVJTSmdnLVNtMXM4WU9sRnBqNC0wYUZJQWFjaFpZZXY5VlFjcHNHc0drTGloSkZBblRIQW1QbWROcEFiRHZHQTJsMDJicGJpQWx3dDEyRWFaOVBXRDZtcnJ2WHNoMEFRTE13Mm5VV0dzalRmZWZrTC1tM0RtMDFGbUItc2VSUjBFX1p0Q2FtMVZjMy1QZkhHdkRrMnA4SWQtcm1tREwyUVpGMnR6bFdqMlZudW9oSUtSS2ZPX0NiZQ?oc=5",
+   "tema": "medios",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNc25uT2c0bHRfaWlyLUxRTk5SZlRCS2dkcl9lTExnU21ua3VjTUZkRjZER3BzcXR2V09oYjVRaS1uWEdkb2lra1R0LU9DR0dOalZ6LVl5QVV3WTdxQnZWVWRSVEpzVUtlampKZE1KS2g2YU1QR0VzMjhVU3BpQW94ZlFIQnFZWTRNamFrTkJndmlHUUF0cGRRT01JaVpaWHEzM2xvZk4zUU5feENqQlhrdXlhTXdDbVlvX1V5QnhVMGlHeGZnMmt0bWxvTmJwb29hVDFZ0gHYAUFVX3lxTE9pR1JTZmdWUVpYQzVQNTJRbXAtZ2NRMUllVVJTSmdnLVNtMXM4WU9sRnBqNC0wYUZJQWFjaFpZZXY5VlFjcHNHc0drTGloSkZBblRIQW1QbWROcEFiRHZHQTJsMDJicGJpQWx3dDEyRWFaOVBXRDZtcnJ2WHNoMEFRTE13Mm5VV0dzalRmZWZrTC1tM0RtMDFGbUItc2VSUjBFX1p0Q2FtMVZjMy1QZkhHdkRrMnA4SWQtcm1tREwyUVpGMnR6bFdqMlZudW9oSUtSS2ZPX0NiZQ?oc=5"
+  },
+  {
+   "titulo": "Mhoni Vidente: Colores y números de la suerte hoy 21 diciembre 2026",
+   "medio": "El Informador",
+   "fecha": "21 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQT2NWamdiZEUyN0Vka1pIYVd4SVZKcC1IRjFUelZoU2tMWmFSa2JVOFRxMS01bnhvVnJqY3ZCT0NadG9MRGMyOFNMNXI3SkVfRW55QjV5WW90VVBkOWswd2dPTDEzcExWaHJ2aWJKbDlXYWt5VVNCRUF6QW5weFRBaWdTNHVBT0VqdFQzZWhUeXRBR1dZZEF4M05VQkgtRUk5UTdhY1ZMajRRRmJaMHJNMGF2OU1ubFl4Z2VxZXE1Q2QwMVlkb0HSAcsBQVVfeXFMTlNyM0l2SURER3BtRjJ3RlFkMkJlTHRwYnVUNUN2UGNWM242blRnenBLNFZSZ2MtX3VQME1leGJtMS10RHR4VW92VWMzNVBZU21SYVpPRFRfamsxNkxVOGlFOW51aUFHVldpNWg4ZWpYMmNTZVFySDMzU1NkWTgzZUltMGk4aTFMTDhpdExnSUJCU3E0ZjJ2ejR0QlZEbnVrSG1iNHlONjlwTmZWUjE5ajE4TnJFNDBoNXFMSW1pdmxDelJaUnhDZ2I3dlU?oc=5",
+   "tema": "medios",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQT2NWamdiZEUyN0Vka1pIYVd4SVZKcC1IRjFUelZoU2tMWmFSa2JVOFRxMS01bnhvVnJqY3ZCT0NadG9MRGMyOFNMNXI3SkVfRW55QjV5WW90VVBkOWswd2dPTDEzcExWaHJ2aWJKbDlXYWt5VVNCRUF6QW5weFRBaWdTNHVBT0VqdFQzZWhUeXRBR1dZZEF4M05VQkgtRUk5UTdhY1ZMajRRRmJaMHJNMGF2OU1ubFl4Z2VxZXE1Q2QwMVlkb0HSAcsBQVVfeXFMTlNyM0l2SURER3BtRjJ3RlFkMkJlTHRwYnVUNUN2UGNWM242blRnenBLNFZSZ2MtX3VQME1leGJtMS10RHR4VW92VWMzNVBZU21SYVpPRFRfamsxNkxVOGlFOW51aUFHVldpNWg4ZWpYMmNTZVFySDMzU1NkWTgzZUltMGk4aTFMTDhpdExnSUJCU3E0ZjJ2ejR0QlZEbnVrSG1iNHlONjlwTmZWUjE5ajE4TnJFNDBoNXFMSW1pdmxDelJaUnhDZ2I3dlU?oc=5"
+  },
+  {
+   "titulo": "Mhoni Vidente: Horóscopo hoy sábado 19 de diciembre",
+   "medio": "El Informador",
+   "fecha": "19 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPWXlTdW0yUjBTM0IxaElvZ1ZKQmJZcUxEVDBaOUtDaDZGRGRYV3N1WFJNNzgxQTFuTlBseDVURkMzdmJLNGozeVJ1MUN4Z3hKcUNvV19Qd0FXX1h1dzdWbnB4c3QxNFdpa01BdTBOVTFZM29RclV6VEZwdUhUZU1vUnk2S1pNTEV6VW1BYld5U1dNVTR6MFMzVkxzRFR5UVhNUG5QWkNMdHZPRjM3SnFxd9IBtgFBVV95cUxQUktXYlRBZmNoM2k2Y2hJQ09BQ2NUOU1qVGNUMlRET2lhZDI4M2pJOTBTdUVrUmEtSjdnR29rdWF3OGRwdWlCMlJobHRkcUZQQVVWRTYxbWFXRzlkejg3RDVNRmxXVUlzSDNIVzFUM1dUNV9IbW81Q25HcDkxMEdENGN6RXY0UTlXRS11N0ZPcThJdlgzWVlmY01PNS1yY003bjFxQVh6dzIzRzdKU3JoR2ZPVGphUQ?oc=5",
+   "tema": "medios",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPWXlTdW0yUjBTM0IxaElvZ1ZKQmJZcUxEVDBaOUtDaDZGRGRYV3N1WFJNNzgxQTFuTlBseDVURkMzdmJLNGozeVJ1MUN4Z3hKcUNvV19Qd0FXX1h1dzdWbnB4c3QxNFdpa01BdTBOVTFZM29RclV6VEZwdUhUZU1vUnk2S1pNTEV6VW1BYld5U1dNVTR6MFMzVkxzRFR5UVhNUG5QWkNMdHZPRjM3SnFxd9IBtgFBVV95cUxQUktXYlRBZmNoM2k2Y2hJQ09BQ2NUOU1qVGNUMlRET2lhZDI4M2pJOTBTdUVrUmEtSjdnR29rdWF3OGRwdWlCMlJobHRkcUZQQVVWRTYxbWFXRzlkejg3RDVNRmxXVUlzSDNIVzFUM1dUNV9IbW81Q25HcDkxMEdENGN6RXY0UTlXRS11N0ZPcThJdlgzWVlmY01PNS1yY003bjFxQVh6dzIzRzdKU3JoR2ZPVGphUQ?oc=5"
+  },
+  {
+   "titulo": "López Obrador se despide con récord en deuda pública equivalente a la mitad del PIB",
+   "medio": "LatinUS",
+   "fecha": "17 de julio de 2024",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxObWhEYkU3clBQNGtLM1lrcWlDS3ljbjMxQ0VYdkdrdEUxcVJZQ1FOdDJ1UnM5bkp4R0tGYnJEeDNZdE1Ya0tTN20zZzZITG5Xd2RiaFpPOGYydXMwME51bGlsUWJBSzBob3pQM1R1N3VUT0hIc3A5UE9wUUExSmtHUkw4QTFjMU1xRUwtaUxUSndqTW1hdEQySjJiNlNxS2l2LThHWUZXNzBSYlBKSGV0SEM0eTIzMEptalFlT1FibWdRQ3d4ZE9CWkRCYw?oc=5",
+   "tema": "medios",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMiywFBVV95cUxObWhEYkU3clBQNGtLM1lrcWlDS3ljbjMxQ0VYdkdrdEUxcVJZQ1FOdDJ1UnM5bkp4R0tGYnJEeDNZdE1Ya0tTN20zZzZITG5Xd2RiaFpPOGYydXMwME51bGlsUWJBSzBob3pQM1R1N3VUT0hIc3A5UE9wUUExSmtHUkw4QTFjMU1xRUwtaUxUSndqTW1hdEQySjJiNlNxS2l2LThHWUZXNzBSYlBKSGV0SEM0eTIzMEptalFlT1FibWdRQ3d4ZE9CWkRCYw?oc=5"
+  },
+  {
+   "titulo": "SAT y Hacienda niegan espionaje a usuarios de plataformas digitales",
+   "medio": "LatinUS",
+   "fecha": "27 de octubre de 2025",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcDgxSjFJeVR6MUxSc211czJxWVlIMExwZ2NFdTJpM3g3NmVnZnpvay1jbTl4VkpQQUQ0WFRmdWh0VGJraDhuanRocE9maUtKUm1tV3B2dnY4MG1rVDdoYlEwY0F2RVk3U2I3SkJZTi1Bd0xDMFM0NDB5UlBIWDZjY0lhd3F4SUl4RklTM1JoRnNRVVlqWl9Tb0JvVzFjanl3UnV4WGVhNG51WHdxb21Nejhn?oc=5",
+   "tema": "medios",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcDgxSjFJeVR6MUxSc211czJxWVlIMExwZ2NFdTJpM3g3NmVnZnpvay1jbTl4VkpQQUQ0WFRmdWh0VGJraDhuanRocE9maUtKUm1tV3B2dnY4MG1rVDdoYlEwY0F2RVk3U2I3SkJZTi1Bd0xDMFM0NDB5UlBIWDZjY0lhd3F4SUl4RklTM1JoRnNRVVlqWl9Tb0JvVzFjanl3UnV4WGVhNG51WHdxb21Nejhn?oc=5"
+  },
+  {
+   "titulo": "Diputados de Morena dejan solo en su comparecencia al titular de Hacienda para irse al informe de Delfina Gómez",
+   "medio": "LatinUS",
+   "fecha": "1 de octubre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPUXplaFNBUXYySnFjQWF2dUdVVWVqaXd4X3JNMTRBcExrUEdObGVLRWtrOHUtOUh3QlBCYTVzVktQZjlremZiR0ZhRlh0WDZFM3JNdjB3UmZaeVAxRWc5NndlVTBYZGZNSS0wV0pIWmEyR0hDS0lqbWx5OHZyZU9kQ3JoRmYtTmhlMVFaRklzT25meGczSjROYThhSlgycGRkTzctTkt2LU5iVjF6ekI4TWdEZTZoT3FLaHZMYzZlZmc2MUxmX3RiYmNGWTZLR242V2dxQmdaa1pFQVZLM0p6aGgxcDFNcVRYRnFyMDFlWjI?oc=5",
+   "tema": "medios",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPUXplaFNBUXYySnFjQWF2dUdVVWVqaXd4X3JNMTRBcExrUEdObGVLRWtrOHUtOUh3QlBCYTVzVktQZjlremZiR0ZhRlh0WDZFM3JNdjB3UmZaeVAxRWc5NndlVTBYZGZNSS0wV0pIWmEyR0hDS0lqbWx5OHZyZU9kQ3JoRmYtTmhlMVFaRklzT25meGczSjROYThhSlgycGRkTzctTkt2LU5iVjF6ekI4TWdEZTZoT3FLaHZMYzZlZmc2MUxmX3RiYmNGWTZLR242V2dxQmdaa1pFQVZLM0p6aGgxcDFNcVRYRnFyMDFlWjI?oc=5"
+  },
+  {
+   "titulo": "Comisión Permanente del Congreso recibe nombramientos para Hacienda y Banxico",
+   "medio": "LatinUS",
+   "fecha": "13 de julio de 2021",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOZnhmY2hjdWNFbWZxdWFKNlBnMm5ud3dYUWtITmI5MVJDSk1HZzZNdnUxWDhsbkI5OGFMYy15Qnh4QXFtdEd3cmtvNFJLeDVZa3k1MG1uY0pCcU5iTXRqM0hmVy1rX3lmRmoyMlJpajlEX2JxSVRwQkF2d3B4Ym84aktMSWVqV1FMbXRzWFV4SnlWc0tveGMyTmxpV0dtcGJDMWpkSGtoZG54RTdtUzNtVEZIQy1qakg4Q3p3MjZjOA?oc=5",
+   "tema": "medios",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOZnhmY2hjdWNFbWZxdWFKNlBnMm5ud3dYUWtITmI5MVJDSk1HZzZNdnUxWDhsbkI5OGFMYy15Qnh4QXFtdEd3cmtvNFJLeDVZa3k1MG1uY0pCcU5iTXRqM0hmVy1rX3lmRmoyMlJpajlEX2JxSVRwQkF2d3B4Ym84aktMSWVqV1FMbXRzWFV4SnlWc0tveGMyTmxpV0dtcGJDMWpkSGtoZG54RTdtUzNtVEZIQy1qakg4Q3p3MjZjOA?oc=5"
+  },
+  {
+   "titulo": "Departamento del Tesoro de EU reducirá tamaño de las subastas de deuda en el próximo trimestre",
+   "medio": "LatinUS",
+   "fecha": "3 de noviembre de 2021",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxONThOV0s2aWUyc0xJTjhmeGhyU1MxVmJSMkR2a08xVV83S3J5UG9UU0lZc1FVbW8wOG9GMDlTREYwM04xeUpWU0JvZy1CQ21Obk94bVR5Z3dIbnQ5RFdHaE9kMjFPNXc4OU9nQmZQRUNQZkNJUjdyNkhIZzYtQ19SYU5qSXM4dElYaV9pRk83UkdlYWctVS1WaTI4YkFhRGpfcDlrSDlMWGRTZFFYZ3czdmE3OFZHNzAwSzBsMG8yR2hTUUpaN014cEswMzdUZFlGSjh5TlF3eTFjYmc?oc=5",
+   "tema": "medios",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxONThOV0s2aWUyc0xJTjhmeGhyU1MxVmJSMkR2a08xVV83S3J5UG9UU0lZc1FVbW8wOG9GMDlTREYwM04xeUpWU0JvZy1CQ21Obk94bVR5Z3dIbnQ5RFdHaE9kMjFPNXc4OU9nQmZQRUNQZkNJUjdyNkhIZzYtQ19SYU5qSXM4dElYaV9pRk83UkdlYWctVS1WaTI4YkFhRGpfcDlrSDlMWGRTZFFYZ3czdmE3OFZHNzAwSzBsMG8yR2hTUUpaN014cEswMzdUZFlGSjh5TlF3eTFjYmc?oc=5"
+  },
+  {
+   "titulo": "Alejandro Moreno acusa \"torpeza política de Morena\" al aprobar un presupuesto a la mala y sin diálogo",
+   "medio": "LatinUS",
+   "fecha": "14 de noviembre de 2021",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPa2laWlU4eV9pN1U0VVF0MjBReGlZNXA3bjRJNzRxczVibzcyYnJBQTZGdmhiN1k0WGtvYXljWkFQTXNuWFV4YXhnTWh0ZWZTR3JLSTA3Zkk3cnQyYk8xYThBdnZNTkJDYlQtR0lBaVRwTHpTbXp2OEdacDZSSnZrUnlpM0N0RTNNaXlZb3NVSElQN2VubElpNV9BSllLZzhSOGZmdDJHR2xhNEgyRHpvd1d2N0lYVmVMRzFFQlRkMGZNc19vOXZsNllNRE5LV1ZCNnVuSUltNVFXUTA?oc=5",
+   "tema": "medios",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPa2laWlU4eV9pN1U0VVF0MjBReGlZNXA3bjRJNzRxczVibzcyYnJBQTZGdmhiN1k0WGtvYXljWkFQTXNuWFV4YXhnTWh0ZWZTR3JLSTA3Zkk3cnQyYk8xYThBdnZNTkJDYlQtR0lBaVRwTHpTbXp2OEdacDZSSnZrUnlpM0N0RTNNaXlZb3NVSElQN2VubElpNV9BSllLZzhSOGZmdDJHR2xhNEgyRHpvd1d2N0lYVmVMRzFFQlRkMGZNc19vOXZsNllNRE5LV1ZCNnVuSUltNVFXUTA?oc=5"
+  },
+  {
+   "titulo": "Guerra, deuda e IA: 2026 fue un año convulso para los mercados financieros",
+   "medio": "El Economista",
+   "fecha": "24 de diciembre de 2026",
+   "url": "https://www.eleconomista.com.mx/mercados/guerra-deuda-e-ia-2026-ano-convulso-mercados-financieros-20261225-850509.html",
+   "tema": "medios",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://www.eleconomista.com.mx/mercados/guerra-deuda-e-ia-2026-ano-convulso-mercados-financieros-20261225-850509.html"
+  },
+  {
+   "titulo": "Aguinaldo impulsa la autoconstrucción de vivienda en diciembre",
+   "medio": "El Economista",
+   "fecha": "25 de diciembre de 2026",
+   "url": "https://www.eleconomista.com.mx/econohabitat/aguinaldo-impulsa-autoconstruccion-vivienda-diciembre-20261225-850532.html",
+   "tema": "medios",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://www.eleconomista.com.mx/econohabitat/aguinaldo-impulsa-autoconstruccion-vivienda-diciembre-20261225-850532.html"
+  },
+  {
+   "titulo": "Japón aprueba presupuesto récord de defensa de 82 mil 800 millones de dólares para 2027",
+   "medio": "Proceso",
+   "fecha": "25 de diciembre de 2026",
+   "url": "https://www.proceso.com.mx/internacional/2026/12/25/japon-aprueba-presupuesto-record-de-defensa-de-82-mil-800-millones-de-dolares-para-2027-386087.html",
+   "tema": "medios",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://www.proceso.com.mx/internacional/2026/12/25/japon-aprueba-presupuesto-record-de-defensa-de-82-mil-800-millones-de-dolares-para-2027-386087.html"
+  },
+  {
+   "titulo": "La nueva ley catastral pondrá bajo revisión el valor de las propiedades y el pago del predial",
+   "medio": "Obras",
+   "fecha": "24 de diciembre de 2026",
+   "url": "https://obras.expansion.mx/inmobiliario/2026/12/24/predial-2027-como-acceder-prescripcion-deuda",
+   "tema": "medios",
+   "visto": "25 de diciembre de 2026",
+   "grupo": "https://obras.expansion.mx/inmobiliario/2026/12/24/predial-2027-como-acceder-prescripcion-deuda"
+  },
   {
    "titulo": "Un presupuesto para la gente",
    "medio": "El Heraldo de México",
@@ -3223,384 +3601,6 @@
    "tema": "impuestos",
    "visto": "17 de diciembre de 2026",
    "grupo": "https://www.ambito.com/mexico/economia/sat-endurece-las-auditorias-2027-y-pone-alerta-millones-mexicanos-partir-enero-n6353271"
-  },
-  {
-   "titulo": "Antonio Martínez Dagnino presume más de 2.7 billones de pesos recaudados sin subir impuestos",
-   "medio": "SDPnoticias",
-   "fecha": "9 de septiembre de 2026",
-   "url": "https://www.sdpnoticias.com/mexico/antonio-martinez-dagnino-presume-mas-de-27-billones-de-pesos-recaudados-sin-subir-impuestos/",
-   "tema": "impuestos",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://www.sdpnoticias.com/mexico/antonio-martinez-dagnino-presume-mas-de-27-billones-de-pesos-recaudados-sin-subir-impuestos/"
-  },
-  {
-   "titulo": "Sheinbaum prepara portal para consultar contratos y licitaciones del gobierno; estará listo en enero de 2027",
-   "medio": "Debate on MSN",
-   "fecha": "17 de diciembre de 2026",
-   "url": "https://www.msn.com/es-mx/noticias/otras/sheinbaum-prepara-portal-para-consultar-contratos-y-licitaciones-del-gobierno-estar%C3%A1-listo-en-enero-de-2027/ar-AA2jNViC",
-   "tema": "contratos",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://www.msn.com/es-mx/noticias/otras/sheinbaum-prepara-portal-para-consultar-contratos-y-licitaciones-del-gobierno-estar%C3%A1-listo-en-enero-de-2027/ar-AA2jNViC"
-  },
-  {
-   "titulo": "Claudia Sheinbaum anuncia nuevo portal de transparencia para consultar licitaciones del Gobierno",
-   "medio": "Reporte Índigo",
-   "fecha": "17 de diciembre de 2026",
-   "url": "https://www.reporteindigo.com/nacional/claudia-sheinbaum-anuncia-nuevo-portal-de-transparencia-para-consultar-licitaciones-del-gobierno-20261217-0027.html",
-   "tema": "contratos",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://www.reporteindigo.com/nacional/claudia-sheinbaum-anuncia-nuevo-portal-de-transparencia-para-consultar-licitaciones-del-gobierno-20261217-0027.html"
-  },
-  {
-   "titulo": "Sheinbaum promete poner todos los contratos del gobierno en una sola página: ¿cuándo estará lista?",
-   "medio": "Expansión Política",
-   "fecha": "17 de diciembre de 2026",
-   "url": "https://politica.expansion.mx/presidencia/2026/12/17/sheinbaum-pagina-transparencia-contratos-gasto",
-   "tema": "contratos",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://politica.expansion.mx/presidencia/2026/12/17/sheinbaum-pagina-transparencia-contratos-gasto"
-  },
-  {
-   "titulo": "Sheinbaum presentará en enero portal de transparencia con contratos, licitaciones y programas sociales",
-   "medio": "La Verdad Noticias",
-   "fecha": "17 de diciembre de 2026",
-   "url": "https://laverdadnoticias.com/ultimas-noticias/portal-de-transparencia",
-   "tema": "contratos",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://laverdadnoticias.com/ultimas-noticias/portal-de-transparencia"
-  },
-  {
-   "titulo": "Sheinbaum adelanta licitaciones de obras para 2027 y busca evitar freno económico al inicio del año",
-   "medio": "Debate on MSN",
-   "fecha": "17 de diciembre de 2026",
-   "url": "https://www.msn.com/es-mx/noticias/otras/sheinbaum-adelanta-licitaciones-de-obras-para-2027-y-busca-evitar-freno-econ%C3%B3mico-al-inicio-del-a%C3%B1o/ar-AA2jNsqW",
-   "tema": "contratos",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://www.msn.com/es-mx/noticias/otras/sheinbaum-adelanta-licitaciones-de-obras-para-2027-y-busca-evitar-freno-econ%C3%B3mico-al-inicio-del-a%C3%B1o/ar-AA2jNsqW"
-  },
-  {
-   "titulo": "Pemex tendrá 69% menos apoyos financieros en 2027, anticipa Sheinbaum",
-   "medio": "Diario de México",
-   "fecha": "17 de diciembre de 2026",
-   "url": "https://www.diariodemexico.com/mi-nacion/pemex-tendra-69-menos-apoyos-financieros-en-2027-anticipa-sheinbaum",
-   "tema": "empresas",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://www.diariodemexico.com/mi-nacion/pemex-tendra-69-menos-apoyos-financieros-en-2027-anticipa-sheinbaum"
-  },
-  {
-   "titulo": "Sheinbaum destinará 80 mil millones de pesos a Pemex en 2027",
-   "medio": "Vanguardia MX",
-   "fecha": "17 de diciembre de 2026",
-   "url": "https://vanguardia.com.mx/noticias/mexico/sheinbaum-destinara-80-mil-millones-de-pesos-a-pemex-en-2027-PK25584920",
-   "tema": "empresas",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://vanguardia.com.mx/noticias/mexico/sheinbaum-destinara-80-mil-millones-de-pesos-a-pemex-en-2027-PK25584920"
-  },
-  {
-   "titulo": "Presupuesto IMSS 2027: así se repartirá mes a mes el gasto de 1.8 billones en pensiones, salud e infraestructura",
-   "medio": "Ámbito Financiero",
-   "fecha": "17 de diciembre de 2026",
-   "url": "https://www.ambito.com/mexico/economia/presupuesto-imss-2027-asi-se-repartira-mes-mes-el-gasto-18-billones-pensiones-salud-e-infraestructura-n6356900",
-   "tema": "salud",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://www.ambito.com/mexico/economia/presupuesto-imss-2027-asi-se-repartira-mes-mes-el-gasto-18-billones-pensiones-salud-e-infraestructura-n6356900"
-  },
-  {
-   "titulo": "ISSSTE contará con nuevos recursos para fortalecer sus servicios en 2027: Sheinbaum",
-   "medio": "Crónica",
-   "fecha": "17 de diciembre de 2026",
-   "url": "https://www.cronica.com.mx/nacional/2026/12/17/issste-contara-con-nuevos-recursos-para-fortalecer-sus-servicios-en-2027-sheinbaum/",
-   "tema": "salud",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://www.cronica.com.mx/nacional/2026/12/17/issste-contara-con-nuevos-recursos-para-fortalecer-sus-servicios-en-2027-sheinbaum/"
-  },
-  {
-   "titulo": "IMSS e ISSSTE Presentan Avances del Plan “12 Acciones en 120 Días”",
-   "medio": "Periódico El Orbe",
-   "fecha": "16 de diciembre de 2026",
-   "url": "https://elorbe.com/portada/2026/12/16/imss-e-issste-presentan-avances-del-plan-12-acciones-en-120-dias.html",
-   "tema": "salud",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://www.msn.com/es-mx/noticias/otras/imss-e-issste-presentan-avances-del-plan-12-acciones-en-120-d%C3%ADas-destacan-obras-hospitalarias-y-basificaci%C3%B3n-de-m%C3%A9dicos/ar-AA2jCppP"
-  },
-  {
-   "titulo": "Deuda de los estados alcanzó 717 mil millones de pesos en 2025: SHCP",
-   "medio": "wradio.com.mx",
-   "fecha": "2 de marzo de 2026",
-   "url": "https://wradio.com.mx/2026/03/02/deuda-de-estados-en-2025-alcanzo-717-mil-millones-de-pesos-shcp/",
-   "tema": "estados",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://wradio.com.mx/2026/03/02/deuda-de-estados-en-2025-alcanzo-717-mil-millones-de-pesos-shcp/"
-  },
-  {
-   "titulo": "- Animal Político MX",
-   "medio": "Animal Político MX",
-   "fecha": "15 de diciembre de 2023",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNaVFqbkhYTWE1dmx5cl80XzNPMTFlbktMMHhZQnZSVm1QWWtQVWZVR012V0ZvNjdMd1F2UEYyUnk0TmZqZ2NXRy1wTlBDaFBJM1pzZk4wZWY2V01oV1lFVmdVMmlXeVdQcmQ0TFV5Z1VrYV9kS2E0and4WmN6X2RuSEFtSHRYd29oY2cyUDBBcDV6TnpPdGFLdXJR?oc=5",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNaVFqbkhYTWE1dmx5cl80XzNPMTFlbktMMHhZQnZSVm1QWWtQVWZVR012V0ZvNjdMd1F2UEYyUnk0TmZqZ2NXRy1wTlBDaFBJM1pzZk4wZWY2V01oV1lFVmdVMmlXeVdQcmQ0TFV5Z1VrYV9kS2E0and4WmN6X2RuSEFtSHRYd29oY2cyUDBBcDV6TnpPdGFLdXJR?oc=5"
-  },
-  {
-   "titulo": "Brugada anuncia construcción de plantel en la UNAM en suroriente de CDMX",
-   "medio": "Grupo Animal",
-   "fecha": "14 de octubre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5acTUtLWk4RlNfS1Vkd1VfWW1FRkFmd2tBaFBibm1xWUlUcVZ1QlAwaDBaRDJSdlA1em5YMXdzTFBPWUstZEdDcURyaS1pSm5YdWt0X3JEV09MYTdpUVNuU3VMeTAzT1ltaGNUcXZ4ZmVweWFwVVJBWEVxZVE?oc=5",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5acTUtLWk4RlNfS1Vkd1VfWW1FRkFmd2tBaFBibm1xWUlUcVZ1QlAwaDBaRDJSdlA1em5YMXdzTFBPWUstZEdDcURyaS1pSm5YdWt0X3JEV09MYTdpUVNuU3VMeTAzT1ltaGNUcXZ4ZmVweWFwVVJBWEVxZVE?oc=5"
-  },
-  {
-   "titulo": "Qué pasó con los refugios para mujeres que recibieron dinero del gobierno",
-   "medio": "Grupo Animal",
-   "fecha": "7 de diciembre de 2019",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNRkxsakNTT3NreV9LZWRsSGpqZkJsTG9qZ3ZhOEg2anlVTmFzYUN4Z3RGcV82Zko1T1J6MzBxNVRlSDFUQ0VwZW12cl84aVlwckdwaFhETmFkaEd5enVscERqZ09qanRVLUE2OVZobHA4T2lHNWI2SkgzSGF1QkZWMGRwaw?oc=5",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNRkxsakNTT3NreV9LZWRsSGpqZkJsTG9qZ3ZhOEg2anlVTmFzYUN4Z3RGcV82Zko1T1J6MzBxNVRlSDFUQ0VwZW12cl84aVlwckdwaFhETmFkaEd5enVscERqZ09qanRVLUE2OVZobHA4T2lHNWI2SkgzSGF1QkZWMGRwaw?oc=5"
-  },
-  {
-   "titulo": "No hubo falsificación, Cuauhtémoc sí firmó un contrato para ser candidato del PSD: Fiscalía",
-   "medio": "Grupo Animal",
-   "fecha": "5 de octubre de 2016",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPTzh4RVNPVnJEWk1rc0FyWEU1azBxSlViSkg4N3dCZVp2bHpXU0ticUFCbi1yd3BxZk13ckdBejg1NUN0c201ZzRmWUJyVnZPeWdvdWo2YU9QdUY0NWRLZGN2U0lVQk9pQUNWaGkxR01hOVQ5RjA5dXkxZUFidFBuRWs5d2lwLWhVb0FYOVJyQVA?oc=5",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPTzh4RVNPVnJEWk1rc0FyWEU1azBxSlViSkg4N3dCZVp2bHpXU0ticUFCbi1yd3BxZk13ckdBejg1NUN0c201ZzRmWUJyVnZPeWdvdWo2YU9QdUY0NWRLZGN2U0lVQk9pQUNWaGkxR01hOVQ5RjA5dXkxZUFidFBuRWs5d2lwLWhVb0FYOVJyQVA?oc=5"
-  },
-  {
-   "titulo": "Empresas de Egipto y Alemania ganan dos licitaciones de explotación con Pemex",
-   "medio": "Grupo Animal",
-   "fecha": "4 de octubre de 2017",
-   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOclBtcXFnMTJxdGMtaTNqWDZLd0xKNXQ0bkJkaGlQZlREQWpWak9XUUxNMTc0RTk1VmtvSWRwZC1LZVVucWdYc1pIV3RPZjhFV3M3eG00WkJ6b3NwVWRBVFdXRkNHdkVNaVNjNG9aZDlqODlfNE82a2xUdTlqZHdMc0VtUWQxRkJIOUJvTA?oc=5",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOclBtcXFnMTJxdGMtaTNqWDZLd0xKNXQ0bkJkaGlQZlREQWpWak9XUUxNMTc0RTk1VmtvSWRwZC1LZVVucWdYc1pIV3RPZjhFV3M3eG00WkJ6b3NwVWRBVFdXRkNHdkVNaVNjNG9aZDlqODlfNE82a2xUdTlqZHdMc0VtUWQxRkJIOUJvTA?oc=5"
-  },
-  {
-   "titulo": "Humberto Moreira robó de Coahuila “cientos de millones de dólares”, según Corte de EU",
-   "medio": "Grupo Animal",
-   "fecha": "1 de julio de 2015",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSUF3c3lUS1F1MTJwLUt1V2ZhTEM1QVhDU0hfN2FhdHpxV3lxS1g2dDREQm1iN3lMVWg5NWN3bEhPazNNQjRWUTJrUVFHaVNSSnd6N29Fb2RFaVdHWTNaMHFNZ1otT2JrQ0l2b2luNnNEdU8tUzRlSkwzcVZQT2ZzRkc3MUxlRTB1WGUyVFlvWFpJUUJ2R09ZTjFweHAwZkR2VVJEbTdQemFZN0J5cVNwVkx0bmdFT2Jv?oc=5",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSUF3c3lUS1F1MTJwLUt1V2ZhTEM1QVhDU0hfN2FhdHpxV3lxS1g2dDREQm1iN3lMVWg5NWN3bEhPazNNQjRWUTJrUVFHaVNSSnd6N29Fb2RFaVdHWTNaMHFNZ1otT2JrQ0l2b2luNnNEdU8tUzRlSkwzcVZQT2ZzRkc3MUxlRTB1WGUyVFlvWFpJUUJ2R09ZTjFweHAwZkR2VVJEbTdQemFZN0J5cVNwVkx0bmdFT2Jv?oc=5"
-  },
-  {
-   "titulo": "Desde 2022 había denuncias contra el emecista",
-   "medio": "La Jornada",
-   "fecha": "16 de diciembre de 2026",
-   "url": "https://www.jornada.com.mx/2026/12/17/politica",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://www.jornada.com.mx/2026/12/17/politica"
-  },
-  {
-   "titulo": "Alumnos de la UAM exigen renuncia del rector Gustavo Pacheco tras aprobación de presupuesto 2027",
-   "medio": "La Jornada",
-   "fecha": "16 de diciembre de 2026",
-   "url": "https://www.jornada.com.mx/noticia/2026/12/16/sociedad/alumnos-de-la-uam-exigen-renuncia-del-rector-gustavo-pacheco-tras-aprobacion-de-presupuesto-2027",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://www.jornada.com.mx/noticia/2026/12/16/sociedad/alumnos-de-la-uam-exigen-renuncia-del-rector-gustavo-pacheco-tras-aprobacion-de-presupuesto-2027"
-  },
-  {
-   "titulo": "Alumnos piden la renuncia del rector de la UAM por “mal manejo de recursos”",
-   "medio": "La Jornada",
-   "fecha": "17 de diciembre de 2026",
-   "url": "https://www.jornada.com.mx/2026/12/17/sociedad/031n2soc",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://www.jornada.com.mx/2026/12/17/sociedad/031n2soc"
-  },
-  {
-   "titulo": "Inhabilitan siete años a ex gobernador de Colima por desvío de recursos",
-   "medio": "La Jornada",
-   "fecha": "17 de diciembre de 2026",
-   "url": "https://www.jornada.com.mx/2026/12/17/estados/026n3est",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://www.jornada.com.mx/noticia/2026/12/16/estados/inhabilitan-por-siete-anos-al-ex-gobernador-de-colima-ignacio-peralta-por-desvio-de-recursos"
-  },
-  {
-   "titulo": "Ordena adelantar vacaciones",
-   "medio": "La Jornada",
-   "fecha": "17 de diciembre de 2026",
-   "url": "https://www.jornada.com.mx/2026/12/17/politica/004n2pol",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://www.jornada.com.mx/2026/12/17/politica/004n2pol"
-  },
-  {
-   "titulo": "Qué regalar en un intercambio navideño según el presupuesto acordado",
-   "medio": "El Financiero",
-   "fecha": "17 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOVHBLR3E5eENhaEZFcmdta2tWR293UDB0X0daUzJzM0JaTFpMalhYMThrbTBoUE90R0VvMHpnRUc5T2hfd09SUEtnZVZxNE5LNDlvbXpNQnNScERUWVg0Y3RPWkpKNl9vZWZHTGJwTkMzRjhPeFJpekZsR2FmOXVaTDVValN1Y0lVOGVsdTZlMEtRcVZGRkFSSHVxcXRmVF9EMV9KWEkwY2FrSF96N0ZRNmNCUVRUVHhqdl9HLUZLWjlXOHpE?oc=5",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOVHBLR3E5eENhaEZFcmdta2tWR293UDB0X0daUzJzM0JaTFpMalhYMThrbTBoUE90R0VvMHpnRUc5T2hfd09SUEtnZVZxNE5LNDlvbXpNQnNScERUWVg0Y3RPWkpKNl9vZWZHTGJwTkMzRjhPeFJpekZsR2FmOXVaTDVValN1Y0lVOGVsdTZlMEtRcVZGRkFSSHVxcXRmVF9EMV9KWEkwY2FrSF96N0ZRNmNCUVRUVHhqdl9HLUZLWjlXOHpE?oc=5"
-  },
-  {
-   "titulo": "Auditoría justifica investigación contra Samuel García: ‘Tienen sustento legal y técnico’",
-   "medio": "El Financiero",
-   "fecha": "17 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOcHV3THVxRjVIaXZuLWRXZHlHRjRFb1NEaHVJZWQtNzJld2o0VDJEaFBFTG4zb2ZVb2FzZGRiOUtXZ3l6T3k4Q1BMcmtsT2F2YVJuSEh6aDJSQ2RUak84QlJZVnpoU1l1S0dzZFJYazBoVU5mVWtUVmdWblRHZ3pXcVQ2Y2o0WWItMVVCMU5LckdCQkI0MVhMOWRndFBBdngtUjBKSnhwSmF5TExLRmFoSXZxTTl0YWxrTFV0XzdXY2JQLU9MeFlpaWROM1lhaUcyMTlvSkZOVi1ISUpmcWx4c0ZR?oc=5",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOcHV3THVxRjVIaXZuLWRXZHlHRjRFb1NEaHVJZWQtNzJld2o0VDJEaFBFTG4zb2ZVb2FzZGRiOUtXZ3l6T3k4Q1BMcmtsT2F2YVJuSEh6aDJSQ2RUak84QlJZVnpoU1l1S0dzZFJYazBoVU5mVWtUVmdWblRHZ3pXcVQ2Y2o0WWItMVVCMU5LckdCQkI0MVhMOWRndFBBdngtUjBKSnhwSmF5TExLRmFoSXZxTTl0YWxrTFV0XzdXY2JQLU9MeFlpaWROM1lhaUcyMTlvSkZOVi1ISUpmcWx4c0ZR?oc=5"
-  },
-  {
-   "titulo": "Presupuesto 2027: la obra pública ya no alcanza sola",
-   "medio": "El Financiero",
-   "fecha": "14 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOLWlBeHVDbzNnMUh4amlMbzJ3M3J3NzI3X2xKOFA2a0otX1RKWUFub29sSlI5N2lMYjlhc3VZTk9RNDQ2c01BQmM5dUdWMHo1NXhxUmIxV04zRFFKel90TWNaUHJvSUs0WVhPeS1tdm1wVkZxbFRrbWZia3FoaDhHYmE2aUR0TUJBVV9GZjAxYmhHZF9JeHFyRWM2ZXhidXFrN2tiWjd4UEw1ZFBaV2JrWkFfX3VHZU1YcFFZdjFObDYzSlhMSThTWG1oUEZxUQ?oc=5",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOLWlBeHVDbzNnMUh4amlMbzJ3M3J3NzI3X2xKOFA2a0otX1RKWUFub29sSlI5N2lMYjlhc3VZTk9RNDQ2c01BQmM5dUdWMHo1NXhxUmIxV04zRFFKel90TWNaUHJvSUs0WVhPeS1tdm1wVkZxbFRrbWZia3FoaDhHYmE2aUR0TUJBVV9GZjAxYmhHZF9JeHFyRWM2ZXhidXFrN2tiWjd4UEw1ZFBaV2JrWkFfX3VHZU1YcFFZdjFObDYzSlhMSThTWG1oUEZxUQ?oc=5"
-  },
-  {
-   "titulo": "Calificación con advertencia",
-   "medio": "El Financiero",
-   "fecha": "14 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQdW9aYlhINjNMX0dpRlBZQXVrLWJBT2tyeHE1S3FJbTdNZ0ROMFN3VzM4LTA5STc0TWJ5UTRnTlJvZzIySzNPQ3FOWEYwNWV5WUtzUGZvYVFvWlp2V0JaWEQ2T0pWd08wcGUwanM3UGxJZ1hnSXZVU2ZKcnBVQ2x5bExRamR4OTNlQ0VqU0dYelRrdHZXU0ZlRWE0WnhlQ19tdVBwdEVyUQ?oc=5",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQdW9aYlhINjNMX0dpRlBZQXVrLWJBT2tyeHE1S3FJbTdNZ0ROMFN3VzM4LTA5STc0TWJ5UTRnTlJvZzIySzNPQ3FOWEYwNWV5WUtzUGZvYVFvWlp2V0JaWEQ2T0pWd08wcGUwanM3UGxJZ1hnSXZVU2ZKcnBVQ2x5bExRamR4OTNlQ0VqU0dYelRrdHZXU0ZlRWE0WnhlQ19tdVBwdEVyUQ?oc=5"
-  },
-  {
-   "titulo": "Fonatur y la alcaldesa de Acapulco inventan un nuevo impuesto disfrazado de ‘contribución’",
-   "medio": "El Financiero",
-   "fecha": "17 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPcDJ0cjRSSmhOanpBcWZfcHUyTy1zajYwaVNKcnJkcE1xWjdrMGVGY29odlpLdVlUWDdmUm1nNk8yeVg5SjYwdVFoVm5oQ3hFLVdpWmQzNThWRnluck1sT0xEcXJxbnN0b1R4STFJMjdpNDZ1WG83cnE5UnU1c01TcjhKeGhCYXBxWUdfOFBHQ2ZYVVhHRjFEcGhrN3EzMFdtWnl6SUUyZnphckhsVHFoX0EtbkRwdWJGQl9YSWRjUjNwWVhJX3FNbFRwVTFzQnJMTm9kS3dOSzhyTVE2dDRNa245VGFkcS1GWVpSYw?oc=5",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPcDJ0cjRSSmhOanpBcWZfcHUyTy1zajYwaVNKcnJkcE1xWjdrMGVGY29odlpLdVlUWDdmUm1nNk8yeVg5SjYwdVFoVm5oQ3hFLVdpWmQzNThWRnluck1sT0xEcXJxbnN0b1R4STFJMjdpNDZ1WG83cnE5UnU1c01TcjhKeGhCYXBxWUdfOFBHQ2ZYVVhHRjFEcGhrN3EzMFdtWnl6SUUyZnphckhsVHFoX0EtbkRwdWJGQl9YSWRjUjNwWVhJX3FNbFRwVTFzQnJMTm9kS3dOSzhyTVE2dDRNa245VGFkcS1GWVpSYw?oc=5"
-  },
-  {
-   "titulo": "Sheinbaum celebra decisión de S&P sobre México: Destaca manejo responsable de las finanzas públicas",
-   "medio": "El Financiero",
-   "fecha": "10 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQM0FGUUE2aEJJY3NCMXFkcDlpVV9FU25KaUdkSm52UkZDTl9OaWc5R1pDZGNKNU0zMmlyS0dhd0NXVmphVDZxVTVUMGlFNC1xdWhVUXVIbUFCWHhScXVBSWpOSkNONFBlNGU0eGFsWDVyLTVBalJ0REgzQVladUFEVWVETVBkbk01VHVHQ0g2UEFkU0FoWmdFaE82SkREd2NJSGp0dHFrN3JOQk5zWDVCVy1OaVRmdVZ6V3Q2bUZlLXh3QldCNXJtZjh4clhVbTNQWE96bVB6ckZZN0s5cGVLUGwyZ2o?oc=5",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQM0FGUUE2aEJJY3NCMXFkcDlpVV9FU25KaUdkSm52UkZDTl9OaWc5R1pDZGNKNU0zMmlyS0dhd0NXVmphVDZxVTVUMGlFNC1xdWhVUXVIbUFCWHhScXVBSWpOSkNONFBlNGU0eGFsWDVyLTVBalJ0REgzQVladUFEVWVETVBkbk01VHVHQ0g2UEFkU0FoWmdFaE82SkREd2NJSGp0dHFrN3JOQk5zWDVCVy1OaVRmdVZ6V3Q2bUZlLXh3QldCNXJtZjh4clhVbTNQWE96bVB6ckZZN0s5cGVLUGwyZ2o?oc=5"
-  },
-  {
-   "titulo": "Fonacot realiza inédita emisión de certificados bursátiles a 21 días",
-   "medio": "El Informador",
-   "fecha": "16 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQdURJRWN0UEMzUHEyalVCbXVINUQ5YWx1X1hKb1plUTlSVVVTWXZqMXUyZ2pHWXVUT3l1T01LMEtOQ1IxM1ZWWVpSeThxSlRtUWhjQWpDSTJUbkwxN2MyUjhpTUxSTWJ4b2R2cWRxejdoaGNSclhfRWVTS0FYWElrNG9XQkgzdnhQcG9wX3BSUHlMQklyNVljTUZwUFk3Z2o0N3hPUl9RMkxsOHk4c2dkNEVIa2E5SXVUdDNGR3hic9IBxAFBVV95cUxQNVc1QU5JWW85LVBROXZTeGlVQmNYMGVZYWRETzZpQUxyemdoUUR2bzFhSWF2eHotT2Z1Z2lqZUlheGJaWll1bDNYYS1ZVTdJUS1BMG50QXk2eExGRk95RGRHMXlBdmtmSHNhQXk5ak5yYkh6cElDeWE1WUNVMTk1anF6NWtPYl92djBWRV9fenJ2N2xVbWNyOTh5T2hGUlVFUFhwY19OZDd6Nkw2djVqVTg0Y21Mc29LSHNOMHFCd09CU2tW?oc=5",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQdURJRWN0UEMzUHEyalVCbXVINUQ5YWx1X1hKb1plUTlSVVVTWXZqMXUyZ2pHWXVUT3l1T01LMEtOQ1IxM1ZWWVpSeThxSlRtUWhjQWpDSTJUbkwxN2MyUjhpTUxSTWJ4b2R2cWRxejdoaGNSclhfRWVTS0FYWElrNG9XQkgzdnhQcG9wX3BSUHlMQklyNVljTUZwUFk3Z2o0N3hPUl9RMkxsOHk4c2dkNEVIa2E5SXVUdDNGR3hic9IBxAFBVV95cUxQNVc1QU5JWW85LVBROXZTeGlVQmNYMGVZYWRETzZpQUxyemdoUUR2bzFhSWF2eHotT2Z1Z2lqZUlheGJaWll1bDNYYS1ZVTdJUS1BMG50QXk2eExGRk95RGRHMXlBdmtmSHNhQXk5ak5yYkh6cElDeWE1WUNVMTk1anF6NWtPYl92djBWRV9fenJ2N2xVbWNyOTh5T2hGUlVFUFhwY19OZDd6Nkw2djVqVTg0Y21Mc29LSHNOMHFCd09CU2tW?oc=5"
-  },
-  {
-   "titulo": "ASF dice que investigaciones contra Samuel García tienen sustento y no se detendrán",
-   "medio": "El Informador",
-   "fecha": "17 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNVVhzUUZuZlpEVlNTVnFRdXBRUkZEYmFlS25rXzd3VEVURXFHa1hMNHhNaDJ1YUM0Umxjbk9KdlJreTFCS2FocTNjZGRLdjNHbFBnQVNKaXF0bWJPaWZFV1lkUFFIN29QRlRhOTVyMmxwY1BnYkJCcldibUZQUW90aHhDOTFnQzJOd0VkUUlsc3FHMTA1MEE2Nm56dUlUZFhSNW9zX2VDdy0yYXcyZ3RNLXhpaDhlcENFYk1SNGpDVnhxazJrYzRVMFJyMFN0RDhrOWfSAdcBQVVfeXFMTm1kelVCV21fQ3JGR01oSVpjYWYxekxwbWN6ZHo4dkgxZ3h3RjV1ZmJLa1dtZm5KcW5GOFlJVkl5VjVoZEhjQ1lORUgxcnd5Ym5JbzFNZEJoUk4tTHpadGJSRXdlMVRJZG4wQnE2amp3SUE0TGlHemJPM1VJTGNiSEh5TFA0c2NwZ3ZyR3ZTRE01dl9hcHJmQWxDajBUeGhxVkpLS0NSbG5zR256M2hzZ280ZHM5TUY4Y0M2UjNCalpMRTcwZlBSZkpFY0JlU2FYUTJkejFWcUU?oc=5",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNVVhzUUZuZlpEVlNTVnFRdXBRUkZEYmFlS25rXzd3VEVURXFHa1hMNHhNaDJ1YUM0Umxjbk9KdlJreTFCS2FocTNjZGRLdjNHbFBnQVNKaXF0bWJPaWZFV1lkUFFIN29QRlRhOTVyMmxwY1BnYkJCcldibUZQUW90aHhDOTFnQzJOd0VkUUlsc3FHMTA1MEE2Nm56dUlUZFhSNW9zX2VDdy0yYXcyZ3RNLXhpaDhlcENFYk1SNGpDVnhxazJrYzRVMFJyMFN0RDhrOWfSAdcBQVVfeXFMTm1kelVCV21fQ3JGR01oSVpjYWYxekxwbWN6ZHo4dkgxZ3h3RjV1ZmJLa1dtZm5KcW5GOFlJVkl5VjVoZEhjQ1lORUgxcnd5Ym5JbzFNZEJoUk4tTHpadGJSRXdlMVRJZG4wQnE2amp3SUE0TGlHemJPM1VJTGNiSEh5TFA0c2NwZ3ZyR3ZTRE01dl9hcHJmQWxDajBUeGhxVkpLS0NSbG5zR256M2hzZ280ZHM5TUY4Y0M2UjNCalpMRTcwZlBSZkpFY0JlU2FYUTJkejFWcUU?oc=5"
-  },
-  {
-   "titulo": "Mariana Rodríguez: ¿sus cuentas bancarias están en riesgo por caso Samuel García?",
-   "medio": "El Informador",
-   "fecha": "16 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOaWJzU3lUVXc0R08zdDZLbTRfaHlscTVNR2JRbmFkR2hUR080LVRjQl9FeC1hM1ctb2FOc01HWTJJOGNPVmROdFFaUVZMalVZRjRBWEZqUXJhRUZlVGttbkdRUzJmU1h4VzhUZl80SlhKZElhQ3FyM195YjNJV0RTcTd3NHNyTnVzZDl2aE5YVm1tNG9fSG8yTFNJV3lkRVY3Vl91Nm9IUkhNT2xXNVJpalRKWkJEdG5NZktFVmd6bnpMN094VUJDdEFn0gHPAUFVX3lxTE5qM3ZGTVliTTBXUnhMaGZTR2x0UUlYa0tzbnBNaXc4ZGFkZUQtdVpsVDBkSnRBM3ptVGE4S3NwSFQwaFVmckxQVVl3YkNxYTV5TFNlN1hSQ0xKaWh6VUw1UUZtSkhESG9mY3BVcjRJSmdKc3BjS0ZOMzl5azJ0d3lWV3R5T1gybFRfa0Vja2dtZTVNZ3YzVjMtQUNzdUJNZmFBV2Y5LVpGbnBTTjA1bFFxakVxVWR6MzF3cmctekltellKUUFfWC1sUENjb2tjUQ?oc=5",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOaWJzU3lUVXc0R08zdDZLbTRfaHlscTVNR2JRbmFkR2hUR080LVRjQl9FeC1hM1ctb2FOc01HWTJJOGNPVmROdFFaUVZMalVZRjRBWEZqUXJhRUZlVGttbkdRUzJmU1h4VzhUZl80SlhKZElhQ3FyM195YjNJV0RTcTd3NHNyTnVzZDl2aE5YVm1tNG9fSG8yTFNJV3lkRVY3Vl91Nm9IUkhNT2xXNVJpalRKWkJEdG5NZktFVmd6bnpMN094VUJDdEFn0gHPAUFVX3lxTE5qM3ZGTVliTTBXUnhMaGZTR2x0UUlYa0tzbnBNaXc4ZGFkZUQtdVpsVDBkSnRBM3ptVGE4S3NwSFQwaFVmckxQVVl3YkNxYTV5TFNlN1hSQ0xKaWh6VUw1UUZtSkhESG9mY3BVcjRJSmdKc3BjS0ZOMzl5azJ0d3lWV3R5T1gybFRfa0Vja2dtZTVNZ3YzVjMtQUNzdUJNZmFBV2Y5LVpGbnBTTjA1bFFxakVxVWR6MzF3cmctekltellKUUFfWC1sUENjb2tjUQ?oc=5"
-  },
-  {
-   "titulo": "Hacienda analiza la solicitud de la UIF para bloquear las cuentas de Samuel García",
-   "medio": "El Informador",
-   "fecha": "13 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQdGxkUURiNmd1Y1pIVzRqa2JfMGdEZTRkZ0xobXZtMDhaMFNQTk54WGV2cVhrZ1VCckJSM0xyOVd4dTMxelI1QmRDQVlFRUVHbE9pSVI4TG1pUEEzcFZ4di11dVhMd2FOV01BMWFQZGxob0VKUlVYeTF1RE51U1RVbmNCOC1lRU1od0c4aUI2b01qWTREYWtta18tRWtqZmx4ekFzYVF6aU9fWmQ1S3BQNUlxeWpKOGN5U3g4cXZMUHFNT1VEZ2Zjc2QxM0FkcUVacTVmSm1tRGRGM3JLTzJpdnpadWlWN1dWeEZoX0dPdWlsUdIB9wFBVV95cUxQZTUxMm5sckZyTExLekxwcnhwMjVHTl9IUkdtb0hXMWs1U2ozN1M4cjJZbGVKN1ltUWZ4REE1bWtIMlgzb3RYc0dfTXVVdU5sT1E0V1dST3hpanZoU1dWbWc5ZHN1aG54R0N4UXZobjBhRGF1QVFZS3R6Tk9ZLTI1VjlNaG5NRG1aQ1NOSkdGQTE0ak5oeVdUY0QtU1Rva1RaQzNWbWxKNnp2WkZMam5nV1lEbDFrdnVYOTdIVjVLRXR4SDFrTlZkczh4dU1OZEZkSDd0Q0t6RVNkU3BTWjBvS3Y1THlzalU2Z3k1UVoxemVRUDM0V2JN?oc=5",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQdGxkUURiNmd1Y1pIVzRqa2JfMGdEZTRkZ0xobXZtMDhaMFNQTk54WGV2cVhrZ1VCckJSM0xyOVd4dTMxelI1QmRDQVlFRUVHbE9pSVI4TG1pUEEzcFZ4di11dVhMd2FOV01BMWFQZGxob0VKUlVYeTF1RE51U1RVbmNCOC1lRU1od0c4aUI2b01qWTREYWtta18tRWtqZmx4ekFzYVF6aU9fWmQ1S3BQNUlxeWpKOGN5U3g4cXZMUHFNT1VEZ2Zjc2QxM0FkcUVacTVmSm1tRGRGM3JLTzJpdnpadWlWN1dWeEZoX0dPdWlsUdIB9wFBVV95cUxQZTUxMm5sckZyTExLekxwcnhwMjVHTl9IUkdtb0hXMWs1U2ozN1M4cjJZbGVKN1ltUWZ4REE1bWtIMlgzb3RYc0dfTXVVdU5sT1E0V1dST3hpanZoU1dWbWc5ZHN1aG54R0N4UXZobjBhRGF1QVFZS3R6Tk9ZLTI1VjlNaG5NRG1aQ1NOSkdGQTE0ak5oeVdUY0QtU1Rva1RaQzNWbWxKNnp2WkZMam5nV1lEbDFrdnVYOTdIVjVLRXR4SDFrTlZkczh4dU1OZEZkSDd0Q0t6RVNkU3BTWjBvS3Y1THlzalU2Z3k1UVoxemVRUDM0V2JN?oc=5"
-  },
-  {
-   "titulo": "¡Qué eficiencia!",
-   "medio": "El Informador",
-   "fecha": "16 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1hY1Fzck9PUkxsWkdwd3VpS3RLSUFDOWZqRFdERVZRSmtRT0JFcU1yc0t0ZEhKMVQxUnJuQ3c0QkdxbVJ0MnR0SDdDY0lYbzFBRUluLXJIRkRVWkFXcmJ3Mkx2Y1Z2VVVDU050cFRlRnFnNjTSAXhBVV95cUxQdVF2ZkhqanZDNG0xUWdjaVZrWVgxcl93ZVdaYzdHNEt2NFV4dlNpdU5CVDNYX0RaWF9iek14MDY3LUNQS1pBVUtjMVdGcHFiY3JuTmlzeXNuektDNVJldjFuV0NpeGVRNlV2VE1NUnZWVmJxVTZ5eFQ?oc=5",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1hY1Fzck9PUkxsWkdwd3VpS3RLSUFDOWZqRFdERVZRSmtRT0JFcU1yc0t0ZEhKMVQxUnJuQ3c0QkdxbVJ0MnR0SDdDY0lYbzFBRUluLXJIRkRVWkFXcmJ3Mkx2Y1Z2VVVDU050cFRlRnFnNjTSAXhBVV95cUxQdVF2ZkhqanZDNG0xUWdjaVZrWVgxcl93ZVdaYzdHNEt2NFV4dlNpdU5CVDNYX0RaWF9iek14MDY3LUNQS1pBVUtjMVdGcHFiY3JuTmlzeXNuektDNVJldjFuV0NpeGVRNlV2VE1NUnZWVmJxVTZ5eFQ?oc=5"
-  },
-  {
-   "titulo": "Segob respalda a la ASF tras solicitar bloqueo de cuentas de García y Rocha Moya",
-   "medio": "El Informador",
-   "fecha": "13 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPbkNLZGJJT0dUSHFVY2F2XzY5T2l3LVVzb3RDek9MOHFvWjNRblpvQ0ZmdGE5YW5JdWhBSGlYOFVVUjRSaEFkenFiUzB6YWI3clgtNnozU0VSeWs3Zmw3ekxldU1WY1Awczk2eDhXcG1Xdnk0OFpyXzVyeHpLUVBuR1Y3amkxTnFrYkhqS2hSYW1QeEpiSVczMG9ORFg4aWp2eW0xLWVjR1JwRk1vTVk0Z1lhc2o1NGc5YnJjd0pUYmpZaWJsenlMWlkydjIwZXFXaXI0czJn0gHbAUFVX3lxTE1zY2lfOGxUMUhMbmhYa3lMRDRLdkdYVlZKczQydmJRMlVWT1RZRmp2RWlKMUdMeG8yajVaLS1RSkZQbDdGWEUtSEZ2anhIczE2bXVrUEMzRTVYYk0wLUl1OWl0TFZpbEFzZ2pTQzV1bTlVd0lWVEtDTVlZclhkN2RvTzNJYVZscWlrRC1xT0lkemJ2Q3hoVjQzb1NlT1FYOV82NllHb0RsU29seEdQRE1YR0Q2UmdnT1BrVlRyM3BnVy10dWN0QlpOcGd5SFZITHlKQnhScmRDTFN4Zw?oc=5",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPbkNLZGJJT0dUSHFVY2F2XzY5T2l3LVVzb3RDek9MOHFvWjNRblpvQ0ZmdGE5YW5JdWhBSGlYOFVVUjRSaEFkenFiUzB6YWI3clgtNnozU0VSeWs3Zmw3ekxldU1WY1Awczk2eDhXcG1Xdnk0OFpyXzVyeHpLUVBuR1Y3amkxTnFrYkhqS2hSYW1QeEpiSVczMG9ORFg4aWp2eW0xLWVjR1JwRk1vTVk0Z1lhc2o1NGc5YnJjd0pUYmpZaWJsenlMWlkydjIwZXFXaXI0czJn0gHbAUFVX3lxTE1zY2lfOGxUMUhMbmhYa3lMRDRLdkdYVlZKczQydmJRMlVWT1RZRmp2RWlKMUdMeG8yajVaLS1RSkZQbDdGWEUtSEZ2anhIczE2bXVrUEMzRTVYYk0wLUl1OWl0TFZpbEFzZ2pTQzV1bTlVd0lWVEtDTVlZclhkN2RvTzNJYVZscWlrRC1xT0lkemJ2Q3hoVjQzb1NlT1FYOV82NllHb0RsU29seEdQRE1YR0Q2UmdnT1BrVlRyM3BnVy10dWN0QlpOcGd5SFZITHlKQnhScmRDTFN4Zw?oc=5"
-  },
-  {
-   "titulo": "Samuel García ordena cerrar todas las oficinas de gobierno \"en un acto temerario\" para no recibir notificación: ASF",
-   "medio": "LatinUS",
-   "fecha": "17 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOTFNIVHB2dmpoU0x0eC04UWxaODRtSU41MHU2dzc4WlkwdlR3eEpXb0N4M282c1JZSWZOZG1oLUdpRGJMTTBVTUtoZzRfdFJmVVZOTDJGZlowbVBKRnJ5T25RN2dHOFNCLUNiUmM4dmxtd19JbVJZUjY1TjRtZXFEcTB0SzhmZ3JOQVpvVXFaV2YyY1FXRGJBcnNIam9ibXlybmtlekZJdTQ5STB2UkNwNWJqRE5JOHhXdGdEcGlZb3lxYjFYSXZZc1Bhb01DQnY4c0piLTl4Z3Rvd1J3U2lKZXdBV21fdkxBNnBDUkt3MU5kMG8?oc=5",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOTFNIVHB2dmpoU0x0eC04UWxaODRtSU41MHU2dzc4WlkwdlR3eEpXb0N4M282c1JZSWZOZG1oLUdpRGJMTTBVTUtoZzRfdFJmVVZOTDJGZlowbVBKRnJ5T25RN2dHOFNCLUNiUmM4dmxtd19JbVJZUjY1TjRtZXFEcTB0SzhmZ3JOQVpvVXFaV2YyY1FXRGJBcnNIam9ibXlybmtlekZJdTQ5STB2UkNwNWJqRE5JOHhXdGdEcGlZb3lxYjFYSXZZc1Bhb01DQnY4c0piLTl4Z3Rvd1J3U2lKZXdBV21fdkxBNnBDUkt3MU5kMG8?oc=5"
-  },
-  {
-   "titulo": "Lenia Batres defiende su \"derecho\" a ser la próxima presidenta de la Corte, asegura que duda jurídica está resuelta",
-   "medio": "LatinUS",
-   "fecha": "16 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOWmxmWUxWUVhhVkVDWHpfNEthZmVBTWppUWk3QlVjWHJ2aHl4N0duSzBlR21TQk0zWmRwZ3VaWUEtQ1BXLUk2YnBNYlo1bmdhVnVhZHpZTGlhSzAtbmF2T2x5cFVEUkdCMjBqSndpU0x2a09vY0VTZlZCZ3Bra1FmVUJacl9NVDkwZHh3TlRfZllVS1F1LUNabnpTQ2M4NnNwbXVXdmVoSDlHTFJXMVVyT3IwRDhBbXZQWFR3anZYVlh5UGFnXzZ0VVlzdkRBWko2dTAzeVFtbmY2Q3RqU0VQOEo0WEpQTXV3aV9oZU5YR1ZQVDA?oc=5",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOWmxmWUxWUVhhVkVDWHpfNEthZmVBTWppUWk3QlVjWHJ2aHl4N0duSzBlR21TQk0zWmRwZ3VaWUEtQ1BXLUk2YnBNYlo1bmdhVnVhZHpZTGlhSzAtbmF2T2x5cFVEUkdCMjBqSndpU0x2a09vY0VTZlZCZ3Bra1FmVUJacl9NVDkwZHh3TlRfZllVS1F1LUNabnpTQ2M4NnNwbXVXdmVoSDlHTFJXMVVyT3IwRDhBbXZQWFR3anZYVlh5UGFnXzZ0VVlzdkRBWko2dTAzeVFtbmY2Q3RqU0VQOEo0WEpQTXV3aV9oZU5YR1ZQVDA?oc=5"
-  },
-  {
-   "titulo": "Samuel García reconoce el bloqueo de sus cuentas y acusa a la UIF de negarle su derecho de audiencia",
-   "medio": "LatinUS",
-   "fecha": "16 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQWnlTMnRMQm41MTc2V0Z2WFRyYjJQMW1QQXdYek54OUdfcEl2QVJKM09qa2R4OUpVRVVpS1h2US01REpQZXplMnNqc2RTbE9VX2tmWDhyMldibTVtSVY2THJQT1l2MUVYeklLeUo0c2xsTnBmRl9fQnk5eEJWTlJlTmVOZ0lscFhaTW5FenNaSlBFc2d5ZzFJOGMwalZKMk45Q282NVFSTXhkQWpqTHB4eVE1RGF5NEs4RXFKYmRIM1R4c3hMeGhPX0xqWU8ydmpVeGpFc3U3ZGVUbHQ0bWRIVmVRbw?oc=5",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQWnlTMnRMQm41MTc2V0Z2WFRyYjJQMW1QQXdYek54OUdfcEl2QVJKM09qa2R4OUpVRVVpS1h2US01REpQZXplMnNqc2RTbE9VX2tmWDhyMldibTVtSVY2THJQT1l2MUVYeklLeUo0c2xsTnBmRl9fQnk5eEJWTlJlTmVOZ0lscFhaTW5FenNaSlBFc2d5ZzFJOGMwalZKMk45Q282NVFSTXhkQWpqTHB4eVE1RGF5NEs4RXFKYmRIM1R4c3hMeGhPX0xqWU8ydmpVeGpFc3U3ZGVUbHQ0bWRIVmVRbw?oc=5"
-  },
-  {
-   "titulo": "Samuel García no acude a la ASF; le notificarán el jueves indagatoria por faltas graves",
-   "medio": "LatinUS",
-   "fecha": "16 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPMFc0NnV2S3VPcE9FMzNOQ21MUzFDOXJYQnhDYWVaWm9XQXgxY24yazZWTGJpaEFJcVdINHJKT3JyWXhWMGNkcnN0ckV6MWJkdjlFUGkwQkVnQ190ZTFVNzlXeWZkRWRqd0ZaMFA3ZFRaUmZ6N0xXdk9mcE9BNlRERTExZVV3dDRqMzd5TVVfSHBjUnJ2YWFJNFJrNF9jcUZkeUZ2U2c2YnZINzVuR0VpbVM3QjkyVjRTdTVIbkV1Z0xNN0g5ZWU4MTljbmplcHBu?oc=5",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPMFc0NnV2S3VPcE9FMzNOQ21MUzFDOXJYQnhDYWVaWm9XQXgxY24yazZWTGJpaEFJcVdINHJKT3JyWXhWMGNkcnN0ckV6MWJkdjlFUGkwQkVnQ190ZTFVNzlXeWZkRWRqd0ZaMFA3ZFRaUmZ6N0xXdk9mcE9BNlRERTExZVV3dDRqMzd5TVVfSHBjUnJ2YWFJNFJrNF9jcUZkeUZ2U2c2YnZINzVuR0VpbVM3QjkyVjRTdTVIbkV1Z0xNN0g5ZWU4MTljbmplcHBu?oc=5"
-  },
-  {
-   "titulo": "\"Estamos viendo\": Sheinbaum todavía no ha definido al relevo de Jonathan Heath, subgobernador de Banxico",
-   "medio": "LatinUS",
-   "fecha": "17 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPbWM3X2YyNXhwenRrNUdCbWNpVnhoMmZaZG5SMGVUdjNfNTJVSTdHaVF4QVY0U1FuX3pmWGYxVHg0bHRFN3ZHNjNxVkNCeGtpM2pUbWFsVi1BcEJVTzZEak8wMEthdmg3M2JKQ0pSUHZtYzIzcXE0TDY0TjFKdGZDQkxXMW81Rm1vMkFfaUE1VFRoSVBtWUdVeXgtWUVxSTAxWUJ3T2J6Z05iY1VzbExkM2RFd2tiQWpqR2FTMzJzRU5lUkhmbXEyUFlod1hjb2xsMllaeUsxaTJ2VlZmVTlDNlozTQ?oc=5",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPbWM3X2YyNXhwenRrNUdCbWNpVnhoMmZaZG5SMGVUdjNfNTJVSTdHaVF4QVY0U1FuX3pmWGYxVHg0bHRFN3ZHNjNxVkNCeGtpM2pUbWFsVi1BcEJVTzZEak8wMEthdmg3M2JKQ0pSUHZtYzIzcXE0TDY0TjFKdGZDQkxXMW81Rm1vMkFfaUE1VFRoSVBtWUdVeXgtWUVxSTAxWUJ3T2J6Z05iY1VzbExkM2RFd2tiQWpqR2FTMzJzRU5lUkhmbXEyUFlod1hjb2xsMllaeUsxaTJ2VlZmVTlDNlozTQ?oc=5"
-  },
-  {
-   "titulo": "Morena y aliados aprueban presupuesto de egresos por más de 325 mil mdp para CDMX en 2027; oposición acusa es una \"alcancía electoral\"",
-   "medio": "LatinUS",
-   "fecha": "16 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOR093NUhqeklCZy1zTWNhWVJRN051eWVfUjdObl9mcHRNYVEwN3NpT29NUHFXM200NXJodlY5dkF4MmwzMTlRX25vVEVENG05Y3hxcExUMUszd0NPQWNqNWcwTXlUUTZaYzF3WUZhZHhHSDhNYjFSMWVxMl9EMTlHaFNtYnRhR0p6Ym92UWxLM0xZeFVUZzQ0MnQzTG14bXBXTmFTeUp3TlZTdXg5eWVlT1Z5b2tvVl9ETjFMX2lEUXF4a0d4MmhValc1OTNMOEp6ellfV3c1MzdBSG5KRm5EWnliQ3Fial9wbHBvYVFwenZKTGdWSGVoU1Frd04wSFUtQWlpNUpoTHZudHM?oc=5",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOR093NUhqeklCZy1zTWNhWVJRN051eWVfUjdObl9mcHRNYVEwN3NpT29NUHFXM200NXJodlY5dkF4MmwzMTlRX25vVEVENG05Y3hxcExUMUszd0NPQWNqNWcwTXlUUTZaYzF3WUZhZHhHSDhNYjFSMWVxMl9EMTlHaFNtYnRhR0p6Ym92UWxLM0xZeFVUZzQ0MnQzTG14bXBXTmFTeUp3TlZTdXg5eWVlT1Z5b2tvVl9ETjFMX2lEUXF4a0d4MmhValc1OTNMOEp6ellfV3c1MzdBSG5KRm5EWnliQ3Fial9wbHBvYVFwenZKTGdWSGVoU1Frd04wSFUtQWlpNUpoTHZudHM?oc=5"
-  },
-  {
-   "titulo": "Mexicanos usan más los meses sin intereses para financiar sus compras: son 28.3% de la deuda en TC",
-   "medio": "El Economista",
-   "fecha": "17 de diciembre de 2026",
-   "url": "https://www.eleconomista.com.mx/finanzaspersonales/mexicanos-meses-intereses-financiar-compras-son-28-3-deuda-tc-20261217-849242.html",
-   "tema": "medios",
-   "visto": "17 de diciembre de 2026",
-   "grupo": "https://www.eleconomista.com.mx/finanzaspersonales/mexicanos-meses-intereses-financiar-compras-son-28-3-deuda-tc-20261217-849242.html"
   }
  ]
 }
