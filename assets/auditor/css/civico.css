@@ -1479,6 +1479,8 @@ table.sa-rangos tbody th { font-weight: 600; }
 .avb-tour-btn:hover, .avb-tour-btn:focus-visible { background: rgba(255, 255, 255, .09); color: #ffffff; }
 /* Ronda 96: «Mi portafolio», el renglón discreto de la barra fuera del Auditor; «Cómo funciona» va pegado debajo. */
 .avb-port-liga + .avb-tour-btn { margin-top: 0; }
+/* Ronda 104D: «Recorrer la plataforma» va en la misma pila; solo el primer renglón se empuja al fondo. */
+.avb-tour-btn + .avb-tour-btn { margin-top: 0; }
 .avb-acceso { padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .12); }
 .avb-ingresa, .avb-adm {
   display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; border-radius: 10px;

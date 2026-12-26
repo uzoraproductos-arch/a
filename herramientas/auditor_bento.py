@@ -294,6 +294,8 @@ def lado(actual, n_serv, en_auditor=False, pestana=''):
         port = '<a class="avb-tour-btn avb-port-liga" href="%s">%s Mi portafolio</a>' % (PORTAFOLIO, ico('marcador'))
         mini = ('<a class="avb-mini-b" id="avbMiniPort" href="%s" title="Mi portafolio" aria-label="Abrir mi portafolio">%s</a>'
                 % (PORTAFOLIO, ico('marcador', 20)))
+    # Ronda 104D: un renglón discreto lleva al recorrido de la plataforma (recorrido.py), en toda página.
+    tour = __import__('recorrido').liga_lado() + '\n      ' + tour
     return LADO % (_e(pestana or ('Auditor' if en_auditor else '')), AUDITOR, ico('barra', 20), ico('panel'), '\n'.join(nav), ley,
                    _ley_conteos() if en_auditor else '', ico('flecha', 14),
                    port, tour, mini, CANJE, ico('moneda', 20), CANJE, ico('llave'), movil)
