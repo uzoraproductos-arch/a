@@ -153,9 +153,9 @@ def explorador():
             vid, '' if j == 0 else ' data-rec-otra', _e(vnom),
             ''.join('<dt>%s %s</dt><dd>%s <span class="rec-fuente">Fuente: %s</span></dd>' % (
                 _e(_nombre(lentes[l])), chip(lentes[l]['est']), lentes[l]['que'], lentes[l]['fuente']) for l in ls)))
-    return '''<section class="rec-sec rec-prueba" id="entidad" aria-labelledby="recEntT">
+    return '''<section class="rec-sec rec-prueba" id="entidad" aria-label="Prueba una entidad">
         <p class="rec-ceja">Explorador rápido</p>
-        <h2 id="recEntT">Prueba una entidad en cinco segundos</h2>
+        <h2>Prueba una entidad en cinco segundos</h2>
         <p class="rec-bajada">Elige una entidad y una vista. Son cifras que el Planisferio ya publica, cada una con su estado y su corte; el portal completo trae las %d entidades, sus municipios y todas las dimensiones.</p>
         <div class="rec-pils" role="group" aria-label="Entidad">%s</div>
         <div class="rec-tabs" role="group" aria-label="Vista">%s</div>
@@ -175,16 +175,16 @@ def _marco(n, total, icono, nombre, cifras, lista, liga, rotulo, nota=''):
     """El marco de un paso: una ventana limpia con sus conteos, su lista y su liga."""
     import auditor_bento as ab
     cs = ''.join('<li><b class="num-tabular">%s</b><span>%s</span></li>' % (_e(v), _e(t)) for v, t in cifras)
-    return ('<article class="rec-marco" id="rec-paso-%d" data-rec-paso="%d"%s aria-labelledby="recMarcoT%d">\n'
+    return ('<article class="rec-marco" id="rec-paso-%d" data-rec-paso="%d"%s aria-label="%s">\n'
             '            <header class="rec-marco-cab"><span class="rec-marco-pts" aria-hidden="true"><i></i><i></i><i></i></span>'
             '<span class="rec-marco-n">Paso %d de %d</span></header>\n'
             '            <div class="rec-marco-cuerpo">\n'
-            '              <h3 id="recMarcoT%d">%s %s</h3>\n'
+            '              <h3>%s %s</h3>\n'
             '              %s<ul class="rec-cifras">%s</ul>\n'
             '              %s\n'
             '              <p class="rec-marco-l"><a class="rec-btn" href="%s">%s %s</a></p>\n'
             '            </div>\n'
-            '          </article>' % (n, n, '' if n == 1 else ' data-rec-otra', n, n, total, n, ab.ico(icono, 22), _e(nombre),
+            '          </article>' % (n, n, '' if n == 1 else ' data-rec-otra', _e(nombre), n, total, ab.ico(icono, 22), _e(nombre),
                                       '<p class="rec-marco-d">%s</p>' % nota if nota else '', cs, lista, _e(liga), _e(rotulo), _FLECHA))
 
 
@@ -262,9 +262,9 @@ def pilares():
     import monetizacion
     con = {c[0]: c for c in monetizacion.contadores()}
     estados = ''.join('<li>%s <span>%s</span></li>' % (chip(c), _e(x)) for c, _n, x in ab.LEYENDA)
-    return '''<section class="rec-sec rec-como" id="como" aria-labelledby="recComoT">
+    return '''<section class="rec-sec rec-como" id="como" aria-label="Cómo trabaja Auditavisión">
         <p class="rec-ceja">Método</p>
-        <h2 id="recComoT">Cómo trabaja Auditavisión</h2>
+        <h2>Cómo trabaja Auditavisión</h2>
         <div class="rec-pilares">
           <article class="rec-pilar">
             <h3>%s Fuentes primarias, con huella</h3>
@@ -294,9 +294,9 @@ def cuerpo(ctx):
         '<span class="rec-paso-tx"><b>%s</b><small>%s</small></span></button></li>' % (
             i + 1, i + 1, 'true' if i == 0 else 'false', i + 1, _e(t), _e(d)) for i, (t, d, _m) in enumerate(P))
     return '''<div class="rec" id="rec" style="--rec-seg: %ds">
-      <section class="rec-sec rec-tour" id="recorrido" aria-labelledby="recTourT">
+      <section class="rec-sec rec-tour" id="recorrido" aria-label="El recorrido de la plataforma">
         <p class="rec-ceja">Recorrido en %d pasos</p>
-        <h2 id="recTourT">Toda la plataforma, en una sola ventana</h2>
+        <h2>Toda la plataforma, en una sola ventana</h2>
         <div class="rec-tour-g">
           <ol class="rec-pasos" id="recPasos" aria-label="Los pasos del recorrido">%s</ol>
           <p class="rec-ahora" id="recAhora" aria-live="polite" hidden></p>
