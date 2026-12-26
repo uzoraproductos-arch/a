@@ -334,7 +334,7 @@ PLANISFERIO = 'planisferio.html'
 MENU = [
     # El índice general cuelga del Auditor (decisión del autor, 19-11-2026).
     # Con él, la página automatizada de tus respuestas (mis_respuestas.py, 19-11-2026).
-    (AUDITOR_VIRTUAL, 'Auditor', ('herramientas.html', 'indice.html', 'mis-respuestas.html', 'mi-cuenta.html')),
+    (AUDITOR_VIRTUAL, 'Auditor', ('herramientas.html', 'indice.html', 'mis-respuestas.html', 'mi-cuenta.html', 'recorre-auditavision.html')),
     # Servicios, segunda desde el 21-11-2026 (pedido del autor: «quedaría ya […] en
     # segunda posición después del auditor en el encabezado y planisferio»).
     ('servicios.html', 'Servicios', ('servicios.html',)),
@@ -3363,6 +3363,16 @@ def herr_titulos():
                    penal_riesgo.ARCHIVO: penal_riesgo.TITULO_PORTAL})
 
 
+def recorrido_ctx(base):
+    """Lo que «Recorrer Auditavisión» (recorrido.py, Ronda 104D) necesita de este módulo: nada se escribe allá."""
+    import servicios_planes as sp
+    tit = herr_titulos()
+    return {'auditor': AUDITOR_VIRTUAL, 'herramientas': NUMEROS_HERR,
+            'sims': [(p, tit[p]) for p, v in sp.PORTAL.items() if v[1] == 'sim'],
+            'servicios': SERVICIOS, 'lineas': LINEAS, 'glosario': len(base['glosario']),
+            'biblioteca': [(b[0], b[2], b[5]) for b in BIB_PARTES]}
+
+
 def herr_servicio(archivo):
     """La etiqueta de servicio de una herramienta (Ronda 56), para su cabecera; '' si la página no es una herramienta."""
     import servicios_planes as sp
@@ -4700,6 +4710,8 @@ SIN_EMOJI = tuple(b[0] for b in BIB_PARTES) + ('participa.html', 'agora.html', '
              'herramienta-calculadora.html',
              # Ronda 86: la página de la cuenta por correo.
              'mi-cuenta.html',
+             # Ronda 104D: el recorrido de la plataforma.
+             'recorre-auditavision.html',
              # Ronda 87: la estación del Modo Inspector y las puertas del Auditor.
              'herramienta-inspector.html', NUMEROS_HERR)
 EMOJI_RE = '(?:[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u2300-\u23FF][\uFE0F\u200D]*)+'
@@ -8437,7 +8449,9 @@ def indice(base, ref):
     auditor = _rejilla([
         grupo('💬', ASISTENTE[1], [(ASISTENTE[0], ASISTENTE[1], ASISTENTE[2]),
                                   ('mis-respuestas.html', 'Tus respuestas', 'Lo que le pediste al Auditor y los servicios que vienen a tu caso'),
-                                  ('mi-cuenta.html', 'Mi cuenta', 'Tu billetera de tokens, en cualquier dispositivo')], ASISTENTE[0]),
+                                  ('mi-cuenta.html', 'Mi cuenta', 'Tu billetera de tokens, en cualquier dispositivo'),
+                                  # Ronda 104D: el recorrido de la plataforma, en seis pasos.
+                                  (__import__('recorrido').ARCHIVO, __import__('recorrido').ROTULO, 'Qué hay en la plataforma y a dónde ir, en un minuto')], ASISTENTE[0]),
         _grupo('🎛️', 'Los cuatro modos', [('%s?modo=%s' % (ASISTENTE[0], m[0]), '%s Modo %s' % (m[1], m[2]), m[3])
                                           for m in asistente.MODOS])])
     # Ronda 7 (22-11-2026): la Enciclopedia se volvió Planisferio; cada dimensión, con su página (traslado.py).
@@ -8745,7 +8759,7 @@ def generar(sello=None):
     import leyes_niveles
     import presupuesto_modulos
     import mis_respuestas
-    for extra in [mis_respuestas.pagina(SERVICIOS, COBRO, __import__('asistente').MODOS, AUDITOR_VIRTUAL), __import__('cuenta').pagina(AUDITOR_VIRTUAL)] + planisferio.paginas(base, ref, numeros_datos(base), numeros_tres(numeros_datos(base)), presupuesto_modulos.cuanto(base, ref, '', ('', [], '')), numeros_renglones(base, numeros_datos(base), lleno=True)) + [leyes_niveles.pagina(base, planisferio._padron()), __import__('fiscal_temas').pagina(), __import__('fiscal_simulador').pagina(), __import__('pld_simulador').pagina(), __import__('penal_riesgo').pagina(), DICCIONARIO, *BIB_PAGINAS, metodologia_auditoria.pagina(), fraude.pagina(), recursos_naturales.pagina(), *noticias(base, ref), PILARES, AVISO, REPLICA, periodistas.pagina(), *acceso.paginas(), contratos_publicos(), GLOSARIO, indice(base, ref), simulador(), *servicios(), agora(), donaciones()] + datos_paginas() + poderes_paginas(base) + garantias() + comunidad() + radar() + datos_ambiente.paginas(base, ref) + NUMEROS_PAGINAS + PAGINAS_BIBLIOTECA + [dict(x, pie_extra=(x.get('pie_extra') or '') + bib_nav(expedientes_inv.INDICE)) for x in expedientes_inv.paginas()]:
+    for extra in [mis_respuestas.pagina(SERVICIOS, COBRO, __import__('asistente').MODOS, AUDITOR_VIRTUAL), __import__('cuenta').pagina(AUDITOR_VIRTUAL)] + planisferio.paginas(base, ref, numeros_datos(base), numeros_tres(numeros_datos(base)), presupuesto_modulos.cuanto(base, ref, '', ('', [], '')), numeros_renglones(base, numeros_datos(base), lleno=True)) + [leyes_niveles.pagina(base, planisferio._padron()), __import__('recorrido').pagina(recorrido_ctx(base)), __import__('fiscal_temas').pagina(), __import__('fiscal_simulador').pagina(), __import__('pld_simulador').pagina(), __import__('penal_riesgo').pagina(), DICCIONARIO, *BIB_PAGINAS, metodologia_auditoria.pagina(), fraude.pagina(), recursos_naturales.pagina(), *noticias(base, ref), PILARES, AVISO, REPLICA, periodistas.pagina(), *acceso.paginas(), contratos_publicos(), GLOSARIO, indice(base, ref), simulador(), *servicios(), agora(), donaciones()] + datos_paginas() + poderes_paginas(base) + garantias() + comunidad() + radar() + datos_ambiente.paginas(base, ref) + NUMEROS_PAGINAS + PAGINAS_BIBLIOTECA + [dict(x, pie_extra=(x.get('pie_extra') or '') + bib_nav(expedientes_inv.INDICE)) for x in expedientes_inv.paginas()]:
         texto = pagina(extra, sello).replace('\r\n', '\n').replace('\n', '\r\n')
         open(os.path.join(RAIZ, extra['archivo']), 'wb').write(texto.encode('utf-8'))
     # Ronda 7 (22-11-2026): la Enciclopedia se volvió Planisferio; cada dimensión, con todo lo que trae (traslado.py).

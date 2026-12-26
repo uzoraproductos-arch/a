@@ -35,10 +35,13 @@ COMO_SE_DICE = {
     'herramienta-calculadora.html': ['sueldo', 'salario', 'nomina', 'impuestos', 'patrimonio'],
     'herramienta-megaobras.html': ['obras publicas', 'sobrecosto', 'rescates'],
     'herramienta-ambiente.html': ['medio ambiente', 'ecologia', 'contaminacion'],
+    'recorre-auditavision.html': ['recorrido', 'recorrer la plataforma', 'tour', 'que es auditavision', 'que tiene la plataforma', 'por donde empiezo', 'primera vez'],
 }
 # Ronda 98B: «El fraude en números» fue el destino insignia de la dimensión penal hasta que entró el portal de riesgo penal económico;
 # sigue siendo la puerta de las cifras del fraude, y el agente la sigue recomendando.
-OTRAS_PUERTAS = [('aprende-fraude-en-numeros.html', 'Lo que mide la encuesta de victimización, las carpetas de investigación por fraude y lo que nadie ha publicado, sin mezclar una medición con otra.')]
+OTRAS_PUERTAS = [('aprende-fraude-en-numeros.html', 'Lo que mide la encuesta de victimización, las carpetas de investigación por fraude y lo que nadie ha publicado, sin mezclar una medición con otra.'),
+                 # Ronda 104D: el recorrido de la plataforma, para quien llega por primera vez.
+                 ('recorre-auditavision.html', 'Qué hay en la plataforma y a dónde ir: el Auditor, el Planisferio, los simuladores, el Noticiero, la Biblioteca y los Servicios, paso a paso.')]
 _PAGINA = re.compile(r'[a-z0-9-]+\.html(#[a-z0-9-]+)?')
 
 
