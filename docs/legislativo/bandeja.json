@@ -1,11 +1,25 @@
 {
- "actualizado": "23-12-2026",
+ "actualizado": "29-12-2026",
  "nota": "Lo que junta herramientas/vigia_legislativo.py del sumario del DOF y del índice de Leyes Federales Vigentes de la Cámara de Diputados, sin verificar: solo título, fecha y liga, nunca el texto de la reforma. Cada hallazgo queda «por cotejar» hasta que una persona lo revisa; los avisos dicen qué módulo de Auditavisión cita una reforma anterior a la vigente.",
  "fuentes": {
   "dof": "https://dof.gob.mx/sumario.xml",
   "diputados": "https://www.diputados.gob.mx/LeyesBiblio/index.htm"
  },
  "hallazgos": [
+  {
+   "id": "dof-5809123",
+   "fuente": "dof",
+   "leyes": [
+    "lieps"
+   ],
+   "fecha": "28-12-2026",
+   "titulo": "Decreto por el que se modifica el diverso de estímulos fiscales región fronteriza norte, el Decreto de estímulos fiscales región fronteriza sur, el Decreto por el que se establecen estímulos fiscales en materia del impuesto especial sobre producción y servicios aplicables a los combustibles que se indican, el Decreto por el que se establecen estímulos fiscales complementarios a los combustibles automotrices y el Decreto por el que se establecen estímulos fiscales a la enajenación de los combustibles que se mencionan en la frontera sur de los Estados Unidos Mexicanos.",
+   "articulos": "",
+   "liga": "https://dof.gob.mx/nota_detalle.php?codigo=5809123&fecha=28/12/2026",
+   "seccion": "PODER EJECUTIVO PRESIDENCIA DE LA REPUBLICA",
+   "estado": "por cotejar",
+   "visto": "29-12-2026"
+  },
   {
    "id": "dof-5808800",
    "fuente": "dof",
