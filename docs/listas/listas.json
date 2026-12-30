@@ -1,8 +1,8 @@
 {
  "sal": "av-padron:",
- "rfc": 527347,
- "morales": 148590,
- "fisicas": 378757,
+ "rfc": 527344,
+ "morales": 148588,
+ "fisicas": 378756,
  "orden": [
   "nl",
   "fi",
@@ -20,16 +20,16 @@
    "fuente": "SAT, datos abiertos, Contribuyentes publicados: no localizado",
    "url": "https://wu1agsprosta001.blob.core.windows.net/agsc-publicaciones/Datos_abiertos/Documents_AGR/No_localizados.csv",
    "pagina": "https://www.sat.gob.mx/minisitio/DatosAbiertos/contribuyentes_publicados.html",
-   "sha256": "a6586b2485ee69bbd22c3df7b4cd0bacf2f480a768dd041337441cb9be489880",
+   "sha256": "6e8277bdbb0bae40791bd3443533832c0c7a92510e2b08f78737334117630c9b",
    "archivo": "No_localizados.csv",
    "corte": "",
-   "descarga": "2026-12-23",
-   "renglones": 53344,
+   "descarga": "2026-12-30",
+   "renglones": 53341,
    "rechazados": 0,
    "genericos": 0,
-   "rfc": 53344,
-   "morales": 14086,
-   "fisicas": 39258
+   "rfc": 53341,
+   "morales": 14084,
+   "fisicas": 39257
   },
   "fi": {
    "n": "Crédito fiscal firme",
@@ -163,9 +163,9 @@
   "fuente": "ONU, Lista consolidada del Consejo de Seguridad (XML en español)",
   "url": "https://scsanctions.un.org/resources/xml/sp/consolidated.xml",
   "pagina": "https://www.un.org/securitycouncil/es/content/un-sc-consolidated-list",
-  "sha256": "87b8d75c0e7d315b2f43d54b449ab2c459e3e8c57221d1356de892a61be59e33",
+  "sha256": "38173568a3dbcf340ac455e792c16ab86458d3fe31603f4fc9c348d829850c41",
   "archivo": "consolidated.xml",
-  "corte": "2026-12-23",
+  "corte": "2026-12-30",
   "registros": 1008,
   "personas": 733,
   "entidades": 275

@@ -1,8 +1,9 @@
 {
  "que_es": "Lo que toca revisar de la base de datos. La escribe herramientas/fuentes.py --agenda en el flujo «Base al día».",
- "revisado": "2026-12-23",
+ "revisado": "2026-12-30",
  "toca": [
   "asociaciones-religiosas",
+  "comprasmx",
   "rpu",
   "sesnsp",
   "pef",
@@ -29,7 +30,7 @@
    "quien": "SAT",
    "modo": "sola",
    "cada": "mensual",
-   "corte": "bajadas el 23-12-2026",
+   "corte": "bajadas el 30-12-2026",
    "revisar": "",
    "toca": false,
    "script": "anclar_listas.py",
@@ -41,7 +42,7 @@
    "quien": "Departamento del Tesoro de EE. UU. y Consejo de Seguridad de la ONU",
    "modo": "sola",
    "cada": "semanal",
-   "corte": "bajadas el 23-12-2026",
+   "corte": "bajadas el 30-12-2026",
    "revisar": "",
    "toca": false,
    "script": "anclar_listas.py",
@@ -151,7 +152,7 @@
    "cada": "mensual",
    "corte": "contratos de 2018 a 2026, bajados el 28-11-2026",
    "revisar": "2026-12-28",
-   "toca": false,
+   "toca": true,
    "script": "actualizar_comprasmx.py",
    "url": "https://comprasmx.buengobierno.gob.mx/datos-abiertos"
   },
