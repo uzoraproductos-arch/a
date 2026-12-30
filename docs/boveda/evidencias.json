@@ -954,7 +954,7 @@
    "usos": [
     "fuente:huawei-gobierno-codigo-magenta"
    ],
-   "consultado": "2026-12-23",
+   "consultado": "2026-12-30",
    "estado": "no abrió",
    "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)"
   },
@@ -1181,7 +1181,7 @@
    "usos": [
     "biblioteca:ref-conapo-proyecciones"
    ],
-   "consultado": "2026-12-23",
+   "consultado": "2026-12-30",
    "estado": "no abrió",
    "error": "Forbidden"
   },
@@ -1191,7 +1191,7 @@
    "usos": [
     "biblioteca:ref-sat-padron-rfc"
    ],
-   "consultado": "2026-12-23",
+   "consultado": "2026-12-30",
    "estado": "no abrió",
    "error": "Forbidden"
   },
@@ -2353,7 +2353,7 @@
    "usos": [
     "biblioteca:ref-oaj-trimestre2026"
    ],
-   "consultado": "2026-12-23",
+   "consultado": "2026-12-30",
    "estado": "no abrió",
    "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1011)"
   },
@@ -4246,7 +4246,7 @@
    "usos": [
     "auditoria:inversion-megaobras"
    ],
-   "consultado": "2026-12-23",
+   "consultado": "2026-12-30",
    "estado": "no abrió",
    "error": "Not Found"
   },
@@ -5157,7 +5157,7 @@
    "usos": [
     "fuente:imss-modalidad-40-gestores"
    ],
-   "consultado": "2026-12-23",
+   "consultado": "2026-12-30",
    "estado": "no abrió",
    "error": "Forbidden"
   },
@@ -5181,7 +5181,7 @@
    "usos": [
     "fuente:oxfam-salario-minimo-recaudacion"
    ],
-   "consultado": "2026-12-23",
+   "consultado": "2026-12-30",
    "estado": "no abrió",
    "error": "Forbidden"
   },
@@ -5325,7 +5325,7 @@
    "usos": [
     "fuente:veracruz-dano-moral-juicio-civil-14-millones"
    ],
-   "consultado": "2026-12-23",
+   "consultado": "2026-12-30",
    "estado": "no abrió",
    "error": "timed out"
   },
@@ -5364,7 +5364,7 @@
    "usos": [
     "biblioteca:ref-sat-denuncias"
    ],
-   "consultado": "2026-12-23",
+   "consultado": "2026-12-30",
    "estado": "no abrió",
    "error": "Forbidden"
   },
@@ -5473,7 +5473,7 @@
    "usos": [
     "biblioteca:ref-presidencia-2ig"
    ],
-   "consultado": "2026-12-23",
+   "consultado": "2026-12-30",
    "estado": "no abrió",
    "error": "Forbidden"
   },
